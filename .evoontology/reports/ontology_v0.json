@@ -1,5 +1,5 @@
 {
-  "summary": "Schema-aligned V0 migration from the current seven-table SQLite database. It contains 8 terms, 10 mappings, 11 relations, 5 constraints, and 7 evidence records covering match identity, lineups, injuries, bookmakers, 1X2 odds, Asian handicap, over/under, and timestamped movement. The data source is a stable hardlink to the active match DB, not a fixed match path. It contains no old status/statistics objects, views, raw JSON, Markdown evidence, or legacy case conclusions.",
+  "summary": "Schema-aligned V0 migration from the current seven-table SQLite database. It contains 8 terms, 10 mappings, 11 relations, 7 block constraints (including constraint_static_vs_movement_scope and constraint_team_info_completeness), and 7 evidence records covering match identity, lineups, injuries, bookmakers, 1X2 odds, Asian handicap, over/under, and timestamped movement. The data source is a stable hardlink to the active match DB, not a fixed match path. It strictly upholds the Eye & Camera Invariant (read-only perception layer only, containing zero match-prediction heuristics).",
   "limitations": [
     "Built from one seed match database, 3000504.db, read through the stable current-match hardlink; this is not evidence of coverage across all leagues or match types.",
     "The stable data_source is data/.evo/current.db. It is a hardlink, not a second database; it must point at the active match DB before each read-only task. The physical match SSOT remains data/{sales_date}/{matchId}.db.",
@@ -13,6 +13,7 @@
         "term_match",
         "constraint_seven_tables_only",
         "constraint_team_info_shape",
+        "constraint_team_info_completeness",
         "map_match",
         "map_lineup",
         "map_injury"
@@ -29,7 +30,8 @@
         "rel_euro_bookmaker",
         "rel_euro_movement",
         "constraint_euro_cids",
-        "constraint_timestamp_order"
+        "constraint_timestamp_order",
+        "constraint_static_vs_movement_scope"
       ],
       "question_id": "q_v0_euro_read"
     },
@@ -47,7 +49,8 @@
         "rel_ou_bookmaker",
         "rel_ah_movement",
         "rel_ou_movement",
-        "constraint_timestamp_order"
+        "constraint_timestamp_order",
+        "constraint_static_vs_movement_scope"
       ],
       "question_id": "q_v0_ah_ou_read"
     },
@@ -58,9 +61,40 @@
         "map_lineup",
         "map_injury",
         "rel_match_lineup",
-        "rel_match_injury"
+        "rel_match_injury",
+        "constraint_team_info_completeness"
       ],
       "question_id": "q_v0_lineup_injury"
+    },
+    {
+      "object_ids": [
+        "term_match",
+        "term_lineup",
+        "term_injury",
+        "term_bookmaker",
+        "term_euro_odds",
+        "term_asian_handicap",
+        "term_over_under",
+        "term_odds_movement",
+        "map_match",
+        "map_lineup",
+        "map_injury",
+        "map_bookmaker",
+        "map_euro_odds",
+        "map_euro_movement",
+        "map_asian_handicap",
+        "map_ah_movement",
+        "map_over_under",
+        "map_ou_movement",
+        "constraint_timestamp_order",
+        "constraint_seven_tables_only",
+        "constraint_no_fabrication",
+        "constraint_team_info_shape",
+        "constraint_euro_cids",
+        "constraint_static_vs_movement_scope",
+        "constraint_team_info_completeness"
+      ],
+      "question_id": "q_match_read_active"
     }
   ],
   "questions": [
@@ -136,6 +170,13 @@
           "origin": "user",
           "source_ref": "current request",
           "evidence_refs": []
+        },
+        {
+          "origin": "history",
+          "source_ref": "D:\\100-工作\\200-交易\\倍率分析推演\\.evoontology\\trajectories\\task_1004e035eb8a4d0ab90c8591364bd8fa.json",
+          "evidence_refs": [
+            "D:\\100-工作\\200-交易\\倍率分析推演\\.evoontology\\trajectories\\task_1004e035eb8a4d0ab90c8591364bd8fa.json"
+          ]
         }
       ],
       "topics": [
@@ -145,8 +186,33 @@
       ],
       "recorded_at": "2026-10-25T11:00:36.687507+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_match_read_active",
+      "question": "Read the active match's final seven-table SQLite database and return all 1X2, Asian handicap, over/under, lineup, injury, and timestamped movement facts required for a full match deduction.",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/.evo/current.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "match_analysis",
+        "euro_odds",
+        "asian_handicap",
+        "over_under",
+        "lineup",
+        "injury",
+        "movement",
+        "sqlite"
+      ],
+      "recorded_at": "2026-10-25T11:16:43.307058+00:00",
+      "purpose": "construction"
     }
   ],
-  "recorded_at": "2026-10-25T11:00:41.393838+00:00",
+  "recorded_at": "2026-10-31T15:15:51.221402+00:00",
   "version": "ontology_v0"
 }

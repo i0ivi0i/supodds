@@ -96,5 +96,47 @@
       "21家",
       "bookmaker id"
     ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "The static summary tables (欧指, 亚盘, 大小球) store only opening and latest snapshots and cannot represent intraday extrema or pre-kickoff reversals. Any read of odds trajectory, intraday inflection points, or movement history must query the derived movement tables (欧指变盘, 亚盘变盘, 大小球变盘).",
+    "evidence": [
+      "ev_v0_movement_bounds",
+      "ev_v0_row_counts"
+    ],
+    "id": "constraint_static_vs_movement_scope",
+    "scope": "All 欧指, 亚盘, 大小球, 欧指变盘, 亚盘变盘, and 大小球变盘 reads.",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "变盘",
+      "赔率变化",
+      "极值",
+      "拐点",
+      "折返",
+      "时序",
+      "movement"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "球队基本情况 stores 比赛信息, 阵容 (starters and substitutes), and 伤停 in the same table distinguished by 数据类型. Any read of team personnel status must query both 数据类型='阵容' (term_lineup) and 数据类型='伤停' (term_injury), never filtering by 伤停 alone when lineup rows are present.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "constraint_team_info_completeness",
+    "scope": "All 球队基本情况 personnel and fundamental reads.",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "阵容",
+      "首发",
+      "替补",
+      "伤停",
+      "球队基本情况",
+      "lineup"
+    ]
   }
 ]

@@ -4,12 +4,14 @@
 
 - **唯一持久化真相**：`data/{销售日}/{matchId}.db`（SQLite）。旧 `raw/{matchId}.json` 已退出 active 分析路径；已迁移的 `3019164` raw 已删除，其余历史 raw 仅作回溯材料保留。
 - **官方采集链**：Scrapling 官方 Spider 适配器导出仓库外临时 JSONL → ETLX 官方 `-file` 直接读取 JSONL，14 个临时表在内存解析 → 7 条 `INSERT` 写 `data/.build/build.db` 的最终七表 → `GATE_FINAL` → 复制为活动 `.db`。没有 staging 物理表、没有视图、没有 ETLX 之后的 Python 清理、没有第二个库。
-- **分析读路径**：EvoOntology 官方 MCP 映射到 SQLite 最终七表；`v6` 已作为七表迁移快照激活，映射通过 `validate_semantics` 与真实库只读查询；官方 30 条轨迹进化评估尚未完成，不能宣称 `v6` 已通过官方进化评估。`{matchId}.md` 仅为可选人类看板，机器推演严禁读取。
+- **分析读路径**：EvoOntology 官方 MCP 映射到 SQLite 最终七表；`ontology_v0` 已作为七表迁移快照激活（含 `8 Terms`、`10 Mappings`、`11 Relations`、`7 Block Constraints`），映射通过 `validate_semantics` 与真实库只读查询；官方 30 条轨迹进化评估尚未完成，不能宣称 `ontology_v0` 已通过官方进化评估。`{matchId}.md` 仅为可选人类看板，机器推演严禁读取。
 - **代码边界**：仓库内只允许 `skills/match-scraper/scripts/ingest_spider.py` 与其测试模块；不新增 SQLite writer、包装脚本或业务分析代码。
 
 > **历史废止声明（2026-10-24 18:55，最高优先）**：本文以下任何要求读取 `raw/{matchId}.json`、`{matchId}.md`、`receipt`、`28 个采集端点`，或把 `.md` 当作分析输入/交付物的旧句子，全部作废，仅供历史教训；当前唯一分析输入是 `data/{销售日}/{matchId}.db`（SQLite），`.md` 仅供人类看板。**不是“看情况”，是硬废止。** 其中保留的仅是博弈智慧与错题教训，数据路径一律以本节和 `AGENTS.md` 顶部为准。
 
 > **Polymarket 边界修正（2026-10-26，最高优先）**：Polymarket 只在阶段 3 推荐交付出现；阶段 0 赛程索引、阶段 1 进货、阶段 2 深度分析、赛后复盘与数据存证一律不得出现、不得抓取、不得核销、不得引用。采集契约为 **27 个分析端点**，分析机构为 **22 家**（21 家欧指 + 188Bet 亚盘）。本文以下所有 `28 个采集端点`、`23 家`、`23 槽位`、`Polymarket 交付端点`、`第 5 批 10Bet/中国体彩/Polymarket` 等旧口径，全部被本段覆盖，仅作历史教训。
+
+> **EvoOntology 视网膜与三时点模块化规约升级（2026-10-31，最高优先）**：① 调用 `start_ontology_task` / `browse_semantics` / `resolve_semantics` 时**严禁传入字面量 `version="active"`**（否则底层按目录查找报错 `uninitialized`），必须省略 `version` 参数以自动读取 `.evoontology/active.json`（`ontology_v0`）；② 阶段 2 看数工位强制执行 **7 批次 `resolve_ontology_task`**（前 2 批解析 `8 Terms / 10 Mappings / 7 Block Constraints` 全维概念接地，后 5 批核销 22 家法定做市商，每批 $\le 5$ 且 `skipped ≡ []`），并按返回的 10 个 `Mapping` 动态执行 4 组 `execute_ontology_query` 100% 查齐七表（含 `欧指变盘`、`亚盘变盘`、`大小球变盘` 及 `球队基本情况` 的 `比赛信息`/`阵容`/`伤停` 三类子行）；③ 严守临开球反抢跑硬门（`Pre-Kickoff Integrity Gate`）、三时点两段位移（`t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`）、首发分水岭测谎法则、体彩 `1129` + 马会 `432` 单边 $\ge 3$ 连降真防律；④ 坚守官方 `Eye & Camera Invariant`：`.evoontology` 仅存表列映射与数据完整性约束，博弈与做市认知归 `Graphify` 与本文件。下文旧版 `5 批次 resolve_semantics`、`version: "active"` 等表述均被本段覆盖。
 
 ## 安全边界
 
