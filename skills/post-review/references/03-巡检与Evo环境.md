@@ -93,7 +93,7 @@ RETURN_TO: 执行步骤 8.5
    cmd.exe /c "mklink /H data\\.evo\\current.db data\\{销售日}\\{matchId}.db"
    ```
 3. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口的绝对路径。
-4. 以现有问题重建 workload；运行 `validate_semantics`（验证 `8 Terms`、`10 Mappings`、`11 Relations`、`7 Block Constraints` 全部通过，`blocking_count: 0`），再执行至少一次真实只读查询探针。
+4. 以现有问题重建 workload；运行 `validate_semantics`（验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过，`blocking_count: 0`），再执行至少一次真实只读查询探针。
 5. 只有 `validate_semantics` 通过且探针返回当前场次数据，才允许分析师进入 EvoOntology Task 链。
 
 ### 4. 七表或字段变更
@@ -110,7 +110,7 @@ RETURN_TO: 执行步骤 8.5
 复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
 
 ### 1. 官方任务轨迹核对（只读）
-赛前分析已通过 `start_ontology_task` ➔ 7 批 `resolve_ontology_task`（含 2 批 `8 Terms / 10 Mappings` 概念接地 + 5 批 22 家做市商核销） / 七表全覆盖 `execute_ontology_query` ➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘只读取并核验该轨迹，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹或漏查变盘/阵容表，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+赛前分析已按 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 通过 `start_ontology_task` ➔ 全维概念接地与 22 家做市商核销 `resolve_ontology_task` ➔ 七表全覆盖 `execute_ontology_query` ➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘只读取并核验该轨迹，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹或漏查变盘/阵容表，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
 
 ### 2. 进化门禁唤醒检测（Evolution Due Check）
 复盘流程末尾必须调用 `mcp__evo-semantic__evolution_status(workspace=".evoontology")`：
@@ -118,10 +118,10 @@ RETURN_TO: 执行步骤 8.5
 - 若返回 `evolution_due: true`：立即在战报中置顶提示主人「🧬 **EvoOntology 累积已达进化门禁（新轨迹≥30场或周期≥7天），建议开启自进化复盘轮次！**」。
 
 ### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
-1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`8 Terms / 10 Mappings / 11 Relations / 7 Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `MEMORY.md` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
+1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `MEMORY.md` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
 2. **偶发不可抗力严禁入本体**：凡因红牌罚下、意外乌龙折射、单方罢赛等突发偶发因素导致的赛果偏差，一律归为不可抗力随机方差，**绝对禁止将此类个案作为规则演化进入本体！**
 3. **独立双盲验证池隔离（Validation Reserve）**：所有提出的 Candidate 补丁，必须在独立的 Validation Reserve（30% 保留池）上与 Parent 进行双盲对照测试，严禁拿训练集本身自圆其说；
-4. **零负面回归合并门禁（Zero Regression Gate）**：Candidate 在独立验证集上必须同时满足：① 数据概念解析与表列接地覆盖率（`8 Terms / 10 Mappings`）提升；② **历史已通过的合格任务轨迹负面回归率严格为 0%（决不能治好一个新病打翻三个旧病）**！不达标者强制判定为 Reject，宁缺毋滥，保持本体 100% 纯净度！
+4. **零负面回归合并门禁（Zero Regression Gate）**：Candidate 在独立验证集上必须同时满足：① 数据概念解析与表列接地覆盖率（`Terms & Mappings`）提升；② **历史已通过的合格任务轨迹负面回归率严格为 0%（决不能治好一个新病打翻三个旧病）**！不达标者强制判定为 Reject，宁缺毋滥，保持本体 100% 纯净度！
 
 
 

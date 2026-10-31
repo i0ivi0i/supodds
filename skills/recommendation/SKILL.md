@@ -114,7 +114,7 @@ polymarketUrl -> Polymarket 真实链接
    复用 `announce` 摘要，不建重复表；旧版缺失就注明缺失，不在赛后补造；首选命中、双选覆盖、独立泊松分开记；全量 N 场 100% 纳入对账，不设候补免责池或双账本。
 3. **同一场多次推荐**：保留已发布记录；采用该场开球前最终有效版，注明刷新时间与变化理由；撤回按撤回时点处理；赛后更正另记，不覆盖原首选或概率。
 4. **Count 门禁**：按 §0 第 2 项执行 Count 门；本段不重复公式。不得从 worker 原始回传中补造契约卡；已开赛不得补写赛前卡。
-5. **真实工具轨迹门禁**：核验每场有 `start_ontology_task → 1 次 browse_semantics + 7 批次 resolve_ontology_task（前 2 批解析 8 Terms / 10 Mappings 全维概念接地，后 5 批核销 22 家做市商，skipped ≡ []） → 覆盖全部七表（含欧指变盘/亚盘变盘/大小球变盘及阵容+伤停子行）的 execute_ontology_query → finish_ontology_task`，以及 **Graphify 三触点（`query_graph` / `get_node`）真实调用记录**；无轨迹、漏解概念、漏查变盘/阵容表或跳过图谱者，按 `status: "blocked"` 阻断拒发。
+5. **真实工具轨迹门禁**：核验每场具备符合 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 的完整 EvoOntology Task 轨迹（`start_ontology_task` → `browse_semantics` → 全维概念接地与 22 家做市商核销 `resolve_ontology_task` 且 `skipped ≡ []` → 覆盖全部七表及三类基本情况子行的 `execute_ontology_query` → `finish_ontology_task`），以及 **Graphify 三触点（`query_graph` / `get_node`）真实调用记录**；无轨迹、漏解概念、漏查变盘/阵容表或跳过图谱者，按 `status: "blocked"` 阻断拒发。
 6. **防降级**：契约卡必须有【图谱认知基因】（学术节点 → 博弈机制 → 裁决逻辑）、完整【四维认知契约卡】及 W1–W7 标签（含 W2 三时点两段位移 `t0 / t_ext / t_latest` 与 W4 `22人首发阵容 + 伤停` 双核）；缺反证条件即停线。
 7. 保存后在 memory 标 `处理状态 / 方法证据 / 统计写入 / 投递状态`；未入账不得写“已完成”。
 

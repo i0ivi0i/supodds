@@ -10,7 +10,7 @@ metadata: { "emoji": "📊" }
 | 状态 | 下一步 | 过门条件 | 失败动作 |
 |---|---|---|---|
 | 接单 | 核对工单并守住临开球反抢跑硬门（Pre-Kickoff Integrity Gate） | 工单完整、比赛未开球、身份一致、承诺不因临近开球省略任何步骤 | 已开赛、身份不符、工单残缺或执行途中到点开球 → 停线 |
-| 看数 | 建 Evo Task，7 批核销（2 批 8-Term/10-Mapping 概念接地 + 5 批 22 家机构），按 Mapping 动态查齐七表 | 8 Terms / 10 Mappings 全解析、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
+| 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、22 家机构核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
 | 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
 | 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
 | 交接 | 写两张卡，装 `announce` 两段 | 字段齐全，无人类报告/原始盘口表 | 字段缺失或夹带展示表 → 停线，回落槌修正 |
@@ -23,8 +23,8 @@ metadata: { "emoji": "📊" }
 接单: 核对 work_order + 开球时间 + 主客队 + Pre-Kickoff Integrity Gate（宁停线不抢跑）
 看数: start_ontology_task(workspace=".evoontology", question_id="q_match_read_active", batch_id="{销售日}_{matchId}")
       -> browse_semantics(workspace=".evoontology", query="比赛信息 阵容 伤停 欧指 变盘 做市商")
-      -> 7x resolve_ontology_task(task_id, mentions=[...])  # 前2批解析8 Terms/10 Mappings，后5批核销22家机构，每批 <=5
-      -> execute_ontology_query(task_id, query, event_id)   # 按10个Mapping动态查齐七表（含3张*变盘表与阵容+伤停）
+      -> resolve_ontology_task(task_id, mentions=[...])    # 按 01 §1.2 分批完成概念接地与 22 家机构核销，每批 <=5
+      -> execute_ontology_query(task_id, query, event_id)   # 按 01 §1.4 动态查齐七表（含3张*变盘表与阵容+伤停）
       -> finish_ontology_task(task_id, final_answer=..., status="completed")
 推演: devig_oo_epc(home_odds=..., draw_odds=..., away_odds=...)
       # 泊松暂停：不调用 poisson_dixon_coles
@@ -51,7 +51,7 @@ metadata: { "emoji": "📊" }
 **术语（先定义再执行）**
 
 - **`coverage_status`**：Evo 逐家核销状态；完整状态与缺口以 Evo 回执和 `data_ref.coverage` 为准。
-- **核销**：Evo Task 内分 **7 批**调用 `resolve_ontology_task`（前 2 批执行 **8 Terms / 10 Mappings 全维概念接地**，后 5 批执行 **22 家法定做市商核销**，每批 `len(mentions) <= 5`）；`skipped ≡ []` 且 `coverage_status` 完整才算完整。
+- **核销**：在 Evo Task 内按 `references/01-看数与物理基准.md §1.2` 分批调用 `resolve_ontology_task` 完成概念接地与 22 家法定做市商核销（每批 `len(mentions) <= 5`）；`skipped ≡ []` 且 `coverage_status` 完整才算完整。
 - **欧指覆盖分级（硬规则）**：实到 **21/21 = FULL**；**18–20/21 且 `coverage.缺项` 不含核心 4 家 = PARTIAL**（必须列缺项、降信心，信心不得高于「中」，不得当串关核心，不得写成 FULL）；**<18 或核心 4 家缺一 = BLOCKED**（停线）；若 `coverage.缺项` 无法证明核心 4 家齐全，按 BLOCKED 停线。**18 是数据准入线，不是分析标准；本技能仍按数据契约核销，不得把 18 当完整。**
 - **托盘**：工位间交接包；托盘 2 = `work_order`，托盘 3 = `announce` 两段。
 - **OO-EPC**：`sports-math` 的 `devig_oo_epc` 去水概率；是市场映射，不是最终预测。
@@ -104,13 +104,13 @@ metadata: { "emoji": "📊" }
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，分 **7 批**调用 `resolve_ontology_task`（前 2 批解析 **8 个核心 Term 拿齐 10 个 Mapping 与 7 条 Block Constraint**，后 5 批核销 **22 家法定做市商**），严格按返回的 10 个 `Mapping` 动态执行 `execute_ontology_query` 100% 查齐本场七表（含 `欧指变盘`、`亚盘变盘`、`大小球变盘` 及 `球队基本情况` 的 `比赛信息`/`阵容`/`伤停` 三类子行），并核对比赛身份、时序与约束。**必须另跑一条覆盖计数**：`SELECT COUNT(*) AS n, group_concat(机构编号) FROM 欧指`；`n=21` 才是 FULL，`18–20` 是 PARTIAL，`<18` 是 BLOCKED。不得用“`coverage_status` 完整”代替这条计数。
+**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 调用 `resolve_ontology_task`（完成概念接地与 22 家法定做市商核销）与 `execute_ontology_query` 100% 查齐本场七表（含 `欧指变盘`、`亚盘变盘`、`大小球变盘` 及 `球队基本情况` 的 `比赛信息`/`阵容`/`伤停` 三类子行），并核对比赛身份、时序与约束。**必须另跑一条覆盖计数**：`SELECT COUNT(*) AS n, group_concat(机构编号) FROM 欧指`；`n=21` 才是 FULL，`18–20` 是 PARTIAL，`<18` 是 BLOCKED。不得用“`coverage_status` 完整”代替这条计数。
 
-**过门条件**：Evo Task 已建立，**8 Terms 与 10 Mappings 全部解析落入 `semantic_calls`**，七表（含三张 `*变盘` 表与 `阵容`+`伤停` 子行）全部在 `query_events` 中有真实查询回执，`coverage_status` 完整，**欧指覆盖计数已完成并落盘在回执**，时间轴成立。FULL/PARTIAL 可继续；BLOCKED 停线。
+**过门条件**：Evo Task 已建立，概念与映射全部接地落入 `semantic_calls`（见 `01 §1.2`），七表（含三张 `*变盘` 表与 `阵容`+`伤停` 子行）全部在 `query_events` 中有真实查询回执，`coverage_status` 完整，**欧指覆盖计数已完成并落盘在回执**，时间轴成立。FULL/PARTIAL 可继续；BLOCKED 停线。
 
-**失败动作**：七表不可见、**漏解 8 Terms / 10 Mappings 任一概念**、**漏查三张 `*变盘` 表或 `阵容` 子行**、`coverage_status` 核销缺口、**欧指覆盖 BLOCKED**、Task 轨迹缺失、读侧身份不一致或时序断裂 → 停线，退回 `match-scraper`/`post-review`；Graphify/论文不可用只降级并记录。
+**失败动作**：七表不可见、漏解本体概念/映射、**漏查三张 `*变盘` 表或 `阵容` 子行**、`coverage_status` 核销缺口、**欧指覆盖 BLOCKED**、Task 轨迹缺失、读侧身份不一致或时序断裂 → 停线，退回 `match-scraper`/`post-review`；Graphify/论文不可用只降级并记录。
 
-**产出**：Evo Task 轨迹（含 7 批 `semantic_calls` 与七表全覆盖 `query_events`）、七表核验结果、`coverage_status` 与 `data_ref.coverage`、**欧指覆盖（FULL/PARTIAL + 实到/21 + 缺项）**、时间轴与知识触点记录。
+**产出**：Evo Task 轨迹（含全批次 `semantic_calls` 与七表全覆盖 `query_events`）、七表核验结果、`coverage_status` 与 `data_ref.coverage`、**欧指覆盖（FULL/PARTIAL + 实到/21 + 缺项）**、时间轴与知识触点记录。
 
 **进入门**：先读 `references/01-看数与物理基准.md`；未读即停线。回执 `REF01_LOADED`；读完回本工位。
 
