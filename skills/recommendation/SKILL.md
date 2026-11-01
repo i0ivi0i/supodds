@@ -114,7 +114,13 @@ polymarketUrl -> Polymarket 真实链接
    复用 `announce` 摘要，不建重复表；旧版缺失就注明缺失，不在赛后补造；首选命中、双选覆盖、独立泊松分开记；全量 N 场 100% 纳入对账，不设候补免责池或双账本。
 3. **同一场多次推荐**：保留已发布记录；采用该场开球前最终有效版，注明刷新时间与变化理由；撤回按撤回时点处理；赛后更正另记，不覆盖原首选或概率。
 4. **Count 门禁**：按 §0 第 2 项执行 Count 门；本段不重复公式。不得从 worker 原始回传中补造契约卡；已开赛不得补写赛前卡。
-5. **真实工具轨迹门禁**：核验每场具备符合 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 的完整 EvoOntology Task 轨迹（`start_ontology_task` → `browse_semantics` → 全维概念接地与 22 家做市商核销 `resolve_ontology_task` 且 `skipped ≡ []` → 覆盖全部七表及三类基本情况子行的 `execute_ontology_query` → `finish_ontology_task`），以及 **Graphify 三触点（`query_graph` / `get_node`）真实调用记录**；无轨迹、漏解概念、漏查变盘/阵容表或跳过图谱者，按 `status: "blocked"` 阻断拒发。
+5. **真实工具轨迹门禁（Trajectory Physical Integrity Gate）**：
+   - 提取每张契约卡 `data_ref.evo_task_id`，定位底层物理轨迹文件 `.evoontology/trajectories/{evo_task_id}.json`；
+   - 物理核验 `task_status == "completed"`；
+   - 物理核验 `len(semantic_calls) >= 7`，且全部概念接地批次 `status == "resolved"`、`skipped ≡ []`（无未核销概念与机构）；
+   - 物理核验 `events` 列表中必须包含 `event_id` 为 `ev_q1_team_info`、`ev_q2_euro_static`、`ev_q3_ah_static`、`ev_q4_ou_static`、`ev_q5_euro_movement`、`ev_q6_ah_movement`、`ev_q7_ou_movement` 的全部 7 个查询，且全部 `error == null`（100% 覆盖全部 7 张物理表与 3 类基本情况子行）；
+   - 核验 **Graphify 三触点（`query_graph` / `get_node`）真实调用记录**；
+   - 任何一项不满足（如无轨迹、漏查 `*变盘` 表、漏读阵容、用 LIMIT 截断、跳过图谱等），判定为【偷看/漏查/残缺推演】，按 `status: "blocked"` 强行阻断拒发，绝不放行！
 6. **防降级与草稿纸防空洞门禁**：契约卡是精算师推演思考草稿纸，必须包含【图谱认知基因】（学术节点 → 博弈机制 → 裁决逻辑）、完整【四维认知契约卡】及 W1–W7 标签（含 W2 三时点两段位移 `t0 / t_ext / t_latest` 与 W4 `22人首发阵容 + 伤停` 双核）。严禁两句空话打发：卡中必须包含针对非推荐项的三端否定质询（为何不选平局、为何次选偏弱）与关键做市商（Pinnacle/皇冠/澳彩）的真实时序变动拐点；缺反证条件或内容空洞者直接阻断停线。
 7. 保存后在 memory 标 `处理状态 / 方法证据 / 统计写入 / 投递状态`；未入账不得写“已完成”。
 

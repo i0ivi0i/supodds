@@ -93,7 +93,7 @@ RETURN_TO: 执行步骤 8.5
    cmd.exe /c "mklink /H data\\.evo\\current.db data\\{销售日}\\{matchId}.db"
    ```
 3. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口的绝对路径。
-4. 以现有问题重建 workload；运行 `validate_semantics`（验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过，`blocking_count: 0`），再执行至少一次真实只读查询探针。
+4. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本 `ontology_v1`，验证全部核心 Terms、Mappings、Relations 与 10 条 Block Constraints 通过，`blocking_count: 0`），再执行至少一次真实只读查询探针。
 5. 只有 `validate_semantics` 通过且探针返回当前场次数据，才允许分析师进入 EvoOntology Task 链。
 
 ### 4. 七表或字段变更
@@ -110,7 +110,10 @@ RETURN_TO: 执行步骤 8.5
 复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
 
 ### 1. 官方任务轨迹核对（只读）
-赛前分析已按 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 通过 `start_ontology_task` ➔ 全维概念接地与 22 家做市商核销 `resolve_ontology_task` ➔ 七表全覆盖 `execute_ontology_query` ➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘只读取并核验该轨迹，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹或漏查变盘/阵容表，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+赛前分析已按 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 通过 `start_ontology_task` ➔ 全维概念接地与 22 家做市商核销 `resolve_ontology_task`（`len(semantic_calls) >= 7` 且 `skipped ≡ []`）➔ 7 个原子查询事件（`ev_q1_team_info`, `ev_q2_euro_static`, `ev_q3_ah_static`, `ev_q4_ou_static`, `ev_q5_euro_movement`, `ev_q6_ah_movement`, `ev_q7_ou_movement`，全部 7 张物理表及 3 类基本情况子行且 `error == null`，变盘流水严禁无分页 LIMIT 截断）➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘只读取并核验该轨迹，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹或漏查变盘/阵容表，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+
+### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
+当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。
 
 ### 2. 进化门禁唤醒检测（Evolution Due Check）
 复盘流程末尾必须调用 `mcp__evo-semantic__evolution_status(workspace=".evoontology")`：

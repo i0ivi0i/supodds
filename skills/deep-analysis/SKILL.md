@@ -176,7 +176,7 @@ metadata: { "emoji": "📊" }
 
 - `card_version`
 - `identity`：matchId、league、homeTeam、awayTeam、kickoffTime、analysisTime
-- `data_ref`：db_path、db_sha256、odds_cutoff、devig、**coverage（FULL/PARTIAL + 实到/21 + 缺项）**、research
+- `data_ref`：evo_task_id、queried_events、db_path、db_sha256、odds_cutoff、devig、**coverage（FULL/PARTIAL + 实到/21 + 缺项）**、research
 - `ten_steps`：按 `references/03-裁决与交接.md` 填写；主文件不定义 10 步名称与逐项规则
 - `decision`：context、primary、secondary、three_dimensions、probabilities、confidence
 - `context`：injury_verification、motivation、not_collected

@@ -60,6 +60,10 @@ data/.evo/
 # EvoOntology 每场任务运行记录：本地审计，不进 Git
 .evoontology/tasks/
 .evoontology/trajectories/
+.evoontology/sessions/
+.evoontology/evolution/
+.evoontology/reports/
+.evoontology/versions/v0-c1/
 **/.quarantine/
 analysis/
 report/
