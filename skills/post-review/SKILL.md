@@ -28,7 +28,7 @@ metadata: { "emoji": "📋" }
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张赔率与变盘表非空）；人类简报 `.md` 仅作可选看板，绝不作唯一物理基准。
 - [ ] **严禁轻浮借口归因**：严禁以“闪电丢球/红牌/绝杀/天气”免责；未命中必须穿透三张 `*变盘` 表排查 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`（Winkelmann 2026 & Levitt 2004）。
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
-- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：核验赛前是否按 `skills/deep-analysis/references/01-看数与物理基准.md §1.2–1.4` 完成全维概念接地、22 家做市商核销与七表全覆盖查询（定位 `.evoontology/trajectories/{evo_task_id}.json`，核验 `len(semantic_calls) >= 7` 且全部 `status == "resolved"`、`skipped ≡ []`，必须包含 `ev_q1_team_info`, `ev_q2_euro_static`, `ev_q3_ah_static`, `ev_q4_ou_static`, `ev_q5_euro_movement`, `ev_q6_ah_movement`, `ev_q7_ou_movement` 全部 7 个原子查询且 `error == null`），并具备 Graphify 三触点调用；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
+- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：核验赛前是否按规约完成全维概念接地、做市商核销与七表全覆盖查询（定位 `.evoontology/trajectories/{evo_task_id}.json`，黑盒核验 `task_status == "completed"`、`len(errors) == 0`、`len(semantic_calls) >= 7` 且全部调用无异常 `error == False`、并核验 `len(events) >= 7` 且全部事件无异常 `error == False`），并具备 Graphify 三触点调用；恪守零知识解耦，不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
 - [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `MEMORY.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正或淘汰，超 21 天零触发自动归档。
 
