@@ -6,11 +6,15 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Jobs_Conductor_NOC-0A84FF?style=for-the-badge&logo=diagram-next&logoColor=white)](AGENTS.md)
 [![Zero-Script](https://img.shields.io/badge/Zero--Script-100%25_Spider_Native-34C759?style=for-the-badge&logo=shield&logoColor=white)](AGENTS.md#第四工段流水线品控防错与工业安全断路器)
 [![Platform](https://img.shields.io/badge/Agentic-Antigravity_%7C_Hermes_%7C_Claude-AF52DE?style=for-the-badge&logo=probot&logoColor=white)](#多平台-ai-agent-原生适配)
-[![Data Pipeline](https://img.shields.io/badge/Data_Ingest-Scrapling_Official-FF9500?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/D4Vinci/Scrapling)
-[![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_23_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
-[![Math Engine](https://img.shields.io/badge/Math-OO--EPC_%2B_Dixon--Coles-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](#底层硬核技术基座与-mcp-机械臂矩阵)
+[![Data Engine](https://img.shields.io/badge/Pipeline-ETLX_v1.156-00599C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/realdatadriven/etlx)
+[![Data Ingest](https://img.shields.io/badge/Data_Ingest-Scrapling_Official-FF9500?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/D4Vinci/Scrapling)
+[![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_22_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
+[![Math Engine](https://img.shields.io/badge/Math-OO--EPC_FastMCP-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](https://github.com/i0ivi0i/OO-EPC-MCP)
 [![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_5.6MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
-[![Evaluation](https://img.shields.io/badge/Evals-Alibaba_Skill--Up-FF3B30?style=for-the-badge&logo=alibabacloud&logoColor=white)](https://github.com/alibaba/skill-up)
+
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Pansuan Engine - 现代工业 4.0 足彩倍率分析推演智能工厂">
+</p>
 
 <p align="center">
   <b>立足庄家精算第一性原理 · 净赔付最小化 · 双盘联动博弈 · 神经中枢与车间统一</b><br/>
@@ -151,18 +155,71 @@ flowchart TD
 
 ---
 
-## 🔬 底层硬核技术基座与 MCP 机械臂矩阵
+## 🔬 底层硬核技术基座与核心工具链矩阵
 
-系统采用“**零临时脚本纯知识库 + Scrapling Spider 主路径 + 宿主 MCP 机械臂**”顶级工程架构，六大核心工具链全量协同：
+系统采用“**零临时脚本纯知识库 + ETLX 声明式装配 + Scrapling 隐身采集 + 宿主 MCP 机械臂**”顶级工程架构。四大必备核心 MCP 工具链与 ETLX 数据流水线引擎全面协同，开源部署时任何 AI Agent（Claude Code, Cursor, Hermes, Windsurf 等）均需首先配置此矩阵：
 
-| 工具服务 | 官方源 / 规范链接 | 工业定位 | 核心接口与技术规格 |
+### 🛠️ 四大必备核心 MCP 机械臂矩阵
+
+| 工具服务 | 官方仓库地址 | 官方文档 | 工业定位与核心职责 | 核心接口与技术规格 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`sports-math`** | [i0ivi0i/OO-EPC-MCP](https://github.com/i0ivi0i/OO-EPC-MCP) | [项目文档](https://github.com/i0ivi0i/OO-EPC-MCP#readme) | **纯数学与去水精算引擎**<br/>战报第 5 列法定无偏概率计算器 | `devig_oo_epc`, `poisson_dixon_coles`<br/>FastMCP 驱动；基于东京大学 Shota Goto (2026) 凸优化去水算法，0 外部 API 费用；Dixon-Coles 修正泊松依规暂停 |
+| **`evo-semantic`**<br>*(evoontology)* | [ruc-datalab/EvoOntology](https://github.com/ruc-datalab/EvoOntology) | [官方文档](https://github.com/ruc-datalab/EvoOntology#readme) | **专属只读数据视网膜（眼睛）**<br/>系统看数唯一合法入口，防止大模型裸读 | `browse_semantics`, `resolve_semantics`, `validate_semantics`, `evolution_status`<br/>5 批次核销法定 22 家做市商机位，Mapping 路径全量字段结构化提取与 Constraint 阻断对质，闭环 `TaskTrajectory` 自动进化 |
+| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>5.6MB 全息博弈图谱，支持三大战区调兵、疑难穿透、理论裁决与三重保鲜生命周期 |
+| **`scrapling`** | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | [官方文档](https://scrapling.ai/) | **官方原生隐身数据采集通道**<br/>阶段 1 数据进货机械臂，穿透 WAF 反爬 | `make_request`, `open_request_session`, `browser_fetch_once`<br/>Spider 主路径配合 MCP 诊断降级；支持 `impersonate="safari184_ios"` 伪装指纹与三路端点参数分流，温和无感抓取赛程与初终倍率 |
+
+### ⚙️ 核心数据装配与门禁引擎：ETLX
+
+| 组件项目 | 官方仓库地址 | 官方文档 | 工业定位与核心职责 |
 | :--- | :--- | :--- | :--- |
-| **`scrapling`** | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | 官方原生数据采集通道 | Spider `scripts/ingest_spider.py`（27 个分析采集端点主路径；官方 `ItemList.to_jsonl()` 导出）<br/>MCP 仅作单端点诊断降级；支持 `impersonate="safari184_ios"`、三路端点参数分流与 Markdown 原生直出 |
-| **`evo-semantic`** | [ruc-datalab/EvoOntology](https://github.com/ruc-datalab/EvoOntology) | 专属双层做市看数只读语义与自进化状态机 | `browse_semantics`, `resolve_semantics`, `validate_semantics`, `evolution_status`, `confirm_trajectory_sources`<br/>5 批次核销法定 22 家做市商机位，Mapping 路径全量字段结构化提取与 Constraint 阻断对质，闭环 `TaskTrajectory` 自动进化 |
-| **`sports-math`** | [宿主独立微服务](file:///C:/Users/home/.gemini/services/sports-math) | 纯数学算力引擎 | `devig_oo_epc`<br/>东京大学 Shota Goto (2026) 凸优化去水算法；Dixon-Coles 修正泊松暂停使用 |
-| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 知识图谱与错题反思中枢 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>5.6MB 全息博弈图谱，支持三大战区调兵、疑难穿透、理论裁决与三重保鲜生命周期 |
-| **`skill-up-observer`** | [alibaba/skill-up](https://github.com/alibaba/skill-up) | 技能评测与演化观测器 | `mark_skill_invocation`, `write_observation_case`<br/>阿里巴巴官方 Agent 技能观测与回归用例沉淀体系 |
-| **`bigballs-sports-data`** | [Big Balls Data MCP](https://mcp.bigballsdata.com/mcp) | 球员微观体能与真实伤停 | `get_matches`, `get_standings`, `find_players`<br/>覆盖五大联赛与美职足的真实伤停与双赛体能负荷断崖核查 |
+| **`ETLX`** | [realdatadriven/etlx](https://github.com/realdatadriven/etlx) | [ETLX Docs](https://realdatadriven.github.io/etlxdocs/) | **SQL-First 声明式数据工作流引擎**<br/>• 官方流水线文件：`data/pipeline.md`（可执行文档一体化）<br/>• 负责阶段 1 自动化装配唯一的 `data/{销售日}/{matchId}.db` SQLite 数据库<br/>• 严格执行 7 张 `STRICT` 表 DDL 构建、数据清洗及 `GATE_FINAL` 完整性质检硬门禁 |
+
+### 🔌 AI Agent 宿主 MCP 快速接入配置指南
+
+外部开发者使用 AI 运行本项目时，只需在对应客户端的 MCP 配置文件中挂载上述必备工具（以 `sports-math` 为例）：
+
+#### 1. Claude Desktop (`claude_desktop_config.json`) / Cursor (`.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "sports-math": {
+      "command": "uv",
+      "args": ["run", "--with", "mcp>=1.2.0", "path/to/OO-EPC-MCP/server.py"]
+    }
+  }
+}
+```
+
+#### 2. 爱马仕 (Hermes Agent `~/.hermes/config.yaml`)
+```yaml
+mcp_servers:
+  sports-math:
+    command: python
+    args:
+      - path/to/OO-EPC-MCP/server.py
+```
+
+### ⚡ AI Agent 3 分钟极速环境装机 (Agent Quickstart)
+
+外部 AI Agent 或开发者克隆本项目后，仅需 3 步即可完成推演生产线底座搭建：
+
+```bash
+# 1. 安装核心 Python MCP 与分析依赖
+pip install graphify "scrapling[mcp]" mcp
+
+# 2. 准备数学精算引擎 (OO-EPC-MCP)
+git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
+
+# 3. 安装 ETLX 引擎 (需 >= v1.156.2，支持 SQLite 方言 DDL)
+# 从 https://github.com/realdatadriven/etlx/releases 下载对应系统架构的二进制包，放入 PATH 环境变量
+```
+
+### 🌐 外部数据通道与合规防护边界 (Data Feeds & Compliance)
+
+| 数据通道 | 来源与用途 | 抓取协议与防封约束 | 严禁行为红线 |
+| :--- | :--- | :--- | :--- |
+| **球探网 (Titan007)** | 赛程 Feed (`bf_jc.txt`) + 单场 27 个分析采集端点（欧/亚/大小球流水与阵容伤停） | 必须依托 `Scrapling` 携带 `safari184_ios` 伪装指纹温和拉取；单 IP 单域名强制 1~3 秒随机延迟 | 严禁并发爆破抓取；严禁调用高开销的有头独立浏览器 |
+| **Polymarket** | 阶段 3 交付前核验挂单深度、点位赔率与市场成交状态 | 仅通过 Gamma API 或只读 HTTP 请求核实流动性 | 严禁将其视为传统做市商混入阶段 2 的 22 家博弈矩阵 |
 
 ### 🧠 Graphify 官方认知飞轮与三重保鲜生命周期 (The 3-Loop Freshness Engine)
 
@@ -194,41 +251,41 @@ flowchart TD
 
 ---
 
-## 🤖 多平台 AI Agent 原生适配
+## 🤖 多平台 AI Agent 原生适配矩阵
 
 本项目不绑定任何单一助手平台，任意具备文件读写与标准 MCP 调度能力的 AI 智能体均可原生接入：
 
-| 平台名称 | 交互通道 | 智能体调度与协作机制 | 推荐应用场景 |
+| 平台环境 | 交互通道 | 智能体调度与协作机制 | 推荐应用场景 |
 | :--- | :--- | :--- | :--- |
-| **反重力 (Google Antigravity)** | 工作区直接加载 | `invoke_subagent` 蜂群任务并发隔离、Graphify 图谱原生穿透 | 深度交互、多场分批并发推演、知识进化 |
-| **爱马仕 (Hermes Agent)** | 本地工作区原生交互 / CLI | `delegate_task` 并发调度、Cronjob 周期巡检、渠道 Webhook 交付 | 桌面常驻、无人值守自驱流水线、外部群聊推送 |
-| **Claude Code / Cursor** | 终端命令行 / IDE 工作区 | 终端沉浸式交互、代码审查、实时流式推理 | 终端极速诊断、策略规约调优 |
+| 🪐 **反重力 (Google Antigravity)** | 工作区直接加载 | `invoke_subagent` 蜂群任务并发隔离、Graphify 图谱原生穿透 | 深度交互、多场分批并发推演、知识进化 |
+| 🪽 **爱马仕 (Hermes Agent)** | 本地工作区原生交互 / CLI | `delegate_task` 并发调度、Cronjob 周期巡检、渠道 Webhook 交付 | 桌面常驻、无人值守自驱流水线、外部群聊推送 |
+| ⚡ **Claude Code / Cursor / Windsurf** | 终端命令行 / IDE 工作区 | 终端沉浸式交互、代码审查、实时流式推理 | 终端极速诊断、策略规约调优 |
 
 ---
 
 ## 🚀 生产作业运行模式与交互矩阵
 
-### 1. 自动巡航模式 (Cron Autopilot)
+### 1. 🕒 自动巡航模式 (Cron Autopilot)
 
 按系统预设的流水线生产时钟自动巡检触发：
 
-- **🌅 每天 11:10 (早盘赛程同步)**：极速拉取当日赛程，落盘 `meta.md` 并展示赛程索引列表（只同步，不盲目推演）。
-- **🎯 每天 17:00 / 21:00 (赛前两阶段推演)**：
-  - `17:00` 窗口：锁定开球时间 $\le$ 22:00 的早盘赛事；
-  - `21:00` 窗口：锁定开球时间 > 22:00 及次日凌晨的晚盘赛事；
+- 🌅 **每天 11:10 (早盘赛程极速同步)**：极速拉取当日赛程，落盘 `meta.md` 并展示赛程索引列表（只同步，不盲目推演）。
+- 🎯 **每天 17:00 / 21:00 (赛前两阶段深度推演)**：
+  - `17:00` 早盘窗口：锁定开球时间 $\le$ 22:00 的早盘赛事；
+  - `21:00` 晚盘窗口：锁定开球时间 > 22:00 及次日凌晨的晚盘赛事；
   - 无符合窗口场次则主动声明空仓，杜绝无意义消耗。
-- **📊 每天 10:30 (赛后复盘自愈)**：抓取真实赛果 ➔ 计算命中率 ➔ 偏差归因 ➔ 追加更新 `MEMORY.md` 战法库。
+- 📊 **每天 10:30 (赛后复盘自愈闭环)**：抓取真实赛果 ➔ 计算命中率 ➔ 偏差归因 ➔ 追加更新 `MEMORY.md` 战法库。
 
-### 2. 人工交互指令矩阵
+### 2. 💬 人工交互指令矩阵
 
 | 你对 Agent 说 | 调度室工位执行动作 | 交互门禁响应 |
 | :--- | :--- | :--- |
-| 「同步赛程」「今天有什么比赛」 | 调度工位 1 拉取最新赛程并落盘 `data/{销售日}/meta.md` | 展示列表后就地停下，等待指令 |
-| 「筛选比赛」「帮我筛一下」 | 主会话读取 `meta.md`，按开球时间/用户范围/编号过滤并生成工单；不做实力、近况、盘口判断 | **推送候选清单，等待主人确认** |
-| 「指定推演」「分析 002 和 005」 | 启动阶段 1 蜂群进货 ➔ 阶段 2 首席推演 ➔ 阶段 3 战报交付 | 严格执行三阶段硬死锁，全自动闭环 |
-| 「给推荐」「今天买什么」 | 全流程端到端自动化推进（同步 ➔ 进货 ➔ 推演 ➔ 交付） | 交付工整标准 7 列表格 |
-| 「昨天结果怎么样」「复盘」 | 调度工位 5 执行赛后复盘审计，更新统计指标与对账 | 输出复盘专报与精算师签名 |
-| 「今天不分析了」「今天休息」 | 写入当日跳过标记，暂停当日定时推送任务 | 响应确认，保持静默 |
+| 📋 「同步赛程」「今天有什么比赛」 | 调度工位 1 拉取最新赛程并落盘 `data/{销售日}/meta.md` | 展示列表后就地停下，等待指令 |
+| 🔍 「筛选比赛」「帮我筛一下」 | 主会话读取 `meta.md`，按开球时间/用户范围/编号过滤并生成工单；不做实力、近况、盘口判断 | **推送候选清单，等待主人确认** |
+| ⚡ 「指定推演」「分析 002 和 005」 | 启动阶段 1 蜂群进货 ➔ 阶段 2 首席推演 ➔ 阶段 3 战报交付 | 严格执行三阶段硬死锁，全自动闭环 |
+| 🏆 「给推荐」「今天买什么」 | 全流程端到端自动化推进（同步 ➔ 进货 ➔ 推演 ➔ 交付） | 交付工整标准 7 列表格 |
+| 📈 「昨天结果怎么样」「复盘」 | 调度工位 5 执行赛后复盘审计，更新统计指标与对账 | 输出复盘专报与精算师签名 |
+| ☕ 「今天不分析了」「今天休息」 | 写入当日跳过标记，暂停当日定时推送任务 | 响应确认，保持静默 |
 
 ---
 
@@ -262,12 +319,12 @@ flowchart TD
 
 ## 🛡️ 工业安全生产守则与红线规约
 
-1. **全语种零临时脚本铁律**：严禁在运行中编写或执行任何 `.py/.ps1/.js/.bat/.sh` 临时脚本，严禁在磁盘建立 `tmp_*` 暂存文件夹或倾倒 `.txt` 中转文件！
-2. **EvoOntology 官方 5 批次核销与 Trajectory 防伪**：依据官方 `tools.py` 源码 `maxItems: 5` 约束，查看做市赔率必须 100% 依托 EvoOntology 只读语义以 5 批次核销 22 家做市商，断言 `skipped ≡ []`；以 `transcript.jsonl` 工具轨迹为唯一防伪铁证；严禁大模型通篇裸读混淆 payload，绝对禁止推演看 `.md`；未开盘如实标记 `[官方未开盘]`。
-3. **真实伤停与物理体能前置**：推演胜负前必须查明双方球员微观伤停与双赛体能负荷断崖，未见物理数据前严禁主观盲猜。
-4. **标准 7 列表格交付规范**：交付格式绝对锁定为标准 7 列表格，第 7 列不可遗漏 Polymarket 真实链接或官方未开盘说明。
-5. **单一主分支与原子 Git 提交**：全系统严格基于 `main` 单一分支推进，严禁未经主人明确授权私自创建临时分支或私自执行破坏性 Git 动作。
-6. **全量 1:1 推演与契约卡 Poka-Yoke 强断言**：全量开售场次 100% 逐场推演并封存认知契约卡，强制满足 Count(进货) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ N，严禁借口“精选2~3场”偷工减料；精选仅指文末 2 串 1 组合建议。
+1. 🚫 **【全语种零临时脚本铁律】**：严禁在运行中编写或执行任何 `.py/.ps1/.js/.bat/.sh` 临时脚本，严禁在磁盘建立 `tmp_*` 暂存文件夹或倾倒 `.txt` 中转文件！
+2. 👁️ **【EvoOntology 5 批次核销与防伪断言】**：依据官方 `tools.py` 源码 `maxItems: 5` 约束，查看做市赔率必须 100% 依托 EvoOntology 只读语义以 5 批次核销 22 家做市商，断言 `skipped ≡ []`；以 `transcript.jsonl` 工具轨迹为唯一防伪铁证；严禁大模型通篇裸读混淆 payload，绝对禁止推演看 `.md`；未开盘如实标记 `[官方未开盘]`。
+3. 🩺 **【真实伤停与物理体能前置】**：推演胜负前必须查明双方球员微观伤停与双赛体能负荷断崖，未见物理数据前严禁主观盲猜。
+4. 📊 **【标准 7 列表格终审交付规范】**：交付格式绝对锁定为标准 7 列表格，第 7 列不可遗漏 Polymarket 真实链接或官方未开盘说明。
+5. 🔒 **【单一主分支与原子 Git 提交】**：全系统严格基于 `main` 单一分支推进，严禁未经主人明确授权私自创建临时分支或私自执行破坏性 Git 动作。
+6. 🎯 **【全量 1:1 推演与契约卡 Poka-Yoke 强断言】**：全量开售场次 100% 逐场推演并封存认知契约卡，强制满足 Count(进货) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ N，严禁借口“精选2~3场”偷工减料；精选仅指文末 2 串 1 组合建议。
 
 ---
 
