@@ -299,5 +299,5 @@ Windows PowerShell 默认控制台编码通常为 CP936 (GBK)，在输出包含 
 ---
 
 <div align="center">
-  <sub>Graphify Official Integration Guide · Pansuan Engine · 知识图谱赋能做市博弈推演</sub>
+  <sub>Graphify Official Integration Guide · Supodds · 知识图谱赋能做市博弈推演</sub>
 </div>

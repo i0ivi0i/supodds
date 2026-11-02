@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ev_v0_seven_tables",
+    "query": "SELECT type, name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name;",
+    "result": "7 tables, 0 views: 亚盘, 亚盘变盘, 大小球, 大小球变盘, 欧指, 欧指变盘, 球队基本情况.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite schema inspection through the stable current-match hardlink"
+  },
+  {
+    "id": "ev_v0_row_counts",
+    "query": "SELECT COUNT(*) FROM each of the seven final tables;",
+    "result": "球队基本情况=56, 欧指=21, 欧指变盘=345, 亚盘=22, 亚盘变盘=162, 大小球=24, 大小球变盘=116.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite row-count inspection"
+  },
+  {
+    "id": "ev_v0_team_info_shape",
+    "query": "PRAGMA table_info('球队基本情况'); SELECT 数据类型, COUNT(*) FROM 球队基本情况 GROUP BY 数据类型;",
+    "result": "14 columns: 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因. Rows: 比赛信息=1, 阵容=40, 伤停=15; total=56.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite column and type inspection"
+  },
+  {
+    "id": "ev_v0_euro_sample",
+    "query": "SELECT 机构编号,机构,初盘主胜,初盘平局,初盘客胜,最新主胜,最新平局,最新客胜 FROM 欧指 WHERE 机构编号 IN (80,545,281,177,432) ORDER BY 机构编号;",
+    "result": "澳彩 80: 1.23/5.15/8.90 -> 1.27/5.00/8.20; 平博 177: 1.29/5.43/9.15 -> 1.32/5.53/10.22; Bet365 281: 1.30/4.75/10.00 -> 1.30/5.00/11.00; 香港马会 432: 1.23/4.95/8.25 -> 1.23/4.90/8.50; 皇冠 545: 1.34/5.20/8.90 -> 1.35/5.10/8.50.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite value inspection"
+  },
+  {
+    "id": "ev_v0_ah_ou_sample",
+    "query": "SELECT 机构编号,机构,初盘主水,初盘盘口,初盘客水,最新主水,最新盘口,最新客水 FROM 亚盘 ORDER BY 机构编号,初盘盘口 LIMIT 6; SELECT 机构编号,机构,初盘大球,初盘盘口,初盘小球,最新大球,最新盘口,最新小球 FROM 大小球 ORDER BY 机构编号,初盘盘口 LIMIT 6;",
+    "result": "亚盘 澳彩 1: 0.74/1.25/1.10 -> 0.82/1.25/1.02; 澳彩 1: 0.99/1.50/0.85 -> 1.04/1.50/0.80; 皇冠 3: 0.48/1.00/1.69 -> 0.52/1.00/1.58. 大小球 澳彩 1: 0.70/2.50/1.10 -> 0.70/2.50/1.10; 澳彩 1: 0.92/2.75/0.88 -> 0.92/2.75/0.88; 皇冠 3: 0.73/2.50/1.16 -> 0.78/2.50/1.11.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite value inspection"
+  },
+  {
+    "id": "ev_v0_movement_bounds",
+    "query": "SELECT MIN(变盘时间), MAX(变盘时间), COUNT(*) FROM each movement table;",
+    "result": "欧指变盘: 2026-10-20 15:37 to 2026-10-25 14:00, 345 rows; 亚盘变盘: 2026-10-21 18:13 to 2026-10-25 14:00, 162 rows; 大小球变盘: 2026-10-21 18:13 to 2026-10-25 14:00, 116 rows.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite timestamp-range inspection"
+  },
+  {
+    "id": "ev_v0_integrity",
+    "query": "PRAGMA integrity_check; SELECT COUNT(*) FROM 球队基本情况;",
+    "result": "integrity_check=ok; 球队基本情况=56 rows.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite integrity inspection"
+  },
+  {
+    "id": "ev_v1_ah_multiline_vs_mainline",
+    "query": "SELECT 机构, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 机构编号=47 AND 状态='即' ORDER BY 变盘时间 DESC LIMIT 1;",
+    "result": "Confirmed main line is -0/0.5 with Pinnacle at 0.88/1.06 water, whereas 亚盘 has auxiliary -0.5 line at 1.43 water.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "read-only SQLite value inspection in 3013747.db"
+  },
+  {
+    "id": "ev_v1_cross_market_cids",
+    "query": "SELECT 机构编号, 机构 FROM 欧指 WHERE 机构编号 IN (177, 474) UNION ALL SELECT 机构编号, 机构 FROM 亚盘 WHERE 机构编号 IN (47);",
+    "result": "欧指 has (177, '平博') and (474, '利记'); 亚盘 has (47, '平博').",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "read-only SQLite value inspection in 3013747.db"
+  },
+  {
+    "id": "ev_v1_euro_movement_dual_source",
+    "query": "SELECT DISTINCT 来源端点 FROM 欧指变盘;",
+    "result": "Distinct endpoints: 1x2d.js and eu_{cid}.html. Column names confirmed.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "read-only SQLite value inspection in 3013747.db"
+  },
+  {
+    "id": "ev_v2_time_window_split_2993850",
+    "query": "SELECT 变盘时间, 主胜赔率, 客胜赔率 FROM 欧指变盘 WHERE 机构='平博' AND (变盘时间 < '2026-10-30' OR 变盘时间 >= '2026-11-01 12:00') ORDER BY 变盘时间;",
+    "result": "早盘(10-26至10-29)主胜从1.74飙升至2.44; 临盘6h(11-01 12:14至开赛)主胜逆市从2.44回落至2.23,客胜从3.14暴拉至3.66.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite value inspection in 2993850.db"
+  },
+  {
+    "id": "ev_v2_commercial_vs_sharp_2993850",
+    "query": "SELECT 机构, 变盘时间, 客胜赔率 FROM 欧指变盘 WHERE 机构 IN ('中国体彩', '平博') AND 变盘时间 >= '2026-11-01 10:00' ORDER BY 变盘时间;",
+    "result": "体彩客胜由3.10猛降至2.66/2.73(顺应散户诱客); 平博客胜由3.14大幅顶高至3.66(反向弃守客胜). 形成0.52点极大背离.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite paired inspection in 2993850.db"
+  },
+  {
+    "id": "ev_v2_handicap_water_grounding_2993850",
+    "query": "SELECT 机构, 变盘时间, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 变盘时间 >= '2026-11-01 14:00' AND 机构 IN ('平博', '皇冠', 'Bet365', '澳彩') ORDER BY 变盘时间 DESC LIMIT 5;",
+    "result": "临盘主水全线压制在0.88-0.94低水中水区间(Bet365 0.88, 澳彩 0.90, 平博 0.91-0.95), 客水0.95-1.02高水满水. 证明主队绝非满水弃守.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite value inspection in 2993850.db"
+  }
+]

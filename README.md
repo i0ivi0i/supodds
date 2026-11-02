@@ -1,7 +1,7 @@
 <div align="center">
 
-# ⚡ Pansuan Engine (盘算引擎)
-### 现代工业 4.0 足彩倍率分析推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
+# ⚡ Supodds
+### 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
 
 [![Architecture](https://img.shields.io/badge/Architecture-Jobs_Conductor_NOC-0A84FF?style=for-the-badge&logo=diagram-next&logoColor=white)](AGENTS.md)
 [![Zero-Script](https://img.shields.io/badge/Zero--Script-100%25_Spider_Native-34C759?style=for-the-badge&logo=shield&logoColor=white)](AGENTS.md#第四工段流水线品控防错与工业安全断路器)
@@ -13,7 +13,7 @@
 [![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_5.6MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Pansuan Engine - 现代工业 4.0 足彩倍率分析推演智能工厂">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Supodds - 现代工业 4.0 足球倍率精算与博弈推演智能工厂">
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 
 ## 🏭 工厂愿景与第一性原理
 
-**Pansuan Engine** 深刻融入马克思唯物主义关于“**高度专业化分工、科学流水线生产节拍器、神经中枢与执行车间相统一**”的现代工业 4.0 智慧：
+**Supodds** 深刻融入马克思唯物主义关于“**高度专业化分工、科学流水线生产节拍器、神经中枢与执行车间相统一**”的现代工业 4.0 智慧：
 
 - **拒绝黑盒玄学，回归做市本源**：从胜平负、让球与大小球的初盘和变动，逆向解构庄家如何诱买、阻热及控制风险；欧亚背离优先审让球防守底线，逆向线路移动（RLM）主动追查尖锐资金痕迹。
 - **乔布斯式乐团指挥家架构（Conductor Mindset）**：`AGENTS.md` 纯化为手持指挥棒的中央调度总控台，掌控全场节拍与质量防错（Poka-Yoke），绝不亲自手持乐器演奏；微调无损迁移具体采掘与排版细则至四大车间，原位留驻权威指挥令牌与零件托盘标准契约指针。
@@ -329,5 +329,5 @@ flowchart TD
 ---
 
 <div align="center">
-  <sub>Pansuan Engine · 工业级足球倍率分析推演智能工厂 · 遵循极简、求真、严谨之精算之道</sub>
+  <sub>Supodds · 工业级足球倍率分析推演智能工厂 · 遵循极简、求真、严谨之精算之道</sub>
 </div>
