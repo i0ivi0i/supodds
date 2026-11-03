@@ -116,7 +116,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 3：推演
 
-**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology `ontology_v3` 的 17 条感知硬约束与跨市场感知机位（重点对质 `con_seven_tables_zero_limit` 全七表零截断、`con_sporttery_pinnacle_crosscheck` 识别体彩 1129 逆平博 177 顺水诱盘、`con_ah_open_to_close_full_chain` 还原亚盘初盘骨架至临盘升降档全链、`con_three_market_mandatory_join` 三盘共振联审与 `Draw_Space_Tension_Sensor` 平局死刑三条件），再按固定 10 步推演；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
+**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology `ontology_v3` 的 17 条感知硬约束与跨市场感知机位（重点对质 `con_seven_tables_zero_limit` 全七表零截断、`con_sporttery_pinnacle_crosscheck` 识别体彩 1129 逆平博 177 顺水诱盘、`con_ah_open_to_close_full_chain` 还原亚盘初盘骨架至临盘升降档全链、`con_three_market_mandatory_join` 三盘共振联审与 `Draw_Space_Tension_Sensor` 平局空间张力动态审计协议），再按固定 10 步推演；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
 
 **过门条件**：10 步齐全，三端证据都写清，三大核心感知约束与四大机位显式对质无矛盾，三个固定触点已按 `01` 的 `3.0.2` 查询。
 

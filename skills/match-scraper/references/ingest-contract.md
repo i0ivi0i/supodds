@@ -54,7 +54,7 @@ Euro CIDs belong to the 21 Euro slots. Asian and over/under CIDs are the 7 histo
 | 10Bet | 16 | — |
 | 中国体彩 | 1129 | — |
 
-**Ontology Single Source of Truth**: Bookmaker entity aliases, names, and 5-batch semantic reconciliation mappings are owned exclusively by `.evoontology/versions/ontology_v1/terms.json` (`term_bookmaker`). The ingest contract only binds physical CID presence (4 core anchors + 18 of 21 floor); downstream semantic reconciliation is governed strictly by ontology terms.
+**Ontology Single Source of Truth**: Bookmaker entity aliases, names, and 5-batch semantic reconciliation mappings are owned exclusively by `.evoontology/versions/ontology_v3/terms.json` (`term_bookmaker`). The ingest contract only binds physical CID presence (4 core anchors + 18 of 21 floor); downstream semantic reconciliation is governed strictly by ontology terms.
 
 Missing bookmakers are a capture omission. The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
 
