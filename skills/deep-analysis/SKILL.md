@@ -104,19 +104,19 @@ metadata: { "emoji": "📊" }
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 调用 `resolve_ontology_task`（完成概念接地与 22 家法定做市商核销）与 `execute_ontology_query` 100% 查齐本场七表（含 `欧指变盘`、`亚盘变盘`、`大小球变盘` 及 `球队基本情况` 的 `比赛信息`/`阵容`/`伤停` 三类子行），并核对比赛身份、时序与约束。**必须另跑一条覆盖计数**：`SELECT COUNT(*) AS n, group_concat(机构编号) FROM 欧指`；`n=21` 才是 FULL，`18–20` 是 PARTIAL，`<18` 是 BLOCKED。不得用“`coverage_status` 完整”代替这条计数。
+**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 调用 `resolve_ontology_task`（完成概念接地、跨市场感知机位接地与 22 家法定做市商核销）与 `execute_ontology_query` 100% 零截断查齐本场七表（执行本体 `evidence` 提供的 `ev_sql_01_fundamentals` ~ `ev_sql_07_ou_moves`，全量覆盖 `球队基本情况`、`欧指`、`亚盘`、`大小球`、`欧指变盘`、`亚盘变盘`、`大小球变盘`，严禁任何平铺 `LIMIT` 截断），并核对比赛身份、欧指实到机构覆盖数（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
 
-**过门条件**：Evo Task 已建立，概念与映射全部接地落入 `semantic_calls`（见 `01 §1.2`），七表（含三张 `*变盘` 表与 `阵容`+`伤停` 子行）全部在 `query_events` 中有真实查询回执，`coverage_status` 完整，**欧指覆盖计数已完成并落盘在回执**，时间轴成立。FULL/PARTIAL 可继续；BLOCKED 停线。
+**过门条件**：Evo Task 已建立，概念、跨市场感知机位与映射全部接地落入 `semantic_calls`（见 `01 §1.2`），七表（含三张静态主表、三张 `*变盘` 表与 `比赛信息`/`阵容`/`伤停` 子行）全部在 `events` 中有真实零截断查询回执（`len(events) >= 7` 且 `truncated == false`），`coverage_status` 完整，**欧指覆盖计数已完成并落盘在回执**，时间轴成立。FULL/PARTIAL 可继续；BLOCKED 停线。
 
-**失败动作**：七表不可见、漏解本体概念/映射、**漏查三张 `*变盘` 表或 `阵容` 子行**、`coverage_status` 核销缺口、**欧指覆盖 BLOCKED**、Task 轨迹缺失、读侧身份不一致或时序断裂 → 停线，退回 `match-scraper`/`post-review`；Graphify/论文不可用只降级并记录。
+**失败动作**：七表不可见、漏解本体概念/映射、**漏查《亚盘》《大小球》主表或三张 `*变盘` 表或 `阵容` 子行、出现平铺 `LIMIT` 截断**、`coverage_status` 核销缺口、**欧指覆盖 BLOCKED**、Task 轨迹缺失、读侧身份不一致或时序断裂 → 停线，退回 `match-scraper`/`post-review`；Graphify/论文不可用只降级并记录。
 
-**产出**：Evo Task 轨迹（含全批次 `semantic_calls` 与七表全覆盖 `query_events`）、七表核验结果、`coverage_status` 与 `data_ref.coverage`、**欧指覆盖（FULL/PARTIAL + 实到/21 + 缺项）**、时间轴与知识触点记录。
+**产出**：Evo Task 轨迹（含全批次 `semantic_calls` 与七表零截断 `events`）、七表核验结果、`coverage_status` 与 `data_ref.coverage`、**欧指覆盖（FULL/PARTIAL + 实到/21 + 缺项）**、时间轴与知识触点记录。
 
 **进入门**：先读 `references/01-看数与物理基准.md`；未读即停线。回执 `REF01_LOADED`；读完回本工位。
 
 ## 工位 3：推演
 
-**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology 13 条感知硬约束（重点对质 `constraint_movement_time_window_split` 区分临盘 6h 尖锐回流、`constraint_commercial_vs_sharp_anchor` 识别体彩出货诱客、`constraint_handicap_water_grounding` 严格核实亚盘真实数值），再按固定 10 步推演；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
+**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology `ontology_v3` 的 17 条感知硬约束与跨市场感知机位（重点对质 `con_seven_tables_zero_limit` 全七表零截断、`con_sporttery_pinnacle_crosscheck` 识别体彩 1129 逆平博 177 顺水诱盘、`con_ah_open_to_close_full_chain` 还原亚盘初盘骨架至临盘升降档全链、`con_three_market_mandatory_join` 三盘共振联审与 `Draw_Space_Tension_Sensor` 平局死刑三条件），再按固定 10 步推演；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
 
 **过门条件**：10 步齐全，三端证据都写清，三大核心感知约束与四大机位显式对质无矛盾，三个固定触点已按 `01` 的 `3.0.2` 查询。
 

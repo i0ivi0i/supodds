@@ -1,0 +1,106 @@
+[
+  {
+    "table": "球队基本情况",
+    "database_source": "football_seven_table_sqlite",
+    "evidence": [
+      "ev_sql_01_fundamentals"
+    ],
+    "aggregation_semantics": "按数据类型（比赛信息->伤停->阵容）、队伍与球衣号码升序全量提取，严禁截断",
+    "semantic_filter": "数据类型 IN ('比赛信息', '伤停', '阵容')；对应标准查询 ev_sql_01_fundamentals",
+    "id": "map_fundamentals",
+    "grain": "match/record_type/player",
+    "column": "比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因",
+    "validation": "Verified 58 rows on 2993846.db with truncated=false",
+    "term_id": "term_injury_priced_in"
+  },
+  {
+    "term_id": "term_oo_epc",
+    "semantic_filter": "全量机构零截断读取；平博机构编号=177，中国体彩机构编号=1129；对应标准查询 ev_sql_02_1x2_summary",
+    "evidence": [
+      "ev_sql_02_1x2_summary",
+      "ev_cid_dict"
+    ],
+    "validation": "Verified 21 rows on 2993846.db with truncated=false",
+    "database_source": "football_seven_table_sqlite",
+    "aggregation_semantics": "按机构编号升序全量提取21家欧指初盘与最新盘胜平负及返还率，供 devig_oo_epc 计算去水点概率",
+    "grain": "match/bookmaker",
+    "table": "欧指",
+    "column": "比赛ID, 机构编号, 机构, 初盘主胜, 初盘平局, 初盘客胜, 初盘返还率(%), 最新主胜, 最新平局, 最新客胜, 最新返还率(%), 来源端点",
+    "id": "map_1x2_summary"
+  },
+  {
+    "evidence": [
+      "ev_sql_03_ah_summary",
+      "ev_cid_dict"
+    ],
+    "term_id": "term_ah_skeleton_shift",
+    "column": "比赛ID, 机构编号, 机构, 初盘主水, 初盘盘口, 初盘客水, 最新主水, 最新盘口, 最新客水, 更新时间",
+    "validation": "Verified 22 rows on 2993846.db with truncated=false",
+    "database_source": "football_seven_table_sqlite",
+    "table": "亚盘",
+    "semantic_filter": "亚盘机构编号：澳彩=1, 皇冠=3, Bet365=8, 易胜博=12, 188Bet=42, 平博=47, 香港马会=48；对应标准查询 ev_sql_03_ah_summary",
+    "id": "map_ah_summary",
+    "grain": "match/bookmaker/handicap_line",
+    "aggregation_semantics": "按机构编号与初盘盘口升序全量提取亚盘多盘口快照，并与亚盘变盘交叉锚定唯一主盘"
+  },
+  {
+    "evidence": [
+      "ev_sql_04_ou_summary",
+      "ev_cid_dict"
+    ],
+    "validation": "Verified 23 rows on 2993846.db with truncated=false",
+    "column": "比赛ID, 机构编号, 机构, 初盘大球, 初盘盘口, 初盘小球, 最新大球, 最新盘口, 最新小球, 更新时间",
+    "grain": "match/bookmaker/goal_line",
+    "database_source": "football_seven_table_sqlite",
+    "id": "map_ou_summary",
+    "semantic_filter": "大小球机构编号：澳彩=1, 皇冠=3, Bet365=8, 易胜博=12, 188Bet=42, 平博=47, 香港马会=48；对应标准查询 ev_sql_04_ou_summary",
+    "term_id": "term_ou_ah_resonance",
+    "aggregation_semantics": "按机构编号与初盘盘口升序全量提取大小球多盘口快照，并与大小球变盘交叉锚定唯一主盘",
+    "table": "大小球"
+  },
+  {
+    "column": "比赛ID, 机构编号, 机构, 变盘时间, 主胜赔率, 平局赔率, 客胜赔率, 凯利主胜, 凯利平局, 凯利客胜, 来源端点",
+    "aggregation_semantics": "按机构编号与变盘时间升序提取7大核心标杆初盘至临盘完整变盘序列，确保 truncated=false 零截断",
+    "grain": "match/bookmaker/timestamp",
+    "evidence": [
+      "ev_sql_05_1x2_moves",
+      "ev_cid_dict"
+    ],
+    "table": "欧指变盘",
+    "term_id": "term_sporttery_divergence",
+    "semantic_filter": "WHERE 来源端点 = '1x2d.js' AND 机构编号 IN (80, 82, 115, 177, 432, 545, 1129) ORDER BY 机构编号 ASC, 变盘时间 ASC；对应标准查询 ev_sql_05_1x2_moves",
+    "database_source": "football_seven_table_sqlite",
+    "validation": "Verified 75 rows on 2993846.db with truncated=false",
+    "id": "map_1x2_moves"
+  },
+  {
+    "id": "map_ah_moves",
+    "term_id": "term_headfake_surge",
+    "semantic_filter": "状态 != '滚'，通过 ROW_NUMBER/LAG/LEAD/MAX/MIN 保留全部7家机构（1,3,8,12,42,47,48）初盘、变盘拐点、水位极值与临盘；对应标准查询 ev_sql_06_ah_moves",
+    "grain": "match/bookmaker/timestamp",
+    "column": "比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水",
+    "evidence": [
+      "ev_sql_06_ah_moves",
+      "ev_cid_dict"
+    ],
+    "table": "亚盘变盘",
+    "database_source": "football_seven_table_sqlite",
+    "aggregation_semantics": "使用窗口函数按机构编号分区提取赛前（状态!='滚'）初盘、每次盘口升降跃迁拐点、水位极值点与临盘收盘序列，确保7家机构100%覆盖且 truncated=false",
+    "validation": "Verified 64 rows covering all 7 bookmakers on 2993846.db with truncated=false"
+  },
+  {
+    "id": "map_ou_moves",
+    "table": "大小球变盘",
+    "column": "比赛ID, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球",
+    "semantic_filter": "状态 != '滚'，通过 ROW_NUMBER/LAG/LEAD/MAX/MIN 保留全部7家机构（1,3,8,12,42,47,48）初盘、变盘拐点、水位极值与临盘；对应标准查询 ev_sql_07_ou_moves",
+    "validation": "Verified 74 rows covering all 7 bookmakers on 2993846.db with truncated=false",
+    "grain": "match/bookmaker/timestamp",
+    "evidence": [
+      "ev_sql_07_ou_moves",
+      "ev_cid_dict"
+    ],
+    "database_source": "football_seven_table_sqlite",
+    "term_id": "term_ou_cap_squeeze",
+    "aggregation_semantics": "使用窗口函数按机构编号分区提取赛前（状态!='滚'）初盘、每次大小球盘口升降跃迁拐点、大球水位极值点与临盘收盘序列，确保7家机构100%覆盖且 truncated=false"
+  }
+]
