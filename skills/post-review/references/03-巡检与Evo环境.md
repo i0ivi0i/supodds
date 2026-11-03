@@ -116,9 +116,12 @@ RETURN_TO: 执行步骤 8.5
 当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。
 
 ### 2. 进化门禁唤醒检测（Evolution Due Check）
-复盘流程末尾必须调用 `mcp__evo-semantic__evolution_status(workspace=".evoontology")`：
+复盘流程末尾必须调用 `mcp__evoontology__evolution_status(workspace=".evoontology")`：
 - 若返回 `evolution_due: false`：在复盘报告末尾记录当前累积进度（例如：`新轨迹: 7/30 场，未达进化门禁`）；
-- 若返回 `evolution_due: true`：立即在战报中置顶提示主人「🧬 **EvoOntology 累积已达进化门禁（新轨迹≥30场或周期≥7天），建议开启自进化复盘轮次！**」。
+- 若返回 `evolution_due: true`：立即在战报中置顶提示主人「🧬 **EvoOntology 累积已达进化门禁（新轨迹≥30场或周期≥7天），建议开启自进化复盘轮次！**」，并按照官方 `EvolutionSession` 状态机执行：
+  1. 冻结最近 30 场任务轨迹，按时间序切分为 **Evolution Pool（前 70%，用于诊断归因与设计候选 Candidate）** 与 **Validation Reserve（后 30%，保留用于成对盲测，严禁设计阶段窥探）**；
+  2. 候选版本参评时保持 `active.json` 不变，由独立 LLM Judge 进行匿名 A/B 盲测；
+  3. 严格执行官方采纳硬门禁：**$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**（零硬伤且胜出次数严格占优），通过后调用 `accept_evolution` 晋升发布并推进 Checkpoint；未通过则执行 `Reject` 保留原版本。
 
 ### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
 1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `MEMORY.md` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
