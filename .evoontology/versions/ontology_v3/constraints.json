@@ -374,5 +374,29 @@
       "ev_sql_06_ah_moves",
       "ev_sql_07_ou_moves"
     ]
+  },
+  {
+    "id": "constraint_anti_injury_falsification",
+    "target": "term_injury",
+    "scope": "All pre-match deduction where lineup or injury differs from market line direction.",
+    "trigger_keywords": [
+      "伤停",
+      "核心缺阵",
+      "进攻瘫痪",
+      "反向搏冷",
+      "弃守",
+      "设防",
+      "折返",
+      "injury impact"
+    ],
+    "description": "公开伤停是全网已知的滞后信息，做市商通常已在盘口中完全消化。当公开伤停题材与做市商盘赔设防出现冲突时，推演必须以临盘窗口的盘口折返与设防为最高准则。推演结论若完全排除市场名义优势方（反向搏冷推平/负），必须出具至少两项来自做市商盘赔维度的真实弃守物理证据（如平博逆市升水、主流卸载让球门槛、欧亚脱节出货），严禁将公开伤停作为否定盘口防守的单一主因。",
+    "severity": "block",
+    "confidence": "high",
+    "constraint_type": "business_rule",
+    "evidence": [
+      "ev_sql_01_fundamentals",
+      "ev_sql_06_ah_moves",
+      "ev_sql_08_late_movement_rebound"
+    ]
   }
 ]

@@ -199,7 +199,8 @@
     "definition": "Injury or absence records with team, player, and medical reason when present, evaluated against opening and live handicap pricing.",
     "evidence": [
       "ev_v0_team_info_shape",
-      "ev_sql_01_fundamentals"
+      "ev_sql_01_fundamentals",
+      "ev_sql_08_late_movement_rebound"
     ],
     "scope": "球队基本情况 rows with 数据类型='伤停'",
     "id": "term_injury",
@@ -215,7 +216,8 @@
   {
     "id": "term_time_window_dynamics",
     "evidence": [
-      "ev_v2_time_window_split_2993850"
+      "ev_v2_time_window_split_2993850",
+      "ev_sql_08_late_movement_rebound"
     ],
     "aliases": [
       "时序窗口动能",

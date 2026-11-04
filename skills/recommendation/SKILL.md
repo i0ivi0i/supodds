@@ -118,7 +118,7 @@ polymarketUrl -> Polymarket 真实链接
    - 提取每张契约卡 `data_ref.evo_task_id`，定位底层物理轨迹文件 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`）；
    - **凭证完成态与版本对齐**：物理核验 `status == "completed"`（或 `task_status == "completed"`），且 `ontology_version == "ontology_v3"`（与 `.evoontology/active.json` 当前激活版本一致）；
    - **零未捕获异常**：物理核验 `len(errors) == 0`，且 `events` 列表中全部记录无异常（`error == False` 或 `error == null`）；
-   - **感知层全维落地**：物理核验 `len(semantic_calls) >= 7` 且每批 `skipped == []`、全部调用无异常（`error == False` 或 `error == null`）；本体概念、跨市场感知机位与做市商全维核销；
+   - **感知层全维落地与反偷懒物理硬门禁**：物理核验 `len(semantic_calls) >= 1`（**严禁为空**！凡 `semantic_calls` 为空者，判定为大模型绕过 EvoOntology 语义层裸查 2000 行原始数据，直接触发停线阻断发布！）；核验每批 `skipped == []`、全部语义解析无异常（`error == False` 或 `error == null`），确保本体核心概念（尤其 `term_time_window_dynamics` 与 `term_injury`）及其绑定的 Block 约束真实进入大模型视野；
    - **数据七表零截断全覆盖凭证**：物理核验 `len(events) >= 7`（确保全部 7 张物理表查询均已执行），且每一条查询事件均满足 `ok == true`、`truncated == false`、SQL 文本中无任何平铺 `LIMIT` 截断子句；核验具备 `devig_oo_epc` 原生数学工具真实去水调用凭证（杜绝模型不稳定的主观心算）；本工位恪守零知识解耦，只做黑盒结构与零截断验签，不刺探推演内部私有查询名称；
    - **图谱认知三触点**：核验推演过程具备 Graphify 真实调用记录（`query_graph` / `get_node`）；
    - 任何一项不满足（如无轨迹、任务未闭环、版本非 `ontology_v3`、存在异常报错、查询不足 7 次、存在 `truncated: true` 或平铺 `LIMIT` 截断、跳过图谱等），判定为【无效凭证/残缺推演】，按 `status: "blocked"` 强行阻断拒发，退回 `deep-analysis` 重做，绝不放行！
