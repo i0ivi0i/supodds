@@ -230,6 +230,10 @@
 - **Scrapling 100% 极速全包铁律（BrowserOS 退居纯备用辅助）**：单场黄金模板全部 5 大模块（`analysis/{id}cn.htm` 伤停与技统、`analysis/odds/{id}.htm` 皇冠波胆、`getAnalyData` 体彩全玩法、`1x2d.js` 百家欧指、`changeDetail` 亚盘大小球）均由工位 1 **`skills/match-scraper`（内嵌 Scrapling 0.5 官方武器库）↔ `MCP scrapling` (官方 Session 长连接) 1~3 秒流式并发全取**（基于 `https://github.com/D4Vinci/Scrapling`）。由于 `BrowserOS neo` 启动与渲染太慢，仅作为极端封锁时的备用辅助兜底，常规流程严禁启动！
 - **与庄共舞第一性原理（反散户战意线性偏见）**：散户赌“谁更想赢/谁无战意”，庄家收割“谁信谁想赢”。系统必须破译庄家借战意预期设立的非对称做市陷阱，永远站在庄家防守与少赔多赚视角推演！
 
+**2026-11-04 更新**：
+- **拔除死尺子与去泡沫均值回归（Hegarty & Whelan 2023）**：豪门客场初盘常因散户崇拜深开（Retail Shading），临盘退盘升水必须区分是挤压散户泡沫的均衡回归（De-bubbling）还是机构崩盘弃守（Liquidation）。严禁看见退盘升水就一律定性为弃守而反买下盘！
+- **去水胜率第一主权（Probability Dominance）**：凡平博 OO-EPC 去水真实胜率依然排全场第一（$\ge 38\% \sim 40\%$）且亚盘依然占据让球或平手门槛，严禁系统机械剥夺强队合法胜出候选资格；周二005（拜仁客胜）以此彻底修复。
+
 **2026-10-03 系统演化三阶总战略（主人亲授立宪）**：
 - **工程方法论（必须全程使用 Compound Engineering）**：**本系统必须全流程深度贯彻 Compound Engineering (CE) 体系！** 业务发展以 `ce-strategy` 为纲，方案设计前走 `ce-brainstorm` / `ce-plan`，任务验证后必须用 `ce-compound` 沉淀经验至 `docs/solutions/`，对主人的汇报自动调用 `ce-noslop` 清洗套话，形成终身自复利的工程知识进化飞轮。
 - **核心铁律（严格禁止使用代码）**：**我们这个系统是严格禁止使用任何代码的！除非是用来抓取数据或者某些特殊算法，才允许使用代码。** 一切分析推演、博弈判断与复盘，100% 依托 AI 大模型的主观意图、大局观与深度逻辑判断，严禁用代码做死板门禁逃避深度思考！
