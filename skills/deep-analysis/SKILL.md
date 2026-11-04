@@ -38,9 +38,9 @@ metadata: { "emoji": "📊" }
 | 进入 | 必读 | 回执 | 回到 |
 |---|---|---|---|
 | 工位 2：看数 | `references/01-看数与物理基准.md` | `REF01_LOADED` | 工位 2 |
-| 第 1~3 步（若工位 2 未读） | `references/01-看数与物理基准.md` | `REF01_LOADED` | `3.0` 索引第 1~3 步 |
+| 第 1~3 步 | `references/02-三盘定价.md` | `REF02_LOADED` | `3.0` 索引第 1~3 步 |
 | 第 1~6 步（写盘前） | `references/03-裁决与交接.md` 的 W1–W7 | `REF03_LOADED` | `3.0` 索引第 1~6 步 |
-| 第 4~6 步 | `references/02-三盘定价.md` | `REF02_LOADED` | `3.0` 索引第 4~6 步 |
+| 第 4~6 步 | `references/01-看数与物理基准.md` | `REF01_LOADED` | `3.0` 索引第 4~6 步 |
 | 第 7~10 步 | `references/03-裁决与交接.md` | `REF03_LOADED` | `3.0` 索引第 7~10 步 |
 | 工位 5：交接 | 若 `REF03_LOADED` 不在日志，补读 `03` | `REF03_LOADED` | 工位 5 |
 
@@ -116,7 +116,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 3：推演
 
-**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology `ontology_v3` 的 17 条感知硬约束与跨市场感知机位（重点对质 `con_seven_tables_zero_limit` 全七表零截断、`con_sporttery_pinnacle_crosscheck` 识别体彩 1129 逆平博 177 顺水诱盘、`con_ah_open_to_close_full_chain` 还原亚盘初盘骨架至临盘升降档全链、`con_three_market_mandatory_join` 三盘共振联审与 `Draw_Space_Tension_Sensor` 平局空间张力动态审计协议），再按固定 10 步推演；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
+**做什么**：先用 `method_notes` 做方法校准，前置扫描 EvoOntology `ontology_v3` 的 17 条感知硬约束与跨市场感知机位（重点对质 `con_seven_tables_zero_limit` 全七表零截断、`con_sporttery_pinnacle_crosscheck` 识别体彩 1129 逆平博 177 顺水诱盘、`con_ah_open_to_close_full_chain` 还原亚盘初盘骨架至临盘升降档全链、`con_three_market_mandatory_join` 三盘共振联审与 `Draw_Space_Tension_Sensor` 平局空间张力动态审计协议），再按固定 10 步推演（`1 亚盘 → 2 欧指 → 3 大小球 → 4 泊松 → 5 基本面 → 6 伤停 → 7 合理性 → 8 变动 → 9 关键点/三端 → 10 风险/反证`）；三个固定知识触点按 `01` 的 `3.0.2` 查询；最后写三端证据与两张卡。
 
 **过门条件**：10 步齐全，三端证据都写清，三大核心感知约束与四大机位显式对质无矛盾，三个固定触点已按 `01` 的 `3.0.2` 查询。
 
@@ -137,9 +137,9 @@ metadata: { "emoji": "📊" }
 
 十步合同只在 `references/03-裁决与交接.md` 定义；主文件只保留读取路线与回执。
 
-- 第 1–3 步：`references/01-看数与物理基准.md`
+- 第 1–3 步：`references/02-三盘定价.md`
 - 第 1–6 步（写盘前）：`references/03-裁决与交接.md` 的 W1–W7
-- 第 4–6 步：`references/02-三盘定价.md`
+- 第 4–6 步：`references/01-看数与物理基准.md`
 - 第 7–10 步：`references/03-裁决与交接.md`
 
 `REF03_LOADED` 覆盖第 1–6 步 W 表与第 7–10 步正文；`RETURN_TO: 3.0索引第1~10步`。
