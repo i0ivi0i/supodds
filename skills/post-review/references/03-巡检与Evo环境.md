@@ -81,20 +81,30 @@ RETURN_TO: 执行步骤 8.5
 - 只读查询打开入口指向的当前 `.db`，不得在入口路径写业务数据。
 
 ### 2. 赛前触发（阶段 1→2）
-- 本场 `.db` 过 `GATE_FINAL` 后，主会话在阶段 1 验收时按本节执行，重建硬链接并跑只读探针；探针未通过，阶段 2 不得开始。
+- 本场 `.db` 过 `GATE_FINAL` 后，阶段 1 验收后由 `post-review`（M1 唯一 owner）按本节执行，重建硬链接并跑只读探针；探针未通过，阶段 2 不得开始。
 - 分析师在 Task 开始前只做一致性检查：`project.json` 的 `data_source` 与当前 `data/.evo/current.db` 绝对路径相同；不同则停线交本节，不在旧路径推演。
 
 ### 3. 重绑步骤
 1. 确认 `.db` 已过 `GATE_FINAL`，七表与 0 视图无异常。
-2. 删除旧入口并重建硬链接（Windows NTFS）：
+2. 删除旧入口与残留的共享内存文件，再重建硬链接（Windows NTFS）。`-wal` / `-shm` 不清，SQLite 会拿上一场的共享内存去配新主文件：
    ```bash
    mkdir -p data/.evo
-   rm -f data/.evo/current.db
+   rm -f data/.evo/current.db data/.evo/current.db-wal data/.evo/current.db-shm
    cmd.exe /c "mklink /H data\\.evo\\current.db data\\{销售日}\\{matchId}.db"
    ```
-3. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口 `data/.evo/current.db` 的绝对路径。
-4. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本 `ontology_v3`，验证全部 20 个核心 Terms、10 个 Mappings、20 条 Relations 与 17 条 Block Constraints 通过，`error_count: 0, warning_count: 0`），再执行至少一次真实只读查询探针（验证平博欧指 `177` / 亚盘 `47` 与皇冠 `545` / 亚盘 `3` 可见且 `truncated: false`）。
-5. 只有 `validate_semantics` 通过且探针返回当前场次数据，才允许分析师进入 EvoOntology Task 链。
+3. 校验入口的真实指向：`fsutil hardlink list data\\.evo\\current.db` 必须列出目标 `.db`，两者 inode 相同。不是副本，不是第二个库。
+4. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口 `data/.evo/current.db` 的绝对路径。
+5. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本 `ontology_v3`，验证全部 20 个核心 Terms、10 个 Mappings、20 条 Relations 与 17 条 Block Constraints 通过，`error_count: 0, warning_count: 0`）。
+6. 跑身份断言，确认读到的就是本场：
+   ```sql
+   SELECT 比赛ID, 主队, 客队
+   FROM 球队基本情况
+   WHERE 数据类型 = '比赛信息'
+   LIMIT 1;
+   ```
+   `比赛ID` / `主队` / `客队` 必须与 `work_order` 的 `matchId` / `homeTeam` / `awayTeam` 逐字一致。任一不一致即停线，不得进入阶段 2。
+7. 身份断言通过后，再跑机构可见性探针（平博欧指 `177` / 亚盘 `47` 与皇冠 `545` / 亚盘 `3` 可见且 `truncated: false`）。它只证明库里有数据，不证明是本场，不能替代第 6 步。
+8. 只有 `validate_semantics`、身份断言、机构可见性三项全部通过，才允许分析师进入 EvoOntology Task 链。
 
 ### 4. 七表或字段变更
 - 七表名与列名不变：重写当前 `.db` 后重建硬链接即可；Evo 下一次只读查询以实际返回为准，若仍读到旧场次，立即重绑并复测。
