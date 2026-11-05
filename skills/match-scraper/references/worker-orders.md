@@ -30,10 +30,10 @@ task:
        cp data/.build/build.db "data/{销售日}/{matchId}.db"
        rm -rf data/.build
        成功后删除仓库外 JSONL；{matchId}.md 只是可选看板，不能替代 .db。
-    【禁令】不写临时脚本（.py/.ps1/.js/.bat/.sh）、不建 tmp_*、不落 .txt、不做盘赔思考、不定胜负、不改代码、不写 memory、不 git 探测、不调用 execute_code 做抓取/清洗/对账。
+    【禁令】不写临时脚本（.py/.ps1/.js/.bat/.sh）、不建 tmp_*、不落 .txt、不做盘赔思考、不定胜负、不改代码、不写卷宗、不 git 探测、不调用 execute_code 做抓取/清洗/对账。
     【回传】只回传 matchId、最终 .db 路径、26/27 计数、七表行数、GATE_FINAL 结果和失败项。
 ```
 ## 2. 验收纪律
-- Worker 回传不是完成凭证；主会话必须核对落盘文件、`GATE_FINAL`、七表行数，再写 memory。
+- Worker 回传不是完成凭证；主会话必须核对落盘文件、`GATE_FINAL`、七表行数，再写当日卷宗。
 - 主会话是唯一 Central Scheduler；同一域名单并发；每批 1–3 场派单，批次间串行，直到 `work_order` 抓完；不轮询。
 - Worker 只交付 `data/{销售日}/{matchId}.db` 与证据；Evo 只读入口由 `post-review` 在阶段 1 验收后建立并跑探针。

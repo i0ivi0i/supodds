@@ -59,7 +59,7 @@ flowchart LR
     end
 
     subgraph S5 ["第五工段：自愈演化"]
-      D5["主动心跳巡检<br/>每日 Memory 单写原子封存<br/>Graphify 图谱演化"]
+      D5["主动心跳巡检<br/>每日卷宗单写原子封存<br/>Graphify 图谱演化"]
     end
 
     S1 --> S2 --> S3 --> S4 --> S5
@@ -71,7 +71,7 @@ flowchart LR
 | **第二工段** | **中央总控台调度系统与节拍器** | 会话启动三部曲、推演态三阶段硬死锁（阶段 0 ➔ 1 ➔ 2）、蜂群 Central Scheduler 礼貌排队与单并发限流。 |
 | **第三工段** | **四大专业化生产车间工位矩阵** | 四大原生车间工位标准化契约、主会话阶段 0 赛程索引、输入输出报文规范与十六大实操推演心法。 |
 | **第四工段** | **流水线品控防错与工业安全断路器** | EvoOntology 官方只读语义、27 个分析采集端点与 22 家机构机位核销、全语种零临时脚本铁律、源头 1:1 镜像保真铁律、人类简报六重品控防错门禁（Anti-Ad/Anti-Collapse/Anti-Placeholder/22CIDs/Anti-Omission Initial Odds/Anti-Timeline-Distortion）。 |
-| **第五工段** | **巡检自愈、成品仓储与系统演化中枢** | 赛前/临盘/赛后三大主动巡检、每日 `memory/YYYY-MM-DD.md` 唯一单写原子封存、Graphify 图谱演进。 |
+| **第五工段** | **巡检自愈、成品仓储与系统演化中枢** | 赛前/临盘/赛后三大主动巡检、每日 `data/{销售日}/journal.md` 唯一单写原子封存、Graphify 图谱演进。 |
 
 ---
 
@@ -125,7 +125,7 @@ skills/
 | :--- | :--- | :--- | :--- |
 | **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、27 个分析采集端点提取、22 家机构核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
 | **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 ≤500 行；操作分册按需加载；泊松暂停） | `evoontology` MCP（`start_ontology_task` ➔ `browse_semantics` ➔ 5 批 `resolve_ontology_task` ➔ `execute_ontology_query` ➔ `finish_ontology_task`；无工具调用熔断）<br/>`sports-math` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
-| **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入 memory | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + memory 审计底账） |
+| **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入当日卷宗 | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + 卷宗审计底账） |
 | **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、战法库反思进化 | `graphify` 错题反思导览 + 长期记忆库 (`MEMORY.md`) | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + `LESSONS.md` 经验图谱自愈 |
 
 **阶段 0 交接**：主会话读取 `meta.md`，按开球时间、用户范围、编号/URL 做最小筛选，并生成 **零件托盘 2**：`work_order`（阶段 0 场次清单，字段按 `deep-analysis` 接单门）；它随托盘 2 进入推演，不再单设 skill。
@@ -140,11 +140,11 @@ skills/
 flowchart TD
     Z["【阶段 0：赛程索引自检】<br/>检查 data/{销售日}/meta.md 是否存在且新鲜 (< 2小时)"]
     Z_NO{"是否存在且新鲜?"}
-    Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并落盘 meta.md 与 memory (< 2秒)"]
+    Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并落盘 meta.md 与 journal.md (< 2秒)"]
     P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 27 个分析采集端点并导出 JSONL<br/>27 个分析端点经 ETLX 入库<br/>落盘 {id}.db（简报可选）"]
     P1_GATE{"双重质检门禁核销<br/>22家做市商 + 27端点分析Schema"}
     P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>sports-math 算法去水 + 10 步深度推演"]
-    OUT["【阶段 3：交付与单写原子封存】<br/>写入 memory/{销售日}.md 深度分析摘要与契约卡<br/>交付标准 7 列表格 (含 Polymarket 真实链接)"]
+    OUT["【阶段 3：交付与单写原子封存】<br/>写入 data/{销售日}/journal.md 深度分析摘要与契约卡<br/>交付标准 7 列表格 (含 Polymarket 真实链接)"]
 
     Z --> Z_NO
     Z_NO -- 否或过期 --> Z_GET --> P1
@@ -301,11 +301,10 @@ flowchart TD
 │   └── {销售日}/
 │       ├── meta.md          # 当日赛程全景索引
 │       ├── {matchId}.md     # 可选人类可视化推演快照
-│       └── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
+│       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
+│       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
 ├── docs/                    # 系统设计规范与工业演化文档
 ├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱与反思词条
-├── memory/                  # 每日记忆流水线唯一单写原子落盘
-│   └── YYYY-MM-DD.md        # 每日战报存盘与认知契约卡
 ├── skills/                  # 四大高内聚生产车间工位
 │   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md ≤500 行 + references)
 │   ├── match-scraper/       # 工位 1：全权数据进货局（模式一赛程索引 + 模式二七表）

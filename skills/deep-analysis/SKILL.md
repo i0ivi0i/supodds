@@ -1,6 +1,6 @@
 ---
 name: deep-analysis
-description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，输出 announce 交接。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写 memory、不排版交付表。"
+description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，输出 announce 交接。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写卷宗、不排版交付表。"
 metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis）
@@ -57,7 +57,7 @@ metadata: { "emoji": "📊" }
 - **OO-EPC**：`sports-math` 的 `devig_oo_epc` 去水概率；是市场映射，不是最终预测。
 - **三端**：胜、平、负都写“为何出/为何不出”；平局必须写客胜更弱的当场证据。
 
-**边界**：本技能只做看数、推演、写卡、交接。它不抓取、不落库、不改 Evo 环境、不写 memory、不排版交付表。数据只经 EvoOntology 官方工具；Graphify 只查三个固定触点；论文只在冲突时触发。数据抓取与七表 schema 归 `match-scraper`；Evo 环境、重绑与进化归 `post-review`；交付排版、链接与组合归 `recommendation`；memory 落盘归主会话。
+**边界**：本技能只做看数、推演、写卡、交接。它不抓取、不落库、不改 Evo 环境、不写卷宗、不排版交付表。数据只经 EvoOntology 官方工具；Graphify 只查三个固定触点；论文只在冲突时触发。数据抓取与七表 schema 归 `match-scraper`；Evo 环境、重绑与进化归 `post-review`；交付排版、链接与组合归 `recommendation`；卷宗落盘归主会话。
 
 ## 工位 1：接单
 
@@ -90,7 +90,7 @@ metadata: { "emoji": "📊" }
 
 ### 分析员工单（本技能 owner）
 
-主会话派单时只传 `work_order` 与本技能路径；分析师先读主文件，再按读取门读当前阶段 reference，未读即停线。`method_notes` 与 `prior_contract_card` 由主会话内联；不读 `MEMORY.md`、不读 `{matchId}.md`、不抓取、不写临时脚本、不写 memory。只回传 `announce` 两段，不对外发布；交付链接归 `recommendation`。
+主会话派单时只传 `work_order` 与本技能路径；分析师先读主文件，再按读取门读当前阶段 reference，未读即停线。`method_notes` 与 `prior_contract_card` 由主会话内联；不读 `MEMORY.md`、不读 `{matchId}.md`、不抓取、不写临时脚本、不写卷宗。只回传 `announce` 两段，不对外发布；交付链接归 `recommendation`。
 
 - **开球拦截与临开球反抢跑硬门（Pre-Kickoff Integrity Gate）**：若当前时间不早于开球时间，立即停止，标为已开赛跳过。遵循 `AGENTS.md`「正确先于快速」原则，**无论距开球剩余多少分钟，严禁因时间紧迫跳过任何 `resolve_ontology_task` 概念解析批次、七表 `execute_ontology_query`（含三张 `*变盘` 表与 `阵容` 子行）或 `graphify` 三触点调用**；若推演途中实时北京时间已到达或超过 `kickoffTime`，立即按 `[已开赛中止/不补造赛前预测]` 停线回报，绝不交付漏看变盘表或未查图谱的缩水半成品。
 - **方法校准**：只使用 `method_notes`；缺失时按本技能内置规则继续，不读长期记忆文件，不读旧分析。
@@ -131,7 +131,7 @@ metadata: { "emoji": "📊" }
 
 1. **方法校准（只读工单）**：读取 `work_order.method_notes.adopted_methods`、`active_hypotheses` 与 `league_profile`。有则记录其对证据取舍的具体影响；为空则按本技能内置规则继续，不读长期记忆文件，不读旧分析。
 2. **临盘复核（只读前序卡）**：工单带 `prior_contract_card` 时，提取卡内可推翻反证条件，对照看数入口的最新盘面逐条检验；触发条件则降信心、改写首选或标为观望。工单无前序卡时标注「无前序卡，按首次分析」。
-3. **短时防误触**：同一场 10 分钟内重复分析，由主会话决定是否复看；本技能不读 memory，不自行改写前序结论。
+3. **短时防误触**：同一场 10 分钟内重复分析，由主会话决定是否复看；本技能不读当日卷宗，不自行改写前序结论。
 4. **使用方式**：`method_notes` 与前序卡只作辅助校准与风险提炼，绝不替代看数入口的当场七表事实与 10 步推演。
 
 ### 3.0 十步索引（参考）

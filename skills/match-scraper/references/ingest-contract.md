@@ -152,7 +152,7 @@ stdout: {"ok": false, "error": "export_failed:..."}
 exit: 1
 JSONL: 未完成
 最终 .db: 不存在
-动作: 保留现场，停止本场，不写 memory
+动作: 保留现场，停止本场，不写卷宗
 ```
 
 The downstream `GATE_FINAL` blocks endpoint failures. Do not convert a failed endpoint into `[官方未开盘]`; that label is only for an official no-offering.
