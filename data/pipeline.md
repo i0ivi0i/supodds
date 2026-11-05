@@ -1063,7 +1063,7 @@ INSERT INTO DB."欧指变盘" (
   "比赛ID", "机构编号", "机构", "变盘时间",
   "主胜赔率", "平局赔率", "客胜赔率", "凯利主胜", "凯利平局", "凯利客胜", "来源端点"
 )
-SELECT
+SELECT DISTINCT
   h.match_id, h.cid,
   CASE h.cid
     WHEN 80 THEN '澳彩' WHEN 545 THEN '皇冠' WHEN 281 THEN 'Bet365'
