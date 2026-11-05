@@ -35,5 +35,5 @@ task:
 ```
 ## 2. 验收纪律
 - Worker 回传不是完成凭证；主会话必须核对落盘文件、`GATE_FINAL`、七表行数，再写 memory。
-- 主会话是唯一 Central Scheduler；同一域名单并发；多场按 1–3 场分组串行；不轮询。
+- 主会话是唯一 Central Scheduler；同一域名单并发；每批 1–3 场派单，批次间串行，直到 `work_order` 抓完；不轮询。
 - Worker 只交付 `data/{销售日}/{matchId}.db` 与证据；Evo 只读入口由 `post-review` 在阶段 1 验收后建立并跑探针。
