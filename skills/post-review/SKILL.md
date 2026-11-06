@@ -28,7 +28,7 @@ metadata: { "emoji": "📋" }
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张赔率与变盘表非空）；人类简报 `.md` 仅作可选看板，绝不作唯一物理基准。
 - [ ] **严禁轻浮借口归因**：严禁以“闪电丢球/红牌/绝杀/天气”免责；未命中必须穿透三张 `*变盘` 表排查 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`（Winkelmann 2026 & Levitt 2004）。
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
-- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：核验赛前是否按规约完成全维概念接地、跨市场感知机位接地、做市商核销与七表零截断全覆盖查询（定位 `.evoontology/trajectories/{evo_task_id}.json` 或 `.evoontology/tasks/{evo_task_id}.json`，黑盒核验 `status == "completed"`、`ontology_version == "ontology_v3"`、`len(errors) == 0`、`len(semantic_calls) >= 7` 且 `skipped == []`、并核验 `len(events) >= 7` 且全部查询事件 `ok == true`、`truncated == false`、无平铺 `LIMIT` 截断），并具备 Graphify 三触点调用；恪守零知识解耦，不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
+- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：核验赛前是否按规约完成全维概念接地、跨市场感知机位接地、做市商核销与七表零截断全覆盖查询（定位 `.evoontology/trajectories/{evo_task_id}.json` 或 `.evoontology/tasks/{evo_task_id}.json`，黑盒核验 `status == "completed"`、`ontology_version == "ontology_v3"`、`len(errors) == 0`、`len(data_ref.constraints_checked) == data_ref.constraints_total` 且 `constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`semantic_calls` 非空且每批 `skipped == []`、并核验 `len(events) >= 7` 且全部查询事件 `ok == true`、`truncated == false`、无平铺 `LIMIT` 截断），并具备 Graphify 三触点调用；恪守零知识解耦，不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
 - [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `MEMORY.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正或淘汰，超 21 天零触发自动归档。
 
@@ -63,7 +63,7 @@ metadata: { "emoji": "📋" }
 ### 步骤 8.5：Graphify 经验归卷与 EvoOntology 进化门禁（归属 `references/03`）
 
 - **必读门禁**：进入步骤 8.5 前必须读取 `references/03-巡检与Evo环境.md`（`loaded_ref: 03`）。
-- **执行要点**：按 `03` 执行 `graphify save-result`（CLI 仅 `useful / dead_end / corrected`）与 `graphify reflect`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace=".evoontology")` 检查是否达 30 场进化门禁。
+- **执行要点**：按 `03` 执行 `graphify save-result`（CLI 仅 `useful / dead_end / corrected`）与 `graphify reflect`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达 30 场进化门禁。
 
 ### 步骤 9：交互与定时推送
 

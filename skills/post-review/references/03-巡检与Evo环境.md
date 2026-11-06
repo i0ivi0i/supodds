@@ -94,7 +94,7 @@ RETURN_TO: 执行步骤 8.5
    ```
 3. 校验入口的真实指向：`fsutil hardlink list data\\.evo\\current.db` 必须列出目标 `.db`，两者 inode 相同。不是副本，不是第二个库。
 4. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口 `data/.evo/current.db` 的绝对路径。
-5. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本 `ontology_v3`，验证全部 20 个核心 Terms、10 个 Mappings、20 条 Relations 与 17 条 Block Constraints 通过，`error_count: 0, warning_count: 0`）。
+5. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本 `ontology_v3`，验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过（数量以 `validate_semantics` 返回为准），`error_count: 0, warning_count: 0`）。
 6. 跑身份断言，确认读到的就是本场：
    ```sql
    SELECT 比赛ID, 主队, 客队
@@ -121,13 +121,13 @@ RETURN_TO: 执行步骤 8.5
 复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
 
 ### 1. 官方任务轨迹核对（只读，`evolve-ontology` 轨迹验真）
-赛前分析已按规约通过 `start_ontology_task` ➔ 全维概念接地、跨市场感知机位接地与做市商核销 `resolve_ontology_task`（`len(semantic_calls) >= 7` 且 `skipped ≡ []`）➔ 7 表零截断全量标准查询（`len(events) >= 7` 且 `error == null`、`truncated == false`，严格执行 `ev_sql_01_fundamentals` ~ `ev_sql_07_ou_moves`，变盘流水严禁无分页 `LIMIT` 截断）➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`（`task_status == "completed"`、`ontology_version == "ontology_v3"` 且 `len(errors) == 0`）；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘遵循零知识解耦，只读取并核验官方轨迹凭证，不刺探推演内部私有查询名称，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查《亚盘》《大小球》主表/变盘/阵容表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+赛前分析已按规约通过 `start_ontology_task` ➔ 全维概念接地、跨市场感知机位接地与做市商核销 `resolve_ontology_task`（`constraints_checked` 覆盖全部 `severity=block` 约束、`constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`truncated_events == []`，且 `semantic_calls` 非空、`skipped ≡ []`）➔ 7 表零截断全量标准查询（`len(events) >= 7` 且 `error == null`、`truncated == false`，严格执行 `ev_sql_01_fundamentals` ~ `ev_sql_07_ou_moves`，变盘流水严禁无分页 `LIMIT` 截断）➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`（`task_status == "completed"`、`ontology_version == "ontology_v3"` 且 `len(errors) == 0`）；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘遵循零知识解耦，只读取并核验官方轨迹凭证，不刺探推演内部私有查询名称，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查《亚盘》《大小球》主表/变盘/阵容表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
 当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。
 
 ### 2. 进化门禁唤醒检测（Evolution Due Check）
-复盘流程末尾必须调用 `mcp__evoontology__evolution_status(workspace=".evoontology")`：
+复盘流程末尾必须调用 `mcp__evoontology__evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：
 - 若返回 `evolution_due: false`：在复盘报告末尾记录当前累积进度（例如：`新轨迹: 7/30 场，未达进化门禁`）；
 - 若返回 `evolution_due: true`：立即在战报中置顶提示主人「🧬 **EvoOntology 累积已达进化门禁（新轨迹≥30场或周期≥7天），建议开启自进化复盘轮次！**」，并按照官方 `EvolutionSession` 状态机执行：
   1. 冻结最近 30 场任务轨迹，按时间序切分为 **Evolution Pool（前 70%，用于诊断归因与设计候选 Candidate）** 与 **Validation Reserve（后 30%，保留用于成对盲测，严禁设计阶段窥探）**；
