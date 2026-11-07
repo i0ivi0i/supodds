@@ -37,6 +37,7 @@ class DownstreamContractTest(unittest.TestCase):
     def test_all_skill_markdowns_and_memory_ban_legacy_tokens(self):
         self.assertFalse((ROOT / "MEMORY.md").exists(), "Root MEMORY.md must remain retired")
         self.assertFalse((ROOT / "docs").exists(), "Root docs/ directory must remain retired")
+        self.assertFalse((ROOT / "memory").exists(), "Root memory/ directory must remain retired")
         for path in SKILL_MDS:
             text = path.read_text(encoding="utf-8")
             rel = path.relative_to(ROOT).as_posix()
