@@ -311,8 +311,7 @@ flowchart TD
 │   ├── post-review/         # 工位 5：复盘审计局（含 references/04-累计战绩与复盘总表.md）
 │   └── recommendation/      # 工位 4：战报交付局
 ├── AGENTS.md                # 核心宪章：五大工段中央总控台与最高行为规约
-├── README.md                # 本文件：智能工厂中央总控台看板与上手指南
-└── STRATEGY.md              # 战略大图：产品长期路线图与工业化演进阶梯
+└── README.md                # 本文件：智能工厂中央总控台看板与上手指南
 ```
 
 ---

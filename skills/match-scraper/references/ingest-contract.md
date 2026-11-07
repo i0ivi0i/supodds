@@ -23,40 +23,11 @@ Read this before a single-match capture or an ETLX promotion. The machine contra
 
 Decode raw bytes with the encoding declared by the endpoint or the page meta. When a history page declares `gb2312`/`GB18030`, use `GB18030`; never force UTF-8 over Chinese text. `1x2d.js` must contain the four core Euro CIDs (80/545/281/177) and at least 18 of the 21-slot roster; missing non-core CIDs are recorded as warnings, never padded with fake rows. `analysis.html` must not be a header-only shell; `odds.html` must contain `lineupObj`; `asian_odds.html` and `over_under.html` must be valid JSON.
 
-## 2. 22-bookmaker roster
+## 2. 22-bookmaker roster (SSOT: `config/datasources.json`)
 
-Euro CIDs belong to the 21 Euro slots. Asian and over/under CIDs are the 7 history slots. `188Bet` has no Euro CID; its Euro slot is a skipped placeholder, while its AH/OU cid `42` is captured normally.
+The canonical machine roster (21 Euro CIDs + 7 Asian/OU CIDs + `188Bet` skipped Euro placeholder) lives exclusively in `config/datasources.json` (`bookmakers` array); semantic aliases and cross-market reconciliation live exclusively in `.evoontology/active.json` (`terms.json`). To enforce Single Source of Truth (SSOT), this file does not duplicate the 22-row CID table.
 
-**Coverage rule:** the four market anchors `80` (Macauslot), `545` (Crown), `281` (Bet365) and `177` (Pinnacle) are mandatory. The data-admission floor is **18 of 21** Euro CIDs. Missing non-core CIDs are warnings, not fabricated rows. `deep-analysis` still reconciles the 22-bookmaker roster and marks 18–20/21 as `PARTIAL`.
-
-| Bookmaker | Euro cid | AH/OU cid |
-|---|---:|---:|
-| 澳彩 | 80 | 1 |
-| 皇冠 | 545 | 3 |
-| Bet365 | 281 | 8 |
-| 易胜博 | 90 | 12 |
-| 平博 | 177 | 47 |
-| 香港马会 | 432 | 48 |
-| 188Bet | — | 42 |
-| 威廉希尔 | 115 | — |
-| 立博 | 82 | — |
-| 伟德 | 81 | — |
-| Interwetten | 104 | — |
-| Bwin | 255 | — |
-| SNAI | 110 | — |
-| 必发 | 2 | — |
-| 利记 | 474 | — |
-| 沙巴 | 649 | — |
-| Marathon | 800 | — |
-| Betway | 482 | — |
-| Unibet | 386 | — |
-| Paddy Power | 826 | — |
-| 10Bet | 16 | — |
-| 中国体彩 | 1129 | — |
-
-**Ontology Single Source of Truth**: Bookmaker entity aliases, names, and dynamic semantic reconciliation mappings are owned exclusively by `.evoontology/active.json` active version `terms.json`. The ingest contract only binds physical CID presence (4 core anchors + 18 of 21 floor); downstream semantic reconciliation is governed strictly by ontology terms.
-
-Missing bookmakers are a capture omission. The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
+**Coverage rule:** the four market anchors (`80` Macauslot, `545` Crown, `281` Bet365, `177` Pinnacle) are mandatory. The data-admission floor is **18 of 21** Euro CIDs. Missing non-core CIDs are warnings, not fabricated rows (`PARTIAL` for 18–20/21). The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
 
 ## 3. JSONL row
 

@@ -118,13 +118,10 @@ polymarketUrl -> Polymarket 真实链接
 4. **Count 门禁**：按 §0 第 2 项执行 Count 门；本段不重复公式。不得从 worker 原始回传中补造契约卡；已开赛不得补写赛前卡。
 5. **黑盒化官方轨迹验签门禁（Zero-Knowledge Trajectory Attestation Gate，七表零截断验签）**：
    - 提取每张契约卡 `data_ref.evo_task_id`，定位底层物理轨迹文件 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`）；
-   - **凭证完成态与版本对齐**：物理核验 `status == "completed"`（或 `task_status == "completed"`），且 `ontology_version` 与 `.evoontology/active.json` 当前激活版本一致；
-   - **零未捕获异常**：物理核验 `len(errors) == 0`，且 `events` 列表中全部记录无异常（`error == False` 或 `error == null`）；
-   - **约束覆盖与反偷懒物理硬门禁**：物理核验 `len(data_ref.constraints_checked) == data_ref.constraints_total` 且 `data_ref.constraints_failed == []` 且 `data_ref.constraints_source in ("resolve","browse_semantics")`，且若 `data_ref.resolve_truncated == true` 则必须为 `"browse_semantics"`；`semantic_calls` 必须非空（**严禁为空**！凡 `semantic_calls` 为空者，判定为大模型绕过 EvoOntology 语义层裸查 2000 行原始数据，直接触发停线阻断发布！）；读取轨迹 `semantic_calls[*].constraints[*].id`，核对 `data_ref.constraints_checked` 覆盖这些 ID；不是 → 阻断；每批 `skipped == []`、全部语义解析无异常（`error == False` 或 `error == null`），确保本体核心概念（尤其时序窗口动能与伤停阵容）及其绑定的 Block 约束真实进入大模型视野；`semantic_calls_count` 只记录，不设批次数硬门；
-   - **数据七表零截断全覆盖凭证**：物理核验 `data_ref.events_count >= 7`、`data_ref.truncated_events == []` 且 `len(events) >= 7`（确保全部 7 张物理表查询均已执行且无截断），且每一条查询事件均满足 `ok == true`、`truncated == false`、SQL 文本中无任何平铺 `LIMIT` 截断子句；核验具备 `devig_oo_epc` 原生数学工具真实去水调用凭证（杜绝模型不稳定的主观心算）；本工位恪守零知识解耦，只做黑盒结构与零截断验签，不刺探推演内部私有查询名称；
+   - **4 条黑盒守恒定律验签（唯一算式权威归 `skills/deep-analysis/references/03-裁决与交接.md`）**：按 `03-裁决与交接.md` 的【7 表全查零截断与本体轨迹硬核签发门禁】逐条核验版本与终态守恒、语义接地与无截断守恒（`semantic_calls` 非空且每批无跳过，严禁绕过语义层裸查原始数据）、动态硬约束守恒（轨迹中触发的 `constraints[*].id` 全部覆盖且无失败）与七表零截断全覆盖守恒（全部 7 张物理表零截断查询完成且具备 `devig_oo_epc` 原生数学去水凭证）；本工位恪守零知识解耦，不重复手抄验签字段算式，也不刺探推演内部私有查询名称；
    - **图谱认知三触点**：核验推演过程具备 Graphify 真实调用记录（`query_graph` / `get_node`）；
    - **Wiki 知识路由硬校验（防知识库吃灰）**：契约卡必须有 `wiki_scan`（`table: "index.md#三"` 且 `rows` 与 `wiki/index.md` 路由表实际行数一致）与 `wiki_hits` 数组；`wiki_hits` 非空时逐项核对 `page` 指向 `skills/deep-analysis/wiki/playbooks/` 下真实存在的 `0X-*.md`，`trigger` 必须引当场盘赔数字。缺 `wiki_scan`、行数对不上或引用不存在的页码 → 判未读知识库，按 `status: "blocked"` 退回重做；
-   - 任何一项不满足（如无轨迹、任务未闭环、版本与 `.evoontology/active.json` 不一致、存在异常报错、事件不足 7 次或 `constraints` 不齐、存在 `truncated: true` 或平铺 `LIMIT` 截断、跳过图谱等），判定为【无效凭证/残缺推演】，按 `status: "blocked"` 强行阻断拒发，退回 `deep-analysis` 重做，绝不放行！
+   - 任何一项不满足，判定为【无效凭证/残缺推演】，按 `status: "blocked"` 强行阻断拒发，退回 `deep-analysis` 重做，绝不放行！
 6. **防降级与草稿纸防空洞门禁**：契约卡是精算师推演思考草稿纸，必须包含【图谱认知基因】（学术节点 → 博弈机制 → 裁决逻辑）、完整【四维认知契约卡】及 W1–W7 标签（含 W2 三时点两段位移 `t0 / t_ext / t_latest` 与 W4 `22人首发阵容 + 伤停` 双核）。严禁两句空话打发：卡中必须包含针对非推荐项的三端否定质询（为何不选平局、为何次选偏弱）与关键做市商（Pinnacle/皇冠/澳彩）的真实时序变动拐点；缺反证条件或内容空洞者直接阻断停线。
 7. 保存后在当日卷宗标 `处理状态 / 方法证据 / 统计写入 / 投递状态`；未入账不得写“已完成”。
 

@@ -12,7 +12,6 @@ SKILL_MDS = sorted(
 REPO_MDS = [
     ROOT / "AGENTS.md",
     ROOT / "README.md",
-    ROOT / "STRATEGY.md",
     *SKILL_MDS,
 ]
 ROUTER_CAPS = {
@@ -129,6 +128,8 @@ class DownstreamContractTest(unittest.TestCase):
         resolve_task_owners = []
         header_owners = []
         constantinou_owners = []
+        blackbox_formula_owners = []
+        announce_subfields_owners = []
 
         for path in REPO_MDS:
             resolved = path.resolve()
@@ -143,6 +144,14 @@ class DownstreamContractTest(unittest.TestCase):
                 header_owners.append(resolved)
             if re.search(r"Constantinou.*双盘.*自洽硬", text):
                 constantinou_owners.append(resolved)
+            if re.search(r"len\(.*constraints_checked.*\)\s*==\s*.*constraints_total", text):
+                blackbox_formula_owners.append(resolved)
+            if "seven_tables_zero_truncation" in text:
+                announce_subfields_owners.append(resolved)
+            self.assertIsNone(
+                re.search(r"1=澳彩.*3=皇冠|平博=177.*皇冠=545|\|\s*澳彩\s*\|\s*80\s*\|\s*1\s*\|", text),
+                f"{rel} duplicates the bookmaker CID roster table instead of pointing to config/datasources.json or ontology terms",
+            )
 
             if resolved != canonical_ref01:
                 self.assertIsNone(
@@ -154,6 +163,8 @@ class DownstreamContractTest(unittest.TestCase):
         self.assertEqual(resolve_task_owners, [canonical_ref01], "Only 01-看数与物理基准.md may reference resolve_ontology_task")
         self.assertEqual(header_owners, [canonical_rec], "Only recommendation/SKILL.md may define the 7-column header table")
         self.assertEqual(constantinou_owners, [canonical_ref03], "Only 03-裁决与交接.md may define the Constantinou dual-market hard lock")
+        self.assertEqual(blackbox_formula_owners, [canonical_ref03], "Only 03-裁决与交接.md may define the 4 black-box attestation formulas")
+        self.assertEqual(announce_subfields_owners, [canonical_ref03], "Only 03-裁决与交接.md may enumerate announce.memory_summary.data_ref subfields")
 
         ref01_text = canonical_ref01.read_text(encoding="utf-8")
         self.assertIn('question_id="q_match_read_active"', ref01_text, "01-看数与物理基准.md must use canonical question_id")

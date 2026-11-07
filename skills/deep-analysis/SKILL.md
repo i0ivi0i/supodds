@@ -131,28 +131,10 @@ metadata: { "emoji": "📊" }
 
 **产出**：可被 `recommendation` 直接消费的 `announce.comprehensive_assessment` 与 `announce.memory_summary`；交接完成标志成立。
 
-**`announce.comprehensive_assessment` 字段名**：推荐方向（胜平负首选/次选、让球、大小球）、泊松状态（暂停，固定未算）、OO-EPC 去水概率、**数据覆盖（FULL/PARTIAL + 实到/21 + 缺项）**、形态标记、认知留存、关键点/疑点/矛盾、信心度、风险。
+**`announce` 两段契约（唯一字段权威归 `references/03-裁决与交接.md`）**：
 
-**`memory_summary.ten_steps` 合同**：按 `references/03-裁决与交接.md` 填写；字段、有效项与停线口径只在 03；不合格停线。
-
-**`announce.memory_summary` 字段名**：
-
-- `card_version`
-- `identity`：matchId、league、homeTeam、awayTeam、kickoffTime、analysisTime
-- `wiki_scan`：table（固定 `index.md#三`）、rows（与路由表行数一致）、matched
-- `wiki_hits`：命中战法数组 `[{page, trigger, effect}]`（未命中写 `[]`）
-- `data_ref`：ontology_version、evo_task_id、seven_tables_zero_truncation、db_path、db_sha256、odds_cutoff、devig、**coverage（FULL/PARTIAL + 实到/21 + 缺项）**、constraints_checked、constraints_total、constraints_failed、constraints_source、resolve_truncated、truncated_events、events_count、semantic_calls_count、roster_target、resolved_count、euro_coverage、research
-- `ten_steps`：按 `references/03-裁决与交接.md` 填写；主文件不定义 10 步名称与逐项规则
-- `decision`：context、primary、secondary、three_dimensions、probabilities、confidence
-- `context`：injury_verification、motivation、not_collected
-- `three_dimensions`：winner、margin、total_goals
-- `probabilities`：home、draw、away、source
-- `mechanism`：graph_genes、contract_card、poisson
-- `contract_card`：selection_and_exclusion、key_decision、bookmaker_hypothesis、competing_explanation、net_payout_logic、evo_block、derivation_chain、key_points、doubts、contradictions、risks
-- `poisson`：status、reason、lambda、top6（暂停时 status=未算，lambda/top6 留空）
-- `lambda`：home、away（暂停时均 null）
-- `falsifiers`：id、statement、metric、trigger、deadline、source
-- `premortem`：failed_because
+- `announce.comprehensive_assessment`：单场推荐方向（胜平负首选/次选、让球、大小球）、泊松状态（暂停，固定未算）、OO-EPC 去水概率、数据覆盖（FULL/PARTIAL + 实到/21 + 缺项）、形态标记、认知留存、关键点/疑点/矛盾、信心度与风险。
+- `announce.memory_summary`：包含 `card_version`、`identity`、`wiki_scan`、`wiki_hits`、`data_ref`、`ten_steps`、`decision`、`mechanism`、`falsifiers`、`premortem` 十个顶层结构块；二级字段列表、10 步有效项口径与 4 条黑盒轨迹守恒定律**唯一定义在 `references/03-裁决与交接.md`**，主文件不重复手抄二级字段名。
 
 **进入门**：完整 `announce` 写法与 YAML 只在 `references/03-裁决与交接.md`；`REF03_LOADED` 不在日志则先补读。字段缺失或夹带展示表 → 停线。
 

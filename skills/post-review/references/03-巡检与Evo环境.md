@@ -121,7 +121,7 @@ RETURN_TO: 执行步骤 8.5
 复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
 
 ### 1. 官方任务轨迹核对（只读，`evolve-ontology` 轨迹验真）
-赛前分析已按规约通过官方任务闭环（全维概念接地、跨市场感知机位接地与做市商核销满足 `len(constraints_checked) == constraints_total`、`constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`truncated_events == []`，且 `semantic_calls` 非空、`skipped ≡ []`；7 表零截断全量标准查询满足 `len(events) >= 7` 且 `error == null`、`truncated == false`，变盘流水严禁无分页 `LIMIT` 截断）生成官方轨迹 `.evoontology/trajectories/{task_id}.json`（`task_status == "completed"`、`ontology_version` 与 `.evoontology/active.json` 当时激活版本一致 且 `len(errors) == 0`）；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘遵循零知识解耦，只读取并核验官方轨迹凭证，不刺探推演内部私有查询名称，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查《亚盘》《大小球》主表/变盘/阵容表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+赛前分析已通过官方任务闭环生成 `.evoontology/trajectories/{task_id}.json`（任务 `batch_id` 固定为 `{销售日}_{matchId}`）。复盘遵循零知识解耦，直接按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验官方轨迹凭证（版本与终态守恒、语义接地无截断守恒、动态硬约束守恒、七表零截断全覆盖守恒），本处不重复手抄验签算式，也不刺探推演内部私有查询名称；**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查七表任一张表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
 当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。
