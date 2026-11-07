@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Choe & Ramdas (2023) — 序贯预测者比较与经验伯恩斯坦置信序列 (arXiv:2110.00115 v6)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

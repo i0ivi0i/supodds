@@ -7,13 +7,13 @@ tags:
   - shallow-cap
   - distribution
   - handicap-defense
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: constantinou_2022_ah_1x2
@@ -22,7 +22,13 @@ sources:
   - id: hegarty_whelan_2023
     resource: ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
     title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925)"
-not: 若临盘亚盘强行跨档升盘（如半一升一球）且平博（47）贴水压至 <=0.85 低水，说明做市商在亚盘补建真实防线，出货假设立即证伪。
+not:
+  - term: 临盘 3h 内平博（47）与皇冠（3）亚盘补升一档并将贴水压入 <=0.85 低水
+    why: 早盘亚盘浅开属于盘位滞后，临盘跨档补升并封死低水代表真实补建净胜球防线（ah_euro_gap 归零）。
+    instead: 改判真防正路（参见 playbooks/04-tiered-defense-mismatch）。
+  - term: 外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩（1129）单边低开
+    why: 体彩 88% 返还率与外围 97.5% 存在结构性断层，外围并未发生跨市场背离。
+    instead: 按欧亚公允均衡与体彩隔离原则保留优势方独赢（参见 playbooks/10-multi-book-consensus-collapse）。
 ---
 
 # 战法 03：欧亚背离高位出货型（Constantinou 跨市场均衡破裂）

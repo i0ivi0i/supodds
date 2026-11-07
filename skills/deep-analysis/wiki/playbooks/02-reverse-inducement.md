@@ -7,13 +7,13 @@ tags:
   - draw-vacuum
   - cold-upset
   - favorite-trap
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: levitt_2004_bookmaker
@@ -25,7 +25,13 @@ sources:
   - id: dimitriadis_2021_corp
     resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
-not: 若临盘欧指平赔或冷门端大幅跳水 >=0.30 且平博、澳彩同步压低冷门赔率进入刚性防御区间，说明冷门端已非筹码真空，本战法假设证伪。
+not:
+  - term: 临盘平赔或冷门端断崖跳水 >=0.30 且亚盘同步退档压死受让方超低水
+    why: 冷门端已有大额知情资金涌入并触发机构刚性降赔设防，不再属于散户筹码真空池。
+    instead: 改按持久信息位移与欧亚背离出货战法评估（参见 playbooks/03-price-over-handicap）。
+  - term: 亚盘跨档升深盘且热门端贴 <=0.82 超低水、大小球开放 >=2.75 低水
+    why: 做市商在净胜球与总进球双线用真金白银封死穿盘赔付，热门端属于实盘真防而非迎合出货。
+    instead: 转向低水深盘超额设防正路（参见 playbooks/04-tiered-defense-mismatch）。
 ---
 
 # 战法 02：高赔真空冷门通杀型（Levitt 乘积真理与筹码真空）

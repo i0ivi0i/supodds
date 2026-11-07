@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Giacomini & White (2006) — 条件预测能力检验 (Tests of Conditional Predictive Ability, Econometrica)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

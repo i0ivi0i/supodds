@@ -7,25 +7,35 @@ tags:
   - windows
   - delta-surge
   - delta-revert
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: winkelmann_2026_anomaly
     resource: ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
     title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209)"
+    usage_count: 268
   - id: macri_2025_dynamic
     resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
   - id: levitt_2004_bookmaker
     resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
-not: 严禁依赖源端网页行号或“即/早”状态字面替代物理时间戳排序；严禁只看初终两端截面而丢弃日内极值拐点 t_ext。
+usage_window:
+  from: "2026-10-10T00:00:00Z"
+  to: "2026-11-05T23:59:59Z"
+not:
+  - term: 用网页行号或“即/早”状态字面替代物理时间戳排序
+    why: 源端常将多笔过程变盘均标为“即”，按行号读取会颠倒初盘 t0、极值拐点 t_ext 与终盘 t_latest 的因果方向。
+    instead: 严格按变盘时间物理升序提取 t0 = min(t)、t_ext 与 t_latest = max(t) < T_kickoff。
+  - term: 只看初终盘两头截面而丢弃日内极值拐点 t_ext
+    why: 首末静态对比会抹平中盘升盘假摔或诱买拉升后再回吐的极值回吐率（Revert Ratio）。
+    instead: 完整计算 Δ_surge、Δ_revert 与 Revert Ratio，结合 playbooks/01-head-fake 辨析瞬态冲击与持久位移。
 ---
 
 # 全周期倍率时序动力学与三时点两段位移

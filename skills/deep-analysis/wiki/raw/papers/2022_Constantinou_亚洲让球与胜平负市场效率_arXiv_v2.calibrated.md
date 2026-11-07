@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Constantinou (2022) — 亚洲让球盘与胜平负 1X2 市场效率及跨市场预测对比 (arXiv v2)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

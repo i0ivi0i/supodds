@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "德甲滚球赔率能否预感进球？高频盘赔与进球前市场微观动态研究 (2025 arXiv v1)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Macri (2025) — 足球比赛预测的贝叶斯时间加权动态模型 (arXiv:2508.05891)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

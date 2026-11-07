@@ -7,13 +7,13 @@ tags:
   - had-closed
   - hkjc
   - pinnacle-scissors
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: levitt_2004_bookmaker
@@ -25,7 +25,13 @@ sources:
   - id: goto_2026_oo_epc
     resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
     title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
-not: 体彩（1129）绝不计入国际主流做市商设防家数统计；若体彩单边低赔/降赔但平博（177/47）逆势升水拉大剪刀差且亚盘退档，定性为体彩顺水诱买，本土哨兵真防假设证伪。
+not:
+  - term: 将中国体彩（1129）计入国际主流做市商设防家数统计
+    why: 体彩 88% 返还率与外围 94.5%~97.5% 存在结构性抽水断层，其表面低赔属被动抽水缓冲，混入计数会污染市场共识基准。
+    instead: 体彩仅作国内散户追热雷达，主流设防计数仅在 22 家国际/亚系机构中统计。
+  - term: 体彩单边降赔但平博（177/47）逆势升水拉大剪刀差且亚盘退档时跟从体彩
+    why: 外围尖锐资金正在派发出逃，体彩低赔仅为顺应散户偏见引流或封闭池被动自保。
+    instead: 100% 服从平博与亚盘真实防守底线（若外围仍在公允折算区间内则转入 playbooks/10-multi-book-consensus-collapse）。
 ---
 
 # 战法 09：体彩单固逼平通杀与本土哨兵共振辨析型

@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Kaunitz, Zhong & Kreiner (2017) — 用庄家自己的数字击败庄家：足球博彩市场错价研究 (arXiv:1710.02824)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

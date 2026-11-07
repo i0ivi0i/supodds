@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Dimitriadis, Gneiting & Jordan (2021) — 概率分类器的稳定可靠性图与 CORP 一致性分解 (PNAS)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

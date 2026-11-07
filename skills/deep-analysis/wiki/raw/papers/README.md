@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "预测与复盘顶刊学术论文库总览"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

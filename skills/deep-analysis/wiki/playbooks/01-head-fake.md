@@ -7,13 +7,13 @@ tags:
   - transient-shock
   - lineup-window
   - reversion
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: winkelmann_2026_anomaly
@@ -22,7 +22,13 @@ sources:
   - id: macri_2025_dynamic
     resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
-not: 若终盘未能回踩初盘水位（t_latest > t_0 水位依然漂在高位），或平博（177/47）同步断崖退盘且高水定格，属于知情资金持久位移（真弃守），假摔假设立即证伪。
+not:
+  - term: 临盘高水定格未回踩（Revert Ratio < 30% 且 t_latest >= 1.02）
+    why: 平博（177/47）与主流亚盘同步退档并以高水收盘属于知情资金持久信息位移（真弃守），而非瞬态震仓。
+    instead: 改判真实弃守，转向受让方下盘（参见 concepts/03-asian-handicap-and-euro-mapping 去泡沫与弃守辨析）。
+  - term: 低流动性次级杯赛或友谊赛早盘孤立跳水
+    why: 浅资金池单笔注码即可造成水位失真，不具备主流联赛做市商中盘赶筹、临盘收网的双向洗盘深度。
+    instead: 按均势或次级避险降级处理（参见 playbooks/08-late-whipsaw-wash）。
 ---
 
 # 战法 01：假摔震仓做阻型（Winkelmann 瞬态冲击 vs 持久位移）

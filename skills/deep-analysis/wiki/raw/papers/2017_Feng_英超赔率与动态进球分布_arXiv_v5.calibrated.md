@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Feng et al. (2017) — 英超赔率与动态进球分布 (arXiv v5)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

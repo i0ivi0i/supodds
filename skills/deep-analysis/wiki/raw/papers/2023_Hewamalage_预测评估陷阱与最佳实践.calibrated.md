@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Hewamalage et al. (2023) — 预测评估陷阱与最佳实践 (Forecast Evaluation Pitfalls and Best Practices)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

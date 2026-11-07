@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Edward Wheatcroft (2019) — 足球概率预测评分规则评估 (arXiv:1908.08980)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

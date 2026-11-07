@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Aiyer et al. (2023) — 结果偏见与决策质量评价 (Outcome Bias and Decision Evaluation)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

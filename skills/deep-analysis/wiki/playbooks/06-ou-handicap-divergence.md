@@ -7,13 +7,13 @@ tags:
   - goal-space
   - one-goal-margin
   - feng-geometry
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: feng_2017_goals
@@ -22,7 +22,13 @@ sources:
   - id: egidi_2018_poisson_odds
     resource: ../raw/papers/1802.08848_结合历史数据与庄家赔率预测足球比分.calibrated.md
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in Modelling Football Scores (arXiv:1802.08848)"
-not: 若临盘大小球强行逆势升档至 2.75/3.0 且大球贴水压入 <=0.88 中低水，说明总进球上限真实打开，卡口诱空假设立即证伪。
+not:
+  - term: 临盘大小球逆势升档至 2.75/3.0 且大球贴水压入 <=0.88 中低水
+    why: 做市商在临盘打开总进球上限并封死大球赔付，净胜 >=2 球穿盘的几何空间已释放。
+    instead: 改按三盘同向共振评估深盘穿盘（参见 playbooks/04-tiered-defense-mismatch）。
+  - term: 亚盘为半一（-0.75 half_refund）高水且欧指平赔 >=3.50 高悬但直接单挑闷平
+    why: 半一盘打平全输而净胜1球赢半，高平赔排斥真平局时做市商锁死的是 1:0 经济型小胜（让平）而非 0:0 闷平。
+    instead: 胜平负首选优势方 1 球小胜，让球盘锁定让平（参见 concepts/03-asian-handicap-and-euro-mapping）。
 ---
 
 # 战法 06：大小球卡口诱空型（进球空间压缩与让平卡位）

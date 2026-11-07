@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Steven D. Levitt (2004) — 博彩市场为何与金融市场组织方式截然不同？(NBER Working Paper 9422)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

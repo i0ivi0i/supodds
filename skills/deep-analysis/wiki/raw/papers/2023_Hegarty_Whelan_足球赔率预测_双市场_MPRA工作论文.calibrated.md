@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Hegarty & Whelan (2023) — 足球赔率预测：胜平负与亚洲让球双市场校准 (MPRA Paper 116925)"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

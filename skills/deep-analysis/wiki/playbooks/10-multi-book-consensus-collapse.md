@@ -7,13 +7,13 @@ tags:
   - de-bubbling
   - sporttery-isolation
   - anti-witch-hunt
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: constantinou_2022_ah_1x2
@@ -25,7 +25,13 @@ sources:
   - id: kaunitz_2017_mispricing
     resource: ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824)"
-not: 若外围亚盘退盘沦为平手或受让方，且平博欧指大幅升破 >2.45 彻底击穿平半理论区间上限，才定性为真实弃守；只要亚盘平半中水未退且欧指在 [2.03, 2.38] 内，严禁反向排除优势方独赢。
+not:
+  - term: 外围亚盘实质性退盘至 0.0 平手高水且平博（177）欧指升破 >2.45
+    why: 欧指已彻底击穿平半盘 [2.03, 2.38] 理论折算上限且亚盘放弃让球门槛，属于真实基本面弃守而非去泡沫回归。
+    instead: 改判真实弃守，转向受让方不败（参见 concepts/03-asian-handicap-and-euro-mapping）。
+  - term: 拿国内体彩（1129）被动杀水形成的剪刀差一票否决外围欧亚自洽正路
+    why: 体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
+    instead: 只要外围亚盘平半中水稳固且去水胜率居首，坚持优势方独赢首选。
 ---
 
 # 战法 10：欧亚折合公允均衡与剪刀差反向猎巫破局型

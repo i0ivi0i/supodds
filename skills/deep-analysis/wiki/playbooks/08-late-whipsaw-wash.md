@@ -7,13 +7,13 @@ tags:
   - extreme-water
   - alternative-line
   - risk-downgrade
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: winkelmann_2026_anomaly
@@ -25,7 +25,13 @@ sources:
   - id: levitt_2004_bookmaker
     resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
-not: 严禁把单一机构的 >1.25 极端超高水或副盘水位当成“机构明牌缴械”的一票否决开关；证据打架时必须降级为次级避险，严禁强行定胆。
+not:
+  - term: 将衍生深副盘（Alternative Line）的 >1.25 超高贴水当成主盘口弃守信号
+    why: 多盘口表中深一档副盘的高贴水属于正常数学折算，并非主盘口被打爆。
+    instead: 严格锚定《亚盘》主盘口与《亚盘变盘》主线（参见 concepts/03-asian-handicap-and-euro-mapping）。
+  - term: 22 家欧指与平博亚盘全线单调同向退档降水（无往返摇摆）
+    why: 全市场单调同向位移属于知情资金驱动的基本面真实坍塌，而非双向摇水洗盘噪音。
+    instead: 转入真实弃守或欧亚背离出货战法（参见 playbooks/03-price-over-handicap）。
 ---
 
 # 战法 08：临盘剧烈摇水洗盘与极端超高水降级型

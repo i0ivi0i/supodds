@@ -7,13 +7,13 @@ tags:
   - low-water-defense
   - step-defense
   - sharp-consensus
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: macri_2025_dynamic
@@ -22,7 +22,13 @@ sources:
   - id: levitt_2004_bookmaker
     resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
-not: 若临盘平博（47）出现断崖退盘降档且贴水升至 >=1.00 高水，或优势方 11 人中轴线伤停 >=8 人且水位虚挂满水（空心造势），则超额设防假设证伪。
+not:
+  - term: 临盘平博（47）与皇冠（3）断崖退盘降档且贴水升至 >=1.00 高水
+    why: 尖锐账本在临盘放弃净胜球门槛并抬高赔付水位，代表知情资金真实撤离而非逆势阻热。
+    instead: 改判基本面坍塌真实弃守，转向受让方下盘（参见 concepts/03-asian-handicap-and-euro-mapping）。
+  - term: 优势方中轴线毁灭性伤停（>=8 人缺阵且锋线全灭）伴随连跳深盘但挂 >=1.00 满水
+    why: 缺乏低水封口与基本面支撑的逆势升盘属于利用逆向心理的空心造势派发。
+    instead: 按深盘高水派发或次级避险处理，严禁单挑让胜穿盘（参见 playbooks/07-false-favorite-trap）。
 ---
 
 # 战法 04：低水深盘超额设防型（伤停逆势死卡门槛）

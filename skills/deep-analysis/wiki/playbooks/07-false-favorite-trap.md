@@ -7,13 +7,13 @@ tags:
   - high-water-distribution
   - over-goals-shootout
   - late-rebound
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: levitt_2004_bookmaker
@@ -25,7 +25,13 @@ sources:
   - id: macri_2025_dynamic
     resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
-not: 若临盘平博（177）尖锐胜赔继续下探破低位且亚盘（47）贴水回压至 <=0.85 低水、大小球收拢在 2.5/2.75 防守区间，则派发出货假设立即证伪。
+not:
+  - term: 临盘平博（177）热门胜赔继续单边下砸且亚盘（47）贴水从满水回压至 <=0.85 低水
+    why: 做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
+    instead: 改按假摔回踩或深盘真防处理（参见 playbooks/01-head-fake 与 playbooks/04-tiered-defense-mismatch）。
+  - term: 大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低
+    why: 未出现 >=3.25/3.5 超大球开放对攻，受让方缺乏破门解构深盘的进攻期望。
+    instead: 核查大小球卡口与净胜 1 球让平边界（参见 playbooks/06-ou-handicap-divergence）。
 ---
 
 # 战法 07：深盘高水派发出货与对攻穿盘解构型

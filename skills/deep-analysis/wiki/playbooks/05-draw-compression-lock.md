@@ -7,13 +7,13 @@ tags:
   - draw-lock
   - big-five-draw
   - probability-dominance
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: constantinou_2022_ah_1x2
@@ -25,7 +25,13 @@ sources:
   - id: goto_2026_oo_epc
     resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
     title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
-not: 若欧洲五巨头平赔临盘反弹 >=3.50 且平博去水平率 <23%、亚盘升回半球低水生死盘，锁平证伪；若受让方获得主流机构断崖暴砸且受让方去水胜率 > 平局去水概率，首选必须给受让方独赢、平局退居次选。
+not:
+  - term: 欧洲五巨头平赔临盘全线反弹 >=3.50（平博去水平率 <23%）且亚盘升回 -0.5 半球低水生死盘（no_refund）
+    why: 做市商撤回平半输半缓冲池并压低生死盘贴水，锁平吃半水前提已瓦解。
+    instead: 改按半球生死盘真实设防评估优势方独赢（参见 concepts/04-handicap-tier-taxonomy）。
+  - term: 受让方独赢获平博/澳彩断崖暴砸且受让方 OO-EPC 去水胜率高于平局去水概率
+    why: 资金主权与真实防守重心落在受让方直接赢球打穿，而非维持均势闷平。
+    instead: 首选直指受让方独赢，平局退居次选对冲（参见 concepts/01-de-vigging-and-oo-epc 去水胜率主权）。
 ---
 
 # 战法 05：浅盘平半真防锁平型（抽水最大化与双态概率主权）

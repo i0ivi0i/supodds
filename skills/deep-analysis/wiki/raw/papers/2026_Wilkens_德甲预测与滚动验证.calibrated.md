@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Sascha Wilkens (2026) — 德甲赛事预测与跨赛季滚动样本外验证"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

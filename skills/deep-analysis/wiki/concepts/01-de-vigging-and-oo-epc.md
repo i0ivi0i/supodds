@@ -7,22 +7,32 @@ tags:
   - de-vigging
   - overround
   - probability-dominance
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: goto_2026_oo_epc
     resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
     title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
+    usage_count: 268
   - id: dimitriadis_2021_corp
     resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
-not: 严禁大模型心算或手搓比例归一替代 devig_oo_epc；严禁把去水概率直接等同于最终推演结论而不做跨市场亚盘与时序验证。
+usage_window:
+  from: "2026-10-10T00:00:00Z"
+  to: "2026-11-05T23:59:59Z"
+not:
+  - term: 心算或比例归一替代 devig_oo_epc
+    why: 比例归一忽略庄家在长尾高赔端承担的巨大赔付方差（Favorite-Longshot Bias），且大模型心算极易引入主观迎合偏差。
+    instead: 强制调用官方 sports-math 工具 devig_oo_epc 获取无偏去水概率与抽水率（Margin）。
+  - term: 单凭欧指 OO-EPC 去水概率直接拍板最终 1X2 结论
+    why: OO-EPC 仅反映 1X2 单市场隐含共识，无法单独识别欧指降赔引流而亚盘拒不升档的跨市场出货。
+    instead: 对照 concepts/03-asian-handicap-and-euro-mapping 与 playbooks/03-price-over-handicap 做欧亚三盘联审。
 ---
 
 # OO-EPC 等置信收益去水与概率主权基准

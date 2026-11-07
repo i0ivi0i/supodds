@@ -208,7 +208,7 @@ class DownstreamContractTest(unittest.TestCase):
         index_text = (wiki / "index.md").read_text(encoding="utf-8")
         self.assertTrue(
             index_text.startswith('---\nokf_version: "0.2"\n---\n'),
-            "wiki/index.md must carry only okf_version: \"0.2\" in frontmatter (OKF v0.2 §8, §12)",
+            'wiki/index.md must carry only okf_version: "0.2" in frontmatter (OKF v0.2 §8, §12)',
         )
         sec3_match = re.search(r"## 三、盘赔微元特征快速路由表\s+(.*?)\n---", index_text, re.S)
         assert sec3_match is not None, "wiki/index.md must retain §三 routing table"
@@ -217,6 +217,8 @@ class DownstreamContractTest(unittest.TestCase):
             if line.startswith("|") and not line.startswith("| 当场观测") and not line.startswith("| :---")
         ]
         self.assertEqual(len(sec3_rows), 8, "wiki/index.md §三 must keep exactly 8 routing rows")
+        self.assertIn("stale_after", index_text, "wiki/index.md §四 must govern draft items with stale_after")
+        self.assertIn("Gap-1", index_text, "wiki/index.md §四 must track Gap-1/2/3 residual types")
 
         log_text = (wiki / "log.md").read_text(encoding="utf-8")
         self.assertFalse(log_text.startswith("---"), "wiki/log.md must not have YAML frontmatter (OKF v0.2 §9)")
@@ -235,11 +237,23 @@ class DownstreamContractTest(unittest.TestCase):
             self.assertGreater(end_idx, 0, f"{rel} missing frontmatter end")
             fm = text[4:end_idx]
             self.assertRegex(fm, r"(?m)^type:\s+(Concept|Playbook)\s*$", f"{rel} invalid type")
-            self.assertIn("\nstatus: published\n", f"\n{fm}\n", f"{rel} must set status: published")
-            self.assertIn("\ngenerated:\n  by: agent:hermes/deep-analysis\n", f"\n{fm}\n", f"{rel} missing generated provenance")
+            self.assertRegex(
+                fm,
+                r"(?m)^status:\s+(draft|stable|deprecated)\s*$",
+                f"{rel} must use official OKF v0.2 status enum (draft|stable|deprecated)",
+            )
+            self.assertIn("\nstatus: stable\n", f"\n{fm}\n", f"{rel} curated baseline must be status: stable")
+            self.assertNotIn("status: published", fm, f"{rel} must not use non-standard status: published")
+            self.assertIn("\ngenerated:\n  by: hermes/deep-analysis\n", f"\n{fm}\n", f"{rel} missing OKF §7 generated.by (<producer>/<version>)")
             self.assertIn("\nverified:\n  by: human:i0ivi0i\n", f"\n{fm}\n", f"{rel} missing human-reviewed verified object")
             self.assertIn("\nsources:\n  - id: ", f"\n{fm}\n", f"{rel} sources must be dict list with id/resource/title")
-            self.assertRegex(fm, r"(?m)^not:\s+.+$", f"{rel} must preserve not: falsifier guard")
+            if path.parent.name == "concepts":
+                self.assertIn("\nusage_window:\n  from: \"2026-10-10T00:00:00Z\"\n", f"\n{fm}\n", f"{rel} must place usage_window as sibling of sources with ISO-8601 UTC datetime (OKF §5.1)")
+            self.assertRegex(
+                fm,
+                r"(?ms)^not:\s*\n(?:\s*-\s+term:\s+.+\n\s+why:\s+.+\n\s+instead:\s+.+\n?)+",
+                f"{rel} must use OKF v0.2 structured not: list with term/why/instead",
+            )
             self.assertNotIn("\nrelated:", f"\n{fm}\n", f"{rel} must use standard Markdown links instead of frontmatter related list")
             for res_path in re.findall(r"^\s*resource:\s*(\S+)\s*$", fm, re.M):
                 target = (path.parent / res_path).resolve()
@@ -254,7 +268,8 @@ class DownstreamContractTest(unittest.TestCase):
             end_idx = text.find("\n---\n", 4)
             self.assertGreater(end_idx, 0, f"{rel} missing frontmatter end")
             fm = text[4:end_idx]
-            self.assertIn("\nstatus: published\n", f"\n{fm}\n", f"{rel} must have status: published")
+            self.assertIn("\nstatus: stable\n", f"\n{fm}\n", f"{rel} must have status: stable")
+            self.assertNotIn("status: published", fm, f"{rel} must not use non-standard status: published")
             self.assertIn("\nverified:\n  by: human:i0ivi0i\n", f"\n{fm}\n", f"{rel} must have verified object")
 
         scan_files = [wiki / "index.md", wiki / "log.md"] + cp_files + sorted(refs.glob("*.md"))
@@ -270,6 +285,38 @@ class DownstreamContractTest(unittest.TestCase):
 
         sec5_links = re.findall(r"\]\((raw/papers/[^)\s#]+\.calibrated\.md)\)", index_text)
         self.assertEqual(len(set(sec5_links)), 19, "wiki/index.md §五 must link all 19 calibrated papers")
+
+    def test_residual_contract_card_and_post_review_taxonomy(self):
+        ref03 = (ROOT / "skills/deep-analysis/references/03-裁决与交接.md").read_text(encoding="utf-8")
+        deep_skill = (ROOT / "skills/deep-analysis/SKILL.md").read_text(encoding="utf-8")
+        rec_skill = (ROOT / "skills/recommendation/SKILL.md").read_text(encoding="utf-8")
+        pr_ref01 = (ROOT / "skills/post-review/references/01-论文与庄家复盘.md").read_text(encoding="utf-8")
+        pr_ref02 = (ROOT / "skills/post-review/references/02-报告与记忆.md").read_text(encoding="utf-8")
+        pr_ref04 = (ROOT / "skills/post-review/references/04-累计战绩与复盘总表.md").read_text(encoding="utf-8")
+
+        self.assertIn("card_version: 3", ref03, "03-裁决与交接.md must define card_version: 3")
+        for key in ("regime:", "ah_tier_and_refund:", "market_vector:", "delta_p_pin:", "revert_ratio:", "ah_euro_gap:"):
+            self.assertIn(key, ref03, f"03-裁决与交接.md must define residual coordinate key {key}")
+        self.assertNotIn('  poisson:\n    status: "未算"', ref03, "03-裁决与交接.md must remove dead mechanism.poisson YAML block")
+
+        self.assertIn("regime", deep_skill, "deep-analysis/SKILL.md must list regime in announce.memory_summary")
+        self.assertIn("market_vector", deep_skill, "deep-analysis/SKILL.md must list market_vector in announce.memory_summary")
+        self.assertIn("not:", deep_skill, "deep-analysis/SKILL.md must require checking playbook frontmatter not: exclusions")
+
+        self.assertIn("regime", rec_skill, "recommendation/SKILL.md must verify regime sealing")
+        self.assertIn("market_vector", rec_skill, "recommendation/SKILL.md must verify market_vector sealing")
+
+        for token in ("Noise", "Gap-1", "Gap-2", "Gap-3", "Mincer-Zarnowitz", "stale_after"):
+            self.assertIn(token, pr_ref01, f"01-论文与庄家复盘.md must define {token}")
+        self.assertIn("有向残差", pr_ref02, "02-报告与记忆.md must include signed residual output in review report/archive")
+        self.assertIn("1.4 残差归因与有向残差累计汇总", pr_ref02, "02-报告与记忆.md Step 5 must wire incremental delta for 04 §1.4")
+        self.assertIn("Gap-1", pr_ref04, "04-累计战绩与复盘总表.md must include aggregate residual category counters")
+        ref01_da = (ROOT / "skills/deep-analysis/references/01-看数与物理基准.md").read_text(encoding="utf-8")
+        self.assertNotIn("announce.memory_summary.mechanism.poisson", ref01_da, "01-看数与物理基准.md must not reference removed mechanism.poisson field")
+        self.assertIsNone(
+            re.search(r"\b\d{7}\b", pr_ref04),
+            "04-累计战绩与复盘总表.md must remain free of 7-digit matchId literals (AGENTS.md H2)",
+        )
 
 
 if __name__ == "__main__":

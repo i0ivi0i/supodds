@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: "Andrikogiannopoulou & Papakonstantinou (2011) — 体育博彩市场效率与行为偏差实证研究"
-status: published
+status: stable
 verified:
   by: human:i0ivi0i
   at: "2026-11-07T00:00:00Z"

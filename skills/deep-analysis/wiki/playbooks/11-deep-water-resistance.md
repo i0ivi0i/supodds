@@ -7,13 +7,13 @@ tags:
   - high-draw-eviction
   - zero-zero-sweep
   - full-water-bait
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: winkelmann_2026_anomaly
@@ -25,7 +25,13 @@ sources:
   - id: dimitriadis_2021_corp
     resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
-not: 若让球方升盘后临盘大幅杀水至 <=0.85 超低水，且欧指热门胜赔死死压低、大小球大球低水真实设防，说明强队穿盘攻势获真金白银保护，假摔驱赶假设证伪。
+not:
+  - term: 强队升盘后临盘平博（47）与皇冠（3）将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
+    why: 做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。
+    instead: 改按低水深盘超额设防正路落槌（参见 playbooks/04-tiered-defense-mismatch）。
+  - term: 单纯因为欧指平赔 >=3.90 就机械排除平局
+    why: 强弱悬殊盘口的高平赔常为做市商清空平局对冲池的情绪驱赶道具（Levitt 2004），平局处于筹码真空。
+    instead: 当跳档升盘挂 >=1.05 满水悬空且下盘密防硬朗时，保留冷平通杀防线。
 ---
 
 # 战法 11：深盘假摔驱赶冷平通杀型（脉冲升盘满水 & 高平赔情绪驱赶）

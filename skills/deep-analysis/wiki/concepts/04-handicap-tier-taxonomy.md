@@ -7,25 +7,35 @@ tags:
   - false-shallow
   - shallow-resistance
   - taxonomy
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: levitt_2004_bookmaker
     resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+    usage_count: 268
   - id: constantinou_2022_ah_1x2
     resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
     title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
   - id: feng_2017_goals
     resource: ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
     title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv)"
-not: 严禁将“盘深必下盘、盘浅必上盘”当成机械口诀；严禁混淆欧指赔率高低与亚盘盘口深浅；严禁在均势盘套用深盘热门连降必出的逻辑。
+usage_window:
+  from: "2026-10-10T00:00:00Z"
+  to: "2026-11-05T23:59:59Z"
+not:
+  - term: 脱离两队攻防底牌机械套用“盘深必下盘、盘浅必上盘”
+    why: 真正具备两球以上实力差的强队开一球/球半属实盘而非错盘；名气大但攻防破产的伪强队开平半已属名气深开错盘。
+    instead: 先对比理论档位与实开档位界定实盘/错盘，再结合水位轨迹区分浅盘阻上与浅盘诱上。
+  - term: 在平手盘（0.0 full_refund）套用深盘低赔连降必出的逻辑
+    why: 均势平手盘打平全额退本走水，无明确正路上盘，单边微降常为散户跟风主客题材所致。
+    instead: 按均势盘三端去水概率与主客防守底线配置双选（参见 playbooks/08-late-whipsaw-wash）。
 ---
 
 # 五大盘口层级做市特征与实盘/错盘分类学

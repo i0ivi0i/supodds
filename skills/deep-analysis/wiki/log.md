@@ -2,6 +2,13 @@
 
 > 记录 `skills/deep-analysis/wiki/` 的每次创建、洗净、战法微调、假设转正/淘汰与文献入库动作（Append-only，遵循 Google OKF v0.2 §9 规范）。
 
+## 2026-11-08
+
+- **Residual Contract Card v3 & OKF v0.2 Official Lifecycle Alignment**:
+  - 对齐 `GoogleCloudPlatform/open-knowledge-format` (`SPEC.md` v0.2 §4–§12)：将 `concepts/01..04.md`、`playbooks/01..11.md` 与 `raw/papers/*.md` 的生命周期状态统一迁移至官方枚举 `status: stable`，将 `concepts/01..04` 与 `playbooks/01..11` 的 `not:` 升级为结构化边界列表 `[{term, why, instead}]`，并在高频原典 `sources` 中补充 `usage_count` 与 `usage_window`；
+  - `skills/deep-analysis/references/03-裁决与交接.md` 契约卡升级至 `card_version: 3`：增设 `regime`（联赛层级、亚盘退本结构 `full_refund | half_refund | no_refund`、大小球档位）与 `market_vector`（欧/亚/大小球三时点轨迹与 `delta_p_pin / revert_ratio / ah_euro_gap` 三项张力标量），拔除已暂停的冗余 `mechanism.poisson` 空块；
+  - `skills/post-review/references/01`、`02`、`04` 落地三端有向残差向量 $\mathbf{e}_i = \mathbf{y}_i - \mathbf{p}_i$、Mincer-Zarnowitz 预测误差正交性三问及 `Noise` vs `Gap-1（特征维度缺失）/ Gap-2（样本分组错配）/ Gap-3（逻辑适用越界）` 四类归因，并在 `wiki/index.md` §四 增设残差分类列与 `stale_after` 过期治理。
+
 ## 2026-11-07
 
 - **Hypothesis Sunset & Anti-Overfitting Audit (清理过期假设与校准累计总表)**:

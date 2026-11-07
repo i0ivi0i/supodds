@@ -7,25 +7,35 @@ tags:
   - 1x2-mapping
   - de-bubbling
   - liquidation
-status: published
+status: stable
 generated:
-  by: agent:hermes/deep-analysis
+  by: hermes/deep-analysis
   at: "2026-11-07T00:00:00Z"
 verified:
   by: human:i0ivi0i
-  at: "2026-11-07T00:00:00Z"
+  at: "2026-11-08T00:00:00Z"
   method: actuarial-audit
 sources:
   - id: constantinou_2022_ah_1x2
     resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
     title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+    usage_count: 268
   - id: hegarty_whelan_2023
     resource: ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
     title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925)"
   - id: kaunitz_2017_mispricing
     resource: ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824)"
-not: 严禁把处于公允折算区间内的欧指正常升水误判为“做市商全面弃守”；严禁忽视亚盘四分盘（0.25/0.75/1.25）的半输半赢抽水缓冲机制。
+usage_window:
+  from: "2026-10-10T00:00:00Z"
+  to: "2026-11-05T23:59:59Z"
+not:
+  - term: 将处于亚盘档位公允折算区间内的欧指升水一刀切判为做市商弃守
+    why: 初盘受散户情绪过度低开后向亚盘公允中枢回升属于去泡沫回归（De-bubbling），并非基本面坍塌弃守。
+    instead: 核对亚盘主盘是否稳守原档中低水且欧指未击穿该档位理论上限（参见 playbooks/10-multi-book-consensus-collapse）。
+  - term: 混淆亚盘整球走水盘（full_refund）、四分半退盘（half_refund）与半球生死盘（no_refund）的赔付边界
+    why: 不同退本结构在平局或净胜1球时的庄散资金清算截然不同（Hegarty & Whelan 2024），不能混用同一水位标尺。
+    instead: 在契约卡 regime.ah_tier_and_refund 中显式标定退本结构并匹配对应战法。
 ---
 
 # 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析

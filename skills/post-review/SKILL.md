@@ -51,9 +51,9 @@ metadata: { "emoji": "📋" }
 - **必读门禁**：进入步骤 1.5 前必须读取 `references/01-论文与庄家复盘.md`（`loaded_ref: 01`）。
 - **执行要点**：① 按 `01 §2 步骤 1.5` 先审 N 场过程并输出 `【反证触发判定】`；② 按 `01 §2 步骤 2` 消费 `match-scraper` 模式三交付的标准赛果凭证字典进行分流（完场结算/未完场挂起）；③ 按 `01 §2 步骤 3` 执行胜平负、亚盘（含四分之一球盘拆注 `H₁ = H - 0.25, H₂ = H + 0.25`）、大小球、比分与串关核对；④ 完成 `Brier = MCB - DSC + UNC` 概率分解（泊松按 2026-10-29 铁律保持暂停，免去简表自评；推平分胜负不得因单场方差惩罚降权）。
 
-### 步骤 4～4.6：庄家操盘大起底、反事实与待验证回检（归属 `references/01` §3）
+### 步骤 4～4.6：庄家操盘大起底、残差归因、反事实与待验证回检（归属 `references/01` §3）
 
-- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检（5 场检验 + 21 天日落 + 物理更新 `skills/deep-analysis/wiki/index.md` 打卡数与 `wiki/log.md`）**。
+- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包（三端有向残差 $\mathbf{e}_i = \mathbf{y}_i - \mathbf{p}_i$、Mincer-Zarnowitz 正交三问与 `Noise / Gap-1 / Gap-2 / Gap-3` 归因打卡；单场 `Noise` 零改规，同类 `Gap` 累计 $\ge 3$ 次才入池）**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检（OKF `draft -> stable | deprecated` 5 场检验 + `stale_after` 21 天日落 + 物理更新 `skills/deep-analysis/wiki/index.md` 打卡数与 `wiki/log.md`）**。
 
 ### 步骤 5～8：差量统计、策略复盘、7 列表报告与记忆落盘（归属 `references/02` & `04`）
 
