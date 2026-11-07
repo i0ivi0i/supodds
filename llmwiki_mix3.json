@@ -1,0 +1,138 @@
+{
+ "LLM Wiki 1ヶ月 使ってみた": [
+  {
+   "title": "LLMwikiを1ヶ月使ってみての感想",
+   "url": "https://note.com/ahshi_dayo/n/na4205a94397a"
+  },
+  {
+   "title": "Is Karpathy's viral LLM wiki helpful? Mostly yes.",
+   "url": "https://www.rdworldonline.com/is-karpathys-viral-llm-wiki-helpful-mostly-yes-one-month-in/"
+  },
+  {
+   "title": "LLM Wiki (nvk/llm-wiki)",
+   "url": "https://context7.com/nvk/llm-wiki"
+  },
+  {
+   "title": "ddsyasas/llm-wiki: Open source local-first knowledge base ...",
+   "url": "https://github.com/ddsyasas/llm-wiki"
+  },
+  {
+   "title": "GitHub - microsoft/llmwiki: VS Code extension for a self ...",
+   "url": "https://github.com/microsoft/llmwiki"
+  },
+  {
+   "title": "LLM Wiki — Knowledge Bases for AI Agents",
+   "url": "https://llm-wiki.net/"
+  },
+  {
+   "title": "llmwiki FAQ - Frequently Asked Questions and Answers",
+   "url": "https://llmwiki.atomicstrata.ai/troubleshooting/faq"
+  },
+  {
+   "title": "Pratiyush/llm-wiki: LLM-powered knowledge base from your Claude ...",
+   "url": "https://github.com/Pratiyush/llm-wiki"
+  }
+ ],
+ "LLM Wiki 100ページ 限界": [
+  {
+   "title": "What Is an LLM Wiki? Steps to Build One for Your Team or Business",
+   "url": "https://documentation.ai/blog/what-is-an-llm-wiki"
+  },
+  {
+   "title": "LLM Wikiとは｜RAGとの違いと、専用ツールを買わずに作る方法 ...",
+   "url": "https://www.ai-crew-school.jp/blog/llm-wiki/"
+  },
+  {
+   "title": "llm-wiki-tool",
+   "url": "https://pypi.org/project/llm-wiki-tool/0.5.0/"
+  },
+  {
+   "title": "LLM wikiの現在地 2026",
+   "url": "https://speakerdeck.com/nagatsu/llm-wikinoxian-zai-di-2026"
+  },
+  {
+   "title": "Andrej Karpathy’s LLM Wiki: Full Breakdown and How to Build Your...",
+   "url": "https://realitycheckwithkarthikeya.substack.com/p/andrej-karpathys-llm-wiki-full-breakdown"
+  },
+  {
+   "title": "Limits and Glossary",
+   "url": "https://github.com/JanYork/llm-wiki-cli/wiki/Limits-and-Glossary"
+  },
+  {
+   "title": "LLM Wiki：2026年の新しいAIナレッジアーキテクチャ",
+   "url": "https://www.datacamp.com/ja/blog/llm-wiki"
+  },
+  {
+   "title": "What Is an LLM Wiki? Karpathy's Pattern + Setup Prompts",
+   "url": "https://ivgraph.com/journal/what-is-llm-wiki/"
+  }
+ ],
+ "LLM Wiki 一个月 使用 感受": [
+  {
+   "title": "An LLM wiki changed how I work",
+   "url": "https://www.platformer.news/karpathy-llm-wiki-journalism-productivity/"
+  },
+  {
+   "title": "动手LLM Wiki前，建议你先想明白这些",
+   "url": "https://www.woshipm.com/ai/6393286.html"
+  },
+  {
+   "title": "ddsyasas/llm-wiki: Open source local-first knowledge base ...",
+   "url": "https://github.com/ddsyasas/llm-wiki"
+  },
+  {
+   "title": "先编译，再回答：Karpathy 的知识库模式，被 llm_wiki 做成了 18800 星的桌面应用",
+   "url": "https://blog.ccino.org/p/llm-wiki-beyond-rag-2026/"
+  },
+  {
+   "title": "我把卡帕西的LLM Wiki跑了一遍",
+   "url": "https://www.woshipm.com/ai/6380997.html"
+  },
+  {
+   "title": "Andrej Karpathy's LLM Wiki: Full Breakdown and How to Build ...",
+   "url": "https://nandigamharikrishna.substack.com/p/andrej-karpathys-llm-wiki-full-breakdown"
+  },
+  {
+   "title": "把 Obsidian 交给 Agent：我的 LLM Wiki 使用体验",
+   "url": "https://martinlwx.github.io/zh-cn/a-taste-of-llm-wiki/"
+  },
+  {
+   "title": "LLM Wiki使用感受别再切碎你的知识了",
+   "url": "https://juejin.cn/post/7644244414395400201"
+  }
+ ],
+ "知乎 卡帕西 知识库 LLM Wiki 评价": [
+  {
+   "title": "LLM Wiki不是RAG的平替，选错架构准确率反降12%",
+   "url": "https://post.smzdm.com/p/a827dz87/"
+  },
+  {
+   "title": "卡帕西的LLM Wiki跑不通真实知识库！ - 锅总的程序人生",
+   "url": "https://www.cnblogs.com/zer0Black/p/19927365"
+  },
+  {
+   "title": "我把卡帕西的LLM Wiki跑了一遍",
+   "url": "https://www.woshipm.com/ai/6380997.html"
+  },
+  {
+   "title": "不用RAG！卡帕西的LLM Wiki 方案就很香",
+   "url": "https://paicoding.com/article/detail/2609900040108034"
+  },
+  {
+   "title": "Karpathy 的LLM Wiki 范式，到底值不值得践行？",
+   "url": "https://wangshuyi.substack.com/p/karpathy-llm-wiki"
+  },
+  {
+   "title": "随笔档案「2026年4月25日」：卡帕西的LLM Wiki跑不通真实知识库 ...",
+   "url": "https://www.cnblogs.com/zer0Black/p/archive/2026/04/25"
+  },
+  {
+   "title": "Your LLM Wiki Will Collapse. Here's What's Missing.",
+   "url": "https://gist.github.com/V-interactions/a0d2a62c1b16d1fecf1bd81e8f611fba"
+  },
+  {
+   "title": "卡帕西引爆硅谷！公开「第二大脑」黑科技，1250万人围观",
+   "url": "https://www.163.com/dy/article/KPOTBTIH0511ABV6.html"
+  }
+ ]
+}
