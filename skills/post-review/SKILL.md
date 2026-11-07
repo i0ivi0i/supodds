@@ -6,7 +6,7 @@ metadata: { "emoji": "📋" }
 
 # 赛后复盘与 Evo 环境总控（post-review）
 
-> **工位定位（纯控制台路由器）**：本技能独揽两大职责——**M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件只管模式分流、读取门、闭环验收清单与九步路由；算子与模板细节下沉至 `references/01`、`02`、`03`。
+> **工位定位（纯控制台路由器）**：本技能独揽两大职责——**M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件只管模式分流、读取门、闭环验收清单与九步路由；算子与模板细节下沉至 `references/01`、`02`、`03`、`04`。
 
 **术语**：`OO-EPC` = Goto (2026) 欧指等利润去水概率（市场映射，非最终预测）；`布莱尔分` = Brier score；`CORP` = Dimitriadis 概率校准/可靠性分解（`Brier = MCB - DSC + UNC`）；`认知契约卡` = 赛前冻结的首选次选对冲/关键拍板/庄家假说/反证条件；`三端` = 胜/平/负；`探针` = EvoOntology 只读校验查询。
 
@@ -17,7 +17,7 @@ metadata: { "emoji": "📋" }
 | **M1：赛前 Evo 环境** | 阶段 1→2 建 `data/.evo/current.db` 硬链接、重绑 `data_source`、跑 `validate_semantics` 与只读探针 | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
 | **M2：步骤 1～3.6** | 读赛前推荐、Aiyer 先审过程与反证核验、消费赛果凭证、盘口结算、CORP 分解 | `references/01-论文与庄家复盘.md`（§1–§2） | `loaded_ref: 01` | 缺赛前卡或无官方工具轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]` |
 | **M2：步骤 4～4.6** | 庄家操盘手法大起底（4a–4d）、Constantinou 反事实分析、待验证表 5 场检验 + 21 天日落 | `references/01-论文与庄家复盘.md`（§1 & §3） | `loaded_ref: 01` | 未中首选无切题论文原句（含 `source_location`）→ 拒收；严禁拿偶发事件免责 |
-| **M2：步骤 5～8** | 计算当日与累计差量、策略复盘、置顶法定 7 列表报告、更新 `data/{销售日}/journal.md` 与 `MEMORY.md` | `references/02-报告与记忆.md` | `loaded_ref: 02` | 表头按 `skills/recommendation/SKILL.md §2` 单向引用；严禁搞“表二”或重复加账 |
+| **M2：步骤 5～8** | 计算当日与累计差量、策略复盘、置顶法定 7 列表报告、更新 `data/{销售日}/journal.md` 与 `references/04-累计战绩与复盘总表.md` | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | `loaded_ref: 02, 04` | 表头按 `skills/recommendation/SKILL.md §2` 单向引用；严禁搞“表二”或重复加账 |
 | **M2：步骤 8.5 & 巡检** | Graphify `save-result`/`reflect`、Evo 轨迹核对与 `evolution_status`、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 严守 Eye & Camera Invariant；严禁把胜负战法或单场死尺子写进 `.evoontology` |
 
 ## 1. 闭环验收清单（处理状态与方法证据分开）
@@ -30,7 +30,7 @@ metadata: { "emoji": "📋" }
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
 - [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：核验赛前是否按规约完成全维概念接地、跨市场感知机位接地、做市商核销与七表零截断全覆盖查询（定位 `.evoontology/trajectories/{evo_task_id}.json` 或 `.evoontology/tasks/{evo_task_id}.json`，黑盒核验 `status == "completed"`、`ontology_version` 与当时激活版本（如 `ontology_v4`）一致、`len(errors) == 0`、`len(data_ref.constraints_checked) == data_ref.constraints_total` 且 `constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`semantic_calls` 非空且每批 `skipped == []`、并核验 `len(events) >= 7` 且全部查询事件 `ok == true`、`truncated == false`、无平铺 `LIMIT` 截断），并具备 Graphify 三触点调用；恪守零知识解耦，不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
-- [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `MEMORY.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正或淘汰，超 21 天零触发自动归档。
+- [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `skills/deep-analysis/wiki/index.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
 
 ## 2. M2 赛后复盘九步执行总览（Step 1–9 Router）
 
@@ -53,12 +53,12 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 4～4.6：庄家操盘大起底、反事实与待验证回检（归属 `references/01` §3）
 
-- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检（5 场检验 + 21 天日落 + 物理更新 `MEMORY.md` 打卡数）**。
+- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检（5 场检验 + 21 天日落 + 物理更新 `skills/deep-analysis/wiki/index.md` 打卡数与 `wiki/log.md`）**。
 
-### 步骤 5～8：差量统计、策略复盘、7 列表报告与记忆落盘（归属 `references/02`）
+### 步骤 5～8：差量统计、策略复盘、7 列表报告与记忆落盘（归属 `references/02` & `04`）
 
-- **必读门禁**：进入步骤 5 前必须读取 `references/02-报告与记忆.md`（`loaded_ref: 02`）。
-- **执行要点**：① 按 `02 §1` 计算当日命中率与 `MEMORY.md` 差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘；② 按 `02 §2` 生成复盘报告，**最顶部强制置顶唯一一张标准 7 列表格**（表头按 `skills/recommendation/SKILL.md §2`，第 2 列带完场比分，第 3 列【胜负平】与第 4 列【让球】同时标 `✅ 命中 / ❌ 未中 / 走水 / 赢半 / 输半`，严禁增设“表二”）；③ 按 `02 §3` 单写者规则更新 `data/{销售日}/journal.md`（替换同名 `## 赛后复盘`）与 `MEMORY.md`。
+- **必读门禁**：进入步骤 5 前必须读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`（`loaded_ref: 02, 04`）。
+- **执行要点**：① 按 `02 §1` 计算当日命中率与 `references/04-累计战绩与复盘总表.md` 差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘；② 按 `02 §2` 生成复盘报告，**最顶部强制置顶唯一一张标准 7 列表格**（表头按 `skills/recommendation/SKILL.md §2`，第 2 列带完场比分，第 3 列【胜负平】与第 4 列【让球】同时标 `✅ 命中 / ❌ 未中 / 走水 / 赢半 / 输半`，严禁增设“表二”）；③ 按 `02 §3` 单写者规则更新 `data/{销售日}/journal.md`（替换同名 `## 赛后复盘`）与 `references/04-累计战绩与复盘总表.md`。
 
 ### 步骤 8.5：Graphify 经验归卷与 EvoOntology 进化门禁（归属 `references/03`）
 

@@ -126,7 +126,7 @@ skills/
 | **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、27 个分析采集端点提取、22 家机构核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
 | **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 ≤500 行；操作分册按需加载；泊松暂停） | `evoontology` MCP（`start_ontology_task` ➔ `browse_semantics` ➔ 5 批 `resolve_ontology_task` ➔ `execute_ontology_query` ➔ `finish_ontology_task`；无工具调用熔断）<br/>`sports-math` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
 | **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入当日卷宗 | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + 卷宗审计底账） |
-| **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、战法库反思进化 | `graphify` 错题反思导览 + 长期记忆库 (`MEMORY.md`) | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + `LESSONS.md` 经验图谱自愈 |
+| **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、战法库反思进化 | `graphify` 错题反思导览 + 累计战绩账本 (`references/04-累计战绩与复盘总表.md`) + `skills/deep-analysis/wiki/` | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + `LESSONS.md` 经验图谱自愈 |
 
 **阶段 0 交接**：主会话读取 `meta.md`，按开球时间、用户范围、编号/URL 做最小筛选，并生成 **零件托盘 2**：`work_order`（阶段 0 场次清单，字段按 `deep-analysis` 接单门）；它随托盘 2 进入推演，不再单设 skill。
 
@@ -276,7 +276,7 @@ flowchart TD
   - `17:00` 早盘窗口：锁定开球时间 $\le$ 22:00 的早盘赛事；
   - `21:00` 晚盘窗口：锁定开球时间 > 22:00 及次日凌晨的晚盘赛事；
   - 无符合窗口场次则主动声明空仓，杜绝无意义消耗。
-- 📊 **每天 10:30 (赛后复盘自愈闭环)**：抓取真实赛果 ➔ 计算命中率 ➔ 偏差归因 ➔ 追加更新 `MEMORY.md` 战法库。
+- 📊 **每天 10:30 (赛后复盘自愈闭环)**：抓取真实赛果 ➔ 计算命中率 ➔ 偏差归因 ➔ 追加更新 `skills/post-review/references/04-累计战绩与复盘总表.md` 与 `skills/deep-analysis/wiki/` 战法库。
 
 ### 2. 💬 人工交互指令矩阵
 
@@ -303,15 +303,14 @@ flowchart TD
 │       ├── {matchId}.md     # 可选人类可视化推演快照
 │       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
 │       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
-├── docs/                    # 系统设计规范与工业演化文档
 ├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱与反思词条
+├── plan/                    # 架构演进与工程重构计划书
 ├── skills/                  # 四大高内聚生产车间工位
-│   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md ≤500 行 + references)
+│   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md + references + wiki/ 内聚知识库与论文原典)
 │   ├── match-scraper/       # 工位 1：全权数据进货局（模式一赛程索引 + 模式二七表）
-│   ├── post-review/         # 工位 5：复盘审计局
+│   ├── post-review/         # 工位 5：复盘审计局（含 references/04-累计战绩与复盘总表.md）
 │   └── recommendation/      # 工位 4：战报交付局
 ├── AGENTS.md                # 核心宪章：五大工段中央总控台与最高行为规约
-├── MEMORY.md                # 长期记忆中枢：累计胜率、战法库与血泪教训
 ├── README.md                # 本文件：智能工厂中央总控台看板与上手指南
 └── STRATEGY.md              # 战略大图：产品长期路线图与工业化演进阶梯
 ```

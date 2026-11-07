@@ -4,7 +4,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SKILL_MDS = sorted((ROOT / "skills").rglob("*.md"))
+SKILL_MDS = sorted(
+    p
+    for p in (ROOT / "skills").rglob("*.md")
+    if "wiki/raw/papers/" not in p.relative_to(ROOT).as_posix()
+)
 ROUTER_CAPS = {
     ROOT / "AGENTS.md": 270,
     ROOT / "skills" / "match-scraper" / "SKILL.md": 225,
@@ -31,8 +35,9 @@ FORBIDDEN_READ_TOKENS = (
 
 class DownstreamContractTest(unittest.TestCase):
     def test_all_skill_markdowns_and_memory_ban_legacy_tokens(self):
-        targets = [*SKILL_MDS, ROOT / "MEMORY.md"]
-        for path in targets:
+        self.assertFalse((ROOT / "MEMORY.md").exists(), "Root MEMORY.md must remain retired")
+        self.assertFalse((ROOT / "docs").exists(), "Root docs/ directory must remain retired")
+        for path in SKILL_MDS:
             text = path.read_text(encoding="utf-8")
             rel = path.relative_to(ROOT).as_posix()
             for token in FORBIDDEN_READ_TOKENS:

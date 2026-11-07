@@ -7,20 +7,20 @@ RETURN_TO: 执行步骤 8.5
 
 在完成记忆入账后，自动触发 Graphify 官方自进化反思飞轮，更新知识图谱工作记忆、错题集与置信度半衰期：
 1. **沉淀实战记忆（Three CLI Outcomes + Two Governance States）**：
-   复盘完成后，通过标准 `graphify save-result` 命令将每场博弈推演与实际对账结果写入工作记忆（`graphify-out/memory/`）。官方 CLI `--outcome` 只有 `{useful, dead_end, corrected}` 三个值；`retired` / `adopted` 是治理状态，不是 CLI 参数：`retired` 映射 `dead_end`，`adopted` 用 `useful` 记录并在 `MEMORY.md` 标记：
+   复盘完成后，通过标准 `graphify save-result` 命令将每场博弈推演与实际对账结果写入工作记忆（`graphify-out/memory/`）。官方 CLI `--outcome` 只有 `{useful, dead_end, corrected}` 三个值；`retired` / `adopted` 是治理状态，不是 CLI 参数：`retired` 映射 `dead_end`，`adopted` 用 `useful` 记录并在 `skills/deep-analysis/wiki/` 标记：
    - **`useful`（核心首选命中 · 验证中加权）**：赛前做市商博弈假说与落槌依据被赛果正面印证，强化相关论文节点与战法连接权重：
      `graphify save-result --question "{比赛ID/对阵 核心盘面特征}" --answer "{赛前推导与实际打出首选}" --nodes "{引用的论文或战法节点ID}" --outcome useful --memory-dir graphify-out/memory`
    - **`corrected`（失误反思纠偏 · 归因改进）**：首选未命中或发生重大偏差，启动决策归因审计，指出赛前被忽视的做市陷阱或偏见漏洞：
      `graphify save-result --question "{比赛ID/对阵 核心盘面特征}" --answer "{赛前推导与实际赛果}" --nodes "{引用的论文或战法节点ID}" --outcome corrected --correction "{纠偏发现与战法改进}" --memory-dir graphify-out/memory`
-   - **`retired`（治理状态：假设被证伪淘汰；CLI 用 `dead_end`）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，使用官方 `--outcome dead_end` 标记死胡同，促使 `reflect` 施加半衰期惩罚并降权，同步在 `MEMORY.md` 标记为「已淘汰」：
+   - **`retired`（治理状态：假设被证伪淘汰；CLI 用 `dead_end`）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，使用官方 `--outcome dead_end` 标记死胡同，促使 `reflect` 施加半衰期惩罚并降权，同步从 `skills/deep-analysis/wiki/index.md` 活跃池移除并记录至 `wiki/log.md`：
      `graphify save-result --question "{比赛ID/对阵 假设特征}" --answer "{被证伪事实}" --nodes "{引用的论文或战法节点ID}" --outcome dead_end --memory-dir graphify-out/memory`
-   - **`adopted`（治理状态：经验内化转正；CLI 用 `useful` 记录）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，在 `MEMORY.md` 标记为「已采用（内化为本能）」，其在 `graphify reflect` 中凭借多次 `--outcome useful` 的互证强化（`--min-corroboration 2`），正式固化为长期高频 God Node 骨干枢纽。
+   - **`adopted`（治理状态：经验内化转正；CLI 用 `useful` 记录）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/` 对应战法并记录至 `wiki/log.md`，其在 `graphify reflect` 中凭借多次 `--outcome useful` 的互证强化（`--min-corroboration 2`），正式固化为长期高频 God Node 骨干枢纽。
 2. **聚合并反思自进化（Reflect Flywheel）**：
    运行官方反思算子：
    `graphify reflect --memory-dir graphify-out/memory --out graphify-out/reflections/LESSONS.md`
    聚合并自动刷新 `graphify-out/reflections/LESSONS.md` 与 `.graphify_learning.json`，确保推演大脑在次日分析时通过阶段二导览直接获取最新的实战教训与置信度修正。
 3. **注入官方诚实证据链标准（Honesty Rules）**：
-   所有复盘报告与经验总结中引述的学术论文原句、定理或历史战例，**强制要求带入真实确凿的 `source_location`**（包含具体文件名与段落/页码，如 `source_location: "docs/论文/2022_Constantinou_AH_1X2.pdf#p12"` 或 `source_location: "graphify-out/wiki/5._平博_欧亚双盘核心.md#L15"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
+   所有复盘报告与经验总结中引述的学术论文原句、定理或历史战例，**强制要求带入真实确凿的 `source_location`**（包含具体文件名与段落/页码，如 `source_location: "skills/deep-analysis/wiki/raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.pdf#p12"` 或 `source_location: "graphify-out/wiki/5._平博_欧亚双盘核心.md#L15"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
 
 
 
@@ -33,7 +33,7 @@ RETURN_TO: 执行步骤 8.5
 - **使用心跳时**：多个检查可批量处理（赛前补漏 + 临盘复核 + 赛后补漏在一次轮询中）；需要来自最近消息的对话上下文；时间可略微漂移（每 ~30 分钟一次）。
 - **使用 Cron 时**：精确时间很重要（11:10 赛程同步、17:00/21:00 赛前分析合一、10:30 赛后复盘）；任务需从主会话历史中隔离；想使用不同模型或思考级别。
 - **保持安静 (HEARTBEAT_OK) 条件**：深夜（23:00-08:00）除非紧急；自上次检查以来无新内容；刚检查过（<30分钟）；已完成且无待办、无投递错误。
-- **主动工作边界**：阅读和组织记忆文件；回顾和更新 MEMORY.md；更新文档与对账。
+- **主动工作边界**：阅读和组织当日卷宗；回顾和更新 `references/04-累计战绩与复盘总表.md` 与 `skills/deep-analysis/wiki/`；更新文档与对账。
 
 ### 2. 三大主动巡检补漏实操清单
 
@@ -135,7 +135,7 @@ RETURN_TO: 执行步骤 8.5
   3. 严格执行官方采纳硬门禁：**$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**（零硬伤且胜出次数严格占优），通过后调用 `accept_evolution` 晋升发布并推进 Checkpoint；未通过则执行 `Reject` 保留原版本。
 
 ### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
-1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `MEMORY.md` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
+1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify 与 `deep-analysis/wiki/`）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `skills/deep-analysis/wiki/` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
 2. **偶发不可抗力严禁入本体**：凡因红牌罚下、意外乌龙折射、单方罢赛等突发偶发因素导致的赛果偏差，一律归为不可抗力随机方差，**绝对禁止将此类个案作为规则演化进入本体！**
 3. **独立双盲验证池隔离（Validation Reserve）**：所有提出的 Candidate 补丁，必须在独立的 Validation Reserve（30% 保留池）上与 Parent 进行双盲对照测试，严禁拿训练集本身自圆其说；
 4. **零负面回归合并门禁（Zero Regression Gate）**：Candidate 在独立验证集上必须同时满足：① 数据概念解析与表列接地覆盖率（`Terms & Mappings`）提升；② **历史已通过的合格任务轨迹负面回归率严格为 0%（决不能治好一个新病打翻三个旧病）**！不达标者强制判定为 Reject，宁缺毋滥，保持本体 100% 纯净度！
