@@ -40,7 +40,7 @@ _Why it serves the approach:_ 论文是前人智慧的底座，大模型大局�
 
 ### 系统演进三大技术基座飞轮 (The Three Pillars)
 系统坚定贯彻“零业务代码纯知识库”立宪原则，全流程由三大高内聚基座飞轮协同驱动：
-1. **EvoOntology 语义底座**：专属双层只读语义（对齐官方 ruc-datalab/EvoOntology），负责 22 家做市商机位语义映射与 5 批次原子核销（依循 maxItems:5 源码限制，断言 skipped ≡ []），提供不可篡改的 Trajectory 真实工具轨迹防伪与 Mapping 物理坐标指引，防漏看防看错，严禁大模型裸视长报文与 .md；
+1. **EvoOntology 语义底座**：专属双层只读语义（对齐官方 ruc-datalab/EvoOntology），负责法定做市商机位语义映射与动态分批原子核销（依循 maxItems:5 源码限制，断言 skipped ≡ []），提供不可篡改的 Trajectory 真实工具轨迹防伪与 Mapping 物理坐标指引，防漏看防看错，严禁大模型裸视长报文与 .md；
 2. **Graphify 认知图谱飞轮**：5.6MB 全息因果拓扑，提供全局 God Nodes 骨干枢纽、345 篇 Wiki 导览与三重保鲜生命周期（Commit Hook 增量刷新、Watch 守护态监听、Reflect 赛后错题本自进化），实现 Graph-First 认知优先与理论冲突自愈；
 3. **sports-math 算力引擎**：宿主外部独立纯数学算力微服务，严格执行 Goto (2026) 凸优化去水与 Dixon-Coles 修正泊松，输出绝对无偏客观真值。
 _Why it serves the approach:_ 视网膜负责“精准看数”，认知图谱负责“博弈调兵与错题自愈”，算力引擎负责“客观数学底牌”，三者相辅相成，构筑坚不可摧的职业精算工业流水线。

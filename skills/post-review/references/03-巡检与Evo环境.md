@@ -55,7 +55,7 @@ RETURN_TO: 执行步骤 8.5
   - 检查是否有正式首发出炉或终盘剧烈异动的推演场次；
   - 启动临盘复核流水线：独家调度官方 Scrapling Spider/原生流水线礼貌排队直取（单域名单并发）最新微观首发与终盘流水；
   - **严禁只写单一 .md**：必须首先原子覆盖更新底层无损物理存证 `data/{销售日}/{matchId}.db`（最终七表；27 个分析端点回执与哈希留在抓取层 JSONL），再同步重新渲染可选人类可视化简报 `data/{销售日}/{matchId}.md`；
-  - **看数必经 EvoOntology**：大模型严禁直接使用 `read_file` 裸视海量原始长文本，必须且只能依托 EvoOntology 官方 MCP 工具（`browse_semantics` ➔ `resolve_ontology_task`）按 `coverage_status` 核销，并按 mapping 路径全量提取微观活水数据；
+  - **看数必经 EvoOntology**：大模型严禁直接使用 `read_file` 裸视海量原始长文本，必须且只能依托 EvoOntology 官方 MCP 工具按 `coverage_status` 完成语义接地，并按 mapping 路径全量提取微观活水数据；
   - 输入原「认知契约卡」与新批次，由大模型通盘复核，驱动状态机输出【维持原判】、【微调修正】或【物理熔断】；
   - 若出现网络抓取失败、字段缺失或时点冲突，置顶报警并记录待办，绝不伪造复核记录。
 - **执行分工**：刷新数据走 `skills/match-scraper`；复核推演走 `skills/deep-analysis` 的“方法校准与临盘复核（进入十步前）”；本技能只负责巡检触发、状态机与记录，不另写抓取脚本。
@@ -94,7 +94,7 @@ RETURN_TO: 执行步骤 8.5
    ```
 3. 校验入口的真实指向：`fsutil hardlink list data\\.evo\\current.db` 必须列出目标 `.db`，两者 inode 相同。不是副本，不是第二个库。
 4. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口 `data/.evo/current.db` 的绝对路径。
-5. 以现有问题重建 workload；运行 `validate_semantics`（针对当前激活版本（如 `ontology_v4`，以 `active.json` 为准），验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过（数量以 `validate_semantics` 返回为准），`error_count: 0, warning_count: 0`）。
+5. 以现有问题重建 workload；运行 `validate_semantics`（针对 `.evoontology/active.json` 当前激活版本，验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过，数量以 `validate_semantics` 返回为准，`error_count: 0, warning_count: 0`）。
 6. 跑身份断言，确认读到的就是本场：
    ```sql
    SELECT 比赛ID, 主队, 客队
@@ -121,7 +121,7 @@ RETURN_TO: 执行步骤 8.5
 复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
 
 ### 1. 官方任务轨迹核对（只读，`evolve-ontology` 轨迹验真）
-赛前分析已按规约通过 `start_ontology_task` ➔ 全维概念接地、跨市场感知机位接地与做市商核销 `resolve_ontology_task`（`constraints_checked` 覆盖全部 `severity=block` 约束、`constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`truncated_events == []`，且 `semantic_calls` 非空、`skipped ≡ []`）➔ 7 表零截断全量标准查询（`len(events) >= 7` 且 `error == null`、`truncated == false`，严格执行 `ev_sql_01_fundamentals` ~ `ev_sql_07_ou_moves`，变盘流水严禁无分页 `LIMIT` 截断）➔ `finish_ontology_task` 生成官方轨迹 `.evoontology/trajectories/{task_id}.json`（`task_status == "completed"`、`ontology_version` 与当时激活版本（如 `ontology_v4`）一致 且 `len(errors) == 0`）；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘遵循零知识解耦，只读取并核验官方轨迹凭证，不刺探推演内部私有查询名称，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查《亚盘》《大小球》主表/变盘/阵容表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
+赛前分析已按规约通过官方任务闭环（全维概念接地、跨市场感知机位接地与做市商核销满足 `len(constraints_checked) == constraints_total`、`constraints_failed == []`、`constraints_source in ("resolve","browse_semantics")`（若 `resolve_truncated` 为 true 则必须为 `"browse_semantics"`）、`truncated_events == []`，且 `semantic_calls` 非空、`skipped ≡ []`；7 表零截断全量标准查询满足 `len(events) >= 7` 且 `error == null`、`truncated == false`，变盘流水严禁无分页 `LIMIT` 截断）生成官方轨迹 `.evoontology/trajectories/{task_id}.json`（`task_status == "completed"`、`ontology_version` 与 `.evoontology/active.json` 当时激活版本一致 且 `len(errors) == 0`）；任务 `batch_id` 固定为 `{销售日}_{matchId}`，复盘按此核对。复盘遵循零知识解耦，只读取并核验官方轨迹凭证，不刺探推演内部私有查询名称，**绝对禁止用 `write_file` 另写 `task_{销售日}_{matchId}.json` 之类的自定义轨迹，也绝对禁止手工补造工具结果**。若本场没有官方轨迹、漏查《亚盘》《大小球》主表/变盘/阵容表或存在 `LIMIT` 截断，如实标注 `[赛前未记录完整官方轨迹]`，不补造、不冒充。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
 当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。

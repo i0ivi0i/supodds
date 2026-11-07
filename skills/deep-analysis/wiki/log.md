@@ -4,6 +4,9 @@
 
 ## 2026-11-07
 
+- **Hypothesis Sunset & Anti-Overfitting Audit (清理过期假设与校准累计总表)**:
+  - 按 `01-论文与庄家复盘.md` 延长观察期与日落规约，移除 `2026-09-28` 提出的逾期无超额优势假设 `让平连降且让胜连升时，不得默认只赢一球`（`5 支持 | 4 反对 | 9 样本`，胜率 55.6% 无超额优势，已归入 `AGENTS.md` §5.2 第 5 条通用三维落槌原则）；
+  - 清洗 `skills/post-review/references/04-累计战绩与复盘总表.md` 中的旧分日死表，恢复截至 `2026-11-05` 的 268 场真实累计总账与 30 个联赛分布，同步拔除全仓硬编码的旧本体版本锁与历史具体队名示例。
 - **OKF v0.2 Conformance Upgrade**:
   - 对齐 `GoogleCloudPlatform/open-knowledge-format` (`SPEC.md` v0.2 §2–§12)：`index.md` Frontmatter 收敛为 `okf_version: "0.2"`；`log.md` 切换为纯 ISO 8601 `## YYYY-MM-DD` 日期标题；
   - 升级 `concepts/01..04.md` 与 `playbooks/01..11.md`：补齐 `status: published`、`generated`、`verified: {by: human:i0ivi0i, at: 2026-11-07T00:00:00Z, method: actuarial-audit}`（推导信任等级 `human-reviewed`）与结构化字典列表 `sources: [{id, resource, title}]`，保留领域反证字段 `not:`；

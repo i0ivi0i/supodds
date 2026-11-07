@@ -9,6 +9,12 @@ SKILL_MDS = sorted(
     for p in (ROOT / "skills").rglob("*.md")
     if "wiki/raw/papers/" not in p.relative_to(ROOT).as_posix()
 )
+REPO_MDS = [
+    ROOT / "AGENTS.md",
+    ROOT / "README.md",
+    ROOT / "STRATEGY.md",
+    *SKILL_MDS,
+]
 ROUTER_CAPS = {
     ROOT / "AGENTS.md": 270,
     ROOT / "skills" / "match-scraper" / "SKILL.md": 225,
@@ -30,6 +36,56 @@ FORBIDDEN_READ_TOKENS = (
     "raw/{matchId}.json",
     'version="active"',
     'version: "active"',
+    "ontology_v3",
+    "3000504",
+    "萨尔茨堡",
+    "AC米兰",
+    "拉普拉塔大学生",
+    "弗拉门戈",
+    "FC东京",
+    "水户蜀葵",
+    "2026-03-",
+    "2026-04-",
+)
+FORBIDDEN_ONTOLOGY_SYMBOL_RE = re.compile(
+    r"\b(?:"
+    r"term_[a-z0-9_]+|"
+    r"map_[a-z0-9_]+|"
+    r"constraint_[a-z0-9_]+|"
+    r"con_[a-z0-9_]+|"
+    r"ev_sql_[a-z0-9_]+|"
+    r"ev_cid_dict|"
+    r"ontology_v[1-9]\d*|"
+    r"Sporttery_Pinnacle_Scissors|"
+    r"AH_Opening_To_Live_Trajectory|"
+    r"Euro_AH_Conversion_Mirror|"
+    r"OU_AH_Three_Market_CrossCheck|"
+    r"Draw_Space_Tension_Sensor|"
+    r"Sentinel_Defense|"
+    r"Headfake_Surge|"
+    r"HeadFake_Surge|"
+    r"OU_Cap_Squeeze|"
+    r"Pinnacle_Anchor|"
+    r"Draw_Vacuum_Killer|"
+    r"Euro_Asia_Divergence|"
+    r"Egidi_Score_Reference|"
+    r"Sporttery_HAD_Squeeze|"
+    r"Retail_Sentiment_Radar|"
+    r"Injury_Priced_In"
+    r")\b"
+)
+FORBIDDEN_ONTOLOGY_COUNT_RE = re.compile(
+    r"(?:"
+    r"[3578]\s*个?批次|"
+    r"[3578]\s*批(?:概念|机构|法定|全维|核销|语义|"
+    r"\s*resolve_ontology_task)|"
+    r"批次\s*[AB]\d+|"
+    r"10\s*个?\s*Mappings?|"
+    r"21\s*个?\s*Terms?|"
+    r"20\s*条?\s*Constraints?|"
+    r"22\s*条?\s*Evidence|"
+    r"5-batch\s+semantic"
+    r")"
 )
 
 
@@ -44,22 +100,45 @@ class DownstreamContractTest(unittest.TestCase):
             for token in FORBIDDEN_READ_TOKENS:
                 self.assertNotIn(token, text, f"{rel} still contains legacy token: {token}")
 
+    def test_no_ontology_internal_symbols_or_static_counts_leaked(self):
+        for path in REPO_MDS:
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            sym_match = FORBIDDEN_ONTOLOGY_SYMBOL_RE.search(text)
+            self.assertIsNone(
+                sym_match,
+                f"{rel} leaks internal ontology symbol or version: {sym_match.group(0) if sym_match else ''}",
+            )
+            cnt_match = FORBIDDEN_ONTOLOGY_COUNT_RE.search(text)
+            self.assertIsNone(
+                cnt_match,
+                f"{rel} leaks hardcoded ontology batch/object count: {cnt_match.group(0) if cnt_match else ''}",
+            )
+
+        questions_path = ROOT / ".evoontology" / "workload" / "questions.json"
+        q_text = questions_path.read_text(encoding="utf-8")
+        for stale in ("972", "2910959", "3003937", "2993846", "2993853", "Injury_Priced_In", "HeadFake_Surge", "23家"):
+            self.assertNotIn(stale, q_text, f".evoontology/workload/questions.json still contains stale token: {stale}")
+
     def test_single_canonical_owner_for_evo_batches_and_table_headers(self):
         canonical_ref01 = (ROOT / "skills" / "deep-analysis" / "references" / "01-看数与物理基准.md").resolve()
         canonical_rec = (ROOT / "skills" / "recommendation" / "SKILL.md").resolve()
         canonical_ref03 = (ROOT / "skills" / "deep-analysis" / "references" / "03-裁决与交接.md").resolve()
 
-        batch_owners = []
+        read_gate_owners = []
+        resolve_task_owners = []
         header_owners = []
         constantinou_owners = []
 
-        for path in SKILL_MDS:
+        for path in REPO_MDS:
             resolved = path.resolve()
             text = path.read_text(encoding="utf-8")
             rel = path.relative_to(ROOT).as_posix()
 
-            if "批次 A1" in text or "批次 B1" in text:
-                batch_owners.append(resolved)
+            if "1.2 官方 MCP 语义导航与 Task 轨迹" in text:
+                read_gate_owners.append(resolved)
+            if "resolve_ontology_task" in text:
+                resolve_task_owners.append(resolved)
             if "| 1 | 场次/时间 |" in text:
                 header_owners.append(resolved)
             if re.search(r"Constantinou.*双盘.*自洽硬", text):
@@ -71,12 +150,20 @@ class DownstreamContractTest(unittest.TestCase):
                     f"{rel} duplicates upstream 7-batch/8-Term implementation details instead of pointing to 01 §1.2-1.4",
                 )
 
-        self.assertEqual(batch_owners, [canonical_ref01], "Only 01-看数与物理基准.md may define 批次 A1/B1")
+        self.assertEqual(read_gate_owners, [canonical_ref01], "Only 01-看数与物理基准.md may define §1.2 MCP read gate")
+        self.assertEqual(resolve_task_owners, [canonical_ref01], "Only 01-看数与物理基准.md may reference resolve_ontology_task")
         self.assertEqual(header_owners, [canonical_rec], "Only recommendation/SKILL.md may define the 7-column header table")
         self.assertEqual(constantinou_owners, [canonical_ref03], "Only 03-裁决与交接.md may define the Constantinou dual-market hard lock")
 
         ref01_text = canonical_ref01.read_text(encoding="utf-8")
+        self.assertIn('question_id="q_match_read_active"', ref01_text, "01-看数与物理基准.md must use canonical question_id")
         self.assertNotIn("P(主队进k球)", ref01_text, "Paused Poisson formula block must be archived out of 01-看数与物理基准.md")
+
+    def test_single_owner_execution_details_stay_out_of_router_and_downstream(self):
+        for rel in ("skills/recommendation/SKILL.md", "skills/post-review/SKILL.md"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            for forbidden in ("start_ontology_task", "resolve_ontology_task", "finish_ontology_task"):
+                self.assertNotIn(forbidden, text, f"{rel} must not contain upstream execution tool: {forbidden}")
 
     def test_skill_routers_stay_thin(self):
         for path, max_lines in ROUTER_CAPS.items():
@@ -91,7 +178,9 @@ class DownstreamContractTest(unittest.TestCase):
         self.assertTrue(version.startswith("ontology_v"))
         data = json.loads((base / "versions" / version / "mappings.json").read_text(encoding="utf-8"))
         mappings = data if isinstance(data, list) else data["mappings"]
-        self.assertEqual(len(mappings), 10)
+        self.assertGreater(len(mappings), 0)
+        mapped_tables = {m["table"] for m in mappings}
+        self.assertEqual(mapped_tables, FINAL_TABLES)
         for mapping in mappings:
             self.assertIn(
                 mapping["database_source"],
@@ -167,6 +256,9 @@ class DownstreamContractTest(unittest.TestCase):
                     continue
                 resolved = (path.parent / md_target).resolve()
                 self.assertTrue(resolved.exists(), f"{rel} has broken Markdown link: {md_target}")
+
+        sec5_links = re.findall(r"\]\((raw/papers/[^)\s#]+\.calibrated\.md)\)", index_text)
+        self.assertEqual(len(set(sec5_links)), 19, "wiki/index.md §五 must link all 19 calibrated papers")
 
 
 if __name__ == "__main__":

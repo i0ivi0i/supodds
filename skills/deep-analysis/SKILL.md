@@ -10,7 +10,7 @@ metadata: { "emoji": "📊" }
 | 状态 | 下一步 | 过门条件 | 失败动作 |
 |---|---|---|---|
 | 接单 | 核对工单并守住临开球反抢跑硬门（Pre-Kickoff Integrity Gate） | 工单完整、比赛未开球、身份一致、承诺不因临近开球省略任何步骤 | 已开赛、身份不符、工单残缺或执行途中到点开球 → 停线 |
-| 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、`term_bookmaker` 法定名册核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
+| 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、法定做市商名册核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
 | 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
 | 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
 | 交接 | 写两张卡，装 `announce` 两段 | 字段齐全，无人类报告/原始盘口表 | 字段缺失或夹带展示表 → 停线，回落槌修正 |
@@ -21,11 +21,8 @@ metadata: { "emoji": "📊" }
 
 ```text
 接单: 核对 work_order + 开球时间 + 主客队 + Pre-Kickoff Integrity Gate（宁停线不抢跑）
-看数: start_ontology_task(workspace="{CURRENT_WORKSPACE}/.evoontology", question_id="q_match_read_active", batch_id="{销售日}_{matchId}")
-      -> browse_semantics(workspace="{CURRENT_WORKSPACE}/.evoontology", query="比赛信息 阵容 伤停 欧指 变盘 做市商")
-      -> resolve_ontology_task(task_id, mentions=[...])    # 按 01 §1.2 分批完成概念接地与 `term_bookmaker` 法定名册核销，每批 <=5
-      -> execute_ontology_query(task_id, query, event_id)   # 按 01 §1.4 动态查齐七表（含3张*变盘表与阵容+伤停）
-      -> finish_ontology_task(task_id, final_answer=..., status="completed")
+看数: 按 01 §1.2–1.4 启动官方 Evo Task -> 动态分批概念接地与法定做市商名册核销（每批 <=5）
+      -> 动态查齐七表（含3张*变盘表与阵容+伤停） -> 完成并闭合官方 Task
 推演: devig_oo_epc(home_odds=..., draw_odds=..., away_odds=...)
       # 泊松暂停：不调用 poisson_dixon_coles
 交接: comprehensive_assessment -> memory_summary
@@ -50,7 +47,7 @@ metadata: { "emoji": "📊" }
 
 **核心术语**
 
-- **核销**：在 Evo Task 内按 `01 §1.2` 分批调 `resolve_ontology_task`（每批 `<=5`）；`roster_target` / `resolved_count` / `euro_coverage` 写入 `data_ref`；`skipped ≡ []` 且 `coverage_status` 完整方为合格。
+- **核销**：在 Evo Task 内按 `01 §1.2` 动态分批完成语义接地与做市商核销（每批 `<=5`）；`roster_target` / `resolved_count` / `euro_coverage` 写入 `data_ref`；`skipped ≡ []` 且 `coverage_status` 完整方为合格。
 - **欧指覆盖分级（硬规则）**：实到 **21/21 = FULL**；**18–20/21 且缺项不含核心 4 家 = PARTIAL**（列缺项、信心不高于「中」、不做串关核心）；**<18 或核心 4 家缺一 = BLOCKED**（停线）。
 - **OO-EPC**：`sports-math` 的 `devig_oo_epc` 去水概率；是市场映射，不是最终预测。
 - **三端**：胜、平、负都写“为何出/为何不出”；平局必须写客胜更弱的当场证据。
@@ -76,13 +73,13 @@ metadata: { "emoji": "📊" }
 
 `work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`（`adopted_methods` / `active_hypotheses` / `league_profile`）、`prior_contract_card`。
 
-- **临开球反抢跑硬门**：不早于开球时间立即标已开赛跳过。无论距开球剩几分钟，严禁跳过任何 `resolve_ontology_task` 批次、七表 `execute_ontology_query` 或 `graphify` 三触点；途中到点开球立即按 `[已开赛中止/不补造赛前预测]` 停线。
+- **临开球反抢跑硬门**：不早于开球时间立即标已开赛跳过。无论距开球剩几分钟，严禁跳过任何概念接地与核销批次、七表 `execute_ontology_query` 或 `graphify` 三触点；途中到点开球立即按 `[已开赛中止/不补造赛前预测]` 停线。
 - **方法校准与临盘复核**：读取 `method_notes` 与 `prior_contract_card`（缺失时读本技能 `wiki/index.md`）；只通过 EvoOntology 读本场七表，不读原始 SQLite、不读 `{matchId}.md`、不写临时脚本。
 - **历史复演隔离**：区分实时赛前、未见答案盲测、已知答案复演；只用严格早于开球的资料；见比分结果即标已知答案复演，不计入盲测。
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 调 `resolve_ontology_task` 与 `execute_ontology_query` 零截断查齐本场七表（`ev_sql_01_fundamentals` ~ `ev_sql_07_ou_moves`，严禁平铺 `LIMIT`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
+**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 动态分批完成语义接地、法定做市商名册核销与 `execute_ontology_query` 零截断查齐本场七表（执行返回对象挂载的全部标准零截断 SQL 模板，严禁平铺 `LIMIT`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
 
 **过门条件**：`semantic_calls` 接地完整，七表 `events` 均有真实零截断回执（`len(events) >= 7` 且 `truncated == false`），`coverage_status` 完整，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。
 
@@ -142,7 +139,9 @@ metadata: { "emoji": "📊" }
 
 - `card_version`
 - `identity`：matchId、league、homeTeam、awayTeam、kickoffTime、analysisTime
-- `data_ref`：evo_task_id、db_path、db_sha256、odds_cutoff、devig、**coverage（FULL/PARTIAL + 实到/21 + 缺项）**、constraints_checked、constraints_total、constraints_failed、constraints_source、resolve_truncated、truncated_events、events_count、semantic_calls_count、roster_target、resolved_count、euro_coverage、research
+- `wiki_scan`：table（固定 `index.md#三`）、rows（与路由表行数一致）、matched
+- `wiki_hits`：命中战法数组 `[{page, trigger, effect}]`（未命中写 `[]`）
+- `data_ref`：ontology_version、evo_task_id、seven_tables_zero_truncation、db_path、db_sha256、odds_cutoff、devig、**coverage（FULL/PARTIAL + 实到/21 + 缺项）**、constraints_checked、constraints_total、constraints_failed、constraints_source、resolve_truncated、truncated_events、events_count、semantic_calls_count、roster_target、resolved_count、euro_coverage、research
 - `ten_steps`：按 `references/03-裁决与交接.md` 填写；主文件不定义 10 步名称与逐项规则
 - `decision`：context、primary、secondary、three_dimensions、probabilities、confidence
 - `context`：injury_verification、motivation、not_collected

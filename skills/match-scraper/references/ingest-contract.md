@@ -54,7 +54,7 @@ Euro CIDs belong to the 21 Euro slots. Asian and over/under CIDs are the 7 histo
 | 10Bet | 16 | — |
 | 中国体彩 | 1129 | — |
 
-**Ontology Single Source of Truth**: Bookmaker entity aliases, names, and 5-batch semantic reconciliation mappings are owned exclusively by `.evoontology/versions/ontology_v3/terms.json` (`term_bookmaker`). The ingest contract only binds physical CID presence (4 core anchors + 18 of 21 floor); downstream semantic reconciliation is governed strictly by ontology terms.
+**Ontology Single Source of Truth**: Bookmaker entity aliases, names, and dynamic semantic reconciliation mappings are owned exclusively by `.evoontology/active.json` active version `terms.json`. The ingest contract only binds physical CID presence (4 core anchors + 18 of 21 floor); downstream semantic reconciliation is governed strictly by ontology terms.
 
 Missing bookmakers are a capture omission. The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
 
@@ -63,7 +63,7 @@ Missing bookmakers are a capture omission. The only legal empty state is an offi
 Each row is one endpoint. `ItemList.to_jsonl()` writes one JSON object per line; the build reads it from outside the repository and deletes it after successful promotion.
 
 ```json
-{"match_id":"3000504","endpoint_key":"1x2d.js","content_type":"javascript","content":"...","chars":312540,"raw_sha256":"...","sha256":"...","source_url":"https://txt.titan007.com/1x2/3000504.js","fetched_at":"2026-10-25 12:10:00","status":200,"state":"ok","empty_state":null,"extraction_type":"text"}
+{"match_id":"{matchId}","endpoint_key":"1x2d.js","content_type":"javascript","content":"...","chars":312540,"raw_sha256":"...","sha256":"...","source_url":"https://txt.titan007.com/1x2/{matchId}.js","fetched_at":"{YYYY-MM-DD HH:MM:SS}","status":200,"state":"ok","empty_state":null,"extraction_type":"text"}
 ```
 
 Required fields: `match_id`, `endpoint_key`, `content_type`, `content`, `chars`, `raw_sha256`, `sha256`, `source_url`, `fetched_at`, `status`, `state`, `empty_state`, `extraction_type`. `chars` and both hashes must match the payload. `state` is `ok`, `not_offered`, or `failed`. A short JSONL, a missing key, or a mismatched hash blocks promotion.
@@ -103,21 +103,21 @@ A failed build leaves `data/.build/build.db` for inspection and does not touch t
 
 ## 5. Filled happy path
 
-Use `test_request_plan_has_26_urls` and `test_official_item_exporter_writes_27_jsonl_lines` as the offline evidence for the request/row counts. The real archive `data/2026-10-25/3000504.db` supplies the seven-table example; do not invent values.
+Use `test_request_plan_has_26_urls` and `test_official_item_exporter_writes_27_jsonl_lines` as the offline evidence for the request/row counts. The real archive `data/{销售日}/{matchId}.db` supplies the seven-table structure; do not invent values.
 
 ```text
 输入
-matchId: 3000504
-销售日: 2026-10-25
-主队 / 客队: FC东京 / 水户蜀葵
-竞彩编号: 周日003
-开球时间: 2026-10-25 15:00
+matchId: {matchId}
+销售日: {YYYY-MM-DD}
+主队 / 客队: 主队A / 客队B
+竞彩编号: 场次A
+开球时间: {YYYY-MM-DD HH:MM}
 
 动作
-JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-3000504.jsonl"
+JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
 py -3.13 skills/match-scraper/scripts/ingest_spider.py \
-  --match-id 3000504 --sales-date 2026-10-25 \
-  --home FC东京 --away 水户蜀葵 \
+  --match-id {matchId} --sales-date {YYYY-MM-DD} \
+  --home 主队A --away 客队B \
   --output "$JSONL"
 
 结果
@@ -126,7 +126,7 @@ JSONL: 27 行，所有 endpoint_key 唯一
 ETLX: 7 张表，0 视图，integrity_check=ok
 球队基本情况 56 | 欧指 21 | 欧指变盘 345 | 亚盘 22
 亚盘变盘 162 | 大小球 24 | 大小球变盘 116
-交付: data/2026-10-25/3000504.db
+交付: data/{销售日}/{matchId}.db
 ```
 
 The row counts above are read from the named archive and must be re-read before reuse. A count mismatch means the example is stale, not that the gate passed.
