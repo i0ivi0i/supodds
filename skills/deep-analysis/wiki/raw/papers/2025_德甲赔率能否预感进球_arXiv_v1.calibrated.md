@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "德甲滚球赔率能否预感进球？高频盘赔与进球前市场微观动态研究 (2025 arXiv v1)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Can Betting Odds Anticipate Goals? Evidence from In-Play Betting on the German Bundesliga
 
 > 重建说明：模式 transcribe；来源 `2025_德甲赔率能否预感进球_arXiv_v1.pdf`；共 26 页；原图逐页查看 26/26 页。

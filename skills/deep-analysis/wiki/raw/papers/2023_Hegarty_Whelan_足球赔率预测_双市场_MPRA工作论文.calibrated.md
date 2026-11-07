@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Hegarty & Whelan (2023) — 足球赔率预测：胜平负与亚洲让球双市场校准 (MPRA Paper 116925)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Forecasting Football Match Outcomes: Evidence from the 1X2 and Asian Handicap Betting Markets
 
 > 重建说明：模式 transcribe；来源 `2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.pdf`；共 31 页；原图逐页查看 31/31 页。

@@ -2,16 +2,29 @@
 type: Playbook
 title: 欧亚折合公允均衡与剪刀差反向猎巫破局型（Constantinou 跨市场对齐 & Hegarty 去泡沫回归）
 description: 亚盘平半（-0.25）中水稳固且外围欧指严格处于 [2.03, 2.38] 公允折算区间，国内体彩因散户跟风被动杀水拉大剪刀差时，严禁将外围正常去泡沫误判为弃守。
-status: stable
-verified: 2026-11-07
+tags:
+  - fair-conversion
+  - de-bubbling
+  - sporttery-isolation
+  - anti-witch-hunt
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
-  - ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
-  - ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
-related:
-  - "[[../concepts/03-asian-handicap-and-euro-mapping]]"
-  - "[[05-draw-compression-lock]]"
-  - "[[09-crushing-vig-suppression]]"
+  - id: constantinou_2022_ah_1x2
+    resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+  - id: hegarty_whelan_2023
+    resource: ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
+    title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925)"
+  - id: kaunitz_2017_mispricing
+    resource: ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
+    title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824)"
 not: 若外围亚盘退盘沦为平手或受让方，且平博欧指大幅升破 >2.45 彻底击穿平半理论区间上限，才定性为真实弃守；只要亚盘平半中水未退且欧指在 [2.03, 2.38] 内，严禁反向排除优势方独赢。
 ---
 
@@ -41,3 +54,4 @@ not: 若外围亚盘退盘沦为平手或受让方，且平博欧指大幅升破
 ## 四、反证警戒线 (Falsifiers)
 
 - **击穿折算上限真弃守证伪**：唯有当外围亚盘实质性退盘（如从 `-0.25` 退至 `0.0` 平手高水），且平博欧指飙升突破 `> 2.45`（彻底击穿平半盘 `[2.03, 2.38]` 理论上限）时，去泡沫假设才告证伪，转为真实弃守。
+- **关联概念与战法**：[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[05-draw-compression-lock](05-draw-compression-lock.md)、[09-crushing-vig-suppression](09-crushing-vig-suppression.md)。

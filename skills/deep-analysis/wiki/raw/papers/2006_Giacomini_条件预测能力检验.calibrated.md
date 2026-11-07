@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Giacomini & White (2006) — 条件预测能力检验 (Tests of Conditional Predictive Ability, Econometrica)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Tests of Conditional Predictive Ability
 
 > 重建说明：模式 transcribe；来源 `2006_Giacomini_条件预测能力检验.pdf`；共 34 页；原图逐页查看 34/34 页。

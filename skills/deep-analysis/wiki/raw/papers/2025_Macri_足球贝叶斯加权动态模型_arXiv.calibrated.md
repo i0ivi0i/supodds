@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Macri (2025) — 足球比赛预测的贝叶斯时间加权动态模型 (arXiv:2508.05891)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Bayesian Weighted Discrete-Time Dynamic Models for Association Football Prediction
 
 > 重建说明：模式 transcribe；来源 `2025_Macri_足球贝叶斯加权动态模型_arXiv.pdf`；共 26 页；原图逐页查看 26/26 页。

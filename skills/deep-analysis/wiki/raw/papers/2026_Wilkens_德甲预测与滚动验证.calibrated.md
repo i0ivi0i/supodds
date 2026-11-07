@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Sascha Wilkens (2026) — 德甲赛事预测与跨赛季滚动样本外验证"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Can simple models predict football — and beat the odds? Lessons from the German Bundesliga
 
 > 重建说明：模式 transcribe；来源 `2026_Wilkens_德甲预测与滚动验证.pdf`；共 18 页；原图逐页查看 18/18 页。

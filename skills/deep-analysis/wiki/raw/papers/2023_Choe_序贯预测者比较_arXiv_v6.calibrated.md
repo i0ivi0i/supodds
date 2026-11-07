@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Choe & Ramdas (2023) — 序贯预测者比较与经验伯恩斯坦置信序列 (arXiv:2110.00115 v6)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Comparing Sequential Forecasters
 
 > 重建说明：模式 transcribe；来源 `2023_Choe_序贯预测者比较_arXiv_v6.pdf`；共 61 页；原图逐页查看 61/61 页。

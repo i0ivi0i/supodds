@@ -2,17 +2,29 @@
 type: Concept
 title: 全周期倍率时序动力学与三时点两段位移
 description: 开球前五大时间窗口特征、物理时间戳绝对升序公理、三时点两段位移计算与四大微观做市形态。
-status: stable
-verified: 2026-11-07
+tags:
+  - timeseries
+  - windows
+  - delta-surge
+  - delta-revert
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
-  - ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-related:
-  - "[[01-de-vigging-and-oo-epc]]"
-  - "[[03-asian-handicap-and-euro-mapping]]"
-  - "[[../playbooks/01-head-fake]]"
-  - "[[../playbooks/08-late-whipsaw-wash]]"
+  - id: winkelmann_2026_anomaly
+    resource: ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
+    title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209)"
+  - id: macri_2025_dynamic
+    resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
+    title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
 not: 严禁依赖源端网页行号或“即/早”状态字面替代物理时间戳排序；严禁只看初终两端截面而丢弃日内极值拐点 t_ext。
 ---
 
@@ -43,15 +55,16 @@ $$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{rever
 ## 三、四大经典微观变盘形态
 
 1. **瞬态脉冲折返（Head-Fake，Winkelmann 2026）**：
-   - 指纹：中盘出现单边脉冲式升盘或冲高水位（$\Delta_{\text{surge}}$ 显著），但在临盘迅速退回原盘位并大幅压水（$\Delta_{\text{revert}}$ 反向冲抵，$t_{\text{latest}} \le t_0$）。详见 [[../playbooks/01-head-fake]]。
+   - 指纹：中盘出现单边脉冲式升盘或冲高水位（$\Delta_{\text{surge}}$ 显著），但在临盘迅速退回原盘位并大幅压水（$\Delta_{\text{revert}}$ 反向冲抵，$t_{\text{latest}} \le t_0$）。详见 [01-head-fake](../playbooks/01-head-fake.md)。
 2. **持久阶梯位移（Step-Defense，Levitt 2004）**：
    - 指纹：盘位或水位呈现单调、连续的同向台阶下移（如半球 $0.95 \to 0.90 \to$ 平半 $0.82 \to$ 平手 $0.76$），中途无反弹（$\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$ 同向）。代表知情资金持续打入与做市商真实削减门槛。
 3. **剧烈震荡洗盘（Volatility Wash）**：
-   - 指纹：盘口在相邻两档之间来回跳动 4 次以上，水位高低剧烈交替。做市商通过双向震仓打乱散户持仓信心，驱使资金向中间平局或对立端分流。详见 [[../playbooks/08-late-whipsaw-wash]]。
+   - 指纹：盘口在相邻两档之间来回跳动 4 次以上，水位高低剧烈交替。做市商通过双向震仓打乱散户持仓信心，驱使资金向中间平局或对立端分流。详见 [08-late-whipsaw-wash](../playbooks/08-late-whipsaw-wash.md)。
 4. **死锁不动泄洪（Static Lock）**：
-   - 指纹：胜负两头赔率或亚盘剧烈拉锯，唯独平赔或让平赔率全程死锁不动。死锁项往往是做市商精算完毕的安全对冲泄洪池。详见 [[../playbooks/05-draw-compression-lock]]。
+   - 指纹：胜负两头赔率或亚盘剧烈拉锯，唯独平赔或让平赔率全程死锁不动。死锁项往往是做市商精算完毕的安全对冲泄洪池。详见 [05-draw-compression-lock](../playbooks/05-draw-compression-lock.md)。
 
 ## 四、反证警戒线 (Falsifiers)
 
 - **禁止伪造变盘节点**：源端数据库某机构只有 2 行变盘记录时，如实按 2 行分析，严禁为了凑齐“五阶段表格”而凭空编造中间时间戳。
 - **禁止早盘锚定偏见**：当临盘 6 小时（$t_{\text{ext}} \to t_{\text{latest}}$）发生结构性反向折返时，早盘的旧叙事立即作废，严禁刻舟求剑沿用早盘方向。
+- **关联概念与战法**：[01-de-vigging-and-oo-epc](01-de-vigging-and-oo-epc.md)、[03-asian-handicap-and-euro-mapping](03-asian-handicap-and-euro-mapping.md)。

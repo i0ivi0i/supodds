@@ -2,15 +2,26 @@
 type: Playbook
 title: 低水深盘超额设防型（伤停逆势死卡门槛）
 description: 优势方面临主力伤停或双赛疲劳等全网明牌利空，但平博与皇冠逆势死卡深盘或跨档升盘并贴 <=0.85 超低水真金白银设防。
-status: stable
-verified: 2026-11-07
+tags:
+  - anti-injury-bait
+  - low-water-defense
+  - step-defense
+  - sharp-consensus
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-related:
-  - "[[../concepts/02-odds-timeseries-dynamics]]"
-  - "[[../concepts/04-handicap-tier-taxonomy]]"
-  - "[[01-head-fake]]"
+  - id: macri_2025_dynamic
+    resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
+    title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
 not: 若临盘平博（47）出现断崖退盘降档且贴水升至 >=1.00 高水，或优势方 11 人中轴线伤停 >=8 人且水位虚挂满水（空心造势），则超额设防假设证伪。
 ---
 
@@ -38,3 +49,4 @@ not: 若临盘平博（47）出现断崖退盘降档且贴水升至 >=1.00 高�
 
 - **临盘防线瓦解证伪**：若临盘平博与皇冠突然退盘降档并将贴水推高至 $\ge 1.00$，说明真实知情资金正在撤离，超额设防证伪。
 - **空心造势反例证伪**：若优势方遭遇毁灭性伤停（如缺阵 $\ge 8$ 人且锋线中轴全灭），做市商虽逆势连跳深盘但**贴水高挂满水或欧指平博滞涨分歧**，属于利用逆向心理的“空心造势出货”，严禁盲目追穿盘。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[01-head-fake](01-head-fake.md)。

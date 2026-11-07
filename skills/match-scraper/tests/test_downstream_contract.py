@@ -101,6 +101,73 @@ class DownstreamContractTest(unittest.TestCase):
             serialized = json.dumps(mapping, ensure_ascii=False)
             self.assertNotIn("v_", serialized)
 
+    def test_wiki_okf_v02_conformance(self):
+        wiki = ROOT / "skills" / "deep-analysis" / "wiki"
+        refs = ROOT / "skills" / "deep-analysis" / "references"
+
+        index_text = (wiki / "index.md").read_text(encoding="utf-8")
+        self.assertTrue(
+            index_text.startswith('---\nokf_version: "0.2"\n---\n'),
+            "wiki/index.md must carry only okf_version: \"0.2\" in frontmatter (OKF v0.2 §8, §12)",
+        )
+        sec3_match = re.search(r"## 三、盘赔微元特征快速路由表\s+(.*?)\n---", index_text, re.S)
+        assert sec3_match is not None, "wiki/index.md must retain §三 routing table"
+        sec3_rows = [
+            line for line in sec3_match.group(1).splitlines()
+            if line.startswith("|") and not line.startswith("| 当场观测") and not line.startswith("| :---")
+        ]
+        self.assertEqual(len(sec3_rows), 8, "wiki/index.md §三 must keep exactly 8 routing rows")
+
+        log_text = (wiki / "log.md").read_text(encoding="utf-8")
+        self.assertFalse(log_text.startswith("---"), "wiki/log.md must not have YAML frontmatter (OKF v0.2 §9)")
+        log_h2s = re.findall(r"^##\s+(.+)$", log_text, re.M)
+        self.assertTrue(log_h2s, "wiki/log.md must have at least one H2 date heading")
+        for h2 in log_h2s:
+            self.assertRegex(h2, r"^\d{4}-\d{2}-\d{2}$", f"wiki/log.md H2 must be pure ISO date: {h2}")
+
+        cp_files = sorted(list((wiki / "concepts").glob("*.md")) + list((wiki / "playbooks").glob("*.md")))
+        self.assertEqual(len(cp_files), 15)
+        for path in cp_files:
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            self.assertTrue(text.startswith("---\n"), f"{rel} missing frontmatter start")
+            end_idx = text.find("\n---\n", 4)
+            self.assertGreater(end_idx, 0, f"{rel} missing frontmatter end")
+            fm = text[4:end_idx]
+            self.assertRegex(fm, r"(?m)^type:\s+(Concept|Playbook)\s*$", f"{rel} invalid type")
+            self.assertIn("\nstatus: published\n", f"\n{fm}\n", f"{rel} must set status: published")
+            self.assertIn("\ngenerated:\n  by: agent:hermes/deep-analysis\n", f"\n{fm}\n", f"{rel} missing generated provenance")
+            self.assertIn("\nverified:\n  by: human:i0ivi0i\n", f"\n{fm}\n", f"{rel} missing human-reviewed verified object")
+            self.assertIn("\nsources:\n  - id: ", f"\n{fm}\n", f"{rel} sources must be dict list with id/resource/title")
+            self.assertRegex(fm, r"(?m)^not:\s+.+$", f"{rel} must preserve not: falsifier guard")
+            self.assertNotIn("\nrelated:", f"\n{fm}\n", f"{rel} must use standard Markdown links instead of frontmatter related list")
+            for res_path in re.findall(r"^\s*resource:\s*(\S+)\s*$", fm, re.M):
+                target = (path.parent / res_path).resolve()
+                self.assertTrue(target.exists(), f"{rel} source resource does not exist: {res_path}")
+
+        raw_files = sorted((wiki / "raw" / "papers").glob("*.md"))
+        self.assertEqual(len(raw_files), 21)
+        for path in raw_files:
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            self.assertTrue(text.startswith("---\ntype: Reference\n"), f"{rel} must start with OKF Reference frontmatter")
+            end_idx = text.find("\n---\n", 4)
+            self.assertGreater(end_idx, 0, f"{rel} missing frontmatter end")
+            fm = text[4:end_idx]
+            self.assertIn("\nstatus: published\n", f"\n{fm}\n", f"{rel} must have status: published")
+            self.assertIn("\nverified:\n  by: human:i0ivi0i\n", f"\n{fm}\n", f"{rel} must have verified object")
+
+        scan_files = [wiki / "index.md", wiki / "log.md"] + cp_files + sorted(refs.glob("*.md"))
+        for path in scan_files:
+            text = path.read_text(encoding="utf-8")
+            rel = path.relative_to(ROOT).as_posix()
+            self.assertIsNone(re.search(r"\[\[[^\]]+\]\]", text), f"{rel} still contains [[wikilink]] syntax")
+            for md_target in re.findall(r"\]\(([^)\s#]+\.md)(?:#[^)\s]*)?\)", text):
+                if md_target.startswith(("http://", "https://", "mailto:")):
+                    continue
+                resolved = (path.parent / md_target).resolve()
+                self.assertTrue(resolved.exists(), f"{rel} has broken Markdown link: {md_target}")
+
 
 if __name__ == "__main__":
     unittest.main()

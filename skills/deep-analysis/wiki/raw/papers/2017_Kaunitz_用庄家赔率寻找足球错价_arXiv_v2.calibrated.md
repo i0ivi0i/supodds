@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Kaunitz, Zhong & Kreiner (2017) — 用庄家自己的数字击败庄家：足球博彩市场错价研究 (arXiv:1710.02824)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Beating the bookies with their own numbers - and how the online sports betting market is rigged
 
 > 重建说明：模式 page-aligned；来源 `2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.pdf`；共 30 页；原图逐页查看 30/30 页。

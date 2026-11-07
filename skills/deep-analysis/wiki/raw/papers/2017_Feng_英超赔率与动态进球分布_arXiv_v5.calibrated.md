@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Feng et al. (2017) — 英超赔率与动态进球分布 (arXiv v5)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Evaluating In-Play Probabilities in Association Football
 
 > 重建说明：模式 transcribe；来源 `2017_Feng_英超赔率与动态进球分布_arXiv_v5.pdf`；共 24 页；原图逐页查看 24/24 页。

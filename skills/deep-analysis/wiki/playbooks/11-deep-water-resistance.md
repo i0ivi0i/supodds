@@ -2,16 +2,29 @@
 type: Playbook
 title: 深盘假摔驱赶冷平通杀型（Winkelmann 脉冲升盘满水 & 高平赔情绪驱赶雷达）
 description: 强队初让半球/半一，中盘脉冲式跳档强升深盘并挂 >=1.05 超高满水造势，同时欧指平赔极端顶高（>=3.80~4.30）将散户驱赶至胜负两头，最终 0:0 闷平全盘通杀。
-status: stable
-verified: 2026-11-07
+tags:
+  - pulse-surge
+  - high-draw-eviction
+  - zero-zero-sweep
+  - full-water-bait
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
-related:
-  - "[[../concepts/02-odds-timeseries-dynamics]]"
-  - "[[01-head-fake]]"
-  - "[[02-reverse-inducement]]"
+  - id: winkelmann_2026_anomaly
+    resource: ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
+    title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209)"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: dimitriadis_2021_corp
+    resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
+    title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
 not: 若让球方升盘后临盘大幅杀水至 <=0.85 超低水，且欧指热门胜赔死死压低、大小球大球低水真实设防，说明强队穿盘攻势获真金白银保护，假摔驱赶假设证伪。
 ---
 
@@ -41,3 +54,4 @@ not: 若让球方升盘后临盘大幅杀水至 <=0.85 超低水，且欧指热�
 ## 四、反证警戒线 (Falsifiers)
 
 - **升盘杀水真防证伪**：若强队升盘后，临盘平博与皇冠将上盘水位大幅下压至 $\le 0.85$ 超低水，且欧指胜赔同步压穿低位、大小球大球贴水压入低水，说明属于真实实力升盘防穿，假摔通杀假设立即证伪。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[01-head-fake](01-head-fake.md)、[02-reverse-inducement](02-reverse-inducement.md)。

@@ -2,17 +2,29 @@
 type: Concept
 title: 五大盘口层级做市特征与实盘/错盘分类学
 description: 深盘、半一中盘、浅盘平半、平手均势盘与受让盘的五大做市分类体系，以及浅盘阻上与浅盘诱上的核心鉴别准则。
-status: stable
-verified: 2026-11-07
+tags:
+  - handicap-tiers
+  - false-shallow
+  - shallow-resistance
+  - taxonomy
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
-  - ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
-related:
-  - "[[03-asian-handicap-and-euro-mapping]]"
-  - "[[../playbooks/04-tiered-defense-mismatch]]"
-  - "[[../playbooks/05-draw-compression-lock]]"
-  - "[[../playbooks/07-false-favorite-trap]]"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: constantinou_2022_ah_1x2
+    resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+  - id: feng_2017_goals
+    resource: ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
+    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv)"
 not: 严禁将“盘深必下盘、盘浅必上盘”当成机械口诀；严禁混淆欧指赔率高低与亚盘盘口深浅；严禁在均势盘套用深盘热门连降必出的逻辑。
 ---
 
@@ -26,11 +38,11 @@ not: 严禁将“盘深必下盘、盘浅必上盘”当成机械口诀；严禁
 
 | 盘口层级 | 亚盘区间 | 散户心理与注码偏度 | 做市商核心风控重心 | 典型衍生战法映射 |
 | :--- | :---: | :--- | :--- | :--- |
-| **1. 深盘局** | $\le -1.0$（一球及以上） | 散户盲信豪门大胜穿盘，独赢低赔端筹码高度拥挤 | 严格区分“超低水真防穿盘”与“升盘满水高位派发 / 小球卡口锁 1 球小胜” | [[../playbooks/06-ou-handicap-divergence]]、[[../playbooks/07-false-favorite-trap]]、[[../playbooks/11-deep-water-resistance]] |
-| **2. 中盘生死/四分盘** | `-0.5`（半球）至 `-0.75`（半/一） | 半球为生死关口（赢球全赢、打平全输）；半一提供净胜 1 球赢半缓冲 | 核查欧指是否折合一球却卡死半一超低水拒不升盘（浅盘诱上），或半一高水实防净胜 1 球（让平） | [[../playbooks/03-price-over-handicap]]、[[../playbooks/04-tiered-defense-mismatch]] |
-| **3. 浅盘平半局** | `-0.25`（平手/半球） | 散户贪图“打平只输半”的便宜涌入让球方，或厌恶平局分流两头 | 双态分流：① 五巨头压平赔 $\le 3.35$ 锁平通吃上盘半数本金；② 受让方去水胜率领跑且暴砸时防受让方独赢 | [[../playbooks/05-draw-compression-lock]]、[[../playbooks/10-multi-book-consensus-collapse]] |
-| **4. 均势平手局** | `0.0`（平手盘） | 无明确正路上盘，散户受主客场与近期连胜/连败题材左右 | 严禁套用“低赔热门连降必出”；平局点概率未破 $45\%$ 前双选优先保留主场或低水防守端不败 | [[../playbooks/02-reverse-inducement]]、[[../playbooks/08-late-whipsaw-wash]] |
-| **5. 客让/强让反客为主局** | 客让 `-0.25` 及以上 | 散户受主队主场声势或客队历史低胜率误导，不敢信客队让球 | 弱旅或客队逆势跨档让球且临盘压低水，往往代表持久信息位移（真防客胜）；若客场名气队升盘挂满水且欧指反弹则为派发 | [[../playbooks/04-tiered-defense-mismatch]]、[[../playbooks/07-false-favorite-trap]] |
+| **1. 深盘局** | $\le -1.0$（一球及以上） | 散户盲信豪门大胜穿盘，独赢低赔端筹码高度拥挤 | 严格区分“超低水真防穿盘”与“升盘满水高位派发 / 小球卡口锁 1 球小胜” | [06-ou-handicap-divergence](../playbooks/06-ou-handicap-divergence.md)、[07-false-favorite-trap](../playbooks/07-false-favorite-trap.md)、[11-deep-water-resistance](../playbooks/11-deep-water-resistance.md) |
+| **2. 中盘生死/四分盘** | `-0.5`（半球）至 `-0.75`（半/一） | 半球为生死关口（赢球全赢、打平全输）；半一提供净胜 1 球赢半缓冲 | 核查欧指是否折合一球却卡死半一超低水拒不升盘（浅盘诱上），或半一高水实防净胜 1 球（让平） | [03-price-over-handicap](../playbooks/03-price-over-handicap.md)、[04-tiered-defense-mismatch](../playbooks/04-tiered-defense-mismatch.md) |
+| **3. 浅盘平半局** | `-0.25`（平手/半球） | 散户贪图“打平只输半”的便宜涌入让球方，或厌恶平局分流两头 | 双态分流：① 五巨头压平赔 $\le 3.35$ 锁平通吃上盘半数本金；② 受让方去水胜率领跑且暴砸时防受让方独赢 | [05-draw-compression-lock](../playbooks/05-draw-compression-lock.md)、[10-multi-book-consensus-collapse](../playbooks/10-multi-book-consensus-collapse.md) |
+| **4. 均势平手局** | `0.0`（平手盘） | 无明确正路上盘，散户受主客场与近期连胜/连败题材左右 | 严禁套用“低赔热门连降必出”；平局点概率未破 $45\%$ 前双选优先保留主场或低水防守端不败 | [02-reverse-inducement](../playbooks/02-reverse-inducement.md)、[08-late-whipsaw-wash](../playbooks/08-late-whipsaw-wash.md) |
+| **5. 客让/强让反客为主局** | 客让 `-0.25` 及以上 | 散户受主队主场声势或客队历史低胜率误导，不敢信客队让球 | 弱旅或客队逆势跨档让球且临盘压低水，往往代表持久信息位移（真防客胜）；若客场名气队升盘挂满水且欧指反弹则为派发 | [04-tiered-defense-mismatch](../playbooks/04-tiered-defense-mismatch.md)、[07-false-favorite-trap](../playbooks/07-false-favorite-trap.md) |
 
 ## 三、错盘辨析：浅盘阻上 vs 浅盘诱上
 
@@ -47,3 +59,4 @@ not: 严禁将“盘深必下盘、盘浅必上盘”当成机械口诀；严禁
 
 - **禁止脱离基本面空谈深浅**：真正具备两球以上碾压实力的榜首强队开出一球/球半属于**实盘**而非深盘错盘；名气大但攻防破产的伪强队开出平半已属**名气深开错盘**。
 - **禁止单凭一瞬间的水位定冷热**：必须将【盘位 + 水位 + 时间序列（$t_0 \to t_{\text{ext}} \to t_{\text{latest}}$）+ 22 家机构共识度】四维联审，单截面的 0.80 水或 1.05 水不能单独作为拍板依据。
+- **关联概念与战法**：[03-asian-handicap-and-euro-mapping](03-asian-handicap-and-euro-mapping.md)。

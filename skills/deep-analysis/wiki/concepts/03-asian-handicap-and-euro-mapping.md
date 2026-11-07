@@ -2,17 +2,29 @@
 type: Concept
 title: 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析
 description: Constantinou (2022) 7级欧亚公允折算锚、亚盘四分盘结算机制、水位5档分级以及 Hegarty & Whelan (2023) 去泡沫均值回归与弃守辨析。
-status: stable
-verified: 2026-11-07
+tags:
+  - asian-handicap
+  - 1x2-mapping
+  - de-bubbling
+  - liquidation
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
-  - ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
-  - ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
-related:
-  - "[[01-de-vigging-and-oo-epc]]"
-  - "[[04-handicap-tier-taxonomy]]"
-  - "[[../playbooks/03-price-over-handicap]]"
-  - "[[../playbooks/10-multi-book-consensus-collapse]]"
+  - id: constantinou_2022_ah_1x2
+    resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+  - id: hegarty_whelan_2023
+    resource: ../raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md
+    title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925)"
+  - id: kaunitz_2017_mispricing
+    resource: ../raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md
+    title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824)"
 not: 严禁把处于公允折算区间内的欧指正常升水误判为“做市商全面弃守”；严禁忽视亚盘四分盘（0.25/0.75/1.25）的半输半赢抽水缓冲机制。
 ---
 
@@ -53,7 +65,7 @@ not: 严禁把处于公允折算区间内的欧指正常升水误判为“做市
 当优势方欧指出现拉升且平博（`177`）同步跟拉时，必须依据 Hegarty & Whelan (2023) 双态法则客观裁决，严禁一刀切判死刑：
 1. **去泡沫均值回归（De-bubbling / Equilibrium Discovery）**：
    - 指纹：初盘因散户对名气队的追捧而过度低开（如平半盘初赔仅 `2.05`），后市欧指升至 `2.20 ~ 2.25`，但**亚盘依然稳守平半（`-0.25`）中水（`0.90 ~ 0.96`）未退档**，且欧指仍严格落在 `[2.03, 2.38]` 公允区间内。
-   - 裁决：属于挤出初盘散户情绪泡沫、回归真实均衡价格，优势方独赢资格完全保留（参见 [[../playbooks/10-multi-book-consensus-collapse]]）。
+   - 裁决：属于挤出初盘散户情绪泡沫、回归真实均衡价格，优势方独赢资格完全保留（参见 [10-multi-book-consensus-collapse](../playbooks/10-multi-book-consensus-collapse.md)）。
 2. **基本面坍塌真实弃守（Liquidation）**：
    - 指纹：欧指直接击穿当前亚盘档位的公允上限（如平半盘欧指飙升至 `> 2.45`），且**平博/皇冠亚盘同步退盘降档或挂 $\ge 1.05$ 超高满水定格**。
    - 裁决：做市商在欧亚双线同步放弃设防，坚决转向受让方下盘。
@@ -62,3 +74,4 @@ not: 严禁把处于公允折算区间内的欧指正常升水误判为“做市
 
 - **禁止单凭欧指升水一票否决**：只要亚盘主盘未退档且贴水控制在 $\le 0.96$ 中低水、欧指未击穿该档位理论上限，严禁将正常去泡沫定性为“弃守诱买”。
 - **禁止把副盘超高水当主盘**：多盘口表中深度副盘（如主盘 `-0.25 @ 0.88`，副盘 `-0.5 @ 1.35`）的 `>1.30` 贴水属于衍生盘口正常折算，严禁将其误读为主盘被打爆弃守。
+- **关联概念与战法**：[01-de-vigging-and-oo-epc](01-de-vigging-and-oo-epc.md)、[04-handicap-tier-taxonomy](04-handicap-tier-taxonomy.md)、[03-price-over-handicap](../playbooks/03-price-over-handicap.md)。

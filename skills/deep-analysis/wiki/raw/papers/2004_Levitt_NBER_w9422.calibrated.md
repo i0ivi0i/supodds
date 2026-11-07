@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Steven D. Levitt (2004) — 博彩市场为何与金融市场组织方式截然不同？(NBER Working Paper 9422)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # NBER WORKING PAPER SERIES
 
 > 重建说明：模式 transcribe；来源 `2004_Levitt_NBER_w9422.pdf`；共 42 页；原图逐页查看 42/42 页。

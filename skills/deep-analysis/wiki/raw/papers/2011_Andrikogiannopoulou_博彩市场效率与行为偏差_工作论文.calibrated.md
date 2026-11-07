@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Andrikogiannopoulou & Papakonstantinou (2011) — 体育博彩市场效率与行为偏差实证研究"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Market Efficiency and Behavioral Biases: Evidence from an Online Betting Exchange
 
 > 重建说明：模式 transcribe；来源 `2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文.pdf`；共 33 页；原图逐页查看 33/33 页。

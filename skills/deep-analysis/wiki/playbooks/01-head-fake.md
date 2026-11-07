@@ -2,15 +2,26 @@
 type: Playbook
 title: 假摔震仓做阻型（Winkelmann 瞬态冲击 vs 持久位移）
 description: 优势方中盘借利空题材退盘或挂满水制造弃守假象，临盘6小时断崖折返回踩初盘防线完成震仓赶筹。
-status: stable
-verified: 2026-11-07
+tags:
+  - head-fake
+  - transient-shock
+  - lineup-window
+  - reversion
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
-  - ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
-related:
-  - "[[../concepts/02-odds-timeseries-dynamics]]"
-  - "[[04-tiered-defense-mismatch]]"
-  - "[[08-late-whipsaw-wash]]"
+  - id: winkelmann_2026_anomaly
+    resource: ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
+    title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209)"
+  - id: macri_2025_dynamic
+    resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
+    title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
 not: 若终盘未能回踩初盘水位（t_latest > t_0 水位依然漂在高位），或平博（177/47）同步断崖退盘且高水定格，属于知情资金持久位移（真弃守），假摔假设立即证伪。
 ---
 
@@ -39,3 +50,4 @@ not: 若终盘未能回踩初盘水位（t_latest > t_0 水位依然漂在高位
 ## 四、反证警戒线 (Falsifiers)
 
 - **未回踩证伪**：若临盘至开球前 $t_{\text{latest}}$ 水位始终停留在 $\ge 1.02$ 高位未能回踩初盘（$\Delta_{\text{revert}} \ge 0$），或平博（`177/47`）同步退盘并以高水定格，定性为**持久信息位移（真弃守）**，严禁强套假摔。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[04-tiered-defense-mismatch](04-tiered-defense-mismatch.md)、[08-late-whipsaw-wash](08-late-whipsaw-wash.md)。

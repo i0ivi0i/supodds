@@ -2,16 +2,29 @@
 type: Playbook
 title: 体彩单固逼平通杀与本土哨兵共振辨析型（HAD关闭风控与 88% vs 97.5% 断层审计）
 description: 中国体彩关闭基础胜平负（HAD=None）防低赔稳胆穿仓，以及本土特许哨兵（体彩 1129 / 马会 432）与平博（177/47）同向共振真防 vs 逆向剪刀差诱买的定量辨析。
-status: stable
-verified: 2026-11-07
+tags:
+  - sporttery-sentinel
+  - had-closed
+  - hkjc
+  - pinnacle-scissors
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
-  - ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
-related:
-  - "[[../concepts/01-de-vigging-and-oo-epc]]"
-  - "[[05-draw-compression-lock]]"
-  - "[[10-multi-book-consensus-collapse]]"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: constantinou_2022_ah_1x2
+    resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+  - id: goto_2026_oo_epc
+    resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
+    title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
 not: 体彩（1129）绝不计入国际主流做市商设防家数统计；若体彩单边低赔/降赔但平博（177/47）逆势升水拉大剪刀差且亚盘退档，定性为体彩顺水诱买，本土哨兵真防假设证伪。
 ---
 
@@ -42,4 +55,5 @@ not: 体彩（1129）绝不计入国际主流做市商设防家数统计；若�
 ## 四、反证警戒线 (Falsifiers)
 
 - **HAD 恢复上线证伪**：若临盘体彩重新恢复开售普通胜平负且亚盘超低水护航，单固逼平假设证伪。
-- **公允折算区间保护（防反向猎巫）**：若外围平博与主流欧指虽高于体彩，但严格处于当前亚盘档位的 Constantinou 公允折算区间内且亚盘中低水稳固，详见 [[10-multi-book-consensus-collapse]]，严禁拿体彩剪刀差反向一票否决外围正路。
+- **公允折算区间保护（防反向猎巫）**：若外围平博与主流欧指虽高于体彩，但严格处于当前亚盘档位的 Constantinou 公允折算区间内且亚盘中低水稳固，详见 [10-multi-book-consensus-collapse](10-multi-book-consensus-collapse.md)，严禁拿体彩剪刀差反向一票否决外围正路。
+- **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[05-draw-compression-lock](05-draw-compression-lock.md)。

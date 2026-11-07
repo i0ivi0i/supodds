@@ -2,16 +2,29 @@
 type: Playbook
 title: 临盘剧烈摇水洗盘与极端超高水降级型（Volatility Wash & Extreme Outlier）
 description: 盘口在相邻两档间频繁跳动或单侧出现 >1.25 极端超高水噪音，做市商通过双向震仓分流筹码，推演须锚定三端大盘或降级观望。
-status: stable
-verified: 2026-11-07
+tags:
+  - volatility-wash
+  - extreme-water
+  - alternative-line
+  - risk-downgrade
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
-  - ../raw/papers/2026_Wilkens_德甲预测与滚动验证.calibrated.md
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-related:
-  - "[[../concepts/02-odds-timeseries-dynamics]]"
-  - "[[../concepts/03-asian-handicap-and-euro-mapping]]"
-  - "[[01-head-fake]]"
+  - id: winkelmann_2026_anomaly
+    resource: ../raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md
+    title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209)"
+  - id: wilkens_2026_bundesliga
+    resource: ../raw/papers/2026_Wilkens_德甲预测与滚动验证.calibrated.md
+    title: "Wilkens (2026) — Bundesliga Match Prediction and Rolling Out-of-Sample Validation"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
 not: 严禁把单一机构的 >1.25 极端超高水或副盘水位当成“机构明牌缴械”的一票否决开关；证据打架时必须降级为次级避险，严禁强行定胆。
 ---
 
@@ -39,4 +52,5 @@ not: 严禁把单一机构的 >1.25 极端超高水或副盘水位当成“机�
 
 ## 四、反证警戒线 (Falsifiers)
 
-- **全市场单边共识坍塌证伪**：若不仅亚盘单家爆出超高水，且 22 家欧指与平博亚盘全线单调同向退档降水（无往返摇摆），则不属于洗盘噪音，而是真实基本面坍塌（转入 [[03-price-over-handicap]] 或 [[01-head-fake]] 反例）。
+- **全市场单边共识坍塌证伪**：若不仅亚盘单家爆出超高水，且 22 家欧指与平博亚盘全线单调同向退档降水（无往返摇摆），则不属于洗盘噪音，而是真实基本面坍塌（转入 [03-price-over-handicap](03-price-over-handicap.md) 或 [01-head-fake](01-head-fake.md) 反例）。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)。

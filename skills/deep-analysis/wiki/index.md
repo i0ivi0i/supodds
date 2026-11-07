@@ -1,9 +1,5 @@
 ---
-type: Index
-title: Deep Analysis 庄家做市知识库总索引 (LLM Wiki)
-description: 深度推演工位自包含知识库目录、盘赔微元特征路由表、19篇学术原典映射与5场流转待验证假设池。
-status: stable
-verified: 2026-11-07
+okf_version: "0.2"
 ---
 
 # Deep Analysis 庄家做市知识库总索引 (`wiki/index.md`)
@@ -17,10 +13,10 @@ verified: 2026-11-07
 
 | 页面 | 一句话精算核心 | 关联论文原典 |
 | :--- | :--- | :--- |
-| [[concepts/01-de-vigging-and-oo-epc]] | 东京大学 Goto (2026) OO-EPC 等置信收益去水、抽水压缩辨析與去水胜率第一主权 | `2604.17194`、`2021_Dimitriadis` |
-| [[concepts/02-odds-timeseries-dynamics]] | 开球前五大博弈时间窗口、物理时间戳升序公理與三时点两段位移 ($\Delta_{\text{surge}}, \Delta_{\text{revert}}$) | `2605.30209`、`2025_Macri`、`2004_Levitt` |
-| [[concepts/03-asian-handicap-and-euro-mapping]] | Constantinou (2022) 欧亚 7 级公允折算标尺、亚盘水位五档分级与去泡沫/弃守双态辨析 | `2022_Constantinou`、`2023_Hegarty_Whelan` |
-| [[concepts/04-handicap-tier-taxonomy]] | 深盘、中盘、浅盘平半、平手盘、反客为主五大层级分类学与浅盘阻上/诱上鉴别 | `2004_Levitt`、`2017_Feng` |
+| [concepts/01-de-vigging-and-oo-epc](concepts/01-de-vigging-and-oo-epc.md) | 东京大学 Goto (2026) OO-EPC 等置信收益去水、抽水压缩辨析與去水胜率第一主权 | `2604.17194`、`2021_Dimitriadis` |
+| [concepts/02-odds-timeseries-dynamics](concepts/02-odds-timeseries-dynamics.md) | 开球前五大博弈时间窗口、物理时间戳升序公理與三时点两段位移 ($\Delta_{\text{surge}}, \Delta_{\text{revert}}$) | `2605.30209`、`2025_Macri`、`2004_Levitt` |
+| [concepts/03-asian-handicap-and-euro-mapping](concepts/03-asian-handicap-and-euro-mapping.md) | Constantinou (2022) 欧亚 7 级公允折算标尺、亚盘水位五档分级与去泡沫/弃守双态辨析 | `2022_Constantinou`、`2023_Hegarty_Whelan` |
+| [concepts/04-handicap-tier-taxonomy](concepts/04-handicap-tier-taxonomy.md) | 深盘、中盘、浅盘平半、平手盘、反客为主五大层级分类学与浅盘阻上/诱上鉴别 | `2004_Levitt`、`2017_Feng` |
 
 ---
 
@@ -30,17 +26,17 @@ verified: 2026-11-07
 
 | 编号与页面 | 战法名称 | 盘赔核心指纹 | 真实底牌指向 |
 | :--- | :--- | :--- | :--- |
-| [[playbooks/01-head-fake]] | 假摔震仓做阻型 | 中盘退盘/挂满水赶筹，临盘 6h 断崖回落且 $t_{\text{latest}} \le t_0$ | 让球优势方独赢 / 赢盘 |
-| [[playbooks/02-reverse-inducement]] | 高赔真空冷门通杀型 | 散户扎堆表面低赔 ($\ge 85\%$)，亚盘拒防且大小球锁死 $\le 2.25$ | 高赔冷平或受让冷门通杀 |
-| [[playbooks/03-price-over-handicap]] | 欧亚背离高位出货型 | 欧指单边降水引流，亚盘浅开一档卡死或挂满水拒绝承担净胜球兑付 | 受让方下盘不败 |
-| [[playbooks/04-tiered-defense-mismatch]] | 低水深盘超额设防型 | 优势方曝公开伤停/疲劳利空，平博与皇冠逆势死卡深盘贴 $\le 0.85$ 超低水 | 优势方正路打穿 |
-| [[playbooks/05-draw-compression-lock]] | 浅盘平半真防锁平型 | 亚盘退守或死卡 `-0.25` 中高水，五巨头平赔压至 $\le 3.35$（兼顾受让方概率主权分流） | 首选平局（或受让方去水胜率领跑时首选受让独赢） |
-| [[playbooks/06-ou-handicap-divergence]] | 大小球卡口诱空型 | 亚盘深让营造大胜氛围，大小球死卡 `2.25/2.5` 满水或退盘锁死总进球上限 | 净胜 1 球（让平 `1:0`）或闷平 |
-| [[playbooks/07-false-favorite-trap]] | 深盘高水派发与对攻解构型 | 客场名气队深让 ($\le -1.0$) 挂 $\ge 1.00$ 满水，临盘平博反弹且大小球 $\ge 3.5$ | 受让方对攻爆冷赢盘 |
-| [[playbooks/08-late-whipsaw-wash]] | 临盘剧烈摇水洗盘与异常降级型 | 相邻两档往返跳动 $\ge 4$ 次或单侧出现 $>1.25$ 极端水位噪音 | 查主副盘与三端基准，均势护受让主场或降级避险 |
-| [[playbooks/09-crushing-vig-suppression]] | 体彩单固逼平与哨兵共振辨析型 | 体彩关闭 `HAD=None` 逼平通杀；或马会/体彩与平博同向共振 vs 逆向剪刀差诱买 | 单固关闭防冷平；共振信正路，逆向剪刀差信平博 |
-| [[playbooks/10-multi-book-consensus-collapse]] | 欧亚公允均衡与防反向猎巫型 | 亚盘 `-0.25` 中水稳固，外围欧指在 `[2.03, 2.38]` 公允区间去泡沫，体彩被动杀水 | 尊重外围公允自洽，首选让球优势方独赢 |
-| [[playbooks/11-deep-water-resistance]] | 深盘假摔驱赶冷平通杀型 | 强队中盘脉冲跳档升深盘挂 $\ge 1.05$ 满水，平赔极端顶高 ($\ge 3.90$) 驱赶散户 | 防范 `0:0 / 1:1` 闷平通杀三盘 |
+| [playbooks/01-head-fake](playbooks/01-head-fake.md) | 假摔震仓做阻型 | 中盘退盘/挂满水赶筹，临盘 6h 断崖回落且 $t_{\text{latest}} \le t_0$ | 让球优势方独赢 / 赢盘 |
+| [playbooks/02-reverse-inducement](playbooks/02-reverse-inducement.md) | 高赔真空冷门通杀型 | 散户扎堆表面低赔 ($\ge 85\%$)，亚盘拒防且大小球锁死 $\le 2.25$ | 高赔冷平或受让冷门通杀 |
+| [playbooks/03-price-over-handicap](playbooks/03-price-over-handicap.md) | 欧亚背离高位出货型 | 欧指单边降水引流，亚盘浅开一档卡死或挂满水拒绝承担净胜球兑付 | 受让方下盘不败 |
+| [playbooks/04-tiered-defense-mismatch](playbooks/04-tiered-defense-mismatch.md) | 低水深盘超额设防型 | 优势方曝公开伤停/疲劳利空，平博与皇冠逆势死卡深盘贴 $\le 0.85$ 超低水 | 优势方正路打穿 |
+| [playbooks/05-draw-compression-lock](playbooks/05-draw-compression-lock.md) | 浅盘平半真防锁平型 | 亚盘退守或死卡 `-0.25` 中高水，五巨头平赔压至 $\le 3.35$（兼顾受让方概率主权分流） | 首选平局（或受让方去水胜率领跑时首选受让独赢） |
+| [playbooks/06-ou-handicap-divergence](playbooks/06-ou-handicap-divergence.md) | 大小球卡口诱空型 | 亚盘深让营造大胜氛围，大小球死卡 `2.25/2.5` 满水或退盘锁死总进球上限 | 净胜 1 球（让平 `1:0`）或闷平 |
+| [playbooks/07-false-favorite-trap](playbooks/07-false-favorite-trap.md) | 深盘高水派发与对攻解构型 | 客场名气队深让 ($\le -1.0$) 挂 $\ge 1.00$ 满水，临盘平博反弹且大小球 $\ge 3.5$ | 受让方对攻爆冷赢盘 |
+| [playbooks/08-late-whipsaw-wash](playbooks/08-late-whipsaw-wash.md) | 临盘剧烈摇水洗盘与异常降级型 | 相邻两档往返跳动 $\ge 4$ 次或单侧出现 $>1.25$ 极端水位噪音 | 查主副盘与三端基准，均势护受让主场或降级避险 |
+| [playbooks/09-crushing-vig-suppression](playbooks/09-crushing-vig-suppression.md) | 体彩单固逼平与哨兵共振辨析型 | 体彩关闭 `HAD=None` 逼平通杀；或马会/体彩与平博同向共振 vs 逆向剪刀差诱买 | 单固关闭防冷平；共振信正路，逆向剪刀差信平博 |
+| [playbooks/10-multi-book-consensus-collapse](playbooks/10-multi-book-consensus-collapse.md) | 欧亚公允均衡与防反向猎巫型 | 亚盘 `-0.25` 中水稳固，外围欧指在 `[2.03, 2.38]` 公允区间去泡沫，体彩被动杀水 | 尊重外围公允自洽，首选让球优势方独赢 |
+| [playbooks/11-deep-water-resistance](playbooks/11-deep-water-resistance.md) | 深盘假摔驱赶冷平通杀型 | 强队中盘脉冲跳档升深盘挂 $\ge 1.05$ 满水，平赔极端顶高 ($\ge 3.90$) 驱赶散户 | 防范 `0:0 / 1:1` 闷平通杀三盘 |
 
 ---
 
@@ -48,14 +44,14 @@ verified: 2026-11-07
 
 | 当场观测到的盘赔微元异动 | 第一优先核查页面 | 强制交叉验证动作 |
 | :--- | :--- | :--- |
-| 欧指单边连降，但亚盘卡在浅一档或贴水 $\ge 1.02$ | [[playbooks/03-price-over-handicap]] | 核对 [[concepts/03-asian-handicap-and-euro-mapping]] 7 级折算锚 |
-| 中盘突然退半档或升满水，临盘 6h 杀回低水 | [[playbooks/01-head-fake]] | 计算 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$，确认平博是否同步回踩 |
-| 均势局亚盘退/卡 `-0.25`，五巨头平赔 $\le 3.35$ | [[playbooks/05-draw-compression-lock]] | 比对平局与受让方 OO-EPC 去水概率谁占优 |
-| 强队深让 $\le -1.0$ 挂满水，大小球高开 $\ge 3.25/3.5$ | [[playbooks/07-false-favorite-trap]] | 检查临盘 6h 平博欧指是否滞涨反抽 ($\Delta_{\text{revert}} > 0$) |
-| 强队深让 $\le -0.75$，大小球却死卡 `2.25/2.5` 高水 | [[playbooks/06-ou-handicap-divergence]] | 检查平赔是否 $\ge 3.50$（锁 `1:0` 让平）或 $\le 3.30$（防闷平） |
-| 强队脉冲升盘挂 $\ge 1.05$ 满水，平赔顶上 `3.90~4.30+` | [[playbooks/11-deep-water-resistance]] | 检查受让方密防韧性，防范高平赔真空通杀 |
-| 体彩关闭 `HAD=None` 仅开让球盘，或与平博剪刀差 $\ge 0.25$ | [[playbooks/09-crushing-vig-suppression]] | 核对 [[playbooks/10-multi-book-consensus-collapse]] 排除被动防穿误判 |
-| 爆出主力伤停利空，亚盘反升或死焊 $\le 0.85$ 超低水 | [[playbooks/04-tiered-defense-mismatch]] | 确认非 $\ge 8$ 人毁灭性空心造势后，坚决顺庄打正路 |
+| 欧指单边连降，但亚盘卡在浅一档或贴水 $\ge 1.02$ | [playbooks/03-price-over-handicap](playbooks/03-price-over-handicap.md) | 核对 [concepts/03-asian-handicap-and-euro-mapping](concepts/03-asian-handicap-and-euro-mapping.md) 7 级折算锚 |
+| 中盘突然退半档或升满水，临盘 6h 杀回低水 | [playbooks/01-head-fake](playbooks/01-head-fake.md) | 计算 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$，确认平博是否同步回踩 |
+| 均势局亚盘退/卡 `-0.25`，五巨头平赔 $\le 3.35$ | [playbooks/05-draw-compression-lock](playbooks/05-draw-compression-lock.md) | 比对平局与受让方 OO-EPC 去水概率谁占优 |
+| 强队深让 $\le -1.0$ 挂满水，大小球高开 $\ge 3.25/3.5$ | [playbooks/07-false-favorite-trap](playbooks/07-false-favorite-trap.md) | 检查临盘 6h 平博欧指是否滞涨反抽 ($\Delta_{\text{revert}} > 0$) |
+| 强队深让 $\le -0.75$，大小球却死卡 `2.25/2.5` 高水 | [playbooks/06-ou-handicap-divergence](playbooks/06-ou-handicap-divergence.md) | 检查平赔是否 $\ge 3.50$（锁 `1:0` 让平）或 $\le 3.30$（防闷平） |
+| 强队脉冲升盘挂 $\ge 1.05$ 满水，平赔顶上 `3.90~4.30+` | [playbooks/11-deep-water-resistance](playbooks/11-deep-water-resistance.md) | 检查受让方密防韧性，防范高平赔真空通杀 |
+| 体彩关闭 `HAD=None` 仅开让球盘，或与平博剪刀差 $\ge 0.25$ | [playbooks/09-crushing-vig-suppression](playbooks/09-crushing-vig-suppression.md) | 核对 [playbooks/10-multi-book-consensus-collapse](playbooks/10-multi-book-consensus-collapse.md) 排除被动防穿误判 |
+| 爆出主力伤停利空，亚盘反升或死焊 $\le 0.85$ 超低水 | [playbooks/04-tiered-defense-mismatch](playbooks/04-tiered-defense-mismatch.md) | 确认非 $\ge 8$ 人毁灭性空心造势后，坚决顺庄打正路 |
 
 ---
 
@@ -94,9 +90,9 @@ verified: 2026-11-07
 
 > 位于 `skills/deep-analysis/wiki/raw/papers/`（含 19 篇 `.pdf` 原文、19 篇 `.calibrated.md` 精校译文、`README.md` 与 `核对记录.md`），作为只读学术底料（Layer 1 Raw Sources）：
 
-1. **做市商定价与散户偏见**：`2004_Levitt_NBER_w9422`（极小化最大净赔付损失）、`2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文`（热手谬误与赌徒谬误）。
-2. **欧亚跨市场均衡与去泡沫**：`2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2`（欧亚折算与套利边界）、`2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文`（去泡沫均值回归 vs 弃守）。
-3. **去水算法与市场共识**：`2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models`（Goto OO-EPC 等置信收益去水）、`2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2`（多机构共识与离群错价）、`2403.16282_足球博彩演进_机器学习预测与庄家赔率估算`。
-4. **时序动力学与信息整合**：`2605.30209_识别异常赔率波动与市场动态`（Winkelmann 状态空间与脉冲假摔）、`2025_Macri_足球贝叶斯加权动态模型_arXiv`（临盘离散时间信息加权）、`2025_德甲赔率能否预感进球_arXiv_v1`。
-5. **总进球与净胜球几何相容性**：`2017_Feng_英超赔率与动态进球分布_arXiv_v5`（大小球与让球净胜球支撑集互锁）、`1802.08848_结合历史数据与庄家赔率预测足球比分`。
-6. **概率校准、评分与结果偏见审计**：`2021_Dimitriadis_稳定可靠性图_CORP`（CORP 可靠性分解）、`2019_Wheatcroft_足球概率预测评分`（严格恰当评分规则）、`2023_Aiyer_结果偏见与决策评价`（过程理性 vs 结果偏见）、`2023_Hewamalage_预测评估陷阱与最佳实践`、`2026_Wilkens_德甲预测与滚动验证`、`2023_Choe_序贯预测者比较_arXiv_v6`、`2006_Giacomini_条件预测能力检验`。
+1. **做市商定价与散户偏见**：[2004_Levitt_NBER_w9422](raw/papers/2004_Levitt_NBER_w9422.calibrated.md)（极小化最大净赔付损失）、[2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文](raw/papers/2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文.calibrated.md)（热手谬误与赌徒谬误）。
+2. **欧亚跨市场均衡与去泡沫**：[2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2](raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md)（欧亚折算与套利边界）、[2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文](raw/papers/2023_Hegarty_Whelan_足球赔率预测_双市场_MPRA工作论文.calibrated.md)（去泡沫均值回归 vs 弃守）。
+3. **去水算法与市场共识**：[2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models](raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md)（Goto OO-EPC 等置信收益去水）、[2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2](raw/papers/2017_Kaunitz_用庄家赔率寻找足球错价_arXiv_v2.calibrated.md)（多机构共识与离群错价）、[2403.16282_足球博彩演进_机器学习预测与庄家赔率估算](raw/papers/2403.16282_足球博彩演进_机器学习预测与庄家赔率估算.calibrated.md)。
+4. **时序动力学与信息整合**：[2605.30209_识别异常赔率波动与市场动态](raw/papers/2605.30209_识别异常赔率波动与市场动态.calibrated.md)（Winkelmann 状态空间与脉冲假摔）、[2025_Macri_足球贝叶斯加权动态模型_arXiv](raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md)（临盘离散时间信息加权）、[2025_德甲赔率能否预感进球_arXiv_v1](raw/papers/2025_德甲赔率能否预感进球_arXiv_v1.calibrated.md)。
+5. **总进球与净胜球几何相容性**：[2017_Feng_英超赔率与动态进球分布_arXiv_v5](raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md)（大小球与让球净胜球支撑集互锁）、[1802.08848_结合历史数据与庄家赔率预测足球比分](raw/papers/1802.08848_结合历史数据与庄家赔率预测足球比分.calibrated.md)。
+6. **概率校准、评分与结果偏见审计**：[2021_Dimitriadis_稳定可靠性图_CORP](raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md)（CORP 可靠性分解）、[2019_Wheatcroft_足球概率预测评分](raw/papers/2019_Wheatcroft_足球概率预测评分.calibrated.md)（严格恰当评分规则）、[2023_Aiyer_结果偏见与决策评价](raw/papers/2023_Aiyer_结果偏见与决策评价.calibrated.md)（过程理性 vs 结果偏见）、[2023_Hewamalage_预测评估陷阱与最佳实践](raw/papers/2023_Hewamalage_预测评估陷阱与最佳实践.calibrated.md)、[2026_Wilkens_德甲预测与滚动验证](raw/papers/2026_Wilkens_德甲预测与滚动验证.calibrated.md)、[2023_Choe_序贯预测者比较_arXiv_v6](raw/papers/2023_Choe_序贯预测者比较_arXiv_v6.calibrated.md)、[2006_Giacomini_条件预测能力检验](raw/papers/2006_Giacomini_条件预测能力检验.calibrated.md)。

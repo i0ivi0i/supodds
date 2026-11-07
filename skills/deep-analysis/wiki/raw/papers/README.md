@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "预测与复盘顶刊学术论文库总览"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # 预测与复盘论文（本项目）
 
 比赛战报仍在 `data/`。这里放赔率推演、模型交叉验证与复盘研究的原文和按页转写，不另建案例答案书。**各种足球倍率及其时序推演胜平负仍是预测核心**；研究方法融入原有五技能和完整十步，不替代当场三端比较。

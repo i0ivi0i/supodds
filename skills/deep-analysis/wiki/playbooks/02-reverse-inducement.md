@@ -2,16 +2,29 @@
 type: Playbook
 title: 高赔真空冷门通杀型（Levitt 乘积真理与筹码真空）
 description: 散户狂热扎堆表面低赔热门（注码占比 >=85%），做市商顺应偏见在低赔端迎合出货，利用高赔冷门端筹码真空实现最小净赔付通杀。
-status: stable
-verified: 2026-11-07
+tags:
+  - levitt-payout
+  - draw-vacuum
+  - cold-upset
+  - favorite-trap
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文.calibrated.md
-  - ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
-related:
-  - "[[../concepts/01-de-vigging-and-oo-epc]]"
-  - "[[03-price-over-handicap]]"
-  - "[[11-deep-water-resistance]]"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: andrikogiannopoulou_2011
+    resource: ../raw/papers/2011_Andrikogiannopoulou_博彩市场效率与行为偏差_工作论文.calibrated.md
+    title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral Biases in Sports Betting"
+  - id: dimitriadis_2021_corp
+    resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
+    title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
 not: 若临盘欧指平赔或冷门端大幅跳水 >=0.30 且平博、澳彩同步压低冷门赔率进入刚性防御区间，说明冷门端已非筹码真空，本战法假设证伪。
 ---
 
@@ -40,5 +53,6 @@ $$\text{Net Payout}_i = V \cdot (O_i \cdot w_i - 1)$$
 
 ## 四、反证警戒线 (Falsifiers)
 
-- **冷门转热证伪**：若临盘欧指平赔或冷门赔率断崖跳水 $\ge 0.30$，且平博与澳彩同步将亚盘退档并压死受让方超低水，说明冷门端已有大额知情资金涌入、不再是真空池，此时应按真实退盘弃守战法（[[03-price-over-handicap]]）评估。
+- **冷门转热证伪**：若临盘欧指平赔或冷门赔率断崖跳水 $\ge 0.30$，且平博与澳彩同步将亚盘退档并压死受让方超低水，说明冷门端已有大额知情资金涌入、不再是真空池，此时应按真实退盘弃守战法（[03-price-over-handicap](03-price-over-handicap.md)）评估。
 - **深盘真防证伪**：若亚盘同步跨档升盘并将热门端贴水压死在 $\le 0.82$ 超低水，且大小球打开至 `2.75/3.0` 低水，说明做市商真金白银防热门打穿，严禁强搏冷门。
+- **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[11-deep-water-resistance](11-deep-water-resistance.md)。

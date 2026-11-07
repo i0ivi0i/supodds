@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Hewamalage et al. (2023) — 预测评估陷阱与最佳实践 (Forecast Evaluation Pitfalls and Best Practices)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Forecast Evaluation for Data Scientists: Common Pitfalls and Best Practices
 
 > 重建说明：模式 transcribe；来源 `2023_Hewamalage_预测评估陷阱与最佳实践.pdf`；共 45 页；原图逐页查看 45/45 页。

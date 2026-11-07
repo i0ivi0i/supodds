@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Constantinou (2022) — 亚洲让球盘与胜平负 1X2 市场效率及跨市场预测对比 (arXiv v2)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # The Asian Handicap and the 1X2 Market Efficiency in Association Football
 
 > 重建说明：模式 transcribe；来源 `2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.pdf`；共 30 页；原图逐页查看 30/30 页。

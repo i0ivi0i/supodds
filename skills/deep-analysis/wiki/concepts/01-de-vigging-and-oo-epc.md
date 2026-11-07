@@ -2,15 +2,26 @@
 type: Concept
 title: OO-EPC 等置信收益去水与概率主权基准
 description: 东京大学 Goto (2026) OO-EPC 凸优化去水算法、抽水溢价审计与去水概率主权判定准则。
-status: stable
-verified: 2026-11-07
+tags:
+  - oo-epc
+  - de-vigging
+  - overround
+  - probability-dominance
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
-  - ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
-related:
-  - "[[02-odds-timeseries-dynamics]]"
-  - "[[03-asian-handicap-and-euro-mapping]]"
-  - "[[../playbooks/09-crushing-vig-suppression]]"
+  - id: goto_2026_oo_epc
+    resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
+    title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
+  - id: dimitriadis_2021_corp
+    resource: ../raw/papers/2021_Dimitriadis_稳定可靠性图_CORP.calibrated.md
+    title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS)"
 not: 严禁大模型心算或手搓比例归一替代 devig_oo_epc；严禁把去水概率直接等同于最终推演结论而不做跨市场亚盘与时序验证。
 ---
 
@@ -52,10 +63,11 @@ call_mcp_tool(
 ## 三、落槌与次选防线
 
 - **破除散户半数错觉**：当主胜表面赔率为 `2.10` 时，散户常直觉认为主队胜率过半；而 OO-EPC 去水后真实胜率仅为 `46.06%`，平负合计（不败率）高达 `53.94%`。推演必须以去水真实胜率检验亚盘让球门槛是否深开或浅开。
-- **跨市场几何对齐**：将平博与主流欧指的 OO-EPC 去水胜率对照 [[03-asian-handicap-and-euro-mapping]] 中的 7 级公允折算标尺，识别欧指低水引流与亚盘净胜球底线的张力。
+- **跨市场几何对齐**：将平博与主流欧指的 OO-EPC 去水胜率对照 [03-asian-handicap-and-euro-mapping](03-asian-handicap-and-euro-mapping.md) 中的 7 级公允折算标尺，识别欧指低水引流与亚盘净胜球底线的张力。
 - **双选篮子覆盖**：当受让方去水胜率显著高于平局去水概率（如受让方去水胜率 $31.4\% >$ 平局 $28.6\%$）且获得主流机构暴砸设防时，首选必须直指受让方独赢，平局退居次选对冲。
 
 ## 四、反证警戒线 (Falsifiers)
 
 - **禁止心算伪造**：任何未经过 `devig_oo_epc` 实际调用而手写的百分比，一律视为违规无效。
-- **非终局裁决器**：OO-EPC 去水概率反映的是欧指单市场的隐含共识基准，当出现 [[../playbooks/03-price-over-handicap]]（欧亚背离高位出货）或 [[../playbooks/01-head-fake]]（脉冲假摔）时，最终落槌必须服从三盘联动与让球防守底线。
+- **非终局裁决器**：OO-EPC 去水概率反映的是欧指单市场的隐含共识基准，当出现 [03-price-over-handicap](../playbooks/03-price-over-handicap.md)（欧亚背离高位出货）或 [01-head-fake](../playbooks/01-head-fake.md)（脉冲假摔）时，最终落槌必须服从三盘联动与让球防守底线。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](02-odds-timeseries-dynamics.md)、[09-crushing-vig-suppression](../playbooks/09-crushing-vig-suppression.md)。

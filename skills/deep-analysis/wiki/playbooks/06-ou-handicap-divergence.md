@@ -2,15 +2,26 @@
 type: Playbook
 title: 大小球卡口诱空型（进球空间压缩与让平卡位）
 description: 亚盘深让营造大胜氛围，但大小球死卡 2.25/2.5 满水或退盘限制总进球上限，精准锁死 1:0 极窄小胜（让平）或闷平冷门。
-status: stable
-verified: 2026-11-07
+tags:
+  - ou-cap
+  - goal-space
+  - one-goal-margin
+  - feng-geometry
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
-  - ../raw/papers/1802.08848_结合历史数据与庄家赔率预测足球比分.calibrated.md
-related:
-  - "[[../concepts/03-asian-handicap-and-euro-mapping]]"
-  - "[[../concepts/04-handicap-tier-taxonomy]]"
-  - "[[07-false-favorite-trap]]"
+  - id: feng_2017_goals
+    resource: ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
+    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv)"
+  - id: egidi_2018_poisson_odds
+    resource: ../raw/papers/1802.08848_结合历史数据与庄家赔率预测足球比分.calibrated.md
+    title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in Modelling Football Scores (arXiv:1802.08848)"
 not: 若临盘大小球强行逆势升档至 2.75/3.0 且大球贴水压入 <=0.88 中低水，说明总进球上限真实打开，卡口诱空假设立即证伪。
 ---
 
@@ -39,3 +50,4 @@ not: 若临盘大小球强行逆势升档至 2.75/3.0 且大球贴水压入 <=0.
 ## 四、反证警戒线 (Falsifiers)
 
 - **大球破锁证伪**：若临盘大小球逆势升档至 `2.75 / 3.0` 球且大球水位滑落至 $\le 0.88$ 中低水，说明总进球上限已被打开，卡口诱空假设立即证伪。
+- **关联概念与战法**：[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[07-false-favorite-trap](07-false-favorite-trap.md)。

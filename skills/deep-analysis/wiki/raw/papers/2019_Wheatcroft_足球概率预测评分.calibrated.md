@@ -1,3 +1,13 @@
+---
+type: Reference
+title: "Edward Wheatcroft (2019) — 足球概率预测评分规则评估 (arXiv:1908.08980)"
+status: published
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: page-by-page-ocr-calibration
+---
+
 # Evaluating probabilistic forecasts of football
 
 > 重建说明：模式 transcribe；来源 `2019_Wheatcroft_足球概率预测评分.pdf`；共 29 页；原图逐页查看 29/29 页。

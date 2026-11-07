@@ -2,16 +2,29 @@
 type: Playbook
 title: 浅盘平半真防锁平型（抽水最大化与双态概率主权）
 description: 均势对决中亚盘退守或死卡平半（-0.25）中高水送打平输半便宜，欧洲五巨头系统性压低平赔（<=3.35）设防锁平；兼顾受让方去水概率主权分流。
-status: stable
-verified: 2026-11-07
+tags:
+  - quarter-ball
+  - draw-lock
+  - big-five-draw
+  - probability-dominance
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
-related:
-  - "[[../concepts/01-de-vigging-and-oo-epc]]"
-  - "[[../concepts/04-handicap-tier-taxonomy]]"
-  - "[[09-crushing-vig-suppression]]"
+  - id: constantinou_2022_ah_1x2
+    resource: ../raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv)"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: goto_2026_oo_epc
+    resource: ../raw/papers/2604.17194_Forecast_Sports_Outcomes_under_EMH_Odds_Only_Models.calibrated.md
+    title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194)"
 not: 若欧洲五巨头平赔临盘反弹 >=3.50 且平博去水平率 <23%、亚盘升回半球低水生死盘，锁平证伪；若受让方获得主流机构断崖暴砸且受让方去水胜率 > 平局去水概率，首选必须给受让方独赢、平局退居次选。
 ---
 
@@ -44,3 +57,4 @@ not: 若欧洲五巨头平赔临盘反弹 >=3.50 且平博去水平率 <23%、�
 ## 四、反证警戒线 (Falsifiers)
 
 - **升生死盘破平证伪**：若临盘欧洲五巨头平赔全线反弹升破 $\ge 3.50$（平博去水平率跌破 $23\%$），且亚盘逆势升回 `-0.5` 半球低水生死盘、大小球开放大球，则锁平假设彻底证伪。
+- **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[09-crushing-vig-suppression](09-crushing-vig-suppression.md)。

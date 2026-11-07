@@ -2,17 +2,29 @@
 type: Playbook
 title: 深盘高水派发出货与对攻穿盘解构型（Levitt 客场热门陷阱 & Feng 进球几何互锁）
 description: 名气豪门（尤以客场深让 <=-1.0 为甚）升盘挂 >=1.00 满水派发筹码，临盘 6h 平博欧指滞涨反弹，配合 >=3.5 超大球释放受让方进球期望解构穿盘。
-status: stable
-verified: 2026-11-07
+tags:
+  - away-favorite
+  - high-water-distribution
+  - over-goals-shootout
+  - late-rebound
+status: published
+generated:
+  by: agent:hermes/deep-analysis
+  at: "2026-11-07T00:00:00Z"
+verified:
+  by: human:i0ivi0i
+  at: "2026-11-07T00:00:00Z"
+  method: actuarial-audit
 sources:
-  - ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
-  - ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
-  - ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
-related:
-  - "[[../concepts/02-odds-timeseries-dynamics]]"
-  - "[[../concepts/04-handicap-tier-taxonomy]]"
-  - "[[03-price-over-handicap]]"
-  - "[[06-ou-handicap-divergence]]"
+  - id: levitt_2004_bookmaker
+    resource: ../raw/papers/2004_Levitt_NBER_w9422.calibrated.md
+    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422)"
+  - id: feng_2017_goals
+    resource: ../raw/papers/2017_Feng_英超赔率与动态进球分布_arXiv_v5.calibrated.md
+    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv)"
+  - id: macri_2025_dynamic
+    resource: ../raw/papers/2025_Macri_足球贝叶斯加权动态模型_arXiv.calibrated.md
+    title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891)"
 not: 若临盘平博（177）尖锐胜赔继续下探破低位且亚盘（47）贴水回压至 <=0.85 低水、大小球收拢在 2.5/2.75 防守区间，则派发出货假设立即证伪。
 ---
 
@@ -41,3 +53,4 @@ Levitt (2004) 实证表明，客场名气热门（Visiting Favorites）往往吸
 ## 四、反证警戒线 (Falsifiers)
 
 - **临盘杀水封口证伪**：若临盘平博欧指继续单边下砸（如跌破 `1.40`），且亚盘贴水从满水断崖回压至 $\le 0.85$ 低水、大小球控制在 `2.5 / 2.75` 常规盘位，说明做市商在临盘完成真金白银封口设防，派发假设立即证伪。
+- **关联概念与战法**：[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[03-price-over-handicap](03-price-over-handicap.md)、[06-ou-handicap-divergence](06-ou-handicap-divergence.md)。
