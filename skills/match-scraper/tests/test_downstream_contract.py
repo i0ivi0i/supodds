@@ -438,6 +438,15 @@ class DownstreamContractTest(unittest.TestCase):
             (ROOT / "graphify-out" / "wiki").exists(),
             "graphify-out/wiki shadow wiki must be deleted",
         )
+        for p in REPO_MDS:
+            txt = p.read_text(encoding="utf-8")
+            rel = p.relative_to(ROOT).as_posix()
+            for dead_cmd in ("save-result", "graphify reflect", "LESSONS.md", "graphify-out/wiki"):
+                self.assertNotIn(
+                    dead_cmd,
+                    txt,
+                    f"{rel} still references retired shadow-wiki artifact or command: {dead_cmd}",
+                )
         evo_versions = sorted(p.name for p in (ROOT / ".evoontology" / "versions").iterdir() if p.is_dir())
         for expected_ver in ("ontology_v0", "ontology_v1", "ontology_v2", "ontology_v3", "ontology_v4"):
             self.assertIn(

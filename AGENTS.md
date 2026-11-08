@@ -106,7 +106,7 @@
 | Evo 入口建立与探针 | 阶段 1→2 | `skills/post-review/SKILL.md` | 本场 `.db` 过验后；不读推演 |
 | 全面分析、今天买什么 | 阶段 0→1→2→3 | 主会话 → `match-scraper` → `deep-analysis` → `recommendation` | N 场全量；不缩减 |
 | 给推荐 | 阶段 3（已有推演） | `skills/recommendation/SKILL.md` | 不改首选/次选；不编链接 |
-| 复盘、昨天结果 | 赛后 | `skills/post-review/SKILL.md` | 无卡不评分；不脑补 |
+| 赛后回溯意图（对账、揭晓比分/赛果、昨晚/上轮中没中、为什么错、总结战绩） | 赛后 | `skills/post-review/SKILL.md` | 意图触发（不限“复盘”字眼）；无卡不评分；不脑补 |
 | 停止、跳过、恢复 | 任意 | 主会话 | 不伪造赛前记录 |
 
 **读法**：本仓库 skill 不一定能被 `skill_view` 按名字发现；需要时用 `read_file` 读上表的路径。触发词留在本文件，操作细节留在 skill。

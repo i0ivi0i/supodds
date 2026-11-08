@@ -1,6 +1,6 @@
 ---
 name: post-review
-description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 7 列表格胜负平+让球双列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 Graphify 经验图谱闭环自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。在用户说「复盘」「昨天结果怎么样」「战绩」或每日10:30定时触发时使用。"
+description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 7 列表格胜负平+让球双列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 OKF v0.2 战法库自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。凡用户话语带有赛后回溯、对账、揭晓比分/赛果、追问红黑/错因/战绩等意图（不限是否出现「复盘」二字）或每日10:30定时触发时使用。"
 metadata: { "emoji": "📋" }
 ---
 
@@ -18,7 +18,7 @@ metadata: { "emoji": "📋" }
 | **M2：步骤 1～3.6** | 读赛前推荐、Aiyer 先审过程与反证核验、消费赛果凭证、盘口结算、CORP 分解 | `references/01-论文与庄家复盘.md`（§1–§2） | `loaded_ref: 01` | 缺赛前卡或无官方工具轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]` |
 | **M2：步骤 4～4.6** | 庄家操盘手法大起底（4a–4d）、Constantinou 反事实分析、待验证表 5 场检验 + 21 天日落 | `references/01-论文与庄家复盘.md`（§1 & §3） | `loaded_ref: 01` | 未中首选无切题论文原句（含 `source_location`）→ 拒收；严禁拿偶发事件免责 |
 | **M2：步骤 5～8** | 计算当日与累计差量、策略复盘、置顶法定 7 列表报告、更新 `data/{销售日}/journal.md` 与 `references/04-累计战绩与复盘总表.md` | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | `loaded_ref: 02, 04` | 表头按 `skills/recommendation/SKILL.md §2` 单向引用；严禁搞“表二”或重复加账 |
-| **M2：步骤 8.5 & 巡检** | Graphify `save-result`/`reflect`、Evo 轨迹核对与 `evolution_status`、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 严守 Eye & Camera Invariant；严禁把胜负战法或单场死尺子写进 `.evoontology` |
+| **M2：步骤 8.5 & 巡检** | Wiki OKF v0.2 沉淀、Graphify 图谱同步、Evo 轨迹核对与 `evolution_status`、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 严守 Eye & Camera Invariant；严禁把胜负战法或单场死尺子写进 `.evoontology` |
 
 ## 1. 闭环验收清单（处理状态与方法证据分开）
 
@@ -60,10 +60,10 @@ metadata: { "emoji": "📋" }
 - **必读门禁**：进入步骤 5 前必须读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`（`loaded_ref: 02, 04`）。
 - **执行要点**：① 按 `02 §1` 计算当日命中率与 `references/04-累计战绩与复盘总表.md` 差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘；② 按 `02 §2` 生成复盘报告，**最顶部强制置顶唯一一张标准 7 列表格**（表头按 `skills/recommendation/SKILL.md §2`，第 2 列带完场比分，第 3 列【胜负平】与第 4 列【让球】同时标 `✅ 命中 / ❌ 未中 / 走水 / 赢半 / 输半`，严禁增设“表二”）；③ 按 `02 §3` 单写者规则更新 `data/{销售日}/journal.md`（替换同名 `## 赛后复盘`）与 `references/04-累计战绩与复盘总表.md`。
 
-### 步骤 8.5：Graphify 经验归卷与 EvoOntology 进化门禁（归属 `references/03`）
+### 步骤 8.5：Wiki OKF v0.2 沉淀与 EvoOntology 进化门禁（归属 `references/03`）
 
 - **必读门禁**：进入步骤 8.5 前必须读取 `references/03-巡检与Evo环境.md`（`loaded_ref: 03`）。
-- **执行要点**：按 `03` 执行 `graphify save-result`（CLI 仅 `useful / dead_end / corrected`）与 `graphify reflect`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达 30 场进化门禁。
+- **执行要点**：按 `03` 将复盘经验单向沉淀至唯一真家 `skills/deep-analysis/wiki/`（OKF v0.2 `draft -> stable | deprecated`）并同步 `graphify-out/graph.json`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达 30 场进化门禁。
 
 ### 步骤 9：交互与定时推送
 

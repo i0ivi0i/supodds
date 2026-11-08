@@ -126,7 +126,7 @@ skills/
 | **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、27 个分析采集端点提取、21 个欧指 CID + 7 个亚洲 CID 核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
 | **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 + 操作分册 + `wiki/` 知识库；泊松暂停） | `evoontology` MCP（官方任务链动态分批语义接地、法定做市商名册核销与七表零截断查询，详见 `01 §1.2–1.4`；无工具调用熔断）<br/>`sports-math` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
 | **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入当日卷宗 | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + 卷宗审计底账） |
-| **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、战法库反思进化 | `graphify` 错题反思导览 + 累计战绩账本 (`references/04-累计战绩与复盘总表.md`) + `skills/deep-analysis/wiki/` | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + `LESSONS.md` 经验图谱自愈 |
+| **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、四类残差归因与 OKF v0.2 战法库进化 | `skills/deep-analysis/wiki/`（OKF v0.2 唯一知识真家）+ 累计战绩账本 (`references/04-累计战绩与复盘总表.md`) + `graphify-out/graph.json` | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + OKF v0.2 飞行手册与图谱同步 |
 
 **阶段 0 交接**：主会话读取 `meta.md`，按开球时间、用户范围、编号/URL 做最小筛选，并生成 **零件托盘 2**：`work_order`（阶段 0 场次清单，字段按 `deep-analysis` 接单门）；它随托盘 2 进入推演，不再单设 skill。
 
@@ -231,25 +231,25 @@ git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
 flowchart TD
     subgraph L1 ["循环 1：提交即保鲜 (Commit-Triggered)"]
       C1["Git Commit 提交"] --> C2["post-commit / post-checkout hook"]
-      C2 --> C3["增量 AST 刷新 ➔ 更新 graph.json 与 GRAPH_REPORT.md"]
+      C2 --> C3["增量 AST 刷新 ➔ 更新 graphify-out/graph.json"]
     end
 
     subgraph L2 ["循环 2：长时守护态 (Daemon Watch)"]
       W1["推演守护进程"] --> W2["graphify . --watch (3秒防抖监听)"]
-      W2 --> W3["实时感知代码变动 ➔ 官方 Wiki 社区百科导览 (345篇)"]
+      W2 --> W3["实时感知变动 ➔ 镜像唯一真家 skills/deep-analysis/wiki/"]
     end
 
-    subgraph L3 ["循环 3：复盘自愈闭环 (Reflect Flywheel)"]
-      R1["赛后复盘对账"] --> R2["graphify save-result (CLI: useful/dead_end/corrected ➔ 四态流转)"]
-      R2 --> R3["graphify reflect 聚合 ➔ 刷新 reflections/LESSONS.md 错题本"]
+    subgraph L3 ["循环 3：复盘自愈闭环 (OKF v0.2 Wiki Flywheel)"]
+      R1["赛后复盘与四类残差归因"] --> R2["OKF v0.2 治理流转 (draft ➔ stable / deprecated)"]
+      R2 --> R3["单点沉淀 skills/deep-analysis/wiki/ ➔ 同步 graph.json"]
     end
 
     L1 -.时刻保鲜.-> L2 -.实战推演.-> L3 -.经验回流.-> L1
 ```
 
-1. **循环 1（提交即保鲜 · Git Hook 增量刷新）**：依托系统已注册的 Git `post-commit` / `post-checkout` hooks，在每次代码、战法或文档提交后，秒级增量重构 AST 与拓扑关联，保证知识图谱与本地代码库 100% 绝对同步；
-2. **循环 2（长时守护态保鲜 · Watch 守护监听）**：在长时推演运行环境中，调度 `graphify . --watch` 后台守护，3 秒防抖自动捕获新增文件；同时配套 `graphify-out/wiki/` 345 篇针对法定做市商机位与典型历史战例的深度维基，供推演大脑随时调阅；
-3. **循环 3（赛后自愈归卷 · Reflect 经验自进化）**：每日赛后复盘时，通过 `graphify save-result` 对实战进行经验打标（官方 `--outcome` 支持 `useful` 命中加权、`corrected` 失误纠偏、`dead_end` 淘汰降权，对应假设四态流转：`useful` 验证中、`corrected` 纠偏、`dead_end` 流转为 `retired` 已淘汰、累计验证流转为 `adopted` 已采用），随后调用 `graphify reflect` 聚合并自动刷新 `graphify-out/reflections/LESSONS.md`，实现从赛果真实对账到错题本自愈的闭环演进。
+1. **循环 1（提交即保鲜 · Git Hook 增量刷新）**：依托系统已注册的 Git `post-commit` / `post-checkout` hooks，在每次代码、战法或文档提交后，秒级增量重构 AST 与拓扑关联，保证 `graphify-out/graph.json` 与本地代码库同步；
+2. **循环 2（长时守护态保鲜 · Watch 守护监听）**：在长时推演运行环境中，调度 `graphify . --watch` 后台守护，3 秒防抖自动捕获变更，知识源唯一绑定 `skills/deep-analysis/wiki/`（9 行 QRH 路由表 + 4 篇核心概念 + 11 大战法 + 顶刊原典），严禁在 `graphify-out/` 下派生平行维基；
+3. **循环 3（赛后自愈归卷 · OKF v0.2 唯一真家闭环）**：赛后复盘按四类残差（`Noise / Gap-1 / Gap-2 / Gap-3`）归因，通过 Google OKF v0.2 生命周期（`draft` 5 场样本外实盘检验 $\ge 70\%$ 晋升 `stable`、未达标或超 21 天 `stale_after` 归入 `deprecated`）单点沉淀至 `skills/deep-analysis/wiki/` 与 `wiki/log.md`，再同步至 `graphify-out/graph.json`。
 
 ---
 

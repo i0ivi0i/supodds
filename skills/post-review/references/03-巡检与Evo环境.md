@@ -5,7 +5,7 @@ RETURN_TO: 执行步骤 8.5
 
 ### 步骤 8.5：官方知识库与图谱同步（Wiki SSOT & Graphify Graph Sync）
 
-在完成记忆入账后，将复盘经验单向沉淀至全仓唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 下维护第二套 `LESSONS.md` 或平行 Wiki：
+在完成记忆入账后，将复盘经验单向沉淀至全仓唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 下维护任何平行错题本或第二套 Wiki：
 1. **单向治理流转（Two Governance States in Canonical Wiki）**：
    - **`retired`（治理状态：假设被证伪淘汰）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
    - **`adopted`（治理状态：经验内化转正）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/01..11.md` 对应战法并记录至 `wiki/log.md`，严禁写入具体队名或历史场次编号（恪守 `AGENTS.md` H2）。
@@ -127,7 +127,7 @@ RETURN_TO: 执行步骤 8.5
   3. 严格执行官方采纳硬门禁：**$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**（零硬伤且胜出次数严格占优），通过后调用 `accept_evolution` 晋升发布并推进 Checkpoint；未通过则执行 `Reject` 保留原版本。
 
 ### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
-1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 Graphify 与 `deep-analysis/wiki/`）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 的 `Graphify`（`graphify save-result` + `graphify reflect`）与 `skills/deep-analysis/wiki/` 进化，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
+1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 `deep-analysis/wiki/` 与 Graphify 图谱）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 单点沉淀至 `skills/deep-analysis/wiki/`（OKF v0.2）并同步 `graphify-out/graph.json`，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
 2. **偶发不可抗力严禁入本体**：凡因红牌罚下、意外乌龙折射、单方罢赛等突发偶发因素导致的赛果偏差，一律归为不可抗力随机方差，**绝对禁止将此类个案作为规则演化进入本体！**
 3. **独立双盲验证池隔离（Validation Reserve）**：所有提出的 Candidate 补丁，必须在独立的 Validation Reserve（30% 保留池）上与 Parent 进行双盲对照测试，严禁拿训练集本身自圆其说；
 4. **零负面回归合并门禁（Zero Regression Gate）**：Candidate 在独立验证集上必须同时满足：① 数据概念解析与表列接地覆盖率（`Terms & Mappings`）提升；② **历史已通过的合格任务轨迹负面回归率严格为 0%（决不能治好一个新病打翻三个旧病）**！不达标者强制判定为 Reject，宁缺毋滥，保持本体 100% 纯净度！
