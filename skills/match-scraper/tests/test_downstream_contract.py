@@ -210,13 +210,24 @@ class DownstreamContractTest(unittest.TestCase):
             index_text.startswith('---\nokf_version: "0.2"\n---\n'),
             'wiki/index.md must carry only okf_version: "0.2" in frontmatter (OKF v0.2 §8, §12)',
         )
+        root_md_files = sorted(p.name for p in wiki.glob("*.md"))
+        self.assertEqual(
+            root_md_files,
+            ["index.md", "log.md"],
+            "wiki/ bundle root must only contain reserved files index.md and log.md (OKF v0.2 §3.1)",
+        )
+        self.assertIn(
+            "https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md",
+            index_text,
+            "wiki/index.md header must prominently link official Google OKF v0.2 SPEC.md",
+        )
         sec3_match = re.search(r"## 三、盘赔微元特征快速路由表\s+(.*?)\n---", index_text, re.S)
         assert sec3_match is not None, "wiki/index.md must retain §三 routing table"
         sec3_rows = [
             line for line in sec3_match.group(1).splitlines()
             if line.startswith("|") and not line.startswith("| 当场观测") and not line.startswith("| :---")
         ]
-        self.assertEqual(len(sec3_rows), 8, "wiki/index.md §三 must keep exactly 8 routing rows")
+        self.assertEqual(len(sec3_rows), 9, "wiki/index.md §三 must keep exactly 9 routing rows")
         self.assertIn("stale_after", index_text, "wiki/index.md §四 must govern draft items with stale_after")
         self.assertIn("Gap-1", index_text, "wiki/index.md §四 must track Gap-1/2/3 residual types")
 
@@ -316,6 +327,128 @@ class DownstreamContractTest(unittest.TestCase):
         self.assertIsNone(
             re.search(r"\b\d{7}\b", pr_ref04),
             "04-累计战绩与复盘总表.md must remain free of 7-digit matchId literals (AGENTS.md H2)",
+        )
+
+    def test_captain_sop_and_qrh_wiki_ssot_cohesion(self):
+        c01 = (ROOT / "skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md").read_text(encoding="utf-8")
+        c03 = (ROOT / "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md").read_text(encoding="utf-8")
+        wiki_idx = (ROOT / "skills/deep-analysis/wiki/index.md").read_text(encoding="utf-8")
+        ref01 = (ROOT / "skills/deep-analysis/references/01-看数与物理基准.md").read_text(encoding="utf-8")
+        ref02 = (ROOT / "skills/deep-analysis/references/02-三盘定价.md").read_text(encoding="utf-8")
+        ref03 = (ROOT / "skills/deep-analysis/references/03-裁决与交接.md").read_text(encoding="utf-8")
+        da_skill = (ROOT / "skills/deep-analysis/SKILL.md").read_text(encoding="utf-8")
+        rec_skill = (ROOT / "skills/recommendation/SKILL.md").read_text(encoding="utf-8")
+        pr_ref02 = (ROOT / "skills/post-review/references/02-报告与记忆.md").read_text(encoding="utf-8")
+        pr_ref04 = (ROOT / "skills/post-review/references/04-累计战绩与复盘总表.md").read_text(encoding="utf-8")
+
+        for token in (
+            "尖锐标杆",
+            "商业散户零售",
+            "欧陆体系防守哨兵",
+            "交易所与共识池",
+            "【掩护出货算子】",
+            "【共振设防算子】",
+            "【内幕警报算子】",
+            "Underdog Upset Hedge",
+        ):
+            self.assertIn(token, c01, f"concepts/01-de-vigging-and-oo-epc.md must be canonical owner of {token}")
+
+        self.assertIn("concepts/01-de-vigging-and-oo-epc", wiki_idx)
+        self.assertIn("掩护出货", wiki_idx, "wiki/index.md §三 must route faction-collusion scissors gaps to concepts/01")
+        self.assertIn("De-bubbling vs Liquidation", wiki_idx, "wiki/index.md §三 must route De-bubbling vs Liquidation equilibrium checks to concepts/03")
+        self.assertIn("推演第 2 步（欧洲指数分析）", c01, "concepts/01 must align with 10-step Step 2 (Euro 1X2)")
+        self.assertIn("rows: 9", da_skill, "deep-analysis/SKILL.md must sync wiki_scan rows to 9")
+        self.assertIn("rows: 9", ref03, "03-裁决与交接.md must sync wiki_scan rows to 9")
+
+        self.assertIn("1.18 ~ 1.25", c03, "concepts/03 must remain sole owner of Constantinou 7-tier conversion table")
+        self.assertNotIn(
+            "0.83-0.90",
+            ref01,
+            "01-看数与物理基准.md must point to concepts/03 instead of duplicating conflicting water-level ranges",
+        )
+        pb05 = (ROOT / "skills/deep-analysis/wiki/playbooks/05-draw-compression-lock.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "平局真空暴跌收割",
+            pb05,
+            "playbooks/05-draw-compression-lock.md must be canonical owner of draw vacuum collapse rule",
+        )
+        self.assertIn(
+            "浅盘大球分流证伪",
+            pb05,
+            "playbooks/05-draw-compression-lock.md must be canonical owner of shallow handicap over-goal diversion",
+        )
+        self.assertNotIn(
+            "形态一（浅盘",
+            ref02,
+            "02-三盘定价.md must route draw patterns via wiki/index.md instead of duplicating 形态一/二/三",
+        )
+        self.assertNotIn(
+            "【平局空间张力动态审计协议",
+            ref03,
+            "03-裁决与交接.md must point one-way to wiki playbooks instead of duplicating draw space tension sub-list",
+        )
+        for dup_tier in ("球半/两球 (`1.75`)", "一球/球半 (`1.25`)", "半球/一球 (`0.75`)"):
+            self.assertNotIn(
+                dup_tier,
+                ref02,
+                f"02-三盘定价.md must not duplicate Constantinou conversion tier {dup_tier}",
+            )
+        self.assertNotIn(
+            "深盘大热客胜/受让爆冷对冲（Underdog Upset Hedge",
+            ref02,
+            "02-三盘定价.md must point to concepts/01 instead of duplicating full Underdog Upset Hedge prose",
+        )
+        for sop_name, sop_text in (("01", ref01), ("02", ref02), ("03", ref03)):
+            self.assertIn(
+                "01-de-vigging-and-oo-epc.md",
+                sop_text,
+                f"references/{sop_name} must point one-way to wiki/concepts/01-de-vigging-and-oo-epc.md",
+            )
+            self.assertIn(
+                "03-asian-handicap-and-euro-mapping.md",
+                sop_text,
+                f"references/{sop_name} must point one-way to wiki/concepts/03-asian-handicap-and-euro-mapping.md",
+            )
+
+        self.assertIn(
+            "skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md",
+            rec_skill,
+            "recommendation/SKILL.md Column 6 must point one-way to concepts/01",
+        )
+        self.assertIn(
+            "[初盘形态] ➔ [四流派去水对质(尖锐/零售/哨兵/共识)] ➔ [临盘水位位移Δw] ➔ [算子裁决(掩护出货/共振设防/内幕警报)]",
+            rec_skill,
+            "recommendation/SKILL.md Column 6 must preserve R8 mandatory 4-element template",
+        )
+        self.assertNotIn(
+            "## 2. 策略调优记录",
+            pr_ref04,
+            "04-累计战绩与复盘总表.md must be a pure numerical ledger without prose §2 策略调优记录",
+        )
+        self.assertNotIn(
+            "策略调优记录",
+            pr_ref02,
+            "02-报告与记忆.md must route strategy graduation to wiki/ instead of 04 策略调优记录",
+        )
+        self.assertFalse(
+            (ROOT / "graphify-out" / "reflections" / "LESSONS.md").exists(),
+            "graphify-out/reflections/LESSONS.md shadow lessons library must be deleted",
+        )
+        self.assertFalse(
+            (ROOT / "graphify-out" / "wiki").exists(),
+            "graphify-out/wiki shadow wiki must be deleted",
+        )
+        evo_versions = sorted(p.name for p in (ROOT / ".evoontology" / "versions").iterdir() if p.is_dir())
+        self.assertEqual(
+            evo_versions,
+            ["ontology_v4"],
+            "Only the active ontology_v4 version directory should remain in .evoontology/versions/",
+        )
+        v4_con = (ROOT / ".evoontology" / "versions" / "ontology_v4" / "constraints.json").read_text(encoding="utf-8")
+        self.assertNotIn(
+            "0.83-0.90",
+            v4_con,
+            "ontology_v4/constraints.json must point to wiki/concepts/03 instead of hardcoding 0.83-0.90",
         )
 
 

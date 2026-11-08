@@ -4,6 +4,11 @@
 
 ## 2026-11-08
 
+- **Captain SOP & QRH Flight Manual SSOT Cohesion (`U1–U4`)**:
+  - 将四大做市流派全谱系分工（尖锐标杆/商业散户零售/欧陆体系防守哨兵/交易所与共识池 + 中国体彩 `1129` 物理隔离铁律）与三大跨流派合谋判别算子（`【掩护出货算子】` 含 `Underdog Upset Hedge` 深盘爆冷对冲、`【共振设防算子】`、`【内幕警报算子】`）统一收口至唯一真家 `concepts/01-de-vigging-and-oo-epc.md` §三，并增补结构化 `not:` 排除边界；
+  - 将 `wiki/index.md` 升级为剥洋葱树状航空飞行手册（QRH — Quick Reference Handbook），在 §三 新增第 9 行跨流派合谋算子快速路由（`rows: 9`）；
+  - 将机长十步 SOP（`references/01-看数与物理基准.md`、`02-三盘定价.md`、`03-裁决与交接.md`）彻底单向指针化，拔除手抄的 Constantinou 7 级欧亚折算数字表、合谋算子重复长文与战法重复段；
+  - 移除 `post-review/references/04-累计战绩与复盘总表.md` 末尾的 `## 2. 策略调优记录`，使 `04` 回归纯数字累计账本，所有抽象做市机理与战法演进 100% 归口 `skills/deep-analysis/wiki/`，并在 `test_downstream_contract.py` 新增 `test_captain_sop_and_qrh_wiki_ssot_cohesion` 守门测试。
 - **Residual Contract Card v3 & OKF v0.2 Official Lifecycle Alignment**:
   - 对齐 `GoogleCloudPlatform/open-knowledge-format` (`SPEC.md` v0.2 §4–§12)：将 `concepts/01..04.md`、`playbooks/01..11.md` 与 `raw/papers/*.md` 的生命周期状态统一迁移至官方枚举 `status: stable`，将 `concepts/01..04` 与 `playbooks/01..11` 的 `not:` 升级为结构化边界列表 `[{term, why, instead}]`，并在高频原典 `sources` 中补充 `usage_count` 与 `usage_window`；
   - `skills/deep-analysis/references/03-裁决与交接.md` 契约卡升级至 `card_version: 3`：增设 `regime`（联赛层级、亚盘退本结构 `full_refund | half_refund | no_refund`、大小球档位）与 `market_vector`（欧/亚/大小球三时点轨迹与 `delta_p_pin / revert_ratio / ah_euro_gap` 三项张力标量），拔除已暂停的冗余 `mechanism.poisson` 空块；

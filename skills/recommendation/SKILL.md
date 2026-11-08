@@ -62,7 +62,7 @@ metadata: { "emoji": "🎯" }
 | 3 | 胜负平 | **首选 + 次选**，两项不同，不折行；禁止写“终审人话指令” |
 | 4 | 让球 | 官方 `sporttery.letBall`（如 `[-1]`）+ 物理三维推演选项；禁止幻觉让球数 |
 | 5 | 胜/平/负点概率（OO-EPC去水） | 三个百分比；未执行 OO-EPC 就写“未执行”，不得把比例法包装成 OO-EPC |
-| 6 | 庄家诱盘破译 | 严格执行四要素结构：`[初盘形态] ➔ [四流派去水对质(尖锐/零售/哨兵/共识)] ➔ [临盘水位位移Δw] ➔ [算子裁决(掩护出货/共振设防/内幕警报)]`；**严禁单一眼光（禁止只写澳彩套话，也绝对禁止通篇只写平博）**！必须至少显式呈现 **两类以上不同流派机构** 的真实去水或水位位移对质 |
+| 6 | 庄家诱盘破译 | 严格执行四要素结构：`[初盘形态] ➔ [四流派去水对质(尖锐/零售/哨兵/共识)] ➔ [临盘水位位移Δw] ➔ [算子裁决(掩护出货/共振设防/内幕警报)]`（四大流派与三大合谋算子唯一真家见 `skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md` §三）；**严禁单一眼光（禁止只写澳彩套话，也绝对禁止通篇只写平博）**！必须至少显式呈现 **两类以上不同流派机构** 的真实去水或水位位移对质 |
 | 7 | Polymarket 真实链接 | 真实可点链接，或 `[官方未开盘]`；格式见 §1.3 |
 
 **硬规则**：
@@ -120,7 +120,7 @@ polymarketUrl -> Polymarket 真实链接
    - 提取每张契约卡 `data_ref.evo_task_id`，定位底层物理轨迹文件 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`）；
    - **4 条黑盒守恒定律验签（唯一算式权威归 `skills/deep-analysis/references/03-裁决与交接.md`）**：按 `03-裁决与交接.md` 的【7 表全查零截断与本体轨迹硬核签发门禁】逐条核验版本与终态守恒、语义接地与无截断守恒（`semantic_calls` 非空且每批无跳过，严禁绕过语义层裸查原始数据）、动态硬约束守恒（轨迹中触发的 `constraints[*].id` 全部覆盖且无失败）与七表零截断全覆盖守恒（全部 7 张物理表零截断查询完成且具备 `devig_oo_epc` 原生数学去水凭证）；本工位恪守零知识解耦，不重复手抄验签字段算式，也不刺探推演内部私有查询名称；
    - **图谱认知三触点**：核验推演过程具备 Graphify 真实调用记录（`query_graph` / `get_node`）；
-   - **Wiki 知识路由硬校验（防知识库吃灰）**：契约卡必须有 `wiki_scan`（`table: "index.md#三"` 且 `rows` 与 `wiki/index.md` 路由表实际行数一致）与 `wiki_hits` 数组；`wiki_hits` 非空时逐项核对 `page` 指向 `skills/deep-analysis/wiki/playbooks/` 下真实存在的 `0X-*.md`（仅限 `status: stable` 且 `not_check: "passed"`），`trigger` 必须引当场盘赔数字。缺 `wiki_scan`、行数对不上、误引 `draft/deprecated` 或引用不存在的页码 → 判未读知识库，按 `status: "blocked"` 退回重做；
+   - **Wiki 知识路由硬校验（防知识库吃灰）**：契约卡必须有 `wiki_scan`（`table: "index.md#三"` 且 `rows` 与 `wiki/index.md` 路由表实际行数 `9` 一致）与 `wiki_hits` 数组；`wiki_hits` 非空时逐项核对 `page` 指向 `skills/deep-analysis/wiki/concepts/` 或 `skills/deep-analysis/wiki/playbooks/` 下真实存在的 `0X-*.md`（仅限 `status: stable` 且 `not_check: "passed"`），`trigger` 必须引当场盘赔数字。缺 `wiki_scan`、行数对不上、误引 `draft/deprecated` 或引用不存在的页码 → 判未读知识库，按 `status: "blocked"` 退回重做；
    - 任何一项不满足，判定为【无效凭证/残缺推演】，按 `status: "blocked"` 强行阻断拒发，退回 `deep-analysis` 重做，绝不放行！
 6. **防降级与草稿纸防空洞门禁**：契约卡是精算师推演思考草稿纸，必须包含 `regime`（样本分组与退本结构）、`market_vector`（三盘时序与张力标量）、【图谱认知基因】（学术节点 → 博弈机制 → 裁决逻辑）、完整【四维认知契约卡】及 W1–W7 标签（含 W2 三时点两段位移 `t0 / t_ext / t_latest` 与 W4 `22人首发阵容 + 伤停` 双核）。严禁两句空话打发：卡中必须包含针对非推荐项的三端否定质询（为何不选平局、为何次选偏弱）与关键做市商（Pinnacle/皇冠/澳彩）的真实时序变动拐点；缺残差坐标、缺反证条件或内容空洞者直接阻断停线。
 7. 保存后在当日卷宗标 `处理状态 / 方法证据 / 统计写入 / 投递状态`；未入账不得写“已完成”。

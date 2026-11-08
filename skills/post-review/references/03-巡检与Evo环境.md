@@ -3,24 +3,16 @@
 GATE_FOR: 步骤 8.5 / 心跳巡检 / EvoOntology 环境 / 进化
 RETURN_TO: 执行步骤 8.5
 
-### 步骤 8.5：官方图谱经验反思归卷（Graphify Reflect & 三 CLI 结果 + 两治理状态）
+### 步骤 8.5：官方知识库与图谱同步（Wiki SSOT & Graphify Graph Sync）
 
-在完成记忆入账后，自动触发 Graphify 官方自进化反思飞轮，更新知识图谱工作记忆、错题集与置信度半衰期：
-1. **沉淀实战记忆（Three CLI Outcomes + Two Governance States）**：
-   复盘完成后，通过标准 `graphify save-result` 命令将每场博弈推演与实际对账结果写入工作记忆（`graphify-out/memory/`）。官方 CLI `--outcome` 只有 `{useful, dead_end, corrected}` 三个值；`retired` / `adopted` 是治理状态，不是 CLI 参数：`retired` 映射 `dead_end`，`adopted` 用 `useful` 记录并在 `skills/deep-analysis/wiki/` 标记：
-   - **`useful`（核心首选命中 · 验证中加权）**：赛前做市商博弈假说与落槌依据被赛果正面印证，强化相关论文节点与战法连接权重：
-     `graphify save-result --question "{比赛ID/对阵 核心盘面特征}" --answer "{赛前推导与实际打出首选}" --nodes "{引用的论文或战法节点ID}" --outcome useful --memory-dir graphify-out/memory`
-   - **`corrected`（失误反思纠偏 · 归因改进）**：首选未命中或发生重大偏差，启动决策归因审计，指出赛前被忽视的做市陷阱或偏见漏洞：
-     `graphify save-result --question "{比赛ID/对阵 核心盘面特征}" --answer "{赛前推导与实际赛果}" --nodes "{引用的论文或战法节点ID}" --outcome corrected --correction "{纠偏发现与战法改进}" --memory-dir graphify-out/memory`
-   - **`retired`（治理状态：假设被证伪淘汰；CLI 用 `dead_end`）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，使用官方 `--outcome dead_end` 标记死胡同，促使 `reflect` 施加半衰期惩罚并降权，同步从 `skills/deep-analysis/wiki/index.md` 活跃池移除并记录至 `wiki/log.md`：
-     `graphify save-result --question "{比赛ID/对阵 假设特征}" --answer "{被证伪事实}" --nodes "{引用的论文或战法节点ID}" --outcome dead_end --memory-dir graphify-out/memory`
-   - **`adopted`（治理状态：经验内化转正；CLI 用 `useful` 记录）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/` 对应战法并记录至 `wiki/log.md`，其在 `graphify reflect` 中凭借多次 `--outcome useful` 的互证强化（`--min-corroboration 2`），正式固化为长期高频 God Node 骨干枢纽。
-2. **聚合并反思自进化（Reflect Flywheel）**：
-   运行官方反思算子：
-   `graphify reflect --memory-dir graphify-out/memory --out graphify-out/reflections/LESSONS.md`
-   聚合并自动刷新 `graphify-out/reflections/LESSONS.md` 与 `.graphify_learning.json`，确保推演大脑在次日分析时通过阶段二导览直接获取最新的实战教训与置信度修正。
+在完成记忆入账后，将复盘经验单向沉淀至全仓唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 下维护第二套 `LESSONS.md` 或平行 Wiki：
+1. **单向治理流转（Two Governance States in Canonical Wiki）**：
+   - **`retired`（治理状态：假设被证伪淘汰）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
+   - **`adopted`（治理状态：经验内化转正）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/01..11.md` 对应战法并记录至 `wiki/log.md`，严禁写入具体队名或历史场次编号（恪守 `AGENTS.md` H2）。
+2. **图谱同步（Graphify Graph Sync）**：
+   当 `wiki/` 或技能文档发生结构性演进时，运行 `/graphify` 重建 `graphify-out/graph.json`，使图谱节点 100% 镜像唯一真家 `skills/deep-analysis/wiki/`。
 3. **注入官方诚实证据链标准（Honesty Rules）**：
-   所有复盘报告与经验总结中引述的学术论文原句、定理或历史战例，**强制要求带入真实确凿的 `source_location`**（包含具体文件名与段落/页码，如 `source_location: "skills/deep-analysis/wiki/raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.pdf#p12"` 或 `source_location: "graphify-out/wiki/5._平博_欧亚双盘核心.md#L15"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
+   所有复盘报告与经验总结中引述的学术论文原句、定理或历史战例，**强制要求带入真实确凿的 `source_location`**（包含具体文件名与段落/页码，如 `source_location: "skills/deep-analysis/wiki/raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md#L12"` 或 `source_location: "skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md#L15"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
 
 
 

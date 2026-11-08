@@ -4,8 +4,14 @@ okf_version: "0.2"
 
 # Deep Analysis 庄家做市知识库总索引 (`wiki/index.md`)
 
-> 本目录是 `skills/deep-analysis` 的超高内聚领域知识库（遵循 Karpathy LLM Wiki 三层架构与 Google OKF v0.2 规范）。
-> **读取顺序**：推演进行到跨市场比对（`02-三盘定价.md`）与终局落槌（`03-裁决与交接.md`）时，先根据当场盘赔微元特征检索下方【微元特征快速路由表】，再按需读取对应 `concepts/*.md` 或 `playbooks/*.md`。
+> 本目录是 `skills/deep-analysis` 的**剥洋葱树状航空飞行手册（QRH — Quick Reference Handbook）**（遵循 Karpathy LLM Wiki 三层架构与 Google OKF v0.2 规范）。
+> **机长与飞行手册配合法则**：机长 SOP（`SKILL.md` + `references/01..03.md`）只管 10 步飞行检查工序；遇到任何盘赔异动或做市陷阱时，先按本索引 **§三【盘赔微元特征快速路由表】** 一层一层剥洋葱定位唯一真家（`concepts/01..04.md` 精算机理或 `playbooks/01..11.md` 战法处方），严禁在工序文件手抄战法与折算表。
+>
+> > [!IMPORTANT]
+> > ### 📖 Google OKF v0.2 官方维护与生命周期宪章（[GoogleCloudPlatform/open-knowledge-format SPEC.md v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)）
+> > 1. **保留文件与目录禁令（§3.1, §8, §9, §11）**：本知识包（Bundle）根目录下仅允许 `index.md`（唯一允许且仅允许携带 `okf_version: "0.2"` frontmatter）与 `log.md`（纯 `## YYYY-MM-DD` 倒序日志，严禁写 frontmatter）两个保留文件名；**严禁在 `wiki/` 下新建 `README.md` 或无 frontmatter 的散落文档**，其余所有 `.md` 文件均为标准概念文档（`Concept` / `Playbook` / `Reference`）。
+> > 2. **YAML 溯源、信任与排除边界（§4.1, §5.1–§5.3, §7）**：所有 `concepts/01..04.md` 与 `playbooks/01..11.md` 必须携带 `type: Concept | Playbook`、`status: stable | draft | deprecated`、`generated: {by: hermes/deep-analysis, at: <ISO-8601-UTC>}`、`verified: {by: human:i0ivi0i, at: <ISO-8601-UTC>, method: actuarial-audit}`（对应最高信任层级 `human-reviewed`）、`sources: [{id, resource, title, usage_count?}]`（`usage_window: {from, to}` 作为 `sources` 同级键）及结构化反证边界 `not: [{term, why, instead}]`；跨文档引用一律使用标准 Markdown 相对路径链接（§6.1，严禁双括号 Wikilink 语法）。
+> > 3. **生命周期流转与防死尺子门禁（§5.4, §5.5 & `AGENTS.md` H2/H3）**：单场随机方差（`Noise`）零改规；同类残差短板（`Gap-1/2/3`）累计复发 $\ge 3$ 次方可立项入 §四 孵化池（`status: draft`，挂载 +21 天 ISO-8601 `stale_after`）；满 5 场样本外前瞻验证且支持率 $\ge 70\%$（$\ge 4/5$）晋升 `status: stable` 单点并入对应文件并登记 `log.md`，反对 $\ge$ 支持或到期 0 触发则标记 `status: deprecated` 日落移除；全包严禁出现具体球队名与 7 位比赛编号，由 `test_downstream_contract.py` 自动守门。
 
 ---
 
@@ -13,7 +19,7 @@ okf_version: "0.2"
 
 | 页面 | 一句话精算核心 | 关联论文原典 |
 | :--- | :--- | :--- |
-| [concepts/01-de-vigging-and-oo-epc](concepts/01-de-vigging-and-oo-epc.md) | 东京大学 Goto (2026) OO-EPC 等置信收益去水、抽水压缩辨析與去水胜率第一主权 | `2604.17194`、`2021_Dimitriadis` |
+| [concepts/01-de-vigging-and-oo-epc](concepts/01-de-vigging-and-oo-epc.md) | 东京大学 Goto (2026) OO-EPC 去水、抽水压缩、四大做市流派分工与三大合谋判别算子（掩护出货/共振设防/内幕警报） | `2604.17194`、`2021_Dimitriadis`、`2004_Levitt`、`2017_Kaunitz` |
 | [concepts/02-odds-timeseries-dynamics](concepts/02-odds-timeseries-dynamics.md) | 开球前五大博弈时间窗口、物理时间戳升序公理與三时点两段位移 ($\Delta_{\text{surge}}, \Delta_{\text{revert}}$) | `2605.30209`、`2025_Macri`、`2004_Levitt` |
 | [concepts/03-asian-handicap-and-euro-mapping](concepts/03-asian-handicap-and-euro-mapping.md) | Constantinou (2022) 欧亚 7 级公允折算标尺、亚盘水位五档分级与去泡沫/弃守双态辨析 | `2022_Constantinou`、`2023_Hegarty_Whelan` |
 | [concepts/04-handicap-tier-taxonomy](concepts/04-handicap-tier-taxonomy.md) | 深盘、中盘、浅盘平半、平手盘、反客为主五大层级分类学与浅盘阻上/诱上鉴别 | `2004_Levitt`、`2017_Feng` |
@@ -44,7 +50,7 @@ okf_version: "0.2"
 
 | 当场观测到的盘赔微元异动 | 第一优先核查页面 | 强制交叉验证动作 |
 | :--- | :--- | :--- |
-| 欧指单边连降，但亚盘卡在浅一档或贴水 $\ge 1.02$ | [playbooks/03-price-over-handicap](playbooks/03-price-over-handicap.md) | 核对 [concepts/03-asian-handicap-and-euro-mapping](concepts/03-asian-handicap-and-euro-mapping.md) 7 级折算锚 |
+| 欧指单边连降或拉升，但亚盘卡在浅一档/稳守原档或贴水 $\ge 1.02$ | [playbooks/03-price-over-handicap](playbooks/03-price-over-handicap.md) | 核对 [concepts/03-asian-handicap-and-euro-mapping](concepts/03-asian-handicap-and-euro-mapping.md) 7 级折算锚与去泡沫/弃守双态辨析（`De-bubbling vs Liquidation`） |
 | 中盘突然退半档或升满水，临盘 6h 杀回低水 | [playbooks/01-head-fake](playbooks/01-head-fake.md) | 计算 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$，确认平博是否同步回踩 |
 | 均势局亚盘退/卡 `-0.25`，五巨头平赔 $\le 3.35$ | [playbooks/05-draw-compression-lock](playbooks/05-draw-compression-lock.md) | 比对平局与受让方 OO-EPC 去水概率谁占优 |
 | 强队深让 $\le -1.0$ 挂满水，大小球高开 $\ge 3.25/3.5$ | [playbooks/07-false-favorite-trap](playbooks/07-false-favorite-trap.md) | 检查临盘 6h 平博欧指是否滞涨反抽 ($\Delta_{\text{revert}} > 0$) |
@@ -52,6 +58,7 @@ okf_version: "0.2"
 | 强队脉冲升盘挂 $\ge 1.05$ 满水，平赔顶上 `3.90~4.30+` | [playbooks/11-deep-water-resistance](playbooks/11-deep-water-resistance.md) | 检查受让方密防韧性，防范高平赔真空通杀 |
 | 体彩关闭 `HAD=None` 仅开让球盘，或与平博剪刀差 $\ge 0.25$ | [playbooks/09-crushing-vig-suppression](playbooks/09-crushing-vig-suppression.md) | 核对 [playbooks/10-multi-book-consensus-collapse](playbooks/10-multi-book-consensus-collapse.md) 排除被动防穿误判 |
 | 爆出主力伤停利空，亚盘反升或死焊 $\le 0.85$ 超低水 | [playbooks/04-tiered-defense-mismatch](playbooks/04-tiered-defense-mismatch.md) | 确认非 $\ge 8$ 人毁灭性空心造势后，坚决顺庄打正路 |
+| 商业庄单边降赔造势，但平博去水不跟 ($|\Delta P_{\text{devig}}|<1\%$) 且亚盘临盘抬水 ($\Delta w>0$) | [concepts/01-de-vigging-and-oo-epc](concepts/01-de-vigging-and-oo-epc.md) | 核对三大机构合谋算子（掩护出货 / 共振设防 / 内幕警报）与深盘爆冷对冲 |
 
 ---
 

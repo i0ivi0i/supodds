@@ -97,7 +97,7 @@
   },
   {
     "timestamp": "2026-11-02T13:50:00Z",
-    "result": "临盘主水全线压制在0.88-0.94低水中水区间(Bet365 0.88, 澳彩 0.90, 平博 0.91-0.95), 客水0.95-1.02高水满水. 证明主队绝非满水弃守.",
+    "result": "临盘主水全线压制在0.88-0.95低水中水区间(Bet365 0.88, 澳彩 0.90, 平博 0.91-0.95), 客水0.95-1.02高水满水.",
     "query": "SELECT 机构, 变盘时间, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 变盘时间 >= '2026-11-01 14:00' AND 机构 IN ('平博', '皇冠', 'Bet365', '澳彩') ORDER BY 变盘时间 DESC;",
     "validation_method": "read-only SQLite value inspection in 2993850.db",
     "id": "ev_v2_handicap_water_grounding_2993850",
