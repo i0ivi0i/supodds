@@ -359,6 +359,14 @@ class DownstreamContractTest(unittest.TestCase):
         self.assertIn("推演第 2 步（欧洲指数分析）", c01, "concepts/01 must align with 10-step Step 2 (Euro 1X2)")
         self.assertIn("rows: 9", da_skill, "deep-analysis/SKILL.md must sync wiki_scan rows to 9")
         self.assertIn("rows: 9", ref03, "03-裁决与交接.md must sync wiki_scan rows to 9")
+        self.assertIn("#### 1. 输入工单样例（`work_order` Packet）", ref03, "03-裁决与交接.md must include filled input work_order example")
+        self.assertIn("comprehensive_assessment:", ref03, "03-裁决与交接.md must include filled comprehensive_assessment output example")
+        agents_text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "全系统使用复盘尾钩子（有坑才报、无坑静默，覆盖 `AGENTS.md` + 四大 Skill）",
+            agents_text,
+            "AGENTS.md §八 must include the full-system post-task review hook covering AGENTS.md and all 4 skills",
+        )
 
         self.assertIn("1.18 ~ 1.25", c03, "concepts/03 must remain sole owner of Constantinou 7-tier conversion table")
         self.assertNotIn(

@@ -71,7 +71,7 @@ metadata: { "emoji": "📊" }
 
 ### 工单与分析师契约
 
-`work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`（`adopted_methods` / `active_hypotheses` / `league_profile`）、`prior_contract_card`。
+`work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`（`adopted_methods` / `active_hypotheses` / `league_profile`）、`prior_contract_card`（填满的输入 `work_order`、输出 `announce` 与停线完整样例见 `references/03-裁决与交接.md`）。
 
 - **临开球反抢跑硬门**：不早于开球时间立即标已开赛跳过。无论距开球剩几分钟，严禁跳过任何概念接地与核销批次、七表 `execute_ontology_query` 或 `graphify` 三触点；途中到点开球立即按 `[已开赛中止/不补造赛前预测]` 停线。
 - **方法校准与临盘复核**：读取 `method_notes` 与 `prior_contract_card`（缺失时读本技能 `wiki/index.md`）；只通过 EvoOntology 读本场七表，不读原始 SQLite、不读 `{matchId}.md`、不写临时脚本。
