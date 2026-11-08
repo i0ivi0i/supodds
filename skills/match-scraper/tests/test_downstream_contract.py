@@ -372,6 +372,17 @@ class DownstreamContractTest(unittest.TestCase):
             ref01,
             "01-看数与物理基准.md Touchpoint 3 must wire get_neighbors on wiki_hits playbook nodes",
         )
+        pr_ref03 = (ROOT / "skills/post-review/references/03-巡检与Evo环境.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "/graphify . --update",
+            pr_ref03,
+            "post-review/references/03-巡检与Evo环境.md Step 8.5 must be canonical owner of /graphify . --update sync rule",
+        )
+        self.assertIn(
+            "skills/post-review/references/03-巡检与Evo环境.md",
+            agents_text,
+            "AGENTS.md §八 must point one-way to post-review/references/03-巡检与Evo环境.md for Graphify incremental sync",
+        )
 
         self.assertIn("1.18 ~ 1.25", c03, "concepts/03 must remain sole owner of Constantinou 7-tier conversion table")
         self.assertNotIn(
