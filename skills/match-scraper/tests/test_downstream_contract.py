@@ -367,6 +367,11 @@ class DownstreamContractTest(unittest.TestCase):
             agents_text,
             "AGENTS.md §八 must include the full-system post-task review hook covering AGENTS.md and all 4 skills",
         )
+        self.assertIn(
+            "get_neighbors(label_or_id=",
+            ref01,
+            "01-看数与物理基准.md Touchpoint 3 must wire get_neighbors on wiki_hits playbook nodes",
+        )
 
         self.assertIn("1.18 ~ 1.25", c03, "concepts/03 must remain sole owner of Constantinou 7-tier conversion table")
         self.assertNotIn(
