@@ -439,12 +439,15 @@ class DownstreamContractTest(unittest.TestCase):
             "graphify-out/wiki shadow wiki must be deleted",
         )
         evo_versions = sorted(p.name for p in (ROOT / ".evoontology" / "versions").iterdir() if p.is_dir())
-        self.assertEqual(
-            evo_versions,
-            ["ontology_v4"],
-            "Only the active ontology_v4 version directory should remain in .evoontology/versions/",
-        )
-        v4_con = (ROOT / ".evoontology" / "versions" / "ontology_v4" / "constraints.json").read_text(encoding="utf-8")
+        for expected_ver in ("ontology_v0", "ontology_v1", "ontology_v2", "ontology_v3", "ontology_v4"):
+            self.assertIn(
+                expected_ver,
+                evo_versions,
+                f".evoontology/versions/ must retain official version history snapshot {expected_ver}",
+            )
+        active_ver = json.loads((ROOT / ".evoontology" / "active.json").read_text(encoding="utf-8"))["active_version"]
+        self.assertEqual(active_ver, "ontology_v4")
+        v4_con = (ROOT / ".evoontology" / "versions" / active_ver / "constraints.json").read_text(encoding="utf-8")
         self.assertNotIn(
             "0.83-0.90",
             v4_con,

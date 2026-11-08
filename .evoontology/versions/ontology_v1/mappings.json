@@ -1,0 +1,112 @@
+[
+  {
+    "aggregation_semantics": "one row per match",
+    "column": "比赛ID",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match",
+    "id": "map_match",
+    "semantic_filter": "数据类型 = '比赛信息'",
+    "table": "球队基本情况",
+    "term_id": "term_match",
+    "validation": "one 比赛信息 row with 14 concrete columns on the active match DB"
+  },
+  {
+    "aggregation_semantics": "one row per player/lineup slot, ordered by 身份 and 队伍",
+    "column": "姓名",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/team/role/player",
+    "id": "map_lineup",
+    "semantic_filter": "数据类型 = '阵容'; 身份 is 首发 or 替补",
+    "table": "球队基本情况",
+    "term_id": "term_lineup",
+    "validation": "40 lineup rows: 主队/客队 starters and substitutes"
+  },
+  {
+    "aggregation_semantics": "one row per injured player record",
+    "column": "伤停原因",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/team/player",
+    "id": "map_injury",
+    "semantic_filter": "数据类型 = '伤停'",
+    "table": "球队基本情况",
+    "term_id": "term_injury",
+    "validation": "15 injury rows on the active match DB"
+  },
+  {
+    "aggregation_semantics": "按机构名称跨表聚合分析，严格区分欧指21CID与亚盘7CID",
+    "column": "机构编号",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker",
+    "id": "map_bookmaker",
+    "semantic_filter": "欧指/欧指变盘使用21个欧洲CID(80=澳彩, 545=皇冠, 281=Bet365, 90=易胜博, 177=平博, 432=香港马会, 115=威廉希尔, 82=立博, 81=伟德, 104=Interwetten, 255=Bwin, 110=SNAI, 2=必发, 474=利记, 649=沙巴, 800=马拉松, 482=必威, 386=优胜客, 826=PaddyPower, 16=10Bet, 1129=中国体彩)；亚盘/亚盘变盘/大小球/大小球变盘使用7个机构编号(1=澳彩, 3=皇冠, 8=Bet365, 12=易胜博, 42=188Bet, 47=平博, 48=香港马会)；跨市场仅能通过'机构'显示名称关联，严禁混淆机构编号。",
+    "table": "欧指",
+    "term_id": "term_bookmaker",
+    "validation": "21 euro bookmaker rows on the active match DB"
+  },
+  {
+    "aggregation_semantics": "read the three opening and three latest columns from the same 欧指 row",
+    "column": "初盘主胜",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker",
+    "id": "map_euro_odds",
+    "semantic_filter": "same row contains 初盘主胜/初盘平局/初盘客胜/最新主胜/最新平局/最新客胜",
+    "table": "欧指",
+    "term_id": "term_euro_odds",
+    "validation": "read-only value check against the active match DB"
+  },
+  {
+    "aggregation_semantics": "按变盘时间升序排列，完整提取t0初盘、t_ext日内极值拐点至t_latest临盘，严禁无分页LIMIT截断",
+    "column": "主胜赔率",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_euro_movement",
+    "semantic_filter": "欧指变盘表联合了1x2d.js与eu_{cid}.html双源数据；正确列名为'主胜赔率, 平局赔率, 客胜赔率, 凯利主胜, 凯利平局, 凯利客胜'，严禁误查'主胜'。",
+    "table": "欧指变盘",
+    "term_id": "term_odds_movement",
+    "validation": "read-only timestamp ordering check against the active match DB"
+  },
+  {
+    "aggregation_semantics": "读取静态多盘口快照，主盘判定需与亚盘变盘交叉锚定",
+    "column": "初盘盘口",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker/line sequence",
+    "id": "map_asian_handicap",
+    "semantic_filter": "亚盘表存储多盘口静态切片(初盘主水/初盘盘口/初盘客水/最新主水/最新盘口/最新客水)；极值水位(<0.65或>1.25)属副盘切片，官方主盘必须以亚盘变盘表为准。",
+    "table": "亚盘",
+    "term_id": "term_asian_handicap",
+    "validation": "read-only value check against the active match DB"
+  },
+  {
+    "aggregation_semantics": "按变盘时间升序获取主盘完整时序，首选与防守底线必须以此为准，严禁无分页LIMIT截断",
+    "column": "主水",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_ah_movement",
+    "semantic_filter": "亚盘变盘表按变盘时间严格升序存储唯一官方权威主盘流水(状态 IN ('早','即'))；主水/盘口/客水记录真实做市商盘口转移与水位防守底牌。",
+    "table": "亚盘变盘",
+    "term_id": "term_odds_movement",
+    "validation": "read-only timestamp ordering check against the active match DB"
+  },
+  {
+    "aggregation_semantics": "读取静态大小球多盘口切片，主盘判定需与大小球变盘交叉锚定",
+    "column": "初盘盘口",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker/line sequence",
+    "id": "map_over_under",
+    "semantic_filter": "大小球表存储多盘口静态切片(初盘大球/初盘盘口/初盘小球/最新大球/最新盘口/最新小球)；官方主盘必须以大小球变盘表为准。",
+    "table": "大小球",
+    "term_id": "term_over_under",
+    "validation": "read-only value check against the active match DB"
+  },
+  {
+    "aggregation_semantics": "按变盘时间升序获取大小球主盘完整时序，严禁无分页LIMIT截断",
+    "column": "大球",
+    "database_source": "football_seven_table_sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_ou_movement",
+    "semantic_filter": "大小球变盘表按变盘时间严格升序存储唯一官方权威主盘流水(状态 IN ('早','即'))；大球水位/盘口/小球水位记录进球预期转移。",
+    "table": "大小球变盘",
+    "term_id": "term_odds_movement",
+    "validation": "read-only timestamp ordering check against the active match DB"
+  }
+]

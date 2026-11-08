@@ -15,4 +15,7 @@ scripts/sporttery-sniper/testdata/
 .gitkeep
 *.json5
 .evoontology/versions/v*
+.evoontology/versions/ontology_v0/
+.evoontology/versions/ontology_v1/
+.evoontology/versions/ontology_v2/
 .evoontology/versions/ontology_v3/

@@ -63,8 +63,6 @@ data/.evo/
 .evoontology/sessions/
 .evoontology/evolution/
 .evoontology/reports/
-.evoontology/versions/v*
-.evoontology/versions/ontology_v3/
 **/.quarantine/
 analysis/
 report/

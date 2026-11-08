@@ -1,0 +1,142 @@
+[
+  {
+    "confidence": "high",
+    "constraint_type": "business_rule",
+    "description": "Always order movement records by the physical timestamp 变盘时间 ascending. The earliest record is the opening snapshot and the latest record before kickoff is the latest snapshot. Never infer order from row position or from the word 初/即.",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "constraint_timestamp_order",
+    "scope": "All 欧指变盘, 亚盘变盘, and 大小球变盘 reads.",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "初盘",
+      "最新盘",
+      "变盘时间",
+      "时序",
+      "时间顺序",
+      "movement history"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "business_rule",
+    "description": "The analytical database exposes exactly seven final SQLite tables and zero views. Do not use staging tables, raw JSON, Markdown match files, or a second database as analysis input.",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "constraint_seven_tables_only",
+    "scope": "All football match reads in this workspace.",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "七表",
+      "视图",
+      "raw",
+      "md",
+      "staging",
+      "seven tables"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "Never fill a missing odd, line, timestamp, team, or status by estimation or fabrication. Missing data stays an explicit gap; a market absent from the seven tables is not offered.",
+    "evidence": [
+      "ev_v0_integrity"
+    ],
+    "id": "constraint_no_fabrication",
+    "scope": "All seven tables and all downstream reads.",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "造假",
+      "补值",
+      "伪造",
+      "缺失",
+      "fabricate",
+      "not_offered"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "球队基本情况 has exactly 14 columns and only three data types: 比赛信息 (one row per match), 阵容 (player lineup rows), and 伤停 (injury rows). A different shape means schema drift and must be treated as a data-quality failure.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "constraint_team_info_shape",
+    "scope": "球队基本情况 reads.",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "14列",
+      "比赛信息",
+      "阵容",
+      "伤停",
+      "schema drift",
+      "球队基本情况"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "enum_semantics",
+    "description": "The 1X2 table uses the 21 fixed euro cids: 80, 545, 281, 90, 177, 432, 115, 82, 81, 104, 255, 110, 2, 474, 649, 800, 482, 386, 826, 16, 1129. Match on cid, not on display name alone.",
+    "evidence": [
+      "ev_v0_euro_sample"
+    ],
+    "id": "constraint_euro_cids",
+    "scope": "欧指 and 欧指变盘 bookmaker identity.",
+    "severity": "block",
+    "target": "term_bookmaker",
+    "trigger_keywords": [
+      "欧指",
+      "cid",
+      "21家",
+      "bookmaker id"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "The static summary tables (欧指, 亚盘, 大小球) store only opening and latest snapshots and cannot represent intraday extrema or pre-kickoff reversals. Any read of odds trajectory, intraday inflection points, or movement history must query the derived movement tables (欧指变盘, 亚盘变盘, 大小球变盘).",
+    "evidence": [
+      "ev_v0_movement_bounds",
+      "ev_v0_row_counts"
+    ],
+    "id": "constraint_static_vs_movement_scope",
+    "scope": "All 欧指, 亚盘, 大小球, 欧指变盘, 亚盘变盘, and 大小球变盘 reads.",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "变盘",
+      "赔率变化",
+      "极值",
+      "拐点",
+      "折返",
+      "时序",
+      "movement"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "球队基本情况 stores 比赛信息, 阵容 (starters and substitutes), and 伤停 in the same table distinguished by 数据类型. Any read of team personnel status must query both 数据类型='阵容' (term_lineup) and 数据类型='伤停' (term_injury), never filtering by 伤停 alone when lineup rows are present.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "constraint_team_info_completeness",
+    "scope": "All 球队基本情况 personnel and fundamental reads.",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "阵容",
+      "首发",
+      "替补",
+      "伤停",
+      "球队基本情况",
+      "lineup"
+    ]
+  }
+]
