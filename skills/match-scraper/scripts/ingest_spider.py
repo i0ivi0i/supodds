@@ -253,10 +253,9 @@ def content_type_for(key: str, text: str, extraction_type: str = "") -> str:
 
 def load_contract(root: Path | str) -> Contract:
     root = Path(root)
-    endpoint_data = json.loads((root / "config" / "endpoints.json").read_text(encoding="utf-8"))
     source_data = json.loads((root / "config" / "datasources.json").read_text(encoding="utf-8"))
     primary = source_data["datasources"]["primary_odds"]
-    endpoints = tuple(EndpointSpec.from_dict(item) for item in endpoint_data["endpoints"])
+    endpoints = tuple(EndpointSpec.from_dict(item) for item in source_data["endpoints"])
     bookmakers = tuple(Bookmaker.from_dict(item) for item in primary["tracked_bookmakers"])
     non_roster = tuple(int(cid) for cid in primary.get("non_roster_cids", ()))
     _validate_contract(endpoints, bookmakers, non_roster)

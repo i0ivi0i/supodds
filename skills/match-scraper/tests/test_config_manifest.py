@@ -5,7 +5,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 DATASOURCES = ROOT / "config" / "datasources.json"
-ENDPOINTS = ROOT / "config" / "endpoints.json"
 
 EURO_CIDS = {
     80, 545, 281, 90, 177, 432, 115, 82, 81, 104, 255,
@@ -19,7 +18,7 @@ class ContractDataTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.datasources = json.loads(DATASOURCES.read_text(encoding="utf-8"))
-        cls.endpoints = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
+        cls.endpoints = cls.datasources
         cls.primary = cls.datasources["datasources"]["primary_odds"]
         cls.roster = cls.primary["tracked_bookmakers"]
 
@@ -115,6 +114,13 @@ class ContractDataTest(unittest.TestCase):
         schedule = self.primary["base_urls"]["schedule"]
         self.assertIn("bf_jc.txt", schedule)
         self.assertNotIn("index.aspx", schedule)
+
+    def test_single_ssot_config_json(self):
+        tracked_configs = sorted(
+            p.name for p in (ROOT / "config").glob("*.json")
+            if p.name not in {"api_keys.json", "credentials.json"}
+        )
+        self.assertEqual(tracked_configs, ["datasources.json"])
 
 
 if __name__ == "__main__":

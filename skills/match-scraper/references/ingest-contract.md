@@ -3,7 +3,7 @@
 `GATE_FOR: Stage 3 / Stage 4`
 `RETURN_TO: SKILL.md §3 / §4`
 
-Read this before a single-match capture or an ETLX promotion. The machine contract is `config/endpoints.json` for endpoints and `config/datasources.json` for the bookmaker roster; this file explains the project wiring and gives one filled example.
+Read this before a single-match capture or an ETLX promotion. The single machine contract is `config/datasources.json` (owning both the 27 endpoints and the 22-bookmaker roster); this file explains the project wiring and gives one filled example.
 
 ## 1. 27 endpoint keys
 

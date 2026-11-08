@@ -13,7 +13,7 @@
 [![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_5.6MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Supodds - 现代工业 4.0 足球倍率精算与博弈推演智能工厂">
+  <img src="https://gist.githubusercontent.com/i0ivi0i/08fe8620357023eabc1b18f40db80360/raw/hero.svg" width="100%" alt="Supodds - 现代工业 4.0 足球倍率精算与博弈推演智能工厂">
 </p>
 
 <p align="center">

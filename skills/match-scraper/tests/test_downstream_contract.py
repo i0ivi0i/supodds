@@ -441,7 +441,7 @@ class DownstreamContractTest(unittest.TestCase):
         for p in REPO_MDS:
             txt = p.read_text(encoding="utf-8")
             rel = p.relative_to(ROOT).as_posix()
-            for dead_cmd in ("save-result", "graphify reflect", "LESSONS.md", "graphify-out/wiki"):
+            for dead_cmd in ("save-result", "graphify reflect", "LESSONS.md", "graphify-out/wiki", "endpoints.json", "api_keys.example.json", "assets/readme"):
                 self.assertNotIn(
                     dead_cmd,
                     txt,
@@ -462,6 +462,18 @@ class DownstreamContractTest(unittest.TestCase):
             v4_con,
             "ontology_v4/constraints.json must point to wiki/concepts/03 instead of hardcoding 0.83-0.90",
         )
+        ext_pw = Path("C:/Users/home/AppData/Local/hermes/skills/pansuan-workflow")
+        if ext_pw.exists():
+            pw_lines = (ext_pw / "SKILL.md").read_text(encoding="utf-8").splitlines()
+            self.assertLessEqual(
+                len(pw_lines),
+                40,
+                "External pansuan-workflow/SKILL.md must remain a thin <=40-line SSOT pointer shell",
+            )
+            self.assertFalse(
+                (ext_pw / "references").exists(),
+                "External pansuan-workflow/references shadow docs must not exist",
+            )
 
 
 if __name__ == "__main__":

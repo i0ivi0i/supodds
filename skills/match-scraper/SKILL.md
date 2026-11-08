@@ -108,7 +108,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
   --output "$JSONL" [--force]
 ```
 
-脚本按 `config/endpoints.json` 发 **26 个请求**（`eu_42.html` 是无欧指占位，`skip_request=true`，不单发请求），导出 **27 行**分析端点 JSONL；`ah_42.html`、`ou_42.html` 仍按 42 槽位正常抓取。机器契约只有 `config/endpoints.json`；完整键表在 `ingest-contract.md`。
+脚本按 `config/datasources.json` 发 **26 个请求**（`eu_42.html` 是无欧指占位，`skip_request=true`，不单发请求），导出 **27 行**分析端点 JSONL；`ah_42.html`、`ou_42.html` 仍按 42 槽位正常抓取。机器契约只有 `config/datasources.json`；完整键表在 `ingest-contract.md`。
 
 同一输出文件 10 分钟内、且缓存是同一场比赛的完整 27 行时自动跳过（输出 `ok:false` + `cached:true`）；只有主人明确说“重新分析”才加 `--force`。不得用旧盘口补新场。
 
@@ -144,7 +144,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 2. 同会话 `session_make_request`：脚本/JSON 走 `text`；分析 DOM 走 `html`；历史表走 `markdown` + `#odds2 table`；全景表走 JSON。
 3. `close_session` 释放句柄。
 
-选择器和编码由 `config/endpoints.json` 提供；Worker 不手写选择器。
+选择器和编码由 `config/datasources.json` 提供；Worker 不手写选择器。
 
 ## 4. ETLX 七表
 
