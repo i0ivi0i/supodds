@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 256" width="100%" height="256" role="img" aria-labelledby="lockup-dark-title">
+  <title id="lockup-dark-title">Supodd$ — Hollow Transparent Dark-Mode Banner (Soccer Core, Side-Glance Eyes, USD Bill Legs &amp; Supodd$ Wordmark)</title>
+  <defs>
+    <clipPath id="dark-sphere-clip">
+      <circle cx="124" cy="134" r="74"/>
+    </clipPath>
+    <mask id="dark-legs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <circle cx="124" cy="134" r="74" fill="#000000"/>
+    </mask>
+    <mask id="dark-seams-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <g fill="#000000" stroke="#000000" stroke-width="12" stroke-linejoin="round">
+        <path d="M 60 148 L 100 168 C 88 194, 62 184, 60 148 Z"/>
+        <path d="M 114 168 L 174 128 C 180 164, 150 188, 114 168 Z"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Left: Mascot Icon (100% Hollow Transparent Interior, Neon Green Contour + Solid Neon Eyes) -->
+  <g id="symbol" transform="translate(24, 6) scale(0.95)">
+    <g mask="url(#dark-legs-mask)">
+      <g fill="none" stroke="#B8FF2C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 56 144 L 18 152 L 24 176 L 62 166 Z"/>
+        <path d="M 64 114 L 18 88 L 32 60 L 78 88 Z"/>
+        <path d="M 90 86 L 60 36 L 84 24 L 110 74 Z"/>
+        <path d="M 118 74 L 114 20 L 142 20 L 140 74 Z"/>
+        <path d="M 150 78 L 174 26 L 208 42 L 178 96 Z"/>
+        <path d="M 184 106 L 238 90 L 244 118 L 190 132 Z"/>
+        <path d="M 180 144 L 236 168 L 222 198 L 166 170 Z"/>
+        <path d="M 148 184 L 178 232 L 148 242 L 122 194 Z"/>
+      </g>
+
+      <path fill="none" stroke="#B8FF2C" stroke-width="3.8" stroke-linecap="butt"
+            d="M 33 149 L 38 172 M 41 147 L 46 170
+               M 70 54 L 94 42 M 74 61 L 98 49
+               M 115 41 L 141 41 M 115 49 L 141 49
+               M 211 98 L 217 125 M 219 96 L 225 123
+               M 137 215 L 165 205 M 141 223 L 169 213"/>
+
+      <g transform="translate(46, 86) rotate(-58)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
+              d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6 M 0 -10 L 0 10"/>
+      </g>
+      <g transform="translate(181, 58) rotate(24)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.4" stroke-linecap="round"
+              d="M 5 -7 C 1 -9, -5 -8, -5 -3 C -5 1, 5 -1, 5 4 C 5 8, -1 9, -5 6 M 0 -11 L 0 11"/>
+      </g>
+      <g transform="translate(204, 173) rotate(-65)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
+              d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6 M 0 -10 L 0 10"/>
+      </g>
+    </g>
+
+    <g clip-path="url(#dark-sphere-clip)">
+      <g mask="url(#dark-seams-mask)">
+        <g transform="rotate(-15, 124, 134)" stroke="#B8FF2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 96 63 Q 110 73, 124 76 Q 138 73, 152 63 L 156 52 L 92 52 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 183 91 Q 181 107, 179 116 Q 186 128, 196 141 L 208 138 L 194 84 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 181 180 Q 167 180, 158 181 Q 150 192, 140 205 L 148 216 L 192 186 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 108 205 Q 98 192, 90 181 Q 81 180, 67 180 L 56 186 L 100 216 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 52 141 Q 62 128, 69 116 Q 67 107, 65 91 L 54 84 L 40 138 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18" d="M 124 104 Q 139 113, 153 125 Q 148 142, 142 158 Q 124 160, 106 158 Q 100 142, 95 125 Q 109 113, 124 104 Z"/>
+          <path fill="none" d="M 124 104 L 124 76 M 153 125 L 179 116 M 142 158 L 158 181 M 106 158 L 90 181 M 95 125 L 69 116"/>
+        </g>
+      </g>
+
+      <path fill="#B8FF2C" d="M 60 148 L 100 168 C 88 194, 62 184, 60 148 Z"/>
+      <path fill="#B8FF2C" d="M 114 168 L 174 128 C 180 164, 150 188, 114 168 Z"/>
+    </g>
+
+    <circle cx="124" cy="134" r="74" fill="none" stroke="#B8FF2C" stroke-width="7.5"/>
+  </g>
+
+  <!-- Right: Wordmark 'Supodd$' (Scrapling Dark Style: Hollow Outlined 'Supodd' + Solid Neon '$' Accent) -->
+  <g id="wordmark">
+    <text x="284" y="182"
+          font-family="'Montserrat', 'Segoe UI Black', 'Arial Black', 'Inter', sans-serif"
+          font-weight="900" font-size="154" letter-spacing="2"
+          fill="none" stroke="#B8FF2C" stroke-width="6.5" stroke-linejoin="round">Supodd<tspan fill="#B8FF2C" stroke="#B8FF2C" stroke-width="3">$</tspan></text>
+  </g>
+</svg>

@@ -1,101 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-icon">
-  <title id="title-icon">Supodd$ Mascot Icon — Full-Sphere Telstar Soccer Ball Core, Side-Glance Eyes &amp; 8 Compact USD Bill Stacks</title>
+  <title id="title-icon">Supodd$ Mascot Icon — Hollow Transparent Telstar Soccer Core, Side-Glance Eyes &amp; 8 Compact USD Bill Legs</title>
   <defs>
     <!-- Clip path strictly inside the soccer ball sphere (cx=124, cy=134, r=74) so rim pentagons never bleed outside -->
     <clipPath id="soccer-sphere-clip">
       <circle cx="124" cy="134" r="74"/>
     </clipPath>
+    <!-- True hollow cutout masks: hide the USD leg bases inside the ball and carve a transparent gap around the fierce eyes -->
+    <mask id="hollow-legs-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <circle cx="124" cy="134" r="74" fill="#000000"/>
+    </mask>
+    <mask id="hollow-seams-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <g fill="#000000" stroke="#000000" stroke-width="12" stroke-linejoin="round">
+        <path d="M 60 148 L 100 168 C 88 194, 62 184, 60 148 Z"/>
+        <path d="M 114 168 L 174 128 C 180 164, 150 188, 114 168 Z"/>
+      </g>
+    </mask>
   </defs>
 
   <g id="symbol">
-    <!-- Dark tile container -->
-    <rect x="0" y="0" width="256" height="256" rx="44" fill="#0D1114"/>
+    <!-- 8 Compact Radiating USD Bill-Stacks (True Hollow Transparent Interior) -->
+    <g mask="url(#hollow-legs-mask)">
+      <g fill="none" stroke="#B8FF2C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Leg 1 (8 o'clock): Compact Rolled Bill Bundle -->
+        <path d="M 56 144 L 18 152 L 24 176 L 62 166 Z"/>
+        <!-- Leg 2 (10 o'clock): Compact Wide USD Banknote Stack with '$' -->
+        <path d="M 64 114 L 18 88 L 32 60 L 78 88 Z"/>
+        <!-- Leg 3 (11 o'clock): Compact Rising USD Bill Stack -->
+        <path d="M 90 86 L 60 36 L 84 24 L 110 74 Z"/>
+        <!-- Leg 4 (12 o'clock): Compact Top USD Bill Stack -->
+        <path d="M 118 74 L 114 20 L 142 20 L 140 74 Z"/>
+        <!-- Leg 5 (1:30 o'clock): Compact Fanned USD Banknote Stack with '$' -->
+        <path d="M 150 78 L 174 26 L 208 42 L 178 96 Z"/>
+        <!-- Leg 6 (3 o'clock): Compact Sweeping Right USD Bill Stack -->
+        <path d="M 184 106 L 238 90 L 244 118 L 190 132 Z"/>
+        <!-- Leg 7 (4:30 o'clock): Compact Lower-Right Segmented Cash Stack with '$' -->
+        <path d="M 180 144 L 236 168 L 222 198 L 166 170 Z"/>
+        <!-- Leg 8 (6 o'clock): Compact Bottom Thick Cash Bundle Foot -->
+        <path d="M 148 184 L 178 232 L 148 242 L 122 194 Z"/>
+      </g>
 
-    <!-- 8 Compact Radiating USD Bill-Stacks -->
-    <g fill="#0D1114" stroke="#B8FF2C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Leg 1 (8 o'clock): Compact Rolled Bill Bundle -->
-      <path d="M 56 144 L 18 152 L 24 176 L 62 166 Z"/>
-      <!-- Leg 2 (10 o'clock): Compact Wide USD Banknote Stack with '$' -->
-      <path d="M 64 114 L 18 88 L 32 60 L 78 88 Z"/>
-      <!-- Leg 3 (11 o'clock): Compact Rising USD Bill Stack -->
-      <path d="M 90 86 L 60 36 L 84 24 L 110 74 Z"/>
-      <!-- Leg 4 (12 o'clock): Compact Top USD Bill Stack -->
-      <path d="M 118 74 L 114 20 L 142 20 L 140 74 Z"/>
-      <!-- Leg 5 (1:30 o'clock): Compact Fanned USD Banknote Stack with '$' -->
-      <path d="M 150 78 L 174 26 L 208 42 L 178 96 Z"/>
-      <!-- Leg 6 (3 o'clock): Compact Sweeping Right USD Bill Stack -->
-      <path d="M 184 106 L 238 90 L 244 118 L 190 132 Z"/>
-      <!-- Leg 7 (4:30 o'clock): Compact Lower-Right Segmented Cash Stack with '$' -->
-      <path d="M 180 144 L 236 168 L 222 198 L 166 170 Z"/>
-      <!-- Leg 8 (6 o'clock): Compact Bottom Thick Cash Bundle Foot -->
-      <path d="M 148 184 L 178 232 L 148 242 L 122 194 Z"/>
-    </g>
+      <!-- Currency Wrapper Straps on the 5 Banded Stacks -->
+      <path fill="none" stroke="#B8FF2C" stroke-width="3.8" stroke-linecap="butt"
+            d="M 33 149 L 38 172 M 41 147 L 46 170
+               M 70 54 L 94 42 M 74 61 L 98 49
+               M 115 41 L 141 41 M 115 49 L 141 49
+               M 211 98 L 217 125 M 219 96 L 225 123
+               M 137 215 L 165 205 M 141 223 L 169 213"/>
 
-    <!-- Currency Wrapper Straps on the 5 Banded Stacks -->
-    <path fill="none" stroke="#B8FF2C" stroke-width="3.8" stroke-linecap="butt"
-          d="M 33 149 L 38 172 M 41 147 L 46 170
-             M 70 54 L 94 42 M 74 61 L 98 49
-             M 115 41 L 141 41 M 115 49 L 141 49
-             M 211 98 L 217 125 M 219 96 L 225 123
-             M 137 215 L 165 205 M 141 223 L 169 213"/>
-
-    <!-- '$' Markings Strictly on the 3 Wider USD Bill Legs (Zero '$' on the Soccer Ball) -->
-    <!-- Leg 2 (10 o'clock) '$' -->
-    <g transform="translate(46, 86) rotate(-58)">
-      <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
-            d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6
-               M 0 -10 L 0 10"/>
+      <!-- '$' Markings Strictly on the 3 Wider USD Bill Legs (Zero '$' on the Soccer Ball) -->
+      <!-- Leg 2 (10 o'clock) '$' -->
+      <g transform="translate(46, 86) rotate(-58)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
+              d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6
+                 M 0 -10 L 0 10"/>
+      </g>
+      <!-- Leg 5 (1:30 o'clock) '$' -->
+      <g transform="translate(181, 58) rotate(24)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.4" stroke-linecap="round"
+              d="M 5 -7 C 1 -9, -5 -8, -5 -3 C -5 1, 5 -1, 5 4 C 5 8, -1 9, -5 6
+                 M 0 -11 L 0 11"/>
+      </g>
+      <!-- Leg 7 (4:30 o'clock) '$' -->
+      <g transform="translate(204, 173) rotate(-65)">
+        <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
+              d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6
+                 M 0 -10 L 0 10"/>
+      </g>
     </g>
-    <!-- Leg 5 (1:30 o'clock) '$' -->
-    <g transform="translate(181, 58) rotate(24)">
-      <path fill="none" stroke="#B8FF2C" stroke-width="3.4" stroke-linecap="round"
-            d="M 5 -7 C 1 -9, -5 -8, -5 -3 C -5 1, 5 -1, 5 4 C 5 8, -1 9, -5 6
-               M 0 -11 L 0 11"/>
-    </g>
-    <!-- Leg 7 (4:30 o'clock) '$' -->
-    <g transform="translate(204, 173) rotate(-65)">
-      <path fill="none" stroke="#B8FF2C" stroke-width="3.2" stroke-linecap="round"
-            d="M 4 -6 C 1 -8, -4 -7, -4 -3 C -4 1, 4 -1, 4 3 C 4 7, -1 8, -4 6
-               M 0 -10 L 0 10"/>
-    </g>
-
-    <!-- Base Soccer Sphere -->
-    <circle cx="124" cy="134" r="74" fill="#0D1114"/>
 
     <!-- Clipped Interior of the Soccer Ball (Full 360 Telstar Pattern + Side-Glance Eyes) -->
     <g clip-path="url(#soccer-sphere-clip)">
-      <!-- Rotated (-15 deg) Full-Sphere Telstar Geometry Centered at (124, 134) -->
-      <g transform="rotate(-15, 124, 134)" stroke="#B8FF2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <!-- 5 Rim Pentagon Wedges around the Horizon (Subtle 24% Fill + Curved Inner Edges) -->
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 96 63 Q 110 73, 124 76 Q 138 73, 152 63 L 156 52 L 92 52 Z"/>
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 183 91 Q 181 107, 179 116 Q 186 128, 196 141 L 208 138 L 194 84 Z"/>
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 181 180 Q 167 180, 158 181 Q 150 192, 140 205 L 148 216 L 192 186 Z"/>
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 108 205 Q 98 192, 90 181 Q 81 180, 67 180 L 56 186 L 100 216 Z"/>
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 52 141 Q 62 128, 69 116 Q 67 107, 65 91 L 54 84 L 40 138 Z"/>
+      <g mask="url(#hollow-seams-mask)">
+        <!-- Rotated (-15 deg) Full-Sphere Telstar Geometry Centered at (124, 134) -->
+        <g transform="rotate(-15, 124, 134)" stroke="#B8FF2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 5 Rim Pentagon Wedges around the Horizon (Subtle 18% Fill + Curved Inner Edges) -->
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 96 63 Q 110 73, 124 76 Q 138 73, 152 63 L 156 52 L 92 52 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 183 91 Q 181 107, 179 116 Q 186 128, 196 141 L 208 138 L 194 84 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 181 180 Q 167 180, 158 181 Q 150 192, 140 205 L 148 216 L 192 186 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 108 205 Q 98 192, 90 181 Q 81 180, 67 180 L 56 186 L 100 216 Z"/>
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 52 141 Q 62 128, 69 116 Q 67 107, 65 91 L 54 84 L 40 138 Z"/>
 
-        <!-- Central Regular Pentagon (Centered at 124,134, r=30, Subtle 24% Fill + Curved 3D Sides) -->
-        <path fill="#B8FF2C" fill-opacity="0.24"
-              d="M 124 104 Q 139 113, 153 125 Q 148 142, 142 158 Q 124 160, 106 158 Q 100 142, 95 125 Q 109 113, 124 104 Z"/>
+          <!-- Central Regular Pentagon (Centered at 124,134, r=30, Subtle 18% Fill + Curved 3D Sides) -->
+          <path fill="#B8FF2C" fill-opacity="0.18"
+                d="M 124 104 Q 139 113, 153 125 Q 148 142, 142 158 Q 124 160, 106 158 Q 100 142, 95 125 Q 109 113, 124 104 Z"/>
 
-        <!-- 5 Radial Seams Connecting Central Pentagon Vertices to the 5 Rim Pentagons (Creating 5 Full Hexagons) -->
-        <path fill="none"
-              d="M 124 104 L 124 76
-                 M 153 125 L 179 116
-                 M 142 158 L 158 181
-                 M 106 158 L 90 181
-                 M 95 125 L 69 116"/>
+          <!-- 5 Radial Seams Connecting Central Pentagon Vertices to the 5 Rim Pentagons (Creating 5 Full Hexagons) -->
+          <path fill="none"
+                d="M 124 104 L 124 76
+                   M 153 125 L 179 116
+                   M 142 158 L 158 181
+                   M 106 158 L 90 181
+                   M 95 125 L 69 116"/>
+        </g>
       </g>
 
-      <!-- Dynamic Side-Glancing Fierce Eyes (Inside Clip Path so Halo Never Thins the Outer Rim) -->
-      <g stroke="#0D1114" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill">
-        <path fill="#B8FF2C" d="M 60 148 L 100 168 C 88 194, 62 184, 60 148 Z"/>
-        <path fill="#B8FF2C" d="M 114 168 L 174 128 C 180 164, 150 188, 114 168 Z"/>
-      </g>
+      <!-- Dynamic Side-Glancing Fierce Eyes (Solid Neon Green Focal Anchor) -->
+      <path fill="#B8FF2C" d="M 60 148 L 100 168 C 88 194, 62 184, 60 148 Z"/>
+      <path fill="#B8FF2C" d="M 114 168 L 174 128 C 180 164, 150 188, 114 168 Z"/>
     </g>
 
     <!-- Crisp Outer Soccer Sphere Ring (Drawn Last so Rim is 100% Unbroken) -->

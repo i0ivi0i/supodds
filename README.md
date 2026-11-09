@@ -1,7 +1,11 @@
 <div align="center">
 
 <p align="center">
-  <img src="docs/assets/cover_light.svg" width="600" alt="Supodd$ — 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover_light.svg">
+    <img alt="Supodd$ — 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂" src="docs/assets/cover_light.svg" width="600">
+  </picture>
 </p>
 
 ### 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
@@ -303,7 +307,7 @@ flowchart TD
 │       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
 │       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
 ├── docs/
-│   ├── assets/              # 品牌视觉资产：Supodd$ 横版 Banner (cover_light.svg) 与独立图标 (logo_icon.svg)
+│   ├── assets/              # 品牌视觉资产：Supodd$ 镂空透明深浅色 Banner (cover_dark.svg / cover_light.svg) 与独立图标 (logo_icon.svg)
 │   └── plans/               # 架构演进与工程重构计划书
 ├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱
 ├── skills/                  # 四大高内聚生产车间工位

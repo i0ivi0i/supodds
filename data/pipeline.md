@@ -1275,7 +1275,7 @@ WITH checks(gate, observed, expected) AS (
   UNION ALL SELECT 'team_info_types',
     CASE
       WHEN (SELECT COUNT(*) FROM DB."球队基本情况" WHERE "数据类型" = '比赛信息') = 1
-       AND (SELECT COUNT(*) FROM DB."球队基本情况" WHERE "数据类型" = '伤停') > 0
+       AND (SELECT COUNT(*) FROM DB."球队基本情况" WHERE "数据类型" NOT IN ('比赛信息', '阵容', '伤停')) = 0
       THEN 1 ELSE 0
     END, 1
 )

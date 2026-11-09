@@ -4,8 +4,8 @@
 - **赛事总场次**：0 场（今日无开售赛事）
 - **场次序列**：无（实时流含跨日预售 4 场）
 - **体彩销售窗口**：至 22:00 截止 (工作日窗口)
-- **更新时间**：2026-11-09 17:13 (实时拉取)
-- **数据源**：Scrapling `ingest_spider.py --mode schedule` 抓取 `https://jc.titan007.com/xml/bf_jc.txt?1794215590791`，状态 `200`，`impersonate: "safari184_ios"`；内存流式解析
+- **更新时间**：2026-11-09 20:06 (实时拉取)
+- **数据源**：Scrapling `ingest_spider.py --mode schedule` 抓取 `https://jc.titan007.com/xml/bf_jc.txt?1794226000169`，状态 `200`，`impersonate: "safari184_ios"`；内存流式解析
 
 ---
 

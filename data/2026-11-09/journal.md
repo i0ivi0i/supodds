@@ -1,8 +1,8 @@
 # 2026-11-09 记忆日志
 
-## 赛程抓取（17:13）
+## 赛程抓取（20:06）
 
 - **销售日**：2026-11-09（周一），当日开售 **0 场**（无（实时流含跨日预售 4 场））。
-- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `https://jc.titan007.com/xml/bf_jc.txt?1794215590791`，`impersonate: "safari184_ios"`，状态 `200`。
+- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `https://jc.titan007.com/xml/bf_jc.txt?1794226000169`，`impersonate: "safari184_ios"`，状态 `200`。
 - **跨日预售**：实时流另含跨日预售 **4 场**（不计入当日 `work_order`）。
 - **落盘**：`data/2026-11-09/meta.md` 已同步更新。
