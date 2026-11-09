@@ -128,12 +128,12 @@
     "connection_condition": "time window dynamics partitioned from movement history",
     "source": "term_time_window_dynamics",
     "evidence": [
-      "ev_v2_time_window_split_2993850"
+      "ev_v2_time_window_split"
     ]
   },
   {
     "evidence": [
-      "ev_v2_commercial_vs_sharp_2993850"
+      "ev_v2_commercial_vs_sharp"
     ],
     "relation_type": "association",
     "description": "Commercial divergence associates retail bookmaker movements with sharp benchmark bookmakers.",

@@ -248,7 +248,7 @@ flowchart TD
 ```
 
 1. **循环 1（提交即保鲜 · Git Hook 增量刷新）**：依托系统已注册的 Git `post-commit` / `post-checkout` hooks，在每次代码、战法或文档提交后，秒级增量重构 AST 与拓扑关联，保证 `graphify-out/graph.json` 与本地代码库同步；
-2. **循环 2（长时守护态保鲜 · Watch 守护监听）**：在长时推演运行环境中，调度 `graphify . --watch` 后台守护，3 秒防抖自动捕获变更，知识源唯一绑定 `skills/deep-analysis/wiki/`（9 行 QRH 路由表 + 4 篇核心概念 + 11 大战法 + 顶刊原典），严禁在 `graphify-out/` 下派生平行维基；
+2. **循环 2（长时守护态保鲜 · Watch 守护监听）**：在长时推演运行环境中，调度 `graphify . --watch` 后台守护，3 秒防抖自动捕获变更，知识源唯一绑定 `skills/deep-analysis/wiki/`（9 行 QRH 路由表 + 12 篇核心概念 + 11 大战法 + 顶刊原典），严禁在 `graphify-out/` 下派生平行维基；
 3. **循环 3（赛后自愈归卷 · OKF v0.2 唯一真家闭环）**：赛后复盘按四类残差（`Noise / Gap-1 / Gap-2 / Gap-3`）归因，通过 Google OKF v0.2 生命周期（`draft` 5 场样本外实盘检验 $\ge 70\%$ 晋升 `stable`、未达标或超 21 天 `stale_after` 归入 `deprecated`）单点沉淀至 `skills/deep-analysis/wiki/` 与 `wiki/log.md`，再同步至 `graphify-out/graph.json`。
 
 ---
@@ -296,15 +296,15 @@ flowchart TD
 ```text
 倍率分析推演/
 ├── .evoontology/             # EvoOntology 本体工程与语义版本管辖
-├── config/                  # 静态配置文件与凭据字典 (联赛分级、Token配置)
+├── config/                  # 22家机构名册与27端点唯一机器契约 (datasources.json)
 ├── data/                    # 销售日推演原始报文与人类简报
 │   └── {销售日}/
 │       ├── meta.md          # 当日赛程全景索引
 │       ├── {matchId}.md     # 可选人类可视化推演快照
 │       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
 │       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
-├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱与反思词条
-├── plan/                    # 架构演进与工程重构计划书
+├── docs/plans/              # 架构演进与工程重构计划书
+├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱
 ├── skills/                  # 四大高内聚生产车间工位
 │   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md + references + wiki/ 内聚知识库与论文原典)
 │   ├── match-scraper/       # 工位 1：全权数据进货局（模式一赛程索引 + 模式二七表）

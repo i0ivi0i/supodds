@@ -1,6 +1,6 @@
 [
   {
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "evidence": [
       "ev_v0_movement_bounds",
       "ev_sql_05_1x2_moves",
@@ -30,7 +30,7 @@
     "description": "The analytical database exposes exactly seven final SQLite tables and zero views. Do not use staging tables, raw JSON, Markdown match files, or a second database as analysis input.",
     "confidence": "high",
     "target": "term_match",
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "severity": "block",
     "id": "constraint_seven_tables_only",
     "trigger_keywords": [
@@ -166,7 +166,7 @@
       "ev_sql_03_ah_summary",
       "ev_sql_06_ah_moves"
     ],
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "confidence": "high",
     "description": "亚盘与大小球表存储多盘口静态切片（包含超高水>1.25或超低水<0.65的副盘）；亚盘变盘与大小球变盘表存储唯一官方权威主盘流水（状态 IN ('早','即')）。推演必须以亚盘变盘与大小球变盘中的主盘盘口及水位时序为准，严禁将亚盘表中的极端水位副盘误判为主盘设防。",
     "target": "term_asian_handicap",
@@ -182,7 +182,7 @@
     "scope": "Cross-market bookmaker mapping across Euro and Asian tables.",
     "id": "constraint_cross_market_cid_mapping",
     "confidence": "high",
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "description": "欧指/欧指变盘与亚盘/大小球表使用独立的机构编号体系：欧指使用21个欧洲CIDs（平博=177, 皇冠=545, 澳彩=80, Bet365=281, 香港马会=432, 利记=474, 中国体彩=1129等）；亚盘/大小球及其变盘表使用7个亚洲机构编号（1=澳彩, 3=皇冠, 8=Bet365, 12=易胜博, 42=188Bet, 47=平博, 48=香港马会）。跨市场关联必须通过'机构'名称对应，严禁在亚盘表中查询欧指CID（如用177查亚盘将返回0行），严禁将利记(474)误当平博。",
     "trigger_keywords": [
       "做市商",
@@ -231,20 +231,20 @@
       "资金回流",
       "time window"
     ],
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "severity": "block",
     "id": "constraint_movement_time_window_split",
     "evidence": [
-      "ev_v2_time_window_split_2993850",
+      "ev_v2_time_window_split",
       "ev_sql_05_1x2_moves",
       "ev_sql_06_ah_moves"
     ],
-    "description": "变盘时序分析必须严格区分两段作用域：'早盘舆论发酵期 (开赛24小时前)' 与 '临盘资金交割期 (开赛前6小时至开赛)'。做市商在早盘的变盘多受公开新闻与舆论偏见驱动（如伤停题材升水），而在临盘6小时内的主力变盘折返反映真金白银的尖锐资金回流与防守底牌。推演必须以开赛前6小时内的拐点位移(Δ_late)作为最终判定做市意图的最高优先级基准，严禁拿早盘长期升降替代临盘走势。",
+    "description": "读取《欧指变盘》《亚盘变盘》《大小球变盘》时，必须将变盘时序显式切分为早盘建仓窗口（开赛 24 小时前，对应前段位移 Δ_surge）与临盘执行窗口（开赛前 6 小时至开赛，对应末段位移 Δ_revert）两段并列提取，严禁只输出首尾单段差值 Total Δ = Close - Open；两段位移的博弈定性与假摔/弃守裁决唯一归口 skills/deep-analysis/wiki/concepts/02-odds-timeseries-dynamics.md 与 concepts/09-bayesian-time-weighted-lineup-dynamics.md。",
     "scope": "All 欧指变盘, 亚盘变盘, and 大小球变盘 temporal window analysis."
   },
   {
     "evidence": [
-      "ev_v2_commercial_vs_sharp_2993850",
+      "ev_v2_commercial_vs_sharp",
       "ev_sql_02_1x2_summary",
       "ev_sql_05_1x2_moves"
     ],
@@ -260,17 +260,17 @@
       "背离",
       "commercial bias"
     ],
-    "description": "中国体彩(cid:1129)与主流商业庄属于高抽水散户通道，其单边大幅降赔（|Δ|>=0.15）通常受散户大众信仰与偏好驱动以平衡账面敞口。推演必须将体彩走势与尖锐做市标杆（平博 cid:177）成对核验：若体彩单边深度降水而平博未同向跟进甚至反向拉升，该降水必须判定为顺应散户偏见出货诱买，严禁直接等同于机构设防；只有平博同步深度降水且亚盘压低水位时，方可判定为全市场真设防。",
+    "description": "读取多机构赔率时，必须将高抽水散户通道（中国体彩 cid:1129、主流商业庄）与低抽水尖锐做市标杆（平博 欧指 cid:177 / 亚盘 cid:47）及主流亚盘贴水成对并列提取，严禁孤立读取单一商业庄或体彩赔率；跨机构剪刀差与合谋算子的业务定性裁决唯一归口 skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md、concepts/06-bookmaker-industrial-organization-and-bettor-biases.md 与 concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md。",
     "confidence": "high",
     "severity": "block",
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "target": "term_commercial_divergence",
     "id": "constraint_commercial_vs_sharp_anchor"
   },
   {
     "target": "term_asian_handicap",
     "evidence": [
-      "ev_v2_handicap_water_grounding_2993850",
+      "ev_v2_handicap_water_grounding",
       "ev_sql_06_ah_moves"
     ],
     "description": "推演草稿纸与契约卡中陈述亚盘与大小球水位时，必须显式引用变盘表中主水/客水的真实浮点数值（如'0.88低水'），并严格对照唯一真家 wiki/concepts/03-asian-handicap-and-euro-mapping.md §二.2 的亚盘水位五档风控分级（超低水 / 低水 / 中水 / 高水 / 超高满水）。严禁脱离数据库真实数字凭空使用'满水/高水'等虚假形容词。",
@@ -326,8 +326,8 @@
       "顺水诱盘",
       "体彩平博对质"
     ],
-    "constraint_type": "business_rule",
-    "description": "体彩与平博剪刀差对质约束（con_sporttery_pinnacle_crosscheck）：凡读取中国体彩（欧指 机构编号=1129，返还率约88%）赔率时，必须同屏并列提取平博（欧指 机构编号=177 / 亚盘大小球 机构编号=47，返还率约97.5%）初即赔率与去水概率。当体彩低赔/降赔而平博逆势升水或拒不跟降（赔率差 >= 0.10）时，显影为体彩高抽水顺水诱盘背离，不得单独作为本土哨兵真防。",
+    "constraint_type": "scope",
+    "description": "体彩与平博剪刀差对质约束（con_sporttery_pinnacle_crosscheck）：凡读取中国体彩（欧指 机构编号=1129，返还率约88%）赔率时，必须同屏并列提取平博（欧指 机构编号=177 / 亚盘大小球 机构编号=47，返还率约97.5%）初即赔率与去水概率，严禁孤立引用体彩单家赔率；体彩与平博分歧或共振的定性裁决唯一归口 skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md 与 playbooks/09-crushing-vig-suppression.md。",
     "target": "term_sporttery_divergence",
     "evidence": [
       "ev_sql_02_1x2_summary",
@@ -389,10 +389,10 @@
       "折返",
       "injury impact"
     ],
-    "description": "公开伤停是全网已知的滞后信息，做市商通常已在盘口中完全消化。当公开伤停题材与做市商盘赔设防出现冲突时，推演必须以临盘窗口的盘口折返与设防为最高准则。推演结论若完全排除市场名义优势方（反向搏冷推平/负），必须出具至少两项来自做市商盘赔维度的真实弃守物理证据（如平博逆市升水、主流卸载让球门槛、欧亚脱节出货），严禁将公开伤停作为否定盘口防守的单一主因。",
+    "description": "读取《球队基本情况》伤停记录时，必须与《亚盘变盘》及《欧指变盘》临盘窗口的盘口与贴水位移并列对齐提取，严禁脱离盘赔时序单独提取伤停名单；伤停题材与盘口设防冲突时的博弈裁决唯一归口 skills/deep-analysis/wiki/concepts/09-bayesian-time-weighted-lineup-dynamics.md 与 playbooks/04-tiered-defense-mismatch.md。",
     "severity": "block",
     "confidence": "high",
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "evidence": [
       "ev_sql_01_fundamentals",
       "ev_sql_06_ah_moves",
@@ -427,11 +427,11 @@
   {
     "id": "constraint_handicap_movement_direction",
     "name": "Handicap_Movement_Direction_Constraint",
-    "constraint_type": "business_rule",
+    "constraint_type": "scope",
     "severity": "block",
     "target": "term_asian_handicap",
     "scope": "All Asian Handicap water trajectory analysis in pre-match deduction",
-    "description": "推演分析亚盘水位时，必须显式提取并输出开赛前 6 小时内的水位位移 Δw = w_latest - w_early。若临盘水位持续上抬（Δw > 0）且退盘后拉回高档挂高水，必须判定为做市商送水弃守或虚抬门槛出货；若水位持续压低（Δw < 0）方可判定为控赔设防。严禁脱离时间位移动态方向仅按静态水位区间（如'0.95中水'）孤立断言守门。",
+    "description": "读取《亚盘》与《亚盘变盘》时，必须同步提取开赛前 6 小时内的水位位移 Δw = w_latest - w_early、盘口升降档轨迹及对应时点的欧指去水胜率，严禁仅提取静态单一时点水位；欧亚折算生死线与盘口升降性质（去泡沫 vs 弃守）的定性裁决唯一归口 skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md 与 playbooks/03-price-over-handicap.md。",
     "trigger_keywords": [
       "亚盘",
       "主水",

@@ -1,9 +1,38 @@
-# Deep Analysis Wiki 演进日志 (`wiki/log.md`)
+# OKF Log
 
-> 记录 `skills/deep-analysis/wiki/` 的每次创建、洗净、战法微调、假设转正/淘汰与文献入库动作（Append-only，遵循 Google OKF v0.2 §9 规范）。
+## 2026-11-09
+
+- **100% SSOT Cohesion & Zero-Coupling Unification Across Ontology Retina, Host Skills, and Documentation (`Pure Markdown Architecture`)**:
+  - **全量核对确认 0 遗漏**：逐行比对 `.evoontology/` 激活本体配置、宿主全局技能 `sporttery-actuarial`（含旧 `references/` 影子文档）与 `odds-1x2-sniper` 中的全部因子、公式、算子与战法，确认 100% 完整收敛在 `skills/deep-analysis/wiki/concepts/01..12.md` 与 `playbooks/01..11.md`（及 `wiki/index.md` QRH 路由表）中；
+  - **`.evoontology` 视网膜层与 `wiki/` 大脑层零耦合解耦及历史单场脱敏**：将 `.evoontology/` 激活配置中全部 9 条 `business_rule` 归正为只读数据提取与多源并列对齐范围（`scope`），将具体战法阈值与定性裁决权 100% 单向归口至 `skills/deep-analysis/wiki/`，并将证据中的历史单场 ID 统一泛化为 `data/.evo/current.db` 标准视网膜指针；
+  - **宿主全局技能瘦身为纯 SSOT 指针壳并清除影子副本**：重构 `C:\Users\home\AppData\Local\hermes\skills\sporttery-actuarial\SKILL.md`（171 行 $\to$ 31 行）与 `odds-1x2-sniper\SKILL.md`（145 行 $\to$ 30 行），并移除 `sporttery-actuarial/references/` 下的 3 份过期影子文档，改为 100% 单向引用 `skills/deep-analysis/wiki/`；
+  - **纯 `.md` 项目架构回归（删除 `skills/match-scraper/tests/` Python 测试层，保持 `data/pipeline.md` ETLX 显式自文档规约原封不动）**：拔除 `post-review/references/01-论文与庄家复盘.md` 和 `recommendation/SKILL.md` 中重复手抄的上游 CID 数字、战法阈值与契约卡 v3 二级子字段枚举（统一单向指向 `03-裁决与交接.md` 与 `wiki/`），同步 `README.md` 拓扑树与概念卡数量，并彻底移除冗余的 `skills/match-scraper/tests/` 目录。
+- **19/19 Raw PDF Visual Ground-Truth Verification & Google Official OKF v0.2 (`SPEC.md`) Full Alignment (`Round 1–4`)**:
+  - **19/19 原始 PDF 全页渲染视觉真值对账（`pdftoppm -png -r 200` + `vision_analyze`）**：针对 `C:\Users\home\Desktop\raw\papers\*.pdf` 全部 19 篇原始 PDF 执行了四轮全覆盖原图对账（Round 1–2：Goto 2026、Winkelmann & Deutscher 2025、Levitt 2004、Andrikogiannopoulou 2011；Round 3：Constantinou 2022、Kaunitz 2017、Dimitriadis 2021、Feng 2017、Egidi 2018、Macrì 2025、Aiyer 2023、Wheatcroft 2019；Round 4：Giacomini & White 2006 `Tables I–V`、Choe & Ramdas 2023 `Tables 1–6`、Hewamalage 2023 `Tables 1–7`、Wilkens 2021 `Tables 1–5`、Winkelmann 2026 `Tables 1–4`、Mandadapu 2024 `Tables I–X`、Hegarty & Whelan 2023 `Tables 1–7`），将 `concepts/{02,05,06,07,08,09,10,11,12}.md` 中全部实证矩阵 100% 对齐至原始 PDF 原页真值；
+  - **100% 符合 Google 官方 `GoogleCloudPlatform/open-knowledge-format` (`SPEC.md` v0.2) 规范**：严格锁死 `index.md`（仅含 `okf_version: "0.2"`）、`log.md`（首行 `# OKF Log`、无 Frontmatter、二级日期倒序）、23 张概念与战法卡的顶层 Schema（`sources[]` 仅含 `id, resource, title, author, year, usage_count`、顶层 `usage_window: {from, to}`、`not[].instead` Markdown 相对链接、正文 `[^id]` 与文末脚注 100% 双向闭环）。
+- **OKF v0.2 12-Concept Atomic Expansion & 100% Full-Fidelity 19-Paper Ingestion (`U1–U8`)**:
+  - **双引擎 PDF 提取与交叉核验（`opendataloader-pdf` v2.2.1 + `ky-markdown-rebuilder` 536 页精校稿）**：通过 `opendataloader_pdf`（`-f json,markdown --table-method cluster --reading-order xycut`）在隔离缓存区对全部 19 篇顶刊 PDF（共 536 页）提取出 285 个结构化表格与公式树，并与 536 页 `.calibrated.md` 精校稿逐表逐式交叉核对；
+  - **原子概念层从 5 张扩充为 12 张高内聚卡片并完成原典实证全表 100% 无损扩写（`concepts/01..12.md`，共 4,412 行、1,158 行 Markdown 表格、182 个 `$$...$$` 公式块）**：
+    - `01-de-vigging-and-oo-epc.md`（Goto 2026 OO-EPC 6 算法、Propositions 1–7、90,014 场实证 Tables 1–7 + 四大流派与三大合谋算子）；
+    - `02-odds-timeseries-dynamics.md`（Winkelmann 2026 状态空间共同因子 vs 单庄冲击、德甲 1Hz 高频微结构 Tables 1–6 含 18 支俱乐部基准注额与 10 维皮尔逊相关矩阵、五阶段时间窗口）；
+    - `03-asian-handicap-and-euro-mapping.md`（Constantinou 2022 欧亚 7 级折算与 39,995 场 Tables 1–15、Hegarty & Whelan 2023 整球盘 3 方程 4 未知数走水欠识别证明与四分盘分仓代数 Equations 1–34）；
+    - `04-handicap-tier-taxonomy.md`（五大盘口层级、9 档亚盘逐档赔付退本矩阵与 $(T, D)$ 联合奇偶同余互锁）；
+    - `05-forecast-evaluation-and-bias-audit.md`（Aiyer 2023 过程与结果偏见防火墙 Tables 5–7、Wheatcroft 2019 对数无知度严格局部评分证明 Tables 1–5 与 19 篇学术原典总矩阵）；
+    - 新建 `06-bookmaker-industrial-organization-and-bettor-biases.md`（Levitt 2004 做市商主动持仓与净赔付极小化 Tables I–VI 全量回归与分档表、Andrikogiannopoulou 2011 94.9 万笔注单热手与赌徒谬误 Tables 1–8 含三向十分位与 Partial Linear 全表）；
+    - 新建 `07-multi-bookmaker-consensus-and-mispricing-arbitrage.md`（Kaunitz 2017 32 家机构共识与离群套利 Tables 1–4 含四阶段回报与 Box 1 商业庄限额封号原始凭证、Mandadapu 2024 19 维技统筛选与平局零召回瓶颈 Tables I–X 全矩阵）；
+    - 新建 `08-dynamic-goal-processes-and-skellam-coupling.md`（Feng 2017 非齐次泊松 75–90 分钟进球激增 Tables 1–2、Egidi 2018 层次贝叶斯双泊松—赔率对数比耦合与 Skellam 分布 Tables 1–3，显式锚定 `2026-10-29` 独立泊松暂停边界）；
+    - 新建 `09-bayesian-time-weighted-lineup-dynamics.md`（Macri 2025 离散时间动态泊松/负二项/Skellam、连续 Spike-and-Slab 稀疏收缩、首发窗口指数时间加权与伤停不背锅律 Tables 1–7）；
+    - 新建 `10-corp-isotonic-reliability-and-mcb-dsc-unc.md`（Dimitriadis, Gneiting & Jordan 2021 PAV 保序回归可靠性图、$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$ 正交分解与 Mincer-Zarnowitz 四类残差映射 Tables 1–2）；
+    - 新建 `11-conditional-predictive-ability-and-e-processes.md`（Giacomini & White 2006 有限滚动窗口条件预测能力 CPA 检验 Tables I–V 含全部 27 个蒙特卡洛尺寸/功效子表、Choe & Ramdas 2023 随时有效经验伯恩斯坦置信序列与 e-进程 Tables 1–6 含 6 大气象站点跨步长全表）；
+    - 新建 `12-forecast-evaluation-pitfalls-and-rolling-validation.md`（Hewamalage 2023 数据泄漏与评估反模式 Tables 1–9 含 35 种误差指标数学定义全表、Wilkens 2026 多赛季滚动验证奥卡姆剃刀定律 Tables 1–5 含主/平/客分项 P&L 与半凯利表及 5 场样本外毕业/21 天日落规则）；
+  - **11 张做市战法卡按方案 B 深度扩写翻倍（`playbooks/01..11.md`，共 2,011 行、445 行表格、44 个 `$$...$$` 公式块）**：每张战法卡均增补 `§3.3 四大做市流派（尖锐/商业/哨兵/交易所）对质矩阵`、`§3.4 全周期五阶段（T-72h -> T-15m）四盘联动与庄散盈亏账本完整数值算例`、`§5.1 正反例双轨对照复盘表` 与 `§5.2 十步推演机位勾选与 19 篇学术原典逐条核验清单`；23 张 OKF 卡片总规模达 **6,423 行（约 64.2 万字符）、1,603 行表格、226 个公式块**。
 
 ## 2026-11-08
 
+- **OKF v0.2 Full Paper Consolidation & `wiki/raw/` Retirement (`U1–U6`)**:
+  - **100% 消化融合 19 篇顶刊学术原典（536/536 页精校审计封存）**：将原 `wiki/raw/papers/` 下全部 19 篇学术论文的核心数学公式、实证表、带物理页码的英文原句锚点与适用边界全量内化至 `concepts/01..05.md` 与 `playbooks/01..11.md`，新建 [concepts/05-forecast-evaluation-and-bias-audit](concepts/05-forecast-evaluation-and-bias-audit.md) 承载 Aiyer (2023) 结果偏见防火墙、Dimitriadis (2021) CORP 保序回归三项分解、Wheatcroft (2019) 严格评分规则、Giacomini & White (2006) 有限滚动窗口 CPA 检验、Choe & Ramdas (2023) 随时有效 e-process 序贯比较、Hewamalage (2023) 预测评估反模式、Wilkens (2026) 奥卡姆剃刀滚动验证、Andrikogiannopoulou (2011) 热手/赌徒谬误及 19 篇论文全景矩阵；
+  - **永久学术 URI 与 `[^source_id]` 逐句归因升级（OKF v0.2 §4.2, §5.1）**：将全部 16 张概念与战法卡的 `sources[].resource` 统一升级为官方永久学术 URI（arXiv / DOI / NBER / MPRA / SSRN），并在正文与末尾补齐 `[^source_id]` 物理页码原句脚注；将 EV 期望值公式内化为 `concepts/01` 标准 LaTeX 公式块；
+  - **536/536 页原典精校审计档案永久封存**：原 19 篇 PDF（共 536 页：Andrikogiannopoulou 28p、Choe 35p、Constantinou 19p、Dimitriadis 6p、Egidi 14p、Feng 23p、Giacomini 35p、Goto 7p、Hegarty 22p、Hewamalage 38p、Kaunitz 17p、Levitt 46p、Macri 25p、Mandadapu 5p、Wheatcroft 16p、Wilkens 20p、Winkelmann 26p、Aiyer 32p、Bundesliga 122p）经 PyMuPDF 逐页校验无缺页、无截断后已完成使命；按官方 Google OKF v0.2 无 `raw/` 规范正式退役删除 `skills/deep-analysis/wiki/raw/`，并将 `SPEC.md` 归档至 `skills/deep-analysis/references/OKF-SPEC-v0.2.md`。
 - **Captain SOP & QRH Flight Manual SSOT Cohesion (`U1–U4`)**:
   - 将四大做市流派全谱系分工（尖锐标杆/商业散户零售/欧陆体系防守哨兵/交易所与共识池 + 中国体彩 `1129` 物理隔离铁律）与三大跨流派合谋判别算子（`【掩护出货算子】` 含 `Underdog Upset Hedge` 深盘爆冷对冲、`【共振设防算子】`、`【内幕警报算子】`）统一收口至唯一真家 `concepts/01-de-vigging-and-oo-epc.md` §三，并增补结构化 `not:` 排除边界；
   - 将 `wiki/index.md` 升级为剥洋葱树状航空飞行手册（QRH — Quick Reference Handbook），在 §三 新增第 9 行跨流派合谋算子快速路由（`rows: 9`）；

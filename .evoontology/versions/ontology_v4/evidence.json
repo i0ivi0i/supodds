@@ -61,13 +61,13 @@
     "result": "Confirmed main line is -0/0.5 with Pinnacle at 0.88/1.06 water, whereas 亚盘 has auxiliary -0.5 line at 1.43 water.",
     "timestamp": "2026-11-01T15:00:00Z",
     "query": "SELECT 机构, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 机构编号=47 AND 状态='即' ORDER BY 变盘时间 DESC;",
-    "validation_method": "read-only SQLite value inspection in 3013747.db"
+    "validation_method": "read-only SQLite value inspection in data/.evo/current.db"
   },
   {
     "id": "ev_v1_cross_market_cids",
     "source": "football_seven_table_sqlite",
     "query": "SELECT 机构编号, 机构 FROM 欧指 WHERE 机构编号 IN (177, 474) UNION ALL SELECT 机构编号, 机构 FROM 亚盘 WHERE 机构编号 IN (47);",
-    "validation_method": "read-only SQLite value inspection in 3013747.db",
+    "validation_method": "read-only SQLite value inspection in data/.evo/current.db",
     "result": "欧指 has (177, '平博') and (474, '利记'); 亚盘 has (47, '平博').",
     "timestamp": "2026-11-01T15:00:00Z"
   },
@@ -77,30 +77,30 @@
     "source": "football_seven_table_sqlite",
     "query": "SELECT DISTINCT 来源端点 FROM 欧指变盘;",
     "id": "ev_v1_euro_movement_dual_source",
-    "validation_method": "read-only SQLite value inspection in 3013747.db"
+    "validation_method": "read-only SQLite value inspection in data/.evo/current.db"
   },
   {
-    "validation_method": "read-only SQLite value inspection in 2993850.db",
+    "validation_method": "read-only SQLite value inspection in data/.evo/current.db",
     "result": "早盘(10-26至10-29)主胜从1.74飙升至2.44; 临盘6h(11-01 12:14至开赛)主胜逆市从2.44回落至2.23,客胜从3.14暴拉至3.66.",
     "source": "football_seven_table_sqlite",
     "query": "SELECT 变盘时间, 主胜赔率, 客胜赔率 FROM 欧指变盘 WHERE 机构='平博' AND (变盘时间 < '2026-10-30' OR 变盘时间 >= '2026-11-01 12:00') ORDER BY 变盘时间;",
     "timestamp": "2026-11-02T13:50:00Z",
-    "id": "ev_v2_time_window_split_2993850"
+    "id": "ev_v2_time_window_split"
   },
   {
     "result": "体彩客胜由3.10猛降至2.66/2.73(顺应散户诱客); 平博客胜由3.14大幅顶高至3.66(反向弃守客胜). 形成0.52点极大背离.",
     "timestamp": "2026-11-02T13:50:00Z",
-    "validation_method": "read-only SQLite paired inspection in 2993850.db",
+    "validation_method": "read-only SQLite paired inspection in data/.evo/current.db",
     "query": "SELECT 机构, 变盘时间, 客胜赔率 FROM 欧指变盘 WHERE 机构 IN ('中国体彩', '平博') AND 变盘时间 >= '2026-11-01 10:00' ORDER BY 变盘时间;",
     "source": "football_seven_table_sqlite",
-    "id": "ev_v2_commercial_vs_sharp_2993850"
+    "id": "ev_v2_commercial_vs_sharp"
   },
   {
     "timestamp": "2026-11-02T13:50:00Z",
     "result": "临盘主水全线压制在0.88-0.95低水中水区间(Bet365 0.88, 澳彩 0.90, 平博 0.91-0.95), 客水0.95-1.02高水满水.",
     "query": "SELECT 机构, 变盘时间, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 变盘时间 >= '2026-11-01 14:00' AND 机构 IN ('平博', '皇冠', 'Bet365', '澳彩') ORDER BY 变盘时间 DESC;",
-    "validation_method": "read-only SQLite value inspection in 2993850.db",
-    "id": "ev_v2_handicap_water_grounding_2993850",
+    "validation_method": "read-only SQLite value inspection in data/.evo/current.db",
+    "id": "ev_v2_handicap_water_grounding",
     "source": "football_seven_table_sqlite"
   },
   {
@@ -109,7 +109,7 @@
     "query": "SELECT 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因 FROM 球队基本情况 ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 3 END, 队伍 ASC, 号码 ASC;",
     "timestamp": "2026-11-03T05:45:00Z",
     "result": "Returns all match info, injury records, and starter/substitute lineups in 球队基本情况 with truncated=false.",
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (truncated=false, 0 errors)"
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (truncated=false, 0 errors)"
   },
   {
     "query": "SELECT 比赛ID, 机构编号, 机构, 初盘主胜, 初盘平局, 初盘客胜, \"初盘返还率(%)\", 最新主胜, 最新平局, 最新客胜, \"最新返还率(%)\", 来源端点 FROM 欧指 ORDER BY 机构编号 ASC;",
@@ -117,18 +117,18 @@
     "timestamp": "2026-11-03T05:45:00Z",
     "source": "football_seven_table_sqlite",
     "id": "ev_sql_02_1x2_summary",
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (truncated=false, 0 errors)"
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (truncated=false, 0 errors)"
   },
   {
     "result": "Returns all Asian Handicap bookmaker lines and opening/latest water in 亚盘 with truncated=false.",
     "timestamp": "2026-11-03T05:45:00Z",
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (truncated=false, 0 errors)",
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (truncated=false, 0 errors)",
     "source": "football_seven_table_sqlite",
     "query": "SELECT 比赛ID, 机构编号, 机构, 初盘主水, 初盘盘口, 初盘客水, 最新主水, 最新盘口, 最新客水, 更新时间 FROM 亚盘 ORDER BY 机构编号 ASC, 初盘盘口 ASC;",
     "id": "ev_sql_03_ah_summary"
   },
   {
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (truncated=false, 0 errors)",
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (truncated=false, 0 errors)",
     "result": "Returns all Over/Under bookmaker lines and opening/latest water in 大小球 with truncated=false.",
     "id": "ev_sql_04_ou_summary",
     "source": "football_seven_table_sqlite",
@@ -137,14 +137,14 @@
   },
   {
     "source": "football_seven_table_sqlite",
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (75 rows, truncated=false, 0 errors)",
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (75 rows, truncated=false, 0 errors)",
     "timestamp": "2026-11-03T05:45:00Z",
     "id": "ev_sql_05_1x2_moves",
     "result": "Returns full chronological 1X2 movement history across all European bookmakers with truncated=false.",
     "query": "SELECT 比赛ID, 机构编号, 机构, 变盘时间, 主胜赔率, 平局赔率, 客胜赔率, 凯利主胜, 凯利平局, 凯利客胜 FROM 欧指变盘 WHERE 来源端点 = '1x2d.js' ORDER BY 机构编号 ASC, 变盘时间 ASC;"
   },
   {
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (64 rows, truncated=false, 0 errors)",
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (64 rows, truncated=false, 0 errors)",
     "result": "Returns full chronological Asian Handicap keyframe trajectory (opening, all line transitions, water extrema, and closing sequence) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false.",
     "timestamp": "2026-11-03T05:45:00Z",
     "query": "WITH ranked AS (SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC) AS rn_desc, LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC) AS prev_line, LEAD(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC) AS next_line, MAX(主水) OVER (PARTITION BY 机构编号, 盘口) AS max_w, MIN(主水) OVER (PARTITION BY 机构编号, 盘口) AS min_w FROM 亚盘变盘 WHERE 状态 != '滚') SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水 FROM ranked WHERE rn_asc <= 2 OR rn_desc <= 5 OR 盘口 != prev_line OR 盘口 != next_line OR 主水 = max_w OR 主水 = min_w ORDER BY 机构编号 ASC, 变盘时间 ASC;",
@@ -156,7 +156,7 @@
     "source": "football_seven_table_sqlite",
     "result": "Returns full chronological Over/Under keyframe trajectory (opening, all line transitions, water extrema, and closing sequence) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false.",
     "timestamp": "2026-11-03T05:45:00Z",
-    "validation_method": "Verified on 2993846.db via execute_ontology_query (74 rows, truncated=false, 0 errors)",
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (74 rows, truncated=false, 0 errors)",
     "id": "ev_sql_07_ou_moves"
   },
   {
@@ -165,7 +165,7 @@
     "result": "欧指CID: 平博=177, 中国体彩=1129, 澳彩=80, 皇冠=545, Bet365=281, 易胜博=90, 香港马会=432, 利记=474, 威廉希尔=115, 立博=82, 必发=2; 亚盘/大小球CID: 澳彩=1, 皇冠=3, Bet365=8, 易胜博=12, 188Bet=42, 平博=47, 香港马会=48.",
     "id": "ev_cid_dict",
     "source": "football_seven_table_sqlite",
-    "validation_method": "Cross-market schema and CID verification against ingest-contract.md and 2993846.db"
+    "validation_method": "Cross-market schema and CID verification against ingest-contract.md and data/.evo/current.db"
   },
   {
     "id": "ev_sql_08_late_movement_rebound",
@@ -173,6 +173,6 @@
     "timestamp": "2026-11-04T02:00:00Z",
     "query": "WITH ah_numbered AS (SELECT 机构编号, 机构, 变盘时间, 盘口, 主水, 客水, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC) AS rn_desc FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1, 3, 47)), ah_open AS (SELECT 机构编号, 机构, 盘口 AS 初盘盘口, 主水 AS 初盘主水, 客水 AS 初盘客水, 变盘时间 AS 初盘时间 FROM ah_numbered WHERE rn_asc = 1), ah_close AS (SELECT 机构编号, 机构, 盘口 AS 最新盘口, 主水 AS 最新主水, 客水 AS 最新客水, 变盘时间 AS 最新时间 FROM ah_numbered WHERE rn_desc = 1), ah_extrema AS (SELECT 机构编号, GROUP_CONCAT(DISTINCT 盘口) AS 经历盘口 FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1, 3, 47) GROUP BY 机构编号) SELECT o.机构, o.初盘时间, o.初盘盘口, o.初盘主水, e.经历盘口, c.最新时间, c.最新盘口, c.最新主水, c.最新客水 FROM ah_open o JOIN ah_close c ON o.机构编号 = c.机构编号 JOIN ah_extrema e ON o.机构编号 = e.机构编号;",
     "result": "Returns Asian Handicap opening line, distinct historical lines traversed, and latest line/water for benchmark bookmakers (Macau 1, Crown 3, Pinnacle 47) to immediately expose mid-course deep-V line reversals without context overflow.",
-    "validation_method": "Verified on 3073078.db and 2993846.db via execute_ontology_query (truncated=false, 0 errors)"
+    "validation_method": "Verified on data/.evo/current.db via execute_ontology_query (truncated=false, 0 errors)"
   }
 ]

@@ -41,7 +41,7 @@ metadata: { "emoji": "📊" }
 | 第 7~10 步 | `references/03-裁决与交接.md` + `wiki/index.md` §三 路由表 | `REF03_LOADED` + `WIKI_INDEX_LOADED` | `3.0` 索引第 7~10 步 |
 | 工位 5：交接 | 若 `REF03_LOADED` 不在日志，补读 `03` | `REF03_LOADED` | 工位 5 |
 
-`第 N 步` 指十步推演；`步骤 1` 指看数入口。执行细节在 `references/`，做市战法库（`wiki/playbooks/01..11`）、精算概念（`wiki/concepts/01..04`）、活跃待验证池与 19 篇论文原典（`wiki/raw/papers/`）内聚于 `wiki/index.md`。缺少 `loaded_ref` / `return_to` 回执视为未读停线。
+`第 N 步` 指十步推演；`步骤 1` 指看数入口。执行细节在 `references/`，做市战法库（`wiki/playbooks/01..11`）、精算与复盘评估概念（`wiki/concepts/01..12`，含内化的 19 篇论文永久学术 URI 与物理页码原句锚点）及活跃待验证池内聚于 `wiki/index.md`。缺少 `loaded_ref` / `return_to` 回执视为未读停线。
 
 **Wiki 强制触发（禁止只挂名不读，强制核验 OKF `status: stable` 与 `not:` 排除边界）**：每次推演必须实际打开 `wiki/index.md` §三「盘赔微元特征快速路由表」，用当场初盘/中盘/临盘的真实水位与赔率逐行比对；命中任一行就把对应 `concepts/0X-*.md` 或 `playbooks/0X-*.md` 读进上下文，并校验该页 YAML frontmatter 满足 `status: stable` 且本场 `regime` / `market_vector` 未触碰其结构化 `not:` 排除边界（若命中 `not:` 排除项则按其 `instead` 转向对应战法，严禁强套；`status: draft | deprecated` 条目严禁作为正式裁决依据）。结果写进契约卡 `wiki_hits`：命中写 `[{page: "playbooks/05-draw-compression-lock", status: "stable", not_check: "passed", trigger: "...", effect: "..."}]`；未命中写 `[]`，并在 `wiki_scan` 记 `{table: "index.md#三", rows: 9, matched: 0}`。只写“按需参考”而拿不出 `wiki_hits` 的推演，视为未使用知识库，`recommendation` 退回。
 

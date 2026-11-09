@@ -12,7 +12,7 @@ RETURN_TO: 执行步骤 8.5
 2. **图谱同步（Graphify Graph Sync，唯一操作宿主）**：
    每当 `AGENTS.md`、`skills/*/SKILL.md`、`skills/*/references/*.md`、`skills/deep-analysis/wiki/*.md` 或核心 `.json`（`config/datasources.json`、`.evoontology/versions/`）发生修改时，在改动收尾或赛后复盘结束（准备提交 Git 前）执行 `/graphify . --update` 增量重抽变更文件的深度语义，并同步更新本地 `graphify-out/graph.json`、`graph.html`、`GRAPH_REPORT.md` 与 `manifest.json`（按官方 Step 9 仅清理 `.graphify_*` 临时中间文件，严禁删除本地 `graph.html` 与 `GRAPH_REPORT.md`），使图谱节点 100% 镜像唯一真家。
 3. **注入官方诚实证据链标准（Honesty Rules）**：
-   所有复盘报告与经验总结中引述的学术论文原句、定理或历史战例，**强制要求带入真实确凿的 `source_location`**（包含具体文件名与段落/页码，如 `source_location: "skills/deep-analysis/wiki/raw/papers/2022_Constantinou_亚洲让球与胜平负市场效率_arXiv_v2.calibrated.md#L12"` 或 `source_location: "skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md#L15"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
+   所有复盘报告与经验总结中引述的学术论文原句、定理或战法，**强制要求带入真实确凿的 `source_location` 与 `[^source_id]` 物理页码锚点**（包含具体 OKF 概念/战法文件名与行号/页码，如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`source_location: "skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85"` 或 `source_location: "skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
 
 
 

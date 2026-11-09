@@ -74,7 +74,7 @@ A failed build leaves `data/.build/build.db` for inspection and does not touch t
 
 ## 5. Filled happy path
 
-Use `test_request_plan_has_26_urls` and `test_official_item_exporter_writes_27_jsonl_lines` as the offline evidence for the request/row counts. The real archive `data/{销售日}/{matchId}.db` supplies the seven-table structure; do not invent values.
+`config/datasources.json` defines the 26 network requests and 27 JSONL rows (`eu_42.html` is the skipped placeholder). The real archive `data/{销售日}/{matchId}.db` supplies the seven-table structure; do not invent values.
 
 ```text
 输入

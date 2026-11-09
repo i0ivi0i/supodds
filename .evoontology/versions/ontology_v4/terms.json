@@ -215,7 +215,7 @@
   {
     "id": "term_time_window_dynamics",
     "evidence": [
-      "ev_v2_time_window_split_2993850",
+      "ev_v2_time_window_split",
       "ev_sql_08_late_movement_rebound"
     ],
     "aliases": [
@@ -235,7 +235,7 @@
     "name": "Commercial Divergence",
     "scope": "Cross-bookmaker comparison between commercial sportsbooks and sharp benchmarks",
     "evidence": [
-      "ev_v2_commercial_vs_sharp_2993850"
+      "ev_v2_commercial_vs_sharp"
     ],
     "definition": "Analytical concept tracking divergent movement between retail/commercial bookmakers (e.g. 中国体彩) and sharp market makers (e.g. 平博).",
     "aliases": [
@@ -282,7 +282,7 @@
   },
   {
     "id": "term_sporttery_divergence",
-    "definition": "对比中国体彩（欧指机构编号=1129，返还率约 88%）与平博（欧指机构编号=177，返还率约 97.5%）在《欧指》与《欧指变盘》中的初即赔率差值及变动方向：显影体彩表面低赔/降赔与平博逆势升水/拒不跟进（赔率剪刀差 >= 0.10）之间的跨体系分歧。",
+    "definition": "对比中国体彩（欧指机构编号=1129，返还率约 88%）与平博（欧指机构编号=177，返还率约 97.5%）在《欧指》与《欧指变盘》中的初即赔率差值及变动方向，显影两类机构之间的跨体系数值分歧（业务定性唯一归口 skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md 与 playbooks/09-crushing-vig-suppression.md）。",
     "evidence": [
       "ev_sql_02_1x2_summary",
       "ev_sql_05_1x2_moves",
@@ -353,7 +353,7 @@
       "大小球主表与变盘全链感知",
       "三盘交叉验真机位"
     ],
-    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向交叉比对，显影总进球空间扩张（>=2.75开放大球）或萎缩（退盘至2.25/大球高水）与让球盘的协同或背离。",
+    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向交叉比对，显影总进球空间与让球盘的协同或背离（业务定性唯一归口 skills/deep-analysis/wiki/concepts/04-over-under-and-three-market-coherence.md 与 playbooks/06-ou-handicap-divergence.md）。",
     "id": "term_ou_ah_resonance",
     "evidence": [
       "ev_sql_03_ah_summary",
@@ -385,16 +385,16 @@
     "name": "Draw_Space_Tension_Sensor"
   },
   {
-    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，单一核心机构从初盘 P0 升盘并挂超高水（>=1.00）至 P1，随后在临盘退回初盘 P0 的单机构时序折返形态。",
+    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，单一核心机构从初盘 P0 升盘挂高水至 P1，随后在临盘退回初盘 P0 的单机构时序折返形态（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/07-pulse-headfake-shakeout.md）。",
     "evidence": [
       "ev_sql_06_ah_moves"
     ],
     "id": "term_headfake_surge",
     "aliases": [
       "亚盘脉冲假摔",
-      "升盘超高水折返退盘"
+      "升盘高水折返退盘"
     ],
-    "scope": "亚盘变盘单机构升盘挂超高水后临盘退回原盘的时序形态",
+    "scope": "亚盘变盘单机构升盘挂高水后临盘退回原盘的时序形态",
     "type": "concept",
     "name": "Pulse_Surge_Revert"
     },
@@ -403,9 +403,9 @@
     "name": "Euro_Asia_Divergence",
     "id": "term_euro_asia_div",
     "type": "concept",
-    "definition": "商业欧指（立博82/威廉115/体彩1129等）单边下调胜平负赔率制造利好，但尖锐机构（平博 欧指177/亚盘47、澳彩 欧指80/亚盘1）在《亚盘》与《亚盘变盘》中拒不升盘且贴高水，或反向退盘降档的跨市场非均衡状态。",
+    "definition": "商业欧指（立博82/威廉115/体彩1129等）单边下调胜平负赔率，而尖锐机构（平博 欧指177/亚盘47、澳彩 欧指80/亚盘1）在《亚盘》与《亚盘变盘》中维持原盘高水或反向退盘降档的跨市场非均衡感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/08-euro-asian-divergence-trap.md）。",
     "aliases": [
-      "欧亚背离高位出货",
+      "欧亚背离感知机位",
       "欧指降水亚盘拒升或退盘"
     ],
     "evidence": [
@@ -423,11 +423,11 @@
       "ev_sql_07_ou_moves"
     ],
     "type": "concept",
-    "definition": "《亚盘》维持让步，但《大小球》与《大小球变盘》赛前（状态!='滚'）主盘门槛退盘或卡在小球贴高水，总进球市场与让球深度反向制约的物理感知机位。",
+    "definition": "《亚盘》维持让步，但《大小球》与《大小球变盘》赛前（状态!='滚'）主盘门槛退盘或卡在小球贴高水，总进球市场与让球深度反向制约的物理感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/06-ou-handicap-divergence.md）。",
     "scope": "大小球变盘退盘或卡高水对亚盘让球深度的反向制约感知",
     "aliases": [
-      "大小球卡口诱空",
-      "深盘让球大小球锁死2.25/2.5高水"
+      "大小球卡口感知机位",
+      "深盘让球大小球反向制约"
     ],
     "name": "OU_Cap_Squeeze"
   }
