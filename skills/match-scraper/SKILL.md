@@ -62,9 +62,17 @@ metadata:
 
 ## 2. 模式一·赛程 Feed
 
-### 2.1 直取
+### 2.1 直取（扁平 CLI 确定性主路径）
 
-首选 `scrapling` MCP 的 `make_request`，纯 HTTP、零浏览器：
+首选直接运行唯一生产脚本 `ingest_spider.py --mode schedule`（内部使用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求 `bf_jc.txt`，在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算、按 `rangeDate` 区分当日与跨日预售，并**默认顺手落盘 `data/{YYYY-MM-DD}/meta.md` 与 `journal.md`**）：
+
+```bash
+py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
+```
+
+（若仅需只读 JSON 而不写文件，可附加 `--no-write`；若遇 HTTP/2 波动，脚本自动降级 HTTP/1.1 或可显式传 `--http1`。）
+
+当且仅当 CLI 报异常需单点诊断时，才退回 `scrapling` MCP 的 `make_request`：
 
 ```json
 {
@@ -75,26 +83,29 @@ metadata:
 }
 ```
 
-`index.aspx` 只是人类浏览入口，没有比赛行，不能当数据源。Feed 只在内存解析，读完即弃；禁止落盘 `bf_jc.txt` 或任何 `.txt` 中转文件。403/反爬盾可升阶到 `fetch` 或 `stealthy_fetch`；仍打不开就置顶报警「🚨 球探赛程 Feed 无法打开，数据通道受阻！」，保留工具错误并停止。
+`index.aspx` 只是人类浏览入口，没有比赛行，不能当数据源。Feed 只在内存解析，读完即弃；禁止落盘 `bf_jc.txt` 或任何 `.txt` 中转文件。仍打不开就置顶报警「🚨 球探赛程 Feed 无法打开，数据通道受阻！」，保留结构化错误 JSON 并停止。
 
-### 2.2 字段
+### 2.2 字段与确定性边界
 
-Feed 前段是联赛字典（`#` 分隔）；后段每条记录以 `!` 分隔，字段以 `^` 分隔：
+Feed 前段是联赛字典（`!` 分隔）；中段每条比赛记录以 `!` 分隔，字段以 `^` 分隔（均由 `--mode schedule` 在代码内确定性解析，无需大模型手算）：
 
-- `[0]` 比赛 ID；`[1]` 开球时间 `Y,M0,D,h,m,s`（**月份 0 基**）；`[3]` 状态；`[4]` 竞彩编号；`[5]` 联赛 ID；`[8]` 主队；`[10]` 客队；`[11–16]` 比分（赛前为空）。
-- 按 `周四` 或销售日过滤；跨日记录不得误算进当日；字段缺失如实报错，不猜。
+- `[0]` 比赛 ID；`[1]` 开球时间 `Y,M0,D,h,m,s`（**月份 0 基，`M0 + 1` 为真实月份**）；`[3]` 状态码；`[4]` 竞彩编号；`[5]` 联赛 ID；`[8]` 主队；`[10]` 客队；`[11–14]` 全场/半场比分；`[20]`（或 `[21]`）归属销售日 `rangeDate`。
+- 按归属销售日过滤当日开售场次；跨日预售场次自动归入 `cross_day_matches` 备查，绝不误算进当日 `work_order`。
 
 ### 2.3 落盘
 
-1. 写 `data/{YYYY-MM-DD}/meta.md` 赛程总览。
-2. 追加 `data/{销售日}/journal.md` 的 `## 赛程抓取（{HH:MM}）` 段。
-3. 完成标准：< 2 秒；一次工具调用完成两份落盘；随后放行到阶段一。
+1. `--mode schedule` 默认顺手原子写入 `data/{YYYY-MM-DD}/meta.md` 赛程总览（自动保留已有的 `[已进货]`/`[已推演]` 状态）并更新 `data/{销售日}/journal.md` 的 `## 赛程抓取（{HH:MM}）` 段。
+2. 完成标准：< 1 秒；单次 CLI 调用同时返回结构化 JSON 并完成两份落盘；随后放行到阶段一。
 
 ## 2.5 模式三·完场赛果极速流（Score Stream）
-- **必读门禁**：抓取完场赛果前阅读 `references/score-stream.md`。
-- **采集通道**：调用 `scrapling` MCP `make_request` 访问 `https://jc.titan007.com/xml/bf_jc.txt?{timestamp}`，纯 HTTP 零浏览器单次获取全天完场状态与比分（<0.2 秒）；手机端 `m.titan007.com/analy/Analysis/{matchId}.htm`（~1.1KB）充当二级兜底。
+- **必读门禁**：抓取完场赛果前可查阅 `references/score-stream.md`（常规直接调下方一行 CLI 即可秒回）。
+- **采集通道（扁平 CLI 确定性主路径）**：直接运行：
+  ```bash
+  py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-date {YYYY-MM-DD} [--match-ids id1,id2]
+  ```
+  脚本内部自动执行三级确定性状态机：① 先查实时流 `bf_jc.txt`；② 若跨日场次已从实时流滚动清空，自动单次请求历史批量流 `https://jc.titan007.com/handle/JcResult.aspx?d={YYYY-MM-DD}`（<0.2 秒一次性拉回当日全部完场比分、半场比分与官方彩果）；③ 仅当个别 `matchId` 仍缺失时，自动降级请求手机端 `m.titan007.com/analy/Analysis/{matchId}.htm`（~1.1KB）兜底，并**默认顺手将 `data/{销售日}/meta.md` 的状态列更新为 `已完场 (X:Y)`**。
 - **立宪禁令**：严禁抓取桌面版分析页（`zq.titan007.com`）或详情页；严禁单场数据传输超 5KB。
-- **交付凭证**：面向下游 `post-review` 工位仅交付标准 `ScoreRecord` 业务字典（`matchId`, `status: completed`, `score: {home, away}`, `half_score`），严禁跨工位暴露底层 URL 与网络指纹。
+- **交付凭证**：面向下游 `post-review` 工位仅交付标准 `ScoreRecord` 业务字典（`matchId`, `status: completed`, `score: {home, away}`, `half_score`, `jc_result`），严禁跨工位暴露底层 URL 与网络指纹。
 
 ## 3. 模式二·27 端点
 

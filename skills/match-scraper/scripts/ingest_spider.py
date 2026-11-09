@@ -140,6 +140,7 @@ class Contract:
     endpoints: tuple[EndpointSpec, ...]
     bookmakers: tuple[Bookmaker, ...]
     non_roster_cids: tuple[int, ...]
+    base_urls: dict[str, str] = field(default_factory=dict)
 
     @property
     def endpoint_keys(self) -> tuple[str, ...]:
@@ -258,8 +259,14 @@ def load_contract(root: Path | str) -> Contract:
     endpoints = tuple(EndpointSpec.from_dict(item) for item in source_data["endpoints"])
     bookmakers = tuple(Bookmaker.from_dict(item) for item in primary["tracked_bookmakers"])
     non_roster = tuple(int(cid) for cid in primary.get("non_roster_cids", ()))
+    base_urls = {str(k): str(v) for k, v in primary.get("base_urls", {}).items()}
     _validate_contract(endpoints, bookmakers, non_roster)
-    return Contract(endpoints=endpoints, bookmakers=bookmakers, non_roster_cids=non_roster)
+    return Contract(
+        endpoints=endpoints,
+        bookmakers=bookmakers,
+        non_roster_cids=non_roster,
+        base_urls=base_urls,
+    )
 
 
 def _validate_contract(
@@ -942,12 +949,542 @@ class IngestSpider(Spider):
         return items
 
 
+WEEKDAY_CN = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+
+
+def _parse_titan_dt(raw: str, *, date_only: bool = False) -> str:
+    """Convert Titan007 0-based month timestamp 'Y,M0,D,h,m,s' to ISO string."""
+    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    if len(parts) < 3:
+        return ""
+    try:
+        year = int(parts[0])
+        month = int(parts[1]) + 1
+        day = int(parts[2])
+        if date_only or len(parts) < 5:
+            return f"{year:04d}-{month:02d}-{day:02d}"
+        hour = int(parts[3])
+        minute = int(parts[4])
+        return f"{year:04d}-{month:02d}-{day:02d} {hour:02d}:{minute:02d}"
+    except ValueError:
+        return ""
+
+
+def _map_match_state(state_code: str) -> tuple[str, str]:
+    """Return (ScoreRecord status enum, Chinese display status)."""
+    code = state_code.strip()
+    if code == "-1":
+        return "completed", "已完场"
+    if code == "0":
+        return "not_started", "未开赛"
+    if code in {"1", "2", "3", "4", "5"}:
+        return "in_progress", "进行中"
+    if code in {"-10", "-11", "-12", "-13", "-14"}:
+        return "cancelled", "取消/延期"
+    return "not_started", "未开赛"
+
+
+def parse_jc_feed(text: str) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
+    """Deterministically parse bf_jc.txt or JcResult.aspx ($ / ! / ^ delimited)."""
+    cleaned = text.strip()
+    if not cleaned or "$" not in cleaned:
+        return [], {}
+    domains = cleaned.split("$")
+    league_map: dict[str, str] = {}
+    for item in domains[0].split("!"):
+        if not item.strip():
+            continue
+        fields = item.split("^")
+        if len(fields) >= 4:
+            lid = fields[0].strip()
+            names = fields[3].split(",")
+            league_map[lid] = names[0].strip() if names else lid
+
+    jc_results: dict[str, dict[str, str]] = {}
+    if len(domains) >= 3 and domains[2].strip():
+        for item in domains[2].split("!"):
+            if not item.strip():
+                continue
+            rf = item.split("^")
+            if len(rf) >= 11:
+                jc_results[rf[0].strip()] = {
+                    "spf": rf[1].strip(),
+                    "spf_odds": rf[2].strip(),
+                    "rqspf": rf[3].strip(),
+                    "rqspf_odds": rf[4].strip(),
+                    "jqs": rf[5].strip(),
+                    "bqc": rf[7].strip(),
+                    "bf": rf[9].strip(),
+                }
+
+    matches: list[dict[str, Any]] = []
+    for item in domains[1].split("!"):
+        if not item.strip():
+            continue
+        f = item.split("^")
+        if len(f) < 15:
+            continue
+        mid = f[0].strip()
+        kickoff = _parse_titan_dt(f[1])
+        state_code = f[3].strip()
+        status_enum, status_cn = _map_match_state(state_code)
+        code = f[4].strip()
+        league = league_map.get(f[5].strip(), f[5].strip())
+        home = f[8].split(",")[0].strip() if f[8] else ""
+        away = f[10].split(",")[0].strip() if f[10] else ""
+        home_score = int(f[11]) if f[11].strip().lstrip("-").isdigit() else None
+        away_score = int(f[12]) if f[12].strip().lstrip("-").isdigit() else None
+        home_half = int(f[13]) if f[13].strip().lstrip("-").isdigit() else None
+        away_half = int(f[14]) if f[14].strip().lstrip("-").isdigit() else None
+        range_raw = f[21].strip() if (len(f) > 21 and "," in f[21]) else (f[20].strip() if len(f) > 20 else "")
+        range_date = _parse_titan_dt(range_raw, date_only=True)
+        handicap = f[22].strip() if len(f) > 22 else ""
+        record: dict[str, Any] = {
+            "matchId": mid,
+            "code": code,
+            "league": league,
+            "home": home,
+            "away": away,
+            "kickoff": kickoff,
+            "sales_date": range_date,
+            "state_code": state_code,
+            "status": status_enum,
+            "status_cn": status_cn,
+            "handicap": handicap,
+            "score": {"home": home_score, "away": away_score},
+            "half_score": {"home": home_half, "away": away_half},
+        }
+        if mid in jc_results:
+            record["jc_result"] = jc_results[mid]
+        matches.append(record)
+    return matches, jc_results
+
+
+def _fetch_text_via_scrapling(
+    url: str,
+    *,
+    http1: bool = False,
+    proxy: str | None = None,
+    referer: str = "https://jc.titan007.com/index.aspx",
+) -> tuple[int, str, str]:
+    """Fetch a lightweight text/stream URL using official Scrapling FetcherSession."""
+    from scrapling.fetchers import FetcherSession
+
+    resolved_proxy = (
+        proxy
+        or os.environ.get("ALL_PROXY")
+        or os.environ.get("HTTPS_PROXY")
+        or os.environ.get("HTTP_PROXY")
+    )
+    session_kwargs: dict[str, Any] = {
+        "impersonate": "safari184_ios",
+        "stealthy_headers": True,
+        "timeout": 15,
+        "retries": 1,
+        "retry_delay": 1,
+    }
+    if resolved_proxy:
+        session_kwargs["proxy"] = resolved_proxy
+
+    req_kwargs: dict[str, Any] = {
+        "headers": {
+            "Referer": referer,
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.4 Mobile/15E148 Safari/604.1",
+        },
+        "timeout": 15,
+    }
+    if http1:
+        from curl_cffi import CurlHttpVersion
+
+        req_kwargs["http_version"] = CurlHttpVersion.V1_1
+
+    try:
+        with FetcherSession(**session_kwargs) as session:
+            resp = session.get(url, **req_kwargs)
+            raw = resp.body if isinstance(resp.body, bytes) else str(resp.body).encode("utf-8")
+            text = raw.decode("utf-8", errors="replace")
+            return int(resp.status), text, ""
+    except Exception as exc:
+        if not http1:
+            try:
+                from curl_cffi import CurlHttpVersion
+
+                req_kwargs["http_version"] = CurlHttpVersion.V1_1
+                with FetcherSession(**session_kwargs) as session:
+                    resp = session.get(url, **req_kwargs)
+                    raw = resp.body if isinstance(resp.body, bytes) else str(resp.body).encode("utf-8")
+                    text = raw.decode("utf-8", errors="replace")
+                    return int(resp.status), text, ""
+            except Exception as exc2:
+                return 0, "", f"{type(exc2).__name__}:{exc2}"
+        return 0, "", f"{type(exc).__name__}:{exc}"
+
+
+def _structured_error(
+    mode: str,
+    error_code: str,
+    message: str,
+    *,
+    retryable: bool = True,
+    suggested_action: str = "Retry with --http1 or check network connectivity",
+) -> int:
+    print(
+        json.dumps(
+            {
+                "ok": False,
+                "mode": mode,
+                "error_code": error_code,
+                "message": message,
+                "retryable": retryable,
+                "suggested_action": suggested_action,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 1
+
+
+def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
+    """Preserve existing [已进货]/[已推演] data status cells from meta.md or .db."""
+    status_map: dict[str, str] = {}
+    if meta_path.exists():
+        try:
+            for line in meta_path.read_text(encoding="utf-8").splitlines():
+                stripped = line.strip()
+                if not stripped.startswith("|") or "---" in stripped:
+                    continue
+                cells = [c.strip() for c in stripped.strip("|").split("|")]
+                if len(cells) >= 8 and cells[1].isdigit():
+                    status_map[cells[1]] = cells[7]
+        except OSError:
+            pass
+    for db_file in day_dir.glob("*.db"):
+        mid = db_file.stem
+        if mid.isdigit() and status_map.get(mid, "[待进货]") == "[待进货]":
+            status_map[mid] = "[已进货]"
+    return status_map
+
+
+def _write_schedule_files(
+    root: Path,
+    sales_date: str,
+    today_matches: list[dict[str, Any]],
+    cross_day_matches: list[dict[str, Any]],
+    source_url: str,
+) -> tuple[str, str]:
+    day_dir = root / "data" / sales_date
+    day_dir.mkdir(parents=True, exist_ok=True)
+    meta_path = day_dir / "meta.md"
+    journal_path = day_dir / "journal.md"
+    existing_status = _existing_data_status_map(meta_path, day_dir)
+
+    dt_obj = datetime.strptime(sales_date, "%Y-%m-%d").date()
+    wk_cn = WEEKDAY_CN[dt_obj.weekday()]
+    cutoff = "23:00 截止 (周末窗口)" if dt_obj.weekday() in {4, 5, 6} else "22:00 截止 (工作日窗口)"
+    now_hm = datetime.now().strftime("%Y-%m-%d %H:%M")
+    hm_only = datetime.now().strftime("%H:%M")
+
+    if today_matches:
+        seq_str = f"{today_matches[0]['code']} ～ {today_matches[-1]['code']}（共 {len(today_matches)} 场）"
+    else:
+        seq_str = f"无（实时流含跨日预售 {len(cross_day_matches)} 场）"
+
+    meta_lines = [
+        f"# {sales_date} 竞彩足球赛程与【推演源数据】总览 (meta.md)",
+        "",
+        f"- **销售日期**：{sales_date} ({wk_cn})",
+        f"- **赛事总场次**：{len(today_matches)} 场" + ("（今日无开售赛事）" if not today_matches else ""),
+        f"- **场次序列**：{seq_str}",
+        f"- **体彩销售窗口**：至 {cutoff}",
+        f"- **更新时间**：{now_hm} (实时拉取)",
+        f"- **数据源**：Scrapling `ingest_spider.py --mode schedule` 抓取 `{source_url}`，状态 `200`，`impersonate: \"safari184_ios\"`；内存流式解析",
+        "",
+        "---",
+        "",
+        "## 今日全量赛程与【推演源数据】索引表",
+        "",
+        "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    if today_matches:
+        for m in today_matches:
+            mid = m["matchId"]
+            d_state = existing_status.get(mid, "[待进货]")
+            st_display = (
+                f"{m['status_cn']} ({m['score']['home']}:{m['score']['away']})"
+                if m["status"] == "completed" and m["score"]["home"] is not None
+                else m["status_cn"]
+            )
+            meta_lines.append(
+                f"| {m['code']} | {mid} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {st_display} | {d_state} |"
+            )
+    else:
+        meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` |")
+
+    if cross_day_matches:
+        meta_lines.extend(
+            [
+                "",
+                "---",
+                "",
+                "## 附：实时 Feed 跨日预售赛程备查（按 `SKILL.md §2.2` 跨日记录不计入当日）",
+                "",
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 归属销售日 | 状态 |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for m in cross_day_matches:
+            meta_lines.append(
+                f"| {m['code']} | {m['matchId']} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {m['sales_date']} | {m['status_cn']} |"
+            )
+
+    meta_path.write_text("\n".join(meta_lines) + "\n", encoding="utf-8")
+
+    journal_block_lines = [
+        f"## 赛程抓取（{hm_only}）",
+        "",
+        f"- **销售日**：{sales_date}（{wk_cn}），当日开售 **{len(today_matches)} 场**（{seq_str}）。",
+        f"- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `{source_url}`，`impersonate: \"safari184_ios\"`，状态 `200`。",
+        f"- **跨日预售**：实时流另含跨日预售 **{len(cross_day_matches)} 场**（不计入当日 `work_order`）。",
+        f"- **落盘**：`data/{sales_date}/meta.md` 已同步更新。",
+    ]
+    journal_block = "\n".join(journal_block_lines)
+    if journal_path.exists():
+        content = journal_path.read_text(encoding="utf-8")
+        pattern = re.compile(r"^## 赛程抓取（[^）]*）.*?(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+        if pattern.search(content):
+            updated = pattern.sub(journal_block + "\n\n", content, count=1).rstrip() + "\n"
+        else:
+            updated = content.rstrip() + "\n\n" + journal_block + "\n"
+        journal_path.write_text(updated, encoding="utf-8")
+    else:
+        journal_path.write_text(f"# {sales_date} 记忆日志\n\n{journal_block}\n", encoding="utf-8")
+
+    return str(meta_path), str(journal_path)
+
+
+def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[str, Any]]) -> bool:
+    meta_path = root / "data" / sales_date / "meta.md"
+    if not meta_path.exists() or not score_map:
+        return False
+    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    changed = False
+    new_lines: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("|") and "---" not in stripped:
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if len(cells) == 8 and cells[1] in score_map:
+                rec = score_map[cells[1]]
+                if rec["status"] == "completed" and rec["score"]["home"] is not None:
+                    new_state = f"已完场 ({rec['score']['home']}:{rec['score']['away']})"
+                else:
+                    new_state = rec.get("status_cn", cells[6])
+                if cells[6] != new_state:
+                    cells[6] = new_state
+                    changed = True
+                line = "| " + " | ".join(cells) + " |"
+        new_lines.append(line)
+    if changed:
+        meta_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+    return changed
+
+
+def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) -> int:
+    ts = int(time.time() * 1000)
+    base_url = contract.base_urls.get("schedule", "https://jc.titan007.com/xml/bf_jc.txt")
+    url = f"{base_url}?{ts}"
+    status, text, err = _fetch_text_via_scrapling(url, http1=args.http1, proxy=args.proxy)
+    if err or status != 200:
+        return _structured_error(
+            "schedule",
+            "HTTP_FETCH_FAILED",
+            err or f"HTTP status {status}",
+            retryable=True,
+            suggested_action="Retry with --http1 or --browser-fallback",
+        )
+    if any(m in text.lower() for m in WAF_MARKERS):
+        return _structured_error(
+            "schedule",
+            "WAF_BLOCKED",
+            "Cloudflare or WAF challenge detected on schedule feed",
+            retryable=True,
+            suggested_action="Retry with --http1 or check proxy",
+        )
+    matches, _ = parse_jc_feed(text)
+    if not matches and "$" not in text:
+        return _structured_error(
+            "schedule",
+            "EMPTY_OR_INVALID_FEED",
+            "bf_jc.txt returned empty or malformed content",
+            retryable=True,
+        )
+
+    dt_obj = datetime.strptime(args.sales_date, "%Y-%m-%d").date()
+    wk_prefix = WEEKDAY_CN[dt_obj.weekday()]
+    today_matches = [
+        m
+        for m in matches
+        if m["sales_date"] == args.sales_date
+        or (not m["sales_date"] and m["code"].startswith(wk_prefix))
+    ]
+    cross_day_matches = [m for m in matches if m not in today_matches]
+
+    meta_written = None
+    journal_written = None
+    if not args.no_write:
+        meta_written, journal_written = _write_schedule_files(
+            root, args.sales_date, today_matches, cross_day_matches, url
+        )
+
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "schedule",
+                "sales_date": args.sales_date,
+                "count": len(today_matches),
+                "cross_day_count": len(cross_day_matches),
+                "meta_path": meta_written,
+                "journal_path": journal_written,
+                "matches": today_matches,
+                "cross_day_matches": cross_day_matches,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def _fallback_mobile_score(
+    match_id: str, contract: Contract, *, http1: bool = False, proxy: str | None = None
+) -> dict[str, Any] | None:
+    base = contract.base_urls.get("analysis", "https://m.titan007.com/analy/Analysis")
+    url = f"{base}/{match_id}.htm"
+    status, text, err = _fetch_text_via_scrapling(
+        url, http1=http1, proxy=proxy, referer=REFERER.format(match_id=match_id)
+    )
+    if err or status != 200 or not text:
+        return None
+    score_m = re.search(r"(\d+)\s*[-:]\s*(\d+)", text)
+    done = any(k in text for k in ("完场", "完", "已完场", "FT"))
+    return {
+        "matchId": str(match_id),
+        "status": "completed" if (done and score_m) else "not_started",
+        "status_cn": "已完场" if (done and score_m) else "未完场",
+        "score": {
+            "home": int(score_m.group(1)) if score_m else None,
+            "away": int(score_m.group(2)) if score_m else None,
+        },
+        "half_score": {"home": None, "away": None},
+        "source": "mobile_analysis_fallback",
+    }
+
+
+def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) -> int:
+    target_ids: list[str] = []
+    if args.match_ids:
+        target_ids = [m.strip() for m in args.match_ids.split(",") if m.strip()]
+    else:
+        meta_path = root / "data" / args.sales_date / "meta.md"
+        if meta_path.exists():
+            for line in meta_path.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if s.startswith("|") and "---" not in s:
+                    cells = [c.strip() for c in s.strip("|").split("|")]
+                    if len(cells) >= 2 and cells[1].isdigit():
+                        target_ids.append(cells[1])
+
+    ts = int(time.time() * 1000)
+    sched_url = f"{contract.base_urls.get('schedule', 'https://jc.titan007.com/xml/bf_jc.txt')}?{ts}"
+    status, text, _ = _fetch_text_via_scrapling(sched_url, http1=args.http1, proxy=args.proxy)
+    by_id: dict[str, dict[str, Any]] = {}
+    date_matches: list[dict[str, Any]] = []
+    sources_used: list[str] = []
+    if status == 200 and "$" in text:
+        parsed, _ = parse_jc_feed(text)
+        sources_used.append("bf_jc.txt")
+        for m in parsed:
+            by_id[m["matchId"]] = m
+            if m["sales_date"] == args.sales_date:
+                date_matches.append(m)
+
+    need_history = (not target_ids and not date_matches) or any(
+        mid not in by_id or by_id[mid]["status"] != "completed" for mid in target_ids
+    )
+    if need_history:
+        jc_base = contract.base_urls.get("jc_result", "https://jc.titan007.com/handle/JcResult.aspx")
+        hist_url = f"{jc_base}?d={args.sales_date}&{ts}"
+        h_status, h_text, _ = _fetch_text_via_scrapling(hist_url, http1=args.http1, proxy=args.proxy)
+        if h_status == 200 and "$" in h_text:
+            h_parsed, _ = parse_jc_feed(h_text)
+            sources_used.append("JcResult.aspx")
+            for m in h_parsed:
+                by_id[m["matchId"]] = m
+                if m["sales_date"] == args.sales_date and m["matchId"] not in {
+                    dm["matchId"] for dm in date_matches
+                }:
+                    date_matches.append(m)
+
+    if target_ids:
+        records: list[dict[str, Any]] = []
+        for mid in target_ids:
+            if mid in by_id:
+                records.append(by_id[mid])
+            else:
+                fb = _fallback_mobile_score(mid, contract, http1=args.http1, proxy=args.proxy)
+                if fb is not None:
+                    sources_used.append("mobile_analysis_fallback")
+                    records.append(fb)
+                    by_id[mid] = fb
+    else:
+        records = date_matches
+
+    if not records and not sources_used:
+        return _structured_error(
+            "scores",
+            "ERR_SCORE_SOURCE_EXHAUSTED",
+            f"Unable to retrieve scores for {args.sales_date}",
+            retryable=True,
+            suggested_action="Retry with --http1 or verify --sales-date YYYY-MM-DD",
+        )
+
+    meta_updated = False
+    if not args.no_write:
+        meta_updated = _update_meta_scores(root, args.sales_date, by_id)
+
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "scores",
+                "sales_date": args.sales_date,
+                "count": len(records),
+                "completed_count": sum(1 for r in records if r.get("status") == "completed"),
+                "sources": list(dict.fromkeys(sources_used)),
+                "meta_updated": meta_updated,
+                "records": records,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Single-match Scrapling item export for ETLX")
-    p.add_argument("--match-id", required=True, help="球探 matchId，例如 3073801")
+    p = argparse.ArgumentParser(description="Scrapling adapter for schedule (Mode 1), ingest (Mode 2), and scores (Mode 3)")
+    p.add_argument(
+        "--mode",
+        choices=("ingest", "schedule", "scores"),
+        default="ingest",
+        help="运行模式：schedule(模式一赛程) | ingest(模式二单场27端点) | scores(模式三完场比分)",
+    )
+    p.add_argument("--match-id", default="", help="球探 matchId，例如 3073801（ingest 模式必填）")
+    p.add_argument("--match-ids", default="", help="逗号分隔的 matchId 列表（scores 模式可选）")
     p.add_argument("--sales-date", default=date.today().isoformat(), help="销售日 YYYY-MM-DD")
     p.add_argument("--home", default="", help="主队名；提供时做实体核对")
     p.add_argument("--away", default="", help="客队名；提供时做实体核对")
+    p.add_argument("--no-write", action="store_true", help="纯只读输出 JSON，不顺手更新 data/{销售日}/meta.md 与 journal.md")
     p.add_argument("--browser-fallback", action="store_true", help="HTTP 请求失败时用 StealthyFetcher 逐端点降级（慢）")
     p.add_argument("--http1", action="store_true", help="备用：强制 HTTP/1.1；默认走 HTTP/2")
     p.add_argument("--proxy", default=None, help="代理通道 URL，例如 http://127.0.0.1:10808")
@@ -976,6 +1513,33 @@ def _cached_capture_is_valid(path: Path, match_id: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    root = Path(args.root)
+    try:
+        datetime.strptime(args.sales_date, "%Y-%m-%d")
+    except ValueError:
+        return _structured_error(
+            args.mode,
+            "ERR_INVALID_SALES_DATE",
+            f"Invalid --sales-date '{args.sales_date}', expected YYYY-MM-DD",
+            retryable=False,
+            suggested_action="Pass --sales-date in YYYY-MM-DD format",
+        )
+
+    if args.mode in {"schedule", "scores"}:
+        contract = load_contract(root)
+        if args.mode == "schedule":
+            return run_schedule_mode(args, contract, root)
+        return run_scores_mode(args, contract, root)
+
+    if not str(args.match_id).strip():
+        return _structured_error(
+            "ingest",
+            "MISSING_MATCH_ID",
+            "--match-id is required when --mode is ingest",
+            retryable=False,
+            suggested_action="Pass --match-id <id> or switch to --mode schedule / --mode scores",
+        )
+
     output = Path(args.output) if args.output else None
     if output and not args.force:
         try:

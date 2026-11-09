@@ -8,6 +8,7 @@
       "status": "active",
       "base_urls": {
         "schedule": "https://jc.titan007.com/xml/bf_jc.txt",
+        "jc_result": "https://jc.titan007.com/handle/JcResult.aspx",
         "detail": "https://live.titan007.com/detail",
         "analysis": "https://m.titan007.com/analy/Analysis",
         "lineup": "https://m.titan007.com/analy/Lineup",

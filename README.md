@@ -1,20 +1,19 @@
 <div align="center">
 
-# ⚡ Supodds
+<p align="center">
+  <img src="docs/assets/cover_light.svg" width="600" alt="Supodd$ — 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂">
+</p>
+
 ### 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
 
 [![Architecture](https://img.shields.io/badge/Architecture-Jobs_Conductor_NOC-0A84FF?style=for-the-badge&logo=diagram-next&logoColor=white)](AGENTS.md)
-[![Zero-Script](https://img.shields.io/badge/Zero--Script-100%25_Spider_Native-34C759?style=for-the-badge&logo=shield&logoColor=white)](AGENTS.md#第四工段流水线品控防错与工业安全断路器)
-[![Platform](https://img.shields.io/badge/Agentic-Antigravity_%7C_Hermes_%7C_Claude-AF52DE?style=for-the-badge&logo=probot&logoColor=white)](#多平台-ai-agent-原生适配)
+[![Zero-Script](https://img.shields.io/badge/Zero--Script-100%25_Spider_Native-34C759?style=for-the-badge&logo=shield&logoColor=white)](AGENTS.md#四行动闸门)
+[![Platform](https://img.shields.io/badge/Agentic-Antigravity_%7C_Hermes_%7C_Claude-AF52DE?style=for-the-badge&logo=probot&logoColor=white)](#多平台-ai-agent-原生适配矩阵)
 [![Data Engine](https://img.shields.io/badge/Pipeline-ETLX_v1.156-00599C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/realdatadriven/etlx)
 [![Data Ingest](https://img.shields.io/badge/Data_Ingest-Scrapling_Official-FF9500?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/D4Vinci/Scrapling)
 [![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_23_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
 [![Math Engine](https://img.shields.io/badge/Math-OO--EPC_FastMCP-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](https://github.com/i0ivi0i/OO-EPC-MCP)
 [![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_5.6MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
-
-<p align="center">
-  <img src="https://gist.githubusercontent.com/i0ivi0i/08fe8620357023eabc1b18f40db80360/raw/hero.svg" width="100%" alt="Supodds - 现代工业 4.0 足球倍率精算与博弈推演智能工厂">
-</p>
 
 <p align="center">
   <b>立足庄家精算第一性原理 · 净赔付最小化 · 双盘联动博弈 · 神经中枢与车间统一</b><br/>
@@ -303,7 +302,9 @@ flowchart TD
 │       ├── {matchId}.md     # 可选人类可视化推演快照
 │       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
 │       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
-├── docs/plans/              # 架构演进与工程重构计划书
+├── docs/
+│   ├── assets/              # 品牌视觉资产：Supodd$ 横版 Banner (cover_light.svg) 与独立图标 (logo_icon.svg)
+│   └── plans/               # 架构演进与工程重构计划书
 ├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱
 ├── skills/                  # 四大高内聚生产车间工位
 │   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md + references + wiki/ 内聚知识库与论文原典)

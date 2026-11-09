@@ -4,17 +4,17 @@
 
 ---
 
-## 1. 直取全量赛果（第一优先级·耗时 < 0.2 秒）
+## 1. 直取全量赛果（第一优先级·扁平 CLI 耗时 < 0.5 秒）
 
-调用 `scrapling` MCP 的 `make_request`，纯 HTTP、零浏览器，单次请求即可获取全天所有场次的实时状态与比分（全量 100% 覆盖）：
-```json
-{
-  "url": "https://jc.titan007.com/xml/bf_jc.txt?{timestamp}",
-  "extraction_type": "text",
-  "impersonate": "safari184_ios",
-  "stealthy_headers": true
-}
+首选直接运行唯一生产脚本 `ingest_spider.py --mode scores`（内部复用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求，并在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算及 `data/{销售日}/meta.md` 完场比分顺手更新）：
+
+```bash
+py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-date {YYYY-MM-DD} [--match-ids id1,id2]
 ```
+
+脚本内部自动按以下两级批量流拉取全天赛果（无需大模型手拆分隔符或逐场请求网页）：
+1. **今日/实时窗口流（Tier 1）**：`https://jc.titan007.com/xml/bf_jc.txt?{timestamp}` — 覆盖当前在售及刚完场的赛事。
+2. **跨日/历史销售日批量流（Tier 2）**：`https://jc.titan007.com/handle/JcResult.aspx?d={YYYY-MM-DD}&{timestamp}` — 当 `bf_jc.txt` 次日滚动清空昨日赛事时，自动单次请求该端点（~6KB，<0.2 秒），100% 批量拉回指定销售日全部完场比分、半场比分与官方竞彩彩果（第 3 段 `$` 分隔的胜平负/让球/总进球/半全场/比分彩果）。
 
 ---
 

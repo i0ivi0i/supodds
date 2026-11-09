@@ -1,0 +1,10 @@
+# Global Code Owners for Supodds (倍率分析推演)
+# Any pull request touching core architecture, skills, data pipeline, or ontology requires review from @i0ivi0i.
+
+* @i0ivi0i
+/AGENTS.md @i0ivi0i
+/README.md @i0ivi0i
+/config/ @i0ivi0i
+/data/pipeline.md @i0ivi0i
+/skills/ @i0ivi0i
+/.evoontology/ @i0ivi0i
