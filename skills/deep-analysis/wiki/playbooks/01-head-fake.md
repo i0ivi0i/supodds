@@ -31,9 +31,9 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 临盘高水定格未回踩（Revert Ratio < 30% 且 t_latest >= 1.02）
-    why: 平博（177/47）与主流亚盘同步退档并以高水收盘属于知情资金持久信息位移（真弃守 f_t 漂移），而非单庄瞬态震仓 e_{it}。
-    instead: "改判真实弃守，转向受让方下盘（参见 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md) 去泡沫与弃守辨析及 [02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)）。"
+  - term: 临盘高水定格未回踩（Revert Ratio < 30% 且 t_latest >= 1.02）或中盘复位后临场二次反抽升水（t_latest > t_0）
+    why: 平博（177/47）与主流亚盘全周期净升水（P(t_latest) > P(t_0)），或中盘虽复位回盘但在临盘最后 3h（W4/W5）商业庄（皇冠 3 / 易胜博 12）反向连续抬升上盘水位至 >=0.98 满水、必发（2）热门胜赔显著拉升，属于“中盘复位诱买、临场满水二次派发（Bull Trap）”或持久弃守，绝非假摔收网。
+    instead: "立即熔断本战法，改判真实弃守或转入 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) §三【掩护出货算子】转向受让方下盘（参见 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md) 与 [02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)）。"
   - term: 低流动性次级杯赛或友谊赛早盘孤立跳水
     why: 浅资金池单笔注码即可造成水位失真，不具备主流联赛做市商中盘赶筹、临盘首发窗口收网的双向洗盘深度。
     instead: "按均势或次级避险降级处理（参见 [08-late-whipsaw-wash](08-late-whipsaw-wash.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)）。"
@@ -66,11 +66,13 @@ $$z_{it}^{\text{innov}} = \frac{v_{it}}{\sqrt{F_{ii,t}}} = \frac{y_{it} - (\mu_i
 
 - **假摔震仓（Head-Fake）的充要代数条件**：在中盘拉扯窗口 $t_{\text{ext}} \in [T-8\text{h}, T-3\text{h}]$，商业散户零售机构（皇冠 `3`、Bet365 `8`）释放孤立正向冲击 $\varepsilon_{i, t_{\text{ext}}} > 0$，触发 $|z_{i, t_{\text{ext}}}^{\text{innov}}| > 3.00$，但尖锐标杆平博（`177/47`，载荷 $\beta_{\text{pin}} \approx 1, \sigma_{\varepsilon, \text{pin}}^2 \to 0$）锚定的全市场共同因子增量 $\Delta f_{t_{\text{ext}}} \approx 0$；进入临盘首发确认窗口 $t_{\text{latest}} \in [T-3\text{h}, T_{\text{kickoff}})$ 后，瞬态项按 $\mathbb{E}[e_{i, t_{\text{ext}}+k} \mid e_{i, t_{\text{ext}}}] = \phi_i^k e_{i, t_{\text{ext}}} \to 0$ 断崖衰减回吐，甚至叠加正向基本面确认 $\Delta f_{t_{\text{latest}}} < 0$ 使终盘水位击穿初盘底线[^winkelmann_2026_anomaly]。
 
-### 1.2 三时点两段位移、极值回吐率与首发窗口时间加权（Macri 2025）
+### 1.2 三时点两段位移、极值回吐率、四时点末段单调性门禁与首发窗口时间加权（Macri 2025）
 
-严格按物理时间戳升序提取初盘起点 $t_0 = \min(t)$、日内极值拐点 $t_{\text{ext}}$ 与赛前定格终盘 $t_{\text{latest}} = \max(t) < T_{\text{kickoff}}$，定义前段诱空冲高位移 $\Delta_{\text{surge}}$、末段收网回吐位移 $\Delta_{\text{revert}}$ 与极值回吐率 $\text{Revert Ratio}$（详见 [02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)）：
+严格按物理时间戳升序提取初盘起点 $t_0 = \min(t)$、日内异动极值点 $t_{\text{ext1}}$、晚间回压拐点 $t_{\text{ext2}}$ 与赛前定格终盘 $t_{\text{latest}} = \max(t) < T_{\text{kickoff}}$，定义前段诱空冲高位移 $\Delta_{\text{surge}}$、末段收网回吐位移 $\Delta_{\text{revert}}$、极值回吐率 $\text{Revert Ratio}$ 与**临盘最后 3 小时末段位移 $\Delta_{\text{late}}$**（详见 [02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)）：
 
-$$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{revert}} = P(t_{\text{latest}}) - P(t_{\text{ext}}), \qquad \text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|} = \frac{|P(t_{\text{latest}}) - P(t_{\text{ext}})|}{|P(t_{\text{ext}}) - P(t_0)|} \tag{4}$$
+$$\Delta_{\text{surge}} = P(t_{\text{ext1}}) - P(t_0), \quad \Delta_{\text{revert}} = P(t_{\text{latest}}) - P(t_{\text{ext1}}), \quad \text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|} = \frac{|P(t_{\text{latest}}) - P(t_{\text{ext1}})|}{|P(t_{\text{ext1}}) - P(t_0)|}, \quad \Delta_{\text{late}} = P(t_{\text{latest}}) - P(t_{\text{ext2}}) \tag{4}$$
+
+- **【四时点 N 型二次派发熔断铁律（Late-Window Monotonicity Gate，防三时点 `Revert Ratio` 失明）】**：任何真假摔回防必须同时满足 $\text{Revert Ratio} \ge 0.65$ **且临盘最后 3 小时末段位移继续下压或维持低水封口（$\Delta w_{\text{late}} = w(t_{\text{latest}}) - w(t_{\text{ext2}}) \le 0$，终盘上盘贴水 $\le 0.90$）**。若盘口在午间/傍晚回压至局部低水点 $t_{\text{ext2}}$（如 `-1.25 @ 0.90~0.91`）后，在**临盘最后 3 小时（$t_{\text{ext2}} \to t_{\text{latest}}$）方向再次反转向上**——皇冠（`3`）/易胜博（`12`）/Bet365（`8`）/平博（`47`）上盘水位从晚间低点 $t_{\text{ext2}}$ 同步反抽（$\Delta w_{\text{late}} \ge +0.04 \sim +0.08$ 直逼 `0.95 ~ 0.99` 满水），必发（`2`）与尖锐欧指（`177/281/649`）同步从晚间低点反抽且全周期终盘劣化于初盘（$O(t_{\text{latest}}) > O(t_0)$，$w(t_{\text{latest}}) > w(t_0)$）——**表面 `Revert Ratio >= 0.65` 立即作废**！定性为“午间拉高复位诱多 + 临场最后 3h 满水二次派发出货（Bull Trap）”，100% 熔断本战法并触发 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 的【掩护出货算子】！
 
 依据 [09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md) 的 Macri et al. (2025, Equations 7–11, Table 4–5) 连续尖峰厚板（Continuous Spike-and-Slab）与指数时间衰减似然权重 $w(\Delta t) = \exp(-\xi \Delta t)$（最优衰减率 $\hat{\xi} = 0.045$）[^macri_2025_dynamic]：
 - 中盘用来配合假摔的“早期已知伤停（$\text{Public\_Inj}_{\text{early}}$）”后验包含概率仅为 $\text{PIP} = \Pr(z_p = 1 \mid \mathcal{D}) = 0.142$（收缩均值 $\hat{\beta} = -0.008$，落入 Spike 零点尖峰）；
@@ -80,9 +82,9 @@ $$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{rever
 
 ## 二、盘赔微观指纹与三态量化判别矩阵
 
-1. **三时点两段位移（$t_0 \to t_{\text{ext}} \to t_{\text{latest}}$）**：
+1. **三时点两段位移与四时点末段单调性门禁（$t_0 \to t_{\text{ext1}} \to t_{\text{ext2}} \to t_{\text{latest}}$）**：
    - 前段位移 $\Delta_{\text{surge}} > 0$：优势方中盘遭遇断崖式退盘（如半球退平半）或贴水暴涨挂满水（$> 1.05$）；
-   - 末段位移 $\Delta_{\text{revert}} < 0$：临盘 6 小时内亚盘与平博欧指断崖回落，终盘水位回踩甚至低于初盘防线（$P(t_{\text{latest}}) \le P(t_0)$），极值回吐率 $\text{Revert Ratio} \ge 65\% \sim 100\%+$。
+   - 末段位移 $\Delta_{\text{revert}} < 0$ **且最后 3h 单调锁低水 $\Delta w_{\text{late}} = w(t_{\text{latest}}) - w(t_{\text{ext2}}) \le 0$**：临盘 6 小时内亚盘与平博欧指断崖回落，终盘水位回踩甚至低于初盘防线（$P(t_{\text{latest}}) \le P(t_0)$），极值回吐率 $\text{Revert Ratio} \ge 65\% \sim 100\%+$，且在最后 3 小时绝不出现从晚间低点反抽回 `0.95 ~ 0.99` 满水的二次派发（否则立即触发 Bull Trap 熔断）。
 2. **机构分歧指纹（跨流派合谋算子交叉验证）**：
    - 商业机构（皇冠 `3`、Bet365 `8`）率先退档造势赶筹（单庄冲击 $e_{it}$ 飙升，$|z_{it}^{\text{innov}}| > 3.0$）；
    - 尖锐标杆平博（`177/47`）与马会（`432/48`）变动迟缓（共同因子 $\Delta f_t \approx 0$），或在临盘率先反向收紧优势方赔付（参见 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 与 [06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)）。
@@ -147,7 +149,9 @@ $$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{rever
 
 ## 四、反证警戒线 (Falsifiers)
 
-- **未回踩证伪**：若临盘至开球前 $t_{\text{latest}}$ 水位始终停留在 $\ge 1.02$ 高位未能回踩初盘（$\Delta_{\text{revert}} \ge 0$），或平博（`177/47`）同步退盘并以高水定格，定性为**持久信息位移（真弃守）**，严禁强套假摔。
+- **未回踩与二次反抽派发证伪（Bull Trap 熔断）**：
+  1. 若临盘至开球前 $t_{\text{latest}}$ 水位始终停留在 $\ge 1.02$ 高位未能回踩初盘（$\Delta_{\text{revert}} \ge 0$），或平博（`177/47`）同步退盘并以高水定格，定性为**持久信息位移（真弃守）**；
+  2. **【中盘复位诱多、临场满水二次派发熔断律】**：真假摔震仓必须满足**全周期净收紧**（平博 `177` 终盘去水胜率 $\hat{y}_{\text{fav}}^{(177)}(t_{\text{latest}}) \ge \hat{y}_{\text{fav}}^{(177)}(t_0)$ 且亚盘终盘贴水 $w_{\text{fav}}(t_{\text{latest}}) \le w_{\text{fav}}(t_0)$）且**临盘 W4/W5 窗口单向砸水**。若中盘短暂退盘又升回原盘（如 `-1.25 \to -1.0 \to -1.25`）压水吸引散户追涨后，在**临盘最后 3 小时（W4/W5）出现二次反抽**——平博终盘赔率与亚盘贴水仍高于初盘底线（$P(t_{\text{latest}}) > P(t_0)$）、商业庄（皇冠 `3` / 易胜博 `12`）将上盘水位连续抬升至 $\ge 0.98$ 满水、必发（`2`）主胜大幅走高，说明午间复位是拉高出货的“多头陷阱（Bull Trap）”，必须立即熔断本战法并触发 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 的【掩护出货算子】反打受让方！
 - **大小球同步崩塌证伪**：若亚盘中盘退档挂满水的同时，大小球盘口同步退档（如从 `2.75` 退至 `2.25` 高水）且再未回升，说明做市商在总进球与净胜球双线同步下调优势方进攻预期（参见 [08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md) 与 [06-ou-handicap-divergence](06-ou-handicap-divergence.md)），必须警惕 `0:0 / 1:1` 冷平。
 - **欧指平赔与受让端暗降证伪**：若商业庄在中盘将上盘退半档或推满水的同时，平博（`177`）与澳彩（`80`）的平赔或受让独赢赔率出现单调实质性下调（去水概率净增 $\Delta \pi_D^* \ge +2.0\%$ 或 $\Delta \pi_{\text{dog}}^* \ge +2.5\%$），且临盘未回吐，则证明中盘异动并非空心恐吓，而是知情资金正在买入下盘，必须立即熔断本战法并转向受让方不败。
 

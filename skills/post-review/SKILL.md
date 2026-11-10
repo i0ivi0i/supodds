@@ -14,7 +14,7 @@ metadata: { "emoji": "📋" }
 
 | 模式 / 阶段 | 做什么 | 必读参考册（Reading Gate） | 回执 | 失败 / 禁令动作 |
 |---|---|---|---|---|
-| **M1：赛前 Evo 环境** | 阶段 1→2 建 `data/.evo/current.db` 硬链接、重绑 `data_source`、跑 `validate_semantics` 与只读探针 | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
+| **M1：赛前 Evo 环境** | 阶段 1→2 按官方协议直连 `data/{销售日}/{matchId}.db`、跑 `validate_semantics` 与只读探针、预建焊死真实 `data_source` 的 `task_id` | `references/03-巡检与Evo环境.md` | `loaded_ref: 03` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
 | **M2：步骤 1～3.6** | 读赛前推荐、Aiyer 先审过程与反证核验、消费赛果凭证、盘口结算、CORP 分解 | `references/01-论文与庄家复盘.md`（§1–§2） | `loaded_ref: 01` | 缺赛前卡或无官方工具轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]` |
 | **M2：步骤 4～4.6** | 庄家操盘手法大起底（4a–4d）、Constantinou 反事实分析、待验证表 5 场检验 + 21 天日落 | `references/01-论文与庄家复盘.md`（§1 & §3） | `loaded_ref: 01` | 未中首选无切题论文原句（含 `source_location`）→ 拒收；严禁拿偶发事件免责 |
 | **M2：步骤 5～8** | 计算当日与累计差量、策略复盘、置顶法定 7 列表报告、更新 `data/{销售日}/journal.md` 与 `references/04-累计战绩与复盘总表.md` | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | `loaded_ref: 02, 04` | 表头按 `skills/recommendation/SKILL.md §2` 单向引用；严禁搞“表二”或重复加账 |
@@ -24,11 +24,11 @@ metadata: { "emoji": "📋" }
 
 逐项按真实证据标已核、缺失或待办，分别保存「处理状态 / 方法证据 / 统计写入 / 投递状态」：
 
-- [ ] **先审过程，再揭比分（Aiyer 2023）**：取比分前先提取全部 N 场契约卡并完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；反证已触发却未降级直接定性为【过程违规 / 执拗死扛】；已知答案标事后审计。
+- [ ] **先审过程，再揭比分，且比分必经一手物理存证硬门禁（Aiyer 2023 & Score Provenance Gate）**：取比分前先提取全部 N 场契约卡并完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；反证已触发却未降级直接定性为【过程违规 / 执拗死扛】；已知答案标事后审计。**揭晓或对账完场比分时，当前回合必须先调用 `read_file("data/{销售日}/meta.md")`（或 `match-scraper` 模式三）核实一手物理存证并打印 `[SCORE-PROVENANCE-GATE] source=data/{销售日}/meta.md:<line> match_id=<ID> full_time=<H:A> half_time=<h:a>`，严禁采信上下文压缩摘要或对话记忆中的比分！**
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张赔率与变盘表非空）；人类简报 `.md` 仅作可选看板，绝不作唯一物理基准。
 - [ ] **严禁轻浮借口归因**：严禁以“闪电丢球/红牌/绝杀/天气”免责；未命中必须穿透三张 `*变盘` 表排查 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`（Winkelmann 2026 & Levitt 2004）。
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
-- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：定位 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`），按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验赛前轨迹闭环（版本与终态守恒、语义接地无截断守恒、动态硬约束守恒、七表零截断全覆盖守恒），并核验 Graphify 三触点调用；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
+- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：定位 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`），按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验赛前轨迹闭环（版本与终态及 `final_answer.verdict == decision` 守恒、语义接地无截断守恒、动态硬约束守恒、9 条标准查询七表零截断全覆盖守恒 `len(events) >= 9` 且实时 `result.truncated == false`），并核验 Graphify 三触点调用；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
 - [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `skills/deep-analysis/wiki/index.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
 
@@ -73,5 +73,5 @@ metadata: { "emoji": "📋" }
 ## 3. 特殊场景、心跳巡检与单写者边界
 
 - **未全部完场 / 延期取消**：先复盘已完场场次；未完场写入或替换 `## 赛后复盘` 下的 `### 待复盘` 表（列：`比赛 | 比赛ID | 推荐 | 原因`）；超过 3 天未完场保留「延期/待赛果」，仅来源明确取消才记「取消」（不计入统计分母）。首次复盘无历史数据时，累计统计 = 当日统计，跳过策略复盘。
-- **心跳巡检与 Evo 环境（唯一 Owner）**：赛前补漏、开球前 30–45 分钟临盘动态复核、赛后复盘补漏三大巡检状态机，以及 `data/.evo/current.db` 硬链接重绑与探针规约，完整定义于 `references/03-巡检与Evo环境.md`（未读不得巡检或重绑）。
+- **心跳巡检与 Evo 环境（唯一 Owner）**：赛前补漏、开球前 30–45 分钟临盘动态复核、赛后复盘补漏三大巡检状态机，以及赛前真实 `data/{销售日}/{matchId}.db` 官方直连绑定、Task 级快照与探针规约，完整定义于 `references/03-巡检与Evo环境.md`（未读不得巡检或重绑）。
 - **单写者铁律**：复盘读 D、写回 D 的卷宗；同一批日志只由一个主会话/编排写入，只替换目标文件中的 `## 赛后复盘`，绝不跨文件污染。

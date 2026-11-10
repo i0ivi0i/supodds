@@ -23,7 +23,7 @@ task:
        SQLITE3="C:/Users/home/AppData/Local/sqlite/3.54.1/sqlite3.exe"
        "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='table';" | grep -qE '^7\r?$'
        "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='view';" | grep -qE '^0\r?$'
-       "$SQLITE3" data/.build/build.db "PRAGMA integrity_check;" | grep -qE '^ok\r?$'
+       "$SQLITE3" data/.build/build.db "PRAGMA journal_mode=DELETE; PRAGMA integrity_check;" | tail -n 1 | grep -qE '^ok\r?$'
        if [ -f "data/{销售日}/{matchId}.db" ]; then
          cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
        fi

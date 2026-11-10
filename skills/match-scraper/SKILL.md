@@ -157,72 +157,35 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 
 选择器和编码由 `config/datasources.json` 提供；Worker 不手写选择器。
 
-## 4. ETLX 七表
+## 4. ETLX 七表与晋升
 
 ### 4.1 建空库并装配
 
 ```bash
 set -e
 JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-mkdir -p data/.build
-rm -f data/.build/build.db
+mkdir -p data/.build && rm -f data/.build/build.db
 ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd64.exe"
 "$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
 ```
 
-禁止用 `py -3.13 -c` 建库。`data/pipeline.md` 的 7 个 `DDL_*` 步骤先用 `sqlite3:` 建七张 STRICT 最终表，顺序固定：`球队基本情况` → `欧指` → `欧指变盘` → `亚盘` → `亚盘变盘` → `大小球` → `大小球变盘`；`BUILD_FINAL` 再用 DuckDB 装载。没有 `schema.sql`、staging、视图、第二库、ETLX 后的 Python 清理或 VACUUM。
+禁止用 `py -3.13 -c` 建库。`data/pipeline.md` 先建 7 张 STRICT 最终表（`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`），再用 DuckDB 内存 `TEMP TABLE` 装载（0 视图、无 staging、无第二库；完整字段 Schema 与 `GATE_FINAL` 断言唯一定义见 `references/ingest-contract.md` 与 `references/data-integrity-gates.md`）。
 
-`BUILD_FINAL` 用 DuckDB `CREATE TEMP TABLE` 在内存解析，只执行 7 条 `INSERT INTO DB."<表>"`；临时表随连接销毁，落盘库天然只有七表。没有 staging、没有 `schema_final.sql`、没有第二库、没有 ETLX 后的 Python 清理或 VACUUM。
+### 4.2 GATE_FINAL 与晋升
 
-### 4.2 GATE_FINAL
-
-必须断言：`final_table_total=7`、`final_table_count=7`、`final_view_count=0`、`final_identity_match=1`、`euro_rows>=18`（且名册核心 4 家必须存在）、`euro_history_rows>0`、`euro_history_sources>=2`、`asian_rows>0`、`asian_history_rows>0`、`ou_rows>0`、`ou_history_rows>0`、`team_info_rows=1+阵容+伤停`、`team_info_types=1`。`team_info_types` 只要求比赛信息 1 行；阵容与伤停有则原样入库，源站未公布（0 行）也算通过，严禁伪造。`PRAGMA integrity_check` 必须 `ok`。
-
-`球队基本情况` 固定 14 列：`比赛ID`、`数据类型`、`联赛`、`主队`、`客队`、`开球时间`、`竞彩编号`、`销售日`、`队伍`、`身份`、`号码`、`姓名`、`位置`、`伤停原因`。主键为 `比赛ID + 数据类型 + 队伍 + 身份 + 姓名 + 号码`；比赛信息的 `号码` 用空串，阵容/伤停用真实号码。行顺序：比赛信息 → 主队首发 → 客队首发 → 主队替补 → 客队替补 → 主队伤停 → 客队伤停。阵容是可选数据，有就写，没有可缺；伤停仍必须。
-
-官方首发一般在开球前 **60 分钟**（德国杯/德甲；欧战 75 分钟）发布。未发布时 `阵容` 为空，不得用上一场首发、媒体预测阵容或页面“上一场评分”冒充本场首发，也不得因阵容为空阻断 `.db`。
-
-`亚盘`、`大小球` 同一机构同一初盘盘口出现多条记录时，初盘三列取时间最早的一条，最新三列取时间最晚的一条，`更新时间` 取最晚时间；不能整行取最新，否则会把后开的初盘误当成初盘。
-
-### 4.3 晋升
-
+确认 `GATE_FINAL=0` 且 `PRAGMA integrity_check=ok` 后晋升至最终库：
 ```bash
-if [ -f "data/{销售日}/{matchId}.db" ]; then
-  cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
-fi
-cp data/.build/build.db "data/{销售日}/{matchId}.db"
-rm -rf data/.build
+[ -f "data/{销售日}/{matchId}.db" ] && cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
+cp data/.build/build.db "data/{销售日}/{matchId}.db" && rm -rf data/.build
 ```
+失败时保留 `data/.build/build.db` 供检查，不动旧库。
 
-失败时保留 `data/.build/build.db` 供检查，不动旧最终库。`Error loading .env file` 只有 exit 0 且 SQLite 行数/`integrity_check` 都通过时才算非致命；不能只看 ETLX 退出码。
+## 5. 过验、交接与抗封禁令
 
-## 5. 过验与交接
-
-- 模式一交付：`data/{销售日}/meta.md` + `data/{销售日}/journal.md` 的赛程段。
-- 模式二交付：`data/{销售日}/{matchId}.db`（七表、0 视图）；可选 `{matchId}.md` 只能是人看板；仓库外 JSONL 成功晋升后删除。人看板若生成，必须过六个栏目、六道防错门（广告、表格炸裂、死占位、22 家、初盘、时序）和行数不截断；细则见 `ingest-contract.md`。
-- 放行：`.db` 新鲜（<30 分钟）、`PRAGMA integrity_check=ok`、`GATE_FINAL=0`、主客队与 `matchId` 一致。
-- Worker 只回传文件与证据；不写卷宗、不改代码、不思考盘赔。主会话核对落盘、`GATE_FINAL`、七表行数后才写当日卷宗。
-- 单场也必须“搬运 → 过验 → 主会话路由”；每批 1–3 场派单，批次间串行，直到 `work_order` 抓完，同一域名单并发。
-
-## 6. 禁令与抗封
-
-- **零临时脚本**：禁止 `.py/.ps1/.js/.bat/.sh` 临时脚本、`python -c`、`tmp_*` 目录、`.txt` 中转、`raw/*.json` 或 `slices/*.json`。唯一生产脚本是 `scripts/ingest_spider.py`。
-- **原样入库**：七表只投影源值；禁止 `MIN/MAX/COUNT/SUM/AVG`、概率换算、缺失填充、跨行估算。统计与推演由 AI 读取后现场做，不写回业务表。
-- **时序**：初盘是最早记录，最新盘是最后一笔；分析时按 `Sort by Timestamp ASC`；禁止用行号或排版方向代替时间戳。
-- **每次重抓**：Adaptive 只记 DOM 骨架，不缓存赔率；每次重新分析必须重新抓；10 分钟完整 JSONL cooldown 只是防重复，不是旧盘口复用。
-- **`--ai-targeted`**：`scrapling extract` CLI 必须带，过滤隐藏杂质与广告；本适配器 `ingest_spider.py` 没有该参数，用选择器下推达到同等效果。
-- **单并发**：同一域名单并发；基础延迟 1.0–3.0 秒随机抖动；AutoThrottle 自适应；403/429 指数退避 `2→4→8→16` 秒，封顶 15 秒（当前脚本 `autothrottle_max_delay`）。
-- **隐身**：`impersonate=safari184_ios`；UA 统一为 iPhone OS 18_4 / Safari 18.4；补 `Referer: https://m.titan007.com/analy/Analysis/{mid}.htm`；默认 HTTP/2，协议错误自动降级 HTTP/1.1（也可用 `--http1` 强制）；代理用 `--proxy` 或 `ALL_PROXY/HTTPS_PROXY/HTTP_PROXY`。
-- **防错位**：`parts[0]` 才是 CID，禁用 `parts[1]`；欧指列序主/平/客，亚盘主水/盘口/客水，大小球大水/盘口/小水；`matchId` 跨比赛隔离；42 槽位只走独立占位。
-- **不造假**：JSONL 必须来自真实响应；`chars` 与 `sha256/raw_sha256` 必须匹配；未开盘写 `[官方未开盘]`；不伪造伤停、赔率或链接。
-
-## 7. 异常与停线
-
-- Scrapling 四级升阶仍打不开：置顶「🚨 数据抓取通道受阻！」，报告失败并结束；不写残缺卷宗，不静默。
-- 错位、场次缺失、**22 家核销缺口或核心 4 家缺失**、`GATE_FINAL` 失败：立即停线，保留原始错误与 `build.db`，不动旧最终库。**只缺 1～3 个非核心欧指 CID 时按 `PARTIAL` 继续，不得当成 22 家完整。**
-- 赛程 Feed、单场抓取、ETLX、晋升四类失败都不跨场补洞；下一场仍按单场串行。
-- **主数据源**：titan007 球探。**阵容伤停双引擎**：FPL `injury-service.js`；Big Balls Sports Data API（`~/.gemini/config/bigballs_token.txt`）。**交叉验证**：Football-Data.org（`~/.gemini/config/football_data_tokens.json`）。
-- 赛后完场比分是 `post-review` 的职责；本工位只保留 Feed/单场通道指针，不在这里做复盘评分。
+- **交付物**：模式一交付 `data/{销售日}/meta.md` + `journal.md` 赛程段；模式二交付 `data/{销售日}/{matchId}.db`（七表、0 视图，`GATE_FINAL=0`，主客队与 `matchId` 一致）；模式三交付结构化 `ScoreRecord` 并更新 `meta.md`。Worker 只回传文件与证据，不写卷宗、不思考盘赔。
+- **核心禁令与抗封纪律**（完整细则见 `references/data-integrity-gates.md`）：
+  1. **零临时脚本与原样入库**：唯一生产脚本为 `scripts/ingest_spider.py`；禁止写任何临时脚本、`python -c` 或 `.txt` 中转；七表原样投影源值，禁止聚合估算或用行号代替时间戳。
+  2. **单并发与隐身退避**：同一域名单并发（1.0–3.0s 随机抖动，`impersonate=safari184_ios`，403/429 指数退避）；任何端点失败或 `<18/21` 欧指缺失立即停线保留现场，严禁伪造 `[官方未开盘]` 或跨场补洞（仅缺 1～3 个非核心欧指 CID 时按 `PARTIAL` 继续）。
 
 ## 8. 参考文件
 

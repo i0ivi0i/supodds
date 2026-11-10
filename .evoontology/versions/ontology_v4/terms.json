@@ -247,7 +247,7 @@
     "type": "concept"
   },
   {
-    "definition": "基于《欧指》表全量机构初盘与最新盘胜平负赔率，调用官方数学工具 mcp__sports_math__devig_oo_epc 剥离庄家抽水后得到的无偏隐含概率分布。",
+    "definition": "基于《欧指》表全量机构初盘与最新盘胜平负赔率，唯一调用官方批量数学工具 mcp__sports_math__devig_oo_epc_batch 剥离庄家抽水后得到的无偏隐含概率分布、抽水率及对标平博(177)剪刀差（单点 devig_oo_epc 仅作单行异常补算兜底）。",
     "id": "term_oo_epc",
     "type": "metric",
     "evidence": [
@@ -353,7 +353,7 @@
       "大小球主表与变盘全链感知",
       "三盘交叉验真机位"
     ],
-    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向交叉比对，显影总进球空间与让球盘的协同或背离（业务定性唯一归口 skills/deep-analysis/wiki/concepts/04-over-under-and-three-market-coherence.md 与 playbooks/06-ou-handicap-divergence.md）。",
+    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向交叉比对，显影总进球空间与让球盘的协同或背离（业务定性唯一归口 skills/deep-analysis/wiki/concepts/08-dynamic-goal-processes-and-skellam-coupling.md 与 playbooks/06-ou-handicap-divergence.md）。",
     "id": "term_ou_ah_resonance",
     "evidence": [
       "ev_sql_03_ah_summary",
@@ -385,9 +385,10 @@
     "name": "Draw_Space_Tension_Sensor"
   },
   {
-    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，单一核心机构从初盘 P0 升盘挂高水至 P1，随后在临盘退回初盘 P0 的单机构时序折返形态（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/07-pulse-headfake-shakeout.md）。",
+    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，做市商从初盘 P0 经历早中盘异动极值 P_ext1 与晚间回压拐点 P_ext2 至临盘 P_latest 的多段时序折返形态（必须同时提取末段 3h 位移 Δ_late = P_latest - P_ext2 以区分真假摔回防与 N 型临场满水二次派发；业务定性唯一归口 skills/deep-analysis/wiki/playbooks/01-head-fake.md 与 concepts/02-odds-timeseries-dynamics.md）。",
     "evidence": [
-      "ev_sql_06_ah_moves"
+      "ev_sql_06_ah_moves",
+      "ev_sql_08_late_movement_rebound"
     ],
     "id": "term_headfake_surge",
     "aliases": [
@@ -403,7 +404,7 @@
     "name": "Euro_Asia_Divergence",
     "id": "term_euro_asia_div",
     "type": "concept",
-    "definition": "商业欧指（立博82/威廉115/体彩1129等）单边下调胜平负赔率，而尖锐机构（平博 欧指177/亚盘47、澳彩 欧指80/亚盘1）在《亚盘》与《亚盘变盘》中维持原盘高水或反向退盘降档的跨市场非均衡感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/08-euro-asian-divergence-trap.md）。",
+    "definition": "商业或特许欧指（立博82/威廉115/体彩1129/马会432等）单边下调胜平负赔率，而尖锐机构（平博 欧指177/亚盘47、必发2、皇冠亚盘3）在《欧指变盘》与《亚盘变盘》中逆势抬升赔率/临场推高上盘至满水或反向退盘降档的跨市场非均衡感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/03-price-over-handicap.md 与 concepts/01-de-vigging-and-oo-epc.md）。",
     "aliases": [
       "欧亚背离感知机位",
       "欧指降水亚盘拒升或退盘"
@@ -420,7 +421,8 @@
     "evidence": [
       "ev_sql_03_ah_summary",
       "ev_sql_04_ou_summary",
-      "ev_sql_07_ou_moves"
+      "ev_sql_07_ou_moves",
+      "ev_sql_09_ou_late_rebound"
     ],
     "type": "concept",
     "definition": "《亚盘》维持让步，但《大小球》与《大小球变盘》赛前（状态!='滚'）主盘门槛退盘或卡在小球贴高水，总进球市场与让球深度反向制约的物理感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/06-ou-handicap-divergence.md）。",

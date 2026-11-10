@@ -38,9 +38,9 @@ not:
   - term: 将中国体彩（1129）计入国际主流做市商设防家数统计
     why: 体彩 88% 返还率与外围 94.5%~97.5% 存在结构性抽水断层，其表面低赔属被动抽水缓冲，混入计数会污染市场共识基准。
     instead: 体彩仅作国内散户追热雷达，主流设防计数仅在 22 家国际/亚系机构中统计（参见 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)）。
-  - term: 体彩单边降赔但平博（177/47）逆势升水拉大剪刀差且亚盘退档时跟从体彩
-    why: 外围尖锐资金正在派发出逃，体彩低赔仅为顺应散户偏见引流或封闭池被动自保。
-    instead: 100% 服从平博与亚盘真实防守底线（若外围仍在公允折算区间内则转入 [10-multi-book-consensus-collapse](10-multi-book-consensus-collapse.md)）。
+  - term: 体彩/马会单边降赔但平博（177/47）全周期（t_0 -> t_latest）逆势净升水或必发走弱、亚盘临场抬满水时跟从特许池
+    why: 严禁截取平博日内脉冲高点（t_ext）与终盘对比来伪造“同向降赔（C_i=+1）”；只要平博终盘较初盘 t_0 去水概率净下跌、必发（2）热门赔率拉升且皇冠/易胜博亚盘临场抬升至 >=0.98 满水，特许池低赔即为顺应散户热度的封闭池扭曲或掩护出货。
+    instead: 严格以物理初盘 t_0 到终盘 t_latest 的净位移计算 C_i，触发 C_fav = -1 时 100% 归入体制 III（逆向剪刀差顺水诱买 / 掩护出货算子），反打受让方下盘。
   - term: 未经 devig_oo_epc 去水直接拿体彩表面赔率与平博表面赔率做差比较
     why: 88% 返还率与 97.5% 返还率之间存在约 10.8% 的账面总概率差（Booksum Differential），裸赔对比会产生系统性假阳性。
     instead: 强制调用 devig_oo_epc 剥离抽水断层后再计算去水隐含概率剪刀差（参见 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 与 [06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)）。
@@ -70,6 +70,8 @@ $$\sigma_i^{(b)} = \sqrt{1 - \frac{1}{x_i^{(b)}}}, \qquad z^{(b)} = \frac{\left(
 由此定义**本土哨兵与尖锐标杆的去水概率剪刀差（De-vigged Scissors Gap $\Delta \hat{y}_i^{\text{Local-Pin}}$）**及**同向变盘共振算子（Co-Movement Operator $C_i$）**：
 
 $$\Delta \hat{y}_i^{\text{Local-Pin}} = \hat{y}_i^{(1129 / 432)}(t_{\text{latest}}) - \hat{y}_i^{(177)}(t_{\text{latest}}), \qquad C_i = \text{sign}\!\left(\Delta \hat{y}_i^{(1129/432)}(t_0 \to t_{\text{latest}})\right) \times \text{sign}\!\left(\Delta \hat{y}_i^{(177)}(t_0 \to t_{\text{latest}})\right) \tag{2}$$
+
+> **【初终盘基准锚定铁律（严禁截取日内高点凑同向）】**：式 (2) 中的 $\Delta \hat{y}_i^{(177)}(t_0 \to t_{\text{latest}}) = \hat{y}_i^{(177)}(t_{\text{latest}}) - \hat{y}_i^{(177)}(t_0)$ **必须严格以物理初盘 $t_0$ 到终盘 $t_{\text{latest}}$ 的全周期净位移为准**，绝对严禁截取日内脉冲峰值 $t_{\text{ext}}$ 到 $t_{\text{latest}}$ 的回落段来伪造 $C_i = +1$！凡体彩（`1129`）/ 马会（`432`）大幅砸低热门使去水剪刀差 $\Delta \hat{y}_{\text{fav}}^{\text{Local-Pin}} \ge +3.5\%$，但平博（`177`）终盘较初盘 $t_0$ 净升水（$\Delta \hat{y}_{\text{fav}}^{(177)}(t_0 \to t_{\text{latest}}) < 0$，即 $C_{\text{fav}} = -1$）、必发（`2`）终盘较初盘显著升水且亚盘（皇冠 `3` / 易胜博 `12` / 平博 `47`）临场水位较初盘净抬升或挂 $\ge 0.98$ 满水，100% 锁死为 **体制 III（逆向剪刀差顺水诱买 / 掩护出货算子）**，严禁误判为体制 II 共振真防！
 
 1. **为什么未去水裸赔差毫无意义？** 设某真实胜率 $\hat{y}_1 = 50.0\%$ 的主胜项，在平博（$s = 1.025$）对应的公允含水赔率为 $x_1^{(177)} \approx 1.95$，而在体彩（$s = 1.136$）对应的常规含水赔率天然就是 $x_1^{(1129)} \approx 1.75$（表面裸赔差高达 $-0.20$，但去水剪刀差 $\Delta \hat{y}_1^{\text{Local-Pin}} \approx 0.0\%$）！唯有经式（1）剥离 $11.1\%$ 的 Booksum 断层后，仍满足 $\Delta \hat{y}_i^{\text{Local-Pin}} \ge +2.5\%$，才代表本土机构在该方向施加了实质性的超额风控削水[^goto_2026_oo_epc]；
 2. **HAD 关闭（`HAD=None`）时的整数让球拆分收割方程（Levitt 2004）**：当体彩在主胜真实概率 $p_{\text{H}} \in [0.58, 0.72]$ 的强弱局中关闭普通胜平负（`HAD=None`），仅开售让球胜平负 `HHAD(-1)`（对应选项：让胜 $D \ge +2$、让平 $D = +1$、让负 $D \le 0$）时，原本 $85\%$ 涌向 `HAD` 低赔主胜稳胆的散户资金 $V$ 被迫分流至 `HHAD(-1)` 的“让胜（穿盘）”端（设份额 $w_{\text{让胜}} \ge 0.65$）。一旦比赛打出 **1 球小胜（$D = +1$，让平）**或**冷平（$D = 0$，让负）**，做市商不仅免于在 `HAD` 兑付主胜稳胆，更在 `HHAD(-1)` 通杀全部 $w_{\text{让胜}}$ 穿盘筹码，实现净赔付极小化：

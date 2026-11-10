@@ -196,7 +196,7 @@
     ]
   },
   {
-    "description": "查询变盘流水表时严禁使用无分页的盲目LIMIT截断（如LIMIT 10或LIMIT 15），以免掩盖日内极值拐点(t_ext)与临盘定格(t_latest)。欧指变盘表的正确列名为'主胜赔率, 平局赔率, 客胜赔率'，且聚合了1x2d.js与eu_{cid}.html双源数据；必须使用标准零截断查询模板（ev_sql_05_1x2_moves 至 ev_sql_07_ou_moves）确保 truncated=false。",
+    "description": "查询变盘流水表时严禁使用无分页的盲目LIMIT截断（如LIMIT 10或LIMIT 15），以免掩盖日内极值拐点(t_ext)与临盘定格(t_latest)。欧指变盘表的正确列名为'主胜赔率, 平局赔率, 客胜赔率'，且聚合了1x2d.js与eu_{cid}.html双源数据；必须使用标准零截断窗口函数关键帧查询模板（ev_sql_05_1x2_moves 至 ev_sql_09_ou_late_rebound）确保全部21家欧指与7家亚盘/大小球机构 truncated=false。",
     "confidence": "high",
     "trigger_keywords": [
       "变盘",
@@ -211,7 +211,9 @@
       "ev_v1_euro_movement_dual_source",
       "ev_sql_05_1x2_moves",
       "ev_sql_06_ah_moves",
-      "ev_sql_07_ou_moves"
+      "ev_sql_07_ou_moves",
+      "ev_sql_08_late_movement_rebound",
+      "ev_sql_09_ou_late_rebound"
     ],
     "scope": "欧指变盘, 亚盘变盘, 大小球变盘 queries.",
     "constraint_type": "data_quality",
@@ -299,7 +301,7 @@
       "ev_sql_07",
       "truncated"
     ],
-    "description": "全七表零截断硬约束（con_seven_tables_zero_limit）：每场推演必须完整执行覆盖《球队基本情况》《欧指》《亚盘》《大小球》《欧指变盘》《亚盘变盘》《大小球变盘》全部 7 张物理表的标准查询（ev_sql_01_fundamentals 至 ev_sql_07_ou_moves），且查询语句中严禁包含截断变盘历史的平铺行限制子句，确保返回结果 truncated=false。",
+    "description": "全七表零截断硬约束（con_seven_tables_zero_limit）：每场推演必须完整执行覆盖《球队基本情况》《欧指》《亚盘》《大小球》《欧指变盘》《亚盘变盘》《大小球变盘》全部 7 张物理表的标准查询（ev_sql_01_fundamentals 至 ev_sql_09_ou_late_rebound），且查询语句中严禁包含截断变盘历史的平铺行限制子句，确保返回结果 truncated=false。",
     "constraint_type": "data_quality",
     "evidence": [
       "ev_sql_01_fundamentals",
@@ -308,11 +310,13 @@
       "ev_sql_04_ou_summary",
       "ev_sql_05_1x2_moves",
       "ev_sql_06_ah_moves",
-      "ev_sql_07_ou_moves"
+      "ev_sql_07_ou_moves",
+      "ev_sql_08_late_movement_rebound",
+      "ev_sql_09_ou_late_rebound"
     ],
     "target": "term_ah_skeleton_shift",
     "severity": "block",
-    "scope": "All 7 physical SQLite tables in data/.evo/current.db.",
+    "scope": "All 7 physical SQLite tables in the task-locked match database data/{销售日}/{matchId}.db.",
     "confidence": "high"
   },
   {
@@ -406,7 +410,7 @@
     "severity": "block",
     "target": "term_oo_epc",
     "scope": "All odds time series comparisons across bookmakers or timestamps",
-    "description": "凡对比不同机构间赔率走势或计算单机构时间位移时，必须先调用 devig_oo_epc 剥离做市商抽水率（Margin）波动，以去水后绝对概率位移 ΔP_devig 为准。严禁将做市商抽水率压缩（Margin Compression）误读为赔率变动或主力设防；若去水后绝对胜率变动 |ΔP_devig| < 1.0% 而标称赔率微升，必须定性为抽水压缩而非逆市抬升。",
+    "description": "凡对比不同机构间赔率走势或计算单机构时间位移时，必须先调用 devig_oo_epc_batch（或 devig_oo_epc）剥离做市商抽水率（Margin）波动，以去水后绝对概率位移 ΔP_devig 为准。严禁将做市商抽水率压缩（Margin Compression）误读为赔率变动或主力设防；若去水后绝对胜率变动 |ΔP_devig| < 1.0% 而标称赔率微升，必须定性为抽水压缩而非逆市抬升。",
     "trigger_keywords": [
       "升水",
       "降水",
@@ -431,7 +435,7 @@
     "severity": "block",
     "target": "term_asian_handicap",
     "scope": "All Asian Handicap water trajectory analysis in pre-match deduction",
-    "description": "读取《亚盘》与《亚盘变盘》时，必须同步提取开赛前 6 小时内的水位位移 Δw = w_latest - w_early、盘口升降档轨迹及对应时点的欧指去水胜率，严禁仅提取静态单一时点水位；欧亚折算生死线与盘口升降性质（去泡沫 vs 弃守）的定性裁决唯一归口 skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md 与 playbooks/03-price-over-handicap.md。",
+    "description": "读取《亚盘》与《亚盘变盘》时，必须同步提取开赛前 6 小时内的水位位移 Δw = w_latest - w_early、四时点末段水位导数 delta_w_late = w_latest - w_ext2、盘口升降档轨迹及对应时点的欧指去水胜率，严禁仅提取静态单一时点水位；欧亚折算生死线与盘口升降性质（去泡沫 vs 弃守）的定性裁决唯一归口 skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md 与 playbooks/03-price-over-handicap.md。",
     "trigger_keywords": [
       "亚盘",
       "主水",
@@ -446,7 +450,8 @@
     "confidence": "high",
     "evidence": [
       "ev_sql_03_ah_summary",
-      "ev_sql_06_ah_moves"
+      "ev_sql_06_ah_moves",
+      "ev_sql_08_late_movement_rebound"
     ]
   }
 ]

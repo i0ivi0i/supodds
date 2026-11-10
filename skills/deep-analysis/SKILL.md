@@ -13,7 +13,7 @@ metadata: { "emoji": "📊" }
 | 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、法定做市商名册核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
 | 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
 | 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
-| 交接 | 写两张卡，装 `announce` 两段 | 字段齐全，无人类报告/原始盘口表 | 字段缺失或夹带展示表 → 停线，回落槌修正 |
+| 交接 | 写两张卡，调 `finish_ontology_task` 锁死最终裁决，装 `announce` 两段 | 字段齐全，`final_answer.verdict` 与 `decision` 100% 一致，无人类报告/原始盘口表 | 字段缺失、裁决不一致或夹带展示表 → 停线，回落槌修正 |
 
 **唯一停线总则**：任何硬门失败 → 停线；Graphify/论文不可用只降级并记录；不得用常识补赔率。停线只回到上一工位或主会话，不跨阶段硬推。
 
@@ -21,14 +21,15 @@ metadata: { "emoji": "📊" }
 
 ```text
 接单: 核对 work_order + 开球时间 + 主客队 + Pre-Kickoff Integrity Gate（宁停线不抢跑）
-看数: 按 01 §1.2–1.4 启动官方 Evo Task -> 动态分批概念接地与法定做市商名册核销（每批 <=5）
-      -> 动态查齐七表（含3张*变盘表与阵容+伤停） -> 完成并闭合官方 Task
-推演: devig_oo_epc(home_odds=..., draw_odds=..., away_odds=...)
-      # 泊松暂停：不调用 poisson_dixon_coles
-交接: comprehensive_assessment -> memory_summary
+看数(固定3轮确定性批处理，严禁提前 finish_ontology_task):
+  Round 1: 复用/启动 Evo Task -> execute_ontology_query(ev_sql_01_fundamentals) + browse_semantics + 2批核心概念与做市商基准 resolve_ontology_task(每批<=5，覆盖全部9条标准零截断 SQL)
+  Round 2: 一次性并发执行 ev_sql_02..09 共8条标准零截断 SQL(与 Round 1 的 ev_sql_01 合计 9 条 SQL 全部 truncated == false)
+  Round 3: 唯一单次调用 devig_oo_epc_batch(items=21家机构，严禁再调单点 devig_oo_epc) + 1次 mcp__graphify__query_graph
+推演: 读 wiki/index.md §三 路由表 -> 按需最多点开 2~3 篇真实命中的 wiki/ 卡片 -> 走完10步三维落槌
+交接: 定稿 decision 后调用 finish_ontology_task(确保 final_answer.verdict 与 decision 100% 一致) -> 组装 comprehensive_assessment 与 memory_summary(过4条守恒定律验签)
 ```
 
-**禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表。
+**禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、裸读 `.evoontology/tasks/*.json`。
 
 **参考文件与读取门**
 
@@ -43,13 +44,13 @@ metadata: { "emoji": "📊" }
 
 `第 N 步` 指十步推演；`步骤 1` 指看数入口。执行细节在 `references/`，做市战法库（`wiki/playbooks/01..11`）、精算与复盘评估概念（`wiki/concepts/01..12`，含内化的 19 篇论文永久学术 URI 与物理页码原句锚点）及活跃待验证池内聚于 `wiki/index.md`。缺少 `loaded_ref` / `return_to` 回执视为未读停线。
 
-**Wiki 强制触发（禁止只挂名不读，强制核验 OKF `status: stable` 与 `not:` 排除边界）**：每次推演必须实际打开 `wiki/index.md` §三「盘赔微元特征快速路由表」，用当场初盘/中盘/临盘的真实水位与赔率逐行比对；命中任一行就把对应 `concepts/0X-*.md` 或 `playbooks/0X-*.md` 读进上下文，并校验该页 YAML frontmatter 满足 `status: stable` 且本场 `regime` / `market_vector` 未触碰其结构化 `not:` 排除边界（若命中 `not:` 排除项则按其 `instead` 转向对应战法，严禁强套；`status: draft | deprecated` 条目严禁作为正式裁决依据）。结果写进契约卡 `wiki_hits`：命中写 `[{page: "playbooks/05-draw-compression-lock", status: "stable", not_check: "passed", trigger: "...", effect: "..."}]`；未命中写 `[]`，并在 `wiki_scan` 记 `{table: "index.md#三", rows: 9, matched: 0}`。只写“按需参考”而拿不出 `wiki_hits` 的推演，视为未使用知识库，`recommendation` 退回。
+**Wiki 强制触发与渐进式披露（禁止只挂名不读，禁止全量鲸吞，强制核验 OKF `status: stable` 与 `not:` 排除边界）**：每次推演必须实际打开 `wiki/index.md` §三「盘赔微元特征快速路由表」，用当场初盘/中盘/临盘的真实水位、四时点末段导数 `delta_w_late` 与赔率逐行比对；命中任一行就把对应 `concepts/0X-*.md` 或 `playbooks/0X-*.md` 读进上下文（遵循 OKF v0.2 §8 渐进式披露原则：**每场最多只准按需点开当场命中的 2~3 篇 `wiki/` 卡片**，严禁把未命中的其余卡片全量 `read_file` 塞满上下文），并校验该页 YAML frontmatter 满足 `status: stable` 且本场 `regime` / `market_vector` 未触碰其结构化 `not:` 排除边界（若命中 `not:` 排除项则按其 `instead` 转向对应战法，严禁强套；`status: draft | deprecated` 条目严禁作为正式裁决依据）。结果写进契约卡 `wiki_hits`：命中写 `[{page: "playbooks/05-draw-compression-lock", status: "stable", not_check: "passed", trigger: "...", effect: "..."}]`；未命中写 `[]`，并在 `wiki_scan` 记 `{table: "index.md#三", rows: 9, matched: 0}`。只写“按需参考”而拿不出 `wiki_hits` 的推演，视为未使用知识库，`recommendation` 退回。
 
 **核心术语**
 
 - **核销**：在 Evo Task 内按 `01 §1.2` 动态分批完成语义接地与做市商核销（每批 `<=5`）；`roster_target` / `resolved_count` / `euro_coverage` 写入 `data_ref`；`skipped ≡ []` 且 `coverage_status` 完整方为合格。
 - **欧指覆盖分级（硬规则）**：实到 **21/21 = FULL**；**18–20/21 且缺项不含核心 4 家 = PARTIAL**（列缺项、信心不高于「中」、不做串关核心）；**<18 或核心 4 家缺一 = BLOCKED**（停线）。
-- **OO-EPC**：`sports-math` 的 `devig_oo_epc` 去水概率；是市场映射，不是最终预测。
+- **OO-EPC**：`sports-math` 的 `devig_oo_epc_batch`（全量 21 家机构唯一批量去水工具；单点 `devig_oo_epc` 仅作无 `ev_sql_02` 时的异常补算兜底）去水概率；是市场映射，不是最终预测。
 - **三端**：胜、平、负都写“为何出/为何不出”；平局必须写客胜更弱的当场证据。
 
 **边界**：本技能只做看数、推演、写卡、交接；不抓取、不落库、不改 Evo 环境、不写卷宗、不排版交付表。数据只经 EvoOntology 官方工具；Graphify 查三个固定触点。
@@ -79,9 +80,9 @@ metadata: { "emoji": "📊" }
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 动态分批完成语义接地、法定做市商名册核销与 `execute_ontology_query` 零截断查齐本场七表（执行返回对象挂载的全部标准零截断 SQL 模板，严禁平铺 `LIMIT`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
+**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 集中完成语义接地（`<= 3` 次调用）与 `execute_ontology_query` 零截断查齐本场七表（完整执行 `ev_sql_01..09` 全部 9 条标准零截断 SQL 模板，严禁平铺 `LIMIT`，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
 
-**过门条件**：`semantic_calls` 接地完整，七表 `events` 均有真实零截断回执（`len(events) >= 7` 且 `truncated == false`），`coverage_status` 完整，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。
+**过门条件**：`semantic_calls` 接地完整，七表 `events` 均有真实零截断回执（`len(events) >= 9` 且每条 `truncated == false`），`coverage_status` 完整，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。
 
 **失败动作**：七表不可见、漏解概念、漏查任一表或 `阵容` 子行、出现 `LIMIT` 截断、欧指 BLOCKED 或身份不符 → 停线退回。
 
@@ -121,7 +122,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 5：交接
 
-**做什么**：把两张卡定稿，装入 `announce` 两段；只做结构化交接，不做交付排版。
+**做什么**：把两张卡定稿，在确认第 10 步最终裁决后调用 `finish_ontology_task` 锁死轨迹（确保 `final_answer.verdict` 与 `decision` 100% 逐字一致），再装入 `announce` 两段；只做结构化交接，不做交付排版。
 
 **过门条件**：两张卡定稿，`announce` 两段字段齐全，概率合法。
 

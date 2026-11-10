@@ -87,7 +87,13 @@ $$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{rever
 
 $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|} = \frac{|P(t_{\text{latest}}) - P(t_{\text{ext}})|}{|P(t_{\text{ext}}) - P(t_0)|}$$
 
-当 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$ 符号相反且 $\text{Revert Ratio} \ge 0.65$（甚至 $> 1.0$ 全额吞没初盘涨幅）时，直接锁定单庄瞬态诱盘假动作（Head-Fake）；当 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$ 同向递进且 $\text{Revert Ratio} \approx 0$ 时，确认为持久基本面因子 $f_t$ 驱动的阶梯设防。
+当 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$ 符号相反且 $\text{Revert Ratio} \ge 0.65$（甚至 $> 1.0$ 全额吞没初盘涨幅）**且临盘最后 3 小时（W4/W5 终局窗口）未出现反向二次派发（$\Delta_{\text{late}} \le 0$）**时，锁定单庄瞬态诱盘假动作（Head-Fake）；当 $\Delta_{\text{surge}}$ 与 $\Delta_{\text{revert}}$ 同向递进且 $\text{Revert Ratio} \approx 0$ 时，确认为持久基本面因子 $f_t$ 驱动的阶梯设防。
+
+- **【四时点 N 型二次派发检视铁律（Late-Window Monotonicity Gate，防三时点公式失明）】**：
+  当盘口在早中盘经历退盘/升水极值 $t_{\text{ext1}}$ 后，于下午或晚间（W3/W4 初期，如赛前 3~8 小时）回压至局部低水/低赔拐点 $t_{\text{ext2}}$，随后在**临盘最后 3 小时（$t_{\text{ext2}} \to t_{\text{latest}}$）再次反向拉升**时，严禁只用 $(t_0, t_{\text{ext1}}, t_{\text{latest}})$ 三时点套算表面 $\text{Revert Ratio}$！必须单独提取**第四时点末段位移**：
+  $$\Delta w_{\text{late}} = w(t_{\text{latest}}) - w(t_{\text{ext2}}), \qquad \Delta O_{\text{late}} = O(t_{\text{latest}}) - O(t_{\text{ext2}})$$
+  - **真假摔回防（True Head-Fake）**：在临盘最后 3 小时必须**继续压水或维持低水封口**（$\Delta w_{\text{late}} \le 0$，且终盘上盘贴水处于 $\le 0.90$ 中低水安全区）；
+  - **N 型二次派发出货（Bull Trap / Late Distribution）**：哪怕按早盘 $t_{\text{ext1}}$ 算出的表面 $\text{Revert Ratio} \ge 0.65$，只要在**临盘最后 3 小时（$t_{\text{ext2}} \to t_{\text{latest}}$）方向再次反转向上**——多家主流亚盘（如皇冠 `3`、易胜博 `12`、Bet365 `8`、平博 `47`）上盘水位从晚间低点 $t_{\text{ext2}}$ 同步反抽上扬（$\Delta w_{\text{late}} \ge +0.04 \sim +0.08$ 直逼 `0.95 ~ 0.99` 满水），且必发（`2`）/尖锐欧指（`177/281/649/474`）同步从晚间低点反抽、全周期终盘仍劣化于初盘（$O(t_{\text{latest}}) > O(t_0)$，$w(t_{\text{latest}}) > w(t_0)$）——**表面 `Revert Ratio` 立即作废**！定性为“午间复位诱多 + 临场最后 3h 满水二次派发出货”，强制触发 [01-de-vigging-and-oo-epc](01-de-vigging-and-oo-epc.md) 的**【掩护出货算子】**！
 
 ### 1.2 盘赔微观指纹：开球前五大博弈窗口
 

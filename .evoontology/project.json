@@ -1,17 +1,14 @@
 {
-  "schema_version": 1,
-  "mode": "rolling_trajectory",
-  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/.evo/current.db",
-  "workload_source": {
-    "type": "project_workload"
-  },
-  "evaluation": {
-    "type": "llm_judge",
-    "validation_reserve_ratio": 0.3,
-    "zero_regression_required": true
-  },
   "boundary": {
     "strategy": "rolling_trajectory"
   },
-  "description": "Football match odds deduction perception layer (eyes & camera), rebuilt from the final seven SQLite tables. The stable data_source is a read-only hardlink to the active match DB, never a fixed match path."
+  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-05/3075278.db",
+  "evaluation": {
+    "type": "llm_judge"
+  },
+  "mode": "rolling_trajectory",
+  "schema_version": 1,
+  "workload_source": {
+    "type": "project_workload"
+  }
 }

@@ -9,8 +9,8 @@ RETURN_TO: 执行步骤 8.5
 1. **单向治理流转（Two Governance States in Canonical Wiki）**：
    - **`retired`（治理状态：假设被证伪淘汰）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
    - **`adopted`（治理状态：经验内化转正）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/01..11.md` 对应战法并记录至 `wiki/log.md`，严禁写入具体队名或历史场次编号（恪守 `AGENTS.md` H2）。
-2. **图谱同步（Graphify Graph Sync，唯一操作宿主）**：
-   每当 `AGENTS.md`、`skills/*/SKILL.md`、`skills/*/references/*.md`、`skills/deep-analysis/wiki/*.md` 或核心 `.json`（`config/datasources.json`、`.evoontology/versions/`）发生修改时，在改动收尾或赛后复盘结束（准备提交 Git 前）执行 `/graphify . --update` 增量重抽变更文件的深度语义，并同步更新本地 `graphify-out/graph.json`、`graph.html`、`GRAPH_REPORT.md` 与 `manifest.json`（按官方 Step 9 仅清理 `.graphify_*` 临时中间文件，严禁删除本地 `graph.html` 与 `GRAPH_REPORT.md`），使图谱节点 100% 镜像唯一真家。
+2. **图谱同步（Graphify Graph Sync，唯一操作宿主，AST + 文档语义双通道）**：
+   每当 `AGENTS.md`、`skills/*/SKILL.md`、`skills/*/references/*.md`、`skills/deep-analysis/wiki/*.md` 或核心 `.json`（`config/datasources.json`、`.evoontology/versions/`）发生修改时，在改动收尾或赛后复盘结束（准备提交 Git 前）严格按本机官方 `graphify-local-maintenance` 技能执行双通道增量同步（严禁仅跑 `--code-only` 漏掉 `.md` 语义节点）：先将变更 `.md` 的语义节点与关系同步至 `.graphify_semantic.json` 与 `.graphify_cached.json`，再运行 `_rebuild.py` 重建 `graphify-out/graph.json`、`graph.html`、`GRAPH_REPORT.md` 与 `manifest.json`，最后运行 `doctor` 确认健康度检查 `Exit Code 0`（按官方 Step 9 仅清理临时中间文件，严禁删除本地 `graph.html` 与 `GRAPH_REPORT.md`），使图谱节点 100% 镜像唯一真家。
 3. **注入官方诚实证据链标准（Honesty Rules）**：
    所有复盘报告与经验总结中引述的学术论文原句、定理或战法，**强制要求带入真实确凿的 `source_location` 与 `[^source_id]` 物理页码锚点**（包含具体 OKF 概念/战法文件名与行号/页码，如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`source_location: "skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85"` 或 `source_location: "skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
 
@@ -63,44 +63,34 @@ RETURN_TO: 执行步骤 8.5
   - 报告完成但投递失败/不明：查调度器投递记录，有成功回执则补标，没有则恢复报告投递，不重跑统计；
   - 补完同步销掉原日待办，累计按旧贡献替换新贡献；延期不因超过三天变为取消。
 
-## EvoOntology 环境绑定、重绑与探针（唯一 owner）
+## EvoOntology 环境绑定、Task 级真实路径快照与探针（唯一 owner）
 
 > 本节是 EvoOntology 环境的唯一 owner。`match-scraper` 只交付 `.db`；`deep-analysis` 只读使用并停线；不再由主会话或 `deep-analysis` 持有环境细节。
 
-### 1. 唯一入口
-- `data/.evo/current.db` 必须是指向当前场次 `data/{销售日}/{matchId}.db` 的 NTFS **硬链接**；不是副本，不是第二个库。
-- 每次最终 `.db` 落盘后重建入口；`cp` 会替换 inode，禁止用复制替代。
-- 只读查询打开入口指向的当前 `.db`，不得在入口路径写业务数据。
+### 1. 官方原生真实路径直连（彻底废除可变硬链接别名）
+- 严格遵循 `ruc-datalab/EvoOntology` 官方 `evoontology/workflow.py`（`start_task` 快照锁定 `task["data_source"]` + `execute_query` 按 `task["data_source"]` 以 `?mode=ro` 纯只读 URI 打开）与 `workload-experience.md` 原生设计：**数据源直接绑定每场比赛真实的物理存证路径 `D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db`**。
+- **严禁创建或使用 `data/.evo/current.db` 等可变硬链接/软链接别名**：共享可变硬链接不仅会因同 inode 写入污染历史 `.db` 原件，还会绕过官方 `source_key(question["data_source"]) == source_key(project["data_source"])` 防串门校验，导致多场次切换或并发时“场次看串门”。
+- 只读查询由 `execute_ontology_query(task_id, query, event_id)` 直接打开该 `task_id` 内部快照锁定的真实 `data/{销售日}/{matchId}.db`（SQLite `?mode=ro` 只读模式），绝不修改底层数据库。
 
-### 2. 赛前触发（阶段 1→2）
-- 本场 `.db` 过 `GATE_FINAL` 后，阶段 1 验收后由 `post-review`（M1 唯一 owner）按本节执行，重建硬链接并跑只读探针；探针未通过，阶段 2 不得开始。
-- 分析师在 Task 开始前只做一致性检查：`project.json` 的 `data_source` 与当前 `data/.evo/current.db` 绝对路径相同；不同则停线交本节，不在旧路径推演。
+### 2. 赛前触发（阶段 1→2）与多场次批量无串门并发调度
+- 本场 `.db` 过 `GATE_FINAL` 后，阶段 1 验收后由 `post-review`（M1 唯一 owner）按本节执行官方 MCP 直连绑定、预建该场专属 `task_id` 并跑首条只读身份探针；探针未通过，阶段 2 不得开始。
+- **支持日常十几场/几十场批量零串门推演**：因为 `start_ontology_task` 在创建瞬间已将该场真实的 `D:/.../data/{销售日}/{matchId}.db` 绝对路径快照焊死在 `.evoontology/tasks/{task_id}.json` 的 `data_source` 字段中，后续对该 `task_id` 的所有 `resolve_ontology_task`、`execute_ontology_query` 与 `finish_ontology_task` 均 100% 独立读取该 `task_id` 自身的 `data_source`（完全不依赖全局 `project.json`）。因此主会话可按批（每批最多 3 场）依次为每场预建并验身各自的 `task_id`，再将各场专属 `evo_task_id` 分发给并行子代理同时推演，**物理级根除多场次看串门**！
 
-### 3. 重绑步骤
-1. 确认 `.db` 已过 `GATE_FINAL`，七表与 0 视图无异常。
-2. 删除旧入口与残留的共享内存文件，再重建硬链接（Windows NTFS）。`-wal` / `-shm` 不清，SQLite 会拿上一场的共享内存去配新主文件：
-   ```bash
-   mkdir -p data/.evo
-   rm -f data/.evo/current.db data/.evo/current.db-wal data/.evo/current.db-shm
-   cmd.exe /c "mklink /H data\\.evo\\current.db data\\{销售日}\\{matchId}.db"
-   ```
-3. 校验入口的真实指向：`fsutil hardlink list data\\.evo\\current.db` 必须列出目标 `.db`，两者 inode 相同。不是副本，不是第二个库。
-4. 用官方 `configure_ontology_project(replace=true)` 把 `data_source` 写成当前入口 `data/.evo/current.db` 的绝对路径。
-5. 以现有问题重建 workload；运行 `validate_semantics`（针对 `.evoontology/active.json` 当前激活版本，验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过，数量以 `validate_semantics` 返回为准，`error_count: 0, warning_count: 0`）。
-6. 跑身份断言，确认读到的就是本场：
-   ```sql
-   SELECT 比赛ID, 主队, 客队
-   FROM 球队基本情况
-   WHERE 数据类型 = '比赛信息'
-   LIMIT 1;
-   ```
-   `比赛ID` / `主队` / `客队` 必须与 `work_order` 的 `matchId` / `homeTeam` / `awayTeam` 逐字一致。任一不一致即停线，不得进入阶段 2。
-7. 身份断言通过后，再跑机构可见性探针（平博欧指 `177` / 亚盘 `47` 与皇冠 `545` / 亚盘 `3` 可见且 `truncated: false`）。它只证明库里有数据，不证明是本场，不能替代第 6 步。
-8. 只有 `validate_semantics`、身份断言、机构可见性三项全部通过，才允许分析师进入 EvoOntology Task 链。
-9. **M1 凭证**：三项通过后，主会话在派单消息中写明本场 `比赛ID` / 主队 / 客队 的实测三值，即 M1 凭证。分析师凭此过接单门第 1 问；没有凭证，视为未验场。
+### 3. 官方 MCP 原生绑定与预建验身步骤（零终端命令）
+1. 确认目标 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`，七表与 0 视图无异常。
+2. **清理异常挂起任务（`workspace-integrity`）**：调用 `ontology_workflow_status(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` 检查 `running_tasks`；若存在非本批正在运行的遗留挂起任务，调用 `finish_ontology_task(task_id=..., status="interrupted")` 优雅归档。
+3. **验证当前激活本体（每批次一次）**：运行 `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`（针对 `.evoontology/active.json` 当前激活版本，验证全部核心 Terms、Mappings、Relations 与 Block Constraints 通过，`passed: true, error_count: 0, warning_count: 0`）。
+4. **绑定本场真实 `.db` 路径并同步 Workload**：
+   - 调用 `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
+   - 紧接着调用 `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"id": "q_match_read_active", "question": "读取当前场次七表全量赛前数据与变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，使 `q_match_read_active` 的 `data_source` 与本场真实 `.db` 路径严格对齐。
+5. **启动本场专属 `task_id` 并执行首条 SQL 身份断言探针（`ev_m1_probe`，与子代理命名空间物理隔离）**：
+   - 调用 `start_ontology_task(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", question_id="q_match_read_active", batch_id="{销售日}_{matchId}")` 取得本场专属 `task_id`（此时 `tasks/{task_id}.json` 已永久焊死本场真实 `.db` 路径）；
+   - 调用 `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因 FROM 球队基本情况 ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 3 END, 队伍 ASC, 号码 ASC;")`（注：主会话预建探针统一使用独立事件 ID `ev_m1_probe`，将 `ev_sql_01_fundamentals` 至 `ev_sql_09_ou_late_rebound` 共 9 条标准零截断查询完整留给阶段 2 `deep-analysis` 子代理，物理根除主从 `event_id` 冲突）；
+   - 核验返回的 `比赛信息` 行：`比赛ID` / `主队` / `客队` 必须与 `work_order` 的 `matchId` / `homeTeam` / `awayTeam` 逐字一致，且 `truncated: false`。任一不一致即调用 `finish_ontology_task(status="failed")` 并停线，不得进入阶段 2。
+6. **签发 M1 凭证（含预建 `evo_task_id`）**：身份探针通过后，主会话在 `work_order` 中写明本场已绑定的 **`evo_task_id`**、真实 `data_source` 路径以及实测 `比赛ID` / `主队` / `客队` 三值（即 M1 凭证）。分析师接单后直接复用该 `evo_task_id`（无需再调 `start_ontology_task`，或通过 `ontology_workflow_status` 核对该 `task_id` 的 `data_source` 为本场真实 `.db`），继续执行 `browse_semantics`、`resolve_ontology_task` 与其余维度的 `execute_ontology_query`，最后闭合 `finish_ontology_task`。
 
 ### 4. 七表或字段变更
-- 七表名与列名不变：重写当前 `.db` 后重建硬链接即可；Evo 下一次只读查询以实际返回为准，若仍读到旧场次，立即重绑并复测。
+- 七表名与列名不变：临盘复核重写当前 `data/{销售日}/{matchId}.db` 后，按第 3 节新建复核 `task_id` 即可直读最新数据。
 - 若 `ALTER`/`DROP`/`RENAME` 七表或列名：同步更新 Mapping 与 Evidence，再跑 `validate_semantics` 和真实探针；`validate_semantics` 只校验本体结构，不校验底层列是否存在。
 
 ### 5. 运行态提交边界

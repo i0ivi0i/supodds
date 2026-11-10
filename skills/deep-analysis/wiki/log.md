@@ -1,5 +1,12 @@
 # OKF Log
 
+## 2026-11-10
+
+- **Deterministic Boundary, Batch OO-EPC De-Vigging, and OKF v0.2 Progressive Disclosure Alignment (`U1–U4`)**:
+  - **OKF v0.2 Bundle Hygiene & Progressive Disclosure（`wiki/OKF-SPEC-v0.2.md`）**：将 `OKF-SPEC-v0.2.md` 从 `skills/deep-analysis/references/` 归位至 `skills/deep-analysis/wiki/OKF-SPEC-v0.2.md`，消除 `skill-validator` 孤儿文件告警并将 `references/` 体积压缩 9,364 tokens；严格落地 OKF v0.2 §8 渐进式披露（Progressive Disclosure）：推演时先扫描 `wiki/index.md` §三 路由表，每场**最多只准按需点开当场命中的 2~3 篇 `wiki/` 战法或概念卡**，严禁盲目全量读取未命中的知识库卡片；
+  - **四时点全周期确定性切片（`ev_sql_08_late_movement_rebound`）与 M1 探针命名空间隔离（`ev_m1_probe`）**：升级 `.evoontology/versions/ontology_v4/evidence.json` 中的 `ev_sql_08_late_movement_rebound`，对亚盘全部 7 家机构（`1, 3, 8, 12, 42, 47, 48`）一次性确定性输出初盘 $t_0$、极值高水 $t_{\text{ext1}}$、晚间低水拐点 $t_{\text{ext2}}$、临盘定格 $t_{\text{latest}}$ 及末段水位导数 $\Delta w_{\text{late}} = w_{\text{latest}} - w_{\text{ext2}}$，并清理 `ontology_v4` 中残留的 16 处 `data/.evo/current.db` 字符串；主会话 M1 探针改用独立 `event_id="ev_m1_probe"`，杜绝与子代理 `ev_sql_01..08` 冲突；
+  - **`sports-math` 单次批量去水算子（`devig_oo_epc_batch`）**：在 `sports-math` MCP 服务中新增 `devig_oo_epc_batch(items)`，单次调用即可完成全部 21 家欧指初盘与最新盘（42 组）Goto (2026) OO-EPC 去水概率、抽水率、初终盘概率位移 $\Delta P_{\text{devig}}$ 及对标平博（`177`）剪刀差计算。
+
 ## 2026-11-09
 
 - **100% SSOT Cohesion & Zero-Coupling Unification Across Ontology Retina, Host Skills, and Documentation (`Pure Markdown Architecture`)**:
@@ -32,7 +39,7 @@
 - **OKF v0.2 Full Paper Consolidation & `wiki/raw/` Retirement (`U1–U6`)**:
   - **100% 消化融合 19 篇顶刊学术原典（536/536 页精校审计封存）**：将原 `wiki/raw/papers/` 下全部 19 篇学术论文的核心数学公式、实证表、带物理页码的英文原句锚点与适用边界全量内化至 `concepts/01..05.md` 与 `playbooks/01..11.md`，新建 [concepts/05-forecast-evaluation-and-bias-audit](concepts/05-forecast-evaluation-and-bias-audit.md) 承载 Aiyer (2023) 结果偏见防火墙、Dimitriadis (2021) CORP 保序回归三项分解、Wheatcroft (2019) 严格评分规则、Giacomini & White (2006) 有限滚动窗口 CPA 检验、Choe & Ramdas (2023) 随时有效 e-process 序贯比较、Hewamalage (2023) 预测评估反模式、Wilkens (2026) 奥卡姆剃刀滚动验证、Andrikogiannopoulou (2011) 热手/赌徒谬误及 19 篇论文全景矩阵；
   - **永久学术 URI 与 `[^source_id]` 逐句归因升级（OKF v0.2 §4.2, §5.1）**：将全部 16 张概念与战法卡的 `sources[].resource` 统一升级为官方永久学术 URI（arXiv / DOI / NBER / MPRA / SSRN），并在正文与末尾补齐 `[^source_id]` 物理页码原句脚注；将 EV 期望值公式内化为 `concepts/01` 标准 LaTeX 公式块；
-  - **536/536 页原典精校审计档案永久封存**：原 19 篇 PDF（共 536 页：Andrikogiannopoulou 28p、Choe 35p、Constantinou 19p、Dimitriadis 6p、Egidi 14p、Feng 23p、Giacomini 35p、Goto 7p、Hegarty 22p、Hewamalage 38p、Kaunitz 17p、Levitt 46p、Macri 25p、Mandadapu 5p、Wheatcroft 16p、Wilkens 20p、Winkelmann 26p、Aiyer 32p、Bundesliga 122p）经 PyMuPDF 逐页校验无缺页、无截断后已完成使命；按官方 Google OKF v0.2 无 `raw/` 规范正式退役删除 `skills/deep-analysis/wiki/raw/`，并将 `SPEC.md` 归档至 `skills/deep-analysis/references/OKF-SPEC-v0.2.md`。
+  - **536/536 页原典精校审计档案永久封存**：原 19 篇 PDF（共 536 页：Andrikogiannopoulou 28p、Choe 35p、Constantinou 19p、Dimitriadis 6p、Egidi 14p、Feng 23p、Giacomini 35p、Goto 7p、Hegarty 22p、Hewamalage 38p、Kaunitz 17p、Levitt 46p、Macri 25p、Mandadapu 5p、Wheatcroft 16p、Wilkens 20p、Winkelmann 26p、Aiyer 32p、Bundesliga 122p）经 PyMuPDF 逐页校验无缺页、无截断后已完成使命；按官方 Google OKF v0.2 无 `raw/` 规范正式退役删除 `skills/deep-analysis/wiki/raw/`，并将 `SPEC.md` 归档至 `skills/deep-analysis/wiki/OKF-SPEC-v0.2.md`。
 - **Captain SOP & QRH Flight Manual SSOT Cohesion (`U1–U4`)**:
   - 将四大做市流派全谱系分工（尖锐标杆/商业散户零售/欧陆体系防守哨兵/交易所与共识池 + 中国体彩 `1129` 物理隔离铁律）与三大跨流派合谋判别算子（`【掩护出货算子】` 含 `Underdog Upset Hedge` 深盘爆冷对冲、`【共振设防算子】`、`【内幕警报算子】`）统一收口至唯一真家 `concepts/01-de-vigging-and-oo-epc.md` §三，并增补结构化 `not:` 排除边界；
   - 将 `wiki/index.md` 升级为剥洋葱树状航空飞行手册（QRH — Quick Reference Handbook），在 §三 新增第 9 行跨流派合谋算子快速路由（`rows: 9`）；
