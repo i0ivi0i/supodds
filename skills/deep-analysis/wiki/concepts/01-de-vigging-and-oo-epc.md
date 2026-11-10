@@ -12,11 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
@@ -25,7 +27,7 @@ sources:
   \ (arXiv:2604.17194, pp. 1–13, Table 1–7, Figure 1–2)"
     author: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
-    usage_count: 268
+    usage_count: 274
   - id: dimitriadis_2021_corp
     resource: https://doi.org/10.1073/pnas.2016191118
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic\
@@ -59,7 +61,7 @@ sources:
     year: 2024
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 心算或比例归一替代 devig_oo_epc
     why: 比例归一（Multiplicative Conversion）假定庄家在所有赛果上均匀抽水（等价于假设幂律参数 beta=1.0），忽视了庄家在长尾高赔端承担的巨大赔付方差（Favorite-Longshot Bias），且大模型心算极易引入主观迎合偏差。

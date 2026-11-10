@@ -30,7 +30,7 @@ metadata: { "emoji": "📋" }
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
 - [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：定位 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`），按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验赛前轨迹闭环（版本与终态及 `final_answer.verdict == decision` 守恒、语义接地无截断守恒、动态硬约束守恒、9 条标准查询七表零截断全覆盖守恒 `len(events) >= 9` 且实时 `result.truncated == false`），并核验 Graphify 三触点调用；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
-- [ ] **待验证表物理变更与 21 天日落**：触发活跃假设时物理更新 `skills/deep-analysis/wiki/index.md` 打卡数字（`n/5`），满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
+- [ ] **待验证表同源归并（Fold-Before-Mint）、物理变更与 21 天日落**：复盘新经验严格按 Google 官方 OKF `Route -> Enrich -> Fold -> Four-Gate Mint` 路由——已被稳定卡收录或属 `not:` 微调的走快轨 Enrich（加 `process:blind-test`）；与现有待验证母条目共享底层精算机理（不区分主客方向）的强制 Fold 合流累加支持票（严禁拆成近义碎片）；满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
 
 ## 2. M2 赛后复盘九步执行总览（Step 1–9 Router）
 
@@ -53,7 +53,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 4～4.6：庄家操盘大起底、残差归因、反事实与待验证回检（归属 `references/01` §3）
 
-- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包（三端有向残差 $\mathbf{e}_i = \mathbf{y}_i - \mathbf{p}_i$、Mincer-Zarnowitz 正交三问与 `Noise / Gap-1 / Gap-2 / Gap-3` 归因打卡；单场 `Noise` 零改规，同类 `Gap` 累计 $\ge 3$ 次才入池）**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检（OKF `draft -> stable | deprecated` 5 场检验 + `stale_after` 21 天日落 + 物理更新 `skills/deep-analysis/wiki/index.md` 打卡数与 `wiki/log.md`）**。
+- **执行要点**：按 `references/01-论文与庄家复盘.md §3` 依次完成 **4a 命中偷师**、**4b 失误抓包（三端有向残差 $\mathbf{e}_i = \mathbf{y}_i - \mathbf{p}_i$、Mincer-Zarnowitz 正交三问与 `Noise / Gap-1 / Gap-2 / Gap-3` 归因打卡；单场 `Noise` 零改规，同类 `Gap` 累计 $\ge 3$ 次才入池）**、**4c 五维质询（Levitt / Winkelmann / Constantinou / 净赔付乘积 / 技统复核）**、**4d 战法库提炼（按官方 OKF `Route -> Enrich -> Fold -> Four-Gate Mint` 优先归并扩充，严防近义经验分流停滞）**，随后严格按顺序执行 **4.5 反事实分析** 与 **4.6 待验证表样本外回检与同源合流（OKF `draft -> stable | deprecated` 5 场检验 + `stale_after` 21 天日落 + 物理更新 `skills/deep-analysis/wiki/index.md` 母条目打卡数与 `wiki/log.md`）**。
 
 ### 步骤 5～8：差量统计、策略复盘、7 列表报告与记忆落盘（归属 `references/02` & `04`）
 

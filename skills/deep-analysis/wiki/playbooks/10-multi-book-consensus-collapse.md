@@ -10,11 +10,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2103.11231
@@ -33,7 +35,7 @@ sources:
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891, pp. 4–11, Table 1–7)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 外围主流亚盘（平博47/皇冠3/Bet365 8）终盘实质性退守 0.0 平手盘拒不恢复 -0.25 门槛，且平博（177）去水胜率跌破 <39.5%（欧指 >2.50）
     why: 唯有当主流亚盘终盘放弃 -0.25 让球门槛退守 0.0 平手且去水胜率跌破 39.5%（或实盘贴水超出动态公允值 w_fair(-0.25) + 0.08）时，才属于真实基本面弃守；若早中盘借重度伤停退 0.0 洗盘、但临盘 6h 内 >=5/7 家主流亚盘集体重新升回 -0.25 恢复门槛且平博去水 >=40.0% 稳居第一、w_actual <= w_fair(-0.25)，则属于借伤洗盘后恢复设防（高水阻上），严禁误判为真弃守！

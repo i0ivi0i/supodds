@@ -6,9 +6,12 @@ RETURN_TO: 执行步骤 8.5
 ### 步骤 8.5：官方知识库与图谱同步（Wiki SSOT & Graphify Graph Sync）
 
 在完成记忆入账后，将复盘经验单向沉淀至全仓唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 下维护任何平行错题本或第二套 Wiki：
-1. **单向治理流转（Two Governance States in Canonical Wiki）**：
-   - **`retired`（治理状态：假设被证伪淘汰）**：针对步骤 4.6 判定为【已淘汰（证伪废弃）】或 21 天未触发的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
-   - **`adopted`（治理状态：经验内化转正）**：针对满 5 场前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点沉淀入 `skills/deep-analysis/wiki/playbooks/01..11.md` 对应战法并记录至 `wiki/log.md`，严禁写入具体队名或历史场次编号（恪守 `AGENTS.md` H2）。
+1. **单向治理流转与 OKF v0.2 动态信任/活度刷新（Governance States & Provenance/Trust Refresh in Canonical Wiki）**：
+   - **`retired / deprecated`（治理状态：假设被证伪淘汰或到期日落）**：针对步骤 4.6 判定为【已淘汰（证伪废弃，`status: deprecated`）】或 `now >= stale_after`（ISO-8601 UTC 完整时间戳，21 天未触发）的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
+   - **`adopted / stable`（治理状态：快慢双轨内化转正与元数据刷新）**：
+     - **慢轨转正（`Gap-1/2`）**：满 5 场样本外前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点并入 `skills/deep-analysis/wiki/playbooks/01..11.md`；
+     - **快轨修复（`Gap-3`）**：针对现有 `stable` 卡片的死尺子或 `not:` 排除边界漏洞，直接修正卡片并经零剧透子代理盲测（`process:blind-test`）零回归验收；
+     - **OKF v0.2 Frontmatter 強制刷新（`SPEC.md` §5.1–§5.3, §7）**：凡在复盘中被修改或实战触发的 `concepts/*.md` 与 `playbooks/*.md`，必须同步刷新 `generated.at` 与 `usage_window.to` 为最新 ISO-8601 UTC 时间戳，累加 `sources[].usage_count` 实战调用活度，并在 `verified` 列表中记录 `process:blind-test` 与 `human:i0ivi0i` 双重验真时间戳，同时追加 `wiki/log.md`（严禁写入具体队名或历史场次编号，恪守 `AGENTS.md` H2）。
 2. **图谱同步（Graphify Graph Sync，唯一操作宿主，AST + 文档语义双通道）**：
    每当 `AGENTS.md`、`skills/*/SKILL.md`、`skills/*/references/*.md`、`skills/deep-analysis/wiki/*.md` 或核心 `.json`（`config/datasources.json`、`.evoontology/versions/`）发生修改时，在改动收尾或赛后复盘结束（准备提交 Git 前）严格按本机官方 `graphify-local-maintenance` 技能执行双通道增量同步（严禁仅跑 `--code-only` 漏掉 `.md` 语义节点）：先将变更 `.md` 的语义节点与关系同步至 `.graphify_semantic.json` 与 `.graphify_cached.json`，再运行 `_rebuild.py` 重建 `graphify-out/graph.json`、`graph.html`、`GRAPH_REPORT.md` 与 `manifest.json`，最后运行 `doctor` 确认健康度检查 `Exit Code 0`（按官方 Step 9 仅清理临时中间文件，严禁删除本地 `graph.html` 与 `GRAPH_REPORT.md`），使图谱节点 100% 镜像唯一真家。
 3. **注入官方诚实证据链标准（Honesty Rules）**：

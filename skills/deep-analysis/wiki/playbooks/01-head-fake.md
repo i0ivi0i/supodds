@@ -12,11 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: winkelmann_2026_anomaly
     resource: https://arxiv.org/abs/2605.30209
@@ -29,7 +31,7 @@ sources:
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency Odds Information Content and Match Prediction (arXiv:2502.04321, pp. 4–16, Table 1–4)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 临盘高水定格未回踩（Revert Ratio < 30% 且 t_latest >= 1.02）或中盘复位后临场二次反抽升水（t_latest > t_0）
     why: 平博（177/47）与主流亚盘全周期净升水（P(t_latest) > P(t_0)），或中盘虽复位回盘但在临盘最后 3h（W4/W5）商业庄（皇冠 3 / 易胜博 12）反向连续抬升上盘水位至 >=0.98 满水、必发（2）热门胜赔显著拉升，属于“中盘复位诱买、临场满水二次派发（Bull Trap）”或持久弃守，绝非假摔收网。

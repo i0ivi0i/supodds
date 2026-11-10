@@ -12,11 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2103.11231
@@ -35,7 +37,7 @@ sources:
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in Modelling Football Scores (arXiv:1802.08848, pp. 3–9, Table 1–3)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 让球方 OO-EPC 去水胜率稳居全场第一（>=40.5%）、亚盘稳守或由平手升入 -0.25 且实盘贴水符合式 (1a) 公允值（|w_actual - w_fair(-0.25)| <= 0.05），受让方未获 >=0.25 断崖暴砸
     why: 当 pi_fav 约为 41.5% 时，w_fair(-0.25) = (pi_dog + 0.5*pi_D)/pi_fav 本来就等于 1.05~1.08；此时 -0.25 @ 1.00~1.04 属于欧亚零背离公允贴水而非满水弃守，哪怕受让方去水率（约 30%）略高于平局（约 28%），也绝不构成受让夺权（体制 B 要求 pi_fav 跌破 <=39.5% 且受让独赢获 >=0.25 实质暴砸）。

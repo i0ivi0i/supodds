@@ -12,11 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2103.11231
@@ -29,7 +31,7 @@ sources:
     title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194, pp. 1–7, Table 1–4)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 在让球方去水胜率约 40%~42.5% 的平半盘（-0.25）中将 1.00~1.06 的公允高水（或由 0.0 升入 -0.25 挂满水）误判为欧亚背离出货
     why: 代入式 (1a) w_fair(-0.25) = (p_A + 0.5*p_D)/p_H 可知，当 p_H 约为 41.5%、p_D 约为 28% 时，理论公允贴水本来就是 1.05~1.08；实盘 1.00~1.05 的真实残差 Delta_AH-1X2 <= 0，属于完全公允自洽或由平手升平半的高水阻上护主。

@@ -12,11 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-10T06:00:00Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-10T06:00:00Z"
+    method: actuarial-audit
+  - by: process:blind-test
+    at: "2026-11-10T06:00:00Z"
 sources:
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1705.00791
@@ -29,7 +31,7 @@ sources:
     title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2103.11231, pp. 4–18, Table 1–15)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  to: "2026-11-10T06:00:00Z"
 not:
   - term: 临盘大小球平博（47）与主流主盘同步升档至 2.75/3.0 且大球贴水压入 <=0.88 中低水（注意：严禁把多盘口表或《大小球变盘》中大球 >=1.02~1.05 超高满水、小球 <=0.83 低水的 3.0 球记录当成真升档打开进球空间！）
     why: 唯有平博（47）主盘真实升档且大球 <=0.88 低水才代表打开进球上限；若平博（47）/188Bet（42）/易胜博（12）主盘从 3.0 退守 2.75，而皇冠（3）/Bet365（8）在《大小球变盘》临盘虽切回 3.0 球但大球高挂 >=1.04 超高满水、小球压死在 <=0.83 低水，这在精算定价上属于“四分之一球换档挂满水拒赔3球以上、实质压死小球（等效仍为 2.75 且封死大胜穿盘空间）”！
