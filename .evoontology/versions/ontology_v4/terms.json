@@ -282,7 +282,7 @@
   },
   {
     "id": "term_sporttery_divergence",
-    "definition": "对比中国体彩（欧指机构编号=1129，返还率约 88%）与平博（欧指机构编号=177，返还率约 97.5%）在《欧指》与《欧指变盘》中的初即赔率差值及变动方向，显影两类机构之间的跨体系数值分歧（业务定性唯一归口 skills/deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md 与 playbooks/09-crushing-vig-suppression.md）。",
+    "definition": "对比中国体彩（欧指机构编号=1129，返还率约 88%）与平博（欧指机构编号=177，返还率约 97.5%）在《欧指》与《欧指变盘》中的初即赔率差值及变动方向，显影两类机构之间的跨体系数值差。",
     "evidence": [
       "ev_sql_02_1x2_summary",
       "ev_sql_05_1x2_moves",
@@ -290,7 +290,7 @@
     ],
     "aliases": [
       "体彩平博剪刀差",
-      "体彩顺水诱买感知机位",
+      "体彩与平博赔率差",
       "竞彩1129与平博177对质"
     ],
     "type": "metric",
@@ -298,7 +298,7 @@
     "scope": "欧指与欧指变盘中体彩(1129)对平博(177)的赔率剪刀差与返还率断层感知"
   },
   {
-    "definition": "监控特许与零售机构（中国体彩 1129、香港马会 欧指432/亚盘48）的赔率与水位变动流水，供推演层与尖锐做市商及多流派对质以识别零售池过热或主力防御。",
+    "definition": "读取特许与零售机构（中国体彩 1129、香港马会 欧指432/亚盘48）的赔率与水位变动流水，并与尖锐做市商（平博 177/47）及多机构序列并列提取。",
     "name": "Licensed_Operator_Tension_Sensor",
     "aliases": [
       "特许机构赔付变动感知机位",
@@ -318,7 +318,7 @@
     "definition": "联合读取《亚盘》主表（初盘主水、初盘盘口、初盘客水、最新主水、最新盘口、最新客水）与《亚盘变盘》赛前（状态!='滚'）关键帧正序流水，完整显影各做市商（澳彩1/皇冠3/365-8/易胜博12/188Bet-42/平博47/马会48）从初盘骨架（T0）经中盘变盘（T1）到临盘落点（T2）的跨档升降与水位涨跌轨迹。",
     "aliases": [
       "亚盘初终盘升降轨迹",
-      "初盘是爹变盘是戏感知机位",
+      "亚盘初盘至临盘轨迹",
       "亚盘跨档退盘与升盘轨迹"
     ],
     "evidence": [
@@ -334,7 +334,7 @@
   {
     "scope": "欧指去水胜率与亚盘主盘让球深度的跨市场转换校准",
     "id": "term_euro_ah_conversion",
-    "definition": "将《欧指》平博（177）与主流机构去水主/客胜公平赔率（隐含胜率）与《亚盘》实际让步档位（平手0、平/半0.25、半球0.5、半/一0.75、一球1.0等）同屏对齐，显影亚盘实盘、深开阻上或浅开诱上的物理偏差。",
+    "definition": "将《欧指》平博（177）与主流机构去水主/客胜隐含概率与《亚盘》实际让步档位（平手0、平/半0.25、半球0.5、半/一0.75、一球1.0等）及贴水同屏对齐，计算两市场间的客观数值差。",
     "aliases": [
       "欧亚精确转换对标机位",
       "欧指去水胜率折合亚盘档位",
@@ -353,7 +353,7 @@
       "大小球主表与变盘全链感知",
       "三盘交叉验真机位"
     ],
-    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向交叉比对，显影总进球空间与让球盘的协同或背离（业务定性唯一归口 skills/deep-analysis/wiki/concepts/08-dynamic-goal-processes-and-skellam-coupling.md 与 playbooks/06-ou-handicap-divergence.md）。",
+    "definition": "联合提取《大小球》主表与《大小球变盘》赛前（状态!='滚'）关键帧正序流水，并与《亚盘》升降档方向及水位序列并列对齐。",
     "id": "term_ou_ah_resonance",
     "evidence": [
       "ev_sql_03_ah_summary",
@@ -374,7 +374,7 @@
       "ev_sql_06_ah_moves",
       "ev_sql_07_ou_moves"
     ],
-    "definition": "同步汇集欧指平赔、亚盘盘口（如平半或半球生死盘）与大小球主盘门槛及水位的客观物理数值，供推演层输入计算平局生存空间与张力。",
+    "definition": "同步汇集欧指平赔、亚盘盘口与大小球主盘门槛及水位的客观物理数值。",
     "id": "term_draw_space_sensor",
     "scope": "欧指平赔、亚盘生死盘与大小球盘口对平局概率空间的联合感知",
     "aliases": [
@@ -385,14 +385,14 @@
     "name": "Draw_Space_Tension_Sensor"
   },
   {
-    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，做市商从初盘 P0 经历早中盘异动极值 P_ext1 与晚间回压拐点 P_ext2 至临盘 P_latest 的多段时序折返形态（必须同时提取末段 3h 位移 Δ_late = P_latest - P_ext2 以区分真假摔回防与 N 型临场满水二次派发；业务定性唯一归口 skills/deep-analysis/wiki/playbooks/01-head-fake.md 与 concepts/02-odds-timeseries-dynamics.md）。",
+    "definition": "在《亚盘变盘》赛前（状态!='滚'）完整时序中，做市商从初盘 P0 经历早中盘异动极值 P_ext1 与晚间拐点 P_ext2 至临盘 P_latest 的四时点时序形态与末段上盘水位差值 delta_w_late = P_latest - P_ext2。",
     "evidence": [
       "ev_sql_06_ah_moves",
       "ev_sql_08_late_movement_rebound"
     ],
     "id": "term_headfake_surge",
     "aliases": [
-      "亚盘脉冲假摔",
+      "亚盘四时点折返序列",
       "升盘高水折返退盘"
     ],
     "scope": "亚盘变盘单机构升盘挂高水后临盘退回原盘的时序形态",
@@ -404,7 +404,7 @@
     "name": "Euro_Asia_Divergence",
     "id": "term_euro_asia_div",
     "type": "concept",
-    "definition": "商业或特许欧指（立博82/威廉115/体彩1129/马会432等）单边下调胜平负赔率，而尖锐机构（平博 欧指177/亚盘47、必发2、皇冠亚盘3）在《欧指变盘》与《亚盘变盘》中逆势抬升赔率/临场推高上盘至满水或反向退盘降档的跨市场非均衡感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/03-price-over-handicap.md 与 concepts/01-de-vigging-and-oo-epc.md）。",
+    "definition": "对比商业或特许欧指（立博82/威廉115/体彩1129/马会432等）的胜平负赔率变动方向，与尖锐机构（平博 欧指177/亚盘47、必发2、皇冠亚盘3）在《欧指变盘》与《亚盘变盘》中的赔率、盘口及上盘水位变动方向。",
     "aliases": [
       "欧亚背离感知机位",
       "欧指降水亚盘拒升或退盘"
@@ -425,7 +425,7 @@
       "ev_sql_09_ou_late_rebound"
     ],
     "type": "concept",
-    "definition": "《亚盘》维持让步，但《大小球》与《大小球变盘》赛前（状态!='滚'）主盘门槛退盘或卡在小球贴高水，总进球市场与让球深度反向制约的物理感知机位（业务定性唯一归口 skills/deep-analysis/wiki/playbooks/06-ou-handicap-divergence.md）。",
+    "definition": "联合提取《亚盘》让球深度与《大小球》《大小球变盘》赛前（状态!='滚'）主盘门槛及大球/小球水位的同步变化序列。",
     "scope": "大小球变盘退盘或卡高水对亚盘让球深度的反向制约感知",
     "aliases": [
       "大小球卡口感知机位",
