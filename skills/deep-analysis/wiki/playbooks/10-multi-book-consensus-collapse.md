@@ -35,9 +35,9 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 外围亚盘实质性退盘至 0.0 平手高水且平博（177）欧指升破 >2.45
-    why: 欧指已彻底击穿平半盘 [2.03, 2.38] 理论折算上限且亚盘放弃让球门槛，属于真实基本面弃守而非去泡沫回归。
-    instead: 改判真实弃守，转向受让方不败（参见 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)）。
+  - term: 外围主流亚盘（平博47/皇冠3/Bet365 8）终盘实质性退守 0.0 平手盘拒不恢复 -0.25 门槛，且平博（177）去水胜率跌破 <39.5%（欧指 >2.50）
+    why: 唯有当主流亚盘终盘放弃 -0.25 让球门槛退守 0.0 平手且去水胜率跌破 39.5%（或实盘贴水超出动态公允值 w_fair(-0.25) + 0.08）时，才属于真实基本面弃守；若早中盘借重度伤停退 0.0 洗盘、但临盘 6h 内 >=5/7 家主流亚盘集体重新升回 -0.25 恢复门槛且平博去水 >=40.0% 稳居第一、w_actual <= w_fair(-0.25)，则属于借伤洗盘后恢复设防（高水阻上），严禁误判为真弃守！
+    instead: 仅在终盘主流退守 0.0 平手且去水跌破 <39.5% 时改判真实弃守；临盘恢复 -0.25 门槛且 w_actual <= w_fair(-0.25) 时坚持优势方独赢首选（参见 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)）。
   - term: 拿国内体彩（1129）被动杀水形成的剪刀差一票否决外围欧亚自洽正路
     why: 体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
     instead: 只要外围亚盘平半中水稳固且去水胜率居首，坚持优势方独赢首选（参见 [09-crushing-vig-suppression](09-crushing-vig-suppression.md) 与 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)）。
@@ -75,9 +75,9 @@ $$P_{S2}(h = -0.25) = \frac{(1 - P_{S1}) O_W + 0.5 P_{S1} O_W}{O_S + O_W - P_{S1
 
 根据 [02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md) 中 Macri (2025, Section 2–4, pp. 4–19) 的时间衰减动态定价准则[^macri_2025_dynamic]，当名气优势方在早中盘经历赔率上调时，必须联立**平博 OO-EPC 概率第一主权**、**32 家机构共识离散度 $\sigma_i$** 以及**Constantinou 亚盘档位边界 $\mathcal{I}_{\text{fair}}(h)$** 执行二元判别：
 
-$$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubbling Equilibrium（战法 10 正路保留）}, & \text{若 } h_{t_{\text{latest}}} = -0.25,\; w_S \in [0.88, 0.96],\; O_{\text{1X2}}^{\text{Pin}} \in [2.03, 2.38],\; \bar{p}_{\text{fav}} = \max_k \bar{p}_k \\ \text{Multi-Book Consensus Collapse（真弃守）}, & \text{若 } h_{t_{\text{latest}}} \to 0.0,\; O_{\text{1X2}}^{\text{Pin}} > 2.45,\; \text{且 } 22 \text{ 家机构 } \ge 80\% \text{ 同步上调破界} \end{cases} \tag{3}$$
+$$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubbling / Late Restoration（战法 10 正路保留）}, & \text{若主流 } h_{t_{\text{latest}}} = -0.25,\; w_{\text{actual}} \le w_{\text{fair}}(-0.25) + 0.05,\; \pi_{\text{fav}}^* \ge 40.0\% = \max_k \pi_k^* \\ \text{Multi-Book Consensus Collapse（真弃守）}, & \text{若主流 } h_{t_{\text{latest}}} = 0.0\text{（终盘未恢复 }-0.25\text{）},\; \pi_{\text{fav}}^* < 39.5\%\text{（}O_{\text{1X2}}^{\text{Pin}} > 2.50\text{）} \end{cases} \tag{3}$$
 
-唯有当式（3）下半支的三个条件同时触发时，才构成真正的多机构共识崩塌；否则任何停留在 `[2.03, 2.38]` 公允带内的欧指回升，均严禁定性为庄家弃守。
+唯有当式（3）下半支条件满足（主流亚盘终盘实质性退守 `0.0` 平手盘未恢复 `-0.25` 门槛且去水胜率跌破 $39.5\%$）时，才构成真正的多机构共识崩塌；反之，只要终盘主流亚盘（$\ge 5/7$ 家，含平博 `47` / 皇冠 `3` / Bet365 `8`）稳守或从 `0.0` **重新升回 `-0.25` 恢复让球门槛**、平博去水胜率 $\pi_{\text{fav}}^* \ge 40.0\%$ 稳居第一且实盘贴水满足 $w_{\text{actual}} \le w_{\text{fair}}(-0.25) + 0.05$（注：当 $\pi_{\text{fav}}^* \in [40.0\%, 41.0\%]$ 时 $w_{\text{fair}}(-0.25) = \frac{\pi_{\text{dog}}^* + 0.5\pi_D^*}{\pi_{\text{fav}}^*} \in [1.10, 1.16]$，对应含水公允欧指 `2.38 ~ 2.48`，此时实盘 `-0.25 @ 1.05~1.12` 属于零背离公允高水阻上），均属去泡沫或借重度伤停洗盘后的临盘恢复设防，严禁拿静态 `2.38` 当死尺子定性为庄家弃守！
 
 ---
 
@@ -146,9 +146,9 @@ $$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubblin
 
 ## 五、反证警戒线 (Falsifiers)
 
-- **击穿折算上限真弃守证伪**：唯有当外围亚盘实质性退盘（如从 `-0.25` 退至 `0.0` 平手高水），且平博欧指飙升突破 `> 2.45`（彻底击穿平半盘 `[2.03, 2.38]` 理论上限）时，去泡沫假设才告证伪，转为真实弃守。
-- **受让方概率主权夺权证伪**：若在平半盘下，受让方独赢在临盘获得平博与澳彩断崖式暴砸，导致受让方 OO-EPC 去水胜率反超平局甚至逼近让球方，则转入 [05-draw-compression-lock](05-draw-compression-lock.md) 的受让方爆冷分流态。
-- **亚盘满水悬空拒赔证伪**：若外围欧指虽停留在 `2.15 ~ 2.25`，但平博（`47`）与皇冠（`3`）亚盘将 `-0.25` 上盘贴水推高至 `1.04 ~ 1.08` 满水（受让 `+0.25` 压入 `0.80` 超低水），此时 $|ah\_euro\_gap| \ge 2.5\%$ 不再满足公允中水条件，应转入 [03-price-over-handicap](03-price-over-handicap.md) 防范平局或受让爆冷。
+- **击穿折算上限真弃守证伪**：唯有当外围主流亚盘（平博 `47` / 皇冠 `3` / Bet365 `8`）在终盘实质性退守 `0.0` 平手盘（未恢复 `-0.25` 门槛），且平博去水胜率跌破 $39.5\%$（欧指飙升突破 `> 2.50`）时，去泡沫假设才告证伪，转为真实弃守；**反之，若早中盘借大面积公开伤停退至 `0.0` 平手洗盘、但临盘 6h 内主流 $\ge 5/7$ 家亚盘集体从 `0.0` 重新升回 `-0.25` 恢复让球门槛且 $\pi_{\text{fav}}^* \ge 40.0\%$ 居首、$w_{\text{actual}} \le w_{\text{fair}}(-0.25)$，则属于借伤洗盘后临盘恢复设防（高水阻上），严禁误判为真弃守！**
+- **受让方概率主权夺权证伪**：若在平半盘下，受让方独赢在临盘获得平博与澳彩断崖式暴砸，导致受让方 OO-EPC 去水胜率反超平局甚至逼近让球方（$\pi_{\text{fav}}^* \le 39.5\%$），则转入 [05-draw-compression-lock](05-draw-compression-lock.md) 的受让方爆冷分流态。
+- **亚盘超额满水悬空拒赔证伪**：若外围欧指虽停留在 `2.05 ~ 2.20`（$\pi_{\text{fav}}^* \ge 44\%$，对应理论公允贴水 $w_{\text{fair}}(-0.25) \le 0.92$），但平博（`47`）与皇冠（`3`）亚盘将 `-0.25` 上盘贴水推高至 `1.04 ~ 1.08` 满水（真实残差 $\Delta_{\text{AH-1X2}} = w_{\text{actual}} - w_{\text{fair}}(-0.25) \ge +0.08$），此时不再满足公允贴水条件，应转入 [03-price-over-handicap](03-price-over-handicap.md) 防范平局或受让爆冷（**注：若 $\pi_{\text{fav}}^* \in [40.0\%, 42.5\%]$ 时理论公允贴水 $w_{\text{fair}}(-0.25)$ 本就高达 $1.02 \sim 1.16$，此时实盘 `1.03 ~ 1.12` 满足 $w_{\text{actual}} \le w_{\text{fair}}(-0.25)$ 属零背离公允阻上，严禁误套本条证伪！**）。
 
 ### 5.1 欧亚公允去泡沫正路 vs 多机构共振崩塌真弃守双轨对照复盘表
 

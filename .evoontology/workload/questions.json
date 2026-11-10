@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_match_read_active",
-      "question": "读取当前场次七表全量赛前数据与变盘时序",
+      "id": "q_20261102_2993853_r2",
+      "question": "Analyze match 2993853 (2026-11-02 周一002 萨索洛 vs 佛罗伦萨) across all 7 tables and 3 markets.",
       "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-05/3075278.db",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-02/2993853.db",
       "provenance": [
         {
           "origin": "user",
@@ -12,18 +12,10 @@
           "evidence_refs": []
         }
       ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-11-10T03:13:43.591704+00:00",
+      "topics": [],
+      "recorded_at": "2026-11-10T05:36:15.071031+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-10T03:13:43.591835+00:00"
+  "updated_at": "2026-11-10T05:36:15.071064+00:00"
 }
