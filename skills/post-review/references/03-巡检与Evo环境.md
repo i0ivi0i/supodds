@@ -111,13 +111,14 @@ RETURN_TO: 执行步骤 8.5
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
 当发现 `.evoontology/tasks/` 中存在遗留未闭合的 `running` 状态任务时，**绝对严禁直接删除任务文件**；必须严格遵循官方 `workspace-integrity.md` 规范，调用 `mcp__evoontology__finish_ontology_task(task_id=..., status="interrupted")` 将挂起任务置为中断状态进行优雅闭合，确保活动任务归零后再执行本体演进或环境切换。
 
-### 2. 进化门禁唤醒检测（Evolution Due Check）
+### 2. 进化门禁唤醒检测与全自动自进化闭环（Autonomous Evolution Loop per `evolve-ontology`）
 复盘流程末尾必须调用 `mcp__evoontology__evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：
-- 若返回 `evolution_due: false`：在复盘报告末尾记录当前累积进度（例如：`新轨迹: 7/30 场，未达进化门禁`）；
-- 若返回 `evolution_due: true`：立即在战报中置顶提示主人「🧬 **EvoOntology 累积已达进化门禁（新轨迹≥30场或周期≥7天），建议开启自进化复盘轮次！**」，并按照官方 `EvolutionSession` 状态机执行：
-  1. 冻结最近 30 场任务轨迹，按时间序切分为 **Evolution Pool（前 70%，用于诊断归因与设计候选 Candidate）** 与 **Validation Reserve（后 30%，保留用于成对盲测，严禁设计阶段窥探）**；
-  2. 候选版本参评时保持 `active.json` 不变，由独立 LLM Judge 进行匿名 A/B 盲测；
-  3. 严格执行官方采纳硬门禁：**$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**（零硬伤且胜出次数严格占优），通过后调用 `accept_evolution` 晋升发布并推进 Checkpoint；未通过则执行 `Reject` 保留原版本。
+- 若未同时满足双阈值（`new_trajectories < 30` 或 `days_since_checkpoint < 7`，遵循 `evolve-ontology` Preflight Gate 双阈值铁律防止欠采样空跑）：在复盘报告末尾记录当前累积进度（例如：`新轨迹: 7/30 场，距上次 Checkpoint: 2.1/7 天，未达进化门禁`）；
+- 若同时满足双阈值（`evolution_due: true` 且 `new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）：**无需停机等待人工指令，直接在复盘尾步加载 `evolve-ontology` 技能并全自动执行官方 `EvolutionSession` 状态机闭环**：
+  1. **恢复或启动进化轮次**：先调用 `evolution_run_status` 检查是否存在未完结 `run_N`（有则 `resume_evolution_run`，无则调用 `start_evolution_run(parent_version=<active_version>, profile="full", max_rounds=4)`）并调用 `confirm_trajectory_sources` 确认 `.evoontology/trajectories/` 轨迹源；
+  2. **70/30 冻结切分与轨迹诊断**：按时间序将新增轨迹切分为 **Evolution Pool（前 70%，用于诊断取数截断、字段极性或概念接地盲区并设计候选 `vN-c1`）** 与 **Validation Reserve（后 30%，保留用于成对实测，严禁设计阶段窥探）**；
+  3. **候选构建与结构校验**：调用 `begin_evolution_round(candidate_version="vN-c1", hypothesis=...)` -> `save_version(version="vN-c1", records=...)` -> `validate_semantics(version="vN-c1")`（必须满足 `valid: true, error_count: 0, warning_count: 0`，保持 `active.json` 不变）；
+  4. **独立保留池实测与门禁裁决**：在保留池上对比 `vN-c1` 与父版本并调用 `record_evolution_evaluation` 记录 `gate_input`；严格执行官方采纳硬门禁 **$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**——通过则自动调用 `accept_evolution(new_version="ontology_vN+1")`（原子发布新版本、自动切换 `.evoontology/active.json` 为 `ontology_vN+1`、推进 `state.json` Checkpoint）-> `annotate_ontology_version` -> `visualize_ontology(open_browser=false)`；未通过则调用 `record_evolution_round` 在同一 `run_N` 内迭代下一候选或保留原版本，并在复盘战报中直接汇报本次全自动进化结果。
 
 ### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
 1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 `deep-analysis/wiki/` 与 Graphify 图谱）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 单点沉淀至 `skills/deep-analysis/wiki/`（OKF v0.2）并同步 `graphify-out/graph.json`，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**

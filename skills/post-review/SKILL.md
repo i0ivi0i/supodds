@@ -60,10 +60,10 @@ metadata: { "emoji": "📋" }
 - **必读门禁**：进入步骤 5 前必须读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`（`loaded_ref: 02, 04`）。
 - **执行要点**：① 按 `02 §1` 计算当日命中率与 `references/04-累计战绩与复盘总表.md` 差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘；② 按 `02 §2` 生成复盘报告，**最顶部强制置顶唯一一张标准 7 列表格**（表头按 `skills/recommendation/SKILL.md §2`，第 2 列带完场比分，第 3 列【胜负平】与第 4 列【让球】同时标 `✅ 命中 / ❌ 未中 / 走水 / 赢半 / 输半`，严禁增设“表二”）；③ 按 `02 §3` 单写者规则更新 `data/{销售日}/journal.md`（替换同名 `## 赛后复盘`）与 `references/04-累计战绩与复盘总表.md`。
 
-### 步骤 8.5：Wiki OKF v0.2 沉淀与 EvoOntology 进化门禁（归属 `references/03`）
+### 步骤 8.5：Wiki OKF v0.2 沉淀与 EvoOntology 全自动自进化闭环（归属 `references/03`）
 
 - **必读门禁**：进入步骤 8.5 前必须读取 `references/03-巡检与Evo环境.md`（`loaded_ref: 03`）。
-- **执行要点**：按 `03` 将复盘经验单向沉淀至唯一真家 `skills/deep-analysis/wiki/`（OKF v0.2 `draft -> stable | deprecated`）并同步 `graphify-out/graph.json`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达 30 场进化门禁。
+- **执行要点**：按 `03` 将复盘经验单向沉淀至唯一真家 `skills/deep-analysis/wiki/`（OKF v0.2 `draft -> stable | deprecated`）并同步 `graphify-out/graph.json`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达双阈值进化门禁（`new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）——达标即按 `03 §2` 全自动驱动官方 `EvolutionSession` 状态机完成候选验证、晋升 `ontology_vN+1` 与自动切换 `.evoontology/active.json`。
 
 ### 步骤 9：交互与定时推送
 
