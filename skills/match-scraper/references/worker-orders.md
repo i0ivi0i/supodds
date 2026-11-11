@@ -6,7 +6,7 @@ task:
   goal: |
     【阶段一搬运工】承包场次：{matchIds}，销售日：{销售日}。
     【零探索铁律】不调用 read_file/Get-ChildItem 翻历史；不读任何 .md/.py/.git 规范；不运行 curl/openssl/powershell 探测；第 0 秒直接执行下面命令。
-    1) 抓取并导出 27 行 JSONL（26 请求；eu_42.html 是 188Bet 无欧指占位，skip_request=true）：
+    1) 抓取并导出 20 行 JSONL（20 请求；1x2d.js 排在第 20 位最后请求以确保最新欧指时点）：
        set -e
        JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
        py -3.13 skills/match-scraper/scripts/ingest_spider.py \
@@ -31,7 +31,7 @@ task:
        rm -rf data/.build
        成功后删除仓库外 JSONL；{matchId}.md 只是可选看板，不能替代 .db。
     【禁令】不写临时脚本（.py/.ps1/.js/.bat/.sh）、不建 tmp_*、不落 .txt、不做盘赔思考、不定胜负、不改代码、不写卷宗、不 git 探测、不调用 execute_code 做抓取/清洗/对账。
-    【回传】只回传 matchId、最终 .db 路径、26/27 计数、七表行数、GATE_FINAL 结果和失败项。
+    【回传】只回传 matchId、最终 .db 路径、20/20 计数、七表行数、GATE_FINAL 结果和失败项。
 ```
 ## 2. 验收纪律
 - Worker 回传不是完成凭证；主会话必须核对落盘文件、`GATE_FINAL`、七表行数，再写当日卷宗。

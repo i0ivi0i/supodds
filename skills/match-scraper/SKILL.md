@@ -1,6 +1,6 @@
 ---
 name: match-scraper
-description: "马斯克超级工厂工位 1（全权数据进货局）：基于 scrapling-official 的项目适配器，负责球探体育(titan007) 27 个分析端点、22 家做市商核销与七表 SQLite 落盘；出厂交付 data/{销售日}/{matchId}.db。在用户说「抓取赛程」「获取今日比赛」「进货」「拉取推演源数据」或阶段零、阶段一时使用。"
+description: "马斯克超级工厂工位 1（全权数据进货局）：基于 scrapling-official 的项目适配器，负责球探体育(titan007) 20 个分析端点、22 家做市商核销与七表 SQLite 落盘；出厂交付 data/{销售日}/{matchId}.db。在用户说「抓取赛程」「获取今日比赛」「进货」「拉取推演源数据」或阶段零、阶段一时使用。"
 license: Complete terms in LICENSE.txt
 metadata:
   homepage: "https://scrapling.readthedocs.io/en/latest/index.html"
@@ -22,7 +22,7 @@ metadata:
 | 1 | 接单与边界 | 用户给出赛程、场次或编号 | 场次/销售日/主客队齐全；模式已选 | 缺字段就问；不猜 | 一张自包含工单 |
 | 2 | 模式一·赛程 Feed | `抓取赛程` / `获取今日比赛` | Feed 解析完成；`meta.md` 与 `journal.md` 已落盘 | 置顶报警，保留错误 | 赛程索引 |
 | 2.5 | 模式三·完场赛果极速流 | 复盘取赛果 / 用户问完赛比分 | 单次 HTTP 请求返回目标场次状态与比分 | 手机端单场兜底，不抓桌面分析页 | 结构化赛果（状态、全场/半场比分） |
-| 3 | 模式二·27 端点 | 指定单场或编号 | 26 请求；27 行 JSONL；22 家核销 | 停线；不晋升 | 仓库外 JSONL |
+| 3 | 模式二·20 端点 | 指定单场或编号 | 20 请求；20 行 JSONL；22 家核销 | 停线；不晋升 | 仓库外 JSONL |
 | 4 | ETLX 七表 | JSONL 已过完整性门 | 7 表；0 视图；`GATE_FINAL` 通过 | 保留 `build.db`，不动旧库 | 工作库 |
 | 5 | 过验与交接 | ETLX 成功 | 七表行数、哈希、`integrity_check` 通过 | 不交接；回传失败 | 最终 `.db` |
 
@@ -30,7 +30,7 @@ metadata:
 
 ### 0.1 一眼看懂
 
-- **27 个端点** = 4 个核心 + 7 个亚盘 + 7 个大小球 + 7 个欧指 + 2 个全景；`eu_42.html` 占位不发请求，所以实际 **26 个请求**。
+- **20 个端点** = 3 个基本面核心 + 7 个亚盘 + 7 个大小球 + 2 个全景 + 末位收口的 `1x2d.js` 权威欧指流（实际 **20 个请求**、导出 **20 行 JSONL**，`1x2d.js` 排在第 20 位最后拉取以确保最新时刻赔率）。
 - **22 家机构**：完整名册、动态分批核销与 42 槽位见 `references/ingest-contract.md`；本文件不复制 CID 或机构名。**21 个 Euro CID 是名册，不是每次都满额**：核心 4 家必须有，实到 **≥18/21** 才允许落 `.db`；少 1～3 家只记覆盖警告，不伪造行。
 - **7 张最终表**、0 视图、`球队基本情况` 14 列；`GATE_FINAL` 是唯一放行门。
 - **可选人看板**分六个栏目；**六道防错门**是广告、表格炸裂、死占位、22 家、初盘、时序；另加行数不截断。所有命令在 **Git Bash** 运行；Windows 绝对路径用引号包住；`py -3.13` 是本机 Python 启动器。
@@ -107,7 +107,7 @@ Feed 前段是联赛字典（`!` 分隔）；中段每条比赛记录以 `!` 分
 - **立宪禁令**：严禁抓取桌面版分析页（`zq.titan007.com`）或详情页；严禁单场数据传输超 5KB。
 - **交付凭证**：面向下游 `post-review` 工位仅交付标准 `ScoreRecord` 业务字典（`matchId`, `status: completed`, `score: {home, away}`, `half_score`, `jc_result`），严禁跨工位暴露底层 URL 与网络指纹。
 
-## 3. 模式二·27 端点
+## 3. 模式二·20 端点
 
 ### 3.1 主路径
 
@@ -119,9 +119,9 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
   --output "$JSONL" [--force]
 ```
 
-脚本按 `config/datasources.json` 发 **26 个请求**（`eu_42.html` 是无欧指占位，`skip_request=true`，不单发请求），导出 **27 行**分析端点 JSONL；`ah_42.html`、`ou_42.html` 仍按 42 槽位正常抓取。机器契约只有 `config/datasources.json`；完整键表在 `ingest-contract.md`。
+脚本按 `config/datasources.json` 发 **20 个请求**（先抓 19 个基本面与亚盘/大小球端点，最后第 20 位请求 `1x2d.js` 全量 21 家欧指流），导出 **20 行**分析端点 JSONL；`ah_42.html`、`ou_42.html` 仍按 42 槽位正常抓取。机器契约只有 `config/datasources.json`；完整键表在 `ingest-contract.md`。
 
-同一输出文件 10 分钟内、且缓存是同一场比赛的完整 27 行时自动跳过（输出 `ok:false` + `cached:true`）；只有主人明确说“重新分析”才加 `--force`。不得用旧盘口补新场。
+同一输出文件 10 分钟内、且缓存是同一场比赛的完整 20 行时自动跳过（输出 `ok:false` + `cached:true`）；只有主人明确说“重新分析”才加 `--force`。不得用旧盘口补新场。
 
 ### 3.2 22 家与空态
 
@@ -129,7 +129,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 - **核心 4 家**见 `ingest-contract.md`；缺失 → 失败，整场停线。
 - 核心齐、实到 **≥18/21** → 可落 `.db`；缺 1～3 家写入 `warnings`，不伪造行。
 - 实到 **<18** → 失败，停线。
-- `eu_12.html` 这类次级欧指变盘空壳 → `not_offered` 警告，不单独卡死；主时序以 `1x2d.js` 为准。
+- `188Bet` 亚盘/大小球独立槽位（`ah_42.html` / `ou_42.html`）未开盘空态记 `not_offered`，不单独卡死；欧指主时序唯一以 `1x2d.js` 为准。
 官方未开盘项写 `[官方未开盘]`；绝不静默漏报，绝不伪造一行。
 
 ### 3.3 防串号与防假成功
@@ -143,13 +143,13 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 
 ### 3.4 失败的真实行为
 
-端点失败时，脚本仍写出 27 行 JSONL，`state=failed`，stdout 为 `{"ok":false,"failed":[...]}`，退出码 **0**。这是“采集完成但有失败端点”，不是成功；下游 `GATE_FINAL` 阻断晋升。**只缺 1～3 个非核心欧指 CID 时，`1x2d.js` 保持 `state=ok`，把缺失写入 `warnings`；`eu_12.html` 空壳按 `not_offered` 记警告，不算失败。**
+端点失败时，脚本仍写出 20 行 JSONL，`state=failed`，stdout 为 `{"ok":false,"failed":[...]}`，退出码 **0**。这是“采集完成但有失败端点”，不是成功；下游 `GATE_FINAL` 阻断晋升。**只缺 1～3 个非核心欧指 CID 时，`1x2d.js` 保持 `state=ok`，把缺失写入 `warnings`。**
 
 致命异常或 JSONL 导出失败时，退出码 **1**，不写完整 JSONL。两种情况都保留现场；不把失败端点改写为 `[官方未开盘]`。
 
 ### 3.5 MCP 降级诊断
 
-只在单端点诊断或 Spider 不可用时使用，不得冒充 27 端点批量装配：
+只在单端点诊断或 Spider 不可用时使用，不得冒充 20 端点批量装配：
 
 1. `open_request_session`（`impersonate=safari184_ios`）。
 2. 同会话 `session_make_request`：脚本/JSON 走 `text`；分析 DOM 走 `html`；历史表走 `markdown` + `#odds2 table`；全景表走 JSON。

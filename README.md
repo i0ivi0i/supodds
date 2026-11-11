@@ -35,7 +35,7 @@
 - **拒绝黑盒玄学，回归做市本源**：从胜平负、让球与大小球的初盘和变动，逆向解构庄家如何诱买、阻热及控制风险；欧亚背离优先审让球防守底线，逆向线路移动（RLM）主动追查尖锐资金痕迹。
 - **乔布斯式乐团指挥家架构（Conductor Mindset）**：`AGENTS.md` 纯化为手持指挥棒的中央调度总控台，掌控全场节拍与质量防错（Poka-Yoke），绝不亲自手持乐器演奏；微调无损迁移具体采掘与排版细则至四大车间，原位留驻权威指挥令牌与零件托盘标准契约指针。
 - **全库零临时脚本硬铁律（Zero-Script Invariant）**：主仓库 100% 蜕变为纯 Agent 认知与知识库圣殿，杜绝任何全语种（`.py/.ps1/.js/.bat/.sh`）临时脚本与磁盘 `tmp_*` 暂存中转。
-- **全流程 MCP 机械臂闭环**：数据进货 100% 走 Scrapling 官方 API + 项目适配器 `ingest_spider.py`（单场 27 端点、法定做市商名册字典），做市看数 100% 依托 EvoOntology 全量结构化解析，纯数学算力外挂宿主独立服务（Goto 2026 OO-EPC 去水；Dixon-Coles 泊松暂停使用），全量理论反思依托 Graphify 5.6MB 博弈图谱。
+- **全流程 MCP 机械臂闭环**：数据进货 100% 走 Scrapling 官方 API + 项目适配器 `ingest_spider.py`（单场 20 端点且 `1x2d.js` 末位收口、法定做市商名册字典），做市看数 100% 依托 EvoOntology 全量结构化解析，纯数学算力外挂宿主独立服务（Goto 2026 OO-EPC 去水；Dixon-Coles 泊松暂停使用），全量理论反思依托 Graphify 5.6MB 博弈图谱。
 
 ---
 
@@ -73,7 +73,7 @@ flowchart LR
 | **第一工段** | **工厂意志与精算师最高灵魂宪章** | 确立精算师六大核心特质、十六条做市博弈第一性原则、沟通风格与行为边界。 |
 | **第二工段** | **中央总控台调度系统与节拍器** | 会话启动三部曲、推演态四阶段硬死锁（阶段 0 ➔ 1 ➔ 2 ➔ 3）、蜂群 Central Scheduler 礼貌排队与单并发限流。 |
 | **第三工段** | **四大专业化生产车间工位矩阵** | 四大原生车间工位标准化契约、主会话阶段 0 赛程索引、输入输出报文规范与十六大实操推演心法。 |
-| **第四工段** | **流水线品控防错与工业安全断路器** | EvoOntology 官方只读语义、27 个分析采集端点与法定做市商机位核销、全语种零临时脚本铁律、源头 1:1 镜像保真铁律、最终七表严格品控门禁。 |
+| **第四工段** | **流水线品控防错与工业安全断路器** | EvoOntology 官方只读语义、20 个分析采集端点与法定做市商机位核销、全语种零临时脚本铁律、源头无损保真铁律、最终七表严格品控门禁。 |
 | **第五工段** | **巡检自愈、成品仓储与系统演化中枢** | 赛前/临盘/赛后三大主动巡检、每日 `data/{销售日}/journal.md` 唯一单写原子封存、Graphify 图谱演进。 |
 
 ---
@@ -126,7 +126,7 @@ skills/
 
 | 车间工位 | 核心职责（高内聚） | 机械臂绑定与标准协议 | 工业标准出厂零件托盘（零耦合接口） |
 | :--- | :--- | :--- | :--- |
-| **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、27 个分析采集端点提取、21 个欧指 CID + 7 个亚洲 CID 核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
+| **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、20 个分析采集端点提取（`1x2d.js` 末位请求）、21 个欧指 CID + 7 个亚洲 CID 核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
 | **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 + 操作分册 + `wiki/` 知识库；泊松暂停） | `evoontology` MCP（官方任务链动态分批语义接地、法定做市商名册核销与七表零截断查询，详见 `01 §1.2–1.4`；无工具调用熔断）<br/>`sports-math` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
 | **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入当日卷宗 | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + 卷宗审计底账） |
 | **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、四类残差归因与 OKF v0.2 战法库进化 | `skills/deep-analysis/wiki/`（OKF v0.2 唯一知识真家）+ 累计战绩账本 (`references/04-累计战绩与复盘总表.md`) + `graphify-out/graph.json` | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + OKF v0.2 飞行手册与图谱同步 |
@@ -144,8 +144,8 @@ flowchart TD
     Z["【阶段 0：赛程索引自检】<br/>检查 data/{销售日}/meta.md 是否存在且新鲜 (< 2小时)"]
     Z_NO{"是否存在且新鲜?"}
     Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并落盘 meta.md 与 journal.md (< 2秒)"]
-    P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 27 个分析采集端点并导出 JSONL<br/>27 个分析端点经 ETLX 入库<br/>落盘 {id}.db（简报可选）"]
-    P1_GATE{"双重质检门禁核销<br/>最终七表 + 27端点分析Schema"}
+    P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 20 个分析采集端点并导出 JSONL<br/>20 个分析端点经 ETLX 无损入库<br/>落盘 {id}.db（简报可选）"]
+    P1_GATE{"双重质检门禁核销<br/>最终七表 + 20端点分析Schema"}
     P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference + wiki/index.md<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>sports-math 算法去水 + 10 步深度推演"]
     OUT["【阶段 3：交付与单写原子封存】<br/>写入 data/{销售日}/journal.md 深度分析摘要与契约卡<br/>交付标准 7 列表格 (含 Polymarket 真实链接)"]
 
@@ -223,7 +223,7 @@ git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
 
 | 数据通道 | 来源与用途 | 抓取协议与防封约束 | 严禁行为红线 |
 | :--- | :--- | :--- | :--- |
-| **球探网 (Titan007)** | 赛程 Feed (`bf_jc.txt`) + 单场 27 个分析采集端点（欧/亚/大小球流水与阵容伤停） | 必须依托 `Scrapling` 携带 `safari184_ios` 伪装指纹温和拉取；单 IP 单域名强制 1~3 秒随机延迟 | 严禁并发爆破抓取；严禁调用高开销的有头独立浏览器 |
+| **球探网 (Titan007)** | 赛程 Feed (`bf_jc.txt`) + 单场 20 个分析采集端点（欧/亚/大小球流水与阵容伤停） | 必须依托 `Scrapling` 携带 `safari184_ios` 伪装指纹温和拉取；单 IP 单域名强制 1~3 秒随机延迟 | 严禁并发爆破抓取；严禁调用高开销的有头独立浏览器 |
 | **Polymarket** | 阶段 3 交付前核验挂单深度、点位赔率与市场成交状态 | 仅通过 Gamma API 或只读 HTTP 请求核实流动性 | 严禁将其视为传统做市商混入阶段 2 的传统欧指/亚盘博弈矩阵 |
 
 ### 🧠 Graphify 官方认知飞轮与三重保鲜生命周期 (The 3-Loop Freshness Engine)
@@ -299,7 +299,7 @@ flowchart TD
 ```text
 倍率分析推演/
 ├── .evoontology/             # EvoOntology 本体工程与语义版本管辖
-├── config/                  # 22家机构名册与27端点唯一机器契约 (datasources.json)
+├── config/                  # 22家机构名册与20端点唯一机器契约 (datasources.json)
 ├── data/                    # 销售日推演原始报文与人类简报
 │   └── {销售日}/
 │       ├── meta.md          # 当日赛程全景索引

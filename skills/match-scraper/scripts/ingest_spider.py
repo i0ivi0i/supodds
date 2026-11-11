@@ -1,6 +1,6 @@
 """Scrapling capture adapter and endpoint classification.
 
-This module owns the 27-endpoint contract, the 22-bookmaker roster, payload
+This module owns the 20-endpoint contract, the 22-bookmaker roster, payload
 assessment, and the capture-to-JSONL boundary.  It never writes SQLite and
 never writes a project raw bundle.  ETLX is the only data-row writer.
 
@@ -27,7 +27,7 @@ EURO_CIDS = (
 )
 CHANGE_CIDS = (1, 3, 8, 12, 47, 42, 48)
 
-TABLE_GROUPS = frozenset({"ah", "ou", "eu"})
+TABLE_GROUPS = frozenset({"ah", "ou"})
 CAPTURE_COOLDOWN_SECONDS = 600
 WAF_MARKERS = (
     "just a moment...",
@@ -80,7 +80,6 @@ class EndpointSpec:
     gate: str
     tier: int = 1
     aggregation_source: str = ""
-    skip_request: bool = False
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "EndpointSpec":
@@ -96,7 +95,6 @@ class EndpointSpec:
             gate=data["gate"],
             tier=int(data.get("tier", 1 if data.get("group") == "core" else 2)),
             aggregation_source=data.get("aggregation_source", ""),
-            skip_request=bool(data.get("skip_request", False)),
         )
 
 
@@ -275,8 +273,8 @@ def _validate_contract(
     non_roster: tuple[int, ...],
 ) -> None:
     keys = [endpoint.key for endpoint in endpoints]
-    if len(endpoints) != 27 or len(set(keys)) != 27:
-        raise ValueError("endpoint manifest must contain 27 unique keys")
+    if len(endpoints) != 20 or len(set(keys)) != 20:
+        raise ValueError("endpoint manifest must contain 20 unique keys")
     names = [bookmaker.official_name for bookmaker in bookmakers]
     if len(bookmakers) != 22 or len(set(names)) != 22:
         raise ValueError("bookmaker roster must contain 22 unique official names")
@@ -590,7 +588,7 @@ def assess_payload(
             if mobile_rows:
                 rows = mobile_rows
         if not stripped:
-            if spec.group == "eu" or key in ("ah_42.html", "ou_42.html"):
+            if key in ("ah_42.html", "ou_42.html"):
                 state = "not_offered"
             else:
                 errors.append("empty_required_endpoint")
@@ -598,17 +596,7 @@ def assess_payload(
         elif not rows:
             if _has_no_open_marker(text):
                 state = "not_offered"
-            elif spec.group == "eu":
-                # Secondary 1X2 detail page: an empty shell means the
-                # bookmaker did not publish this detail.  It is not a
-                # capture failure; the primary 1x2d.js history remains
-                # authoritative.
-                if any(tag in text for tag in ("即", "早", "指数变化", "details", "odds")):
-                    state = "ok"
-                else:
-                    state = "not_offered"
-                    warnings.append("empty_secondary_eu_detail")
-            elif key not in ("eu_42.html",) and any(tag in text for tag in ("即", "早", "指数变化", "details", "odds")):
+            elif any(tag in text for tag in ("即", "早", "指数变化", "details", "odds")):
                 # 移动端 HTML 变盘流水流式列表
                 state = "ok"
             else:
@@ -696,16 +684,17 @@ class RequestPlan:
 def build_request_plan(contract: Contract, match_id: str) -> list[RequestPlan]:
     tier1: list[RequestPlan] = []
     tier2: list[RequestPlan] = []
+    tail: list[RequestPlan] = []
     for spec in contract.endpoints:
-        if spec.skip_request:
-            continue
         values = {"match_id": match_id}
         plan = RequestPlan(key=spec.key, url=spec.url_template.format(**values), tier=spec.tier)
-        if spec.tier == 1:
+        if spec.key == "1x2d.js":
+            tail.append(plan)
+        elif spec.tier == 1:
             tier1.append(plan)
         else:
             tier2.append(plan)
-    return tier1 + tier2
+    return tier1 + tier2 + tail
 
 
 def _session_kwargs(match_id: str, *, http1: bool = False) -> dict[str, Any]:
@@ -911,17 +900,6 @@ class IngestSpider(Spider):
     def _fill_missing(self) -> None:
         for key in self.contract.endpoint_keys:
             if key in self.results:
-                continue
-            spec = self.contract.endpoint(key)
-            if spec is not None and spec.skip_request:
-                self.results[key] = assess_payload(
-                    self.contract,
-                    key,
-                    "",
-                    status=200,
-                    url="",
-                    attempts=0,
-                )
                 continue
             if key in self.failures:
                 self.results[key] = self._missing_result(key, f"request_error:{self.failures[key]}")
@@ -1477,7 +1455,7 @@ def parser() -> argparse.ArgumentParser:
         "--mode",
         choices=("ingest", "schedule", "scores"),
         default="ingest",
-        help="运行模式：schedule(模式一赛程) | ingest(模式二单场27端点) | scores(模式三完场比分)",
+        help="运行模式：schedule(模式一赛程) | ingest(模式二单场20端点) | scores(模式三完场比分)",
     )
     p.add_argument("--match-id", default="", help="球探 matchId，例如 3073801（ingest 模式必填）")
     p.add_argument("--match-ids", default="", help="逗号分隔的 matchId 列表（scores 模式可选）")
@@ -1498,14 +1476,14 @@ def _cached_capture_is_valid(path: Path, match_id: str) -> bool:
     """A cached JSONL is reusable only when it is a complete, same-match capture."""
     try:
         lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        if len(lines) != 27:
+        if len(lines) != 20:
             return False
         items = [json.loads(line) for line in lines]
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return False
     keys = {str(item.get("endpoint_key", "")) for item in items}
     return (
-        len(keys) == 27
+        len(keys) == 20
         and all(str(item.get("match_id")) == str(match_id) for item in items)
         and all(str(item.get("state")) in {"ok", "not_offered"} for item in items)
     )

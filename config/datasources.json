@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "description": "倍率分析推演系统通用数据源、22家机构名册与单场27个分析采集端点唯一机器契约（不含阶段3交付渠道）",
+  "description": "倍率分析推演系统通用数据源、22家机构名册与单场20个分析采集端点唯一机器契约（不含阶段3交付渠道）",
   "datasources": {
     "primary_odds": {
       "name": "球探数据网 (titan007)",
@@ -16,7 +16,6 @@
         "europe_odds": "https://txt.titan007.com/1x2",
         "asian_odds": "https://m.titan007.com/AsianDetail",
         "over_under_odds": "https://m.titan007.com/OuDetail",
-        "compensate_detail": "https://m.titan007.com/CompensateDetail",
         "handicap_data_interface": "https://m.titan007.com/HandicapDataInterface.ashx"
       },
       "non_roster_cids": [
@@ -38,10 +37,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_1.html",
-            "ou_1.html",
-            "eu_1.html"
+            "ou_1.html"
           ],
-          "no_open_rule": "ah/ou/eu may be not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered only with page evidence",
           "role": "亚洲母盘 / 核心做市"
         },
         {
@@ -54,10 +52,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_3.html",
-            "ou_3.html",
-            "eu_3.html"
+            "ou_3.html"
           ],
-          "no_open_rule": "ah/ou/eu may be not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered only with page evidence",
           "role": "核心做市 / 资金晴雨表"
         },
         {
@@ -71,10 +68,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_8.html",
-            "ou_8.html",
-            "eu_8.html"
+            "ou_8.html"
           ],
-          "no_open_rule": "ah/ou/eu may be not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered only with page evidence",
           "role": "商业做市 / 散户巨头"
         },
         {
@@ -88,10 +84,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_12.html",
-            "ou_12.html",
-            "eu_12.html"
+            "ou_12.html"
           ],
-          "no_open_rule": "ah/ou/eu may be not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered only with page evidence",
           "role": "核心做市 / 操盘激进"
         },
         {
@@ -104,10 +99,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_47.html",
-            "ou_47.html",
-            "eu_47.html"
+            "ou_47.html"
           ],
-          "no_open_rule": "ah/ou/eu may be not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered only with page evidence",
           "role": "欧陆防守 / 低抽水标杆"
         },
         {
@@ -122,10 +116,9 @@
           "required_endpoints": [
             "1x2d.js",
             "ah_48.html",
-            "ou_48.html",
-            "eu_48.html"
+            "ou_48.html"
           ],
-          "no_open_rule": "ah/ou may be not_offered for lower-tier fixtures; eu not_offered only with page evidence",
+          "no_open_rule": "ah/ou may be not_offered for lower-tier fixtures",
           "role": "亚洲防守哨兵"
         },
         {
@@ -141,10 +134,9 @@
           "change_cid": 42,
           "required_endpoints": [
             "ah_42.html",
-            "ou_42.html",
-            "eu_42.html"
+            "ou_42.html"
           ],
-          "no_open_rule": "eu may be not_offered; ah/ou required; 18Bet must never be mapped to 188Bet",
+          "no_open_rule": "ah/ou required unless page evidence shows not_offered; 18Bet must never be mapped to 188Bet",
           "role": "亚洲自营哨兵"
         },
         {
@@ -630,98 +622,6 @@
       "tier": 2,
       "aggregation_source": "overunder_change_detail",
       "url": "https://m.titan007.com/OuDetail/48/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_1.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/80/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_3.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/545/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_8.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/281/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_12.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/90/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_47.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/177/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered_with_evidence",
-      "gate": "table_core"
-    },
-    {
-      "key": "eu_42.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/42/{match_id}.htm",
-      "encoding": "utf-8",
-      "extraction_type": "markdown",
-      "css_selector": null,
-      "required": true,
-      "empty_state": "not_offered",
-      "gate": "table_188_eu",
-      "skip_request": true
-    },
-    {
-      "key": "eu_48.html",
-      "group": "eu",
-      "tier": 2,
-      "aggregation_source": "europe_1x2_change_detail",
-      "url": "https://m.titan007.com/CompensateDetail/432/{match_id}.htm",
       "encoding": "utf-8",
       "extraction_type": "markdown",
       "css_selector": null,

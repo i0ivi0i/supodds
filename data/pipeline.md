@@ -676,62 +676,6 @@ SELECT
   over, line_text, under, ts_local, ts_iso
 FROM parsed;
 
-CREATE TEMP TABLE eu_detail_history AS
-WITH endpoints AS (
-  SELECT
-    match_id,
-    endpoint_key,
-    content
-  FROM endpoint_payload
-  WHERE endpoint_key LIKE 'eu_%'
-),
-matches AS (
-  SELECT
-    match_id,
-    endpoint_key,
-    unnest(regexp_extract_all(content, '\|\s*[0-9.]+\s*\|\s*[0-9.]+\s*\|\s*[0-9.]+\s*\|\s*[0-9.]+\s*\|\s*[^|]+\|\s*[0-9]{2}-[0-9]{2}\s+[0-9]{2}:[0-9]{2}\s*\|', 0)) AS record
-  FROM endpoints
-),
-fields AS (
-  SELECT
-    match_id,
-    endpoint_key,
-    row_number() OVER (PARTITION BY endpoint_key) - 1 AS source_index,
-    string_split(record, '|') AS f
-  FROM matches
-),
-parsed AS (
-  SELECT
-    match_id,
-    endpoint_key,
-    CASE endpoint_key
-      WHEN 'eu_1.html' THEN 80
-      WHEN 'eu_3.html' THEN 545
-      WHEN 'eu_8.html' THEN 281
-      WHEN 'eu_12.html' THEN 90
-      WHEN 'eu_47.html' THEN 177
-      WHEN 'eu_48.html' THEN 432
-    END AS company_id,
-    source_index,
-    trim(f[2])::DOUBLE AS home,
-    trim(f[3])::DOUBLE AS draw,
-    trim(f[4])::DOUBLE AS away,
-    trim(f[5])::DOUBLE AS return_rate,
-    (regexp_extract_all(trim(f[6]), '[0-9.]+', 0))[1]::DOUBLE AS kelly_home,
-    (regexp_extract_all(trim(f[6]), '[0-9.]+', 0))[2]::DOUBLE AS kelly_draw,
-    (regexp_extract_all(trim(f[6]), '[0-9.]+', 0))[3]::DOUBLE AS kelly_away,
-    trim(f[7]) AS ts_local,
-    '2026-' || regexp_replace(trim(f[7]), '\s+', ' ', 'g') AS ts_iso
-  FROM fields
-  WHERE length(f) >= 8
-    AND trim(f[2]) <> ''
-)
-SELECT
-  match_id, endpoint_key, company_id, source_index,
-  home, draw, away, return_rate, kelly_home, kelly_draw, kelly_away,
-  ts_local, ts_iso
-FROM parsed;
-
 CREATE TEMP TABLE injury AS
 WITH raw AS (
   SELECT
@@ -955,8 +899,6 @@ SELECT
       THEN (SELECT COUNT(*) FROM ah_history h WHERE h.match_id = p.match_id AND h.endpoint_key = p.endpoint_key)
     WHEN p.endpoint_key LIKE 'ou_%'
       THEN (SELECT COUNT(*) FROM ou_history h WHERE h.match_id = p.match_id AND h.endpoint_key = p.endpoint_key)
-    WHEN p.endpoint_key LIKE 'eu_%'
-      THEN (SELECT COUNT(*) FROM eu_detail_history h WHERE h.match_id = p.match_id AND h.endpoint_key = p.endpoint_key)
     WHEN p.endpoint_key = 'asian_odds.html'
       THEN (SELECT COUNT(*) FROM asian_odds a WHERE a.match_id = p.match_id)
     WHEN p.endpoint_key = 'over_under.html'
@@ -1059,32 +1001,39 @@ SELECT
 FROM euro_snapshot e
 ORDER BY e.cid;
 
--- 欧指变盘去重：源站会在同一分钟内把同一组赔率推送两次；主键七列全部相同的重复只入一条。
--- 主键内任一列不同即为两条独立记录，同一分钟的真实调价必须保留。
--- 亚盘变盘 / 大小球变盘 若出现同类主键重复，按同一律处理。
+-- 欧指变盘 / 亚盘变盘 / 大小球变盘 去重：
+-- 1) 同一分钟重复推送完全相同记录只入一条；
+-- 2) 按时间升序 + 源站流逆序索引（source_index=0 为最新）还原真实时序后，折叠相邻零变动心跳推送（LAG 全报价列完全一致），100% 保留任何一跳真实赔率/盘口/水位变动。
 INSERT INTO DB."欧指变盘" (
   "比赛ID", "机构编号", "机构", "变盘时间",
   "主胜赔率", "平局赔率", "客胜赔率", "凯利主胜", "凯利平局", "凯利客胜", "来源端点"
 )
-SELECT DISTINCT
-  h.match_id, h.cid,
-  CASE h.cid
-    WHEN 80 THEN '澳彩' WHEN 545 THEN '皇冠' WHEN 281 THEN 'Bet365'
-    WHEN 90 THEN '易胜博' WHEN 177 THEN '平博' WHEN 432 THEN '香港马会'
-    WHEN 115 THEN '威廉希尔' WHEN 82 THEN '立博' WHEN 81 THEN '伟德'
-    WHEN 104 THEN 'Interwetten' WHEN 255 THEN 'Bwin' WHEN 110 THEN 'SNAI'
-    WHEN 2 THEN '必发' WHEN 474 THEN '利记' WHEN 649 THEN '沙巴'
-    WHEN 800 THEN '马拉松' WHEN 482 THEN '必威' WHEN 386 THEN '优胜客'
-    WHEN 826 THEN 'Paddy Power' WHEN 16 THEN '10Bet' WHEN 1129 THEN '中国体彩'
-    ELSE CAST(h.cid AS VARCHAR)
-  END,
-  h.ts_iso, h.home, h.draw, h.away,
-  h.kelly_home, h.kelly_draw, h.kelly_away, '1x2d.js'
-FROM euro_history h
-UNION ALL
+WITH dedup_pk AS (
+  SELECT
+    h.match_id,
+    h.cid,
+    h.ts_iso,
+    h.home,
+    h.draw,
+    h.away,
+    MIN_BY(h.kelly_home, h.source_index) AS kelly_home,
+    MIN_BY(h.kelly_draw, h.source_index) AS kelly_draw,
+    MIN_BY(h.kelly_away, h.source_index) AS kelly_away,
+    MIN(h.source_index) AS min_source_index
+  FROM euro_history h
+  GROUP BY h.match_id, h.cid, h.ts_iso, h.home, h.draw, h.away
+),
+ordered AS (
+  SELECT
+    p.*,
+    LAG(p.home) OVER (PARTITION BY p.match_id, p.cid ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_home,
+    LAG(p.draw) OVER (PARTITION BY p.match_id, p.cid ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_draw,
+    LAG(p.away) OVER (PARTITION BY p.match_id, p.cid ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_away
+  FROM dedup_pk p
+)
 SELECT
-  d.match_id, d.company_id,
-  CASE d.company_id
+  o.match_id, o.cid,
+  CASE o.cid
     WHEN 80 THEN '澳彩' WHEN 545 THEN '皇冠' WHEN 281 THEN 'Bet365'
     WHEN 90 THEN '易胜博' WHEN 177 THEN '平博' WHEN 432 THEN '香港马会'
     WHEN 115 THEN '威廉希尔' WHEN 82 THEN '立博' WHEN 81 THEN '伟德'
@@ -1092,12 +1041,16 @@ SELECT
     WHEN 2 THEN '必发' WHEN 474 THEN '利记' WHEN 649 THEN '沙巴'
     WHEN 800 THEN '马拉松' WHEN 482 THEN '必威' WHEN 386 THEN '优胜客'
     WHEN 826 THEN 'Paddy Power' WHEN 16 THEN '10Bet' WHEN 1129 THEN '中国体彩'
-    ELSE CAST(d.company_id AS VARCHAR)
+    ELSE CAST(o.cid AS VARCHAR)
   END,
-  d.ts_iso, d.home, d.draw, d.away,
-  d.kelly_home, d.kelly_draw, d.kelly_away, d.endpoint_key
-FROM eu_detail_history d
-ORDER BY 2, 4 ASC, 11;
+  o.ts_iso, o.home, o.draw, o.away,
+  o.kelly_home, o.kelly_draw, o.kelly_away, '1x2d.js'
+FROM ordered o
+WHERE o.prev_home IS NULL
+   OR o.home <> o.prev_home
+   OR o.draw <> o.prev_draw
+   OR o.away <> o.prev_away
+ORDER BY o.cid, o.ts_iso ASC, o.min_source_index DESC;
 
 INSERT INTO DB."亚盘" (
   "比赛ID", "机构编号", "机构",
@@ -1141,12 +1094,39 @@ ORDER BY f.company_id, f.first_line;
 INSERT INTO DB."亚盘变盘" (
   "比赛ID", "机构编号", "机构", "状态", "变盘时间", "主水", "盘口", "客水"
 )
+WITH dedup_pk AS (
+  SELECT
+    h.match_id,
+    h.company_id,
+    h.ts_iso,
+    h.home,
+    h.line_text,
+    h.away,
+    MIN_BY(h.status, h.source_index) AS status,
+    MIN(h.source_index) AS min_source_index
+  FROM ah_history h
+  GROUP BY h.match_id, h.company_id, h.ts_iso, h.home, h.line_text, h.away
+),
+ordered AS (
+  SELECT
+    p.*,
+    LAG(p.status) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_status,
+    LAG(p.home) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_home,
+    LAG(p.line_text) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_line_text,
+    LAG(p.away) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_away
+  FROM dedup_pk p
+)
 SELECT
-  h.match_id, h.company_id,
-  CASE h.company_id WHEN 1 THEN '澳彩' WHEN 3 THEN '皇冠' WHEN 8 THEN 'Bet365' WHEN 12 THEN '易胜博' WHEN 42 THEN '188Bet' WHEN 47 THEN '平博' WHEN 48 THEN '香港马会' ELSE CAST(h.company_id AS VARCHAR) END,
-  h.status, h.ts_iso, h.home, h.line_text, h.away
-FROM ah_history h
-ORDER BY 2, 5 ASC;
+  o.match_id, o.company_id,
+  CASE o.company_id WHEN 1 THEN '澳彩' WHEN 3 THEN '皇冠' WHEN 8 THEN 'Bet365' WHEN 12 THEN '易胜博' WHEN 42 THEN '188Bet' WHEN 47 THEN '平博' WHEN 48 THEN '香港马会' ELSE CAST(o.company_id AS VARCHAR) END,
+  o.status, o.ts_iso, o.home, o.line_text, o.away
+FROM ordered o
+WHERE o.prev_home IS NULL
+   OR o.status <> o.prev_status
+   OR o.home <> o.prev_home
+   OR coalesce(o.line_text, '') <> coalesce(o.prev_line_text, '')
+   OR o.away <> o.prev_away
+ORDER BY o.company_id, o.ts_iso ASC, o.min_source_index DESC;
 
 INSERT INTO DB."大小球" (
   "比赛ID", "机构编号", "机构",
@@ -1190,12 +1170,39 @@ ORDER BY f.company_id, f.first_line;
 INSERT INTO DB."大小球变盘" (
   "比赛ID", "机构编号", "机构", "状态", "变盘时间", "大球", "盘口", "小球"
 )
+WITH dedup_pk AS (
+  SELECT
+    h.match_id,
+    h.company_id,
+    h.ts_iso,
+    h."over",
+    h.line_text,
+    h."under",
+    MIN_BY(h.status, h.source_index) AS status,
+    MIN(h.source_index) AS min_source_index
+  FROM ou_history h
+  GROUP BY h.match_id, h.company_id, h.ts_iso, h."over", h.line_text, h."under"
+),
+ordered AS (
+  SELECT
+    p.*,
+    LAG(p.status) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_status,
+    LAG(p."over") OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_over,
+    LAG(p.line_text) OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_line_text,
+    LAG(p."under") OVER (PARTITION BY p.match_id, p.company_id ORDER BY p.ts_iso ASC, p.min_source_index DESC) AS prev_under
+  FROM dedup_pk p
+)
 SELECT
-  h.match_id, h.company_id,
-  CASE h.company_id WHEN 1 THEN '澳彩' WHEN 3 THEN '皇冠' WHEN 8 THEN 'Bet365' WHEN 12 THEN '易胜博' WHEN 42 THEN '188Bet' WHEN 47 THEN '平博' WHEN 48 THEN '香港马会' ELSE CAST(h.company_id AS VARCHAR) END,
-  h.status, h.ts_iso, h."over", h.line_text, h."under"
-FROM ou_history h
-ORDER BY 2, 5 ASC;
+  o.match_id, o.company_id,
+  CASE o.company_id WHEN 1 THEN '澳彩' WHEN 3 THEN '皇冠' WHEN 8 THEN 'Bet365' WHEN 12 THEN '易胜博' WHEN 42 THEN '188Bet' WHEN 47 THEN '平博' WHEN 48 THEN '香港马会' ELSE CAST(o.company_id AS VARCHAR) END,
+  o.status, o.ts_iso, o."over", o.line_text, o."under"
+FROM ordered o
+WHERE o.prev_over IS NULL
+   OR o.status <> o.prev_status
+   OR o."over" <> o.prev_over
+   OR coalesce(o.line_text, '') <> coalesce(o.prev_line_text, '')
+   OR o."under" <> o.prev_under
+ORDER BY o.company_id, o.ts_iso ASC, o.min_source_index DESC;
 ```
 
 # GATE_FINAL
@@ -1211,7 +1218,7 @@ active: true
 
 ```yaml
 name: FinalSevenTables
-description: "Seven tables, zero views, 27 data status rows, 22 bookmaker status rows."
+description: "Seven tables, zero views, 20 data status rows, 22 bookmaker status rows."
 connection: "duckdb:"
 before_sql:
   - INSTALL sqlite
@@ -1255,7 +1262,8 @@ WITH checks(gate, observed, expected) AS (
   UNION ALL SELECT 'euro_history_rows',
     CASE WHEN (SELECT COUNT(*) FROM DB."欧指变盘") > 0 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'euro_history_sources',
-    CASE WHEN (SELECT COUNT(DISTINCT "来源端点") FROM DB."欧指变盘") >= 2 THEN 1 ELSE 0 END, 1
+    CASE WHEN (SELECT COUNT(*) FROM DB."欧指变盘" WHERE "来源端点" <> '1x2d.js') = 0
+          AND (SELECT COUNT(DISTINCT "来源端点") FROM DB."欧指变盘") = 1 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'asian_rows',
     CASE WHEN (SELECT COUNT(*) FROM DB."亚盘") > 0 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'asian_history_rows',

@@ -1,31 +1,30 @@
-# 单场进货契约（27 端点 / 22 家 / JSONL / ETLX）
+# 单场进货契约（20 端点 / 22 家 / JSONL / ETLX）
 
 `GATE_FOR: Stage 3 / Stage 4`
 `RETURN_TO: SKILL.md §3 / §4`
 
-Read this before a single-match capture or an ETLX promotion. The single machine contract is `config/datasources.json` (owning both the 27 endpoints and the 22-bookmaker roster); this file explains the project wiring and gives one filled example.
+Read this before a single-match capture or an ETLX promotion. The single machine contract is `config/datasources.json` (owning both the 20 endpoints and the 22-bookmaker roster); this file explains the project wiring and gives one filled example.
 
-## 1. 27 endpoint keys
+## 1. 20 endpoint keys
 
-26 requests produce 27 analysis rows. `eu_42.html` has `skip_request=true`: it is a placeholder for 188Bet's absent Euro offer, not a network request; its row is filled as `not_offered`.
+20 network requests produce 20 analysis rows in deterministic dispatch order (`1x2d.js` is intentionally dispatched as request #20 at the end of the wave so the authoritative 21-bookmaker Euro feed reflects the freshest pre-match tick).
 
 | # | Key | Tier | URL / mode | Purpose |
 |---:|---|---:|---|---|
-| 1 | `1x2d.js` | 1 | `https://txt.titan007.com/1x2/{mid}.js` — text | 21 Euro CIDs, initial/latest and history |
-| 2 | `analysis.html` | 1 | `https://m.titan007.com/analy/Analysis/{mid}.htm` — full HTML | standings, form, line performance |
-| 3 | `odds.html` | 1 | `https://m.titan007.com/analy/Lineup/{mid}.htm` — full HTML | lineups, formations, injuries |
-| 4 | `analy.json` | 1 | `https://m.titan007.com/analy/shijian/{mid}.htm` — text/JSON | events, xG, in-match stats |
-| 5–11 | `ah_1.html`, `ah_3.html`, `ah_8.html`, `ah_12.html`, `ah_42.html`, `ah_47.html`, `ah_48.html` | 2 | `https://m.titan007.com/AsianDetail/{cid}/{mid}.htm` — HTML | Asian handicap history for 7 houses |
-| 12–18 | `ou_1.html`, `ou_3.html`, `ou_8.html`, `ou_12.html`, `ou_42.html`, `ou_47.html`, `ou_48.html` | 2 | `https://m.titan007.com/OuDetail/{cid}/{mid}.htm` — HTML | over/under history for 7 houses |
-| 19–25 | `eu_1.html`, `eu_3.html`, `eu_8.html`, `eu_12.html`, `eu_42.html`, `eu_47.html`, `eu_48.html` | 2 | `https://m.titan007.com/CompensateDetail/{cid}/{mid}.htm` — HTML | European odds history; `eu_42.html` is the 188Bet skipped placeholder |
-| 26 | `asian_odds.html` | 2 | `https://m.titan007.com/HandicapDataInterface.ashx?scheid={mid}&type=1&oddskind=0` — JSON | Asian initial/latest panorama |
-| 27 | `over_under.html` | 2 | `https://m.titan007.com/HandicapDataInterface.ashx?scheid={mid}&type=1&oddskind=1` — JSON | over/under initial/latest panorama |
+| 1 | `analysis.html` | 1 | `https://m.titan007.com/analy/Analysis/{mid}.htm` — full HTML | standings, form, line performance |
+| 2 | `odds.html` | 1 | `https://m.titan007.com/analy/Lineup/{mid}.htm` — full HTML | lineups, formations, injuries |
+| 3 | `analy.json` | 1 | `https://m.titan007.com/analy/shijian/{mid}.htm` — text/JSON | events, xG, in-match stats |
+| 4–10 | `ah_1.html`, `ah_3.html`, `ah_8.html`, `ah_12.html`, `ah_42.html`, `ah_47.html`, `ah_48.html` | 2 | `https://m.titan007.com/AsianDetail/{cid}/{mid}.htm` — HTML | Asian handicap history for 7 houses |
+| 11–17 | `ou_1.html`, `ou_3.html`, `ou_8.html`, `ou_12.html`, `ou_42.html`, `ou_47.html`, `ou_48.html` | 2 | `https://m.titan007.com/OuDetail/{cid}/{mid}.htm` — HTML | over/under history for 7 houses |
+| 18 | `asian_odds.html` | 2 | `https://m.titan007.com/HandicapDataInterface.ashx?scheid={mid}&type=1&oddskind=0` — JSON | Asian initial/latest panorama |
+| 19 | `over_under.html` | 2 | `https://m.titan007.com/HandicapDataInterface.ashx?scheid={mid}&type=1&oddskind=1` — JSON | over/under initial/latest panorama |
+| 20 | `1x2d.js` | 1 (terminal) | `https://txt.titan007.com/1x2/{mid}.js` — text | 21 Euro CIDs, initial/latest and complete history (fetched last) |
 
 Decode raw bytes with the encoding declared by the endpoint or the page meta. When a history page declares `gb2312`/`GB18030`, use `GB18030`; never force UTF-8 over Chinese text. `1x2d.js` must contain the four core Euro CIDs (80/545/281/177) and at least 18 of the 21-slot roster; missing non-core CIDs are recorded as warnings, never padded with fake rows. `analysis.html` must not be a header-only shell; `odds.html` must contain `lineupObj`; `asian_odds.html` and `over_under.html` must be valid JSON.
 
 ## 2. 22-bookmaker roster (SSOT: `config/datasources.json`)
 
-The canonical machine roster (21 Euro CIDs + 7 Asian/OU CIDs + `188Bet` skipped Euro placeholder) lives exclusively in `config/datasources.json` (`bookmakers` array); semantic aliases and cross-market reconciliation live exclusively in `.evoontology/active.json` (`terms.json`). To enforce Single Source of Truth (SSOT), this file does not duplicate the 22-row CID table.
+The canonical machine roster (21 Euro CIDs + 7 Asian/OU CIDs including `188Bet` Asian/OU slot `42` with `euro_cid: null`) lives exclusively in `config/datasources.json` (`tracked_bookmakers` array); semantic aliases and cross-market reconciliation live exclusively in `.evoontology/active.json` (`terms.json`). To enforce Single Source of Truth (SSOT), this file does not duplicate the 22-row CID table.
 
 **Coverage rule:** the four market anchors (`80` Macauslot, `545` Crown, `281` Bet365, `177` Pinnacle) are mandatory. The data-admission floor is **18 of 21** Euro CIDs. Missing non-core CIDs are warnings, not fabricated rows (`PARTIAL` for 18–20/21). The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
 
@@ -58,7 +57,7 @@ ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd6
 
 For `亚盘` and `大小球`, when one company has multiple records with the same opening line, the three opening columns come from the earliest record, the three latest columns come from the latest record, and `更新时间` is the latest timestamp. Never take the whole latest row, because that mislabels a later reopening as the opening line.
 
-`GATE_FINAL` runs two ETLX `DATA_QUALITY` rules: `FinalSevenTables` (`final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, `euro_core_anchors=4`, non-empty Euro/Asian/over-under history, `team_info_rows=1 + 阵容 + 伤停`, `team_info_types=1`) and `FinalSingleFileJournal` (`before_sql` runs `PRAGMA wal_checkpoint(TRUNCATE)` + `PRAGMA journal_mode = DELETE`, then asserts `journal_mode=delete` and `PRAGMA integrity_check=ok` so read-only `?mode=ro` readers never leave `-wal`/`-shm` sidecars). Both rules must return `violations=0`.
+`GATE_FINAL` runs two ETLX `DATA_QUALITY` rules: `FinalSevenTables` (`final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, `euro_core_anchors=4`, non-empty Euro/Asian/over-under history, `euro_history_sources=1` matching `'1x2d.js'`, `team_info_rows=1 + 阵容 + 伤停`, `team_info_types=1`) and `FinalSingleFileJournal` (`before_sql` runs `PRAGMA wal_checkpoint(TRUNCATE)` + `PRAGMA journal_mode = DELETE`, then asserts `journal_mode=delete` and `PRAGMA integrity_check=ok` so read-only `?mode=ro` readers never leave `-wal`/`-shm` sidecars). Both rules must return `violations=0`.
 
 Promote only after the gate:
 
@@ -74,7 +73,7 @@ A failed build leaves `data/.build/build.db` for inspection and does not touch t
 
 ## 5. Filled happy path
 
-`config/datasources.json` defines the 26 network requests and 27 JSONL rows (`eu_42.html` is the skipped placeholder). The real archive `data/{销售日}/{matchId}.db` supplies the seven-table structure; do not invent values.
+`config/datasources.json` defines the 20 network requests and 20 JSONL rows (`1x2d.js` dispatched 20th). The real archive `data/{销售日}/{matchId}.db` supplies the seven-table structure; do not invent values.
 
 ```text
 输入
@@ -92,8 +91,8 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
   --output "$JSONL"
 
 结果
-请求: 26
-JSONL: 27 行，所有 endpoint_key 唯一
+请求: 20
+JSONL: 20 行，所有 endpoint_key 唯一（第 20 行为 1x2d.js）
 ETLX: 7 张表，0 视图，integrity_check=ok
 球队基本情况 56 | 欧指 21 | 欧指变盘 345 | 亚盘 22
 亚盘变盘 162 | 大小球 24 | 大小球变盘 116
@@ -108,8 +107,8 @@ An endpoint failure is not a successful capture, even though the script still wr
 
 ```text
 端点 ah_47.html 连续失败
-stdout: {"ok": false, "failed": ["ah_47.html"], "items": 27}
-JSONL: 27 行，ah_47.html 的 state=failed
+stdout: {"ok": false, "failed": ["ah_47.html"], "items": 20}
+JSONL: 20 行，ah_47.html 的 state=failed
 exit: 0
 最终 .db: 不存在
 动作: 保留 JSONL 与错误证据，置顶报警，禁止晋升

@@ -165,13 +165,13 @@ Keep two fixtures: a header-only page that must fail, and a populated page that 
 
 | This guide | Football implementation |
 | :--- | :--- |
-| Named-source completeness (27 endpoints, 22 bookmaker slots) | `load_contract()` and `_validate_contract()` in `scripts/ingest_spider.py`; `config/datasources.json`; `tests/test_config_manifest.py` |
-| Header-only table rejection | `_table_data_rows()` and `assess_payload()`; `tests/test_ingest_classification.py::test_header_only_table_fails_even_with_pipe_delimiters` |
-| Flattened mobile Markdown streams | `_mobile_stream_rows()` and `assess_payload()`; `tests/test_ingest_classification.py::test_jammed_mobile_stream_rows_pass` |
-| Duplicate odds rows | `_duplicate_rows()` and `assess_payload()`; `tests/test_ingest_classification.py::test_duplicate_table_rows_fail` |
-| Empty state vs success | `NO_OPEN_MARKERS`, `WAF_MARKERS`, and `assess_payload()`; `tests/test_ingest_classification.py::test_legal_empty_states` |
+| Named-source completeness (20 endpoints, 22 bookmaker slots) | `load_contract()`, `_validate_contract()`, and `build_request_plan()` (placing `1x2d.js` at slot #20) in `scripts/ingest_spider.py`; `config/datasources.json` |
+| Header-only table rejection | `_table_data_rows()` and `assess_payload()` in `scripts/ingest_spider.py` |
+| Flattened mobile Markdown streams | `_mobile_stream_rows()` and `assess_payload()` in `scripts/ingest_spider.py` |
+| Duplicate odds rows | `_duplicate_rows()` and `assess_payload()` in `scripts/ingest_spider.py` |
+| Empty state vs success | `NO_OPEN_MARKERS`, `WAF_MARKERS`, and `assess_payload()` (`ah_42.html` / `ou_42.html` legal empty states) in `scripts/ingest_spider.py` |
 | Missing core source / request failure | `assess_payload()` splits core-missing into `errors` (failed) and optional-missing into `warnings` (ok); failures remain in JSONL `state` / `errors` |
-| JS global array (`1x2d.js`) | `extract_euro_cids()` and `parse_euro_history()`; `tests/test_ingest_classification.py::test_1x2d_missing_core_cid_fails` and `test_1x2d_missing_optional_cids_warns` |
+| JS global array (`1x2d.js`) | `extract_euro_cids()` and `parse_euro_history()` in `scripts/ingest_spider.py` |
 | Browser fallback | `_browser_fetch()` behind the adapter's browser-fallback option |
 
 Scope boundary: these checks run before JSONL. The ETLX `GATE_FINAL` runs after JSONL and checks the seven final tables; neither gate replaces the other.
