@@ -19,11 +19,11 @@ task:
     3) ETLX 直装（任一步非 0 立即停，不晋升）：
        ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd64.exe"
        "$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
-    4) 只有 GATE_FINAL=0、7 表、0 视图、PRAGMA integrity_check=ok 才晋升：
+    4) 只有 GATE_FINAL 两项全 0（FinalSevenTables=0、FinalSingleFileJournal=0，已由 pipeline.md 自动切回 journal_mode=DELETE 并过 integrity_check=ok）、7 表、0 视图才晋升：
        SQLITE3="C:/Users/home/AppData/Local/sqlite/3.54.1/sqlite3.exe"
        "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='table';" | grep -qE '^7\r?$'
        "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='view';" | grep -qE '^0\r?$'
-       "$SQLITE3" data/.build/build.db "PRAGMA journal_mode=DELETE; PRAGMA integrity_check;" | tail -n 1 | grep -qE '^ok\r?$'
+       "$SQLITE3" data/.build/build.db "PRAGMA journal_mode; PRAGMA integrity_check;" | tr -d '\r' | paste -sd ',' - | grep -qi '^delete,ok$'
        if [ -f "data/{销售日}/{matchId}.db" ]; then
          cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
        fi

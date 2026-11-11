@@ -93,7 +93,7 @@
 - **阶段 0：赛程索引**。主会话调用 `match-scraper` 模式一拉赛程，落 `data/{销售日}/meta.md`；主会话只读 `meta.md`，按开球时间、用户范围、编号/URL 做最小筛选并拼 `work_order`。索引未就绪不进入抓取；不判断实力、近况、自开盘或盘口。
 - **阶段 1：物理进货**。只搬数据，不思考盘赔，不定胜负。`work_order` 内的场次一次抓完，不在抓取与推演之间交替；逐场落盘 `.db` 后过七表质检，不合格的标记跳过、不阻塞其余场次；跳过的场次计入交付停线清单，不得缩表。
 - **阶段 2：纯逻辑推演**。确认 `.db` 存在且过验；阶段 1 验收后由 `post-review` 按官方 `EvoOntology` 原生直连协议绑定每场真实 `data/{销售日}/{matchId}.db`、运行只读探针并预建锁死该场 `data_source` 的 `task_id`（严禁使用可变硬链接别名），探针通过才读 `deep-analysis`；探针未过不得进入推演，不得先推后补验；EvoOntology 只读看数。每场 `task_id` 独立快照绑定其真实物理 `.db` 路径（`?mode=ro` 纯只读打开），支持单场或按批最多 3 场零串库并行推演。
-- **阶段 3：交付与封存**。主会话（唯一写者）严格走 `recommendation` 工位消费 `announce`，执行双面透镜律（先将 N 份 `announce.memory_summary` 无损原子落盘为 `data/{销售日}/journal.md` 的 `## 深度分析` 操盘草稿纸，过验后再写入 `## 推荐` 并在屏幕直出 7 列表）。卡片深度标准归 `deep-analysis`，防空洞门禁、双段原子封存与交付排版归 `recommendation`；缺一停线，严禁绕过阶段 3 私自写表。
+- **阶段 3：交付与封存**。主会话（唯一写者）必须先 `read_file("skills/recommendation/SKILL.md")` 消费 `announce`，执行双面透镜律（先将 N 份 `announce.memory_summary` 无损原子落盘为 `data/{销售日}/journal.md` 的 `## 深度分析` 操盘草稿纸，过验后再写入 `## 推荐` 并在屏幕直出唯一 7 列表 + 表底 2 串 1）。卡片深度标准归 `deep-analysis`，防空洞门禁、双段原子封存、唯一单表与 2 串 1 交付排版归 `recommendation`；缺一停线，严禁绕过阶段 3 私自写表。
 
 **停线例**：用户问“今天买什么” → 路由阶段 0→1 → 本场 `data/{销售日}/{matchId}.db` 不存在或过验失败 → 硬闸门 6 触发 → 不读 `deep-analysis`、不报胜负 → 输出缺数据清单。
 

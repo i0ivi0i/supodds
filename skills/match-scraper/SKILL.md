@@ -173,7 +173,7 @@ ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd6
 
 ### 4.2 GATE_FINAL 与晋升
 
-确认 `GATE_FINAL=0` 且 `PRAGMA integrity_check=ok` 后晋升至最终库：
+`data/pipeline.md` 的 `# GATE_FINAL`（`DATA_QUALITY`）包含 `FinalSevenTables` 与 `FinalSingleFileJournal`（原生 `before_sql` 自动执行 `PRAGMA wal_checkpoint(TRUNCATE)` 与 `PRAGMA journal_mode = DELETE`，并断言 `journal_mode=delete` 且 `integrity_check=ok`，确保下游 `?mode=ro` 纯只读连接零 `-wal`/`-shm` 伴生文件）。确认两项 `violations=0` 后晋升至最终库：
 ```bash
 [ -f "data/{销售日}/{matchId}.db" ] && cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
 cp data/.build/build.db "data/{销售日}/{matchId}.db" && rm -rf data/.build

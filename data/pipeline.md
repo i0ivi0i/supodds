@@ -1281,3 +1281,27 @@ WITH checks(gate, observed, expected) AS (
 )
 SELECT COALESCE(SUM(CASE WHEN observed = expected THEN 0 ELSE 1 END), 0) AS violations FROM checks;
 ```
+
+## FinalSingleFileJournal
+
+```yaml
+name: FinalSingleFileJournal
+description: "Checkpoint WAL, enforce single-file DELETE journal mode, and verify integrity_check=ok via ETLX native DATA_QUALITY."
+connection: "sqlite3:data/.build/build.db"
+before_sql:
+  - "PRAGMA wal_checkpoint(TRUNCATE)"
+  - "PRAGMA journal_mode = DELETE"
+query: gate_sqlite_single_file
+column: violations
+check_only: true
+active: true
+```
+
+```sql
+-- gate_sqlite_single_file
+SELECT CASE
+  WHEN lower((SELECT journal_mode FROM pragma_journal_mode)) = 'delete'
+   AND lower((SELECT integrity_check FROM pragma_integrity_check LIMIT 1)) = 'ok'
+  THEN 0 ELSE 1
+END AS violations;
+```

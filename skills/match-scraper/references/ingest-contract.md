@@ -58,7 +58,7 @@ ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd6
 
 For `亚盘` and `大小球`, when one company has multiple records with the same opening line, the three opening columns come from the earliest record, the three latest columns come from the latest record, and `更新时间` is the latest timestamp. Never take the whole latest row, because that mislabels a later reopening as the opening line.
 
-`GATE_FINAL` asserts: `final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, non-empty Euro/Asian/over-under history, `team_info_rows=1 + 阵容 + 伤停`, and `team_info_types=1`. `team_info_types` requires exactly one match-info row; lineup and injury rows are loaded verbatim when published and may be 0 when officially absent (never fabricated). `PRAGMA integrity_check` must return `ok`.
+`GATE_FINAL` runs two ETLX `DATA_QUALITY` rules: `FinalSevenTables` (`final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, `euro_core_anchors=4`, non-empty Euro/Asian/over-under history, `team_info_rows=1 + 阵容 + 伤停`, `team_info_types=1`) and `FinalSingleFileJournal` (`before_sql` runs `PRAGMA wal_checkpoint(TRUNCATE)` + `PRAGMA journal_mode = DELETE`, then asserts `journal_mode=delete` and `PRAGMA integrity_check=ok` so read-only `?mode=ro` readers never leave `-wal`/`-shm` sidecars). Both rules must return `violations=0`.
 
 Promote only after the gate:
 
