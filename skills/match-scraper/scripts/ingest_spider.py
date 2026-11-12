@@ -1246,9 +1246,11 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
     if not meta_path.exists() or not score_map:
         return False
     lines = meta_path.read_text(encoding="utf-8").splitlines()
+    # Scores go to the main table only; the cross-day presale table stays as written.
+    presale_at = next((i for i, row in enumerate(lines) if "归属销售日" in row), len(lines))
     changed = False
     new_lines: list[str] = []
-    for line in lines:
+    for line in lines[:presale_at]:
         stripped = line.strip()
         if stripped.startswith("|") and "---" not in stripped:
             cells = [c.strip() for c in stripped.strip("|").split("|")]
@@ -1264,7 +1266,7 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
                 line = "| " + " | ".join(cells) + " |"
         new_lines.append(line)
     if changed:
-        meta_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        meta_path.write_text("\n".join(new_lines + lines[presale_at:]) + "\n", encoding="utf-8")
     return changed
 
 
