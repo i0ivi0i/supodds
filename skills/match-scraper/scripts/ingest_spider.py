@@ -1147,7 +1147,6 @@ def _write_schedule_files(
     root: Path,
     sales_date: str,
     today_matches: list[dict[str, Any]],
-    cross_day_matches: list[dict[str, Any]],
     source_url: str,
 ) -> tuple[str, str]:
     day_dir = root / "data" / sales_date
@@ -1165,7 +1164,7 @@ def _write_schedule_files(
     if today_matches:
         seq_str = f"{today_matches[0]['code']} ～ {today_matches[-1]['code']}（共 {len(today_matches)} 场）"
     else:
-        seq_str = f"无（实时流含跨日预售 {len(cross_day_matches)} 场）"
+        seq_str = "无"
 
     meta_lines = [
         f"# {sales_date} 竞彩足球赛程与【推演源数据】总览 (meta.md)",
@@ -1199,23 +1198,6 @@ def _write_schedule_files(
     else:
         meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` |")
 
-    if cross_day_matches:
-        meta_lines.extend(
-            [
-                "",
-                "---",
-                "",
-                "## 附：实时 Feed 跨日预售赛程备查（按 `SKILL.md §2.2` 跨日记录不计入当日）",
-                "",
-                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 归属销售日 | 状态 |",
-                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
-            ]
-        )
-        for m in cross_day_matches:
-            meta_lines.append(
-                f"| {m['code']} | {m['matchId']} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {m['sales_date']} | {m['status_cn']} |"
-            )
-
     meta_path.write_text("\n".join(meta_lines) + "\n", encoding="utf-8")
 
     journal_block_lines = [
@@ -1223,7 +1205,6 @@ def _write_schedule_files(
         "",
         f"- **销售日**：{sales_date}（{wk_cn}），当日开售 **{len(today_matches)} 场**（{seq_str}）。",
         f"- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `{source_url}`，`impersonate: \"safari184_ios\"`，状态 `200`。",
-        f"- **跨日预售**：实时流另含跨日预售 **{len(cross_day_matches)} 场**（不计入当日 `work_order`）。",
         f"- **落盘**：`data/{sales_date}/meta.md` 已同步更新。",
     ]
     journal_block = "\n".join(journal_block_lines)
@@ -1246,11 +1227,9 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
     if not meta_path.exists() or not score_map:
         return False
     lines = meta_path.read_text(encoding="utf-8").splitlines()
-    # Scores go to the main table only; the cross-day presale table stays as written.
-    presale_at = next((i for i, row in enumerate(lines) if "归属销售日" in row), len(lines))
     changed = False
     new_lines: list[str] = []
-    for line in lines[:presale_at]:
+    for line in lines:
         stripped = line.strip()
         if stripped.startswith("|") and "---" not in stripped:
             cells = [c.strip() for c in stripped.strip("|").split("|")]
@@ -1266,7 +1245,7 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
                 line = "| " + " | ".join(cells) + " |"
         new_lines.append(line)
     if changed:
-        meta_path.write_text("\n".join(new_lines + lines[presale_at:]) + "\n", encoding="utf-8")
+        meta_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
     return changed
 
 
@@ -1308,13 +1287,12 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
         if m["sales_date"] == args.sales_date
         or (not m["sales_date"] and m["code"].startswith(wk_prefix))
     ]
-    cross_day_matches = [m for m in matches if m not in today_matches]
 
     meta_written = None
     journal_written = None
     if not args.no_write:
         meta_written, journal_written = _write_schedule_files(
-            root, args.sales_date, today_matches, cross_day_matches, url
+            root, args.sales_date, today_matches, url
         )
 
     print(
@@ -1324,11 +1302,9 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
                 "mode": "schedule",
                 "sales_date": args.sales_date,
                 "count": len(today_matches),
-                "cross_day_count": len(cross_day_matches),
                 "meta_path": meta_written,
                 "journal_path": journal_written,
                 "matches": today_matches,
-                "cross_day_matches": cross_day_matches,
             },
             ensure_ascii=False,
         )

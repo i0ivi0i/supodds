@@ -64,7 +64,7 @@ metadata:
 
 ### 2.1 直取（扁平 CLI 确定性主路径）
 
-首选直接运行唯一生产脚本 `ingest_spider.py --mode schedule`（内部使用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求 `bf_jc.txt`，在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算、按 `rangeDate` 区分当日与跨日预售，并**默认顺手落盘 `data/{YYYY-MM-DD}/meta.md` 与 `journal.md`**）：
+首选直接运行唯一生产脚本 `ingest_spider.py --mode schedule`（内部使用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求 `bf_jc.txt`，在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算、按 `rangeDate` 仅保留当日比赛并彻底过滤跨日预售，**默认顺手落盘 `data/{YYYY-MM-DD}/meta.md` 与 `journal.md`**）：
 
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
@@ -90,7 +90,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-d
 Feed 前段是联赛字典（`!` 分隔）；中段每条比赛记录以 `!` 分隔，字段以 `^` 分隔（均由 `--mode schedule` 在代码内确定性解析，无需大模型手算）：
 
 - `[0]` 比赛 ID；`[1]` 开球时间 `Y,M0,D,h,m,s`（**月份 0 基，`M0 + 1` 为真实月份**）；`[3]` 状态码；`[4]` 竞彩编号；`[5]` 联赛 ID；`[8]` 主队；`[10]` 客队；`[11–14]` 全场/半场比分；`[20]`（或 `[21]`）归属销售日 `rangeDate`。
-- 按归属销售日过滤当日开售场次；跨日预售场次自动归入 `cross_day_matches` 备查，绝不误算进当日 `work_order`。
+- 按归属销售日严格过滤，仅保留当日开售场次，跨日预售场次直接丢弃不落盘、不输出。
 
 ### 2.3 落盘
 
