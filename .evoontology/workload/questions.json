@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_a4c1ce0dd031dc44",
+      "id": "q_match_read_active",
       "question": "读取当前场次七表全量赛前数据与变盘时序",
       "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-02/2993846.db",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-12/2981459.db",
       "provenance": [
         {
           "origin": "user",
@@ -21,9 +21,9 @@
         "阵容",
         "伤停"
       ],
-      "recorded_at": "2026-11-10T11:49:35.928990+00:00",
+      "recorded_at": "2026-11-12T12:32:44.212490+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-10T11:49:35.929017+00:00"
+  "updated_at": "2026-11-12T12:32:44.212521+00:00"
 }
