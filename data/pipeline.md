@@ -1,7 +1,14 @@
+---
+name: SUPODDS_MATCH_PIPELINE
+author: supodds
+version: 2.0.0
+description: Official ETLX v1.200.10 declarative ELT + DATA_QUALITY pipeline loading one match JSONL into the seven final SQLite tables.
+---
+
 <!-- Direct ETLX: one JSONL read, in-memory temp tables, seven final tables. No staging tables, no views, no post-ETLX cleanup. -->
 # PIPELINE
 
-```yaml
+```yaml metadata
 name: PIPELINE
 description: Load one match JSONL directly into the seven final SQLite tables.
 runs_as: ELT
@@ -10,7 +17,7 @@ active: true
 
 ## DDL_TEAM_INFO
 
-```yaml
+```yaml metadata
 name: DDL_TEAM_INFO
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_team_info
@@ -40,7 +47,7 @@ CREATE TABLE "球队基本情况" (
 
 ## DDL_EURO
 
-```yaml
+```yaml metadata
 name: DDL_EURO
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_euro
@@ -68,7 +75,7 @@ CREATE TABLE "欧指" (
 
 ## DDL_EURO_HISTORY
 
-```yaml
+```yaml metadata
 name: DDL_EURO_HISTORY
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_euro_history
@@ -95,7 +102,7 @@ CREATE TABLE "欧指变盘" (
 
 ## DDL_ASIAN
 
-```yaml
+```yaml metadata
 name: DDL_ASIAN
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_asian
@@ -115,13 +122,13 @@ CREATE TABLE "亚盘" (
   "最新盘口" REAL,
   "最新客水" REAL NOT NULL,
   "更新时间" TEXT NOT NULL,
-  PRIMARY KEY ("比赛ID", "机构编号", "初盘盘口")
+  PRIMARY KEY ("比赛ID", "机构编号")
 ) STRICT;
 ```
 
 ## DDL_ASIAN_HISTORY
 
-```yaml
+```yaml metadata
 name: DDL_ASIAN_HISTORY
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_asian_history
@@ -145,7 +152,7 @@ CREATE TABLE "亚盘变盘" (
 
 ## DDL_OU
 
-```yaml
+```yaml metadata
 name: DDL_OU
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_ou
@@ -165,13 +172,13 @@ CREATE TABLE "大小球" (
   "最新盘口" REAL,
   "最新小球" REAL NOT NULL,
   "更新时间" TEXT NOT NULL,
-  PRIMARY KEY ("比赛ID", "机构编号", "初盘盘口")
+  PRIMARY KEY ("比赛ID", "机构编号")
 ) STRICT;
 ```
 
 ## DDL_OU_HISTORY
 
-```yaml
+```yaml metadata
 name: DDL_OU_HISTORY
 load_conn: "sqlite3:data/.build/build.db"
 load_sql: create_ou_history
@@ -195,7 +202,7 @@ CREATE TABLE "大小球变盘" (
 
 ## BUILD_FINAL
 
-```yaml
+```yaml metadata
 name: BUILD_FINAL
 table: "球队基本情况"
 load_conn: "duckdb:"
@@ -203,6 +210,11 @@ load_before_sql:
   - INSTALL sqlite
   - "ATTACH 'data/.build/build.db' AS DB (TYPE SQLITE)"
   - USE DB
+load_validation:
+  - type: throw_if_empty
+    sql: "SELECT 1 FROM read_json_auto('{file}') HAVING COUNT(DISTINCT endpoint_key) = 20 AND SUM(CASE WHEN state = 'failed' THEN 1 ELSE 0 END) = 0"
+    msg: "Input JSONL failed 20-endpoint completeness or contains failed endpoint state!"
+    active: true
 load_sql: build_final_direct
 load_after_sql:
   - USE memory
@@ -423,6 +435,7 @@ parsed AS (
       WHEN 48 THEN '香港马会'
     END AS bookmaker,
     (detail->>'oddsId')::INTEGER AS odds_id,
+    coalesce((detail->>'num')::INTEGER, 1) AS line_num,
     (detail->>'firstHomeOdds')::DOUBLE AS first_home,
     (detail->>'firstDrawOdds')::DOUBLE AS first_line,
     (detail->>'firstAwayOdds')::DOUBLE AS first_away,
@@ -433,9 +446,10 @@ parsed AS (
     strftime(to_timestamp((detail->>'modifyTime')::BIGINT) AT TIME ZONE 'Asia/Shanghai', '%Y-%m-%d %H:%M') AS modify_iso
   FROM details
   WHERE (company->>'companyId')::INTEGER IN (1, 3, 8, 12, 42, 47, 48)
+    AND coalesce((detail->>'num')::INTEGER, 1) = 1
 )
 SELECT
-  match_id, company_id, bookmaker, odds_id,
+  match_id, company_id, bookmaker, odds_id, line_num,
   first_home, first_line, first_away, home, line, away,
   modify_ts, modify_iso
 FROM parsed;
@@ -475,6 +489,7 @@ parsed AS (
       WHEN 48 THEN '香港马会'
     END AS bookmaker,
     (detail->>'oddsId')::INTEGER AS odds_id,
+    coalesce((detail->>'num')::INTEGER, 1) AS line_num,
     (detail->>'firstHomeOdds')::DOUBLE AS first_over,
     (detail->>'firstDrawOdds')::DOUBLE AS first_line,
     (detail->>'firstAwayOdds')::DOUBLE AS first_under,
@@ -485,9 +500,10 @@ parsed AS (
     strftime(to_timestamp((detail->>'modifyTime')::BIGINT) AT TIME ZONE 'Asia/Shanghai', '%Y-%m-%d %H:%M') AS modify_iso
   FROM details
   WHERE (company->>'companyId')::INTEGER IN (1, 3, 8, 12, 42, 47, 48)
+    AND coalesce((detail->>'num')::INTEGER, 1) = 1
 )
 SELECT
-  match_id, company_id, bookmaker, odds_id,
+  match_id, company_id, bookmaker, odds_id, line_num,
   first_over, first_line, first_under, over, line, under,
   modify_ts, modify_iso
 FROM parsed;
@@ -1059,13 +1075,9 @@ INSERT INTO DB."亚盘" (
 WITH ranked AS (
   SELECT a.*,
          row_number() OVER (
-           PARTITION BY a.match_id, a.company_id, a.first_line
-           ORDER BY a.modify_ts ASC, a.odds_id ASC
-         ) AS rn_first,
-         row_number() OVER (
-           PARTITION BY a.match_id, a.company_id, a.first_line
-           ORDER BY a.modify_ts DESC, a.odds_id DESC
-         ) AS rn_last
+           PARTITION BY a.match_id, a.company_id
+           ORDER BY a.line_num ASC, a.modify_ts DESC, a.odds_id DESC
+         ) AS rn_main
   FROM asian_odds a
   WHERE a.first_home IS NOT NULL
     AND a.first_line IS NOT NULL
@@ -1073,23 +1085,14 @@ WITH ranked AS (
     AND a.home IS NOT NULL
     AND a.line IS NOT NULL
     AND a.away IS NOT NULL
-),
-first_rows AS (
-  SELECT * FROM ranked WHERE rn_first = 1
-),
-last_rows AS (
-  SELECT * FROM ranked WHERE rn_last = 1
 )
 SELECT
-  f.match_id, f.company_id, f.bookmaker,
-  f.first_home, f.first_line, f.first_away,
-  l.home, l.line, l.away, l.modify_iso
-FROM first_rows f
-JOIN last_rows l
-  ON f.match_id = l.match_id
- AND f.company_id = l.company_id
- AND f.first_line = l.first_line
-ORDER BY f.company_id, f.first_line;
+  r.match_id, r.company_id, r.bookmaker,
+  r.first_home, r.first_line, r.first_away,
+  r.home, r.line, r.away, r.modify_iso
+FROM ranked r
+WHERE r.rn_main = 1
+ORDER BY r.company_id;
 
 INSERT INTO DB."亚盘变盘" (
   "比赛ID", "机构编号", "机构", "状态", "变盘时间", "主水", "盘口", "客水"
@@ -1135,13 +1138,9 @@ INSERT INTO DB."大小球" (
 WITH ranked AS (
   SELECT o.*,
          row_number() OVER (
-           PARTITION BY o.match_id, o.company_id, o.first_line
-           ORDER BY o.modify_ts ASC, o.odds_id ASC
-         ) AS rn_first,
-         row_number() OVER (
-           PARTITION BY o.match_id, o.company_id, o.first_line
-           ORDER BY o.modify_ts DESC, o.odds_id DESC
-         ) AS rn_last
+           PARTITION BY o.match_id, o.company_id
+           ORDER BY o.line_num ASC, o.modify_ts DESC, o.odds_id DESC
+         ) AS rn_main
   FROM over_under o
   WHERE o.first_over IS NOT NULL
     AND o.first_line IS NOT NULL
@@ -1149,23 +1148,14 @@ WITH ranked AS (
     AND o."over" IS NOT NULL
     AND o.line IS NOT NULL
     AND o."under" IS NOT NULL
-),
-first_rows AS (
-  SELECT * FROM ranked WHERE rn_first = 1
-),
-last_rows AS (
-  SELECT * FROM ranked WHERE rn_last = 1
 )
 SELECT
-  f.match_id, f.company_id, f.bookmaker,
-  f.first_over, f.first_line, f.first_under,
-  l."over", l.line, l."under", l.modify_iso
-FROM first_rows f
-JOIN last_rows l
-  ON f.match_id = l.match_id
- AND f.company_id = l.company_id
- AND f.first_line = l.first_line
-ORDER BY f.company_id, f.first_line;
+  r.match_id, r.company_id, r.bookmaker,
+  r.first_over, r.first_line, r.first_under,
+  r."over", r.line, r."under", r.modify_iso
+FROM ranked r
+WHERE r.rn_main = 1
+ORDER BY r.company_id;
 
 INSERT INTO DB."大小球变盘" (
   "比赛ID", "机构编号", "机构", "状态", "变盘时间", "大球", "盘口", "小球"
@@ -1207,7 +1197,7 @@ ORDER BY o.company_id, o.ts_iso ASC, o.min_source_index DESC;
 
 # GATE_FINAL
 
-```yaml
+```yaml metadata
 name: GATE_FINAL
 description: "Data quality gate for the seven final tables."
 runs_as: DATA_QUALITY
@@ -1216,7 +1206,7 @@ active: true
 
 ## FinalSevenTables
 
-```yaml
+```yaml metadata
 name: FinalSevenTables
 description: "Seven tables, zero views, 20 data status rows, 22 bookmaker status rows."
 connection: "duckdb:"
@@ -1265,11 +1255,13 @@ WITH checks(gate, observed, expected) AS (
     CASE WHEN (SELECT COUNT(*) FROM DB."欧指变盘" WHERE "来源端点" <> '1x2d.js') = 0
           AND (SELECT COUNT(DISTINCT "来源端点") FROM DB."欧指变盘") = 1 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'asian_rows',
-    CASE WHEN (SELECT COUNT(*) FROM DB."亚盘") > 0 THEN 1 ELSE 0 END, 1
+    CASE WHEN (SELECT COUNT(*) FROM DB."亚盘") BETWEEN 1 AND 7
+          AND (SELECT COUNT(*) FROM DB."亚盘") = (SELECT COUNT(DISTINCT "机构编号") FROM DB."亚盘") THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'asian_history_rows',
     CASE WHEN (SELECT COUNT(*) FROM DB."亚盘变盘") > 0 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'ou_rows',
-    CASE WHEN (SELECT COUNT(*) FROM DB."大小球") > 0 THEN 1 ELSE 0 END, 1
+    CASE WHEN (SELECT COUNT(*) FROM DB."大小球") BETWEEN 1 AND 7
+          AND (SELECT COUNT(*) FROM DB."大小球") = (SELECT COUNT(DISTINCT "机构编号") FROM DB."大小球") THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'ou_history_rows',
     CASE WHEN (SELECT COUNT(*) FROM DB."大小球变盘") > 0 THEN 1 ELSE 0 END, 1
   UNION ALL SELECT 'team_info_rows',
@@ -1292,7 +1284,7 @@ SELECT COALESCE(SUM(CASE WHEN observed = expected THEN 0 ELSE 1 END), 0) AS viol
 
 ## FinalSingleFileJournal
 
-```yaml
+```yaml metadata
 name: FinalSingleFileJournal
 description: "Checkpoint WAL, enforce single-file DELETE journal mode, and verify integrity_check=ok via ETLX native DATA_QUALITY."
 connection: "sqlite3:data/.build/build.db"

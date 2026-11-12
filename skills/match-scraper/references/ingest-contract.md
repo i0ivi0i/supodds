@@ -47,7 +47,7 @@ set -e
 JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
 mkdir -p data/.build
 rm -f data/.build/build.db
-ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd64.exe"
+ETLX="C:/Users/home/AppData/Local/etlx/1.200.10-linking/etlx-windows-linking-amd64.exe"
 "$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
 ```
 
@@ -55,7 +55,7 @@ ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd6
 
 `球队基本情况` has 14 fixed columns: `比赛ID`, `数据类型`, `联赛`, `主队`, `客队`, `开球时间`, `竞彩编号`, `销售日`, `队伍`, `身份`, `号码`, `姓名`, `位置`, `伤停原因`. Its primary key is `比赛ID + 数据类型 + 队伍 + 身份 + 姓名 + 号码`; match-info rows use an empty string for `号码`, lineup and injury rows use the real number. Row order is match info, home starters, away starters, home bench, away bench, home injuries, away injuries. Lineups are optional and may be absent; injuries remain required.
 
-For `亚盘` and `大小球`, when one company has multiple records with the same opening line, the three opening columns come from the earliest record, the three latest columns come from the latest record, and `更新时间` is the latest timestamp. Never take the whole latest row, because that mislabels a later reopening as the opening line.
+For `亚盘` and `大小球`, `data/pipeline.md` strictly filters Titan007 `HandicapDataInterface.ashx` (`$.companies[*].details[*]`) to `coalesce((detail->>'num')::INTEGER, 1) = 1` (the official main line `num=1`), enforcing `PRIMARY KEY ("比赛ID", "机构编号")` so each of the 7 tracked bookmakers has exactly 1 main-line summary row (`<= 7` rows total, zero secondary-line `num=2..4` slot cross-contamination).
 
 `GATE_FINAL` runs two ETLX `DATA_QUALITY` rules: `FinalSevenTables` (`final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, `euro_core_anchors=4`, non-empty Euro/Asian/over-under history, `euro_history_sources=1` matching `'1x2d.js'`, `team_info_rows=1 + 阵容 + 伤停`, `team_info_types=1`) and `FinalSingleFileJournal` (`before_sql` runs `PRAGMA wal_checkpoint(TRUNCATE)` + `PRAGMA journal_mode = DELETE`, then asserts `journal_mode=delete` and `PRAGMA integrity_check=ok` so read-only `?mode=ro` readers never leave `-wal`/`-shm` sidecars). Both rules must return `violations=0`.
 

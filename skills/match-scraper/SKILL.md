@@ -165,7 +165,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 set -e
 JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
 mkdir -p data/.build && rm -f data/.build/build.db
-ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd64.exe"
+ETLX="C:/Users/home/AppData/Local/etlx/1.200.10-linking/etlx-windows-linking-amd64.exe"
 "$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
 ```
 

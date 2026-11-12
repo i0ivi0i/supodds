@@ -74,6 +74,8 @@ metadata: { "emoji": "📊" }
 
 `work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`（`adopted_methods` / `active_hypotheses` / `league_profile`）、`prior_contract_card`（填满的输入 `work_order`、输出 `announce` 与停线完整样例见 `references/03-裁决与交接.md`）。
 
+- **子代理派单零 SQL 硬编码律（对齐官方 `_MAX_RESOLVE = 5` 动态接地协议）**：主会话在 `N >= 3` 派发单场子代理工单时，只传递场次身份与预建 `evo_task_id`，**严禁在派单提示词中手写任何 `SELECT` 语句或臆造表名**；子代理必须严格按 `references/01-看数与物理基准.md §1.2.2` 分 **2 批**（每批 `len(mentions) <= 5`，防止触发官方 `_MAX_RESOLVE = 5` 的 `skipped` 截断）调用 `resolve_ontology_task`，完全从激活本体返回的 `mappings` 与 `evidence` 动态获取真实中文七表查询。
+
 - **临开球反抢跑硬门**：不早于开球时间立即标已开赛跳过。无论距开球剩几分钟，严禁跳过任何概念接地与核销批次、七表 `execute_ontology_query` 或 `graphify` 三触点；途中到点开球立即按 `[已开赛中止/不补造赛前预测]` 停线。
 - **方法校准与临盘复核**：读取 `method_notes` 与 `prior_contract_card`（缺失时读本技能 `wiki/index.md`）；只通过 EvoOntology 读本场七表，不读原始 SQLite、不读 `{matchId}.md`、不写临时脚本。
 - **防未来函数与历史复演隔离（No Look-Ahead Bias / 严禁时间穿越）**：严格区分实时赛前、未见答案盲测、已知答案复演；推演与盲测时，所有赔率时序（`*变盘` 表）、伤停与基本面必须严格截断于决策时刻 $t \le t_{\text{decision}} < t_{\text{kickoff}}$，严禁混入开球后滚球数据、完场比分、赛后技统（如赛后 xG）或利用已知赛果反向挑选盘赔特征；凡已见比分结果即标「已知答案复演」，仅作过程审计，严禁计入盲测战绩或样本外验证分母。
