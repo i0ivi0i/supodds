@@ -6,7 +6,7 @@ metadata: { "emoji": "🎯" }
 
 # 推荐输出（recommendation）
 
-> **唯一职责**：封存与交付，不改判。输入是 `deep-analysis` 的 `announce` 两段；本 skill 负责在 `data/{销售日}/journal.md` 中**先原子化封存 `## 深度分析`（完整落盘 N 份 `announce.memory_summary` 四维契约卡与图谱认知基因），再核验、组装并写入 `## 推荐`（7 列表与 2 串 1）**，绝不改判、绝不未封存契约卡就直接写 7 列表。深度分析过程不在这里重写。
+> **唯一职责**：终场零 Shell 验签与清爽总装交付，不改判。在进入本技能（阶段 3）之前，全部 N 场 `announce`（`comprehensive_assessment` + `memory_summary` 四维契约卡）已在阶段 2 按“1 场 = 1 次原子封存（1-Match = 1-Patch）”逐场实时封存入 `data/{销售日}/journal.md` 的 `## 深度分析` 段；本 skill **只负责凭官方 MCP 回执零 Shell 核验 `Count(已封存契约卡) ≡ N`，随后单独将 `## 推荐`（人类友好单行 7 列表与 2 串 1）追加写入 `journal.md`**，绝不改判、绝不在阶段 3 把 N 场契约卡与 7 列表攒在一起合并封存、绝不调用 `exec_command` 裸读 `.evoontology/trajectories/*.json`。深度分析过程不在这里重写。
 
 **默认玩法**：主人主玩 Polymarket 1X2，默认只推荐胜负平；亚盘、大小球、比分只作分析依据，不自动计为投注推荐。只有主人明确要求且赛前实际发布的其他玩法，才按对应口径单独统计；标注观望的玩法不计入命中。历史多玩法账保留原口径，不重算。首选命中、双选覆盖、独立泊松分别记录，不能互相替代。
 
@@ -19,8 +19,8 @@ metadata: { "emoji": "🎯" }
 | # | 检查点 | 做什么 | 通过门 | 失败动作 |
 |---|---|---|---|---|
 | 1 | 接单 | 收齐本批 `announce` 两段，确认 N、场次、首选/次选、契约卡 | N 场齐全；资料验收通过 | 缺场停线，不交付半成品 |
-| 2 | 封存与核验 | 将 N 份 `announce.memory_summary` 原子落盘至 `data/{销售日}/journal.md` 的 `## 深度分析`；核验每张卡 `ten_steps` = 10 项、`regime` 与 `market_vector` 残差坐标齐全、四维卡 `falsifiers` 反证条件非空量化，且过草稿纸防空洞门禁（含图谱认知基因、三端否定质询与机构时序抓包） | `journal.md` 内 `## 深度分析` 已物理存在且 Count(契约卡) ≡ N；缺卡或空洞打发停线 | 缺卡、缺 10 项、缺残差坐标、缺反证或卡片空洞打发停线，不组装 |
-| 3 | 组装 | 按已封存卡片字段原样拼 7 列表；不手打、不改方向 | 列数、字段、链接格式全对 | 回退到对应卡片重拼 |
+| 2 | 热封存核验 | 核验 N 场 `announce` 是否已在阶段 2 逐场单独封存至 `data/{销售日}/journal.md` 的 `## 深度分析`；核验每张卡 `ten_steps` = 10 项、`regime` 与 `market_vector` 残差坐标齐全、四维卡 `falsifiers` 反证条件非空量化，且过草稿纸防空洞门禁 | `journal.md` 内 `## 深度分析` 已物理存在且 Count(契约卡) ≡ N；缺卡或空洞打发停线 | 若发现阶段 2 未逐场封存或 Count(契约卡) < N，直接停线退回阶段 2 逐场封存，严禁在阶段 3 把契约卡与 7 列表合并一次性塞入 |
+| 3 | 清爽组装 | 按已封存卡片字段映射 7 列表；第 6 列输出 60~90 字单行人类易读破译（零换行符、零代码键名） | 列数、字段、链接格式全对，终端单行对齐无折行乱码 | 回退到对应卡片重拼 |
 | 4 | 门禁 | 核验真实工具轨迹、无降级卡、无假链接 | 全通过 | 报警并阻断 |
 | 5 | 交付 | 在同一 `journal.md` 写 `## 推荐` 与 2 串 1；推唯一 7 列表 + 表底 2 串 1；记录投递状态 | `## 深度分析` 与 `## 推荐` 成对落盘；`N>=2` 且非全观望时必含 2~3 组 2 串 1；有真实回执或标待投递 | 只补投递，不重算 |
 
@@ -54,7 +54,7 @@ metadata: { "emoji": "🎯" }
 | 3 | 胜负平 | **首选 + 次选**，两项不同，不折行；禁止写“终审人话指令” |
 | 4 | 让球 | 官方 `sporttery.letBall`（如 `[-1]`）+ 物理三维推演选项；禁止幻觉让球数 |
 | 5 | 胜/平/负点概率（OO-EPC去水） | `胜 XX.X% / 平 XX.X% / 负 XX.X%`（禁止 `0.xx` 小数；未执行写“未执行”，禁止写“真实赛果剧本”） |
-| 6 | 庄家诱盘破译 | 四要素结构：`[初盘形态] ➔ [四流派去水对质(尖锐/零售/哨兵/共识)] ➔ [临盘水位位移Δw/delta_w_late] ➔ [算子裁决(掩护出货/共振设防/内幕警报)]`（见 `deep-analysis/wiki/concepts/01-de-vigging-and-oo-epc.md` §三）；**每个具体数字必带 `机构编号(CID)` + 列名**，至少呈现 **两类以上不同流派机构** 真实对质，严禁单一眼光 |
+| 6 | 庄家诱盘破译 | **人类友好单行精炼版（60~90字）**：用流畅大白话写清【核心伤停/背景 + 两类以上流派机构(`平博(177)`/`皇冠(545)`/`澳彩(80)`/`体彩(1129)`)初终盘与水位关键动作 + 庄家真实意图与落槌结论】；**严禁在单元格内出现任何换行符（`\n`）或反引号代码式键名（如 `` `最新客胜赔率=2.17` ``），确保终端表格一眼看懂、绝不撑爆乱码**（完整四时点机器抓包保留在 `## 深度分析` 契约卡内） |
 | 7 | Polymarket 真实链接 | 真实可点链接，或 `[官方未开盘]`；格式见 §1.3 |
 
 - 只交唯一一张 7 列表（2 串 1 放表底，严禁分核心/次级两张表）；比分、亚盘、大小球默认只作分析依据。
@@ -69,9 +69,9 @@ metadata: { "emoji": "🎯" }
 
 ### 3.2 保存与门禁（Pre-Render Validation Gate）
 
-1. **双段原子封存硬锁（先封存 `## 深度分析` 契约卡，后写入 `## 推荐` 7 列表）**：在 `data/{销售日}/journal.md` 中，必须先将本批 N 场 `announce.memory_summary`（契约卡 v3 Schema 见 `skills/deep-analysis/references/03-裁决与交接.md`）无损写入 `## 深度分析` 段，经下方门禁核验通过后，才可追加写入 `## 推荐`（手动触发用 `## 推荐（{HH:MM}）` 保留旧段）及每场一行 `paper-application` 留痕。**严禁缺少 `## 深度分析` 契约卡就单独写 7 列表！**
-2. **黑盒化官方轨迹验签门禁（Zero-Knowledge Trajectory Attestation Gate）**：
-   - 提取每张卡 `data_ref.evo_task_id`，按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验 `.evoontology/trajectories/{evo_task_id}.json`（或 `tasks/{evo_task_id}.json`）：① 版本、终态与终审裁决一致守恒（`status=="completed"`，且 `final_answer.verdict` 与 `decision` 100% 逐字一致）；② 语义接地与无截断守恒（`semantic_calls` 非空且无跳过，`truncated_events==[]`）；③ 动态硬约束守恒（`constraints_failed==[]`）；④ 七表零截断全覆盖守恒（`len(events)>=9` 且实时 payload 均 `ok==true, result.truncated==false`，具备唯一 `devig_oo_epc_batch` 原生批量去水凭证与 Graphify 真实调用记录；注：轨迹文件中的 `result_truncated` 仅代表 2,000 字符日志预览截断，数据零截断唯一以 `result.truncated == false` 及 `truncated_events == []` 为准）。
+1. **阶段 2 单场原子封存前置校验与阶段 3 纯总装硬锁**：进入阶段 3 时，`data/{销售日}/journal.md` 的 `## 深度分析` 段必须已经由阶段 2 按“1 场 = 1 次 `apply_patch`”逐场封存满 N 张契约卡；本阶段经下方门禁核验通过后，**只单独追加写入 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**。**绝对严禁出现“即将 N 场契约卡与 7 列表原子封存”的攒大招合并写入行为！**
+2. **官方 MCP 内存回执零 Shell 验签门禁（Zero-Shell Trajectory Attestation Gate）**：
+   - 提取每张卡 `data_ref.evo_task_id`，**直接根据上游 `finish_ontology_task` 返回的官方内存完成回执与 `mcp__evoontology__ontology_workflow_status(workspace="...")`（验证 `running_tasks == []` 且 `completed_tasks` 递增）核验 4 条黑盒守恒定律，100% 严禁调用 `exec_command` / `Get-Content` 裸读 `.evoontology/trajectories/*.json` 或 `.evoontology/tasks/*.json` 文件**：① 版本、终态与终审裁决一致守恒（`task_status=="completed"`，且 `final_answer.verdict` 与 `decision` 100% 逐字一致）；② 语义接地与无截断守恒（`semantic_calls` 非空且无跳过，`truncated_events==[]`）；③ 动态硬约束守恒（`constraints_failed==[]`）；④ 七表零截断全覆盖守恒（`len(events)>=9` 且实时 payload 均 `ok==true, result.truncated==false`，具备唯一 `devig_oo_epc_batch` 原生批量去水凭证与 Graphify 调用记录）。
    - **Wiki 知识路由硬校验**：契约卡必含 `wiki_scan`（`table: "index.md#三"`, `rows: 9`）与 `wiki_hits`（非空时每个 `page` 必须指向真实存在的 `concepts/0X-*.md` 或 `playbooks/0X-*.md`，`status: "stable"`, `not_check: "passed"`，`trigger` 引当场数字）。
    - **防降级与草稿纸防空洞门禁**：必须包含 `regime`、`market_vector`（含 `delta_w_late` 与 `delta_over_late`）、【图谱认知基因】、完整【四维认知契约卡】及 W1–W7 标签（含 W2 四时点轨迹与 W4 `22人首发 + 伤停` 双核）；任一项不满足即按 `status: "blocked"` 拦截退回！
 3. **推送**：保存入账后第一视觉直出 7 列表 + 2 串 1（超过 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；开球后补发标“迟到报告”）。

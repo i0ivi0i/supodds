@@ -13,7 +13,7 @@ metadata: { "emoji": "📊" }
 | 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、法定做市商名册核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
 | 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
 | 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
-| 交接 | 写两张卡，调 `finish_ontology_task` 锁死最终裁决，装 `announce` 两段 | 字段齐全，`final_answer.verdict` 与 `decision` 100% 一致，无人类报告/原始盘口表 | 字段缺失、裁决不一致或夹带展示表 → 停线，回落槌修正 |
+| 交接与热封存 | 写两张卡，调 `finish_ontology_task` 锁死最终裁决，装 `announce` 两段并由主会话**当场立即追加热封存入 `data/{销售日}/journal.md` 的 `## 深度分析`** | 字段齐全，`final_answer.verdict` 与 `decision` 100% 一致，已完成本场热封存 | 字段缺失、裁决不一致或未当场热封存 → 停线，回落槌修正 |
 
 **唯一停线总则**：任何硬门失败 → 停线；Graphify/论文不可用只降级并记录；不得用常识补赔率。停线只回到上一工位或主会话，不跨阶段硬推。
 
@@ -21,15 +21,15 @@ metadata: { "emoji": "📊" }
 
 ```text
 接单: 核对 work_order + 开球时间 + 主客队 + Pre-Kickoff Integrity Gate（宁停线不抢跑）
-看数(固定3轮确定性批处理，严禁提前 finish_ontology_task):
-  Round 1: 复用/启动 Evo Task -> execute_ontology_query(ev_sql_01_fundamentals) + browse_semantics + 2批核心概念与做市商基准 resolve_ontology_task(每批<=5，覆盖全部9条标准零截断 SQL)
-  Round 2: 一次性并发执行 ev_sql_02..09 共8条标准零截断 SQL(与 Round 1 的 ev_sql_01 合计 9 条 SQL 全部 truncated == false)
-  Round 3: 唯一单次调用 devig_oo_epc_batch(items=21家机构，严禁再调单点 devig_oo_epc) + 1次 mcp__graphify__query_graph
+看数(遵循 ruc-datalab/EvoOntology 官方 Active Access 协议，后台静默执行，严禁在聊天框刷屏播报“X条零截断 SQL 已完成”口号，严禁提前 finish_ontology_task):
+  Step A: 复用/启动 Evo Task -> browse_semantics + resolve_ontology_task(每批<=5，按需接地七表映射与约束)
+  Step B: 静默调用 execute_ontology_query 零截断读取七表全量与变盘关键帧/四时点导数(确保每次返回 result.truncated == false；若遇 error 或 truncated: true 自动修正查询参数重试)
+  Step C: 唯一单次调用 devig_oo_epc_batch(items=21家机构，严禁再调单点 devig_oo_epc) + mcp__graphify__query_graph
 推演: 读 wiki/index.md §三 路由表 -> 按需最多点开 2~3 篇真实命中的 wiki/ 卡片 -> 走完10步三维落槌
-交接: 定稿 decision 后调用 finish_ontology_task(确保 final_answer.verdict 与 decision 100% 一致) -> 组装 comprehensive_assessment 与 memory_summary(过4条守恒定律验签)
+交接与单场原子热封存(1-Match = 1-Patch Hard Lock): 每定稿 1 场的 decision 后立即调用该场 finish_ontology_task(获取官方内存完成回执，确保 final_answer.verdict 与 decision 100% 一致) -> 组装本场 announce 两段 -> 趁本场记忆最鲜活时当场立即单独执行 1 次 apply_patch 追加写入 data/{销售日}/journal.md 的 `## 深度分析` -> 本场落盘成功后才准处理下一场(严禁将 2 场及以上契约卡合并成一个 patch，严禁等全部场次算完再与 7 列表一起集中封存，严禁调用 exec_command 裸读 .evoontology/trajectories/*.json)
 ```
 
-**禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、裸读 `.evoontology/tasks/*.json`。
+**禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、向用户刷屏喊内部 SQL 打卡口号、用 `exec_command` 裸读 `.evoontology/tasks/*.json` 或 `.evoontology/trajectories/*.json`。
 
 **参考文件与读取门**
 
@@ -80,7 +80,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 集中完成语义接地（`<= 3` 次调用）与 `execute_ontology_query` 零截断查齐本场七表（完整执行 `ev_sql_01..09` 全部 9 条标准零截断 SQL 模板，严禁平铺 `LIMIT`，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
+**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 及官方 `ontology-interaction-protocol.md` 静默完成语义接地（`<= 3` 次调用）与 `execute_ontology_query` 零截断查齐本场七表（覆盖七表全维度与四时点末段导数，严禁平铺 `LIMIT`，严禁向用户刷屏播报 SQL 完成口号，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
 
 **过门条件**：`semantic_calls` 接地完整，七表 `events` 均有真实零截断回执（`len(events) >= 9` 且每条 `truncated == false`），`coverage_status` 完整，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。
 

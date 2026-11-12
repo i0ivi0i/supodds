@@ -28,7 +28,7 @@ metadata: { "emoji": "📋" }
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张赔率与变盘表非空）；人类简报 `.md` 仅作可选看板，绝不作唯一物理基准。
 - [ ] **严禁轻浮借口归因**：严禁以“闪电丢球/红牌/绝杀/天气”免责；未命中必须穿透三张 `*变盘` 表排查 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`（Winkelmann 2026 & Levitt 2004）。
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
-- [ ] **EvoOntology 视网膜与 Graphify 轨迹核验**：定位 `.evoontology/trajectories/{evo_task_id}.json`（或 `.evoontology/tasks/{evo_task_id}.json`），按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 核验赛前轨迹闭环（版本与终态及 `final_answer.verdict == decision` 守恒、语义接地无截断守恒、动态硬约束守恒、9 条标准查询七表零截断全覆盖守恒 `len(events) >= 9` 且实时 `result.truncated == false`），并核验 Graphify 三触点调用；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
+- [ ] **EvoOntology 视网膜与 Graphify 零 Shell 轨迹核验**：调用官方 MCP `ontology_workflow_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`，结合 `journal.md` 中赛前已热封存契约卡的 `data_ref` 凭证，按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 零 Shell 核验赛前轨迹闭环（**严禁调用 `exec_command` / `Get-Content` 打印 `.evoontology/trajectories/*.json` 全文污染上下文**）；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
 - [ ] **待验证表同源归并（Fold-Before-Mint）、物理变更与 21 天日落**：复盘新经验严格按 Google 官方 OKF `Route -> Enrich -> Fold -> Four-Gate Mint` 路由——已被稳定卡收录或属 `not:` 微调的走快轨 Enrich（加 `process:blind-test`）；与现有待验证母条目共享底层精算机理（不区分主客方向）的强制 Fold 合流累加支持票（严禁拆成近义碎片）；满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
 
@@ -63,7 +63,7 @@ metadata: { "emoji": "📋" }
 ### 步骤 8.5：Wiki OKF v0.2 沉淀与 EvoOntology 全自动自进化闭环（归属 `references/03`）
 
 - **必读门禁**：进入步骤 8.5 前必须读取 `references/03-巡检与Evo环境.md`（`loaded_ref: 03`）。
-- **执行要点**：按 `03` 将复盘经验单向沉淀至唯一真家 `skills/deep-analysis/wiki/`（OKF v0.2 `draft -> stable | deprecated`）并同步 `graphify-out/graph.json`；核对 `.evoontology/trajectories/{task_id}.json` 并调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 检查是否达双阈值进化门禁（`new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）——达标即按 `03 §2` 全自动驱动官方 `EvolutionSession` 状态机完成候选验证、晋升 `ontology_vN+1` 与自动切换 `.evoontology/active.json`。
+- **执行要点**：按 `03` 将复盘经验单向沉淀至唯一真家 `skills/deep-analysis/wiki/`（OKF v0.2 `draft -> stable | deprecated`）并同步 `graphify-out/graph.json`；调用官方 MCP `ontology_workflow_status` 与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（严禁裸读轨迹 JSON 全文）检查是否达双阈值进化门禁（`new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）——达标即按 `03 §2` 全自动驱动官方 `EvolutionSession` 状态机完成候选验证、晋升 `ontology_vN+1` 与自动切换 `.evoontology/active.json`。
 
 ### 步骤 9：交互与定时推送
 
