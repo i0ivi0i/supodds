@@ -119,7 +119,7 @@ flowchart LR
 ```
 skills/
 ├── match-scraper/      # 工位 1：全权数据进货局 (Scrapling Spider 官方原生并发 + 模式一赛程索引)
-├── deep-analysis/      # 工位 3：推演大脑总装局 (主文件 + 3 本 references + wiki/ + 四维认知契约卡)
+├── deep-analysis/      # 工位 3：推演大脑总装局 (主文件 + 4 本 references + wiki/ + 四维认知契约卡)
 ├── recommendation/     # 工位 4：战报交付局 (Poka-Yoke 门禁 + 标准 7 列表格 + 2 串 1)
 └── post-review/        # 工位 5：复盘审计局 (Evo 环境与探针 + 双列 1:1 真实对账 + 认知图谱自愈)
 ```
@@ -147,7 +147,7 @@ flowchart TD
     P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 20 个分析采集端点并导出 JSONL<br/>20 个分析端点经 ETLX 无损入库<br/>落盘 {id}.db（简报可选）"]
     P1_GATE{"双重质检门禁核销<br/>最终七表 + 20端点分析Schema"}
     P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference + wiki/index.md<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>sports-math 算法去水 + 10 步深度推演"]
-    OUT["【阶段 3：交付与单写原子封存】<br/>写入 data/{销售日}/journal.md 深度分析摘要与契约卡<br/>交付标准 7 列表格 (含 Polymarket 真实链接)"]
+    OUT["【阶段 3：终态验收与交付】<br/>阶段 2 已逐场热封存契约卡<br/>阶段 3 只写推荐段并交付标准 7 列表格 (含 Polymarket 真实链接)"]
 
     Z --> Z_NO
     Z_NO -- 否或过期 --> Z_GET --> P1
@@ -262,8 +262,8 @@ flowchart TD
 
 | 平台环境 | 交互通道 | 智能体调度与协作机制 | 推荐应用场景 |
 | :--- | :--- | :--- | :--- |
-| 🪐 **反重力 (Google Antigravity)** | 工作区直接加载 | `invoke_subagent` 蜂群任务并发隔离、Graphify 图谱原生穿透 | 深度交互、多场分批并发推演、知识进化 |
-| 🪽 **爱马仕 (Hermes Agent)** | 本地工作区原生交互 / CLI | `delegate_task` 并发调度、Cronjob 周期巡检、渠道 Webhook 交付 | 桌面常驻、无人值守自驱流水线、外部群聊推送 |
+| 🪐 **反重力 (Google Antigravity)** | 工作区直接加载 | 宿主原生子代理并发隔离、Graphify 图谱原生穿透 | 深度交互、多场分批并发推演、知识进化 |
+| 🪽 **爱马仕 (Hermes Agent)** | 本地工作区原生交互 / CLI | 宿主原生子代理并发、Cronjob 周期巡检、渠道 Webhook 交付 | 桌面常驻、无人值守自驱流水线、外部群聊推送 |
 | ⚡ **Claude Code / Cursor / Windsurf** | 终端命令行 / IDE 工作区 | 终端沉浸式交互、代码审查、实时流式推理 | 终端极速诊断、策略规约调优 |
 
 ---

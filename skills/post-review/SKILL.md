@@ -29,6 +29,7 @@ metadata: { "emoji": "📋" }
 - [ ] **严禁轻浮借口归因**：严禁以“闪电丢球/红牌/绝杀/天气”免责；未命中必须穿透三张 `*变盘` 表排查 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`（Winkelmann 2026 & Levitt 2004）。
 - [ ] **胜/平/负三端与 10 步过程对账**：核查 `announce.memory_summary.ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；随机抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
 - [ ] **EvoOntology 视网膜与 Graphify 零 Shell 轨迹核验**：调用官方 MCP `ontology_workflow_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` 与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`，结合 `journal.md` 中赛前已热封存契约卡的 `data_ref` 凭证，按 `skills/deep-analysis/references/03-裁决与交接.md` 的 **4 条黑盒守恒定律** 零 Shell 核验赛前轨迹闭环（**严禁调用 `exec_command` / `Get-Content` 打印 `.evoontology/trajectories/*.json` 全文污染上下文**）；恪守零知识解耦，不重复手抄验签算式、不刺探推演内部私有查询名称；触发 `block` 约束或机位阻断时契约卡须有反向破译对质。
+- [ ] **阶段 2 Worker 阻断过程证据**：若当日 `journal.md` 出现 `【Worker阻断诊断】`，按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 核对场次、阶段、最后动作、工具、错误类型、重试次数和最终处置；该场标为 `[赛前未推演/不可评分]`，不得补造 `announce`、赛前预测或命中结果。
 - [ ] **论文原句与 CORP 布莱尔分解**：每场至少引用 1 句带真实 `source_location` 的论文原文；有赛前点概率时按 `01 §2` 执行 `Brier = MCB - DSC + UNC` 分解（无概率写「无概率，只记命中」）。
 - [ ] **待验证表同源归并（Fold-Before-Mint）、物理变更与 21 天日落**：复盘新经验严格按 Google 官方 OKF `Route -> Enrich -> Fold -> Four-Gate Mint` 路由——已被稳定卡收录或属 `not:` 微调的走快轨 Enrich（加 `process:blind-test`）；与现有待验证母条目共享底层精算机理（不区分主客方向）的强制 Fold 合流累加支持票（严禁拆成近义碎片）；满 5 场按支持率 $\ge 70\%$ 转正并入 `skills/deep-analysis/wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，并追加 `skills/deep-analysis/wiki/log.md`。
 

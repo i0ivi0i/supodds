@@ -19,6 +19,8 @@ metadata: { "emoji": "📊" }
 
 **阅读顺序**：先本页状态，再当前工位四格，再按读取门读当前 reference；不跳读。
 
+**阶段 2 Worker 可靠性**：多场子代理与主会话直推均先读 `references/04-Worker可靠性协议.md`；该册是状态、进度、超时、整场重试与恢复的唯一操作真家。本技能仍只负责看数、推演和 `announce`，不拥有卷宗写入。
+
 ```text
 接单: 核对 work_order + 开球时间 + 主客队 + 证据时点
 看数(遵循 ruc-datalab/EvoOntology 官方 Active Access 协议，后台静默执行，严禁在聊天框刷屏播报“X条零截断 SQL 已完成”口号，严禁提前 finish_ontology_task):
@@ -31,11 +33,14 @@ metadata: { "emoji": "📊" }
 
 **禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、向用户刷屏喊内部 SQL 打卡口号、用 `exec_command` 裸读 `.evoontology/tasks/*.json` 或 `.evoontology/trajectories/*.json`。
 
+工具错误与截断先按 `01` 修正本次调用；整场失败、失联、迟到回执与重试预算只按 `04` 处理，不让 Worker 自行重跑整批。
+
 **参考文件与读取门**
 
 | 进入 | 必读 | 回执 | 回到 |
 |---|---|---|---|
 | 工位 2：看数 | `references/01-看数与物理基准.md` | `REF01_LOADED` | 工位 2 |
+| 阶段 2 Worker 派单/恢复 | `references/04-Worker可靠性协议.md` | `WORKER_PROTOCOL_LOADED` | 主会话调度器 |
 | 第 1~3 步 | `references/02-三盘定价.md` + `wiki/index.md` §三 路由表 | `REF02_LOADED` + `WIKI_INDEX_LOADED` | `3.0` 索引第 1~3 步 |
 | 第 1~6 步（写盘前） | `references/03-裁决与交接.md` 的 W1–W7 | `REF03_LOADED` | `3.0` 索引第 1~6 步 |
 | 第 4~6 步 | `references/01-看数与物理基准.md` | `REF01_LOADED` | `3.0` 索引第 4~6 步 |
