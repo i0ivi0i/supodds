@@ -437,10 +437,10 @@ parsed AS (
     (detail->>'oddsId')::INTEGER AS odds_id,
     coalesce((detail->>'num')::INTEGER, 1) AS line_num,
     (detail->>'firstHomeOdds')::DOUBLE AS first_home,
-    (detail->>'firstDrawOdds')::DOUBLE AS first_line,
+    coalesce((detail->>'firstDrawOdds')::DOUBLE, 0.0) AS first_line,
     (detail->>'firstAwayOdds')::DOUBLE AS first_away,
     (detail->>'homeOdds')::DOUBLE AS home,
-    (detail->>'drawOdds')::DOUBLE AS line,
+    coalesce((detail->>'drawOdds')::DOUBLE, 0.0) AS line,
     (detail->>'awayOdds')::DOUBLE AS away,
     (detail->>'modifyTime')::BIGINT AS modify_ts,
     strftime(to_timestamp((detail->>'modifyTime')::BIGINT) AT TIME ZONE 'Asia/Shanghai', '%Y-%m-%d %H:%M') AS modify_iso

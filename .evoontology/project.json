@@ -2,11 +2,12 @@
   "boundary": {
     "strategy": "rolling_trajectory"
   },
-  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-12/2981459.db",
+  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-13/2981559.db",
   "evaluation": {
     "type": "llm_judge"
   },
   "mode": "rolling_trajectory",
+  "reason": "Reanalysis batch test for match 2981559",
   "schema_version": 1,
   "workload_source": {
     "type": "project_workload"
