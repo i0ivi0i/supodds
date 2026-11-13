@@ -42,20 +42,20 @@ metadata: { "emoji": "🎯" }
 
 ### 1.3 Polymarket 链接
 
-- 用 Gamma 官方发现流 `GET https://gamma-api.polymarket.com/events?series_id={id}&closed=false&limit=100`（或 `GET /events?slug={slug}`）比对对阵、开球日、`active: true`、`teams[].ordering` 取官方 `slug` 与 `gameId`；用 CLOB `GET https://clob.polymarket.com/book?token_id={tokenId}` 核验真实买卖深度（禁用模糊搜索猜词）。
-- 第 7 列格式：`[{主队 vs 客队}（{价}¢/{倍}倍）](https://polymarket.com/event/{slug})`；确未收录才写 `[官方未开盘]`，严禁猜 slug 或编链接。
+- 用 Gamma 官方发现流 `GET https://gamma-api.polymarket.com/events?series_id={id}&closed=false&limit=100`（或 `GET /events?slug={slug}`）比对对阵、开球日、1X2 玩法与主客顺序，取官方 `slug` 与 `gameId`，并实际访问市场页；用 CLOB `GET https://clob.polymarket.com/book?token_id={tokenId}` 核验真实买卖深度（禁用模糊搜索猜词）。
+- 对阵名称与第 7 列复用同一已核验的 `polymarketUrl`，不挂球探资料页；第 7 列格式：`[{主队 vs 客队}（{价}¢/{倍}倍）](https://polymarket.com/event/{slug})`。确未收录写 `[官方未开盘]`；请求失败或匹配未确认写 `[链接未核验]`，对阵保留纯文字；已关闭市场标 `[已关闭/不可交易]`。严禁猜 slug 或编链接。
 
 ## 2. 法定 7 列
 
 | 列 | 表头 | 规则 |
 |---|---|---|
 | 1 | 场次/时间 | 编号 + 开球时间；编号缺失写 `-` |
-| 2 | 对阵双方 | 主队 vs 客队；与 `.db` 双向核验 |
+| 2 | 对阵双方 | 主队 vs 客队；与 `.db` 双向核验，链接见 §1.3 |
 | 3 | 胜负平 | **首选 + 次选**，两项不同，不折行；禁止写“终审人话指令” |
 | 4 | 让球 | 官方 `sporttery.letBall`（如 `[-1]`）+ 物理三维推演选项；禁止幻觉让球数 |
 | 5 | 胜/平/负点概率（OO-EPC去水） | `胜 XX.X% / 平 XX.X% / 负 XX.X%`（禁止 `0.xx` 小数；未执行写“未执行”，禁止写“真实赛果剧本”） |
 | 6 | 庄家诱盘破译 | **人类友好单行精炼版（60~90字）**：用流畅大白话写清【核心伤停/背景 + 两类以上流派机构(`平博(177)`/`皇冠(545)`/`澳彩(80)`/`体彩(1129)`)初终盘与水位关键动作 + 庄家真实意图与落槌结论】；**严禁在单元格内出现任何换行符（`\n`）或反引号代码式键名（如 `` `最新客胜赔率=2.17` ``），确保终端表格一眼看懂、绝不撑爆乱码**（完整四时点机器抓包保留在 `## 深度分析` 契约卡内） |
-| 7 | Polymarket 真实链接 | 真实可点链接，或 `[官方未开盘]`；格式见 §1.3 |
+| 7 | Polymarket 真实链接 | 链接格式与不可用状态见 §1.3 |
 
 - 只交唯一一张 7 列表（2 串 1 放表底，严禁分核心/次级两张表）；比分、亚盘、大小球默认只作分析依据。
 
@@ -85,7 +85,7 @@ metadata: { "emoji": "🎯" }
 ### 4.2 填满格式示例（泛化占位，严禁写入历史队名）
 
 ```markdown
-| 场次A MM-DD HH:MM | 主队A vs 客队B | 首选：**平局**｜次选：**客胜** | **[+1] 让胜** | 胜 24.84% / 平 22.91% / 负 52.25% | 【初盘】客让半球0.79 →【中盘】客水0.93，主胜欧指下跌 →【临盘】抬客胜送水，防主队拿分 | [主队A vs 客队B（平局 24.5¢ / 4.08倍）](https://polymarket.com/event/league-home-away-yyyy-mm-dd) |
+| 场次A MM-DD HH:MM | [主队A vs 客队B](https://polymarket.com/event/league-home-away-yyyy-mm-dd) | 首选：**平局**｜次选：**客胜** | **[+1] 让胜** | 胜 24.84% / 平 22.91% / 负 52.25% | 【初盘】客让半球0.79 →【中盘】客水0.93，主胜欧指下跌 →【临盘】抬客胜送水，防主队拿分 | [主队A vs 客队B（平局 24.5¢ / 4.08倍）](https://polymarket.com/event/league-home-away-yyyy-mm-dd) |
 ```
 
 该行仅作格式样例；实际交付必须重新核验当场数据与真实链接。
@@ -105,7 +105,7 @@ metadata: { "emoji": "🎯" }
 - **用户追问单场**：已分析 → 直接给该行；未分析 → 转 `deep-analysis`，本技能不越权推演。
 - **用户调整范围**：只调整展示高亮；后台仍按原窗口 N 场全量闭环，不丢行。
 - **用户要求扩展玩法**：默认仍只交 7 列表；主人明确要求即可展开亚盘/大小球/比分，赛前成绩只统计赛前实际发布的推荐，观望不计。比分只列与最终 1X2 自洽的推荐比分，禁止列反向比分误导；两套比分时，汇总默认整体 Top 3，并注“另有同方向 Top 3 参考”。
-- **链接核验失败**：重试 Gamma/CLOB 一次；仍无真实标的，写 `[官方未开盘]`，不猜 slug。
+- **链接核验失败**：重试 Gamma/CLOB 一次；仍失败按 §1.3 标注，不猜 slug。
 - **零场/单场**：按 §1.2 处理；不生成假 2 串 1。
 
 ## 6. 禁入红线
@@ -124,7 +124,7 @@ metadata: { "emoji": "🎯" }
 delivery:
   table: "唯一单张法定 7 列，N 行"
   parlay: "表底 2 串 1：N>=2 时必出 2~3 组（仅 N<2 或全观望时为 0 组）"
-  links: "Polymarket 真实链接或 [官方未开盘]"
+  links: "Polymarket 链接及状态按 §1.3"
   gate: "Count(进货) == Count(工单) == Count(推演) == Count(契约卡) == Count(交付行) == N"
   memory: "## 推荐 + ## 深度分析 契约卡 + paper-application"
   status: "处理状态 / 方法证据 / 统计写入 / 投递状态"
