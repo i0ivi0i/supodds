@@ -4,20 +4,20 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover_light.svg">
-    <img alt="Supodd$ — 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂" src="docs/assets/cover_light.svg" width="600">
+    <img alt="Supodd$ — 现代工业级足球倍率精算分析与博弈推演智能工厂" src="docs/assets/cover_light.svg" width="600">
   </picture>
 </p>
 
-### 现代工业 4.0 足球倍率精算分析与博弈推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
+### 现代工业级足球倍率精算分析与博弈推演智能工厂 · 乔布斯式乐团指挥家中央总控台 (Command & Dispatch NOC)
 
 [![Architecture](https://img.shields.io/badge/Architecture-Jobs_Conductor_NOC-0A84FF?style=for-the-badge&logo=diagram-next&logoColor=white)](AGENTS.md)
 [![Zero-Script](https://img.shields.io/badge/Zero--Script-100%25_Spider_Native-34C759?style=for-the-badge&logo=shield&logoColor=white)](AGENTS.md#四行动闸门)
 [![Platform](https://img.shields.io/badge/Agentic-Antigravity_%7C_Hermes_%7C_Claude-AF52DE?style=for-the-badge&logo=probot&logoColor=white)](#多平台-ai-agent-原生适配矩阵)
-[![Data Engine](https://img.shields.io/badge/Pipeline-ETLX_v1.156-00599C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/realdatadriven/etlx)
+[![Data Engine](https://img.shields.io/badge/Pipeline-ETLX_v1.200.10-00599C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/realdatadriven/etlx)
 [![Data Ingest](https://img.shields.io/badge/Data_Ingest-Scrapling_Official-FF9500?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/D4Vinci/Scrapling)
-[![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_23_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
+[![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_v7_22_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
 [![Math Engine](https://img.shields.io/badge/Math-OO--EPC_FastMCP-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](https://github.com/i0ivi0i/OO-EPC-MCP)
-[![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_5.6MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
+[![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_14.1MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
 
 <p align="center">
   <b>立足庄家精算第一性原理 · 净赔付最小化 · 双盘联动博弈 · 神经中枢与车间统一</b><br/>
@@ -30,12 +30,12 @@
 
 ## 🏭 工厂愿景与第一性原理
 
-**Supodds** 深刻融入马斯克的第一性原理关于“**高度专业化分工、科学流水线生产节拍器、神经中枢与执行车间相统一**”的现代工业 4.0 智慧：
+**Supodds** 深刻融入马斯克的第一性原理关于“**高度专业化分工、科学流水线生产节拍器、神经中枢与执行车间相统一**”的现代工业级智慧：
 
 - **拒绝黑盒玄学，回归做市本源**：从胜平负、让球与大小球的初盘和变动，逆向解构庄家如何诱买、阻热及控制风险；欧亚背离优先审让球防守底线，逆向线路移动（RLM）主动追查尖锐资金痕迹。
 - **乔布斯式乐团指挥家架构（Conductor Mindset）**：`AGENTS.md` 纯化为手持指挥棒的中央调度总控台，掌控全场节拍与质量防错（Poka-Yoke），绝不亲自手持乐器演奏；微调无损迁移具体采掘与排版细则至四大车间，原位留驻权威指挥令牌与零件托盘标准契约指针。
 - **全库零临时脚本硬铁律（Zero-Script Invariant）**：主仓库 100% 蜕变为纯 Agent 认知与知识库圣殿，杜绝任何全语种（`.py/.ps1/.js/.bat/.sh`）临时脚本与磁盘 `tmp_*` 暂存中转。
-- **全流程 MCP 机械臂闭环**：数据进货 100% 走 Scrapling 官方 API + 项目适配器 `ingest_spider.py`（单场 20 端点且 `1x2d.js` 末位收口、法定做市商名册字典），做市看数 100% 依托 EvoOntology 全量结构化解析，纯数学算力外挂宿主独立服务（Goto 2026 OO-EPC 去水；Dixon-Coles 泊松暂停使用），全量理论反思依托 Graphify 5.6MB 博弈图谱。
+- **全流程 MCP 机械臂闭环**：数据进货 100% 走 Scrapling 官方 API + 项目适配器 `ingest_spider.py`（单场 20 端点且 `1x2d.js` 末位收口、法定做市商名册字典），做市看数 100% 依托 EvoOntology 全量结构化解析，纯数学算力外挂宿主独立服务（Goto 2026 OO-EPC 去水；Dixon-Coles 泊松暂停使用），全量理论反思依托 Graphify 14.1MB 博弈图谱。
 
 ---
 
@@ -170,7 +170,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **`sports-math`** | [i0ivi0i/OO-EPC-MCP](https://github.com/i0ivi0i/OO-EPC-MCP) | [项目文档](https://github.com/i0ivi0i/OO-EPC-MCP#readme) | **纯数学与去水精算引擎**<br/>战报第 5 列法定无偏概率计算器 | `devig_oo_epc`, `poisson_dixon_coles`<br/>FastMCP 驱动；基于东京大学 Shota Goto (2026) 凸优化去水算法，0 外部 API 费用；Dixon-Coles 修正泊松依规暂停 |
 | **`evo-semantic`**<br>*(evoontology)* | [ruc-datalab/EvoOntology](https://github.com/ruc-datalab/EvoOntology) | [官方文档](https://github.com/ruc-datalab/EvoOntology#readme) | **专属只读数据视网膜（眼睛）**<br/>系统看数唯一合法入口，防止大模型裸读 | `browse_semantics`, `validate_semantics`, `evolution_status`<br/>动态分批概念接地与法定做市商名册核销（详细读取门禁归 `01-看数与物理基准.md`），Mapping 路径全量字段结构化提取与 Constraint 阻断对质，闭环 `TaskTrajectory` 自动进化 |
-| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>5.6MB 全息博弈图谱，支持三大战区调兵、疑难穿透、理论裁决与三重保鲜生命周期 |
+| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>14.1MB 全息博弈图谱，支持三大战区调兵、疑难穿透、理论裁决与三重保鲜生命周期 |
 | **`scrapling`** | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | [官方文档](https://scrapling.ai/) | **官方原生隐身数据采集通道**<br/>阶段 1 数据进货机械臂，穿透 WAF 反爬 | `make_request`, `open_request_session`, `browser_fetch_once`<br/>Spider 主路径配合 MCP 诊断降级；支持 `impersonate="safari184_ios"` 伪装指纹与三路端点参数分流，温和无感抓取赛程与初终倍率 |
 
 ### ⚙️ 核心数据装配与门禁引擎：ETLX
@@ -215,7 +215,7 @@ pip install graphify "scrapling[mcp]" mcp
 # 2. 准备数学精算引擎 (OO-EPC-MCP)
 git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
 
-# 3. 安装 ETLX 引擎 (需 >= v1.156.2，支持 SQLite 方言 DDL)
+# 3. 安装 ETLX 引擎 (需 >= v1.200.10，支持 SQLite 方言 DDL)
 # 从 https://github.com/realdatadriven/etlx/releases 下载对应系统架构的二进制包，放入 PATH 环境变量
 ```
 
@@ -228,7 +228,7 @@ git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
 
 ### 🧠 Graphify 官方认知飞轮与三重保鲜生命周期 (The 3-Loop Freshness Engine)
 
-全系统 5.6MB 博弈知识图谱与 19 篇顶刊论文资产绝非死数据，而是通过官方原生三重保鲜生命周期时刻满血自驱运转：
+全系统 14.1MB 博弈知识图谱与 19 篇顶刊论文资产绝非死数据，而是通过官方原生三重保鲜生命周期时刻满血自驱运转：
 
 ```mermaid
 flowchart TD
@@ -309,7 +309,7 @@ flowchart TD
 ├── docs/
 │   ├── assets/              # 品牌视觉资产：Supodd$ 镂空透明深浅色 Banner (cover_dark.svg / cover_light.svg) 与独立图标 (logo_icon.svg)
 │   └── plans/               # 架构演进与工程重构计划书
-├── graphify-out/            # Graphify 5.6MB 全息博弈知识图谱
+├── graphify-out/            # Graphify 14.1MB 全息博弈知识图谱
 ├── skills/                  # 四大高内聚生产车间工位
 │   ├── deep-analysis/       # 工位 3：推演大脑总装局 (SKILL.md + references + wiki/ 内聚知识库与论文原典)
 │   ├── match-scraper/       # 工位 1：全权数据进货局（模式一赛程索引 + 模式二七表）
