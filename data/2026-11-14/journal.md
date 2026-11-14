@@ -1,9 +1,9 @@
 # 2026-11-14 记忆日志
 
-## 赛程抓取（14:25）
+## 赛程抓取（23:49）
 
-- **销售日**：2026-11-14（周六），当日开售 **16 场**（周六001 ～ 周六016（共 16 场））。
-- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `https://jc.titan007.com/xml/bf_jc.txt?1794637502662`，`impersonate: "safari184_ios"`，状态 `200`。
+- **销售日**：2026-11-14（周六），当日开售 **12 场**（周六005 ～ 周六016（共 12 场））。
+- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `https://jc.titan007.com/xml/bf_jc.txt?1794671368606`，`impersonate: "safari184_ios"`，状态 `200`。
 - **落盘**：`data/2026-11-14/meta.md` 已同步更新。
 
 ## 阶段一进货与 M1 验身（04:21）
