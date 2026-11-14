@@ -26,7 +26,7 @@ metadata: { "emoji": "🎯" }
 
 `§0` 是控制台；`§1`～`§5` 是执行细节；`§6` 是红线；`§7` 是交接。
 
-**Worker 终态硬门**：只有阶段 2 `worker_receipt.state=completed`、官方任务回执有效、契约卡已按 `03-裁决与交接.md` 单场封存的场次，才计入推荐分子。任一场为 `blocked`、`not_started`、缺卡或只有阻断诊断时，直接输出“场次 / 阶段 / 最后动作 / 最后工具 / 错误类型 / 重试次数 / 处置”的中文阻断报告，禁止输出完整 7 列表、2 串 1 或用 Worker 原始回传补卡。
+**Worker 终态硬门**：只有已封存卡内 `data_ref.worker_receipt.state=completed`、官方任务回执有效、契约卡已按 `03-裁决与交接.md` 单场封存的场次，才计入新批推荐分子。`ready_to_seal` 只表示待主会话处理，不得计入。旧卡缺少持久化 Worker 回执时标「历史回执未留存」，不作为新批推荐；用户只要求查看历史结果时可按原文回显已封存记录，但不得称为新批验签通过，也不得补造凭证。任一场为 `blocked`、`not_started`、缺卡或只有阻断诊断时，直接输出“场次 / 阶段 / 最后动作 / 最后工具 / 错误类型 / 重试次数 / 处置”的中文阻断报告，禁止输出完整新批 7 列表、2 串 1 或用 Worker 原始回传补卡。
 
 ## 1. 输入与边界
 
@@ -71,10 +71,10 @@ metadata: { "emoji": "🎯" }
 
 ### 3.2 保存与门禁（Pre-Render Validation Gate）
 
-1. **阶段 2 单场原子封存前置校验与阶段 3 纯总装硬锁**：进入阶段 3 时，`data/{销售日}/journal.md` 的 `## 深度分析` 段必须已经由阶段 2 按“1 场 = 1 次 `apply_patch`”逐场封存满 N 张契约卡；其中 `04-Worker可靠性协议.md` 的阻断状态行不计入契约卡。主会话经下方门禁核验通过后，**只单独追加写入 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**。**绝对严禁出现“即将 N 场契约卡与 7 列表原子封存”的攒大招合并写入行为！**
+1. **阶段 2 单场原子封存前置校验与阶段 3 纯总装硬锁**：进入阶段 3 时，`data/{销售日}/journal.md` 的 `## 深度分析` 段必须已经由阶段 2 按“1 场 = 1 次 `apply_patch`”逐场封存满 N 张契约卡；`04-Worker可靠性协议.md` 的待终结状态与阻断诊断都不计卡，即使待终结内容包含 `card_version`。主会话经下方门禁核验通过后，**只单独追加写入 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**。**绝对严禁出现“即将 N 场契约卡与 7 列表原子封存”的攒大招合并写入行为！**
 2. **Worker 终态与官方 MCP 内存回执零 Shell 验签门禁（Zero-Shell Trajectory Attestation Gate）**：
    - 先按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 汇总本批终态：`completed` 必须有对应契约卡；`blocked`、`not_started` 和迟到回执只进入阻断清单，不得计入 `Count(契约卡)`。终态不全时立即停线，只交中文阻断报告，不交任何完整推荐表或二串一。
-   - 提取每张卡 `data_ref.evo_task_id`，**直接根据上游 `finish_ontology_task` 返回的官方内存完成回执与 `mcp__evoontology__ontology_workflow_status(workspace="...")`（验证 `running_tasks == []` 且 `completed_tasks` 递增）核验 4 条黑盒守恒定律，100% 严禁调用 `exec_command` / `Get-Content` 裸读 `.evoontology/trajectories/*.json` 或 `.evoontology/tasks/*.json` 文件**：① 版本、终态与终审裁决一致守恒（`task_status=="completed"`，且 `final_answer.verdict` 与 `decision` 100% 逐字一致）；② 语义接地与无截断守恒（`semantic_calls` 非空且无跳过，`truncated_events==[]`）；③ 动态硬约束守恒（`constraints_failed==[]`）；④ 七表零截断全覆盖守恒（`len(events)>=9` 且实时 payload 均 `ok==true, result.truncated==false`，具备唯一 `devig_oo_epc_batch` 原生批量去水凭证与 Graphify 调用记录）。
+   - 提取每张卡 `data_ref.evo_task_id`，逐场核验对应官方终态回执和卡内 `coverage_manifest`；同会话丢失回执时，用已封存的 `data_ref.task_completion` 原参数重放官方 `finish_ontology_task`，核验返回的 Task、状态和裁决。`ontology_workflow_status` 只检查本批运行态，完成总数不能证明某一场；严禁裸读任务/轨迹 JSON。按 `skills/deep-analysis/references/03-裁决与交接.md` 验证身份、版本、覆盖与约束；缺凭证停线，不补造。待终结状态封卡时已被替换，不再要求它同时存在。
    - **Wiki 知识路由硬校验**：契约卡必含 `wiki_scan`（`table: "index.md#三"`, `rows: 9`）与 `wiki_hits`（非空时每个 `page` 必须指向真实存在的 `concepts/0X-*.md` 或 `playbooks/0X-*.md`，`status: "stable"`, `not_check: "passed"`，`trigger` 引当场数字）。
    - **防降级与草稿纸防空洞门禁**：必须包含 `regime`、`market_vector`（含 `delta_w_late` 与 `delta_over_late`）、【图谱认知基因】、完整【四维认知契约卡】及 W1–W7 标签（含 W2 四时点轨迹与 W4 `22人首发 + 伤停` 双核）；任一项不满足即按 `status: "blocked"` 拦截退回！
 3. **推送**：仅在 Worker 终态全为 `completed` 且契约卡计数满足 N 后，保存入账并第一视觉直出 7 列表 + 2 串 1（超过 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；开球后补发标“迟到报告”）；否则只推送中文阻断报告。

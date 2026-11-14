@@ -10,10 +10,10 @@ metadata: { "emoji": "📊" }
 | 状态 | 下一步 | 过门条件 | 失败动作 |
 |---|---|---|---|
 | 接单 | 核对工单、身份与证据时点 | 工单完整、身份一致、证据时点明确 | 身份不符、工单残缺或证据无法核实 → 返回缺口 |
-| 看数 | 建 Evo Task，按 `01 §1.2–1.4` 完成全维概念接地、法定做市商名册核销与七表动态查询 | 概念全接地、七表（含 3 张 `*变盘` 表与 `阵容`+`伤停`）全查询、`coverage_status` 无 Gap/Block、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
+| 看数 | 复用 M1 已验身 Task，按 `01 §1.2–1.4` 完成概念接地、名册核销与七表动态查询 | 概念全接地、七表及子类型有完整回执、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
 | 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
 | 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
-| 交接与热封存 | 写两张卡，调 `finish_ontology_task` 锁死最终裁决，装 `announce` 两段并由主会话**当场立即追加热封存入 `data/{销售日}/journal.md` 的 `## 深度分析`** | 字段齐全，`final_answer.verdict` 与 `decision` 100% 一致，已完成本场热封存 | 字段缺失、裁决不一致或未当场热封存 → 停线，回落槌修正 |
+| 交接与热封存 | 定稿两张卡和最终裁决，由主会话按 `04` 先写待终结状态、再完成官方任务与热封存 | 字段齐全，裁决一致，官方终态与封存均已核验 | 字段缺失、裁决不一致或未封存 → 停线 |
 
 **唯一停线总则**：任何硬门失败 → 停线；Graphify/论文不可用只降级并记录；不得用常识补赔率。停线只回到上一工位或主会话，不跨阶段硬推。
 
@@ -24,11 +24,11 @@ metadata: { "emoji": "📊" }
 ```text
 接单: 核对 work_order + 开球时间 + 主客队 + 证据时点
 看数(遵循 ruc-datalab/EvoOntology 官方 Active Access 协议，后台静默执行，严禁在聊天框刷屏播报“X条零截断 SQL 已完成”口号，严禁提前 finish_ontology_task):
-  Step A: 复用/启动 Evo Task -> browse_semantics + resolve_ontology_task(每批<=5，按需接地七表映射与约束)
-  Step B: 静默调用 execute_ontology_query 零截断读取七表全量与变盘关键帧/四时点导数(确保每次返回 result.truncated == false；若遇 error 或 truncated: true 自动修正查询参数重试)
+  Step A: 只消费 M1 已验身 Task -> browse_semantics + resolve_ontology_task(每批<=5，按需接地七表映射与约束)
+  Step B: 静默调用 execute_ontology_query 按 01 的有界切片/覆盖清单查齐七表与九维证据；只有原生成功且不截断才计入
   Step C: 唯一单次调用 devig_oo_epc_batch(items=21家机构，严禁再调单点 devig_oo_epc) + mcp__graphify__query_graph
 推演: 读 wiki/index.md §三 路由表 -> 按需最多点开 2~3 篇真实命中的 wiki/ 卡片 -> 走完10步三维落槌
-交接与单场原子热封存(1-Match = 1-Patch Hard Lock): 每定稿 1 场的 decision 后立即调用该场 finish_ontology_task(获取官方内存完成回执，确保 final_answer.verdict 与 decision 100% 一致) -> 组装本场 announce 两段 -> 趁本场记忆最鲜活时当场立即单独执行 1 次 apply_patch 追加写入 data/{销售日}/journal.md 的 `## 深度分析` -> 本场落盘成功后才准处理下一场(严禁将 2 场及以上契约卡合并成一个 patch，严禁等全部场次算完再与 7 列表一起集中封存，严禁调用 exec_command 裸读 .evoontology/trajectories/*.json)
+交接与单场原子热封存(1-Match = 1-Patch Hard Lock): Worker 定稿 decision、final_answer 与 announce -> 主会话按 04 写待终结状态，再凭相同原文调用 finish_ontology_task -> 核验官方回执后单独执行 1 次 apply_patch 封存本场完整卡 -> 落盘后才封存下一场；不同场可并行分析，不攒卡、不读运行态 JSON
 ```
 
 **禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、向用户刷屏喊内部 SQL 打卡口号、用 `exec_command` 裸读 `.evoontology/tasks/*.json` 或 `.evoontology/trajectories/*.json`。
@@ -72,31 +72,31 @@ metadata: { "emoji": "📊" }
 
 1. **数据源是否本场**：M1 凭证 `比赛ID` / 主队 / 客队与工单 `matchId` / `homeTeam` / `awayTeam` 逐字一致？未过 → 停线。
 2. **七表事实是否到手**：`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`、`球队基本情况` 在 Evo 中可见？
-3. **Evo/Graphify 是否可用**：Evo Task 能否建立，Graphify 能否查询？
+3. **Evo/Graphify 是否可用**：M1 Task 凭证能否核验，Graphify 能否查询？
 4. **数据边界与停线**：七表之外公开数据按设计跳过，不补不编；Evo 不可见、`coverage_status` 不完整、时序不成立或证据不足 → 停线。
 
 ### 工单与分析师契约
 
-`work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`（`adopted_methods` / `active_hypotheses` / `league_profile`）、`prior_contract_card`（填满的输入 `work_order`、输出 `announce` 与停线完整样例见 `references/03-裁决与交接.md`）。
+`work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`、`prior_contract_card`，以及 M1 签发的数据源、哈希、本体版本和 `evo_task_id`（完整样例见 `references/03-裁决与交接.md`）。
 
-- **子代理派单零 SQL 硬编码律（对齐官方 `_MAX_RESOLVE = 5` 动态接地协议）**：主会话在 `N >= 3` 派发单场子代理工单时，只传递场次身份与预建 `evo_task_id`，**严禁在派单提示词中手写任何 `SELECT` 语句或臆造表名**；子代理必须严格按 `references/01-看数与物理基准.md §1.2.2` 分 **2 批**（每批 `len(mentions) <= 5`，防止触发官方 `_MAX_RESOLVE = 5` 的 `skipped` 截断）调用 `resolve_ontology_task`，完全从激活本体返回的 `mappings` 与 `evidence` 动态获取真实中文七表查询。
+- **子代理派单零 SQL 硬编码律**：主会话传递本场完整工单与 M1 凭证，不在派单提示词中手写 `SELECT` 或臆造表名。Worker 按 `references/01-看数与物理基准.md §1.2.2` 在固定本体版本上分批接地并构造有界查询；Evidence 不是必选 SQL 模板。
 
 - **方法校准与临盘复核**：读取 `method_notes` 与 `prior_contract_card`（缺失时读本技能 `wiki/index.md`）；只通过 EvoOntology 读本场七表，不读原始 SQLite、不读 `{matchId}.md`、不写临时脚本。
 - **分析时点与防未来函数**：默认用新抓证据重推：未开赛看赛前，已开赛看可核实局势，完场后标「已知答案复演」；赛果审计归 `post-review`。仅明确要求还原历史判断或盲测时，才将赔率、伤停与基本面限定于指定时点当时可用的证据，不能只剔除滚球行。复用 `odds_cutoff` 与实际分析时间说明边界；途中开球继续完成原证据分析并标「开球后发布」，不冒充赛前发布；已知答案或开球后发布的结果不计原赛前成绩，已知答案不计盲测。赛前语义不冒充滚球能力，缺证据如实说明。
 
 ## 工位 2：看数
 
-**做什么**：建 Evo Task，按 `references/01-看数与物理基准.md §1.2–1.4` 及官方 `ontology-interaction-protocol.md` 静默完成语义接地（`<= 3` 次调用）与 `execute_ontology_query` 零截断查齐本场七表（覆盖七表全维度与四时点末段导数，严禁平铺 `LIMIT`，严禁向用户刷屏播报 SQL 完成口号，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
+**做什么**：复用 M1 Task，按 `references/01-看数与物理基准.md §1.2–1.4` 及官方 `ontology-interaction-protocol.md` 静默完成语义接地与有界查询（严禁平铺 `LIMIT`，严禁向用户刷屏播报 SQL 完成口号，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
 
-**过门条件**：`semantic_calls` 接地完整，七表 `events` 均有真实零截断回执（`len(events) >= 9` 且每条 `truncated == false`），`coverage_status` 完整，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。
+**过门条件**：语义接地完整，七表和九维覆盖清单逐项为 `present` 或有依据的 `valid_empty`，各接受片均是官方完整实时结果，哈希与身份一致，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。事件数量不能代替覆盖验收。
 
-**失败动作**：七表不可见、漏解概念、漏查任一表或 `阵容` 子行、出现 `LIMIT` 截断、欧指 BLOCKED 或身份不符 → 停线退回。
+**失败动作**：七表不可见、漏解概念、漏查任一表或 `阵容` 子类型、切片缺失/截断/查询报错、欧指 BLOCKED 或身份不符 → 停线退回。
 
 **进入门**：必读 `references/01-看数与物理基准.md`（回执 `REF01_LOADED`）。
 
 ## 工位 3：推演
 
-**做什么**：先用 `method_notes` 与 `wiki/index.md` 做方法校准，扫描当前激活本体的全部 `severity=block` 感知硬约束（赔率去水前置、亚盘动态水位方向、全七表零截断、体彩 1129 vs 平博 177 剪刀差对质、亚盘初终全链、三盘共振联审与平局空间张力审计），再按固定 10 步推演（`1 亚盘 → 2 欧指 → 3 大小球 → 4 泊松 → 5 基本面 → 6 伤停 → 7 合理性 → 8 变动 → 9 关键点/三端 → 10 风险/反证`）；查 `01 §3.0.2` 三个固定知识触点；写三端证据与两张卡。
+**做什么**：先用 `method_notes` 与 `wiki/index.md` 做方法校准，扫描本任务固定本体版本适用的 `severity=block` 感知硬约束（赔率去水前置、亚盘动态水位方向、全七表零截断、体彩 1129 vs 平博 177 剪刀差对质、亚盘初终全链、三盘共振联审与平局空间张力审计），再按固定 10 步推演（`1 亚盘 → 2 欧指 → 3 大小球 → 4 泊松 → 5 基本面 → 6 伤停 → 7 合理性 → 8 变动 → 9 关键点/三端 → 10 风险/反证`）；查 `01 §3.0.2` 三个固定知识触点；写三端证据与两张卡。
 
 **过门条件**：10 步齐全，三端证据写清，核心感知约束显式对质无矛盾，三触点已查。
 
@@ -128,7 +128,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 5：交接
 
-**做什么**：把两张卡定稿，在确认第 10 步最终裁决后调用 `finish_ontology_task` 锁死轨迹（确保 `final_answer.verdict` 与 `decision` 100% 逐字一致），再装入 `announce` 两段；只做结构化交接，不做交付排版。
+**做什么**：定稿两张卡及第 10 步裁决，将与 `decision` 一致的 `final_answer` 和 `announce` 交主会话；由主会话按 `04-Worker可靠性协议.md` 完成官方终态与封存，不在 Worker 内提前结束 Task。
 
 **过门条件**：两张卡定稿，`announce` 两段字段齐全，概率合法。
 

@@ -38,17 +38,17 @@ The current project already prevents many ingest defects, but its analysis contr
 
 #### Query completeness and data correctness
 
-- R3. Every SQLite observation must stay within the official bounded read-only executor and must expose a live `status`, `error`, and `result.truncated` outcome to the Worker.
-- R4. Movement evidence that can exceed the official row bound must be read through deterministic bookmaker or time slices, bounded aggregates, or both; a slice with `truncated: true`, an interruption error, or an unknown completion state must never count as complete evidence.
-- R5. A match may finish only after the required seven tables and required analysis dimensions have successful live observations, including match identity, team information, lineup/injury availability, static three-market summaries, and the required movement/keyframe coverage.
+- R3. Every SQLite observation must stay within the official bounded read-only executor. Accept an initial native result only when `status == "ok"`, no `result.error`, and `result.truncated == false`; an idempotent `already_recorded` result is acceptable only when its nested original event has the same query, no error, and `result.truncated == false`.
+- R4. Movement evidence that can exceed the official row bound must use bookmaker-first deterministic slices, bounded aggregates, or time slices with explicit carry state and boundary reconciliation; a truncated result, interruption error, or unknown completion state must never count as complete evidence.
+- R5. A match may finish only after the required seven tables and required analysis dimensions have successful live observations, including match identity, team information, lineup/injury availability, static three-market summaries, and the required movement/keyframe coverage; each dimension must distinguish `present`, `valid_empty`, and `missing_or_error`, and preserve its successful query/count evidence.
 - R6. The system must distinguish live query truncation from the official trajectory's bounded preview flag `result_truncated`; a stored preview must never be treated as a substitute for a live complete result.
 
 #### Task identity, orchestration, and recovery
 
-- R7. The control plane must bind `(sales_date, matchId, homeTeam, awayTeam, kickoffTime, db_path, ontology_version, task_id)` before dispatching analysis, and the Worker must validate the task-pinned source rather than the mutable live project configuration.
-- R8. `configure_ontology_project`, `prepare_ontology_workload`, `start_ontology_task`, and the M1 identity probe must be serialized per shared workspace; concurrent `replace=true` calls are forbidden.
-- R9. After task binding completes, independent task-scoped semantic and native read operations may run in parallel under host-agnostic `N <= 2` inline and `N >= 3` native-subagent routing; Workers must not configure the project, mutate ontology state, or create duplicate tasks.
-- R10. A host interruption must resume from the journal checkpoint and official workflow status: reuse a terminal task receipt for a missing seal, reuse a still-running task after identity verification, and create a new retry task only after the previous task is terminal and the single retry budget is recorded.
+- R7. The control plane must bind `(sales_date, matchId, homeTeam, awayTeam, kickoffTime, db_path, data_source, db_sha256, ontology_version, task_id)` before dispatching analysis; `task_id` and `evo_task_id` are the same official identifier, while `data_source` and `db_path` are normalized representations of the same file.
+- R8. `configure_ontology_project`, `prepare_ontology_workload`, `start_ontology_task`, and the M1 identity probe must be serialized per shared workspace under a host-provided single-owner lease; concurrent `replace=true` calls are forbidden, and a host without truthful lease ownership must fail before dispatch.
+- R9. After task binding completes, independent task-scoped semantic and native read operations may run in parallel across different `task_id` values under host-agnostic `N <= 2` inline and `N >= 3` native-subagent routing; operations that append events to the same task must remain serial, and Workers must not configure the project, mutate ontology state, or create duplicate tasks.
+- R10. A host interruption must use an existing journal terminal-intent checkpoint and official workflow status: verify the Worker and in-flight calls have stopped before ending or rebinding a task, reuse a still-running task after identity verification, re-submit a persisted terminal envelope idempotently when safe, and create a new retry task only after the previous task is terminal and the single retry budget is recorded; missing stop or terminal proof becomes `blocked`.
 - R11. An official task marked `completed` proves execution, not analytical correctness; the football system's seven-table, identity, coverage, and Worker-receipt gates remain mandatory before hot sealing.
 
 #### Durable delivery and scope integrity
@@ -68,16 +68,16 @@ The current project already prevents many ingest defects, but its analysis contr
 
 - F1. **Serialized binding:** The control-plane owner checks the real database and `GATE_FINAL`, configures the shared workspace for one source, prepares a supplied-only question, starts one pinned task, runs the identity probe, and records the M1 binding before moving to the next match.
 - F2. **Parallel task execution:** After all selected tasks are bound, Workers run task-scoped semantic resolution and bounded query slices in parallel; no Worker reads the live project source as identity evidence.
-- F3. **Complete evidence gate:** Each slice returns a successful live result; the Worker records coverage for every required table and dimension, retries only a recoverable current call with a new event ID, and stops the match if coverage remains incomplete.
-- F4. **Terminal delivery:** The Worker finishes the official task only after the final decision; the main session validates the official receipt and Worker receipt, seals one card, and allows recommendation assembly only when all requested matches pass.
+- F3. **Complete evidence gate:** Each slice returns a successful live result or a verified idempotent replay of the same complete result; the Worker records expected coverage for every required table and dimension, reuses the same event ID only to read the same observation, creates a new event ID only when the query or slice scope changes, and stops the match if coverage remains incomplete.
+- F4. **Terminal delivery:** The Worker returns the final decision and complete live-coverage receipt; the main session alone finishes the official task, validates the official and Worker receipts, seals one card, and allows recommendation assembly only when all requested matches pass.
 
 ### Acceptance Examples
 
 - AE1. **No cross-match read:** Given match A is bound first and the shared project is later rebound to match B, a query through match A's `task_id` still returns match A's identity and data source; a result for match B is rejected.
-- AE2. **No hidden row loss:** Given a high-volatility movement table whose one-shot result would exceed 100 rows, the Worker uses deterministic slices; every slice returns `truncated: false`, and a missing or truncated slice produces `blocked` rather than `completed`.
+- AE2. **No hidden row loss:** Given a high-volatility movement table whose one-shot result would exceed 100 rows, the Worker uses bookmaker-first deterministic slices with an expected bookmaker set, half-open time boundaries where needed, stable row tie-breakers, and global key/time reconciliation; every slice returns native `status: "ok"`, no `result.error`, and `result.truncated: false`, or a verified idempotent replay with the same original result, while a missing or truncated slice produces `blocked` rather than `completed`.
 - AE3. **Preview distinction:** Given a complete live result whose persisted trajectory preview is oversized, the Worker keeps the in-memory completeness receipt and does not confuse `result_truncated: true` with live `result.truncated: true`.
 - AE4. **Binding race prevention:** Given two matches request binding at the same time, only one control-plane binding runs at a time; no last-writer-wins configuration race is accepted as normal behavior.
-- AE5. **Worker recovery:** Given a host interruption after `finish_ontology_task` but before journal sealing, the supervisor seals from the existing terminal receipt without starting a duplicate task; given a still-running task, it resumes that task after status and identity checks.
+- AE5. **Worker recovery:** Given a host interruption after a persisted terminal-intent checkpoint but before journal sealing, the supervisor replays the same final envelope idempotently and seals only after the official terminal receipt is re-observed; given a still-running task, it resumes that task after status and identity checks, and missing terminal proof becomes `blocked`.
 - AE6. **Incomplete delivery:** Given one requested match has a failed or incomplete evidence slice, the system reports its reason and does not emit a complete seven-column table or 2 串 1 set for the batch.
 - AE7. **Ontology immutability:** During analysis, `active.json`, published ontology versions, and evolution checkpoints do not change; any semantic improvement is deferred to an official Candidate evaluation.
 
@@ -198,9 +198,9 @@ The control plane serializes all operations that mutate the shared project's sou
 - **Requirements:** R7–R10; KTD1–KTD3.
 - **Dependencies:** None.
 - **Files:** `skills/post-review/references/03-巡检与Evo环境.md`; `skills/deep-analysis/references/04-Worker可靠性协议.md`; `skills/deep-analysis/SKILL.md`.
-- **Approach:** Replace the current concurrent-looking `replace=true` recipe with a serialized binding phase. Require supplied-only workload preparation, one `start_ontology_task`, one M1 identity probe, and an immutable binding packet before dispatch. Add status-first reuse rules that prefer the existing task receipt over a new task. Keep per-match physical databases as the only data truth and keep the shared workspace as the ontology/evolution SSOT.
+- **Approach:** Replace the current concurrent-looking `replace=true` recipe with a serialized binding phase. Require supplied-only workload preparation, one `start_ontology_task`, one M1 identity probe, and an immutable binding packet before dispatch. Normalize `task_id` and `evo_task_id`, `data_source` and `db_path`, and record `db_sha256` plus file-freeze evidence. Add status-first reuse rules that prefer the existing task receipt over a new task. Keep per-match physical databases as the only data truth and keep the shared workspace as the ontology/evolution SSOT.
 - **Test Scenarios:** Bind two different matches through the same workspace and verify that the second binding occurs only after the first task identity is issued. Rebind the project and query the first task; it must still use the first task's pinned database. Repeat after an interrupted host state and verify no duplicate task is created for resume.
-- **Verification:** Official `ontology_workflow_status` shows task-specific data sources and no overlapping binding mutation; live M1 probes match `matchId`, home, away, and kickoff; `worker_receipt` carries the pinned task identity.
+- **Verification:** Official `ontology_workflow_status` shows task-specific data sources and no overlapping binding mutation; live M1 probes match `matchId`, home, away, kickoff, and `db_sha256`; `worker_receipt` carries the pinned task identity and normalized source fields.
 
 ### U2. Replace one-shot movement reads with bounded query plans
 
@@ -208,9 +208,9 @@ The control plane serializes all operations that mutate the shared project's sou
 - **Requirements:** R3–R6; KTD4–KTD5.
 - **Dependencies:** U1.
 - **Files:** `skills/deep-analysis/SKILL.md`; `skills/deep-analysis/references/01-看数与物理基准.md`; `skills/deep-analysis/references/03-裁决与交接.md`.
-- **Approach:** Define a query-plan contract driven by resolved mappings and constraints rather than mandatory Evidence SQL text. Keep static summaries and small aggregates bounded; partition high-cardinality movement evidence by bookmaker or deterministic time window; reconcile expected bookmaker/time coverage before allowing the next reasoning step. Treat live `result.truncated`, SQLite interruption, tool error, and missing slice as hard failures. Keep `result_truncated` as a separate trajectory-preview fact and do not use it to reconstruct live rows.
+- **Approach:** Define a query-plan contract driven by resolved mappings and constraints rather than mandatory Evidence SQL text. Keep static summaries and small aggregates bounded; partition high-cardinality movement evidence by bookmaker or deterministic time window; reconcile expected bookmaker/time coverage before allowing the next reasoning step. Represent each dimension as `present`, `valid_empty`, or `missing_or_error`. Treat native `status != "ok"`, `result.error`, live `result.truncated`, SQLite interruption, tool error, and missing slice as hard failures. Keep `result_truncated` as a separate trajectory-preview fact and do not use it to reconstruct live rows.
 - **Test Scenarios:** Run a high-volatility Asian and Over/Under movement fixture that would exceed 100 rows as one query; verify all slices return live `truncated: false` and collectively cover the expected bookmakers and time range. Force one slice to return a truncation or interruption error; verify the match remains incomplete and cannot call `finish_ontology_task(status="completed")`. Verify static seven-table summaries still pass without unnecessary slicing.
-- **Verification:** Every accepted slice has an in-memory official result with `error=false` and `result.truncated=false`; coverage reconciliation lists no missing table, bookmaker, or required time segment; no new active ontology version or custom query wrapper is introduced.
+- **Verification:** Every accepted slice has an in-memory official result with `status == "ok"`, no `result.error`, and `result.truncated == false`, or a verified `already_recorded` envelope whose nested original result meets the same conditions; coverage reconciliation lists no missing table, bookmaker, or required time segment; same-observation retries reuse `event_id`; no new active ontology version or custom query wrapper is introduced.
 
 ### U3. Align receipts, hot sealing, and recommendation gates
 
@@ -218,9 +218,9 @@ The control plane serializes all operations that mutate the shared project's sou
 - **Requirements:** R5–R13; KTD5–KTD6.
 - **Dependencies:** U1, U2.
 - **Files:** `skills/deep-analysis/references/04-Worker可靠性协议.md`; `skills/deep-analysis/references/03-裁决与交接.md`; `skills/recommendation/SKILL.md`; `skills/post-review/SKILL.md`.
-- **Approach:** Extend the existing compact receipt with task-pinned source/version and inner-versus-outer truncation state without adding a parallel ledger. Require live official query receipts and final task receipt before sealing. Preserve the one-match-one-patch journal owner, current-match retry budget, blocked diagnostics, exact card count, seven-column table, and 2 串 1 gate. Make post-review use the same task-scoped proof and never treat `completed_tasks` or structural validation alone as coverage proof.
+- **Approach:** Extend the existing compact receipt with task-pinned source/version, `db_sha256`, coverage states, and inner-versus-outer truncation state without adding a parallel ledger. Require live official query receipts and final task receipt before sealing. Serialize event appends within one task, persist a terminal-intent checkpoint before finish, and replay the same final envelope after interruption. Preserve the one-match-one-patch journal owner, current-match retry budget, blocked diagnostics, exact card count, seven-column table, and 2 串 1 gate. Make post-review use the same task-scoped proof and never treat `completed_tasks` or structural validation alone as coverage proof.
 - **Test Scenarios:** Deliver a complete three-match batch and verify three cards and one recommendation gate. Deliver a batch with one incomplete slice and verify only a blocked report. Send a duplicate terminal receipt after sealing and verify no second card. Resume after finish-before-seal and verify the existing receipt seals once.
-- **Verification:** `finish_ontology_task` final answer, Worker receipt, `announce` identity, `decision`, and `analysis_version` agree; `recommendation` emits a complete table only when every requested card passes; `post-review` reports missing evidence without inventing a forecast.
+- **Verification:** `finish_ontology_task` final answer, persisted Worker receipt, `announce` identity, `decision`, `analysis_version`, source hash, and coverage manifest agree; each manifest dimension has matching successful query/count evidence or a documented valid-empty reason; `ready_to_seal` is replaced by `completed` only in the sealing patch; `recommendation` emits a complete table only when every requested card passes; `post-review` reports missing evidence without inventing a forecast.
 
 ### U4. Run controlled official-path verification and synchronize knowledge graph
 
@@ -230,7 +230,7 @@ The control plane serializes all operations that mutate the shared project's sou
 - **Files:** Any canonical files changed by U1–U3; `graphify-out/graph.json` and related Graphify sidecars only after implementation changes settle.
 - **Approach:** Use an isolated scratch workspace and copied read-only match databases for a controlled multi-match run. Exercise serialized binding, parallel task-scoped reads, high-cardinality query slicing, identity mismatch, native error, truncation, host interruption, retry, terminal completion, and journal sealing. Do not inspect `.evoontology/tasks` or `.evoontology/trajectories` with Shell. Run structural contract scans and official MCP validation/status checks, then perform the repository's Graphify incremental sync and health check if canonical docs changed.
 - **Test Scenarios:** Cover the full resume matrix: after binding, after M1, after a complete slice, after a truncation error, after finish before seal, during a running task, after interruption before retry, and after a successful seal. Verify the requested-match count equals valid cards and delivery rows by `matchId` and `analysis_version`.
-- **Verification:** All official MCP receipts are real and task-scoped; no incomplete task reaches completed analysis; no duplicate task/card appears; the scratch run leaves production databases, active ontology, trajectories, and Git history untouched; Graphify health returns its documented success signal.
+- **Verification:** All official MCP receipts are real and task-scoped; every accepted query has native `status == "ok"`, no `result.error`, and `result.truncated == false`, or a verified idempotent replay with the same original result; no incomplete task reaches completed analysis; no duplicate task/card appears; the scratch run leaves production databases, active ontology, trajectories, and Git history untouched; Graphify health returns its documented success signal.
 
 ## Verification Contract
 
@@ -239,9 +239,9 @@ The control plane serializes all operations that mutate the shared project's sou
 | Official ontology structural health | `validate_semantics` on the canonical workspace | U1–U4 | Active `ontology_v7` remains valid with zero reported errors; no active version is replaced |
 | Control-plane serialization | Official task/workflow receipts plus binding review | U1, U4 | `configure/prepare/start/M1` never overlap; every task has one pinned source and version |
 | Identity and source correctness | M1 probe and task-scoped native results | U1–U3 | `matchId`, home, away, kickoff, database hash, and ontology version agree for every accepted task |
-| Query completeness | Live `execute_ontology_query` results and coverage reconciliation | U2, U4 | No accepted slice has `error=true` or `result.truncated=true`; no required slice is missing |
+| Query completeness | Live `execute_ontology_query` results and coverage reconciliation | U2, U4 | Every accepted slice has `status == "ok"`, no `result.error`, and `result.truncated == false`, or a verified idempotent replay with the same original result; no required slice is missing |
 | Preview distinction | Worker receipt and terminal handoff | U2, U3 | `result_truncated` never substitutes for a live result or blocks a complete live result by itself |
-| Recovery | Official status plus journal checkpoint | U1, U3, U4 | Existing task is reused when safe; one retry maximum; no duplicate task or card |
+| Recovery | Official status plus terminal-intent journal checkpoint | U1, U3, U4 | Existing task is reused when safe; same final envelope is replayed idempotently; one retry maximum; no duplicate task or card; missing proof blocks |
 | Delivery integrity | `journal.md`, `recommendation`, and `post-review` gates | U3, U4 | Complete table and required 2 串 1 appear only when all requested cards are valid |
 | Contract hygiene | `rg` scans across `AGENTS.md` and `skills/` | U1–U3 | No concurrent `replace=true` instruction, raw trajectory-file read, mandatory one-shot oversized query, or custom MCP wrapper instruction remains |
 | Graph synchronization | Official Graphify incremental maintenance and health check | U4 | Graph mirrors changed canonical docs and reports the documented healthy result |
@@ -250,12 +250,12 @@ No project test tree currently owns this workflow, so the plan does not add a ne
 
 ## Definition of Done
 
-- The shared official Workspace has one serialized binding owner; Workers never concurrently replace project data source configuration.
+- The shared official Workspace has one host-verifiable serialized binding owner; when that ownership or in-flight-call stop cannot be proven, the system blocks rather than rebinding.
 - Each analysis Worker operates on a task-pinned database and ontology version, not the mutable project context.
 - High-cardinality movement evidence is read through bounded deterministic slices with explicit coverage reconciliation.
 - Live query errors, interruptions, truncation, missing slices, identity mismatches, and incomplete receipts cannot reach completed analysis or recommendation delivery.
 - The project uses official semantic and task primitives without adding a custom MCP wrapper or directly editing the active ontology.
 - Existing Worker receipts, one-match hot sealing, `card_version: 3`, Graphify boundaries, seven-column output, and 2 串 1 delivery remain intact.
-- The controlled verification run proves parallel task-scoped reads after serialized setup, resume correctness, no duplicate seals, and no production data mutation.
+- The controlled verification run proves parallel task-scoped reads after serialized setup, idempotent observation replay, same-minute slice boundaries, resume evidence preservation, no duplicate seals, and no production data mutation. It does not prove protection against an uncooperative external caller that writes the official task files concurrently; that condition remains a host-level blocker.
 - Any abandoned one-shot query or workspace-federation experiment is removed from the implementation diff rather than left as dead-end code or documentation.
 
