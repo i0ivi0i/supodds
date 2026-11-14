@@ -26,11 +26,11 @@ Decode raw bytes with the encoding declared by the endpoint or the page meta. Wh
 
 The canonical machine roster (21 Euro CIDs + 7 Asian/OU CIDs including `188Bet` Asian/OU slot `42` with `euro_cid: null`) lives exclusively in `config/datasources.json` (`tracked_bookmakers` array); semantic aliases and cross-market reconciliation live exclusively in `.evoontology/active.json` (`terms.json`). To enforce Single Source of Truth (SSOT), this file does not duplicate the 22-row CID table.
 
-**Coverage rule:** the four market anchors (`80` Macauslot, `545` Crown, `281` Bet365, `177` Pinnacle) are mandatory. The data-admission floor is **18 of 21** Euro CIDs. Missing non-core CIDs are warnings, not fabricated rows (`PARTIAL` for 18–20/21). The only legal empty state is an official no-offering, written as `[官方未开盘]`; never invent a row.
+**Coverage rule:** the four market anchors (`80` Macauslot, `545` Crown, `281` Bet365, `177` Pinnacle) are mandatory. The data-admission floor is **18 of 21** Euro CIDs. Missing non-core CIDs are warnings, not fabricated rows (`PARTIAL` for 18–20/21). A valid empty slot needs a successful same-match source response explicitly reporting no data. This proves only what this source returned, not the bookmaker's official offering status; never invent a row.
 
 ## 3. JSONL row
 
-Each row is one endpoint. `ItemList.to_jsonl()` writes one JSON object per line; the build reads it from outside the repository and deletes it after successful promotion.
+Each row is one endpoint. `ItemList.to_jsonl()` writes one JSON object per line outside the repository. Use the current capture's owned path; do not overwrite evidence still needed by a Task. Retain it until empty-slot reconciliation and handoff finish, then use the host's cache cleanup policy.
 
 ```json
 {"match_id":"{matchId}","endpoint_key":"1x2d.js","content_type":"javascript","content":"...","chars":312540,"raw_sha256":"...","sha256":"...","source_url":"https://txt.titan007.com/1x2/{matchId}.js","fetched_at":"{YYYY-MM-DD HH:MM:SS}","status":200,"state":"ok","empty_state":null,"extraction_type":"text"}
@@ -40,16 +40,7 @@ Required fields: `match_id`, `endpoint_key`, `content_type`, `content`, `chars`,
 
 ## 4. ETLX and seven tables
 
-Build one empty working DB, then let ETLX read the JSONL directly:
-
-```bash
-set -e
-JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-mkdir -p data/.build
-rm -f data/.build/build.db
-ETLX="C:/Users/home/AppData/Local/etlx/1.200.10-linking/etlx-windows-linking-amd64.exe"
-"$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
-```
+Build one empty working DB, then let ETLX read the JSONL directly. Environment resolution, invocation and promotion order live in `../SKILL.md` §4; use the host's verified native tools and an owned working directory.
 
 `data/pipeline.md` has seven `DDL_*` steps that create exactly seven STRICT tables, in this order: `球队基本情况`, `欧指`, `欧指变盘`, `亚盘`, `亚盘变盘`, `大小球`, `大小球变盘`. `BUILD_FINAL` then loads them through DuckDB. There is no `schema.sql`, staging table, view, second database, or Python cleanup after ETLX.
 
@@ -59,15 +50,7 @@ For `亚盘` and `大小球`, `data/pipeline.md` strictly filters Titan007 `Hand
 
 `GATE_FINAL` runs two ETLX `DATA_QUALITY` rules: `FinalSevenTables` (`final_table_total=7`, `final_table_count=7`, `final_view_count=0`, `final_identity_match=1`, `euro_rows>=18`, `euro_core_anchors=4`, non-empty Euro/Asian/over-under history, `euro_history_sources=1` matching `'1x2d.js'`, `team_info_rows=1 + 阵容 + 伤停`, `team_info_types=1`) and `FinalSingleFileJournal` (`before_sql` runs `PRAGMA wal_checkpoint(TRUNCATE)` + `PRAGMA journal_mode = DELETE`, then asserts `journal_mode=delete` and `PRAGMA integrity_check=ok` so read-only `?mode=ro` readers never leave `-wal`/`-shm` sidecars). Both rules must return `violations=0`.
 
-Promote only after the gate:
-
-```bash
-if [ -f "data/{销售日}/{matchId}.db" ]; then
-  cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
-fi
-cp data/.build/build.db "data/{销售日}/{matchId}.db"
-rm -rf data/.build
-```
+Promotion and rollback follow `../SKILL.md` §4.2. A pre-existing final DB must not be overwritten by a direct copy. Verify the target before cleaning the owned working DB; do not delete the source first.
 
 A failed build leaves `data/.build/build.db` for inspection and does not touch the old final DB. `Error loading .env file` from ETLX is non-fatal only when exit 0 and the SQLite gates pass; the database check is authoritative.
 
@@ -84,22 +67,17 @@ matchId: {matchId}
 开球时间: {YYYY-MM-DD HH:MM}
 
 动作
-JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-py -3.13 skills/match-scraper/scripts/ingest_spider.py \
-  --match-id {matchId} --sales-date {YYYY-MM-DD} \
-  --home 主队A --away 客队B \
-  --output "$JSONL"
+按 ../SKILL.md §3–4 使用已核实环境和本场仓库外JSONL，执行抓取、装配、验收、晋升。
 
 结果
 请求: 20
 JSONL: 20 行，所有 endpoint_key 唯一（第 20 行为 1x2d.js）
 ETLX: 7 张表，0 视图，integrity_check=ok
-球队基本情况 56 | 欧指 21 | 欧指变盘 345 | 亚盘 22
-亚盘变盘 162 | 大小球 24 | 大小球变盘 116
+七表实到行数: 取本场装配验收回执；静态亚盘和大小球各最多7行
 交付: data/{销售日}/{matchId}.db
 ```
 
-The row counts above are read from the named archive and must be re-read before reuse. A count mismatch means the example is stale, not that the gate passed.
+The example defines the receipt shape, not row-count evidence. Never copy counts from another capture.
 
 ## 6. Filled stop-line
 

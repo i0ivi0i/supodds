@@ -557,7 +557,8 @@ def assess_payload(
     elif key == "analy.json":
         stripped = text.strip()
         if not stripped:
-            state = "not_offered"
+            errors.append("empty_required_endpoint")
+            state = "failed"
         elif stripped.startswith("{"):
             try:
                 payload = json.loads(text)
@@ -587,18 +588,22 @@ def assess_payload(
             mobile_rows = _mobile_stream_rows(text)
             if mobile_rows:
                 rows = mobile_rows
+        source_text = decode_body(raw_bytes, spec.encoding) if raw_bytes else text
+        source_match = re.search(r"\b(?:scheduleId|scheduleID)\s*=\s*['\"]?(\d+)", source_text)
+        source_empty = bool(
+            match_id
+            and source_match
+            and source_match.group(1) == str(match_id)
+            and re.search(r"\bvar\s+hasData\s*=\s*['\"]0['\"]\s*;", source_text)
+        )
         if not stripped:
-            if key in ("ah_42.html", "ou_42.html"):
-                state = "not_offered"
-            else:
-                errors.append("empty_required_endpoint")
-                state = "failed"
+            errors.append("empty_required_endpoint")
+            state = "failed"
         elif not rows:
-            if _has_no_open_marker(text):
+            if _has_no_open_marker(text) or source_empty:
                 state = "not_offered"
-            elif any(tag in text for tag in ("即", "早", "指数变化", "details", "odds")):
-                # 移动端 HTML 变盘流水流式列表
-                state = "ok"
+                if source_empty:
+                    warnings.append(f"source_empty:hasData=0;scheduleId={match_id}")
             else:
                 errors.append("empty_required_endpoint")
                 state = "failed"
@@ -661,6 +666,7 @@ def assess_payload(
 
 import argparse
 import asyncio
+import logging
 import os
 import sys
 import tempfile
@@ -713,6 +719,7 @@ def _session_kwargs(match_id: str, *, http1: bool = False) -> dict[str, Any]:
 
 class IngestSpider(Spider):
     name = "match-scraper-ingest"
+    logging_level = logging.WARNING
     # 单并发 + 1.0~3.0s 礼貌抖动 + AutoThrottle 自适应退避。
     concurrent_requests = 1
     concurrent_requests_per_domain = 1

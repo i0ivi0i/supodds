@@ -5,6 +5,6 @@
 
 ## 维护者自检
 
-- [ ] 符合 `.github/CONTRIBUTING.md` 的 10 条设计原则
+- [ ] 符合 `.github/CONTRIBUTING.md` 的 11 条核心原则
 - [ ] 遵守唯一真相源（SSOT），未包含密钥或临时脚本
 

@@ -13,7 +13,7 @@ RETURN_TO: 执行步骤 8.5
      - **快轨修复（`Gap-3`）**：针对现有 `stable` 卡片的死尺子或 `not:` 排除边界漏洞，直接修正卡片并经零剧透子代理盲测（`process:blind-test`）零回归验收；
      - **OKF v0.2 Frontmatter 強制刷新（`SPEC.md` §5.1–§5.3, §7）**：凡在复盘中被修改或实战触发的 `concepts/*.md` 与 `playbooks/*.md`，必须同步刷新 `generated.at` 与 `usage_window.to` 为最新 ISO-8601 UTC 时间戳，累加 `sources[].usage_count` 实战调用活度，并在 `verified` 列表中记录 `process:blind-test` 与 `human:i0ivi0i` 双重验真时间戳，同时追加 `wiki/log.md`（严禁写入具体队名或历史场次编号，恪守 `AGENTS.md` H2）。
 2. **图谱同步（Graphify Graph Sync，唯一操作宿主，AST + 文档语义双通道）**：
-   每当 `AGENTS.md`、`skills/*/SKILL.md`、`skills/*/references/*.md`、`skills/deep-analysis/wiki/*.md` 或核心 `.json`（`config/datasources.json`、`.evoontology/versions/`）发生修改时，在改动收尾或赛后复盘结束（准备提交 Git 前）严格按本机官方 `graphify-local-maintenance` 技能执行双通道增量同步（严禁仅跑 `--code-only` 漏掉 `.md` 语义节点）：先将变更 `.md` 的语义节点与关系同步至 `.graphify_semantic.json` 与 `.graphify_cached.json`，再运行 `_rebuild.py` 重建 `graphify-out/graph.json`、`graph.html`、`GRAPH_REPORT.md` 与 `manifest.json`，最后运行 `doctor` 确认健康度检查 `Exit Code 0`（按官方 Step 9 仅清理临时中间文件，严禁删除本地 `graph.html` 与 `GRAPH_REPORT.md`），使图谱节点 100% 镜像唯一真家。
+   核心规约、Skill、wiki 或配置修改收尾时，按宿主已安装的官方 `graphify/SKILL.md` 及 `references/update.md` 增量同步代码与文档语义，不以 `--code-only` 代替文档更新，不手编图谱。核对官方诊断与实际生成物后才报告同步完成；认证或提取失败保留旧图并报告原因，不原样循环重试，不删除现有 HTML 与报告。
 3. **注入官方诚实证据链标准（Honesty Rules）**：
    所有复盘报告与经验总结中引述的学术论文原句、定理或战法，**强制要求带入真实确凿的 `source_location` 与 `[^source_id]` 物理页码锚点**（包含具体 OKF 概念/战法文件名与行号/页码，如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`source_location: "skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85"` 或 `source_location: "skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
 
@@ -84,7 +84,7 @@ RETURN_TO: 执行步骤 8.5
 
 ### 3. 官方 MCP 原生绑定与预建验身步骤（零终端命令）
 1. 确认目标 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`，七表与 0 视图无异常。
-2. **先查再恢复**：调用 `ontology_workflow_status` 检查 `running_tasks`。只由原任务 owner 对照卷宗与身份决定续做或中断；不因换场而中断其他正在运行的 Task，归属不明时停线确认。
+2. **先复用再补查**：M1 重建前按 `deep-analysis/references/04-Worker可靠性协议.md` 的入口核对已有工作。官方 Task、探针和宿主状态回执齐全时直接复用；仅有状态缺口才调用 `ontology_workflow_status`，不按场重复展开、不作心跳轮询。官方没有摘要参数；宿主支持原生输出投影才投影。只由原 owner 决定续做或中断，不因换场中断其他 Task，归属不明先停线。
 3. **验证当前激活本体（每批次一次）**：运行 `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`；以官方实返 `passed: true`、`errors: []` 和版本号为准；结构有效不等于本场数据查询完整。
 4. **独占绑定本场真实 `.db` 路径并同步 Workload**：由主会话确认物理路径、计算 `db_sha256`，冻结本场文件（禁止覆盖，不新增影子库）；获取宿主单写者所有权后，按下列顺序逐场串行执行：
    - 调用 `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；

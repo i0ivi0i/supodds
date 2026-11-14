@@ -17,7 +17,7 @@ metadata: { "emoji": "📊" }
 
 **唯一停线总则**：任何硬门失败 → 停线；Graphify/论文不可用只降级并记录；不得用常识补赔率。停线只回到上一工位或主会话，不跨阶段硬推。
 
-**阅读顺序**：先本页状态，再当前工位四格，再按读取门读当前 reference；不跳读。
+**阅读顺序**：按当前工位加载必读资料；同一上下文已完整加载且未变化的内容直接复用，恢复只补当前阶段缺失部分，不反复整篇重读。加载记录不能替代已丢失的正文。
 
 **阶段 2 Worker 可靠性**：多场子代理与主会话直推均先读 `references/04-Worker可靠性协议.md`；该册是状态、进度、超时、整场重试与恢复的唯一操作真家。本技能仍只负责看数、推演和 `announce`，不拥有卷宗写入。
 
@@ -26,9 +26,9 @@ metadata: { "emoji": "📊" }
 看数(遵循 ruc-datalab/EvoOntology 官方 Active Access 协议，后台静默执行，严禁在聊天框刷屏播报“X条零截断 SQL 已完成”口号，严禁提前 finish_ontology_task):
   Step A: 只消费 M1 已验身 Task -> browse_semantics + resolve_ontology_task(每批<=5，按需接地七表映射与约束)
   Step B: 静默调用 execute_ontology_query 按 01 的有界切片/覆盖清单查齐七表与九维证据；只有原生成功且不截断才计入
-  Step C: 唯一单次调用 devig_oo_epc_batch(items=21家机构，严禁再调单点 devig_oo_epc) + mcp__graphify__query_graph
+  Step C: 按 01 的实到报价口径批量去水 + mcp__graphify__query_graph
 推演: 读 wiki/index.md §三 路由表 -> 按需最多点开 2~3 篇真实命中的 wiki/ 卡片 -> 走完10步三维落槌
-交接与单场原子热封存(1-Match = 1-Patch Hard Lock): Worker 定稿 decision、final_answer 与 announce -> 主会话按 04 写待终结状态，再凭相同原文调用 finish_ontology_task -> 核验官方回执后单独执行 1 次 apply_patch 封存本场完整卡 -> 落盘后才封存下一场；不同场可并行分析，不攒卡、不读运行态 JSON
+交接: Worker 只回传一次完整定稿；卡形状与验签按 03，恢复、官方终态与逐场封存顺序按 04
 ```
 
 **禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、向用户刷屏喊内部 SQL 打卡口号、用 `exec_command` 裸读 `.evoontology/tasks/*.json` 或 `.evoontology/trajectories/*.json`。
@@ -55,7 +55,7 @@ metadata: { "emoji": "📊" }
 
 - **核销**：在 Evo Task 内按 `01 §1.2` 动态分批完成语义接地与做市商核销（每批 `<=5`）；`roster_target` / `resolved_count` / `euro_coverage` 写入 `data_ref`；`skipped ≡ []` 且 `coverage_status` 完整方为合格。
 - **欧指覆盖分级（硬规则）**：实到 **21/21 = FULL**；**18–20/21 且缺项不含核心 4 家 = PARTIAL**（列缺项、信心不高于「中」、不做串关核心）；**<18 或核心 4 家缺一 = BLOCKED**（停线）。
-- **OO-EPC**：`sports-math` 的 `devig_oo_epc_batch`（全量 21 家机构唯一批量去水工具；单点 `devig_oo_epc` 仅作无 `ev_sql_02` 时的异常补算兜底）去水概率；是市场映射，不是最终预测。
+- **OO-EPC**：官方数学工具的去水概率；输入和调用规则归 `01 §1.6`，是市场映射，不是最终预测。
 - **三端**：胜、平、负都写“为何出/为何不出”；平局必须写客胜更弱的当场证据。
 
 **边界**：本技能只做看数、推演、写卡、交接；不抓取、不落库、不改 Evo 环境、不写卷宗、不排版交付表。数据只经 EvoOntology 官方工具；Graphify 查三个固定触点。
@@ -112,7 +112,7 @@ metadata: { "emoji": "📊" }
    - 第 4–6 步：`references/01-看数与物理基准.md`
    - 第 7–10 步：`references/03-裁决与交接.md` + `wiki/index.md`
 
-`REF03_LOADED` 覆盖第 1–6 步 W 表与第 7–10 步正文；`RETURN_TO: 3.0索引第1~10步`。
+`REF03_LOADED` 覆盖第 1–6 步 W 表与第 7–10 步正文；已加载正文按阅读顺序复用；`RETURN_TO: 3.0索引第1~10步`。
 
 ## 工位 4：落槌
 

@@ -74,7 +74,7 @@ metadata: { "emoji": "🎯" }
 1. **阶段 2 单场原子封存前置校验与阶段 3 纯总装硬锁**：进入阶段 3 时，`data/{销售日}/journal.md` 的 `## 深度分析` 段必须已经由阶段 2 按“1 场 = 1 次 `apply_patch`”逐场封存满 N 张契约卡；`04-Worker可靠性协议.md` 的待终结状态与阻断诊断都不计卡，即使待终结内容包含 `card_version`。主会话经下方门禁核验通过后，**只单独追加写入 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**。**绝对严禁出现“即将 N 场契约卡与 7 列表原子封存”的攒大招合并写入行为！**
 2. **Worker 终态与官方 MCP 内存回执零 Shell 验签门禁（Zero-Shell Trajectory Attestation Gate）**：
    - 先按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 汇总本批终态：`completed` 必须有对应契约卡；`blocked`、`not_started` 和迟到回执只进入阻断清单，不得计入 `Count(契约卡)`。终态不全时立即停线，只交中文阻断报告，不交任何完整推荐表或二串一。
-   - 提取每张卡 `data_ref.evo_task_id`，逐场核验对应官方终态回执和卡内 `coverage_manifest`；同会话丢失回执时，用已封存的 `data_ref.task_completion` 原参数重放官方 `finish_ontology_task`，核验返回的 Task、状态和裁决。`ontology_workflow_status` 只检查本批运行态，完成总数不能证明某一场；严禁裸读任务/轨迹 JSON。按 `skills/deep-analysis/references/03-裁决与交接.md` 验证身份、版本、覆盖与约束；缺凭证停线，不补造。待终结状态封卡时已被替换，不再要求它同时存在。
+   - 按 `skills/deep-analysis/references/03-裁决与交接.md` 核验每卡的身份、版本、覆盖与约束，复用已有官方终态及完整计数回执；仅回执丢失时用卡内 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task`。不在已终结 Task 新查数，不按场轮询状态总表，不读任务/轨迹 JSON；缺凭证停线。待终结对象已替换为完整卡后不再要求同时存在。
    - **Wiki 知识路由硬校验**：契约卡必含 `wiki_scan`（`table: "index.md#三"`, `rows: 9`）与 `wiki_hits`（非空时每个 `page` 必须指向真实存在的 `concepts/0X-*.md` 或 `playbooks/0X-*.md`，`status: "stable"`, `not_check: "passed"`，`trigger` 引当场数字）。
    - **防降级与草稿纸防空洞门禁**：必须包含 `regime`、`market_vector`（含 `delta_w_late` 与 `delta_over_late`）、【图谱认知基因】、完整【四维认知契约卡】及 W1–W7 标签（含 W2 四时点轨迹与 W4 `22人首发 + 伤停` 双核）；任一项不满足即按 `status: "blocked"` 拦截退回！
 3. **推送**：仅在 Worker 终态全为 `completed` 且契约卡计数满足 N 后，保存入账并第一视觉直出 7 列表 + 2 串 1（超过 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；开球后补发标“迟到报告”）；否则只推送中文阻断报告。
@@ -109,6 +109,7 @@ metadata: { "emoji": "🎯" }
 - **用户调整范围**：只调整展示高亮；后台仍按原窗口 N 场全量闭环，不丢行。
 - **用户要求扩展玩法**：默认仍只交 7 列表；主人明确要求即可展开亚盘/大小球/比分，赛前成绩只统计赛前实际发布的推荐，观望不计。比分只列与最终 1X2 自洽的推荐比分，禁止列反向比分误导；两套比分时，汇总默认整体 Top 3，并注“另有同方向 Top 3 参考”。
 - **链接核验失败**：重试 Gamma/CLOB 一次；仍失败按 §1.3 标注，不猜 slug。
+- **停止或流程调查**：保留当前任务与交接状态，停止链接扩搜和新推演；待主人恢复原任务后，只续缺口，不自行恢复整批交付。
 - **零场/单场**：按 §1.2 处理；不生成假 2 串 1。
 
 ## 6. 禁入红线

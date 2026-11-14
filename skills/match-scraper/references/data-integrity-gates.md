@@ -144,7 +144,9 @@ async def on_close(self):
 
 ## Empty state versus success
 
-- Empty is valid only when the source explicitly reports no offering.
+- Empty is valid only with a successful same-match source response explicitly reporting no data; it does not prove the bookmaker itself offers no market.
+- A blank or whitespace-only response is `failed`, including optional endpoints; it is not evidence of an unavailable market.
+- A mobile source with matching `scheduleId` and explicit `hasData='0'` remains a source-empty response after Markdown strips scripts; preserve the declaration in `warnings` with its URL, timestamp and raw hash.
 - Store it as `not_offered` or `empty`, never as `supported`.
 - Do not fabricate a placeholder row to satisfy a count gate.
 

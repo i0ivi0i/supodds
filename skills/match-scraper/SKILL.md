@@ -33,7 +33,7 @@ metadata:
 - **20 个端点** = 3 个基本面核心 + 7 个亚盘 + 7 个大小球 + 2 个全景 + 末位收口的 `1x2d.js` 权威欧指流（实际 **20 个请求**、导出 **20 行 JSONL**，`1x2d.js` 排在第 20 位最后拉取以确保最新时刻赔率）。
 - **22 家机构**：完整名册、动态分批核销与 42 槽位见 `references/ingest-contract.md`；本文件不复制 CID 或机构名。**21 个 Euro CID 是名册，不是每次都满额**：核心 4 家必须有，实到 **≥18/21** 才允许落 `.db`；少 1～3 家只记覆盖警告，不伪造行。
 - **7 张最终表**、0 视图、`球队基本情况` 14 列；`GATE_FINAL` 是唯一放行门。
-- **可选人看板**分六个栏目；**六道防错门**是广告、表格炸裂、死占位、22 家、初盘、时序；另加行数不截断。所有命令在 **Git Bash** 运行；Windows 绝对路径用引号包住；`py -3.13` 是本机 Python 启动器。
+- **可选人看板**分六个栏目；**六道防错门**是广告、表格炸裂、死占位、22 家、初盘、时序；另加行数不截断。主会话一次核实宿主原生 Shell、Python、ETLX、SQLite 路径和仓库外缓存位置并内联派单；不固定 Git Bash、Windows 安装目录或 Hermes 路径，不经 WSL 桥接。
 
 ## 1. 接单与边界
 
@@ -111,17 +111,16 @@ Feed 前段是联赛字典（`!` 分隔）；中段每条比赛记录以 `!` 分
 
 ### 3.1 主路径
 
-```bash
-JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-py -3.13 skills/match-scraper/scripts/ingest_spider.py \
-  --match-id {matchId} --sales-date {YYYY-MM-DD} \
-  --home {主队} --away {客队} \
-  --output "$JSONL" [--force]
+参数模板由主会话按已核实的原生 Shell 调用；`{jsonl}` 是仓库外本场捕获文件：
+```text
+{python} skills/match-scraper/scripts/ingest_spider.py --match-id {matchId} --sales-date {YYYY-MM-DD} --home {主队} --away {客队} --output {jsonl} [--force]
 ```
 
 脚本按 `config/datasources.json` 发 **20 个请求**（先抓 19 个基本面与亚盘/大小球端点，最后第 20 位请求 `1x2d.js` 全量 21 家欧指流），导出 **20 行**分析端点 JSONL；`ah_42.html`、`ou_42.html` 仍按 42 槽位正常抓取。机器契约只有 `config/datasources.json`；完整键表在 `ingest-contract.md`。
 
 同一输出文件 10 分钟内、且缓存是同一场比赛的完整 20 行时自动跳过（输出 `ok:false` + `cached:true`）；只有主人明确说“重新分析”才加 `--force`。不得用旧盘口补新场。
+
+正常 Spider 日志使用官方 `logging_level=WARNING`；结构化最终摘要和失败项保留。长输出留宿主已有工具日志，主会话只取本场摘要与必要错误，不把整页响应倒入上下文。
 
 ### 3.2 22 家与空态
 
@@ -161,12 +160,9 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py \
 
 ### 4.1 建空库并装配
 
-```bash
-set -e
-JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-mkdir -p data/.build && rm -f data/.build/build.db
-ETLX="C:/Users/home/AppData/Local/etlx/1.200.10-linking/etlx-windows-linking-amd64.exe"
-"$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
+先核实工作目录的绝对路径与单写者归属，再准备 `data/.build`。已有工作库先保留并核对状态，不盲目删除或覆盖；本次从空工作库装配。用已核实的 ETLX 和本场 JSONL，参数模板为：
+```text
+{etlx} -config {project_root}/data/pipeline.md -date {销售日} -file {jsonl}
 ```
 
 禁止用 `py -3.13 -c` 建库。`data/pipeline.md` 先建 7 张 STRICT 最终表（`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`），再用 DuckDB 内存 `TEMP TABLE` 装载（0 视图、无 staging、无第二库；完整字段 Schema 与 `GATE_FINAL` 断言唯一定义见 `references/ingest-contract.md` 与 `references/data-integrity-gates.md`）。
@@ -174,11 +170,7 @@ ETLX="C:/Users/home/AppData/Local/etlx/1.200.10-linking/etlx-windows-linking-amd
 ### 4.2 GATE_FINAL 与晋升
 
 `data/pipeline.md` 的 `# GATE_FINAL`（`DATA_QUALITY`）包含 `FinalSevenTables` 与 `FinalSingleFileJournal`（原生 `before_sql` 自动执行 `PRAGMA wal_checkpoint(TRUNCATE)` 与 `PRAGMA journal_mode = DELETE`，并断言 `journal_mode=delete` 且 `integrity_check=ok`，确保下游 `?mode=ro` 纯只读连接零 `-wal`/`-shm` 伴生文件）。确认两项 `violations=0` 后晋升至最终库：
-```bash
-[ -f "data/{销售日}/{matchId}.db" ] && cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
-cp data/.build/build.db "data/{销售日}/{matchId}.db" && rm -rf data/.build
-```
-失败时保留 `data/.build/build.db` 供检查，不动旧库。
+确认目标无活跃读者，核验候选库后再晋升：目标不存在时创建且禁止覆盖；目标已存在时先保留可核验的原库回滚副本，再使用宿主原生原子替换，失败保留或恢复原库字节。无法确认替换及回滚能力时停线，不直接复制覆盖正式库。目标哈希及完整性通过后才清理已核实范围内的工作库和回滚副本；前序任一步失败均保留现场。ETLX 长输出留宿主工具日志，只回传门禁摘要与必要错误。
 
 ## 5. 过验、交接与抗封禁令
 

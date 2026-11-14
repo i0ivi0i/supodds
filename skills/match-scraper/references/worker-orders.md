@@ -1,39 +1,23 @@
 # 数据进货 Worker 工单模板（主会话专用）
-> 只供主会话/编排读取；主会话把工单内容**内联**进当前宿主原生子代理的 prompt（宿主无关，不硬编码特定宿主私有工具名）。**进货 Worker 不读本文件、不读任何磁盘规范**，0 秒执行。内联工单以 ≤2KB 为压缩目标。
+> 只供主会话/编排读取；将工单及一次核实的原生环境内联派单。Worker 不重读磁盘规范、不重新探索环境；内联工单以 ≤2KB 为压缩目标。
 ## 1. 标准进货 Worker
 ```yaml
 task:
   goal: |
     【阶段一搬运工】承包场次：{matchIds}，销售日：{销售日}。
-    【零探索铁律】不调用 read_file/Get-ChildItem 翻历史；不读任何 .md/.py/.git 规范；不运行 curl/openssl/powershell 探测；第 0 秒直接执行下面命令。
-    1) 抓取并导出 20 行 JSONL（20 请求；1x2d.js 排在第 20 位最后请求以确保最新欧指时点）：
-       set -e
-       JSONL="C:/Users/home/AppData/Local/hermes/cache/scratch/match-{matchId}.jsonl"
-       py -3.13 skills/match-scraper/scripts/ingest_spider.py \
-         --match-id {matchId} --sales-date {销售日} \
-         --home {主队} --away {客队} \
-         --output "$JSONL" [--proxy http://127.0.0.1:10808]
+    【环境】主会话填入已核实的项目根、原生Shell、Python/ETLX/SQLite绝对路径、仓库外JSONL路径及已知不可用命令；缺项回报，不猜路径、不试Bash/WSL桥接、不重试已知缺失的jq。
+    1) 用已核实Python调用 scripts/ingest_spider.py（相对本技能目录），参数为 --match-id {matchId} --sales-date {销售日} --home {主队} --away {客队} --output {jsonl}；按刷新指令决定 --force。
+       导出20行JSONL，1x2d.js最后请求。正常日志仅警告/错误，保留结构化摘要与失败项，不回传页面全文。
        同域名单并发；基础延迟 1.0–3.0 秒抖动；403/429 指数退避；默认 HTTP/2，协议错误自动降级 HTTP/1.1（也可用 `--http1` 强制）；不手写选择器。
-    2) 清空工作库（不手写建表；pipeline 的 7 个 DDL 步骤会建七张 STRICT 表）：
-       mkdir -p data/.build && rm -f data/.build/build.db
-    3) ETLX 直装（任一步非 0 立即停，不晋升）：
-       ETLX="C:/Users/home/AppData/Local/etlx/1.156.2-linking/etlx-windows-linking-amd64.exe"
-       "$ETLX" -config data/pipeline.md -date {销售日} -file "$JSONL"
+    2) 按宿主原生操作准备工作目录并确认归属；已有工作库保留现场，不盲删。工作库单写者串行，从空库启动，不手写DDL。
+    3) 用已核实ETLX调用 -config {project_root}/data/pipeline.md -date {销售日} -file {jsonl}；工作目录须使流水线的 data/.build/build.db 落在本次许可范围。错误保留在宿主工具日志，任一步失败停线。
     4) 只有 GATE_FINAL 两项全 0（FinalSevenTables=0、FinalSingleFileJournal=0，已由 pipeline.md 自动切回 journal_mode=DELETE 并过 integrity_check=ok）、7 表、0 视图才晋升：
-       SQLITE3="C:/Users/home/AppData/Local/sqlite/3.54.1/sqlite3.exe"
-       "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='table';" | grep -qE '^7\r?$'
-       "$SQLITE3" data/.build/build.db "SELECT COUNT(*) FROM sqlite_master WHERE type='view';" | grep -qE '^0\r?$'
-       "$SQLITE3" data/.build/build.db "PRAGMA journal_mode; PRAGMA integrity_check;" | tr -d '\r' | paste -sd ',' - | grep -qi '^delete,ok$'
-       if [ -f "data/{销售日}/{matchId}.db" ]; then
-         cp "data/{销售日}/{matchId}.db" "data/{销售日}/{matchId}.db.previous"
-       fi
-       cp data/.build/build.db "data/{销售日}/{matchId}.db"
-       rm -rf data/.build
-       成功后删除仓库外 JSONL；{matchId}.md 只是可选看板，不能替代 .db。
+       用已核实SQLite验收工作库的表数、视图数、journal_mode和integrity_check；这是阶段1装配验收，不在Evo查询里执行PRAGMA。
+       按主会话内联的 SKILL §4.2 晋升顺序执行；不直接覆盖已有正式库，失败保留工作库与原目标。来源空项凭证随回执交接，核销前保留JSONL；人类看板不能代替.db。
     【禁令】不写临时脚本（.py/.ps1/.js/.bat/.sh）、不建 tmp_*、不落 .txt、不做盘赔思考、不定胜负、不改代码、不写卷宗、不 git 探测、不调用 execute_code 做抓取/清洗/对账。
-    【回传】只回传 matchId、最终 .db 路径、20/20 计数、七表行数、GATE_FINAL 结果和失败项。
+    【回传】只回传 matchId、最终 .db 路径、端点计数、七表行数、GATE_FINAL、失败项及必要空项来源凭证（JSONL定位、同场同端点的状态、时点、哈希与明确空状态；无空项省略）。
 ```
 ## 2. 验收纪律
 - Worker 回传不是完成凭证；主会话必须核对落盘文件、`GATE_FINAL`、七表行数，再写当日卷宗。
-- 主会话是唯一 Central Scheduler；同一域名单并发；每批 1–3 场派单，批次间串行，直到 `work_order` 抓完；不轮询。
+- 主会话是唯一 Central Scheduler；同域名单并发，同一工作库串行；按宿主有界等待取紧凑进度，不反复读长日志。
 - Worker 只交付 `data/{销售日}/{matchId}.db` 与证据；Evo 只读入口由 `post-review` 在阶段 1 验收后建立并跑探针。

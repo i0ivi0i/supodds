@@ -1,0 +1,186 @@
+[
+  {
+    "id": "ev_v0_seven_tables",
+    "query": "SELECT type, name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name;",
+    "result": "7 tables, 0 views: 亚盘, 亚盘变盘, 大小球, 大小球变盘, 欧指, 欧指变盘, 球队基本情况.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite schema inspection through the stable current-match hardlink"
+  },
+  {
+    "id": "ev_v0_row_counts",
+    "query": "SELECT COUNT(*) FROM each of the seven final tables;",
+    "result": "球队基本情况=56, 欧指=21, 欧指变盘=345, 亚盘=22, 亚盘变盘=162, 大小球=24, 大小球变盘=116.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite row-count inspection"
+  },
+  {
+    "id": "ev_v0_team_info_shape",
+    "query": "PRAGMA table_info('球队基本情况'); SELECT 数据类型, COUNT(*) FROM 球队基本情况 GROUP BY 数据类型;",
+    "result": "14 columns: 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因. Rows: 比赛信息=1, 阵容=40, 伤停=15; total=56.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite column and type inspection"
+  },
+  {
+    "id": "ev_v0_euro_sample",
+    "query": "SELECT 机构编号,机构,初盘主胜,初盘平局,初盘客胜,最新主胜,最新平局,最新客胜 FROM 欧指 WHERE 机构编号 IN (80,545,281,177,432) ORDER BY 机构编号;",
+    "result": "澳彩 80: 1.23/5.15/8.90 -> 1.27/5.00/8.20; 平博 177: 1.29/5.43/9.15 -> 1.32/5.53/10.22; Bet365 281: 1.30/4.75/10.00 -> 1.30/5.00/11.00; 香港马会 432: 1.23/4.95/8.25 -> 1.23/4.90/8.50; 皇冠 545: 1.34/5.20/8.90 -> 1.35/5.10/8.50.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite value inspection"
+  },
+  {
+    "id": "ev_v0_ah_ou_sample",
+    "query": "SELECT 机构编号,机构,初盘主水,初盘盘口,初盘客水,最新主水,最新盘口,最新客水 FROM 亚盘 ORDER BY 机构编号,初盘盘口; SELECT 机构编号,机构,初盘大球,初盘盘口,初盘小球,最新大球,最新盘口,最新小球 FROM 大小球 ORDER BY 机构编号,初盘盘口;",
+    "result": "亚盘 澳彩 1: 0.74/1.25/1.10 -> 0.82/1.25/1.02; 澳彩 1: 0.99/1.50/0.85 -> 1.04/1.50/0.80; 皇冠 3: 0.48/1.00/1.69 -> 0.52/1.00/1.58. 大小球 澳彩 1: 0.70/2.50/1.10 -> 0.70/2.50/1.10; 澳彩 1: 0.92/2.75/0.88 -> 0.92/2.75/0.88; 皇冠 3: 0.73/2.50/1.16 -> 0.78/2.50/1.11.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite value inspection"
+  },
+  {
+    "id": "ev_v0_movement_bounds",
+    "query": "SELECT MIN(变盘时间), MAX(变盘时间), COUNT(*) FROM each movement table;",
+    "result": "欧指变盘: 2026-10-20 15:37 to 2026-10-25 14:00, 345 rows; 亚盘变盘: 2026-10-21 18:13 to 2026-10-25 14:00, 162 rows; 大小球变盘: 2026-10-21 18:13 to 2026-10-25 14:00, 116 rows.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite timestamp-range inspection"
+  },
+  {
+    "id": "ev_v0_integrity",
+    "query": "PRAGMA integrity_check; SELECT COUNT(*) FROM 球队基本情况;",
+    "result": "integrity_check=ok; 球队基本情况=56 rows.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "read-only SQLite integrity inspection"
+  },
+  {
+    "id": "ev_v1_ah_multiline_vs_mainline",
+    "query": "SELECT 机构, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 机构编号=47 AND 状态='即' ORDER BY 变盘时间 DESC;",
+    "result": "Confirmed main line is -0/0.5 with Pinnacle at 0.88/1.06 water, whereas 亚盘 has auxiliary -0.5 line at 1.43 water.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "read-only SQLite value inspection in task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_v1_cross_market_cids",
+    "query": "SELECT 机构编号, 机构 FROM 欧指 WHERE 机构编号 IN (177, 474) UNION ALL SELECT 机构编号, 机构 FROM 亚盘 WHERE 机构编号 IN (47);",
+    "result": "欧指 has (177, '平博') and (474, '利记'); 亚盘 has (47, '平博').",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "read-only SQLite value inspection in task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_v1_euro_movement_dual_source",
+    "query": "SELECT DISTINCT 来源端点 FROM 欧指变盘;",
+    "result": "20-endpoint capture writes exclusively 来源端点='1x2d.js' into 欧指变盘; historical archives may also hold legacy eu_{cid}.html rows, cleanly unified by WHERE 来源端点='1x2d.js'.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-11T11:35:00Z",
+    "validation_method": "Verified across live 20-endpoint 3083967.db and 100 historical data/{销售日}/{matchId}.db archives"
+  },
+  {
+    "id": "ev_v2_time_window_split",
+    "query": "SELECT 变盘时间, 主胜赔率, 客胜赔率 FROM 欧指变盘 WHERE 机构='平博' AND (变盘时间 < '2026-10-30' OR 变盘时间 >= '2026-11-01 12:00') ORDER BY 变盘时间;",
+    "result": "早盘(10-26至10-29)主胜从1.74升至2.44; 临盘6h(11-01 12:14至开赛)主胜从2.44回落至2.23,客胜从3.14升至3.66.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite value inspection in task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_v2_commercial_vs_sharp",
+    "query": "SELECT 机构, 变盘时间, 客胜赔率 FROM 欧指变盘 WHERE 机构 IN ('中国体彩', '平博') AND 变盘时间 >= '2026-11-01 10:00' ORDER BY 变盘时间;",
+    "result": "体彩客胜由3.10降至2.66/2.73; 平博客胜由3.14升至3.66. 两机构客胜赔率差值为0.52.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite paired inspection in task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_v2_handicap_water_grounding",
+    "query": "SELECT 机构, 变盘时间, 盘口, 主水, 客水 FROM 亚盘变盘 WHERE 变盘时间 >= '2026-11-01 14:00' AND 机构 IN ('平博', '皇冠', 'Bet365', '澳彩') ORDER BY 变盘时间 DESC;",
+    "result": "临盘主水全线压制在0.88-0.95低水中水区间(Bet365 0.88, 澳彩 0.90, 平博 0.91-0.95), 客水0.95-1.02高水满水.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "read-only SQLite value inspection in task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_sql_01_fundamentals",
+    "query": "SELECT 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因 FROM 球队基本情况 ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 3 END, 队伍 ASC, 号码 ASC;",
+    "result": "Returns all match info, injury records, and starter/substitute lineups in 球队基本情况 with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_02_1x2_summary",
+    "query": "SELECT 比赛ID, 机构编号, 机构, 初盘主胜, 初盘平局, 初盘客胜, \"初盘返还率(%)\", 最新主胜, 最新平局, 最新客胜, \"最新返还率(%)\", 来源端点 FROM 欧指 ORDER BY 机构编号 ASC;",
+    "result": "Returns all 21 1X2 bookmakers opening and latest odds and return rates in 欧指 with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_03_ah_summary",
+    "query": "SELECT 比赛ID, 机构编号, 机构, 初盘主水, 初盘盘口, 初盘客水, 最新主水, 最新盘口, 最新客水, 更新时间 FROM 亚盘 ORDER BY 机构编号 ASC;",
+    "result": "Returns all Asian Handicap bookmaker lines and opening/latest water in 亚盘 with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_04_ou_summary",
+    "query": "SELECT 比赛ID, 机构编号, 机构, 初盘大球, 初盘盘口, 初盘小球, 最新大球, 最新盘口, 最新小球, 更新时间 FROM 大小球 ORDER BY 机构编号 ASC;",
+    "result": "Returns all Over/Under bookmaker lines and opening/latest water in 大小球 with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_05_1x2_moves",
+    "query": "WITH kick AS (SELECT MAX(开球时间) AS kickoff_at, strftime('%Y-%m-%d %H:%M', datetime(MAX(开球时间), '-6 hours')) AS t6h_cut FROM 球队基本情况 WHERE 数据类型 = '比赛信息'), base AS (SELECT o.rowid AS rid, o.比赛ID, o.机构编号, o.机构, o.变盘时间, o.主胜赔率, o.平局赔率, o.客胜赔率, k.t6h_cut, LAG(o.主胜赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_h, LAG(o.平局赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_d, LAG(o.客胜赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_a, ROW_NUMBER() OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS rn_raw_asc, COUNT(*) OVER (PARTITION BY o.机构编号) AS raw_cnt FROM 欧指变盘 o CROSS JOIN kick k WHERE o.来源端点 = '1x2d.js' AND (k.kickoff_at IS NULL OR o.变盘时间 <= k.kickoff_at)), dedup AS (SELECT * FROM base WHERE rn_raw_asc = 1 OR rn_raw_asc = raw_cnt OR 主胜赔率 != prev_h OR 平局赔率 != prev_d OR 客胜赔率 != prev_a), ranked AS (SELECT *, COUNT(*) OVER (PARTITION BY 机构编号) AS move_cnt, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_open, MIN(主胜赔率) OVER (PARTITION BY 机构编号) AS min_h, MAX(主胜赔率) OVER (PARTITION BY 机构编号) AS max_h, MIN(平局赔率) OVER (PARTITION BY 机构编号) AS min_d, MAX(平局赔率) OVER (PARTITION BY 机构编号) AS max_d, MIN(客胜赔率) OVER (PARTITION BY 机构编号) AS min_a, MAX(客胜赔率) OVER (PARTITION BY 机构编号) AS max_a, MAX(CASE WHEN t6h_cut IS NOT NULL AND 变盘时间 <= t6h_cut THEN rn_raw_asc END) OVER (PARTITION BY 机构编号) AS late6h_raw_rn FROM dedup) SELECT 机构编号, 机构, MAX(move_cnt) AS 变盘次数, MAX(CASE WHEN rn_open = 1 THEN substr(变盘时间, 6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 初盘t0, MIN(CASE WHEN 主胜赔率 = min_h THEN substr(变盘时间, 6) || ' ' || 主胜赔率 END) AS 主最低, MIN(CASE WHEN 主胜赔率 = max_h THEN substr(变盘时间, 6) || ' ' || 主胜赔率 END) AS 主最高, MIN(CASE WHEN 平局赔率 = min_d THEN substr(变盘时间, 6) || ' ' || 平局赔率 END) AS 平最低, MIN(CASE WHEN 平局赔率 = max_d THEN substr(变盘时间, 6) || ' ' || 平局赔率 END) AS 平最高, MIN(CASE WHEN 客胜赔率 = min_a THEN substr(变盘时间, 6) || ' ' || 客胜赔率 END) AS 客最低, MIN(CASE WHEN 客胜赔率 = max_a THEN substr(变盘时间, 6) || ' ' || 客胜赔率 END) AS 客最高, COALESCE(MAX(CASE WHEN rn_raw_asc = late6h_raw_rn THEN substr(变盘时间, 6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END), MAX(CASE WHEN rn_open = 1 THEN substr(变盘时间, 6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END)) AS 临盘6h起点, MAX(CASE WHEN rn_open = move_cnt THEN substr(变盘时间, 6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 终盘t_latest FROM ranked GROUP BY 机构编号, 机构 ORDER BY 机构编号 ASC;",
+    "result": "Returns 1 deterministic row per European bookmaker (<=21 rows total, truncated=false) projecting pre-match move count (变盘次数), opening quote (初盘t0), full 1X2 min/max extrema with first-occurrence timestamps (主最低/主最高/平最低/平最高/客最低/客最高), 6-hour pre-kickoff standing quote anchor (临盘6h起点), and closing quote (终盘t_latest), shielding downstream deduction from exchange bid-ask bounce while preserving 100% of micro-sweep extrema.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-11T11:35:00Z",
+    "validation_method": "Verified read-only across 3110402.db (Betfair 98 moves -> 1 row preserving 01:29 1.99 flash trough and 11:54 T-6h anchor), live 20-endpoint 3083967.db, and all 100 historical archives (max 21 rows, truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_06_ah_moves",
+    "query": "WITH base AS (SELECT rowid AS rid, 比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水, CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水, CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水, LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_line, LAG(主水) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_w, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS raw_rn_desc FROM 亚盘变盘 WHERE 状态 != '滚'), dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 主水 != raw_prev_w), ranked AS (SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水, 上盘水, 下盘水, rid, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rid DESC) AS rn_desc, LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS prev_line, ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 上盘水 DESC, 变盘时间 ASC, rid ASC) AS rn_max_w, ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 上盘水 ASC, 变盘时间 ASC, rid ASC) AS rn_min_w FROM dedup), trans AS (SELECT *, CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 ASC, rid ASC) ELSE 999 END AS rn_trans_first, CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 DESC, rid DESC) ELSE 999 END AS rn_trans_last FROM ranked) SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水, 上盘水, 下盘水 FROM trans WHERE rn_asc <= 2 OR rn_desc <= 3 OR rn_trans_first = 1 OR rn_trans_last = 1 OR rn_max_w = 1 OR rn_min_w = 1 ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;",
+    "result": "Returns full chronological Asian Handicap keyframe trajectory (opening, deduplicated first/last line transitions across ping-pong oscillations, dynamic favorite-side water extrema 上盘水/下盘水, and closing sequence) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false in a single query.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-10T13:45:00Z",
+    "validation_method": "Verified on high-volatility 3073713.db and 2993846.db via execute_ontology_query (<=75 rows, truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_07_ou_moves",
+    "query": "WITH base AS (SELECT rowid AS rid, 比赛ID, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球, LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_line, LAG(大球) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_w, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS raw_rn_desc FROM 大小球变盘 WHERE 状态 != '滚'), dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 大球 != raw_prev_w), ranked AS (SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球, rid, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rid DESC) AS rn_desc, LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS prev_line, ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 大球 DESC, 变盘时间 ASC, rid ASC) AS rn_max_w, ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 大球 ASC, 变盘时间 ASC, rid ASC) AS rn_min_w FROM dedup), trans AS (SELECT *, CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 ASC, rid ASC) ELSE 999 END AS rn_trans_first, CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 DESC, rid DESC) ELSE 999 END AS rn_trans_last FROM ranked) SELECT 比赛ID, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球 FROM trans WHERE rn_asc <= 2 OR rn_desc <= 3 OR rn_trans_first = 1 OR rn_trans_last = 1 OR rn_max_w = 1 OR rn_min_w = 1 ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;",
+    "result": "Returns full chronological Over/Under keyframe trajectory (opening, deduplicated first/last line transitions, deduplicated over-water extrema, and closing sequence) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false in a single query.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-10T13:45:00Z",
+    "validation_method": "Verified on high-volatility 3073713.db and 2993846.db via execute_ontology_query (<=70 rows, truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_cid_dict",
+    "query": "SELECT DISTINCT '欧指' AS 市场, 机构编号, 机构 FROM 欧指 UNION ALL SELECT DISTINCT '亚盘/大小球' AS 市场, 机构编号, 机构 FROM 亚盘 ORDER BY 市场, 机构编号;",
+    "result": "欧指CID: 平博=177, 中国体彩=1129, 澳彩=80, 皇冠=545, Bet365=281, 易胜博=90, 香港马会=432, 利记=474, 威廉希尔=115, 立博=82, 必发=2; 亚盘/大小球CID: 澳彩=1, 皇冠=3, Bet365=8, 易胜博=12, 188Bet=42, 平博=47, 香港马会=48.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "Cross-market schema and CID verification against ingest-contract.md and task-locked data/{销售日}/{matchId}.db"
+  },
+  {
+    "id": "ev_sql_08_late_movement_rebound",
+    "query": "WITH raw AS (SELECT rowid AS rid, 机构编号, 机构, 变盘时间, 盘口, 主水, 客水, CASE WHEN 盘口 LIKE '-%' THEN '客让' WHEN 盘口 = '0' THEN '平手' ELSE '主让' END AS 让球方向, CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水, CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS rn_desc, COUNT(*) OVER (PARTITION BY 机构编号) AS cnt FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1, 3, 8, 12, 42, 47, 48)), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 上盘水 DESC, 变盘时间 ASC, rid ASC) AS rn_max_w FROM raw), latest AS (SELECT 机构编号, 机构, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 让球方向 AS 最新让球方向, 主水 AS 最新主水, 客水 AS 最新客水, 上盘水 AS 最新上盘水, 下盘水 AS 最新下盘水, cnt FROM ranked WHERE rn_desc = 1), peak AS (SELECT 机构编号, 变盘时间 AS 极值高水时间, 盘口 AS 极值高水盘口, 主水 AS 最高主水, 上盘水 AS 最高上盘水, rn_asc AS peak_rn FROM ranked WHERE rn_max_w = 1), peak_same_line AS (SELECT r.机构编号, r.变盘时间 AS 同盘高水时间, r.盘口 AS 同盘高水盘口, r.主水 AS 同盘最高主水, r.上盘水 AS 同盘最高上盘水, r.rn_asc AS peak_sl_rn, ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.上盘水 DESC, r.变盘时间 ASC, r.rid ASC) AS rn_sl_max FROM ranked r JOIN latest l ON r.机构编号 = l.机构编号 AND r.盘口 = l.最新盘口), trough_candidates AS (SELECT r.机构编号, r.变盘时间 AS 晚间低水拐点时间, r.盘口 AS 晚间低水盘口, r.主水 AS 拐点最低主水, r.上盘水 AS 拐点最低上盘水, ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY CASE WHEN r.盘口 = l.最新盘口 THEN 0 ELSE 1 END ASC, r.上盘水 ASC, r.变盘时间 DESC, r.rid DESC) AS rn_min_after_peak FROM ranked r JOIN latest l ON r.机构编号 = l.机构编号 JOIN peak p ON r.机构编号 = p.机构编号 LEFT JOIN peak_same_line psl ON r.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1 WHERE r.rn_asc >= CASE WHEN COALESCE(psl.peak_sl_rn, p.peak_rn) < l.cnt THEN COALESCE(psl.peak_sl_rn, p.peak_rn) ELSE 1 END AND r.rn_desc > 1) SELECT o.机构编号, o.机构, o.cnt AS 赛前变盘次数, l.最新让球方向, o.变盘时间 AS 初盘时间, o.盘口 AS 初盘盘口, o.主水 AS 初盘主水, o.客水 AS 初盘客水, p.极值高水时间, p.极值高水盘口, p.最高上盘水, COALESCE(t.晚间低水拐点时间, l.最新时间) AS 晚间低水拐点时间, COALESCE(t.晚间低水盘口, l.最新盘口) AS 晚间低水盘口, COALESCE(t.拐点最低上盘水, l.最新上盘水) AS 拐点最低上盘水, COALESCE(t.拐点最低主水, l.最新主水) AS 拐点最低主水, l.最新时间, l.最新盘口, l.最新主水, l.最新客水, l.最新上盘水, l.最新下盘水, ROUND(l.最新上盘水 - COALESCE(t.拐点最低上盘水, l.最新上盘水), 2) AS delta_w_late FROM ranked o JOIN peak p ON o.机构编号 = p.机构编号 JOIN latest l ON o.机构编号 = l.机构编号 LEFT JOIN trough_candidates t ON o.机构编号 = t.机构编号 AND t.rn_min_after_peak = 1 WHERE o.rn_asc = 1 ORDER BY o.机构编号 ASC;",
+    "result": "Returns the deterministic 4-point full-cycle Asian Handicap trajectory dynamically normalized by handicap side (主让 uses 主水 as 上盘水, 客让 with '-' prefix uses 客水 as 上盘水: t0 opening, t_ext1 peak favorite-water extremum, t_ext2 evening low favorite-water inflection on closing line, t_latest closing snapshot, and delta_w_late = 最新上盘水 - 拐点最低上盘水) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-10T12:20:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  },
+  {
+    "id": "ev_sql_09_ou_late_rebound",
+    "query": "WITH ranked AS (SELECT rowid AS rid, 机构编号, 机构, 变盘时间, 盘口, 大球, 小球, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS rn_asc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS rn_desc, ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 大球 DESC, 变盘时间 ASC, rowid ASC) AS rn_max_w, COUNT(*) OVER (PARTITION BY 机构编号) AS cnt FROM 大小球变盘 WHERE 状态 != '滚' AND 机构编号 IN (1, 3, 8, 12, 42, 47, 48)), latest AS (SELECT 机构编号, 机构, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 大球 AS 最新大球, 小球 AS 最新小球, cnt FROM ranked WHERE rn_desc = 1), peak AS (SELECT 机构编号, 变盘时间 AS 极值高水时间, 盘口 AS 极值高水盘口, 大球 AS 最高大球, rn_asc AS peak_rn FROM ranked WHERE rn_max_w = 1), peak_same_line AS (SELECT r.机构编号, r.变盘时间 AS 同盘高水时间, r.盘口 AS 同盘高水盘口, r.大球 AS 同盘最高大球, r.rn_asc AS peak_sl_rn, ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.大球 DESC, r.变盘时间 ASC, r.rid ASC) AS rn_sl_max FROM ranked r JOIN latest l ON r.机构编号 = l.机构编号 AND r.盘口 = l.最新盘口), trough_candidates AS (SELECT r.机构编号, r.变盘时间 AS 晚间低水拐点时间, r.盘口 AS 晚间低水盘口, r.大球 AS 拐点最低大球, ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY CASE WHEN r.盘口 = l.最新盘口 THEN 0 ELSE 1 END ASC, r.大球 ASC, r.变盘时间 DESC, r.rid DESC) AS rn_min_after_peak FROM ranked r JOIN latest l ON r.机构编号 = l.机构编号 JOIN peak p ON r.机构编号 = p.机构编号 LEFT JOIN peak_same_line psl ON r.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1 WHERE r.rn_asc >= CASE WHEN COALESCE(psl.peak_sl_rn, p.peak_rn) < l.cnt THEN COALESCE(psl.peak_sl_rn, p.peak_rn) ELSE 1 END AND r.rn_desc > 1) SELECT o.机构编号, o.机构, o.cnt AS 赛前变盘次数, o.变盘时间 AS 初盘时间, o.盘口 AS 初盘盘口, o.大球 AS 初盘大球, o.小球 AS 初盘小球, p.极值高水时间, p.极值高水盘口, p.最高大球, COALESCE(t.晚间低水拐点时间, l.最新时间) AS 晚间低水拐点时间, COALESCE(t.晚间低水盘口, l.最新盘口) AS 晚间低水盘口, COALESCE(t.拐点最低大球, l.最新大球) AS 拐点最低大球, l.最新时间, l.最新盘口, l.最新大球, l.最新小球, ROUND(l.最新大球 - COALESCE(t.拐点最低大球, l.最新大球), 2) AS delta_over_late FROM ranked o JOIN peak p ON o.机构编号 = p.机构编号 JOIN latest l ON o.机构编号 = l.机构编号 LEFT JOIN trough_candidates t ON o.机构编号 = t.机构编号 AND t.rn_min_after_peak = 1 WHERE o.rn_asc = 1 ORDER BY o.机构编号 ASC;",
+    "result": "Returns the deterministic 4-point full-cycle Over/Under trajectory (t0 opening, t_ext1 peak over-water extremum, t_ext2 evening low over-water inflection on closing line, t_latest closing snapshot, and delta_over_late = over_latest - over_ext2) across all 7 bookmakers (1, 3, 8, 12, 42, 47, 48) with truncated=false.",
+    "source": "football_seven_table_sqlite",
+    "timestamp": "2026-11-10T02:50:00Z",
+    "validation_method": "Verified on task-locked data/{销售日}/{matchId}.db via execute_ontology_query (truncated=false, 0 errors)"
+  }
+]
