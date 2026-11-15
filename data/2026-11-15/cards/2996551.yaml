@@ -1,0 +1,369 @@
+worker_receipt:
+  state: "completed"
+  matchId: "2996551"
+  batch_id: "2026-11-15_2996551"
+  attempt: 0
+  task_id: "task_af3cc072447e4362a0431c6ba9516b2e"
+  db_path: "data/2026-11-15/2996551.db"
+  db_sha256: "AFCC67CF0AF3E532903E5E79A2BB49094955229B7C0A7F762C6C6BD750A867A4"
+  ontology_version: "ontology_v8"
+  last_success: "ev_2996551_q6"
+  last_tool: "finish_ontology_task"
+  error_class: "none"
+  coverage_state: "present"
+  disposition: "completed"
+
+announce:
+  comprehensive_assessment:
+    match_header: "周日005 | 2996551 | 马斯特里赫特 vs 维特斯 | 开球 2026-11-15 21:30 | 分析 2026-11-15 10:38"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "胜"
+      ah: "维特斯 -0/0.5"
+      ou: "首选 小3.0; 次选 大3.0"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 30.1% / 平 25.6% / 负 44.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指21/21与亚盘大小球7/7全量覆盖且零截断；8家核心非体彩去水客胜一致居首（42.9%–45.3%，平博44.27%）。"
+      - "早中盘由客让-0.5/-0.75退至-0/0.5属欧亚去泡沫回归（De-bubbling，playbooks/10态A）：平博47终盘-0.25@0.91低于理论公允贴水w_fair(-0.25)=0.9692，7/7机构稳守-0/0.5@0.88–0.94未退0.0且未挂>=1.00满水。"
+      - "欧指去水排序为 负(44.27%) > 胜(30.09%) > 平(25.64%)，五巨头/主流平赔高挂3.40–3.75且大小球初终盘主盘为3.0，未触发战法05锁平，反呈开放浅盘胜负两头分布。"
+      - "大小球6/7主流稳守3.0盘但小球水位自0.80–0.87系统性下压至0.76–0.81（大球抬至0.96–1.03），显示做市商防范<=2/3球压低总进球天花板。"
+    doubts:
+      - "首发阵容尚未发布（[阵容未发布: 0行, 待开球前30-45m临盘复核]），距开球约10.9小时，临盘若出现客队突发减员或平博亚盘升水破1.00需复核。"
+      - "平博47与188Bet 42在11-10低谷后至11-15早间存在微幅上盘升水（delta_w_late分别为+0.05与+0.07），需紧盯是否继续逼近>=0.98–1.02区间。"
+      - "体彩1129客胜1.98与平博2.19呈常规7.9%抽水结构差（换算裸份额44.31% vs 44.27%完全一致），需防临盘散户单边加注引发失衡。"
+    contradictions:
+      - "【亚-大与欧-大轻度张力】浅盘-0.25配3.0开放盘且平赔3.65–3.75偏高，但6/7亚盘大小球将3.0小球水压低至0.76–0.81（大球升至0.96–1.03）；若总进球真被压至<=2球，1:1闷平虽非概率主权项（25.64%）仍具次级对冲敏感性。"
+    confidence: "中"
+    risks:
+      - "荷乙次级联赛攻防方差大、客让平半（44.27%）天然存在半退输半与主胜30.09%爆冷敞口。"
+      - "开球前30-45分钟首发名单公布后若主队中卫廷伯伤缺获补强而客队核心轮休，可能触发临盘退守0.0平手风险（F1/F2认错开关）。"
+
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "2996551"
+      league: "荷乙"
+      homeTeam: "马斯特里赫特"
+      awayTeam: "维特斯"
+      kickoffTime: "2026-11-15 21:30"
+      analysisTime: "2026-11-15 10:38"
+    regime:
+      league_tier: "次级联赛"
+      ah_tier_and_refund: "浅盘/客让(-0.25) ; half_refund"
+      ou_tier: "开放大球(>=2.75)"
+    market_vector:
+      ah_line_water: "11-09 00:12 -0.5@1.00/0.78 -> 11-10 01:20 -0.25@0.79/1.02 -> 11-10 02:04 -0.25@0.93/0.86 -> 11-15 09:31 -0.25@0.94/0.91 (CID=47平博); 皇冠3: -0.25@1.01/0.81 -> 0.89/0.93 -> 0.90/0.92; 澳彩1: -0.5@0.78/1.00 -> -0.25@0.93/0.85 -> 0.90/0.88"
+      euro_1x2: "11-09 00:12 3.92/3.84/1.78 -> 11-10 01:20 2.86/3.57/2.32 -> 11-15 09:31 3.16/3.67/2.19 (CID=177平博); 威廉115: 3.30/3.40/2.00 -> 2.75/3.30/2.25 -> 3.00/3.40/2.15; 皇冠545: 2.98/3.65/2.04 -> 2.78/3.65/2.14 -> 2.80/3.65/2.14"
+      ou_line_water: "11-09 00:12 3.0@0.88/0.87 -> 11-14 21:33 3.0@1.03/0.80 -> 11-15 09:31 3.0@1.03/0.81 (CID=47平博); 皇冠3: 3.0@0.97/0.83 -> 1.02/0.78 -> 1.01/0.79"
+      tier_divergence: "尖锐(177平博 3.16/3.67/2.19 去水 30.1%/25.6%/44.3%, 47平博 -0.25@0.94/0.91) vs 商业(545皇冠 2.80/3.65/2.14, 281Bet365 3.00/3.70/2.15, 80澳彩 2.68/3.65/2.08) vs 交易所(2必发 3.20/3.75/2.24, 97.5%返还率) vs 体彩(1129 2.90/3.45/1.98, 87.74%返还率)"
+      tension_scalars:
+        delta_p_pin: "-9.76% (客胜54.03%->44.27%), +7.37% (主胜22.71%->30.09%), +2.39% (平局23.25%->25.64%)"
+        revert_ratio: "24.1% (客胜2.32->2.19 / 2.32-1.78) | delta_w_late: +0.05 (47平博0.86->0.91) / +0.07 (42-188Bet0.81->0.88) / +0.03 (1澳彩0.85->0.88) | delta_over_late: +0.01 (47平博1.02->1.03, 42-188Bet0.97->0.98)"
+        ah_euro_gap: "-0.059 (实盘客水0.91 vs 理论公允w_fair(-0.25)=0.9692，零背离略偏护客让)"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 3
+    wiki_hits:
+      - page: "concepts/03-asian-handicap-and-euro-mapping.md"
+        status: "stable"
+        not_check: "passed"
+        trigger: "四分盘平半(-0.25)公允贴水公式 w_fair(-0.25) = (pi_dog + 0.5*pi_D)/pi_fav 与去泡沫回归边界"
+        effect: "算出平博177理论公允贴水0.9692，验证实盘47平博0.91/1澳彩0.88/3皇冠0.92均位于零背离护盘区间"
+      - page: "playbooks/10-multi-book-consensus-collapse.md"
+        status: "stable"
+        not_check: "passed"
+        trigger: "早盘-0.5/-0.75退至-0.25中水且欧指客胜从1.78回升至2.19（落于Constantinou [2.03,2.38]公允中枢）"
+        effect: "确认属态A欧亚公允去泡沫（De-bubbling），未触及态B共识崩塌（0.0平手且pi_fav<39.5%），保留客胜首选"
+      - page: "playbooks/05-draw-compression-lock.md"
+        status: "stable"
+        not_check: "passed"
+        trigger: "核查浅盘平半(-0.25)是否适用锁平战法"
+        effect: "触及YAML not边界（not #1: pi_fav=44.27%>=40.5%且w_actual<=w_fair；not #4: 平赔3.40-3.75>3.35且大小球3.0），排除战法05锁平、改按胜负分流保客胜+主胜"
+    data_ref:
+      ontology_version: "ontology_v8"
+      evo_task_id: "task_af3cc072447e4362a0431c6ba9516b2e"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "con_seven_tables_zero_limit"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "con_sporttery_pinnacle_crosscheck"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "constraint_anti_injury_falsification"
+        - "constraint_movement_time_window_split"
+        - "constraint_commercial_vs_sharp_anchor"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 2
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU + 球队基本情况(1比赛信息/1伤停/0阵容)"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-15/2996551.db"
+      db_sha256: "AFCC67CF0AF3E532903E5E79A2BB49094955229B7C0A7F762C6C6BD750A867A4"
+      odds_cutoff: "2026-11-15 09:55"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - dimension: "比赛信息"
+          table: "球队基本情况"
+          scope: "数据类型 = '比赛信息'"
+          expected_rows: 1
+          observed_rows: 1
+          state: "present"
+          event_id: "ev_2996551_q1"
+          count_event_id: "ev_2996551_q1"
+          result: "ok; truncated=false"
+        - dimension: "伤停"
+          table: "球队基本情况"
+          scope: "数据类型 = '伤停'"
+          expected_rows: 1
+          observed_rows: 1
+          state: "present"
+          event_id: "ev_2996551_q1"
+          count_event_id: "ev_2996551_q1"
+          result: "ok; truncated=false"
+        - dimension: "阵容"
+          table: "球队基本情况"
+          scope: "数据类型 = '阵容'"
+          expected_rows: 0
+          observed_rows: 0
+          state: "valid_empty"
+          event_id: "ev_2996551_q1"
+          count_event_id: "ev_2996551_q1"
+          result: "ok; truncated=false"
+          empty_reason: "赛前约10.9小时（分析10:38 vs 开球21:30），官方首发阵容未公布，标[阵容未发布: 0行, 待开球前30-45m临盘复核]"
+        - dimension: "欧指静态"
+          table: "欧指"
+          scope: "21家法定CID全量"
+          expected_rows: 21
+          observed_rows: 21
+          state: "present"
+          event_id: "ev_2996551_q2"
+          count_event_id: "ev_2996551_q2"
+          result: "ok; truncated=false"
+        - dimension: "欧指变盘"
+          table: "欧指变盘"
+          scope: "来源端点 = '1x2d.js' 按21家机构聚合全周期"
+          expected_rows: 21
+          observed_rows: 21
+          state: "present"
+          event_id: "ev_2996551_q2"
+          count_event_id: "ev_2996551_q2"
+          result: "ok; truncated=false"
+        - dimension: "亚盘静态"
+          table: "亚盘"
+          scope: "7家亚洲CID外骨架(1,3,8,12,42,47,48)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_2996551_q3"
+          count_event_id: "ev_2996551_q3"
+          result: "ok; truncated=false"
+        - dimension: "亚盘变盘"
+          table: "亚盘变盘"
+          scope: "7家亚洲CID, 状态 != '滚' 关键帧全序列(共36行关键帧/59条原始赛前记录)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_2996551_q5"
+          count_event_id: "ev_2996551_q3"
+          result: "ok; truncated=false"
+        - dimension: "大小球静态"
+          table: "大小球"
+          scope: "7家亚洲CID外骨架(1,3,8,12,42,47,48)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_2996551_q4"
+          count_event_id: "ev_2996551_q4"
+          result: "ok; truncated=false"
+        - dimension: "大小球变盘"
+          table: "大小球变盘"
+          scope: "7家亚洲CID, 状态 != '滚' 关键帧全序列(共30行关键帧/58条原始赛前记录)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_2996551_q6"
+          count_event_id: "ev_2996551_q4"
+          result: "ok; truncated=false"
+      task_completion:
+        status: "completed"
+        recorded_at: "2026-11-15T02:44:39.261373+00:00"
+        final_answer:
+          identity:
+            matchId: "2996551"
+            homeTeam: "马斯特里赫特"
+            awayTeam: "维特斯"
+            kickoffTime: "2026-11-15 21:30"
+          probabilities:
+            home: 0.3009
+            draw: 0.2564
+            away: 0.4427
+            devig_method: "devig_oo_epc_batch"
+          verdict:
+            primary: "负"
+            secondary: "胜"
+            AH: "维特斯 -0/0.5"
+            OU: "首选 小3.0; 次选 大3.0"
+            confidence: "中"
+          evidence:
+            - "ev_2996551_q1"
+            - "ev_2996551_q2"
+            - "ev_2996551_q3"
+            - "ev_2996551_q4"
+            - "ev_2996551_q5"
+            - "ev_2996551_q6"
+          coverage:
+            constraints_checked:
+              - "constraint_seven_tables_only"
+              - "constraint_no_fabrication"
+              - "constraint_team_info_shape"
+              - "constraint_team_info_completeness"
+              - "con_seven_tables_zero_limit"
+              - "constraint_euro_cids"
+              - "constraint_cross_market_cid_mapping"
+              - "con_sporttery_pinnacle_crosscheck"
+              - "constraint_odds_devig_before_compare"
+              - "constraint_ah_ou_mainline_disambiguation"
+              - "constraint_handicap_water_grounding"
+              - "con_ah_open_to_close_full_chain"
+              - "constraint_handicap_movement_direction"
+              - "con_three_market_mandatory_join"
+              - "constraint_timestamp_order"
+              - "constraint_static_vs_movement_scope"
+              - "constraint_movement_no_limit_and_source_dedup"
+              - "constraint_anti_injury_falsification"
+              - "constraint_movement_time_window_split"
+              - "constraint_commercial_vs_sharp_anchor"
+            constraints_total: 20
+            constraints_failed: []
+            constraints_source: "resolve"
+            resolve_truncated: false
+            events_count: 6
+            truncated_events: []
+            semantic_calls_count: 2
+          source:
+            db_path: "data/2026-11-15/2996551.db"
+            db_sha256: "AFCC67CF0AF3E532903E5E79A2BB49094955229B7C0A7F762C6C6BD750A867A4"
+            ontology_version: "ontology_v8"
+            task_id: "task_af3cc072447e4362a0431c6ba9516b2e"
+      worker_receipt: "completed for task_af3cc072447e4362a0431c6ba9516b2e (31 tool calls, 3 graphify budget truncations)"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "2996551+2026-11-15T10:38"
+        odds_companies_time: "2026-11-09 00:12 ~ 2026-11-15 09:55"
+        injury_source: "球队基本情况(Query #1 伤停1行/阵容0行)"
+    decision:
+      context:
+        injury_verification: "主队 马斯特里赫特 4号中卫廷伯（未知的损伤）；客队 维特斯 0伤停；[阵容未发布: 0行, 待开球前30-45m临盘复核]"
+        motivation: "荷乙常规联赛积分对抗，客队让平半（-0.25）且大小球初终盘3.0开放盘下压低小球赔付，基本面背景未突破盘口定价边界"
+        not_collected: "按设计不采集"
+      primary: "负"
+      secondary: "胜"
+      three_dimensions:
+        winner: "维特斯客胜（44.27%）；次选防主胜（30.09%）"
+        margin: "维特斯 -0/0.5（-0.25）"
+        total_goals: "首选 小3.0; 次选 大3.0"
+      probabilities:
+        home: 0.3009
+        draw: 0.2564
+        away: 0.4427
+        source: "平博177 OO-EPC (devig_oo_epc_batch)"
+      confidence: "中"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初盘骨架属【浅盘（客让平半-0.25与早盘-0.5/-0.75复合去泡沫）】；7/7机构终盘统一收束至客让-0/0.5中低水（0.88–0.94），低于理论公允贴水 w_fair(-0.25)=0.9692，属欧亚零背离公允护上盘而非弃守。"
+        evidence: "Query #3/#5 四时点与delta_w_late：47平博 t0(11-09 00:12 -0.5@1.00/0.78 -> 01:12 -0.5@0.79/1.02) -> t_ext1(11-10 01:20 退-0/0.5@0.79/1.02) -> t_ext2(11-10 02:04 谷点0.86, 距开球139.4h) -> t_latest(11-15 09:31 0.94/0.91, 距开球12.0h, delta_w_late=+0.05, same_line_trough_found)；42-188Bet -0.75@0.78/0.95 -> -0.5@0.75/0.99 -> -0.25谷点0.81 -> 0.88(delta_w_late=+0.07)；1澳彩 -0.5@0.78/1.00 -> -0.25谷点0.85 -> 0.88(+0.03)；3皇冠 -0.25@1.01/0.81 -> 谷点0.93 -> 0.92(-0.01)；8Bet365 -0.25@1.00/0.80 -> 谷点0.95 -> 0.90(-0.05)；12易胜博 -0.25@0.89/0.89 -> 0.94(+0.05)；48香港马会 -0.25@0.88/0.88(no_movement)。折合让球核验[W7]：平博177去水客胜44.27%依Constantinou对应-0.25，与7家实盘-0/0.5完全吻合；方向六分类全7家均为客让-0.25，无空槽。"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21/21家FULL覆盖；尖锐(177)与交易所(2)早盘高估客胜(54.03%/52.06%)后于11-10凌晨挤出泡沫，终盘8核心一致将客胜锚定在42.93%–45.28%第一主权区间，与亚盘-0/0.5完美对接，未见掩护出货或商业单边虚造。"
+        evidence: "Query #2与devig_oo_epc_batch：177平博 3.92/3.84/1.78(22.71%/23.25%/54.03%) -> 11-10 01:20极值 2.86/3.57/2.32 -> 11-15 09:31终盘 3.16/3.67/2.19(30.09%/25.64%/44.27%, delta_p_pin客胜-9.76%/主胜+7.37%, revert_ratio=24.1%)；2必发 3.75/3.80/1.85 -> 11-13主胜低点2.96 -> 3.20/3.75/2.24(30.38%/25.76%/43.86%, 返还率97.50%)；商业545皇冠 2.80/3.65/2.14(43.72%)、281Bet365 3.00/3.70/2.15(44.42%)；哨兵115威廉 3.00/3.40/2.15(43.68%)、82立博 2.80/3.40/2.15(42.93%)、80澳彩 2.68/3.65/2.08(44.18%)、432马会 2.86/3.45/2.03(45.28%)；1129体彩 2.90/3.45/1.98(87.74%) vs 177平博(95.64%)裸差-0.26/-0.22/-0.21属纯抽水差，无散户信仰背离。"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 6/7主盘稳守3.0开放盘（48马会2.5/3，12易胜博末端跳3/3.5@1.25/0.63属副盘级高水异动），但主流6家同步将小球水从0.80–0.87压低至0.76–0.81、大球抬至0.96–1.03，防总进球<=2/3球而非对攻飙大。"
+        evidence: "Query #4/#6四时点与delta_over_late：47平博 11-09 00:12 3.0@0.88/0.87 -> 11-14 21:33峰值1.03/0.80 -> 11-15 09:11谷点1.02/0.81 -> 09:31终盘1.03/0.81(delta_over_late=+0.01)；42-188Bet 3.0@0.87/0.86 -> 11-14 06:02 0.99/0.75 -> 11-15 01:44谷点0.97 -> 06:32 0.98/0.77(+0.01)；1澳彩 3.0@0.92/0.80 -> 11-13 12:20 0.97/0.75 -> 11-14 20:35 0.96/0.76(-0.01)；3皇冠 3.0@0.97/0.83 -> 1.02/0.78 -> 1.01/0.79(-0.01)；8Bet365 3.0@0.98/0.83 -> 1.03/0.78 -> 1.00/0.80(-0.03)；48香港马会 2.5/3@0.73/0.98(no_movement)；12易胜博 3.0@0.99/0.78 -> 2.5/3@0.78/1.03 -> 3/3.5@1.25/0.63(cross_line_no_prior_trough, 前盘口3.0收盘大球1.02)。"
+      - step: 4
+        name: "泊松"
+        answer: "不做泊松"
+        evidence: "用户决策：暂停泊松，容易被庄家反向利用"
+      - step: 5
+        name: "基本面"
+        answer: "荷乙次级联赛固有攻防波动大，禁止脱离盘赔结构搞热手外推（Gilovich）或小样本战绩外推（Tversky），且纯技统对平局召回率为0（Mandadapu）。"
+        evidence: "Query #1仅含客观赛事背景：荷乙 周日005 马斯特里赫特(主) vs 维特斯(客)，开球 2026-11-15 21:30；市场已通过-0.5->-0.25去泡沫与3.0下压小球水完成客观基本面定价消化。"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] 22人首发：[阵容未发布: 0行, 待开球前30-45m临盘复核]；主队伤停1名主力级中卫、客队0伤停；定性做市标签为【定价已消化】。"
+        evidence: "Query #1：主队伤停=1行（马斯特里赫特 4号 廷伯 中卫 未知的损伤）；客队伤停=0行；阵容=0行。尽管主队缺中卫，亚盘反而从早盘客让-0.5退至-0.25中低水，证明市场未拿伤停造势逼热客队，而是按完整基本面公允重定价。"
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6] 【欧-亚】一致；【亚-大】条件自洽；【欧-大】存在轻度张力矛盾。依Constantinou (2022) & Levitt (2004)纠偏：后台亚盘-0/0.5公允底线优位于表象波动，坚持客胜首选并在次选按高平3.65–3.75与去水顺序配置主胜对冲。"
+        evidence: "【欧-亚】177客胜去水44.27%折算w_fair(-0.25)=0.9692，实盘47平博0.91/1澳彩0.88/3皇冠0.92零背离一致；【亚-大】-0.25配3.0盘口下小球水压低至0.76–0.81（大球升至0.96–1.03），压低大比分净胜预期；【欧-大】5家核心平赔高挂3.65–3.75（>=3.60暗示胜负分流）与小球低水防<=2球存在轻度张力。按W6学术纠偏：遵循亚盘净胜球底线与OO-EPC去水排序44.27%>30.09%>25.64%，保留负/胜双选同时将1:1低比分平局列为次级风险警报。"
+      - step: 8
+        name: "变动"
+        answer: "跨三市场呈现“11-10凌晨尖锐与亚洲同步去泡沫退半档 -> 11-13体彩跟进定价 -> 11-14至11-15早间小球持续走低、亚盘微幅回稳于0.88–0.94”的完整闭环。"
+        evidence: "11-09 00:12–00:17平博47(-0.5)/188Bet42(-0.75)早盘偏深；11-10 01:20–02:44平博177欧指客胜1.78->2.32与47/42/1亚盘集体退-0.25探谷0.81–0.86高度共振；11-13 09:38体彩开盘2.90/3.45/1.98已充分消化该调档；11-14至11-15平博47回弹至0.91(delta_w_late=+0.05)同时大小球3.0小球稳守0.76–0.81低水。"
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W7] 客胜(44.3%)获亚盘-0.25低于公允水硬支撑居首选；主胜(30.1%)获早中盘+7.37%概率修正且商业80/545压低至2.68–2.80居次选；平局(25.6%)处于3.65–3.75高赔散户真空区但受高总球基准压制列风险项。"
+        evidence: "三端对质：①客胜(44.27%)：8核心去水全第一(42.9%–45.3%)，7/7亚盘死守-0.25@0.88–0.94；②主胜(30.09%)：平博177由3.92->2.86->3.16，澳彩80压至2.68(33.03%)、皇冠545压至2.80(32.40%)，为客队不胜时第一承接项；③平局(25.64%)：五巨头中3家>=3.65且177/2达3.67/3.75，未压<=3.35，仅当<=2球低比分兑现1:1时构成威胁。故定：1x2首选负、次选胜，让球维特斯-0/0.5，大小球首选小3.0。"
+      - step: 10
+        name: "风险"
+        answer: "已完成定量F1/F2认错开关及落槌六问压力测试：未触及停线阈值，但须在赛前30-45m补查22人首发及平博47是否站上>=1.00满水。"
+        evidence: "落槌六问：①看到什么：看到早盘-0.5/-0.75在11-10凌晨挤出泡沫后，全网7/7稳守-0.25@0.88–0.94（低于w_fair=0.9692）且8核心去水客胜稳居44.3%，3.0小球水压至0.76–0.81；②可能错哪：错把早盘退半档当去泡沫而低估11-15临盘delta_w_late(+0.05/+0.07)继续升穿1.00的真弃守萌芽，或低估小球低水下1:1闷平杀穿胜/负双选；③哪端更弱：平局(25.64%且主流3.65–3.75)在三端中最弱；④矛盾项：3.0高平3.67与小球低水0.76–0.81的轻度张力；⑤敢停否：目前-0.25<=0.94、去水44.3%清晰，不需停推；若临盘47平博退0.0平手或升水>=1.02则敢停；⑥>=15%压力测试：若维特斯核心赛前突缺，-0.25将退0.0平手、客胜升破2.50，已通过F1/F2机制与次选胜对冲兜底。"
+    mechanism:
+      graph_genes: "[四分盘w_fair(-0.25)恒等式, 战法10欧亚去泡沫回归态A, 战法05浅盘平半not边界] | 演绎链：早盘-0.5/-0.75泡沫定价 -> 11-10凌晨跨市场同步退至-0.25中低水(0.81-0.86) -> 11-15早间平博177客胜去水44.27%与实盘-0.25@0.91<=w_fair(0.9692)形成零背离稳态 -> 排除战法05锁平(平赔3.67>3.35且OU=3.0) -> 定性去泡沫回归保留客胜首选、主胜次选并配小3.0防范进球降速"
+      contract_card:
+        selection_and_exclusion: "【时序抓包】47平博-0.5@1.00/0.78->11-10 01:20退-0.25@1.02->02:04探谷0.86->11-15 09:31回稳0.91(delta_w_late=+0.05)；3皇冠-0.25@0.81->0.93->0.92；1澳彩-0.5@1.00->-0.25谷0.85->0.88。【三端否定】选客胜(44.27%)因7/7亚盘守-0.25低于公允水0.9692且8核心去水一致性居首；排平局首选因5家核心平赔>=3.65（25.64%居三端末位）且大小球主盘3.0未触发<=3.35锁平条件；次选配主胜(30.09%)因早中盘获+7.37%概率修正且80/545压低至2.68/2.80，一旦客队攻坚受阻主胜是第一承接项。"
+        key_decision: "认定11-10降盘属【早盘泡沫挤出（De-bubbling）】而非【真弃守】，维持客胜首选+维特斯-0/0.5+小3.0，次选以主胜对冲开放浅盘分胜负格局。"
+        bookmaker_hypothesis: "假设做市商在11-09因客队名气初开-0.5/-0.75偏深引流后，面对早盘主胜端聪明钱买入于11-10凌晨主动退回-0.25公允中水区间实现双边净赔付均衡；假设同时在3.0盘口下压低小球赔付（0.76–0.81），意在限制荷乙常规高大球预期下的小比分（0:1/1:0/1:1）赔付敞口。"
+        competing_explanation: "竞争假说认为11-15早间平博47与188Bet 42亚盘客水微升（delta_w_late +0.05/+0.07）及3.0小球低水，可能是客队进攻端隐性疲软导致比赛趋向1:1或1:0客负的渐进式弃守前兆；若临盘47平博继续升水破1.00或退至0.0平手，则竞争假说胜出。"
+        net_payout_logic: "假设散户受客队早盘1.78低赔名气及荷乙3.0大球惯性吸引，集中押注客胜与大3.0；做市商将-0.25贴水控制在0.88–0.94（低于理论0.9692）同时将小球水压至0.76–0.81，既不让上盘享受高额水差，又在1:1（吃上盘半水+通杀1X2胜负）或小比分0:1/1:0落点锁定最低净赔付。"
+        evo_block: "【无违背·全量通过】已严格对质ontology_v8全部20条severity:block约束：全7表零截断（Q1–Q6均truncated=false）；严格按变盘时间ASC排序区分早中临盘；动态对齐客让-0.25上盘水与同盘回弹无T-6h/伪0；8核心devig_oo_epc_batch排除1129；1129体彩(2.90/3.45/1.98, 87.74%)与177平博(3.16/3.67/2.19, 95.64%)并列核销剪刀差-0.26/-0.22/-0.21属纯抽水差，未孤立引用。"
+        derivation_chain: "11-09早盘-0.5/1.78泡沫 -> 11-10全网退-0.25@0.81–0.95/欧指2.15–2.32去泡沫收敛 -> w_actual(0.91) <= w_fair(0.9692)与pi_away*(44.27%)>=40%触发战法10态A -> 排除战法05锁平(平赔3.67>3.35, OU=3.0) -> 欧-亚自洽定客胜首选+主胜次选+维特斯-0.25+小3.0。"
+        key_points:
+          - "7/7亚盘统一收束至-0/0.5@0.88–0.94，无一家退0.0平手或拒赔满水。"
+          - "8核心OO-EPC客胜42.9%–45.3%一致居首，平博与必发返还率95.6%–97.5%高度收敛。"
+          - "3.0大小球下盘水普遍压至0.76–0.81低水防线。"
+        doubts:
+          - "首发22人未出（0行），需赛前30-45m临盘复核。"
+          - "188Bet(42)与平博(47)末段水位微抬(+0.07/+0.05)的延续性。"
+        contradictions:
+          - "高平赔(3.65–3.75)指向胜负分流 vs 3.0小球低水(0.76–0.81)压低进球预期。"
+        risks:
+          - "客队临盘若进一步升水>=1.00或退0.0平手，-0.25防线将失守。"
+          - "1:1小比分平局在胜负双选下属于结构性裸露点。"
+    falsifiers:
+      - id: "F1"
+        statement: "若临盘主力亚盘升水击穿理论公允值并退守平手，说明去泡沫假说失效、做市商转向真实弃守客队。"
+        metric: "Query #3/#5 CID=47(平博)/3(皇冠)/8(Bet365) 亚盘盘口与客水"
+        trigger: "临盘>=3/7家退守0.0平手盘，或47平博在-0/0.5上客水升至>=1.02且177平博客胜去水跌破<=39.5%"
+        deadline: "2026-11-15 21:00"
+        source: "亚盘变盘 & 欧指变盘"
+      - id: "F2"
+        statement: "若临盘3.0大小球反向下杀大球水且平赔继续飙升，或首发出现客队核心大面积缺阵导致五巨头平赔压至<=3.30，则当前小球与胜负分流判断需逆转。"
+        metric: "Query #4/#6 47平博3.0大小球水位 & Query #1 22人首发阵容"
+        trigger: "47平博3.0大球水跌破<=0.85且客队首发缺>=2名核心进攻手（或五巨头平赔集体压低至<=3.30）"
+        deadline: "2026-11-15 21:00"
+        source: "大小球变盘 & 球队基本情况"
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我把11-10至11-15早间平博47与188Bet 42亚盘客水从0.81–0.86微幅回升至0.88–0.91（以及3.0小球水位压低至0.76–0.81）仅仅归类为良性去泡沫均衡，低估了主队在11-10资金涌入后在低进球格局（如1:1或1:0）下守住主场不败甚至带走平局的能力，且在赛前11小时未等22人首发公布前忽略了客队临盘进一步放水的可能性。"

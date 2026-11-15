@@ -1,0 +1,315 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3110404"
+  batch_id: "2026-11-15_3110404"
+  attempt: 0
+  task_id: "task_af9009f1b7324d1b97d96ccf0e9ed3e9"
+  db_path: "data/2026-11-15/3110404.db"
+  db_sha256: "F0E370CCF34227B7E3F66FA667FE71477EC93732D8C5895393F3114BE22669A9"
+  ontology_version: "ontology_v8"
+  last_success: "ev_3110404_q6"
+  last_tool: "finish_ontology_task"
+  error_class: "none"
+  coverage_state: "present"
+  disposition: "completed"
+
+announce:
+  comprehensive_assessment:
+    match_header: "周日001 | 3110404 | 町田泽维亚 vs 神户胜利船 | 开球 2026-11-15 13:00 | 分析 2026-11-15 10:38"
+    picks:
+      1x2_primary: "胜"
+      1x2_secondary: "平"
+      ah: "[-1] 让负/让平（亚盘主-0.25高水谨慎防平）"
+      ou: "首选小球(2/2.5); 次选1-2球(1:0/1:1/0:0)"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 40.9% / 平 30.4% / 负 28.7%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指21/21、亚盘7/7、大小球7/7全量覆盖；8家核心非体彩去水池显示主胜均居第一主权（平博177: 40.89%/30.42%/28.70%，8家均值: 41.23%/28.98%/29.79%）。"
+      - "亚盘7家机构全程稳守主让0/0.5（-0.25）零退盘；平博47终盘主水1.02对比Constantinou式(1a)公允贴水w_fair(-0.25)=1.0739，残差Delta_AH-1X2=-0.0539（计3%抽水后ah_euro_gap仅-0.15%），属欧亚零背离公允高水阻上而非出货弃守。"
+      - "大小球7家死锁2/2.5球（大球0.92~0.98/小球0.80~0.92），威廉(2.80)/马会(2.97)/立博(3.00)/皇冠(3.15)/平博(3.16)联手压低平赔，主胜大概率为1:0/2:1经济小胜，需防0:0/1:1平局。"
+      - "客队神户胜利船伤停3人（13佐佐木大树/前腰、35冨永虹七/中锋、6扇原贵宏/后腰），主队0伤停；首发阵容尚未发布（0行，待开球前30-45m临盘复核）。"
+    doubts:
+      - "平博177欧指主胜由初盘2.25抬升至最新2.38（-1.59%），必发2主胜早盘曾下探1.92后反弹至2.40，商业庄Bet365(2.20)与平博(2.38)存在+1.68%主胜分歧。"
+      - "Bet365将平赔推高至3.40（gap_vs_pin=-4.29%），与威廉2.80/平博3.16存在平赔定价分化。"
+    contradictions:
+      - "Bet365(281)压主胜至2.20同时拉平赔至3.40，与平博(177)抬主胜至2.38同时压平赔至3.16构成商业吸筹vs尖锐均衡分化；亚盘与2.25小球同向自洽（w_actual <= w_fair），以平博与亚盘净胜球底线为准。"
+    confidence: "中"
+    risks:
+      - "日联杯决赛/淘汰赛性质容错率低且当前距开球约2.4h（10:38），首发阵容尚未公布，若临盘出现核心主将轮休或亚盘退守0.0平手将触发F1/F2认错。"
+      - "平博主胜已贴近Constantinou(-0.25)区间上沿2.38且大小球锁2/2.5，1:0与0:0/1:1边界极薄。"
+
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3110404"
+      league: "日联杯"
+      homeTeam: "町田泽维亚"
+      awayTeam: "神户胜利船"
+      kickoffTime: "2026-11-15 13:00"
+      analysisTime: "2026-11-15 10:38"
+    regime:
+      league_tier: "次级联赛"
+      ah_tier_and_refund: "浅盘(-0.25平半) ; half_refund"
+      ou_tier: "小球锁死(<=2.25)"
+    market_vector:
+      ah_line_water: "t0 0/0.5@0.92/0.88 -> t_ext1 0/0.5@1.04/0.85(11-15 05:54) -> t_ext2 0/0.5@1.03/0.87(06:15) -> t_latest 0/0.5@1.02/0.87 (CID=47平博); 皇冠3: 1.02/0.80->1.11/0.78->1.00->1.04/0.85; 澳彩1: 0.96/0.82->0.93/0.85"
+      euro_1x2: "t0 2.25/3.12/3.35 -> t_ext 2.41/3.19/3.25 -> t_latest 2.38/3.16/3.34 (CID=177平博); 威廉115: 2.30/2.90/2.88->2.20/2.80/3.00; 皇冠545: 2.31/3.30/2.92->2.33/3.15/2.95"
+      ou_line_water: "t0 2/2.5@0.97/0.82 -> t_ext1 2/2.5@1.07/0.80(11-14 20:34) -> t_ext2 2/2.5@0.99/0.88(11-15 04:29) -> t_latest 2/2.5@0.97/0.90 (CID=47平博); 皇冠3: 0.98/0.82->1.06->0.95->0.96/0.92"
+      tier_divergence: "尖锐(177平博 2.38/3.16/3.34, 47亚盘 0/0.5@1.02/0.87) vs 商业(281 Bet365 2.20/3.40/2.90, 545皇冠 2.33/3.15/2.95) vs 交易所(2必发 2.40/3.20/3.40) vs 体彩(1129 2.24/3.05/2.74, 87.78%)"
+      tension_scalars:
+        delta_p_pin: "-1.59%(主) / +0.54%(平) / +1.05%(客)"
+        revert_ratio: "21%(平博欧指主2.25->2.41->2.38) | delta_w_late: -0.01(平博47)/+0.04(皇冠3)/+0.03(Bet365)/-0.03(澳彩1) | delta_over_late: -0.02(平博47)/+0.01(皇冠3)"
+        ah_euro_gap: "-0.15%(平博亚盘含3%抽水去水48.07% vs 欧指折合-0.25公允48.22%; 贴水残差Delta_AH-1X2=-0.0539)"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 3
+      checked_cards:
+        - "playbooks/03-price-over-handicap.md (hit not:#1/#4 -> redirected to playbooks/10)"
+        - "playbooks/05-draw-compression-lock.md (hit not:#1 -> redirected to playbooks/10)"
+        - "playbooks/10-multi-book-consensus-collapse.md (status: stable, not_check: passed)"
+    wiki_hits:
+      - page: "wiki/playbooks/10-multi-book-consensus-collapse.md"
+        status: "stable"
+        not_check: "passed"
+        trigger: "平博177主胜2.25->2.38处于[-0.25]公允折算区间[2.03,2.38]内且去水40.89%>=40.0%稳居第一；亚盘7/7稳守0/0.5未退0.0且w_actual(1.02)<=w_fair(1.074)；体彩1129隔离"
+        effect: "定性为早盘去泡沫均衡/高水阻上而非共识崩塌弃守，胜平负首选坚定保留【胜】，次选配【平】防小比分闷平"
+    data_ref:
+      ontology_version: "ontology_v8"
+      evo_task_id: "task_af9009f1b7324d1b97d96ccf0e9ed3e9"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "con_seven_tables_zero_limit"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "con_sporttery_pinnacle_crosscheck"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "constraint_anti_injury_falsification"
+        - "constraint_movement_time_window_split"
+        - "constraint_commercial_vs_sharp_anchor"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 2
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 terms (20/20 block constraints, skipped=[])"
+      euro_coverage: "FULL (21/21, 核心4家177/281/545/80齐备)"
+      db_path: "data/2026-11-15/3110404.db"
+      db_sha256: "F0E370CCF34227B7E3F66FA667FE71477EC93732D8C5895393F3114BE22669A9"
+      odds_cutoff: "2026-11-15 10:38"
+      devig: "OO-EPC (devig_oo_epc_batch, 8 core non-Sporttery CIDs: 177,2,545,281,80,432,115,82)"
+      coverage: "FULL (21/21 Euro + 7/7 AH + 7/7 OU)"
+      coverage_manifest:
+        - dimension: "基本情况-比赛信息"
+          table: "球队基本情况"
+          scope: "数据类型='比赛信息'"
+          expected_rows: 1
+          observed_rows: 1
+          state: "present"
+          event_id: "ev_3110404_q1"
+          count_event_id: "ev_3110404_q1"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "基本情况-伤停"
+          table: "球队基本情况"
+          scope: "数据类型='伤停'"
+          expected_rows: 3
+          observed_rows: 3
+          state: "present"
+          event_id: "ev_3110404_q1"
+          count_event_id: "ev_3110404_q1"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "基本情况-阵容"
+          table: "球队基本情况"
+          scope: "数据类型='阵容'"
+          expected_rows: 0
+          observed_rows: 0
+          state: "valid_empty"
+          event_id: "ev_3110404_q1"
+          count_event_id: "ev_3110404_q1"
+          result: "ok; truncated=false"
+          empty_reason: "开球前约2.4h(10:38)官方未发布首发阵容(0行，待开球前30-45m临盘复核)，阶段1七表GATE_FINAL与M1探针ev_m1_probe已验真"
+        - dimension: "欧指静态"
+          table: "欧指"
+          scope: "21 Euro CIDs"
+          expected_rows: 21
+          observed_rows: 21
+          state: "present"
+          event_id: "ev_3110404_q2"
+          count_event_id: "ev_3110404_q2"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "欧指变盘"
+          table: "欧指变盘"
+          scope: "来源端点='1x2d.js' & 变盘时间<=开球时间, 21 CIDs全周期聚合"
+          expected_rows: 21
+          observed_rows: 21
+          state: "present"
+          event_id: "ev_3110404_q2"
+          count_event_id: "ev_3110404_q2"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "亚盘静态"
+          table: "亚盘"
+          scope: "7 Asian CIDs outer spine (1,3,8,12,42,47,48)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_3110404_q3"
+          count_event_id: "ev_3110404_q3"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "亚盘变盘"
+          table: "亚盘变盘"
+          scope: "状态!='滚' & 7 Asian CIDs关键帧序列"
+          expected_rows: 33
+          observed_rows: 33
+          state: "present"
+          event_id: "ev_3110404_q5"
+          count_event_id: "ev_3110404_q3"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "大小球静态"
+          table: "大小球"
+          scope: "7 Asian CIDs outer spine (1,3,8,12,42,47,48)"
+          expected_rows: 7
+          observed_rows: 7
+          state: "present"
+          event_id: "ev_3110404_q4"
+          count_event_id: "ev_3110404_q4"
+          result: "ok; truncated=false"
+          empty_reason: ""
+        - dimension: "大小球变盘"
+          table: "大小球变盘"
+          scope: "状态!='滚' & 7 Asian CIDs关键帧序列"
+          expected_rows: 31
+          observed_rows: 31
+          state: "present"
+          event_id: "ev_3110404_q6"
+          count_event_id: "ev_3110404_q4"
+          result: "ok; truncated=false"
+          empty_reason: ""
+      task_completion:
+        status: "completed"
+        recorded_at: "2026-11-15T02:48:03.941185+00:00"
+        errors: []
+      worker_receipt: "completed (主会话已验签并完成 finish_ontology_task)"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3110404+2026-11-15 10:38"
+        odds_companies_time: "21 Euro + 7 AH + 7 OU (数据截止 2026-11-15 10:30)"
+        injury_source: "Query #1 球队基本情况 (客队伤停3行, 主队0行, 阵容0行)"
+    decision:
+      context:
+        injury_verification: "客队神户胜利船伤停3人(13佐佐木大树/前腰半月板损伤, 35冨永虹七/中锋髌腱断裂, 6扇原贵宏/后腰膝关节损伤); 主队町田泽维亚0伤停; [阵容未发布: 0行, 待开球前30-45m临盘复核]"
+        motivation: "日联杯关键淘汰/决战窗口，双方均以防守控制与零失误优先，盘口呈现低总进球均势微让格局"
+        not_collected: "按设计不采集"
+      primary: "胜"
+      secondary: "平"
+      three_dimensions:
+        winner: "胜(首选) / 平(次选)"
+        margin: "[-1] 让负/让平（亚盘主-0.25高水谨慎防平，博主1球小胜或平局）"
+        total_goals: "首选小球(2/2.5); 次选1-2球(1:0/1:1/0:0)"
+      probabilities:
+        home: 0.4089
+        draw: 0.3042
+        away: 0.2870
+        source: "平博177 OO-EPC最新盘 (2.38/3.16/3.34)，与8家核心非体彩均值(41.23%/28.98%/29.79%)一致"
+      confidence: "中"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初盘骨架属【浅盘-实盘】均势平半（主让0/0.5，half_refund），7/7机构全程未退0.0平手盘；平博47四时点为t0 0.92/0.88(11-14 04:01) -> t_ext1 1.04/0.85(11-15 05:54) -> t_ext2 1.03/0.87(06:15) -> t_latest 1.02/0.87(09:24, 距开球3.6h)，same_line_trough_found 且 delta_w_late=-0.01。代入Constantinou式(1a) w_fair(-0.25)=(0.2870+0.5*0.3042)/0.4089=1.0739，实盘1.02<=w_fair，属公允阻上而非假升盘出货。"
+        evidence: "Q3/Q5 7 CIDs: 1澳彩 0.96->0.93(delta -0.03), 3皇冠 1.02->1.11->1.00->1.04(+0.04), 8Bet365 1.00->1.03->0.95->0.98(+0.03), 12易胜博 1.01->0.98->0.97(-0.01), 42-188Bet 0.97->0.99->0.93->0.97(+0.04), 47平博 0.92->1.04->1.03->1.02(-0.01), 48马会 1.03/0.75(no_movement)。"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21/21 FULL覆盖，主胜均居第一主权。尖锐平博177由2.25/3.12/3.35升至2.41峰值再回落2.38/3.16/3.34（OO-EPC 40.89%/30.42%/28.70%，ΔP=-1.59%/+0.54%/+1.05%），仍处[-0.25]公允区[2.03,2.38]；必发2早盘1.92下探后反弹至2.40/3.20/3.40（与平博偏差仅0.05%）；商业庄Bet365(2.20)/澳彩(2.17)/威廉(2.20)/立博(2.20)下调主胜，同时威廉(2.80)/立博(3.00)/马会(2.97)/皇冠(3.15)压低平赔设防；体彩1129(2.24/3.05/2.74, 87.78%)仅作剪刀差雷达并隔离，其客胜2.74显著低于平博3.34(-17.96%)未获外围响应。"
+        evidence: "Q2全21行 + devig_oo_epc_batch 8家核心结果：平博177(40.89/30.42/28.70)、必发2(40.94/30.46/28.61)、皇冠545(40.22/28.79/30.99)、Bet365-281(42.56/26.12/31.31)、澳彩80(42.17/27.03/30.79)、马会432(40.47/29.10/30.44)、威廉115(40.91/30.78/28.31)、立博82(41.68/29.16/29.16)。"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 7/7机构全程锁死2/2.5球（<=2.25小球体制），无任何升/退档动作；平博47四时点 t0 0.97/0.82 -> t_ext1 1.07/0.80(11-14 20:34) -> t_ext2 0.99/0.88(11-15 04:29) -> t_latest 0.97/0.90(10:25, 距开球2.6h)，same_line_trough_found 且 delta_over_late=-0.02；皇冠3 0.98->1.06->0.95->0.96/0.92(delta_over_late=+0.01)。低总进球期望压缩净胜球方差，支撑1:0或0:0/1:1低比分落点。"
+        evidence: "Q4/Q6 7 CIDs: 1澳彩 0.94->0.92(-0.02), 3皇冠 0.98->1.06->0.95->0.96(+0.01), 8Bet365 0.98->1.00->0.95(0.00), 12易胜博 1.02->0.98(0.00), 42-188Bet 0.95->0.98->0.94(0.00), 47平博 0.97->1.07->0.99->0.97(-0.02), 48马会 0.89/0.81(no_movement)。"
+      - step: 4
+        name: "泊松"
+        answer: "不做泊松"
+        evidence: "用户决策：暂停泊松，容易被庄家反向利用"
+      - step: 5
+        name: "基本面"
+        answer: "日联杯关键场次，町田泽维亚主场对阵神户胜利船。依据Tversky小数定律与Gilovich热手审计，杯赛单场或淘汰/决赛对抗下名气与联赛战绩易被高估；结合Mandadapu(2024)纯技术统计对平局召回率为0的瓶颈，交由亚盘0/0.5与欧指去水联合捕捉平局与1球小胜分布。"
+        evidence: "Q1比赛信息行：联赛=日联杯, 主队=町田泽维亚, 客队=神户胜利船, 开球=2026-11-15 13:00, 竞彩=周日001。"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] 首发阵容：[阵容未发布: 0行, 待开球前30-45m临盘复核]。伤停同屏：主队町田泽维亚0人；客队神户胜利船3人（13佐佐木大树/前腰 半月板的损伤、35冨永虹七/中锋 髌腱断裂、6扇原贵宏/后腰 膝关节损伤）。做市标签：【定价已消化】——客队中前场核心减员已在开盘至终盘0/0.5高水与2/2.5小球中被市场充分计价，主队未借伤降盘亦未低水封口，严禁因客队3伤停盲目看穿。"
+        evidence: "Q1 球队基本情况共4行：比赛信息1行，伤停3行(全部为客队)，阵容0行。"
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6] 【欧-亚】一致：平博去水40.89%/30.42%/28.70%对应w_fair(-0.25)=1.0739，实盘平博1.02/皇冠1.04<=w_fair（ah_euro_gap=-0.15%），Bet365(2.20)较平博(2.38)仅差+1.68%未达0.5档错位；【亚-大】一致：0/0.5高水配2/2.5小球锁死，低进球预期自然抬高平局率(30.4%)并合理化1.02贴水；【欧-大】局部温和分化：威廉(2.80)/平博(3.16)/皇冠(3.15)压平与2/2.5小球共振，仅Bet365(281)拉平至3.40（gap_vs_pin=-4.29%）。[W6]学术纠偏：依Hegarty & Whelan(2023)去泡沫与Kaunitz(2017)共识收敛，平博主胜2.25->2.38属早盘过热修正，结合Egidi(2018) Skellam零点耦合保留【胜+平】。"
+        evidence: "devig_oo_epc_batch输出与Q3/Q4对比：Delta_AH-1X2=-0.0539；Bet365平赔3.40 vs 威廉2.80/立博3.00/平博3.16/马会2.97；大小球7家一致2/2.5。"
+      - step: 8
+        name: "变动"
+        answer: "三市场时序（ASC）：11-14 04:01平博初盘2.25/3.12/3.35与亚盘0.92/0.88；11-14 05:13必发主胜下探1.92；11-14 15:18皇冠亚盘顶高至1.11、欧指升2.42；11-14 20:34~20:39平博/皇冠大球水升至1.07/1.06峰值；11-15 05:54平博欧指主胜见顶2.41、亚盘见顶1.04；11-15 09:24~10:25临盘平博欧指微回2.38、亚盘回落1.02，大球回落0.97。体彩1129仅2.32/3.10/2.60->2.24/3.05/2.74两次快照，不作独立流派加权。"
+        evidence: "Q2/Q5/Q6关键帧时间戳升序流水（T-65h至T-2.6h）。"
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W4][W7] 三端支撑/风险：胜端(40.89%)获8家去水第一主权+7/7亚盘死守-0.25+客队中轴3伤支撑，风险在2.25小球空间窄与平博主升至2.38；平端(30.42%)获威廉2.80/马会2.97/立博3.00/平博3.16压平+2/2.5小球+平半吃半水结构支撑，风险在Bet365平3.40与客队进攻受损；负端(28.70%)虽有亚盘1.02~1.04高水想象空间，但必发客胜2.90->3.40、威廉立博客胜升3.00、且客队前腰/中锋/后腰3伤，筹码真空且未获尖锐暴砸夺权。综上7家亚盘0/0.5合法实盘、无空槽，按第一概率主权+公允折算定首选【胜】、次选【平】，后台[-1]让负/让平。"
+        evidence: "实到21/21欧指分类：尖锐177(2.38/3.16/3.34)、交易所2(2.40/3.20/3.40)、商业545/281/81/255/16/104/474/482/800/826(主降2.20~2.33)、哨兵80/115/82(主2.17~2.20、平2.80~3.18)、特许432/1129(隔离)；亚盘/大小球7/7实到。"
+      - step: 10
+        name: "风险"
+        answer: "落槌六问：1.看到什么：看到亚盘7/7死守主让0/0.5且贴水<=w_fair(-0.25)、大小球7/7锁2/2.5、平博欧指主胜去水40.89%第一与客队3伤已定价；2.可能错哪：可能低估了日联杯决赛/杯赛90分钟闷平权重（威廉2.80）或Bet365(2.90)暗示的客队反击偷鸡；3.哪端更弱：客胜端(28.70%)最弱，必发客胜拉高至3.40、威廉立博升至3.00且客队前场3伤，未达体制B夺权门槛；4.矛盾项：Bet365主胜2.20/平3.40与平博主胜2.38/平3.16的分化，按亚盘与2.25小球底线调和；5.敢停否：敢停——若开球前30-45m阵容公布后主队核心大幅轮休且亚盘退0.0平手，立即停单或转下盘；6.>=15%压力测试对冲：若主胜真实概率下压15%（40.9%->25.9%），平局与客胜抬升后【胜+平】与【[-1]让负/让平】中的【平/让负】即刻接管防守，避免单挑主胜或主穿盘裸奔。"
+        evidence: "F1/F2定量认错开关已绑定临盘T-30m窗口与盘口/水位红线。"
+
+    mechanism:
+      graph_genes: "[战法10: 欧亚折合公允均衡, 战法05: 浅盘平半双态概率主权, Constantinou 四分盘w_fair, Hegarty-Whelan 去泡沫] | 演绎链：平博177(2.25->2.38)处Constantinou[-0.25]公允带且去水40.89%居首 -> 亚盘47(1.02)<=w_fair(1.074)免除战法03/05反杀 -> 大小球2.25锁死+威廉2.80压平约束净胜球上限 -> 前台【胜/平】+后台【[-1]让负/让平】+小球(2/2.5)"
+      contract_card:
+        selection_and_exclusion: "时序抓包(47/3/1: t0 0.92/1.02/0.96 -> t_ext1 1.04/1.11/0.96 -> t_latest 1.02/1.04/0.93, 大小2/2.5全程锁死)；三端否定质询：推【胜】已覆盖40.89%第一主权，未排除【平】(30.42%)因威廉2.80/2.25小球抬升平局概率，排除【负】(28.70%)因必发客胜2.90->3.40走高、威廉立博客胜升3.00且客队前中轴3人伤停、未达体制B(<=39.5%+客暴砸>=0.25)夺权门槛；F1/F2定量认错已设。"
+        key_decision: "严守playbooks/05 not:#1与playbooks/10公允折算铁律：不把1.02~1.04公允高水误判为欧亚背离弃守，坚持首选【胜】、次选【平】，后台[-1]让负/让平防范1:0与0:0/1:1。"
+        bookmaker_hypothesis: "假设做市商通过商业庄压低主胜(2.20)配合平半(0/0.5)高水与2/2.5小球分流胜负筹码，在Constantinou公允折算线上实现主队经济小胜(1:0)与闷平(0:0/1:1)的最优净赔付控制。"
+        competing_explanation: "若商业庄(Bet365 2.20/2.90/3.40)与必发早期下探1.92代表主胜过热、平博升2.38是真实看衰主队，则神户胜利船可能借稳守反击拿分（0:0/1:1/0:1）；次选【平】与后台【[-1]让负】已对该路径完成对冲。"
+        net_payout_logic: "按Levitt净赔付极小化逻辑，亚盘0/0.5高水(1.02~1.04)搭配2.25小球，若主胜上盘吸收过半筹码，0:0/1:1平局可使做市商在亚盘吃半水并在1X2免赔主胜；若主队1:0小胜，体彩/商业低赔主胜与[-1]让平仍控制了大胜穿盘赔付。"
+        evo_block: "对质全部20条severity:block约束全量通过【无违背·全量通过】；1129体彩(2.24/3.05/2.74, 87.78%) vs 177平博(2.38/3.16/3.34, 96.52%)剪刀差：主-5.88%/平-3.48%/客-17.96%，体彩88%体制下客胜极度防穿而外围必发却拉高客胜至3.40，隔离体彩噪音不跟买客胜。"
+        derivation_chain: "Q1(客3伤,阵容0行) -> Q2+OO-EPC(主40.89%第一,平30.42%,客28.70%) -> Q3/Q5(7/7守0/0.5,w_actual=1.02<=w_fair=1.074) -> Q4/Q6(7/7锁2/2.5小球) -> wiki 03/05触发not转10(not_check:passed) -> 胜/平 + [-1]让负/让平 + 小球"
+        key_points:
+          - "去水主胜40.89%居首，7/7亚盘稳守0/0.5且无欧亚背离(Delta_AH-1X2=-0.0539)。"
+          - "7/7大小球死锁2/2.5，威廉2.80/马会2.97/立博3.00压低平赔，次选必防平。"
+          - "客队神户中前场3名球员伤停（佐佐木大树/冨永虹七/扇原贵宏），主队0伤停。"
+        doubts:
+          - "平博177主胜2.25->2.38上调与Bet365(2.20)/澳彩(2.17)存在1.3%~1.7%温和分歧。"
+          - "开球前约2.4h(10:38)官方首发阵容尚未发布(0行)。"
+        contradictions:
+          - "Bet365拉高平赔3.40(-2.02%)与威廉2.80/皇冠3.15/平博3.16压平方向相左，以亚盘-0.25+2.25小球联合约束为准。"
+        risks:
+          - "杯赛低进球博弈对临场首发与单次门前效率高度敏感，谨防0:0/1:1与客队偷鸡0:1。"
+
+    falsifiers:
+      - id: "F1"
+        statement: "若临盘30-45m内主流亚盘(>=4/7家含平博47/皇冠3)由0/0.5实质退守0.0平手盘，或平博177主胜赔率飙升突破>=2.50（去水胜率跌破<39.5%）"
+        metric: "AH_line & Pin_177_home_odds"
+        trigger: "AH_line == '0' OR Pin_177_home >= 2.50"
+        deadline: "2026-11-15 12:30"
+        source: "亚盘变盘 / 欧指变盘"
+      - id: "F2"
+        statement: "若开球前30-45m首发名单公布后显示主队町田泽维亚多名主力轮休/缺阵，或受让方神户胜利船欧指获平博/澳彩下砸<=2.95且亚盘客水压入<=0.78"
+        metric: "Lineup_starters & Pin_177_away_odds & AH_away_water"
+        trigger: "Pin_177_away <= 2.95 AND AH_away_water <= 0.78"
+        deadline: "2026-11-15 12:30"
+        source: "球队基本情况(阵容) / 欧指变盘 / 亚盘变盘"
+
+    premortem:
+      failed_because: "这场比赛最后输了，是因为日联杯决赛高强度博弈下主队未能在90分钟内打破2/2.5小球铁桶阵而战成0:0/1:1（若只追胜端），或者因首发临盘轮休导致神户胜利船反击偷鸡0:1爆冷打穿了平半防线。"
