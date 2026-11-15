@@ -1,17 +1,63 @@
 # OKF Log
 
+## 2026-11-16
+
+- **职责归位**：移除 `computations/index.md` 与 `computations/q1-to-q6-sanctioned-queries.md`；执行查询、工具签名和机构名册归既有执行工位，知识卡只保留领域定义、数学、因果与反证。
+- **结构收敛**：三个并列且内部扁平的目录，41份 Markdown = 根2 + 特征9 + 战法12 + 评估／证据18；旧证据索引导航并入 [evaluation/index.md](evaluation/index.md)，36张正文卡全部保留。11张战法加入沿原文支持／反证分流的条件树导航，不增加模型、规则或阈值。
+- **来源与信任**：本次核对范围为迁移内容保真、格式和互链；修改卡记录机器验证，不假冒人工审核、原典重新审查或新盲测。状态、观测窗口、使用量、假设成绩与原到期时点保持；生命周期维护归现有工位。
+- **兼容迁移**：活跃调用方同批更新，历史比赛记录不改。以下为旧新文件映射；旧路径是历史标识，不是有效目标。
+- **内容核对证据**：36张正文的5,685项美元分隔数学表达（机构下标与玩法别名按等义映射比较）、1,269行表格及175处英文引文完整；834处内部链接与标题锚点核验通过。七条候选假设的判断正文、票数及到期时点未变，九条场景路由保留；六段生产查询逐段与开工原稿相同，181个保护文件及原暂存区指纹未变。
+- **维护走读（AE5–AE7，纸面场景）**：11棵树逐项沿既有支持、反证与缺证出口走读，更换工具或机构编号不改变判断原理。尚未到期保持原时点；刚好到期进入陈旧复核；已退役保留原因和替代去向；来源变化但无法复核时不续期或追加背书；真实机器／人工核对分别按实际身份与范围记录。既有项目门槛继续由维护工位持有，本次未执行新预测、盲测或人工复核。
+
+- `concepts/01-de-vigging-and-oo-epc.md` → [features/de-vigging-oo-epc.md](features/de-vigging-oo-epc.md)。
+- `concepts/02-odds-timeseries-dynamics.md` → [features/odds-timeseries-dynamics.md](features/odds-timeseries-dynamics.md)。
+- `concepts/03-asian-handicap-and-euro-mapping.md` → [features/asian-handicap-euro-mapping.md](features/asian-handicap-euro-mapping.md)。
+- `concepts/04-handicap-tier-taxonomy.md` → [features/handicap-tier-taxonomy.md](features/handicap-tier-taxonomy.md)。
+- `concepts/06-bookmaker-industrial-organization-and-bettor-biases.md` → [features/bookmaker-io-and-biases.md](features/bookmaker-io-and-biases.md)。
+- `concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md` → [features/consensus-and-mispricing-arbitrage.md](features/consensus-and-mispricing-arbitrage.md)。
+- `concepts/08-dynamic-goal-processes-and-skellam-coupling.md` → [features/goal-processes-skellam.md](features/goal-processes-skellam.md)。
+- `concepts/09-bayesian-time-weighted-lineup-dynamics.md` → [features/lineup-bayesian-dynamics.md](features/lineup-bayesian-dynamics.md)。
+- `concepts/05-forecast-evaluation-and-bias-audit.md` → [evaluation/scoring-and-bias-firewall.md](evaluation/scoring-and-bias-firewall.md)。
+- `concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md` → [evaluation/corp-calibration-decomposition.md](evaluation/corp-calibration-decomposition.md)。
+- `concepts/11-conditional-predictive-ability-and-e-processes.md` → [evaluation/regime-drift-cpa-eprocess.md](evaluation/regime-drift-cpa-eprocess.md)。
+- `concepts/12-forecast-evaluation-pitfalls-and-rolling-validation.md` → [evaluation/rolling-validation-anti-leakage.md](evaluation/rolling-validation-anti-leakage.md)。
+- `concepts/evidence/01-goto-empirical-tables.md` → [evaluation/goto-2026-tables.md](evaluation/goto-2026-tables.md)。
+- `concepts/evidence/02-winkelmann-empirical-tables.md` → [evaluation/winkelmann-2025-2026-tables.md](evaluation/winkelmann-2025-2026-tables.md)。
+- `concepts/evidence/03-constantinou-empirical-tables.md` → [evaluation/constantinou-2022-tables.md](evaluation/constantinou-2022-tables.md)。
+- `concepts/evidence/03-hegarty-whelan-empirical-tables.md` → [evaluation/hegarty-whelan-2023-tables.md](evaluation/hegarty-whelan-2023-tables.md)。
+- `concepts/evidence/05-aiyer-wheatcroft-empirical-tables.md` → [evaluation/aiyer-2023-wheatcroft-2019-tables.md](evaluation/aiyer-2023-wheatcroft-2019-tables.md)。
+- `concepts/evidence/05-nineteen-papers-execution-matrix.md` → [evaluation/nineteen-papers-execution-matrix.md](evaluation/nineteen-papers-execution-matrix.md)。
+- `concepts/evidence/06-levitt-andrikogiannopoulou-empirical-tables.md` → [evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md](evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
+- `concepts/evidence/07-kaunitz-mandadapu-empirical-tables.md` → [evaluation/kaunitz-2017-mandadapu-2024-tables.md](evaluation/kaunitz-2017-mandadapu-2024-tables.md)。
+- `concepts/evidence/08-feng-egidi-empirical-tables.md` → [evaluation/feng-2017-egidi-2018-tables.md](evaluation/feng-2017-egidi-2018-tables.md)。
+- `concepts/evidence/09-macri-empirical-tables.md` → [evaluation/macri-2025-tables.md](evaluation/macri-2025-tables.md)。
+- `concepts/evidence/10-dimitriadis-empirical-tables.md` → [evaluation/dimitriadis-2021-tables.md](evaluation/dimitriadis-2021-tables.md)。
+- `concepts/evidence/11-giacomini-choe-empirical-tables.md` → [evaluation/giacomini-2006-choe-2023-tables.md](evaluation/giacomini-2006-choe-2023-tables.md)。
+- `concepts/evidence/12-hewamalage-wilkens-empirical-tables.md` → [evaluation/hewamalage-2023-wilkens-2026-tables.md](evaluation/hewamalage-2023-wilkens-2026-tables.md)。
+- `playbooks/01-head-fake.md` → [playbooks/head-fake.md](playbooks/head-fake.md)。
+- `playbooks/02-reverse-inducement.md` → [playbooks/reverse-inducement.md](playbooks/reverse-inducement.md)。
+- `playbooks/03-price-over-handicap.md` → [playbooks/price-over-handicap.md](playbooks/price-over-handicap.md)。
+- `playbooks/04-tiered-defense-mismatch.md` → [playbooks/tiered-defense-mismatch.md](playbooks/tiered-defense-mismatch.md)。
+- `playbooks/05-draw-compression-lock.md` → [playbooks/draw-compression-lock.md](playbooks/draw-compression-lock.md)。
+- `playbooks/06-ou-handicap-divergence.md` → [playbooks/ou-handicap-divergence.md](playbooks/ou-handicap-divergence.md)。
+- `playbooks/07-false-favorite-trap.md` → [playbooks/false-favorite-trap.md](playbooks/false-favorite-trap.md)。
+- `playbooks/08-late-whipsaw-wash.md` → [playbooks/late-whipsaw-wash.md](playbooks/late-whipsaw-wash.md)。
+- `playbooks/09-crushing-vig-suppression.md` → [playbooks/crushing-vig-suppression.md](playbooks/crushing-vig-suppression.md)。
+- `playbooks/10-multi-book-consensus-collapse.md` → [playbooks/multi-book-consensus-collapse.md](playbooks/multi-book-consensus-collapse.md)。
+- `playbooks/11-deep-water-resistance.md` → [playbooks/deep-water-resistance.md](playbooks/deep-water-resistance.md)。
+
 ## 2026-11-15
 
 - **Update (OKF v0.2 Provenance, Attested Computation & Footnote Integrity Calibration)**:
-  - Aligned [computations/q1-to-q6-sanctioned-queries.md](computations/q1-to-q6-sanctioned-queries.md) to OKF v0.2 §5/§7/§10.2 (`parameters`, `computation`, structured `executor`/`attester` receipts, `sources[].resource`, honest `generated`/`verified` UTC `2026-11-15T14:38:46Z`).
-  - Calibrated the 6 new empirical evidence cards ([01-goto](concepts/evidence/01-goto-empirical-tables.md), [02-winkelmann](concepts/evidence/02-winkelmann-empirical-tables.md), [08-feng-egidi](concepts/evidence/08-feng-egidi-empirical-tables.md), [09-macri](concepts/evidence/09-macri-empirical-tables.md), [10-dimitriadis](concepts/evidence/10-dimitriadis-empirical-tables.md), [11-giacomini-choe](concepts/evidence/11-giacomini-choe-empirical-tables.md)) to honest `process:okf-audit` (`machine-confirmed`) provenance at real UTC and bound inline `[^source_id]` footnotes + bottom reference anchors.
+  - Aligned `computations/q1-to-q6-sanctioned-queries.md` to OKF v0.2 §5/§7/§10.2 (`parameters`, `computation`, structured `executor`/`attester` receipts, `sources[].resource`, honest `generated`/`verified` UTC `2026-11-15T14:38:46Z`).
+  - Calibrated the 6 new empirical evidence cards ([01-goto](evaluation/goto-2026-tables.md), [02-winkelmann](evaluation/winkelmann-2025-2026-tables.md), [08-feng-egidi](evaluation/feng-2017-egidi-2018-tables.md), [09-macri](evaluation/macri-2025-tables.md), [10-dimitriadis](evaluation/dimitriadis-2021-tables.md), [11-giacomini-choe](evaluation/giacomini-2006-choe-2023-tables.md)) to honest `process:okf-audit` (`machine-confirmed`) provenance at real UTC and bound inline `[^source_id]` footnotes + bottom reference anchors.
   - Separated `generated.at` (`2026-11-15T09:31:33Z`, `d034f63` decomposition UTC) from pre-refactor `human:i0ivi0i` stamps across the 18 refactored `concepts/` & `playbooks/` cards and appended `process:okf-audit` audit attestations (`2026-11-15T14:38:46Z`).
 
 - **Official `ruc-datalab/EvoOntology` `run_4` Evolution (`ontology_v8 -> ontology_v9`) & 30-Trajectory Immediate Trigger Unlock**:
   - **解除 7 天人为死锁（`post-review/SKILL.md`、`references/03-巡检与Evo环境.md`）**：将自动进化门禁校准为 **`evolution_due: true` 且 `new_trajectories >= 30` 即刻触发**（仅拦截 `< 30` 场的纯时间触发欠采样空转，消除满 30 场仍被迫苦等 7 天的人为死锁）；
   - **`run_4` 官方状态机闭环晋升 `ontology_v9`（77 条真实新轨迹 -> `v8-c1` -> 4:0 零回归通过 -> `accept_evolution`）**：基于自 `run_3` 以来累积的 77 条真实任务轨迹（70/30 滚动切分，23 条独立 Validation Reserve），完整执行 `start_evolution_run` ➔ `confirm_trajectory_sources` ➔ `begin_evolution_round("v8-c1")` ➔ `save_version("v8-c1")` ➔ `validate_semantics`（0 errors）➔ `record_evolution_evaluation`（4:0 胜出、0 critical errors）➔ `accept_evolution("ontology_v9")` ➔ `annotate_ontology_version` ➔ `visualize_ontology`；将 `map_ah_movement` / `map_ou_movement` 关键帧边界收紧至 `<= 45 rows`，为全部 20 条 `relations.json` 补齐显式 SQLite `evidence` 锚点，并将 `.evoontology/active.json` 自动切换至 `ontology_v9`、推进 `state.json` Checkpoint（`new_trajectories: 0, evolution_due: false`）。
 - **Google OKF v0.2 官方规范二级深度对齐与零幻觉/省 Token 终极收口（`SPEC.md §4.2, §5.1, §8, §10`）**：
-  - **战法卡教材式合成演绎剥离 + 子目录 `index.md` 渐进披露（`playbooks/01..11.md`、`concepts/index.md`、`playbooks/index.md`）**：严格对齐 Google `open-knowledge-format` `SPEC.md §4.2`（One Concept Per File）与 `§8`（Index Files without Frontmatter），新建 `concepts/index.md` 与 `playbooks/index.md`；移除 `playbooks/01..11.md` 中大段假设性的合成数值计算举例（`2.3/2.4` 或 `3.3/3.4`）与通用十步映射套话（`4.1/4.2` 或 `5.1/5.2`），100% 保留全部数学定义、核心鉴别矩阵（表 1/表 2）、操作阈值与 YAML `not:` 反证；
+  - **战法卡教材式合成演绎剥离 + 子目录 `index.md` 渐进披露（`playbooks/01..11.md`、`features/index.md`、`playbooks/index.md`）**：严格对齐 Google `open-knowledge-format` `SPEC.md §4.2`（One Concept Per File）与 `§8`（Index Files without Frontmatter），新建 `features/index.md` 与 `playbooks/index.md`；移除 `playbooks/01..11.md` 中大段假设性的合成数值计算举例（`2.3/2.4` 或 `3.3/3.4`）与通用十步映射套话（`4.1/4.2` 或 `5.1/5.2`），100% 保留全部数学定义、核心鉴别矩阵（表 1/表 2）、操作阈值与 YAML `not:` 反证；
   - **行内脚注 `[^source_id]` 极简短标题化（`SPEC.md §5.1`、`playbooks/01..11.md`、`concepts/01..12.md`）**：对齐 Google 官方 `bundles/acme_retail/metrics/revenue.md` 黄金样板，将全部 11 张战法卡与 12 张主概念卡底部的多段式英文原句长摘录精简为 **1 行短标题 + 物理页码锚点 + `evidence/` 子卡路由指针**，彻底消除主卡与 YAML `sources:` / `evidence/` 子卡的雙重长文冗余；
   - **OKF `§10 Attested Computation` 受证计算节点、关键帧收紧、Graphify 单次合并与主会话免全读封签（`computations/`、`SKILL.md`、`04-Worker可靠性协议.md`、`AGENTS.md`）**：新建 `wiki/computations/index.md` 与 `q1-to-q6-sanctioned-queries.md`（`type: Attested Computation`）；将 `Query #5/#6` 关键帧谓词从 `rn_asc <= 2 OR rn_desc <= 3` 收紧为 `rn_asc = 1 OR rn_desc <= 2`（叠加跳盘与极值锚点，单机构 $\le 6$ 行）；将 `Graphify 三触点` 合并为单场 1 次 `query_graph`（`depth=2, token_budget=1200`）；锁定会话启动只读 `journal.md`（`cards/*.yaml` 按需加载）且主会话凭 `< 2 KB` 指针回执 + `finish_ontology_task` 直接 `edit_file` 翻转 `completed`，免去主会话重复全读 `cards/*.yaml`。
 - **Stage 2 五项零准确率损耗 Token 与工具调用终极瘦身（`Option A: Hotspots #1–#5`）**：
@@ -23,11 +69,11 @@
 - **`/ce-debug` 端到端全链路实测遥测与 6 项根因/瓶颈闭环修复（`BUG-1..3` + `BOTTLENECK-4..6`）**：
   - **One-Worker-Per-File 分片直写与指针回执交接（`AGENTS.md`、`deep-analysis/SKILL.md`、`references/03..04`）**：消除 Stage 2 Worker 对话输出 `26 KB` YAML 与主会话重复手打 `78 KB` YAML 的双重耗时，由 Worker 直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`）并在对话仅回传 `< 2 KB` 指针回执，主会话验签后轻量翻转 `completed`；
   - **5 个 MCP 签名内联与 `resolve` 溢出有界读取（`deep-analysis/SKILL.md §2.1`）**：内联 `browse_semantics`/`resolve_ontology_task`/`execute_ontology_query`/`devig_oo_epc_batch`/`query_graph` 参数签名，禁止 Worker 读取 `mcp/*/*.json`（立减 5 次调用/场）；锁定 `resolve` 溢出时仅读顶部 `1..160` 行；
-  - **OKF 概念卡 `01` 单次直读瘦身与 `devig_oo_epc_batch` 8 核对齐（`concepts/01`、`playbooks/05, 09`）**：将 `concepts/01-de-vigging-and-oo-epc.md` 压缩至 `43,938 B`（含 `read_file` 行号前缀 `< 46,080 B` 零截断单次直读），统一 `177,2,545,281,80,432,115,82` 8 家非体彩核心批量去水口径与 `1129` 体彩隔离准则；
+  - **OKF 概念卡 `01` 单次直读瘦身与 `devig_oo_epc_batch` 8 核对齐（`concepts/01`、`playbooks/05, 09`）**：将 `features/de-vigging-oo-epc.md` 压缩至 `43,938 B`（含 `read_file` 行号前缀 `< 46,080 B` 零截断单次直读），统一 `177,2,545,281,80,432,115,82` 8 家非体彩核心批量去水口径与 `1129` 体彩隔离准则；
   - **ETLX 语义版本降序门禁与 Polymarket 22 联赛速查单场链接直达（`match-scraper`、`recommendation`、`post-review`）**：强制 `etlx` 按 `[version]` 降序选取 `>= 1.200.10`（杜绝误选 `1.156.1-linking`）；内置 22 联赛 `series_id` 速查表并强制 `curl.exe --compressed` 仅投影 `(slug, title, startTime)` 三元组 `< 2 KB` 匹配单场直达链接（砍掉 CLOB 订单簿与子盘口解析）；M1 交叠执行 `probe(k)` 与 `configure(k+1)`。
 - **Google OKF v0.2 100% 官方一致性全面对齐整改**：
   - **移除束内非概念规范文件（§3.1, §11.1–11.2）**：将 `OKF-SPEC-v0.2.md` 原封不动迁出 `wiki/` 至 `docs/specs/OKF-SPEC-v0.2.md`，保持 OKF Bundle 纯净度且零 `skill-validator` 孤儿告警；
-  - **全量索引文件合规化（§8, §11.3, §12）**：剥离 `concepts/evidence/index.md` 的 YAML Frontmatter 并改写为标准 `# Heading` + `* [Title](url) - description` 列表；根目录 `wiki/index.md` 仅保留 `okf_version: "0.2"` 并在全部章节统一采用 OKF §8 列表披露（同步更新 `SKILL.md` §三 指针且移除示例性双链字面量）；
+  - **全量索引文件合规化（§8, §11.3, §12）**：剥离 `evaluation/index.md` 的 YAML Frontmatter 并改写为标准 `# Heading` + `* [Title](url) - description` 列表；根目录 `wiki/index.md` 仅保留 `okf_version: "0.2"` 并在全部章节统一采用 OKF §8 列表披露（同步更新 `SKILL.md` §三 指针且移除示例性双链字面量）；
   - **子卡元数据、行动者与行内脚注闭环（§4.1, §5.1, §5.3, §7）**：规范 `concepts/evidence/{03-constantinou, 03-hegarty-whelan, 05-aiyer-wheatcroft}` Frontmatter（`description`、`tags`、`usage_window`、`generated.by: hermes/okf-decomposer-v8` 与 `verified.by: human:i0ivi0i`），并在 `concepts/05` 及全部 `evidence/` 子卡正文补齐行内 `[^source_id]` 归因脚注。
 - **EvoOntology `ontology_v8` 知识-执行分离重构、OKF 超限概念卡无损拆分与单次渐进披露闭环（`U1`, `U3`）**：
   - **知识-执行分离晋升 `ontology_v8`**：清理旧版 `ev_sql_01..09` 模板，全量 21 术语、10 表映射、20 关系、20 `block` 约束统一挂载于精简 SQLite 核验记录（~200 B/条），`resolve_ontology_task` 2 批响应控制在 `33,873 B`（`< 46,080` B 单次直读上限）与 `17,107 B`（`< 25,000` B），`validate_semantics` 零报错通过并正式切换为 `active_version: "ontology_v8"`；
@@ -85,11 +131,11 @@
 ## 2026-11-08
 
 - **OKF v0.2 Full Paper Consolidation & `wiki/raw/` Retirement (`U1–U6`)**:
-  - **100% 消化融合 19 篇顶刊学术原典（536/536 页精校审计封存）**：将原 `wiki/raw/papers/` 下全部 19 篇学术论文的核心数学公式、实证表、带物理页码的英文原句锚点与适用边界全量内化至 `concepts/01..05.md` 与 `playbooks/01..11.md`，新建 [concepts/05-forecast-evaluation-and-bias-audit](concepts/05-forecast-evaluation-and-bias-audit.md) 承载 Aiyer (2023) 结果偏见防火墙、Dimitriadis (2021) CORP 保序回归三项分解、Wheatcroft (2019) 严格评分规则、Giacomini & White (2006) 有限滚动窗口 CPA 检验、Choe & Ramdas (2023) 随时有效 e-process 序贯比较、Hewamalage (2023) 预测评估反模式、Wilkens (2026) 奥卡姆剃刀滚动验证、Andrikogiannopoulou (2011) 热手/赌徒谬误及 19 篇论文全景矩阵；
+  - **100% 消化融合 19 篇顶刊学术原典（536/536 页精校审计封存）**：将原 `wiki/raw/papers/` 下全部 19 篇学术论文的核心数学公式、实证表、带物理页码的英文原句锚点与适用边界全量内化至 `concepts/01..05.md` 与 `playbooks/01..11.md`，新建 [concepts/05-forecast-evaluation-and-bias-audit](evaluation/scoring-and-bias-firewall.md) 承载 Aiyer (2023) 结果偏见防火墙、Dimitriadis (2021) CORP 保序回归三项分解、Wheatcroft (2019) 严格评分规则、Giacomini & White (2006) 有限滚动窗口 CPA 检验、Choe & Ramdas (2023) 随时有效 e-process 序贯比较、Hewamalage (2023) 预测评估反模式、Wilkens (2026) 奥卡姆剃刀滚动验证、Andrikogiannopoulou (2011) 热手/赌徒谬误及 19 篇论文全景矩阵；
   - **永久学术 URI 与 `[^source_id]` 逐句归因升级（OKF v0.2 §4.2, §5.1）**：将全部 16 张概念与战法卡的 `sources[].resource` 统一升级为官方永久学术 URI（arXiv / DOI / NBER / MPRA / SSRN），并在正文与末尾补齐 `[^source_id]` 物理页码原句脚注；将 EV 期望值公式内化为 `concepts/01` 标准 LaTeX 公式块；
   - **536/536 页原典精校审计档案永久封存**：原 19 篇 PDF（共 536 页：Andrikogiannopoulou 28p、Choe 35p、Constantinou 19p、Dimitriadis 6p、Egidi 14p、Feng 23p、Giacomini 35p、Goto 7p、Hegarty 22p、Hewamalage 38p、Kaunitz 17p、Levitt 46p、Macri 25p、Mandadapu 5p、Wheatcroft 16p、Wilkens 20p、Winkelmann 26p、Aiyer 32p、Bundesliga 122p）经 PyMuPDF 逐页校验无缺页、无截断后已完成使命；按官方 Google OKF v0.2 无 `raw/` 规范正式退役删除 `skills/deep-analysis/wiki/raw/`，并将 `SPEC.md` 归档至 `skills/deep-analysis/wiki/OKF-SPEC-v0.2.md`。
 - **Captain SOP & QRH Flight Manual SSOT Cohesion (`U1–U4`)**:
-  - 将四大做市流派全谱系分工（尖锐标杆/商业散户零售/欧陆体系防守哨兵/交易所与共识池 + 中国体彩 `1129` 物理隔离铁律）与三大跨流派合谋判别算子（`【掩护出货算子】` 含 `Underdog Upset Hedge` 深盘爆冷对冲、`【共振设防算子】`、`【内幕警报算子】`）统一收口至唯一真家 `concepts/01-de-vigging-and-oo-epc.md` §三，并增补结构化 `not:` 排除边界；
+  - 将四大做市流派全谱系分工（尖锐标杆/商业散户零售/欧陆体系防守哨兵/交易所与共识池 + 中国体彩 `1129` 物理隔离铁律）与三大跨流派合谋判别算子（`【掩护出货算子】` 含 `Underdog Upset Hedge` 深盘爆冷对冲、`【共振设防算子】`、`【内幕警报算子】`）统一收口至唯一真家 `features/de-vigging-oo-epc.md` §三，并增补结构化 `not:` 排除边界；
   - 将 `wiki/index.md` 升级为剥洋葱树状航空飞行手册（QRH — Quick Reference Handbook），在 §三 新增第 9 行跨流派合谋算子快速路由（`rows: 9`）；
   - 将机长十步 SOP（`references/01-看数与物理基准.md`、`02-三盘定价.md`、`03-裁决与交接.md`）彻底单向指针化，拔除手抄的 Constantinou 7 级欧亚折算数字表、合谋算子重复长文与战法重复段；
   - 移除 `post-review/references/04-累计战绩与复盘总表.md` 末尾的 `## 2. 策略调优记录`，使 `04` 回归纯数字累计账本，所有抽象做市机理与战法演进 100% 归口 `skills/deep-analysis/wiki/`，并在 `test_downstream_contract.py` 新增 `test_captain_sop_and_qrh_wiki_ssot_cohesion` 守门测试。
@@ -107,7 +153,7 @@
   - 对齐 `GoogleCloudPlatform/open-knowledge-format` (`SPEC.md` v0.2 §2–§12)：`index.md` Frontmatter 收敛为 `okf_version: "0.2"`；`log.md` 切换为纯 ISO 8601 `## YYYY-MM-DD` 日期标题；
   - 升级 `concepts/01..04.md` 与 `playbooks/01..11.md`：补齐 `status: published`、`generated`、`verified: {by: human:i0ivi0i, at: 2026-11-07T00:00:00Z, method: actuarial-audit}`（推导信任等级 `human-reviewed`）与结构化字典列表 `sources: [{id, resource, title}]`，保留领域反证字段 `not:`；
   - 为 `raw/papers/*.md`（21 个文件）补齐 `type: Reference` 标准 OKF v0.2 YAML Frontmatter；
-  - 将全库 Obsidian 双链语法统一替换为标准相对路径 Markdown 链接（如 `[01-head-fake](playbooks/01-head-fake.md)`），并在 `test_downstream_contract.py` 新增 `test_wiki_okf_v02_conformance` 自动化守门测试。
+  - 将全库 Obsidian 双链语法统一替换为标准相对路径 Markdown 链接（如 `[01-head-fake](playbooks/head-fake.md)`），并在 `test_downstream_contract.py` 新增 `test_wiki_okf_v02_conformance` 自动化守门测试。
 - **Routing Hardening (接通 Wiki 主动路由并修复图谱死链)**:
   - `deep-analysis` 读取门把 `wiki/index.md` 升级为硬门（`WIKI_INDEX_LOADED`），每次推演必须扫描 §三 微元特征路由表，结果写入契约卡 `wiki_scan` 与 `wiki_hits`；`recommendation` 轨迹验签新增 Wiki 路由硬校验，缺字段或引用不存在页码按 `blocked` 退回；
   - `graphify-out/graph.json` 将 991 个论文节点从已删除的 `docs/论文/` 重映射至 `raw/papers/`，移除 458 个指向 `MEMORY.md` 与已销毁 `docs/*.md` 的死节点，死链归零。

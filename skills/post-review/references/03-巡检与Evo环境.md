@@ -6,14 +6,19 @@ RETURN_TO: 执行步骤 8.5
 ### 步骤 8.5：官方知识库与图谱同步（Wiki SSOT & Graphify Graph Sync）
 
 经验单向沉淀至唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 建平行错题本：
-1. **OKF v0.2 流转与元数据刷新**：
-   - **`deprecated` / 21 天日落**：步骤 4.6 淘汰或 `now >= stale_after`（ISO-8601 UTC）条目，移出 `wiki/index.md` 活跃表并记 `wiki/log.md`；
-   - **`stable` 快慢双轨与 Frontmatter 刷新**：`Gap-1/2` 满 5 场且 $\ge 70\%$ 并入 `wiki/playbooks/01..11.md`；`Gap-3` 修复卡片与 `not:` 并经零剧透盲测（`process:blind-test`）零回归验收；触发或修改的卡片必须刷新 `generated.at`、`usage_window.to`、累加 `sources[].usage_count`、追加 `verified`（`process:blind-test` + `human:i0ivi0i`）并记录 `wiki/log.md`（禁写具体队名或场次编号，守 H2）。
+1. **OKF 生命周期、来源与信任维护（本工位唯一元数据操作归属）**：
+   - **先辨触发与唯一写者**：复用赛后复盘、现有维护检查或主人要求；同批只由当前主会话写知识、索引、日志。先读取目标知识与来源，再按 [本地验证状态机](01-论文与庄家复盘.md#步骤-46待验证回检与同源合流项目策略) 判定归并、晋升或业务淘汰；不新增后台定时任务。以下元数据语义取自 OKF v0.2 §5、§7–9；业务样本门槛属于本项目。
+   - **状态与过期独立**：缺省 status 为 stable；draft 表示待审，stable 表示可用，deprecated 保留历史且不作当前知识。按带时区的绝对时点比较 now >= stale_after（含等号）；到期只标记陈旧并进入复核，不自动改状态、续期或删除。读取、移位、重建索引与格式检查均不是时效复核。
+   - **产出与验证分开**：实际有意义改写后记录真实 generated.by/at；verified 只记已经发生、范围明确的核对或盲测，允许早于最近产出时间。机器迁移核对不得标为预测盲测；只有主人实际确认了相应内容，才能记录 human:i0ivi0i，不得自动补签。保留未知扩展字段，时间值使用 ISO-8601 且带显式 UTC 偏移。
+   - **来源、使用与观测窗口**：每项来源保留可追溯 resource，脚注标签对应 sources[].id；来源内容实际变化才更新 last_modified。usage_count 只统计 usage_window 内真实可核实的使用，修改卡、一般触发或重命名不自动加数；无统计凭证不改计数或窗口。
+   - **复核与续期**：源材料变化或到期时核对证据、适用边界和已有验证；复核实际完成且按本地策略有新有效证据时，才记录验证并决定新的绝对到期时点。资料不可得则注明未复核原因，保留原到期值与陈旧标记，不新增背书。
+   - **归并与退役可追溯**：同机理候选归并、转正或业务淘汰按本地状态机办理；deprecated 卡保留原文件、原因与适用的替代指针，退出活跃推荐。候选移出活跃池前，在日志保存泛化内容、状态、原时点、样本摘要、淘汰／归并原因与去向，不只删除一行；不将到期本身当作反证。
+   - **单向收尾**：知识、候选池与受影响索引／日志一次核对后，按下项同步图谱；实际未发生的样本、盲测、来源更新或人工审核均不写。知识库保存领域知识和状态，不回抄本操作手册。
 2. **图谱增量同步（Graphify，唯一更新入口）**：核心规约、Skill、`wiki/` 或论文修改收尾时，由当前 Agent 按官方 `graphify/SKILL.md` 的 `--update` 流程及 `references/update.md` 执行文档语义增量提取（Codex 使用 `$graphify`）；不等 Git 提交，也不逐文件重复触发。范围遵循 `.graphifyignore`，排除比赛快照与运行态文件。
    - **触发边界**：`graphify update` 与 Git hooks 只更新代码结构；官方 Watch 对文档只写 `needs_update` 标记，不能替代语义提取。不新增常驻脚本或定时任务。
    - **提取与验收**：复用官方缓存，只提取变更或未完成的文件；按官方 Skill 使用可用模型，缺少独立 API Key 时由当前 Agent 提取。只给完整成功的来源写语义标记，核对本批来源覆盖、文件指纹及检索的 `source_file/source_location`；不得用图谱修改时间或节点数宣称全部最新。
    - **查询与失败**：MCP 查询显式传当前项目绝对路径 `project_path` 与 `demote_docs=false`。认证、截断或提取失败时保留旧图、列明未完成来源与原因，不原样循环重试，不删现有 HTML 与报告。
-3. **诚实证据链（Honesty Rules）**：引述论文原句或战法必须附真实 `source_location` 与 `[^source_id]`（如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85`、`skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60`），杜绝幻觉引用。
+3. **诚实证据链（Honesty Rules）**：引述论文原句或战法必须附真实 `source_location` 与 `[^source_id]`（如 `source_location: "skills/deep-analysis/wiki/features/asian-handicap-euro-mapping.md#L262"`、`skills/deep-analysis/wiki/features/bookmaker-io-and-biases.md#L69`、`skills/deep-analysis/wiki/evaluation/corp-calibration-decomposition.md#L125`），杜绝幻觉引用。
 
 ## 心跳与主动巡检补漏（Heartbeat & Patrol，唯一 SSOT）
 

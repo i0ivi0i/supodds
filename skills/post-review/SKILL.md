@@ -30,7 +30,7 @@ metadata: { "emoji": "📋" }
 - [ ] **EvoOntology 视网膜零 Shell 轨迹核验**：结合契约卡 `data_ref`（`task_id`、`db_sha256`、`ontology_version`、`task_completion` 幂等重放回执）与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`，按 `skills/deep-analysis/references/03-裁决与交接.md` **4 条黑盒守恒定律** 零 Shell 核验闭环（**严禁读取或打印 `.evoontology/trajectories/*.json` 全文**，禁止轮询）；不手抄验签算式、不刺探推演内部查询名；触发 `block` 约束时卡内须有反向对质。
 - [ ] **阶段 2 Worker 阻断诊断**：若 `journal.md` 存在 `【Worker阻断诊断】`，按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 核对场次、错误与处置，该场标 `[赛前未推演/不可评分]`，严禁补造预测。
 - [ ] **论文原句与 CORP 分解**：每场至少 1 句带 `source_location` 原文；有概率时算 `Brier = MCB - DSC + UNC`（无概率写「无概率，只记命中」）。
-- [ ] **待验证同源归并（Fold-Before-Mint）与 21 天日落**：按 `Route -> Enrich -> Fold -> Four-Gate Mint` 路由——已有或 `not:` 微调走 `Enrich`（加 `process:blind-test`）；同机理待验证项强制 `Fold` 合流累加票数；满 5 场 $\ge 70\%$ 转正入 `wiki/playbooks/` 或淘汰，超 21 天零触发自动归档，追加 `wiki/log.md`。
+- [ ] **待验证同源归并与生命周期维护**：按 `references/01-论文与庄家复盘.md` 的本地样本外状态机作业务判定，按 `references/03-巡检与Evo环境.md` §8.5 单点维护来源、时效、验证与退役追溯；不复制门槛或自动追加人工签名。
 
 ## 2. M2 赛后复盘九步执行总览（Step 1–9 Router）
 
