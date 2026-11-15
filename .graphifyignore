@@ -18,8 +18,5 @@ scripts/sporttery-sniper/testdata/
 .evoontology/trajectories/
 .evoontology/state.json
 .evoontology/visualizations/
-.evoontology/versions/v*
-.evoontology/versions/ontology_v0/
-.evoontology/versions/ontology_v1/
-.evoontology/versions/ontology_v2/
-.evoontology/versions/ontology_v3/
+.evoontology/reports/
+.evoontology/versions/
