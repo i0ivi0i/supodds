@@ -5,131 +5,91 @@ RETURN_TO: 执行步骤 8.5
 
 ### 步骤 8.5：官方知识库与图谱同步（Wiki SSOT & Graphify Graph Sync）
 
-在完成记忆入账后，将复盘经验单向沉淀至全仓唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 下维护任何平行错题本或第二套 Wiki：
-1. **单向治理流转与 OKF v0.2 动态信任/活度刷新（Governance States & Provenance/Trust Refresh in Canonical Wiki）**：
-   - **`retired / deprecated`（治理状态：假设被证伪淘汰或到期日落）**：针对步骤 4.6 判定为【已淘汰（证伪废弃，`status: deprecated`）】或 `now >= stale_after`（ISO-8601 UTC 完整时间戳，21 天未触发）的假设，从 `skills/deep-analysis/wiki/index.md` 活跃待验证表移除并记录至 `wiki/log.md`；
-   - **`adopted / stable`（治理状态：快慢双轨内化转正与元数据刷新）**：
-     - **慢轨转正（`Gap-1/2`）**：满 5 场样本外前瞻验证且支持率 $\ge 70\%$ 的成熟经验，单点并入 `skills/deep-analysis/wiki/playbooks/01..11.md`；
-     - **快轨修复（`Gap-3`）**：针对现有 `stable` 卡片的死尺子或 `not:` 排除边界漏洞，直接修正卡片并经零剧透子代理盲测（`process:blind-test`）零回归验收；
-     - **OKF v0.2 Frontmatter 強制刷新（`SPEC.md` §5.1–§5.3, §7）**：凡在复盘中被修改或实战触发的 `concepts/*.md` 与 `playbooks/*.md`，必须同步刷新 `generated.at` 与 `usage_window.to` 为最新 ISO-8601 UTC 时间戳，累加 `sources[].usage_count` 实战调用活度，并在 `verified` 列表中记录 `process:blind-test` 与 `human:i0ivi0i` 双重验真时间戳，同时追加 `wiki/log.md`（严禁写入具体队名或历史场次编号，恪守 `AGENTS.md` H2）。
-2. **图谱同步（Graphify Graph Sync，唯一操作宿主，AST + 文档语义双通道）**：
-   核心规约、Skill、wiki 或配置修改收尾时，按宿主已安装的官方 `graphify/SKILL.md` 及 `references/update.md` 增量同步代码与文档语义，不以 `--code-only` 代替文档更新，不手编图谱。核对官方诊断与实际生成物后才报告同步完成；认证或提取失败保留旧图并报告原因，不原样循环重试，不删除现有 HTML 与报告。
-3. **注入官方诚实证据链标准（Honesty Rules）**：
-   所有复盘报告与经验总结中引述的学术论文原句、定理或战法，**强制要求带入真实确凿的 `source_location` 与 `[^source_id]` 物理页码锚点**（包含具体 OKF 概念/战法文件名与行号/页码，如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`source_location: "skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85"` 或 `source_location: "skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60"`），坚决杜绝“幻觉论文”、“口头断言”或凭空编造引用。
+经验单向沉淀至唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 建平行错题本：
+1. **OKF v0.2 流转与元数据刷新**：
+   - **`deprecated` / 21 天日落**：步骤 4.6 淘汰或 `now >= stale_after`（ISO-8601 UTC）条目，移出 `wiki/index.md` 活跃表并记 `wiki/log.md`；
+   - **`stable` 快慢双轨与 Frontmatter 刷新**：`Gap-1/2` 满 5 场且 $\ge 70\%$ 并入 `wiki/playbooks/01..11.md`；`Gap-3` 修复卡片与 `not:` 并经零剧透盲测（`process:blind-test`）零回归验收；触发或修改的卡片必须刷新 `generated.at`、`usage_window.to`、累加 `sources[].usage_count`、追加 `verified`（`process:blind-test` + `human:i0ivi0i`）并记录 `wiki/log.md`（禁写具体队名或场次编号，守 H2）。
+2. **图谱增量同步（Graphify）**：核心规约、Skill 或 `wiki/` 修改后按宿主 `graphify/SKILL.md` 与 `references/update.md` 增量同步 AST + 文档语义；认证/提取失败保留旧图报原因，不原样循环重试，不删现有 HTML 与报告。
+3. **诚实证据链（Honesty Rules）**：引述论文原句或战法必须附真实 `source_location` 与 `[^source_id]`（如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85`、`skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60`），杜绝幻觉引用。
 
+## 心跳与主动巡检补漏（Heartbeat & Patrol，唯一 SSOT）
 
-
-## 心跳与主动巡检补漏（Heartbeat & Patrol）
-
-> 本节是系统唯一法定巡检清单（SSOT），直接定义心跳与巡检的完整规则；不依赖任何外部文件。巡检时读取实时北京时间与每日卷宗，按实际场次、处理状态、待办和投递回执检查，不以标题存在判完成。补漏抓取独家调度官方 Scrapling Spider/原生流水线礼貌排队直取（单域名单并发），严禁调用外部独立浏览器（如 browseros-neo），严禁编写任何临时脚本。先查同一批次是否有仍在运行的 Cron/子任务，有则不重复启动。永久缺失赛前资料记「已完成但部分指标不可评分」，不伪称完整方法验证，不无限重跑。
-
-> 本节的心跳是巡检/Cron 节拍，不是阶段 2 分析 Worker 的活跃心跳。阶段 2 Worker 的有界等待、状态回执、超时、重试与恢复唯一按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 执行；本节不重复定义。
+> 巡检读取实时北京时间与每日卷宗，按实际场次与投递回执检查。补漏抓取独家调度 `match-scraper` 礼貌排队（单域名单并发），禁调重型独立浏览器或临时脚本。先查同批是否有 Cron/子任务在跑，禁止轮询或重复启动；永久缺失资料记「已完成但部分指标不可评分」，不伪造旧证据。阶段 2 Worker 超时与恢复归 `skills/deep-analysis/references/04-Worker可靠性协议.md`。
 
 ### 1. 心跳 vs Cron 使用边界
 
-- **使用心跳时**：多个检查可批量处理（赛前补漏 + 临盘复核 + 赛后补漏在一次轮询中）；需要来自最近消息的对话上下文；时间可略微漂移（每 ~30 分钟一次）。
-- **使用 Cron 时**：精确时间很重要（11:10 赛程同步、17:00/21:00 赛前分析合一、10:30 赛后复盘）；任务需从主会话历史中隔离；想使用不同模型或思考级别。
-- **保持安静 (HEARTBEAT_OK) 条件**：深夜（23:00-08:00）除非紧急；自上次检查以来无新内容；刚检查过（<30分钟）；已完成且无待办、无投递错误。
-- **主动工作边界**：阅读和组织当日卷宗；回顾和更新 `references/04-累计战绩与复盘总表.md` 与 `skills/deep-analysis/wiki/`；更新文档与对账。
-- **Worker 阻断边界**：发现 `【Worker阻断诊断】` 只核对过程事实与待办状态；不把阻断行当契约卡，不重建预测，不计入赛前成绩分母。能安全恢复时只续该场，不能恢复时保留原因并结束本轮。
+- **心跳（~30 分钟）**：批量巡检（赛前补漏 + 临盘复核 + 赛后补漏），需对话上下文时用。
+- **Cron（精确时间）**：11:10 赛程同步、17:00/21:00 赛前分析、10:30 赛后复盘；需上下文隔离时用。
+- **保持安静（HEARTBEAT_OK）**：深夜 23:00–08:00（除非紧急）、无新内容、刚检查（<30 分钟）、已完成且无待办/投递错误。
+- **Worker 阻断边界**：发现 `【Worker阻断诊断】` 只核对过程事实与待办，不当契约卡、不重建预测、不入分母；安全时仅续该场。
 
-### 2. 自动巡检补漏清单（不限制用户主动重新分析）
+### 2. 自动巡检补漏清单（不限制用户主动重推）
 
 #### ① 赛前分析补漏清单
+- **触发**：**$\ge 17:00$（早盘仅补 $\le 22:00$）或 $\ge 21:00$（晚盘全量）** 且未过竞彩销售截止（周一至五 22:00、周六日 23:00）。
+- **状态机**：有 `## 跳过分析` → 跳过；有 `## 推荐` → 核对本批尚未开球缺项续补或补投递（禁开球后补赛前预测）；仅有 `## 赛程抓取` → 非零场续阶段 1/2（零场需核实零场凭证后跳过）；已有全部 `cards/{matchId}.yaml`（或 `## 深度分析`）但无 `## 推荐` → 续阶段 3；什么都没有 → 全流程。
 
-- **触发条件**：当前时间 **$\ge 17:00$（早盘仅补 $\le 22:00$ 场次）或 $\ge 21:00$（晚盘全量补漏）** 且 **未过当日竞彩销售截止**（周一至五 22:00、周六日 23:00）。赛前分析只有一条 Cron（17:00 与 21:00 各响一次）；补漏按开球窗口切场次。
-- **状态机流转**：
-  - 有 `## 跳过分析` → 跳过；
-  - 有 `## 推荐` 或 `## 推荐（时间）` → 先按本地日期、早晚窗口和本批范围定位记录，取最新有效版本。核对本批全部 matchId 是否已处理及发布状态；只续未完成且尚未开球的场次。已存待发布内容只补投递，不重算；开球后禁止补成赛前预测。只有全部处理且无待办才跳过；
-  - 有以 `## 赛程抓取` 开头的 section 且无 `## 深度分析` → 先核该 section 场次是否为零：非零则从深度分析步骤续做；零场则核该零场是否成功采集凭证，失败空返回按赛程失败待办恢复，成功核实的当日全量零场方可跳过；
-  - 有 `## 深度分析` 但无 `## 推荐` → 从推荐步骤续做；
-  - 什么都没有 → 执行赛前全流程；
-  - 晚盘巡检同时核尚未开球的早盘待办，只续真实缺项；已开始场次严禁补成赛前预测。
-
-#### ② 临盘决战动态复核补漏清单（开球前 30~45 分钟）
-
-- **触发条件**：针对当日推荐中且尚未开赛的场次，当前时间处于 **开球前 30~45 分钟** 区间；
-- **双轨刷新与视网膜看数**：
-  - 检查是否有正式首发出炉或终盘剧烈异动的推演场次；
-  - 启动临盘复核流水线：独家调度官方 Scrapling Spider/原生流水线礼貌排队直取（单域名单并发）最新微观首发与终盘流水；
-  - **严禁只写单一 .md**：必须首先原子覆盖更新底层无损物理存证 `data/{销售日}/{matchId}.db`（最终七表；20 个分析端点回执与哈希留在抓取层 JSONL），再同步重新渲染可选人类可视化简报 `data/{销售日}/{matchId}.md`；
-  - **看数必经 EvoOntology**：大模型严禁直接使用 `read_file` 裸视海量原始长文本，必须且只能依托 EvoOntology 官方 MCP 工具按 `coverage_status` 完成语义接地，并按 mapping 路径全量提取微观活水数据；
-  - 输入原「认知契约卡」与新批次，由大模型通盘复核，驱动状态机输出【维持原判】、【微调修正】或【物理熔断】；
-  - 若出现网络抓取失败、字段缺失或时点冲突，置顶报警并记录待办，绝不伪造复核记录。
-- **执行分工**：刷新数据走 `skills/match-scraper`；复核推演走 `skills/deep-analysis` 的“方法校准与临盘复核（进入十步前）”；本技能只负责巡检触发、状态机与记录，不另写抓取脚本。
+#### ② 临盘决战动态复核补漏清单（开球前 30–45 分钟）
+- **触发**：当日推荐中尚未开赛且距开球 **30–45 分钟**。
+- **双轨刷新**：
+  - 核查正式首发与终盘剧烈异动，经 `match-scraper` 礼貌排队重抓并**原子更新唯一物理存证 `data/{销售日}/{matchId}.db`（七表、0 视图；停旧 Task 后新签复核 `task_id`，禁重写人类简报 `.md`）**；
+  - 经 EvoOntology 语义通道重跑 6 个标准 SQL 并结合原契约卡复核，输出【维持原判】、【微调修正】或【物理熔断】；抓取或校验失败置顶报警并记待办，绝不伪造记录。
 
 #### ③ 赛后复盘补漏清单
+- **触发**：**$\ge 10:30$**，检查昨日与前 3 天推荐/复盘及更早未结待办。
+- **补漏**：无复盘启动 `post-review`；状态不明核实一次待办与投递回执；失败仅可补部分重试一次，不循环轮询；部分不可评分保留缺失说明；投递不明补标或重发报告，不重复加账；补完销账原日待办。
 
-- **触发条件**：**当前时间 $\ge 10:30$**，检查昨日与前 3 天的推荐及复盘，并沿既有待办引用追踪更早延期场次；
-- **补漏执行**：
-  - 无复盘记录：按 post-review 启动；无推荐则记录无推荐，不增加统计；
-  - 有复盘标题但状态不明：核实场次表、未结赛果、入账标识和投递记录一次，不直接视为完成；
-  - 仍有待办/执行失败：只恢复可补部分；源站超时按技能重试一次，仍失败记原因和下次检查时点，不在同轮循环；
-  - 已完成但部分指标不可评分：保留缺失说明，不反复抓数据伪造旧赛前证据；有新可核证据才重新评估；
-  - 报告完成但投递失败/不明：查调度器投递记录，有成功回执则补标，没有则恢复报告投递，不重跑统计；
-  - 补完同步销掉原日待办，累计按旧贡献替换新贡献；延期不因超过三天变为取消。
+## EvoOntology 环境绑定、Task 级真实路径快照与探针（唯一 Owner）
 
-## EvoOntology 环境绑定、Task 级真实路径快照与探针（唯一 owner）
+> 本节是 EvoOntology 环境绑定的唯一 Owner；`match-scraper` 只交 `.db`，`deep-analysis` 只消费已签发 `task_id`。
 
-> 本节是 EvoOntology 环境绑定的唯一 owner；主会话按本节串行调度并签发 M1 凭证。`match-scraper` 只交付 `.db`，`deep-analysis` 只消费已签发 Task，不更改共享环境。
+### 1. 官方真实路径直连（禁可变硬链接别名）
+- 严格遵循 `ruc-datalab/EvoOntology` `workflow.py`（`start_task` 锁定 `task["data_source"]` + `execute_query` 以 `?mode=ro` 打开）：直接绑定物理路径 `D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db`。
+- **严禁 `data/.evo/current.db` 等可变硬链接/软链接**：同 inode 写入会污染历史原件并绕过 `source_key` 防串门校验。
 
-### 1. 官方原生真实路径直连（彻底废除可变硬链接别名）
-- 严格遵循 `ruc-datalab/EvoOntology` 官方 `evoontology/workflow.py`（`start_task` 快照锁定 `task["data_source"]` + `execute_query` 按 `task["data_source"]` 以 `?mode=ro` 纯只读 URI 打开）与 `workload-experience.md` 原生设计：**数据源直接绑定每场比赛真实的物理存证路径 `D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db`**。
-- **严禁创建或使用 `data/.evo/current.db` 等可变硬链接/软链接别名**：共享可变硬链接不仅会因同 inode 写入污染历史 `.db` 原件，还会绕过官方 `source_key(question["data_source"]) == source_key(project["data_source"])` 防串门校验，导致多场次切换或并发时“场次看串门”。
-- 只读查询由 `execute_ontology_query(task_id, query, event_id)` 直接打开该 `task_id` 内部快照锁定的真实 `data/{销售日}/{matchId}.db`（SQLite `?mode=ro` 只读模式），绝不修改底层数据库。
+### 2. 赛前 M1 锁租约、批量单次验身与并发边界
+- **单写者租约（`owner + TTL`）与过期清理**：M1 修改 `.evoontology` 全局工作区前必须先获取可核实的主会话写者租约（记录 `owner` 与租约 `TTL`）；发现残留租约且已超过 `TTL` 确认过期、且原 owner 不再活跃时，方可执行清理并接管租约；活跃未过期租约或归属不明一律报 `host_failure` 停线，严禁强抢他人活跃任务。
+- **批前单次 `validate_semantics` + 串行 M1 预建**：每个批次/销售日只需在首场前执行 **1 次** `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`（断言官方实返 `passed: true` 且 `errors: []`，无需按 N 场重复 N 次调用）；随后主会话持租约逐场串行完成 `configure → prepare → start → ev_m1_probe`，全部签发后再派发阶段 2；不同 `task_id` 可并行只读，严禁任何轮询（polling）；按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 
-### 2. 赛前触发（阶段 1→2）与多场次批量无串门并发调度
-- 本场 `.db` 过 `GATE_FINAL` 后，阶段 1 验收后由 `post-review`（M1 唯一 owner）按本节执行官方 MCP 直连绑定、预建该场专属 `task_id` 并跑首条只读身份探针；探针未通过，阶段 2 不得开始。
-- **批量绑定与并行边界**：主会话获取可核实的宿主单写者所有权后，逐场串行完成 `configure → prepare → start → M1`，全部验身后才派单；不能仅凭 `running_tasks` 为空推断独占。无法确认独占时在绑定变更或派单前报 `host_failure`。官方 Task 固定的是数据库路径和本体版本，不是数据库内容快照；按工单锁定 `db_sha256`，直到本场完成验签封存前禁止覆盖本场库。不同 `task_id` 可并行只读；同一 Task 的语义/查询事件串行记录。重新抓取前先结束旧 Task，再签发新 Task。
+### 3. M1 原生绑定与探针步骤（零终端、零轮询）
+1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件。
+2. **先复用已签发凭证**：若本场有效 `task_id`、`ev_m1_probe` 回执与契约卡凭证齐全且 `db_sha256` 未变，直接复用（按 `04-Worker可靠性协议.md` 核对），**禁止调用总表轮询或按场重复建入口**。
+3. **验证激活本体（整批 1 次）**：`validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` → 确认 `passed: true`、`errors: []` 与 `version`。
+4. **独占绑定与同步 Workload（每场串行）**：
+   - `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
+   - `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表全量赛前数据与变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
+5. **启动 `task_id` 与首条身份探针（`ev_m1_probe`）**：
+   - `start_ontology_task(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得 `task_id`；
+   - `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息';")`（只查 1 行身份，防截断）；
+   - 确认 `status == "ok"` 且 `result.truncated == false`（或同 `event_id` 合法 `already_recorded` 且 `result_truncated == false`），返回恰好 1 行且 `比赛ID/主队/客队/开球时间/销售日` 与工单及 `db_sha256` 吻合方可签发；不符即失败闭合本 Task 并停线。
+6. **签发 M1 凭证**：将 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id)` 及探针结果随工单交付阶段 2；派单前与封存前复核哈希。
 
-### 3. 官方 MCP 原生绑定与预建验身步骤（零终端命令）
-1. 确认目标 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`，七表与 0 视图无异常。
-2. **先复用再补查**：M1 重建前按 `deep-analysis/references/04-Worker可靠性协议.md` 的入口核对已有工作。官方 Task、探针和宿主状态回执齐全时直接复用；仅有状态缺口才调用 `ontology_workflow_status`，不按场重复展开、不作心跳轮询。官方没有摘要参数；宿主支持原生输出投影才投影。只由原 owner 决定续做或中断，不因换场中断其他 Task，归属不明先停线。
-3. **验证当前激活本体（每批次一次）**：运行 `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`；以官方实返 `passed: true`、`errors: []` 和版本号为准；结构有效不等于本场数据查询完整。
-4. **独占绑定本场真实 `.db` 路径并同步 Workload**：由主会话确认物理路径、计算 `db_sha256`，冻结本场文件（禁止覆盖，不新增影子库）；获取宿主单写者所有权后，按下列顺序逐场串行执行：
-   - 调用 `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
-   - 紧接着调用 `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表全量赛前数据与变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，由官方 `v1.1.0` 哈希引擎生成绑定本场真实 `.db` 路径的专属 `question_id`（`questions[0].id`），彻底避免多场预建时 `Question belongs to a different data source` 冲突。
-5. **启动本场专属 `task_id` 并执行首条 SQL 身份断言探针（`ev_m1_probe`，与子代理命名空间物理隔离）**：
-   - 调用 `start_ontology_task(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得本场专属 `task_id`（此时 `tasks/{task_id}.json` 已永久焊死本场真实 `.db` 路径）；
-   - 调用 `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息';")`；`ev_m1_probe` 只查比赛身份，不把阵容/伤停混入探针造成百行截断。
-   - 仅当返回 `status == "ok"` 且 `result.truncated == false`，或同一 `event_id` 重交后返回 `status == "already_recorded"`、嵌套事件的工具与查询相同、`error == false`、`result_truncated == false` 且原始 `result.truncated == false`，且结果恰好一行，逐字核对 `比赛ID` / `主队` / `客队` / `开球时间` / `销售日` 与工单，并复核文件哈希未变，才可签发。任一不符则失败闭合本 Task 并停线；官方只读查询不能证明文件未被替换。
-6. **签发 M1 凭证**：从官方 `start_ontology_task` 返回值确认该 Task 的 `data_source` 与 `ontology_version`；工单携带 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id)` 和探针结果。`task_id` 即旧称 `evo_task_id`，`db_path` 相对项目根解析并规范化后与官方 `data_source` 指向同一文件。Worker 只消费此凭证；派单前及封存前复核哈希与 Task 身份，变化即阻断，不拿同路径新库冒充旧证据。
+### 4. 七表/字段变更与运行态提交边界
+- **重抓/改表**：七表结构不变时临盘重抓须先闭合旧 Task 再签新 `task_id`；`ALTER/DROP/RENAME` 时须同步更新 `mappings.json` / `evidence.json` 后跑 `validate_semantics` 与真实探针。
+- **Git 边界**：可提交 `active.json`、`versions/*`（`evidence.source` 用逻辑名）；**严禁提交** `project.json`、`state.json`、`workload/questions.json`、`tasks/`、`trajectories/`、`reports/`、`visualizations/`、`evolution/`。
 
-### 4. 七表或字段变更
-- 七表名与列名不变：临盘复核须在旧 Task 终止后重抓，按第 3 节新建复核 `task_id` 与哈希，不得覆盖活跃 Task 的源文件。
-- 若 `ALTER`/`DROP`/`RENAME` 七表或列名：同步更新 Mapping 与 Evidence，再跑 `validate_semantics` 和真实探针；`validate_semantics` 只校验本体结构，不校验底层列是否存在。
+## 官方 EvoOntology 自进化闭环与防噪音立宪
 
-### 5. 运行态提交边界
-- 可提交：`active.json`、`versions/*`；`evidence.source` 用逻辑库名，不写绝对路径。
-- 不提交：`project.json`、`state.json`、`workload/questions.json`、`tasks/`、`trajectories/`、`reports/`、`visualizations/`、`evolution/`。
-- 不把本机绝对路径、任务轨迹或运行态回执写进可提交的本体版本。
+### 1. 官方任务轨迹核对（只读）
+复盘按 `skills/deep-analysis/references/03-裁决与交接.md` 核验契约卡内的 Task 身份、`data_ref` 覆盖凭证与完成回执；历史完成回执丢失时用卡内 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task` 取回，严禁裸读轨迹 JSON、禁止补造工具结果或拿汇总计数字段充当单场证据；缺原参数或覆盖凭证标 `[赛前证据不足]`。
 
-## 官方 EvoOntology 活体自进化闭环与防噪音立宪
+### 1.1 工作区挂起任务治理（Stale Task Integrity per `workspace-integrity.md`）
+仅当 M1 租约碰撞或需清理遗留挂起任务时，才通过官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把他人活跃任务当遗留任务。核对归属、租约 `TTL` 与卷宗后，确认为本批无法恢复的旧任务，由原 owner 调用 `finish_ontology_task(status="interrupted")` 闭合；归属不明先阻断环境切换或演进。
 
-复盘不是记流水账，而是驱动知识图谱与语义本体自愈自进化的源头活水。必须严格遵循 `ruc-datalab/EvoOntology` 官方四步闭环与防刻舟求剑纪律：
+### 2. 进化门禁唤醒与全自动自进化闭环（`evolve-ontology`）
+复盘末尾必须调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：
+- 未同时达双阈值（`new_trajectories < 30` 或 `days_since_checkpoint < 7`）：记录当前累积进度（如 `新轨迹: X/30 场，距上次 Checkpoint: Y/7 天`）；
+- 同时达标（`evolution_due: true` 且 `new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）：无需等待人工指令，立即加载 `evolve-ontology` 全自动执行 `EvolutionSession` 闭环：
+  1. **恢复或启动轮次**：`evolution_run_status`（有则 `resume_evolution_run`，无则 `start_evolution_run(parent_version=<active_version>, profile="full", max_rounds=4)`）+ `confirm_trajectory_sources`；
+  2. **70/30 冻结切分**：前 70% Evolution Pool 诊断取数截断/极性/盲区并设计 `vN-c1`；后 30% Validation Reserve 严格保留（设计期禁窥）；
+  3. **候选构建与校验**：`begin_evolution_round(candidate_version="vN-c1", hypothesis=...)` → `save_version` → `validate_semantics(version="vN-c1")`（必须 `passed: true`、`errors: []`，保持 `active.json` 不变）；
+  4. **独立保留池实测与采纳**：`record_evolution_evaluation` 记录 `gate_input`，严格执行 **$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**——通过自动 `accept_evolution(new_version="ontology_vN+1")` → `annotate_ontology_version` → `visualize_ontology(open_browser=false)`；未通过则继续同 `run_N` 迭代或保留原版并汇报。
 
-### 1. 官方任务轨迹核对（只读，`evolve-ontology` 轨迹验真）
-复盘按 `skills/deep-analysis/references/03-裁决与交接.md` 核验赛前已封存的 Task 身份、完成请求与覆盖凭证；官方完成回执可用卡内原参数幂等重放取得。`ontology_workflow_status` 的完成总数不能证明某一场，缺少历史原参数或覆盖凭证须如实标注 `[赛前证据不足]`。不裸读轨迹 JSON、不另写自定义轨迹，也不补造工具结果。
-
-### 1.1 工作区挂起任务治理（Stale Task Integrity per workspace-integrity.md）
-通过官方 `ontology_workflow_status` 查到 `running` 时，不删除底层任务文件，也不把别人的活跃任务当遗留任务。先核对归属、卷宗与恢复状态；确认为本批无法恢复的旧任务，才由 owner 调用 `finish_ontology_task(status="interrupted")` 闭合。归属不明先阻断环境切换或演进。
-
-### 2. 进化门禁唤醒检测与全自动自进化闭环（Autonomous Evolution Loop per `evolve-ontology`）
-复盘流程末尾必须调用 `mcp__evoontology__evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：
-- 若未同时满足双阈值（`new_trajectories < 30` 或 `days_since_checkpoint < 7`，遵循 `evolve-ontology` Preflight Gate 双阈值铁律防止欠采样空跑）：在复盘报告末尾记录当前累积进度（例如：`新轨迹: 7/30 场，距上次 Checkpoint: 2.1/7 天，未达进化门禁`）；
-- 若同时满足双阈值（`evolution_due: true` 且 `new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）：**无需停机等待人工指令，直接在复盘尾步加载 `evolve-ontology` 技能并全自动执行官方 `EvolutionSession` 状态机闭环**：
-  1. **恢复或启动进化轮次**：先调用 `evolution_run_status` 检查是否存在未完结 `run_N`（有则 `resume_evolution_run`，无则调用 `start_evolution_run(parent_version=<active_version>, profile="full", max_rounds=4)`）并调用 `confirm_trajectory_sources` 确认 `.evoontology/trajectories/` 轨迹源；
-  2. **70/30 冻结切分与轨迹诊断**：按时间序将新增轨迹切分为 **Evolution Pool（前 70%，用于诊断取数截断、字段极性或概念接地盲区并设计候选 `vN-c1`）** 与 **Validation Reserve（后 30%，保留用于成对实测，严禁设计阶段窥探）**；
-  3. **候选构建与结构校验**：调用 `begin_evolution_round(candidate_version="vN-c1", hypothesis=...)` -> `save_version(version="vN-c1", records=...)` -> `validate_semantics(version="vN-c1")`（必须满足 `valid: true, error_count: 0, warning_count: 0`，保持 `active.json` 不变）；
-  4. **独立保留池实测与门禁裁决**：在保留池上对比 `vN-c1` 与父版本并调用 `record_evolution_evaluation` 记录 `gate_input`；严格执行官方采纳硬门禁 **$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**——通过则自动调用 `accept_evolution(new_version="ontology_vN+1")`（原子发布新版本、自动切换 `.evoontology/active.json` 为 `ontology_vN+1`、推进 `state.json` Checkpoint）-> `annotate_ontology_version` -> `visualize_ontology(open_browser=false)`；未通过则调用 `record_evolution_round` 在同一 `run_N` 内迭代下一候选或保留原版本，并在复盘战报中直接汇报本次全自动进化结果。
-
-### 3. 防刻舟求剑与防死尺子四大禁令（Anti-Noise & Anti-Dead-Ruler Iron Laws）
-1. **严守 Eye & Camera Invariant（感知进化归 EvoOntology，博弈认知进化归 `deep-analysis/wiki/` 与 Graphify 图谱）**：`.evoontology` 只是只读视网膜，其 Candidate 进化仅针对数据感知层（`Terms / Mappings / Relations / Block Constraints`、Tool 层与 Schema 层，解决看错列与漏看变盘/阵容表），**绝对禁止将比赛胜负预测或盘口战法写入 `.evoontology` JSON**；跨联赛、跨机构的做市博弈因果机制（如平博低水测谎、本土哨兵连降真防、首发前后两段式假摔震仓 `Δ_surge / Δ_revert`）统一通过本册步骤 8.5 单点沉淀至 `skills/deep-analysis/wiki/`（OKF v0.2）并同步 `graphify-out/graph.json`，且**绝对禁止将 $2.10 \to 4.00$ 或单一场次的孤立数字硬编码为死尺子！**
-2. **偶发不可抗力严禁入本体**：凡因红牌罚下、意外乌龙折射、单方罢赛等突发偶发因素导致的赛果偏差，一律归为不可抗力随机方差，**绝对禁止将此类个案作为规则演化进入本体！**
-3. **独立双盲验证池隔离（Validation Reserve）**：所有提出的 Candidate 补丁，必须在独立的 Validation Reserve（30% 保留池）上与 Parent 进行双盲对照测试，严禁拿训练集本身自圆其说；
-4. **零负面回归合并门禁（Zero Regression Gate）**：Candidate 在独立验证集上必须同时满足：① 数据概念解析与表列接地覆盖率（`Terms & Mappings`）提升；② **历史已通过的合格任务轨迹负面回归率严格为 0%（决不能治好一个新病打翻三个旧病）**！不达标者强制判定为 Reject，宁缺毋滥，保持本体 100% 纯净度！
-5. **严禁在规约或门禁中设立“强制包含去水最高概率项”的死尺子**：名义数学概率是市场表面出清价，绝不等于做市商诱买收割的最终落点。系统保留识别庄家“大热必死”、博取高赔冷门与对冲双平的完全主权；反向搏冷只需出具盘赔物理弃守证据，绝不设立任何限制推演选项的僵化概率死尺子。
-
-
+### 3. 防刻舟求剑与防死尺子五大禁令
+1. **严守 Eye & Camera Invariant**：`.evoontology` 仅进化数据感知层（`Terms / Mappings / Relations / Constraints`），**绝对禁止将胜负预测或盘口战法写入 `.evoontology` JSON**；博弈规律统一入 `skills/deep-analysis/wiki/`（OKF v0.2）与 Graphify，禁硬编码孤立数字死尺子。
+2. **偶发不可抗力禁入本体**：红牌、乌龙、折射、罢赛属随机方差，严禁入本体或战法规则。
+3. **独立 30% Validation Reserve 隔离**：严禁拿训练集自圆其说。
+4. **零负面回归门禁**：Candidate 必须提升感知覆盖率且 **历史合格轨迹负面回归严格为 0%**，不达标即 Reject。
+5. **禁设强制选最高去水概率的死尺子**：名义概率非庄家收割落点，保留识别大热必死与博取高赔冷门的主权，只需出具盘赔物理弃守证据。
 
 RETURN_TO: 执行步骤 8.5

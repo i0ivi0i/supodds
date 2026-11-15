@@ -3,146 +3,311 @@ name: deep-analysis
 description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，输出 announce 交接。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写卷宗、不排版交付表。"
 metadata: { "emoji": "📊" }
 ---
-# 深度分析（deep-analysis）
+# 深度分析（deep-analysis · Stage 2 Worker 单次直读总手册）
+
+> **单文件闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**；`references/01..03` 仅为异常补证附录，`references/04` 仅限主会话调度器使用，**Worker 严禁空转前置读取 gate，严禁自行写入卷宗/YAML卡或提前调用 `finish_ontology_task`，单场工具调用预算 $\le 20$ 次**。
 
 ## 运行指挥台
 
-| 状态 | 下一步 | 过门条件 | 失败动作 |
-|---|---|---|---|
-| 接单 | 核对工单、身份与证据时点 | 工单完整、身份一致、证据时点明确 | 身份不符、工单残缺或证据无法核实 → 返回缺口 |
-| 看数 | 复用 M1 已验身 Task，按 `01 §1.2–1.4` 完成概念接地、名册核销与七表动态查询 | 概念全接地、七表及子类型有完整回执、时序成立 | 看不见、漏解概念、漏查变盘/阵容表、核销不完整或时序断裂 → 停线 |
-| 推演 | 按固定 10 步走完，三端都写证据 | 10 步齐全，三端为何出/为何不出写清，Graphify 三触点已查 | 证据不足、未查图谱或时序矛盾 → 回看数补证；仍不足 → 停线 |
-| 落槌 | 过落槌五问，定首选/次选 | 三端裁决成立，首选≠次选，点概率合法 | 五问答不清或证据打架 → 停线，不交付 |
-| 交接与热封存 | 定稿两张卡和最终裁决，由主会话按 `04` 先写待终结状态、再完成官方任务与热封存 | 字段齐全，裁决一致，官方终态与封存均已核验 | 字段缺失、裁决不一致或未封存 → 停线 |
+| 状态 | 动作与过门条件 | 失败动作 |
+|---|---|---|
+| **1. 接单** | 核对 `work_order`、主客队名、`kickoffTime`、证据时点与 M1 绑定 `evo_task_id` | 身份不符/缺 `evo_task_id` → 停线退回主会话 |
+| **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
+| **3. 推演** | 扫 `wiki/index.md#三`（按需点开 **2~3 张** `status:stable` 卡并核 `not:`）→ 走完 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
+| **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
+| **5. 交接** | 回传一次定稿 `announce`（`comprehensive_assessment` + `memory_summary` v3）+ `worker_receipt(ready_to_seal)` + 完整 `final_answer` | 由主会话按 `03/04` 验签、完结 Task 并热封存至 `cards/{matchId}.yaml` |
 
-**唯一停线总则**：任何硬门失败 → 停线；Graphify/论文不可用只降级并记录；不得用常识补赔率。停线只回到上一工位或主会话，不跨阶段硬推。
+**严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、不得向用户刷屏播报“SQL 打卡口号”。
 
-**阅读顺序**：按当前工位加载必读资料；同一上下文已完整加载且未变化的内容直接复用，恢复只补当前阶段缺失部分，不反复整篇重读。加载记录不能替代已丢失的正文。
+---
 
-**阶段 2 Worker 可靠性**：多场子代理与主会话直推均先读 `references/04-Worker可靠性协议.md`；该册是状态、进度、超时、整场重试与恢复的唯一操作真家。本技能仍只负责看数、推演和 `announce`，不拥有卷宗写入。
+## 工位 1：接单四问与时点边界
 
-```text
-接单: 核对 work_order + 开球时间 + 主客队 + 证据时点
-看数(遵循 ruc-datalab/EvoOntology 官方 Active Access 协议，后台静默执行，严禁在聊天框刷屏播报“X条零截断 SQL 已完成”口号，严禁提前 finish_ontology_task):
-  Step A: 只消费 M1 已验身 Task -> browse_semantics + resolve_ontology_task(每批<=5，按需接地七表映射与约束)
-  Step B: 静默调用 execute_ontology_query 按 01 的有界切片/覆盖清单查齐七表与九维证据；只有原生成功且不截断才计入
-  Step C: 按 01 的实到报价口径批量去水 + mcp__graphify__query_graph
-推演: 读 wiki/index.md §三 路由表 -> 按需最多点开 2~3 篇真实命中的 wiki/ 卡片 -> 走完10步三维落槌
-交接: Worker 只回传一次完整定稿；卡形状与验签按 03，恢复、官方终态与逐场封存顺序按 04
+1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/status/db_path/db_sha256/ontology_version/evo_task_id/method_notes/prior_contract_card`）逐字一致。
+2. **七表可见**：`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘` 在绑定 Task 内可读。
+3. **默认重推与防未来函数**：未指定历史盲测时默认新抓重推（未开赛看赛前、已开赛看可核实局势、完场标「已知答案复演」）；盲测还原时赔率/伤停/基本面须严格限定于目标时点。途中开球按原证据完成并标「开球后发布」（不计赛前成绩）。
+
+---
+
+## 工位 2：看数（Active Access 静默视网膜）
+
+### 2.1 语义接地与做市商核销（必须严格先于查表）
+
+1. 复用 M1 `evo_task_id` 串行调用：**1 次 `browse_semantics`** ➔ **2 批 `resolve_ontology_task`（每批 `<= 5` 个 term，严禁超 5，直到全量核销且 `skipped ≡ []`）**：推荐直接用 `Batch 1: ["比赛","机构","欧指","亚盘","大小球"]` 与 `Batch 2: ["变盘","伤停","阵容","Time Window Dynamics","Commercial Divergence"]`，2 批即可一次集齐全部 `10` 表映射与 `20` 条 `block` 约束。
+2. 审视返回的 `mappings` 与全量 `severity: "block"` 约束（记入 `data_ref.constraints_checked`，`constraints_source: "resolve"`）。
+3. **法定做市商名册（核销基准）**：
+   - **欧指 21 家 CID**（`80澳彩, 545皇冠, 281Bet365, 90易胜博, 177平博, 432香港马会, 115威廉希尔, 82立博, 81伟德, 104Interwetten, 255Bwin, 110SNAI, 2必发, 474利记, 649沙巴, 800马拉松, 482必威, 386优胜客, 826PaddyPower, 16(10Bet), 1129中国体彩`）；核心 4 家 = `177, 281, 545, 80`。**覆盖门槛**：`21/21 = FULL`；`18-20/21 且不缺核心4家 = PARTIAL`（信心最高「中」、禁作串关核心）；`<18 或缺核心4家任一 = BLOCKED` 停线。
+   - **亚盘/大小球 7 家 CID**（`1澳彩, 3皇冠, 8Bet365, 12易胜博, 42(188Bet), 47平博, 48香港马会`）。合法空槽凭阶段 1 凭证记 `valid_empty`，不编数、不投票；若缺凭证疑漏采，停本场退回 `match-scraper`。
+
+### 2.2 六条生产规范 SQL（直接执行，零截断零冗余）
+
+> 在固定 `evo_task_id` 下使用全新 `event_id` 顺序执行 **Query #1–#6**；仅接受 `status=="ok"`（或经核验原始事件无误的 `already_recorded`）且 **`truncated==false`** 的完整结果。详情与 `coverage_manifest` 口径见 `references/01-看数与物理基准.md`。
+
+**Query #1 — 球队基本情况（比赛信息 / 伤停 / 阵容）**
+```sql
+SELECT 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因
+FROM 球队基本情况
+ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 3 END, 队伍 ASC, 号码 ASC;
+```
+> *降级规则*：仅当 Query #1 返回 `truncated=true`（极罕见 $>100$ 行）时，才按 `WHERE 数据类型='比赛信息'`、`='伤停'`、`='阵容'` 拆 3 次读取。
+
+**Query #2 — 欧指全周期合一视图（`欧指` $\bowtie$ `欧指变盘 1x2d.js`，固定 $\le 21$ 行）**
+```sql
+WITH kick AS (
+  SELECT MAX(开球时间) AS kickoff_at,
+         strftime('%Y-%m-%d %H:%M', datetime(MAX(开球时间), '-6 hours')) AS t6h_cut
+  FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
+),
+base AS (
+  SELECT o.rowid AS rid, o.机构编号, o.机构, o.变盘时间, o.主胜赔率, o.平局赔率, o.客胜赔率, k.t6h_cut,
+         LAG(o.主胜赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_h,
+         LAG(o.平局赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_d,
+         LAG(o.客胜赔率) OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS prev_a,
+         ROW_NUMBER() OVER (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC) AS rn_raw_asc,
+         COUNT(*) OVER (PARTITION BY o.机构编号) AS raw_cnt
+  FROM 欧指变盘 o CROSS JOIN kick k
+  WHERE o.来源端点 = '1x2d.js' AND (k.kickoff_at IS NULL OR o.变盘时间 <= k.kickoff_at)
+),
+dedup AS (
+  SELECT * FROM base
+  WHERE rn_raw_asc = 1 OR rn_raw_asc = raw_cnt OR 主胜赔率 != prev_h OR 平局赔率 != prev_d OR 客胜赔率 != prev_a
+),
+ranked AS (
+  SELECT *, COUNT(*) OVER (PARTITION BY 机构编号) AS move_cnt,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_open,
+         MIN(主胜赔率) OVER (PARTITION BY 机构编号) AS min_h, MAX(主胜赔率) OVER (PARTITION BY 机构编号) AS max_h,
+         MIN(平局赔率) OVER (PARTITION BY 机构编号) AS min_d, MAX(平局赔率) OVER (PARTITION BY 机构编号) AS max_d,
+         MIN(客胜赔率) OVER (PARTITION BY 机构编号) AS min_a, MAX(客胜赔率) OVER (PARTITION BY 机构编号) AS max_a,
+         MAX(CASE WHEN t6h_cut IS NOT NULL AND 变盘时间 <= t6h_cut THEN rn_raw_asc END) OVER (PARTITION BY 机构编号) AS late6h_raw_rn
+  FROM dedup
+),
+mv AS (
+  SELECT 机构编号, MAX(move_cnt) AS 变盘次数,
+         MAX(CASE WHEN rn_open = 1 THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 初盘t0,
+         MIN(CASE WHEN 主胜赔率 = min_h THEN substr(变盘时间,6) || ' ' || 主胜赔率 END) AS 主最低,
+         MIN(CASE WHEN 主胜赔率 = max_h THEN substr(变盘时间,6) || ' ' || 主胜赔率 END) AS 主最高,
+         MIN(CASE WHEN 平局赔率 = min_d THEN substr(变盘时间,6) || ' ' || 平局赔率 END) AS 平最低,
+         MIN(CASE WHEN 平局赔率 = max_d THEN substr(变盘时间,6) || ' ' || 平局赔率 END) AS 平最高,
+         MIN(CASE WHEN 客胜赔率 = min_a THEN substr(变盘时间,6) || ' ' || 客胜赔率 END) AS 客最低,
+         MIN(CASE WHEN 客胜赔率 = max_a THEN substr(变盘时间,6) || ' ' || 客胜赔率 END) AS 客最高,
+         COALESCE(MAX(CASE WHEN rn_raw_asc = late6h_raw_rn THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END),
+                  MAX(CASE WHEN rn_open = 1 THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END)) AS 临盘6h参考,
+         MAX(CASE WHEN rn_open = move_cnt THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 终盘t_latest
+  FROM ranked GROUP BY 机构编号
+)
+SELECT e.比赛ID, e.机构编号, e.机构, e.初盘主胜, e.初盘平局, e.初盘客胜, e."初盘返还率(%)",
+       e.最新主胜, e.最新平局, e.最新客胜, e."最新返还率(%)",
+       COALESCE(m.变盘次数, 0) AS 变盘次数, m.初盘t0, m.主最低, m.主最高, m.平最低, m.平最高, m.客最低, m.客最高, m.临盘6h参考, m.终盘t_latest
+FROM 欧指 e LEFT JOIN mv m ON e.机构编号 = m.机构编号
+ORDER BY e.机构编号 ASC;
 ```
 
-**禁止**：跳读、无回执继续、旧快照补洞、人类简报当输入、夹带展示表、向用户刷屏喊内部 SQL 打卡口号、用 `exec_command` 裸读 `.evoontology/tasks/*.json` 或 `.evoontology/trajectories/*.json`。
+**Query #3 — 亚盘 7 CID 外骨架 + 静态切片 + 无锁同盘回弹（固定 `= 7` 行，无 `T-6h` 锁、无伪 `0`）**
+```sql
+WITH spine(机构编号, 机构) AS (VALUES (1,'澳彩'),(3,'皇冠'),(8,'Bet365'),(12,'易胜博'),(42,'188Bet'),(47,'平博'),(48,'香港马会')),
+kick AS (SELECT MAX(开球时间) AS kickoff_at FROM 球队基本情况 WHERE 数据类型 = '比赛信息'),
+st AS (
+  SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘主水 || '/' || 初盘客水 || '->' || 最新盘口 || '@' || 最新主水 || '/' || 最新客水, ' | ') AS 静态盘切片
+  FROM 亚盘 GROUP BY 机构编号
+),
+raw AS (
+  SELECT rowid AS rid, 机构编号, 变盘时间, 盘口, 主水, 客水,
+         CASE WHEN 盘口 LIKE '-%' THEN '客让' WHEN 盘口 = '0' THEN '平手' ELSE '主让' END AS 让球方向,
+         CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水,
+         CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS rn_desc,
+         COUNT(*) OVER (PARTITION BY 机构编号) AS cnt
+  FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+),
+latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 让球方向, 主水 AS 最新主水, 客水 AS 最新客水, 上盘水 AS 最新上盘水, 下盘水 AS 最新下盘水, cnt FROM raw WHERE rn_desc = 1),
+same_line_peak AS (
+  SELECT r.机构编号, r.变盘时间 AS 同盘高水时间, r.上盘水 AS 同盘最高上盘水, r.rn_asc AS peak_sl_rn,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.上盘水 DESC, r.变盘时间 ASC, r.rid ASC) AS rn_sl_max
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号 AND r.盘口 = l.最新盘口
+),
+trough_candidates AS (
+  SELECT r.机构编号, r.变盘时间 AS 谷点时间, r.盘口 AS 谷点盘口, r.上盘水 AS 谷点上盘水, r.主水 AS 谷点主水,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.上盘水 ASC, r.变盘时间 DESC, r.rid DESC) AS rn_min_same
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号
+  LEFT JOIN same_line_peak psl ON r.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
+  WHERE r.盘口 = l.最新盘口 AND r.rn_desc > 1 AND (psl.peak_sl_rn IS NULL OR psl.peak_sl_rn = l.cnt OR r.rn_asc >= psl.peak_sl_rn)
+),
+prior_line AS (
+  SELECT r.机构编号, r.变盘时间 AS 前盘口收盘时间, r.盘口 AS 前盘口, r.上盘水 AS 前盘口收盘上盘水,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.变盘时间 DESC, r.rid DESC) AS rn_prior
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号 WHERE r.盘口 != l.最新盘口
+)
+SELECT s.机构编号, s.机构, COALESCE(l.cnt, 0) AS 赛前变盘次数, st.静态盘切片,
+       o.变盘时间 AS 初盘时间, o.盘口 AS 初盘盘口, o.主水 AS 初盘主水, o.客水 AS 初盘客水,
+       psl.同盘高水时间, psl.同盘最高上盘水,
+       t.谷点时间, t.谷点上盘水, ROUND((julianday(k.kickoff_at) - julianday(t.谷点时间)) * 24, 1) AS 谷点距开球h,
+       CASE WHEN t.谷点时间 IS NOT NULL THEN 'same_line_trough_found' WHEN pl.前盘口 IS NOT NULL THEN 'cross_line_no_prior_trough' ELSE 'no_movement' END AS rebound_status,
+       pl.前盘口收盘时间, pl.前盘口, pl.前盘口收盘上盘水,
+       l.让球方向 AS 最新让球方向, l.最新时间, l.最新盘口, l.最新主水, l.最新客水, l.最新上盘水, l.最新下盘水,
+       ROUND((julianday(k.kickoff_at) - julianday(l.最新时间)) * 24, 1) AS 终盘距开球h,
+       CASE WHEN t.谷点上盘水 IS NOT NULL THEN ROUND(l.最新上盘水 - t.谷点上盘水, 2) ELSE NULL END AS delta_w_late
+FROM spine s CROSS JOIN kick k
+LEFT JOIN st ON s.机构编号 = st.机构编号
+LEFT JOIN raw o ON s.机构编号 = o.机构编号 AND o.rn_asc = 1
+LEFT JOIN latest l ON s.机构编号 = l.机构编号
+LEFT JOIN same_line_peak psl ON s.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
+LEFT JOIN trough_candidates t ON s.机构编号 = t.机构编号 AND t.rn_min_same = 1
+LEFT JOIN prior_line pl ON s.机构编号 = pl.机构编号 AND pl.rn_prior = 1
+ORDER BY s.机构编号 ASC;
+```
 
-工具错误与截断先按 `01` 修正本次调用；整场失败、失联、迟到回执与重试预算只按 `04` 处理，不让 Worker 自行重跑整批。
+**Query #4 — 大小球 7 CID 外骨架 + 静态切片 + 无锁同盘回弹（固定 `= 7` 行，无 `T-6h` 锁、无伪 `0`）**
+```sql
+WITH spine(机构编号, 机构) AS (VALUES (1,'澳彩'),(3,'皇冠'),(8,'Bet365'),(12,'易胜博'),(42,'188Bet'),(47,'平博'),(48,'香港马会')),
+kick AS (SELECT MAX(开球时间) AS kickoff_at FROM 球队基本情况 WHERE 数据类型 = '比赛信息'),
+st AS (
+  SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘大球 || '/' || 初盘小球 || '->' || 最新盘口 || '@' || 最新大球 || '/' || 最新小球, ' | ') AS 静态盘切片
+  FROM 大小球 GROUP BY 机构编号
+),
+raw AS (
+  SELECT rowid AS rid, 机构编号, 变盘时间, 盘口, 大球, 小球,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS rn_desc,
+         COUNT(*) OVER (PARTITION BY 机构编号) AS cnt
+  FROM 大小球变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+),
+latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 大球 AS 最新大球, 小球 AS 最新小球, cnt FROM raw WHERE rn_desc = 1),
+same_line_peak AS (
+  SELECT r.机构编号, r.变盘时间 AS 同盘高水时间, r.大球 AS 同盘最高大球, r.rn_asc AS peak_sl_rn,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.大球 DESC, r.变盘时间 ASC, r.rid ASC) AS rn_sl_max
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号 AND r.盘口 = l.最新盘口
+),
+trough_candidates AS (
+  SELECT r.机构编号, r.变盘时间 AS 谷点时间, r.盘口 AS 谷点盘口, r.大球 AS 谷点大球,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.大球 ASC, r.变盘时间 DESC, r.rid DESC) AS rn_min_same
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号
+  LEFT JOIN same_line_peak psl ON r.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
+  WHERE r.盘口 = l.最新盘口 AND r.rn_desc > 1 AND (psl.peak_sl_rn IS NULL OR psl.peak_sl_rn = l.cnt OR r.rn_asc >= psl.peak_sl_rn)
+),
+prior_line AS (
+  SELECT r.机构编号, r.变盘时间 AS 前盘口收盘时间, r.盘口 AS 前盘口, r.大球 AS 前盘口收盘大球,
+         ROW_NUMBER() OVER (PARTITION BY r.机构编号 ORDER BY r.变盘时间 DESC, r.rid DESC) AS rn_prior
+  FROM raw r JOIN latest l ON r.机构编号 = l.机构编号 WHERE r.盘口 != l.最新盘口
+)
+SELECT s.机构编号, s.机构, COALESCE(l.cnt, 0) AS 赛前变盘次数, st.静态盘切片,
+       o.变盘时间 AS 初盘时间, o.盘口 AS 初盘盘口, o.大球 AS 初盘大球, o.小球 AS 初盘小球,
+       psl.同盘高水时间, psl.同盘最高大球,
+       t.谷点时间, t.谷点大球, ROUND((julianday(k.kickoff_at) - julianday(t.谷点时间)) * 24, 1) AS 谷点距开球h,
+       CASE WHEN t.谷点时间 IS NOT NULL THEN 'same_line_trough_found' WHEN pl.前盘口 IS NOT NULL THEN 'cross_line_no_prior_trough' ELSE 'no_movement' END AS rebound_status,
+       pl.前盘口收盘时间, pl.前盘口, pl.前盘口收盘大球,
+       l.最新时间, l.最新盘口, l.最新大球, l.最新小球,
+       ROUND((julianday(k.kickoff_at) - julianday(l.最新时间)) * 24, 1) AS 终盘距开球h,
+       CASE WHEN t.谷点大球 IS NOT NULL THEN ROUND(l.最新大球 - t.谷点大球, 2) ELSE NULL END AS delta_over_late
+FROM spine s CROSS JOIN kick k
+LEFT JOIN st ON s.机构编号 = st.机构编号
+LEFT JOIN raw o ON s.机构编号 = o.机构编号 AND o.rn_asc = 1
+LEFT JOIN latest l ON s.机构编号 = l.机构编号
+LEFT JOIN same_line_peak psl ON s.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
+LEFT JOIN trough_candidates t ON s.机构编号 = t.机构编号 AND t.rn_min_same = 1
+LEFT JOIN prior_line pl ON s.机构编号 = pl.机构编号 AND pl.rn_prior = 1
+ORDER BY s.机构编号 ASC;
+```
 
-**参考文件与读取门**
+**Query #5 — 亚盘变盘关键帧全序列（常规 $\le 95$ 行；仅 `truncated=true` 时按 `IN (1,3,8,12)` 与 `IN (42,47,48)` 拆读）**
+```sql
+WITH base AS (
+  SELECT rowid AS rid, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水,
+         CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水,
+         CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水,
+         LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_line,
+         LAG(主水) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_w,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS raw_rn_desc
+  FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+),
+dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 主水 != raw_prev_w),
+ranked AS (
+  SELECT 机构编号, 机构, 变盘时间, 主水, 盘口, 客水, 上盘水, 下盘水, rid,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rid DESC) AS rn_desc,
+         LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS prev_line,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 上盘水 DESC, 变盘时间 ASC, rid ASC) AS rn_max_w,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 上盘水 ASC, 变盘时间 ASC, rid ASC) AS rn_min_w
+  FROM dedup
+),
+trans AS (
+  SELECT *,
+         CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 ASC, rid ASC) ELSE 999 END AS rn_trans_first,
+         CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 DESC, rid DESC) ELSE 999 END AS rn_trans_last
+  FROM ranked
+)
+SELECT 机构编号, 机构, 变盘时间, 主水, 盘口, 客水, 上盘水, 下盘水
+FROM trans
+WHERE rn_asc <= 2 OR rn_desc <= 3 OR rn_trans_first = 1 OR rn_trans_last = 1 OR rn_max_w = 1 OR rn_min_w = 1
+ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
+```
 
-| 进入 | 必读 | 回执 | 回到 |
-|---|---|---|---|
-| 工位 2：看数 | `references/01-看数与物理基准.md` | `REF01_LOADED` | 工位 2 |
-| 阶段 2 Worker 派单/恢复 | `references/04-Worker可靠性协议.md` | `WORKER_PROTOCOL_LOADED` | 主会话调度器 |
-| 第 1~3 步 | `references/02-三盘定价.md` + `wiki/index.md` §三 路由表 | `REF02_LOADED` + `WIKI_INDEX_LOADED` | `3.0` 索引第 1~3 步 |
-| 第 1~6 步（写盘前） | `references/03-裁决与交接.md` 的 W1–W7 | `REF03_LOADED` | `3.0` 索引第 1~6 步 |
-| 第 4~6 步 | `references/01-看数与物理基准.md` | `REF01_LOADED` | `3.0` 索引第 4~6 步 |
-| 第 7~10 步 | `references/03-裁决与交接.md` + `wiki/index.md` §三 路由表 | `REF03_LOADED` + `WIKI_INDEX_LOADED` | `3.0` 索引第 7~10 步 |
-| 工位 5：交接 | 若 `REF03_LOADED` 不在日志，补读 `03` | `REF03_LOADED` | 工位 5 |
+**Query #6 — 大小球变盘关键帧全序列（常规 $\le 95$ 行；仅 `truncated=true` 时按 CID 拆读）**
+```sql
+WITH base AS (
+  SELECT rowid AS rid, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球,
+         LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_line,
+         LAG(大球) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_prev_w,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC) AS raw_rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC) AS raw_rn_desc
+  FROM 大小球变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+),
+dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 大球 != raw_prev_w),
+ranked AS (
+  SELECT 机构编号, 机构, 变盘时间, 大球, 盘口, 小球, rid,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS rn_asc,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rid DESC) AS rn_desc,
+         LAG(盘口) OVER (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC) AS prev_line,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 大球 DESC, 变盘时间 ASC, rid ASC) AS rn_max_w,
+         ROW_NUMBER() OVER (PARTITION BY 机构编号, 盘口 ORDER BY 大球 ASC, 变盘时间 ASC, rid ASC) AS rn_min_w
+  FROM dedup
+),
+trans AS (
+  SELECT *,
+         CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 ASC, rid ASC) ELSE 999 END AS rn_trans_first,
+         CASE WHEN 盘口 != prev_line THEN ROW_NUMBER() OVER (PARTITION BY 机构编号, prev_line, 盘口 ORDER BY 变盘时间 DESC, rid DESC) ELSE 999 END AS rn_trans_last
+  FROM ranked
+)
+SELECT 机构编号, 机构, 变盘时间, 大球, 盘口, 小球
+FROM trans
+WHERE rn_asc <= 2 OR rn_desc <= 3 OR rn_trans_first = 1 OR rn_trans_last = 1 OR rn_max_w = 1 OR rn_min_w = 1
+ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
+```
 
-`第 N 步` 指十步推演；`步骤 1` 指看数入口。执行细节在 `references/`，做市战法库（`wiki/playbooks/01..11`）、精算与复盘评估概念（`wiki/concepts/01..12`，含内化的 19 篇论文永久学术 URI 与物理页码原句锚点）及活跃待验证池内聚于 `wiki/index.md`。缺少 `loaded_ref` / `return_to` 回执视为未读停线。
+### 2.3 核心 8 家 `devig_oo_epc_batch` 与 Graphify 三触点
 
-**Wiki 强制触发与渐进式披露（禁止只挂名不读，禁止全量鲸吞，强制核验 OKF `status: stable` 与 `not:` 排除边界）**：每次推演必须实际打开 `wiki/index.md` §三「盘赔微元特征快速路由表」，用当场初盘/中盘/临盘的真实水位、四时点末段导数 `delta_w_late` 与赔率逐行比对；命中任一行就把对应 `concepts/0X-*.md` 或 `playbooks/0X-*.md` 读进上下文（遵循 OKF v0.2 §8 渐进式披露原则：**每场最多只准按需点开当场命中的 2~3 篇 `wiki/` 卡片**，严禁把未命中的其余卡片全量 `read_file` 塞满上下文），并校验该页 YAML frontmatter 满足 `status: stable` 且本场 `regime` / `market_vector` 未触碰其结构化 `not:` 排除边界（若命中 `not:` 排除项则按其 `instead` 转向对应战法，严禁强套；`status: draft | deprecated` 条目严禁作为正式裁决依据）。结果写进契约卡 `wiki_hits`：命中写 `[{page: "playbooks/05-draw-compression-lock", status: "stable", not_check: "passed", trigger: "...", effect: "..."}]`；未命中写 `[]`，并在 `wiki_scan` 记 `{table: "index.md#三", rows: 9, matched: 0}`。只写“按需参考”而拿不出 `wiki_hits` 的推演，视为未使用知识库，`recommendation` 退回。
+1. **1 次批量去水（`mcp/sports-math` `devig_oo_epc_batch`）**：**只传入 Query #2 中实到的 8 家非体彩核心做市商（`177 平博, 2 必发, 545 皇冠, 281 Bet365, 80 澳彩, 432 香港马会, 115 威廉希尔, 82 立博`）的初盘与最新盘**（最多 `16` 条记录）；**严禁混入 `1129 中国体彩`**（体彩仅以标称赔率+返还率对比平博算剪刀差）。
+2. **Graphify 三触点（`mcp/graphify` `query_graph`）**：① 推演前查近期同盘型/联赛错题；② 推演中按当场盘口异动查因果链；③ 爆主力伤停或洗盘时查反诱导模式。不可用时降级记录、不阻断。
 
-**核心术语**
+---
 
-- **核销**：在 Evo Task 内按 `01 §1.2` 动态分批完成语义接地与做市商核销（每批 `<=5`）；`roster_target` / `resolved_count` / `euro_coverage` 写入 `data_ref`；`skipped ≡ []` 且 `coverage_status` 完整方为合格。
-- **欧指覆盖分级（硬规则）**：实到 **21/21 = FULL**；**18–20/21 且缺项不含核心 4 家 = PARTIAL**（列缺项、信心不高于「中」、不做串关核心）；**<18 或核心 4 家缺一 = BLOCKED**（停线）。
-- **OO-EPC**：官方数学工具的去水概率；输入和调用规则归 `01 §1.6`，是市场映射，不是最终预测。
-- **三端**：胜、平、负都写“为何出/为何不出”；平局必须写客胜更弱的当场证据。
+## 工位 3：Wiki 渐进路由 + 10 步推演核心准则
 
-**边界**：本技能只做看数、推演、写卡、交接；不抓取、不落库、不改 Evo 环境、不写卷宗、不排版交付表。数据只经 EvoOntology 官方工具；Graphify 查三个固定触点。
+> **OKF v0.2 渐进披露硬锁**：必须打开 `wiki/index.md` **§三（9条路由）** 逐行对照当场初盘、拐点与 `delta_w_late`；仅点开真实命中的 **最多 2~3 张** `wiki/` 卡，核验 `status: stable` 且未触碰 YAML `not:`（命中 `not:` 则改按 `instead`）；`draft/deprecated` 禁作裁决依据；命中写入 `wiki_scan` 与 `wiki_hits`。
 
-## 工位 1：接单
+### 3.1 `W1–W7` 智慧检查与 10 步逐项口径（`[W#]` 写在 `answer` 开头）
 
-**做什么**：核对工单、开球时间、比赛身份与本次分析目的。
+| 步骤 | 核心动作与精算规则（可选附录：`references/01-看数与物理基准.md`、`references/02-三盘定价.md`、`references/03-裁决与交接.md`） | 对应 W 检查 |
+|---|---|---|
+| **1 亚盘** | 先按 `references/02-三盘定价.md` 定初盘骨架（实盘/错盘/深盘/浅盘四类）与 `regime` 层级；再按 Query #3/#5 时间升序对齐四时点（`t0`, `t_ext1`, `t_ext2`, `t_latest`）+ 末段导数 `delta_w_late`；用 `177` OO-EPC 与 [03-asian-handicap](wiki/concepts/03-asian-handicap-and-euro-mapping.md) 算 $w_{\text{fair}}(-0.25)=\frac{\pi_{\text{dog}}^*+0.5\pi_D^*}{\pi_{\text{fav}}^*}$：**区分【借伤退 `0.0` 后恢复 `-0.25` 符合公允水 $\le w_{\text{fair}}+0.05$ 护上盘】vs【初盘 `0.0` 受让低水 $\le 0.88$ 后强升 `-0.25` 满水 $\ge 1.00$ + 大小 $\le 2.0$ 假升盘锁受让不败】vs【`1.5/1.25 -> 1.0` 连退+平博暴涨+大小逆升 `3.0` 防线崩盘】**。空槽附凭证不投票，严禁取极端水位副盘 | `[W1]` 骨架/`[W2]` 四时点/`[W7]` 折合对实盘 |
+| **2 欧指** | 按 `Query #2` 遍历 21 家流派（177 尖锐 / 281,545 商业 / 115,82,80 哨兵 / 2 必发；`1129` 仅作偏见剪刀差雷达，禁混入决策均值）；解绑 OO-EPC（市场镜像 $\neq$ 推荐）；查位移（$\Delta\ge 0.15$ 实质位移）、反向 RLM 与三合谋算子（掩护出货/共振设防/内幕警报） | `[W2]` 五阶段与极值位移 |
+| **3 大小球** | 按 Query #4/#6 对齐四时点与 `delta_over_late`；防 `2.75->3.0 >=1.04` 假升盘护小；三盘联审：**① `-0.5` 生死盘+受让重伤大热+必发反弹+平 $\ge 4.00$ 锁【平】防 `1:1`；② `<=2.0` 极小盘配强升 `-0.25` 满水锁受让不败；③ 退 `1.0` + 大小升 `3.0` 剪刀差锁受让爆冷独赢** | `[W2]` 四时点与 `delta_over_late` |
+| **4 泊松** | **2026-10-29 起暂停**：`answer` 固定写 `"不做泊松"`，`evidence` 写 `"用户决策：暂停泊松，容易被庄家反向利用"` | — |
+| **5 基本面** | 仅用 Query #1 联赛/积分客观背景作 Tversky 小数定律 & Gilovich 热手审计（Mandadapu: 技统只能判强弱，对平局召回率为 `0`） | — |
+| **6 伤停** | 核对 22 人首发 + 主客伤停同屏并列（`0` 行写 `[阵容未发布: 0行, 待开球前30-45m临盘复核]`）；必贴四标签之一（【定价已消化】/【做市借伤恐吓阻上】/【虚假题材诱下】/【真弃守出货】）；`>=8` 人核心全灭只触发下盘复核，**严禁以伤停单向否定盘口设防** | `[W4]` 首发+伤停同屏+标签 |
+| **7 合理性** | 逐组判【欧-亚】【亚-大】【欧-大】一致或矛盾（折合差 $\ge 0.5$ 档或同向水位反向即矛盾）；恒定坚守 **后台亚盘净胜球底线优位于前台胜平负**；有矛盾必引 Levitt/Tversky/Gilovich/Constantinou 至少一条学术纠偏 | `[W3]` 三组对照/`[W6]` 学术纠偏 |
+| **8 变动** | 跨三市场同步性、先动跟随者与临场 1–2h 共振归纳（体彩五玩法非五家独立加权） | — |
+| **9 关键点** | 先写 **胜/平/负三端支撑与风险（含筹码真空度）** $\to$ 定首选 $\neq$ 次选；深盘必双选对冲禁裸奔；推平必证伪客胜（若受让去水 $>$ 平且被压低禁推平首选）；`1129` 剪刀差记于 `evo_block` 不孤立抹杀正路 | `[W1]` 补全 + `[W7]` 复核 |
+| **10 风险** | 专项/通用风险 + 定量 `F1/F2` 认错开关 + 逐条回答 **落槌六问**（看到什么/可能错哪/哪端更弱/矛盾项/敢停否/`>=15%` 压力测试对冲） | — |
 
-**过门条件**：工单齐全、身份一致、证据时点明确；不因临近开球省略工序。
+---
 
-**失败动作**：身份不符、工单残缺或证据无法核实 → 交回主会话补齐；不因已开赛、已完场或途中开球停线。
+## 工位 4–5：落槌校验与 `announce` 双段交接
 
-### 接单门（四问）
-
-1. **数据源是否本场**：M1 凭证 `比赛ID` / 主队 / 客队与工单 `matchId` / `homeTeam` / `awayTeam` 逐字一致？未过 → 停线。
-2. **七表事实是否到手**：`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`、`球队基本情况` 在 Evo 中可见？
-3. **Evo/Graphify 是否可用**：M1 Task 凭证能否核验，Graphify 能否查询？
-4. **数据边界与停线**：七表之外公开数据按设计跳过，不补不编；Evo 不可见、`coverage_status` 不完整、时序不成立或证据不足 → 停线。
-
-### 工单与分析师契约
-
-`work_order` 必含并原样保留：`matchId`、`league`、`kickoffTime`、`homeTeam`、`awayTeam`、`analysisUrl`、`lotteryNumber`、`status`、`ingestSpec`、`zeroExplorationRule`、`evoontologyRetina`、`contextSummary`、`method_notes`、`prior_contract_card`，以及 M1 签发的数据源、哈希、本体版本和 `evo_task_id`（完整样例见 `references/03-裁决与交接.md`）。
-
-- **子代理派单零 SQL 硬编码律**：主会话传递本场完整工单与 M1 凭证，不在派单提示词中手写 `SELECT` 或臆造表名。Worker 按 `references/01-看数与物理基准.md §1.2.2` 在固定本体版本上分批接地并构造有界查询；Evidence 不是必选 SQL 模板。
-
-- **方法校准与临盘复核**：读取 `method_notes` 与 `prior_contract_card`（缺失时读本技能 `wiki/index.md`）；只通过 EvoOntology 读本场七表，不读原始 SQLite、不读 `{matchId}.md`、不写临时脚本。
-- **分析时点与防未来函数**：默认用新抓证据重推：未开赛看赛前，已开赛看可核实局势，完场后标「已知答案复演」；赛果审计归 `post-review`。仅明确要求还原历史判断或盲测时，才将赔率、伤停与基本面限定于指定时点当时可用的证据，不能只剔除滚球行。复用 `odds_cutoff` 与实际分析时间说明边界；途中开球继续完成原证据分析并标「开球后发布」，不冒充赛前发布；已知答案或开球后发布的结果不计原赛前成绩，已知答案不计盲测。赛前语义不冒充滚球能力，缺证据如实说明。
-
-## 工位 2：看数
-
-**做什么**：复用 M1 Task，按 `references/01-看数与物理基准.md §1.2–1.4` 及官方 `ontology-interaction-protocol.md` 静默完成语义接地与有界查询（严禁平铺 `LIMIT`，严禁向用户刷屏播报 SQL 完成口号，严禁在看数阶段提前调用 `finish_ontology_task`），核对比赛身份、欧指覆盖（`21/21 = FULL`，`18–20 = PARTIAL`，`<18 = BLOCKED`）、时序与约束。
-
-**过门条件**：语义接地完整，七表和九维覆盖清单逐项为 `present` 或有依据的 `valid_empty`，各接受片均是官方完整实时结果，哈希与身份一致，时间轴成立。FULL/PARTIAL 继续；BLOCKED 停线。事件数量不能代替覆盖验收。
-
-**失败动作**：七表不可见、漏解概念、漏查任一表或 `阵容` 子类型、切片缺失/截断/查询报错、欧指 BLOCKED 或身份不符 → 停线退回。
-
-**进入门**：必读 `references/01-看数与物理基准.md`（回执 `REF01_LOADED`）。
-
-## 工位 3：推演
-
-**做什么**：先用 `method_notes` 与 `wiki/index.md` 做方法校准，扫描本任务固定本体版本适用的 `severity=block` 感知硬约束（赔率去水前置、亚盘动态水位方向、全七表零截断、体彩 1129 vs 平博 177 剪刀差对质、亚盘初终全链、三盘共振联审与平局空间张力审计），再按固定 10 步推演（`1 亚盘 → 2 欧指 → 3 大小球 → 4 泊松 → 5 基本面 → 6 伤停 → 7 合理性 → 8 变动 → 9 关键点/三端 → 10 风险/反证`）；查 `01 §3.0.2` 三个固定知识触点；写三端证据与两张卡。
-
-**过门条件**：10 步齐全，三端证据写清，核心感知约束显式对质无矛盾，三触点已查。
-
-**失败动作**：证据不足、约束背离未解释、三端写不清或时序矛盾 → 回看数补证；仍不足 → 停线。阵容未核实标「伤停未核实」，禁止写成全主力。
-
-### 3.0 十步索引与校准
-
-1. **方法校准**：读取 `work_order.method_notes`（为空时参考 `wiki/index.md` 战法路由与待验证表）。
-2. **临盘复核**：有 `prior_contract_card` 时对照最新盘面检验反证阈值；无则标「无前序卡，按首次分析」。
-3. **十步读取门**（十步合同定义见 `references/03-裁决与交接.md`）：
-   - 第 1–3 步：`references/02-三盘定价.md` + `wiki/index.md`
-   - 第 1–6 步（写盘前）：`references/03-裁决与交接.md` 的 W1–W7
-   - 第 4–6 步：`references/01-看数与物理基准.md`
-   - 第 7–10 步：`references/03-裁决与交接.md` + `wiki/index.md`
-
-`REF03_LOADED` 覆盖第 1–6 步 W 表与第 7–10 步正文；已加载正文按阅读顺序复用；`RETURN_TO: 3.0索引第1~10步`。
-
-## 工位 4：落槌
-
-**做什么**：按 `references/03-裁决与交接.md` 的三维落槌与落槌五问做最后校验；不重造卡片。
-
-**过门条件**：三维落槌成立，风险清单完成，落槌五问能逐条回答。
-
-**失败动作**：三端证据不成立或五问答不清 → 停线，不进入交接。
-
-**产出**：最终首选/次选/观望结论与五问答案；不通过则停线。
-
-**落槌五问**：看到什么 / 可能看错什么 / 哪端更弱 / 矛盾与不确定 / 敢不敢停；完整问法见 `references/03-裁决与交接.md`。
-
-## 工位 5：交接
-
-**做什么**：定稿两张卡及第 10 步裁决，将与 `decision` 一致的 `final_answer` 和 `announce` 交主会话；由主会话按 `04-Worker可靠性协议.md` 完成官方终态与封存，不在 Worker 内提前结束 Task。
-
-**过门条件**：两张卡定稿，`announce` 两段字段齐全，概率合法。
-
-**交接物**：标准零件托盘 3（`announce` 两段）。
-
-**失败动作**：`announce` 字段缺失，或夹带人类报告/原始盘口展示表 → 停线，回落槌工位修正。
-
-**产出**：可被 `recommendation` 直接消费的 `announce.comprehensive_assessment` 与 `announce.memory_summary`；交接完成标志成立。
-
-**`announce` 两段契约（唯一字段权威归 `references/03-裁决与交接.md`）**：
-
-- `announce.comprehensive_assessment`：单场推荐方向（胜平负首选/次选、让球、大小球）、泊松状态（暂停，固定未算）、OO-EPC 去水概率、数据覆盖（FULL/PARTIAL + 实到/21 + 缺项）、形态标记、认知留存、关键点/疑点/矛盾、信心度与风险。
-- `announce.memory_summary`：包含 `card_version`（`3`）、`identity`、`regime`、`market_vector`、`wiki_scan`、`wiki_hits`、`data_ref`、`ten_steps`、`decision`、`mechanism`、`falsifiers`、`premortem` 十二个顶层结构块；二级字段列表、10 步有效项口径与 4 条黑盒轨迹守恒定律**唯一定义在 `references/03-裁决与交接.md`**，主文件不重复手抄二级字段名。
-
-**进入门**：完整 `announce` 写法与 YAML 只在 `references/03-裁决与交接.md`；`REF03_LOADED` 不在日志则先补读。字段缺失或夹带展示表 → 停线。
-
-**交接完成标志**：两段都完整；首选、次选、点概率、信心度、风险与两张卡都在；`recommendation` 不需要猜字段。
+1. **前后台绝对自洽**：后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
+2. **输出双段 `announce` 交接对象**（完整 `card_version: 3` 12 顶层块规范、四条黑盒守恒定律与 `final_answer` 合同严格归 `references/03-裁决与交接.md`；Worker 按工位 5 需核对完整字段时按需直读 `03` 即可）：
+   - `announce.comprehensive_assessment`：单场编号/ID/开球/分析时间、首选+次选（含胜平负、让球、大小球）、`poisson_status: 暂停（未算）`、OO-EPC 去水概率、覆盖分级、关键点/疑点/矛盾、信心度与风险；
+   - `announce.memory_summary`：`card_version: 3` 含 `identity`、`regime`、`market_vector`（含 `delta_p_pin`、`revert_ratio`、`delta_w_late`、`delta_over_late`、`ah_euro_gap`）、`wiki_scan`、`wiki_hits`、`data_ref`（含 `constraints_checked/total/failed`、`constraints_source: "resolve"`、`resolve_truncated: false`、`coverage_manifest`）、`ten_steps`（10 项全实数）、`decision`、`mechanism`（`graph_genes` + 四维 `contract_card`含 `W5` "假设" 与 `evo_block`）、`falsifiers`（F1/F2）、`premortem`；
+   - `worker_receipt`：`state: "ready_to_seal"`；
+   - 精确 `final_answer`：含 `identity`、`probabilities`（`devig_method: "devig_oo_epc_batch"`）、`verdict`、`evidence`（真实 `event_id` 列表）、`coverage`、`source`——**交由主会话完成 `finish_ontology_task(status="completed")` 并将契约卡原子落盘至 `data/{销售日}/cards/{matchId}.yaml`（同时仅向 `journal.md` 追加 1 行索引摘要）**。

@@ -1,5 +1,15 @@
 # OKF Log
 
+## 2026-11-15
+
+- **Google OKF v0.2 100% 官方一致性全面对齐整改**：
+  - **移除束内非概念规范文件（§3.1, §11.1–11.2）**：将 `OKF-SPEC-v0.2.md` 原封不动迁出 `wiki/` 至 `docs/specs/OKF-SPEC-v0.2.md`，保持 OKF Bundle 纯净度且零 `skill-validator` 孤儿告警；
+  - **全量索引文件合规化（§8, §11.3, §12）**：剥离 `concepts/evidence/index.md` 的 YAML Frontmatter 并改写为标准 `# Heading` + `* [Title](url) - description` 列表；根目录 `wiki/index.md` 仅保留 `okf_version: "0.2"` 并在全部章节统一采用 OKF §8 列表披露（同步更新 `SKILL.md` §三 指针且移除示例性双链字面量）；
+  - **子卡元数据、行动者与行内脚注闭环（§4.1, §5.1, §5.3, §7）**：规范 `concepts/evidence/{03-constantinou, 03-hegarty-whelan, 05-aiyer-wheatcroft}` Frontmatter（`description`、`tags`、`usage_window`、`generated.by: hermes/okf-decomposer-v8` 与 `verified.by: human:i0ivi0i`），并在 `concepts/05` 及全部 `evidence/` 子卡正文补齐行内 `[^source_id]` 归因脚注。
+- **EvoOntology `ontology_v8` 知识-执行分离重构、OKF 超限概念卡无损拆分与单次渐进披露闭环（`U1`, `U3`）**：
+  - **知识-执行分离晋升 `ontology_v8`**：清理旧版 `ev_sql_01..09` 模板，全量 21 术语、10 表映射、20 关系、20 `block` 约束统一挂载于精简 SQLite 核验记录（~200 B/条），`resolve_ontology_task` 2 批响应控制在 `33,873 B`（`< 46,080` B 单次直读上限）与 `17,107 B`（`< 25,000` B），`validate_semantics` 零报错通过并正式切换为 `active_version: "ontology_v8"`；
+  - **OKF 概念卡结构性解耦（`03, 05, 06, 07, 12` ➔ `concepts/evidence/`）**：仅对超 46,080 B 上限的 5 张主概念卡执行实证 Tables/Figures 与 19 篇原典总矩阵的无损剥离，在 `concepts/evidence/` 建立 7 张同源 OKF v0.2 证据子卡及索引；全部 12 张主概念卡、7 张证据子卡与 11 张战法卡全数严格 `< 46,080` B 单次零截断直读，`{01, 02, 04, 08..11}` 原封不动；
+  - **`wiki/index.md` 瘦身与核心 8 家去水收口**：将 `wiki/index.md` 压缩至 `<= 15,000` B 纯目录与路由总控台，对齐 `Query #1..#6` 规范查询（无 `T-6h` 硬锁、外层 `GROUP_CONCAT` 静态切片与同盘前谷点/前盘口收盘对照）及 `devig_oo_epc_batch` **8 家非体彩核心机构**（`177,2,545,281,80,432,115,82`，严格隔离 `1129`）。
 ## 2026-11-10
 
 - **Official `ruc-datalab/EvoOntology` `run_3` Evolution (`ontology_v4 -> ontology_v5`) & Autonomous Evolution Loop Alignment**:

@@ -1,0 +1,229 @@
+[
+  {
+    "connection_condition": "same 机构编号/机构 identity in 欧指",
+    "description": "A 1X2 quote belongs to one bookmaker.",
+    "evidence": [
+      "ev_v0_euro_sample"
+    ],
+    "id": "rel_euro_bookmaker",
+    "relation_type": "association",
+    "source": "term_euro_odds",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "same 机构编号/机构 identity in 亚盘",
+    "description": "An Asian handicap line belongs to one bookmaker.",
+    "evidence": [
+      "ev_v0_ah_ou_sample"
+    ],
+    "id": "rel_ah_bookmaker",
+    "relation_type": "association",
+    "source": "term_asian_handicap",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "same 机构编号/机构 identity in 大小球",
+    "description": "An over/under line belongs to one bookmaker.",
+    "evidence": [
+      "ev_v0_ah_ou_sample"
+    ],
+    "id": "rel_ou_bookmaker",
+    "relation_type": "association",
+    "source": "term_over_under",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "same 比赛ID in 球队基本情况 and 欧指",
+    "description": "A match exposes 1X2 odds through its 欧指 rows.",
+    "evidence": [
+      "ev_v0_row_counts"
+    ],
+    "id": "rel_match_euro",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_euro_odds"
+  },
+  {
+    "connection_condition": "same 比赛ID in 球队基本情况 and 亚盘",
+    "description": "A match exposes Asian handicap lines through its 亚盘 rows.",
+    "evidence": [
+      "ev_v0_row_counts"
+    ],
+    "id": "rel_match_ah",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_asian_handicap"
+  },
+  {
+    "connection_condition": "same 比赛ID in 球队基本情况 and 大小球",
+    "description": "A match exposes over/under lines through its 大小球 rows.",
+    "evidence": [
+      "ev_v0_row_counts"
+    ],
+    "id": "rel_match_ou",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_over_under"
+  },
+  {
+    "connection_condition": "same 比赛ID and team identity in 球队基本情况",
+    "description": "A match has starting and substitute lineup rows.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "rel_match_lineup",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_lineup"
+  },
+  {
+    "connection_condition": "same 比赛ID and team identity in 球队基本情况",
+    "description": "A match has injury records for its teams.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "rel_match_injury",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_injury"
+  },
+  {
+    "connection_condition": "movement rows share match and 机构编号 with the 欧指 row",
+    "description": "1X2 movement is derived from successive 1X2 snapshots and must be read in timestamp order.",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_euro_movement",
+    "relation_type": "derivation",
+    "source": "term_euro_odds",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "movement rows share match and 机构编号 with the 亚盘 row",
+    "description": "Asian handicap movement is derived from successive line/water snapshots and must be read in timestamp order.",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_ah_movement",
+    "relation_type": "derivation",
+    "source": "term_asian_handicap",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "movement rows share match and 机构编号 with the 大小球 row",
+    "description": "Over/under movement is derived from successive line/water snapshots and must be read in timestamp order.",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_ou_movement",
+    "relation_type": "derivation",
+    "source": "term_over_under",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "time window dynamics partitioned from movement history",
+    "description": "Time window dynamics divides odds movement into early sentiment and late execution windows without imposing any T-6h filter lock.",
+    "evidence": [
+      "ev_v2_time_window_split"
+    ],
+    "id": "rel_time_window_movement",
+    "relation_type": "derivation",
+    "source": "term_time_window_dynamics",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "divergence observed across commercial and sharp bookmakers",
+    "description": "Commercial divergence associates retail bookmaker movements with sharp benchmark bookmakers.",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "rel_commercial_divergence_bookmaker",
+    "relation_type": "association",
+    "source": "term_commercial_divergence",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "平博（欧指机构编号=177）与百家欧指共享同一比赛ID及胜平负概率空间",
+    "description": "平博（Pinnacle，欧指177/亚盘47）约 97.5% 高返还率去水概率作为衡量 21 家欧指定价偏离的尖锐基准锚。",
+    "evidence": [
+      "ev_cid_dict",
+      "ev_v1_devig_margin_gap"
+    ],
+    "id": "rel_pinnacle_benchmarks_1x2",
+    "relation_type": "association",
+    "source": "term_pinnacle_anchor",
+    "target": "term_oo_epc"
+  },
+  {
+    "connection_condition": "中国体彩（1129）与平博（177）在《欧指》及《欧指变盘》中的赔率差与变动方向对质",
+    "description": "体彩（1129）与平博（177）剪刀差机位关联零售机构感知机位，供推演层对质零售端偏好与尖锐端定价偏离。",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp",
+      "ev_cid_dict"
+    ],
+    "id": "rel_scissors_filters_sentinel",
+    "relation_type": "derivation",
+    "source": "term_sporttery_divergence",
+    "target": "term_sentinel_defense"
+  },
+  {
+    "connection_condition": "《亚盘》初终盘快照与《亚盘变盘》赛前全时序拐点共享同一比赛ID与亚洲机构编号（1,3,8,12,42,47,48）",
+    "description": "亚盘初盘至临盘全链升降轨迹派生出同盘四时点折返序列（Pulse_Surge_Revert）与跨档升降轨迹感知。",
+    "evidence": [
+      "ev_v1_ah_multiline_vs_mainline",
+      "ev_v1_same_line_rebound_isolation"
+    ],
+    "id": "rel_ah_trajectory_feeds_headfake",
+    "relation_type": "derivation",
+    "source": "term_ah_skeleton_shift",
+    "target": "term_headfake_surge"
+  },
+  {
+    "connection_condition": "同一做市商（如平博 欧指177 vs 亚盘47，澳彩 欧指80 vs 亚盘1）的去水主胜率与亚盘让球档位映射对标",
+    "description": "欧亚精确转换对标机位用于推导欧指去水胜率与亚盘实际让球档位之间的跨市场背离（Euro_Asia_Divergence）。",
+    "evidence": [
+      "ev_v1_cross_market_cids",
+      "ev_v1_three_market_join"
+    ],
+    "id": "rel_conversion_detects_divergence",
+    "relation_type": "derivation",
+    "source": "term_euro_ah_conversion",
+    "target": "term_euro_asia_div"
+  },
+  {
+    "connection_condition": "同一亚洲做市商（1,3,8,12,42,47,48）在《亚盘变盘》与《大小球变盘》中的同步时间戳轨迹比对",
+    "description": "大小球与亚盘三盘交叉机位直接显影亚盘让球深度与大小球盘口/水位变化序列（OU_Cap_Squeeze）。",
+    "evidence": [
+      "ev_v1_three_market_join",
+      "ev_v0_ah_ou_sample"
+    ],
+    "id": "rel_ou_resonance_detects_squeeze",
+    "relation_type": "derivation",
+    "source": "term_ou_ah_resonance",
+    "target": "term_ou_cap_squeeze"
+  },
+  {
+    "connection_condition": "《大小球》主盘门槛（>=2.75或<=2.25）与《欧指》平赔、《亚盘》生死盘联合输入平局空间感知器",
+    "description": "大小球门槛与水位动态作为特征分量输入平局生存空间感知器。",
+    "evidence": [
+      "ev_v1_three_market_join",
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_three_markets_feed_draw_sensor",
+    "relation_type": "composition",
+    "source": "term_ou_ah_resonance",
+    "target": "term_draw_space_sensor"
+  },
+  {
+    "connection_condition": "《亚盘》初终盘升降档轨迹（如 -0.25 主动升 -0.5 生死盘或 -0.25 退 0 平手）输入平局空间感知器",
+    "description": "亚盘初终盘升降档轨迹作为核心分量输入平局生存空间感知器。",
+    "evidence": [
+      "ev_v1_ah_multiline_vs_mainline",
+      "ev_v0_ah_ou_sample"
+    ],
+    "id": "rel_ah_trajectory_feeds_draw_sensor",
+    "relation_type": "composition",
+    "source": "term_ah_skeleton_shift",
+    "target": "term_draw_space_sensor"
+  }
+]
