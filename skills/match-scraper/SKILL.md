@@ -38,7 +38,7 @@ metadata:
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
 ```
-- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。
+- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。离线仅同步 `数据状态` 列时由主会话唯一单写者调用 `--sync-status --sales-date {YYYY-MM-DD}`（`[待进货]/[已进货]/[已推演]`）。
 - `index.aspx` 非数据源；禁落盘 `bf_jc.txt` 或 `.txt` 中转。仅 CLI 异常需诊断时用 `scrapling` `make_request`（`url: "https://jc.titan007.com/xml/bf_jc.txt?{ts}"`, `extraction_type: "text"`, `impersonate: "safari184_ios"`, `stealthy_headers: true`）；仍失败置顶报警「🚨 球探赛程 Feed 无法打开，数据通道受阻！」并保错误 JSON。
 
 ### 1.2 模式三：`--mode scores`
@@ -64,10 +64,10 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-dat
 
 ## 3. ETLX 七表、GATE_FINAL 与抗封纪律
 
-1. **空库装配**：核实绝对路径与单写者后准备 `data/.build`（保留既有状态），调用：
+1. **环境与空库装配**：解析官方 Linking 版 `etlx`（`$env:ETLX_BIN` 或 `%LOCALAPPDATA%\etlx\*-linking*\etlx-windows-linking-amd64.exe`）并强制核验同目录存在 sibling `duckdb.dll`（仅 static 版无 `duckdb.dll` 时立即停线）；确保 `data/.build/` 目录存在（保留既有故障现场），设置 `ETLX_DEBUG_LOG_LEVEL=info` 后调用：
    `{etlx} -config {project_root}/data/pipeline.md -date {销售日} -file {jsonl}`
    建 7 张 STRICT 最终表（`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`）并用 DuckDB `TEMP TABLE` 装载（禁 `py -3.13 -c`）。
-2. **`GATE_FINAL` 与原子晋升**：`data/pipeline.md` 内 `FinalSevenTables` 与 `FinalSingleFileJournal`（执行 `wal_checkpoint(TRUNCATE)` 与 `journal_mode=DELETE` 并断言 `integrity_check=ok`，确保零 `-wal`/`-shm` 护航只读 `?mode=ro`）。两项 `violations=0` 且确认无活跃读者、保留回滚副本后原子替换，过验哈希后再清工作库与副本。
+2. **`GATE_FINAL` 日志审计、确定性强验与原子晋升**：上游 `etlx` CLI 即使报错/违规也可能 exit `0`，晋升前必须：① 设置 `ETLX_DEBUG_LOG_LEVEL=info` 核验 `etlx` 输出包含 **0 条** `Before error`/`ERR:`/`Validation Error`/`success:false`/`violations:[1-9]`，且 `FinalSevenTables`、`FinalSingleFileJournal`、`FinalSingleFileRows` 三项返回 `[map[violations:0]]`；② 执行确定性强验 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --verify-db data/.build/build.db --match-id {matchId}` 并断言 exit `0`（`"ok":true, "violations":0`）。确认无活跃读者、保留回滚副本后原子替换，过验哈希后再清工作库与副本。
 3. **纪律与交付**：单域名单并发（1.0–3.0s 抖动，`safari184_ios`，403/429 指数退避）；禁临时脚本与 `.txt` 中转；按 `match-scraper` 模式交付 `meta.md` + `journal.md` 赛程、`{matchId}.db` 或 `ScoreRecord`。
 
 ## 4. 参考文件（仅一级指针）

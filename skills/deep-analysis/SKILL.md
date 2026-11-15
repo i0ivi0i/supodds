@@ -5,7 +5,7 @@ metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis · Stage 2 Worker 单次直读总手册）
 
-> **单文件闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**；`references/01..03` 仅为异常补证附录，`references/04` 仅限主会话调度器使用，**Worker 严禁空转前置读取 gate，严禁自行写入卷宗/YAML卡或提前调用 `finish_ontology_task`，单场工具调用预算 $\le 20$ 次**。
+> **单文件闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**；`references/01..03` 仅为异常补证附录（若工位 3 第 1 步需判定骨架与 `regime`，按需直读 `references/02-三盘定价.md` 即可），`references/04` 仅限主会话调度器使用。**Worker 严禁空转前置读取 gate，严禁自行写入卷宗/YAML卡或提前调用 `finish_ontology_task`，无条件严禁调用 `send_message` 联络主会话或其他代理（终态结论仅作为子代理最终输出文本回传）；单场工具调用预算 $\le 32$ 次（常规目标 `24~28` 次）**。
 
 ## 运行指挥台
 
@@ -15,9 +15,9 @@ metadata: { "emoji": "📊" }
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三`（按需点开 **2~3 张** `status:stable` 卡并核 `not:`）→ 走完 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | 回传一次定稿 `announce`（`comprehensive_assessment` + `memory_summary` v3）+ `worker_receipt(ready_to_seal)` + 完整 `final_answer` | 由主会话按 `03/04` 验签、完结 Task 并热封存至 `cards/{matchId}.yaml` |
+| **5. 交接** | 回传一次定稿 `announce`（`comprehensive_assessment` + `memory_summary` v3）+ `worker_receipt(ready_to_seal)` + 紧凑 `final_answer`（`<= 3 KB`） | 由主会话按 `03/04` 验签、完结 Task 并热封存至 `cards/{matchId}.yaml`（**子代理严禁调用 `send_message`**） |
 
-**严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、不得向用户刷屏播报“SQL 打卡口号”。
+**严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**无条件严禁 Stage 2 子代理调用 `send_message` 联系主会话或其他代理（终态结论仅通过最终文本输出回传）**、不得向用户刷屏播报“SQL 打卡口号”。
 
 ---
 

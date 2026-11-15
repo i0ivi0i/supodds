@@ -47,9 +47,9 @@ RETURN_TO: 执行步骤 8.5
 - 严格遵循 `ruc-datalab/EvoOntology` `workflow.py`（`start_task` 锁定 `task["data_source"]` + `execute_query` 以 `?mode=ro` 打开）：直接绑定物理路径 `D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db`。
 - **严禁 `data/.evo/current.db` 等可变硬链接/软链接**：同 inode 写入会污染历史原件并绕过 `source_key` 防串门校验。
 
-### 2. 赛前 M1 锁租约、批量单次验身与并发边界
-- **单写者租约（`owner + TTL`）与过期清理**：M1 修改 `.evoontology` 全局工作区前必须先获取可核实的主会话写者租约（记录 `owner` 与租约 `TTL`）；发现残留租约且已超过 `TTL` 确认过期、且原 owner 不再活跃时，方可执行清理并接管租约；活跃未过期租约或归属不明一律报 `host_failure` 停线，严禁强抢他人活跃任务。
-- **批前单次 `validate_semantics` + 串行 M1 预建**：每个批次/销售日只需在首场前执行 **1 次** `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`（断言官方实返 `passed: true` 且 `errors: []`，无需按 N 场重复 N 次调用）；随后主会话持租约逐场串行完成 `configure → prepare → start → ev_m1_probe`，全部签发后再派发阶段 2；不同 `task_id` 可并行只读，严禁任何轮询（polling）；按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
+### 2. 赛前 M1 单写者查重、批量单次验身与并发边界
+- **单写者批前必检与批内标记**：M1 改写 `.evoontology` 全局指针与 `project.json` 仅由唯一主会话顺序执行。**每次新批开始（调用 `configure_ontology_project` 前）必须无条件单次调用** `ontology_workflow_status(workspace)`（仅 1 次，禁轮询）核查是否存在其他并发会话或心跳残留的 `running` Task，同时在 `data/{销售日}/journal.md` 写入本批 `[进行中]` 占位行（写完批即清除或替换为索引）；若发现活跃未知 `running` Task 或归属冲突，立即停线汇报 `host_failure`，严禁强抢。
+- **批前单次 `validate_semantics` + 串行 M1 预建（为什么 `configure` 安全）**：每个批次/销售日只需在首场前执行 **1 次** `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`（断言官方实返 `passed: true` 且 `errors: []`，无需按 N 场重复 N 次调用）；随后主会话串行完成 `configure → prepare → start → ev_m1_probe`——官方 `start_ontology_task` 会在启动瞬间把 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故后续下一场调用 `configure_ontology_project(replace=true)` 不会覆盖已启动旧 `task_id` 的绑定源；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 
 ### 3. M1 原生绑定与探针步骤（零终端、零轮询）
 1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件。
@@ -74,7 +74,7 @@ RETURN_TO: 执行步骤 8.5
 复盘按 `skills/deep-analysis/references/03-裁决与交接.md` 核验契约卡内的 Task 身份、`data_ref` 覆盖凭证与完成回执；历史完成回执丢失时用卡内 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task` 取回，严禁裸读轨迹 JSON、禁止补造工具结果或拿汇总计数字段充当单场证据；缺原参数或覆盖凭证标 `[赛前证据不足]`。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per `workspace-integrity.md`）
-仅当 M1 租约碰撞或需清理遗留挂起任务时，才通过官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把他人活跃任务当遗留任务。核对归属、租约 `TTL` 与卷宗后，确认为本批无法恢复的旧任务，由原 owner 调用 `finish_ontology_task(status="interrupted")` 闭合；归属不明先阻断环境切换或演进。
+仅当 `journal.md` 记录与现场疑似冲突或需清理遗留挂起任务时，才调用官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把其他并发批次的活跃任务当遗留任务。核对 `journal.md` 与归属确认确为已中止旧任务后，仅闭合对应 `task_id`（`finish_ontology_task(status="interrupted")`）；归属不明先阻断环境切换或演进。**`finish_ontology_task` 的 `final_answer` 严格限制 `<= 3 KB`**，防止后续 `ontology_workflow_status` 溢出 `46 KB`；若发生溢出截断，最多允许 **1 次** 有界尾读/状态核查。
 
 ### 2. 进化门禁唤醒与全自动自进化闭环（`evolve-ontology`）
 复盘末尾必须调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：

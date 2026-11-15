@@ -14,7 +14,7 @@ metadata: { "emoji": "📋" }
 
 | 模式 / 阶段 | 做什么 | 按需参考册 | 失败 / 禁令动作 |
 |---|---|---|---|
-| **M1：赛前 Evo 环境** | 阶段 1→2 锁单写者租约（`owner+TTL`）、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
+| **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `journal.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
 | **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、待验证 5 场 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
 | **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 7 列表报告、单写者更新 `journal.md` 与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
 | **M2：步骤 8.5 & 巡检** | Wiki OKF v0.2 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
@@ -66,5 +66,5 @@ metadata: { "emoji": "📋" }
 ## 3. 特殊场景、心跳巡检与单写者边界
 
 - **未全部完场 / 延期取消**：先复盘已完场场次；未完场写入或替换 `## 赛后复盘` 下的 `### 待复盘`（`比赛 | 比赛ID | 推荐 | 原因`）；超 3 天保留「延期/待赛果」，明确取消记「取消」（不入统计分母）。首次无历史数据时，累计 = 当日，跳过策略复盘。
-- **心跳巡检与 M1 Evo 环境**：三大巡检状态机（赛前补漏、开球前 30–45 分钟临盘复核、赛后补漏）与 M1 官方 `.db` 直连绑定/锁租约/探针唯一定义于 `references/03-巡检与Evo环境.md`。
+- **心跳巡检与 M1 Evo 环境**：三大巡检状态机（赛前补漏、开球前 30–45 分钟临盘复核、赛后补漏）与 M1 官方 `.db` 直连绑定/单写者查重/探针唯一定义于 `references/03-巡检与Evo环境.md`。
 - **单写者**：复盘读 D、写回 D 的卷宗，只替换 `## 赛后复盘`，绝不跨文件污染。

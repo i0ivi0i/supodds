@@ -1235,13 +1235,22 @@ WITH checks(gate, observed, expected) AS (
     (SELECT COUNT(*) FROM duckdb_views() WHERE database_name = 'DB'), 0
   UNION ALL SELECT 'final_identity_match',
     CASE
-      WHEN (SELECT COUNT(DISTINCT "比赛ID") FROM DB."球队基本情况") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."欧指") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."欧指变盘") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."亚盘") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."亚盘变盘") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."大小球") = 1
-       AND (SELECT COUNT(DISTINCT "比赛ID") FROM DB."大小球变盘") = 1
+      WHEN (SELECT COUNT(*) FROM DB."球队基本情况") > 0
+       AND (SELECT COUNT(*) FROM DB."欧指") > 0
+       AND (SELECT COUNT(*) FROM DB."欧指变盘") > 0
+       AND (SELECT COUNT(*) FROM DB."亚盘") > 0
+       AND (SELECT COUNT(*) FROM DB."亚盘变盘") > 0
+       AND (SELECT COUNT(*) FROM DB."大小球") > 0
+       AND (SELECT COUNT(*) FROM DB."大小球变盘") > 0
+       AND (SELECT COUNT(DISTINCT "比赛ID") FROM (
+             SELECT "比赛ID" FROM DB."球队基本情况"
+             UNION ALL SELECT "比赛ID" FROM DB."欧指"
+             UNION ALL SELECT "比赛ID" FROM DB."欧指变盘"
+             UNION ALL SELECT "比赛ID" FROM DB."亚盘"
+             UNION ALL SELECT "比赛ID" FROM DB."亚盘变盘"
+             UNION ALL SELECT "比赛ID" FROM DB."大小球"
+             UNION ALL SELECT "比赛ID" FROM DB."大小球变盘"
+           )) = 1
       THEN 1 ELSE 0
     END, 1
   UNION ALL SELECT 'euro_rows_floor',
@@ -1282,11 +1291,86 @@ WITH checks(gate, observed, expected) AS (
 SELECT COALESCE(SUM(CASE WHEN observed = expected THEN 0 ELSE 1 END), 0) AS violations FROM checks;
 ```
 
+## FinalSingleFileRows
+
+```yaml metadata
+name: FinalSingleFileRows
+description: "Pure-SQLite row, identity, and CID invariants catching DDL-only empty/partial tables locally without DuckDB network dependency."
+connection: "sqlite3:data/.build/build.db"
+query: gate_sqlite_final_rows
+column: violations
+check_only: true
+active: true
+```
+
+```sql
+-- gate_sqlite_final_rows
+WITH checks(gate, observed, expected) AS (
+  SELECT 'final_identity_match',
+    CASE
+      WHEN (SELECT COUNT(*) FROM "球队基本情况") > 0
+       AND (SELECT COUNT(*) FROM "欧指") > 0
+       AND (SELECT COUNT(*) FROM "欧指变盘") > 0
+       AND (SELECT COUNT(*) FROM "亚盘") > 0
+       AND (SELECT COUNT(*) FROM "亚盘变盘") > 0
+       AND (SELECT COUNT(*) FROM "大小球") > 0
+       AND (SELECT COUNT(*) FROM "大小球变盘") > 0
+       AND (SELECT COUNT(DISTINCT "比赛ID") FROM (
+             SELECT "比赛ID" FROM "球队基本情况"
+             UNION ALL SELECT "比赛ID" FROM "欧指"
+             UNION ALL SELECT "比赛ID" FROM "欧指变盘"
+             UNION ALL SELECT "比赛ID" FROM "亚盘"
+             UNION ALL SELECT "比赛ID" FROM "亚盘变盘"
+             UNION ALL SELECT "比赛ID" FROM "大小球"
+             UNION ALL SELECT "比赛ID" FROM "大小球变盘"
+           )) = 1
+      THEN 1 ELSE 0
+    END, 1
+  UNION ALL SELECT 'euro_rows_floor',
+    CASE WHEN (SELECT COUNT(*) FROM "欧指") >= 18 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'euro_core_anchors',
+    CASE WHEN (SELECT COUNT(DISTINCT "机构编号") FROM "欧指"
+               WHERE "机构编号" IN (80, 545, 281, 177)) = 4 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'euro_history_rows',
+    CASE WHEN (SELECT COUNT(*) FROM "欧指变盘") > 0 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'euro_history_sources',
+    CASE WHEN (SELECT COUNT(*) FROM "欧指变盘" WHERE "来源端点" <> '1x2d.js') = 0
+          AND (SELECT COUNT(DISTINCT "来源端点") FROM "欧指变盘") = 1 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'asian_rows',
+    CASE WHEN (SELECT COUNT(*) FROM "亚盘") BETWEEN 1 AND 7
+          AND (SELECT COUNT(*) FROM "亚盘") = (SELECT COUNT(DISTINCT "机构编号") FROM "亚盘") THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'asian_history_rows',
+    CASE WHEN (SELECT COUNT(*) FROM "亚盘变盘") > 0 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'ou_rows',
+    CASE WHEN (SELECT COUNT(*) FROM "大小球") BETWEEN 1 AND 7
+          AND (SELECT COUNT(*) FROM "大小球") = (SELECT COUNT(DISTINCT "机构编号") FROM "大小球") THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'ou_history_rows',
+    CASE WHEN (SELECT COUNT(*) FROM "大小球变盘") > 0 THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'team_info_rows',
+    CASE
+      WHEN (SELECT COUNT(*) FROM "球队基本情况") =
+           1
+           + (SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" = '阵容')
+           + (SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" = '伤停')
+      THEN 1 ELSE 0
+    END, 1
+  UNION ALL SELECT 'team_info_types',
+    CASE
+      WHEN (SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" = '比赛信息') = 1
+       AND (SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" NOT IN ('比赛信息', '阵容', '伤停')) = 0
+      THEN 1 ELSE 0
+    END, 1
+  UNION ALL SELECT 'team_info_cols',
+    CASE WHEN (SELECT COUNT(*) FROM pragma_table_info('球队基本情况')) = 14 THEN 1 ELSE 0 END, 1
+)
+SELECT COALESCE(SUM(CASE WHEN observed = expected THEN 0 ELSE 1 END), 0) AS violations FROM checks;
+```
+
 ## FinalSingleFileJournal
 
 ```yaml metadata
 name: FinalSingleFileJournal
-description: "Checkpoint WAL, enforce single-file DELETE journal mode, and verify integrity_check=ok via ETLX native DATA_QUALITY."
+description: "MUST run LAST: checkpoint WAL, enforce single-file DELETE journal mode (countering etlx sqlite3 WAL init hook), and verify sqlite_master table/view counts plus integrity_check=ok."
 connection: "sqlite3:data/.build/build.db"
 before_sql:
   - "PRAGMA wal_checkpoint(TRUNCATE)"
@@ -1299,9 +1383,19 @@ active: true
 
 ```sql
 -- gate_sqlite_single_file
-SELECT CASE
-  WHEN lower((SELECT journal_mode FROM pragma_journal_mode)) = 'delete'
-   AND lower((SELECT integrity_check FROM pragma_integrity_check LIMIT 1)) = 'ok'
-  THEN 0 ELSE 1
-END AS violations;
+WITH checks(gate, observed, expected) AS (
+  SELECT 'sqlite_table_total',
+    (SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'), 7
+  UNION ALL SELECT 'sqlite_table_count',
+    (SELECT COUNT(*) FROM sqlite_master
+      WHERE type = 'table'
+        AND name IN ('球队基本情况', '欧指', '欧指变盘', '亚盘', '亚盘变盘', '大小球', '大小球变盘')), 7
+  UNION ALL SELECT 'sqlite_view_count',
+    (SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'), 0
+  UNION ALL SELECT 'sqlite_journal_mode',
+    CASE WHEN lower((SELECT journal_mode FROM pragma_journal_mode)) = 'delete' THEN 1 ELSE 0 END, 1
+  UNION ALL SELECT 'sqlite_integrity_check',
+    CASE WHEN lower((SELECT integrity_check FROM pragma_integrity_check LIMIT 1)) = 'ok' THEN 1 ELSE 0 END, 1
+)
+SELECT COALESCE(SUM(CASE WHEN observed = expected THEN 0 ELSE 1 END), 0) AS violations FROM checks;
 ```

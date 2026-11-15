@@ -668,6 +668,7 @@ import argparse
 import asyncio
 import logging
 import os
+import sqlite3
 import sys
 import tempfile
 from collections import Counter
@@ -1129,24 +1130,60 @@ def _structured_error(
     return 1
 
 
-def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
-    """Preserve existing [已进货]/[已推演] data status cells from meta.md or .db."""
-    status_map: dict[str, str] = {}
-    if meta_path.exists():
+def _atomic_write_text(path: Path, text: str) -> None:
+    """Write UTF-8 text atomically via a sibling temp file + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+        os.replace(tmp_name, path)
+    except Exception:
         try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
+    """Derive current match data status ([待进货]/[已进货]/[已推演]) from disk truth."""
+    status_map: dict[str, str] = {}
+    cards_dir = day_dir / "cards"
+    # Legacy dates without cards/ retain [已推演] from meta.md; never retain stale [已进货] without a .db.
+    if not cards_dir.is_dir() and meta_path.exists():
+        try:
+            status_col_idx: int | None = None
             for line in meta_path.read_text(encoding="utf-8").splitlines():
                 stripped = line.strip()
                 if not stripped.startswith("|") or "---" in stripped:
                     continue
                 cells = [c.strip() for c in stripped.strip("|").split("|")]
-                if len(cells) >= 8 and cells[1].isdigit():
-                    status_map[cells[1]] = cells[7]
+                if "比赛 ID" in cells and "数据状态" in cells:
+                    status_col_idx = cells.index("数据状态")
+                elif len(cells) >= 8 and cells[1].isdigit():
+                    idx = status_col_idx if status_col_idx is not None and status_col_idx < len(cells) else len(cells) - 1
+                    if cells[idx] == "[已推演]":
+                        status_map[cells[1]] = "[已推演]"
         except OSError:
             pass
     for db_file in day_dir.glob("*.db"):
         mid = db_file.stem
-        if mid.isdigit() and status_map.get(mid, "[待进货]") == "[待进货]":
+        try:
+            has_db = db_file.is_file() and db_file.stat().st_size > 0
+        except OSError:
+            has_db = False
+        if mid.isdigit() and has_db and status_map.get(mid) != "[已推演]":
             status_map[mid] = "[已进货]"
+    if cards_dir.is_dir():
+        for card_file in cards_dir.glob("*.yaml"):
+            mid = card_file.stem
+            try:
+                has_card = card_file.is_file() and card_file.stat().st_size > 0
+            except OSError:
+                has_card = False
+            if mid.isdigit() and has_card:
+                status_map[mid] = "[已推演]"
     return status_map
 
 
@@ -1205,7 +1242,7 @@ def _write_schedule_files(
     else:
         meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` |")
 
-    meta_path.write_text("\n".join(meta_lines) + "\n", encoding="utf-8")
+    _atomic_write_text(meta_path, "\n".join(meta_lines) + "\n")
 
     journal_block_lines = [
         f"## 赛程抓取（{hm_only}）",
@@ -1236,24 +1273,202 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
     lines = meta_path.read_text(encoding="utf-8").splitlines()
     changed = False
     new_lines: list[str] = []
+    status_idx: int | None = None
     for line in lines:
         stripped = line.strip()
         if stripped.startswith("|") and "---" not in stripped:
             cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if len(cells) == 8 and cells[1] in score_map:
+            if "比赛 ID" in cells and "状态" in cells:
+                status_idx = cells.index("状态")
+            elif len(cells) >= 8 and cells[1] in score_map:
+                idx = status_idx if status_idx is not None and status_idx < len(cells) else len(cells) - 2
                 rec = score_map[cells[1]]
                 if rec["status"] == "completed" and rec["score"]["home"] is not None:
                     new_state = f"已完场 ({rec['score']['home']}:{rec['score']['away']})"
                 else:
-                    new_state = rec.get("status_cn", cells[6])
-                if cells[6] != new_state:
-                    cells[6] = new_state
+                    new_state = rec.get("status_cn", cells[idx])
+                if cells[idx] != new_state:
+                    cells[idx] = new_state
                     changed = True
                 line = "| " + " | ".join(cells) + " |"
         new_lines.append(line)
     if changed:
-        meta_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        _atomic_write_text(meta_path, "\n".join(new_lines) + "\n")
     return changed
+
+
+def _verify_sqlite_invariants(db_path: Path, expected_match_id: str = "") -> tuple[dict[str, Any], list[str]]:
+    """Verify 7-table SQLite single-file, identity, row-floor, and schema invariants."""
+    expected_tables = ("球队基本情况", "欧指", "欧指变盘", "亚盘", "亚盘变盘", "大小球", "大小球变盘")
+    failed: list[str] = []
+    if not db_path.is_file() or db_path.stat().st_size <= 0:
+        return {"db_path": str(db_path)}, ["db_missing_or_empty"]
+    wal_exists = Path(f"{db_path}-wal").exists()
+    shm_exists = Path(f"{db_path}-shm").exists()
+    if wal_exists or shm_exists:
+        failed.append("sqlite_sidecars_present")
+
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        jmode = str(conn.execute("PRAGMA journal_mode").fetchone()[0]).lower()
+        if jmode != "delete":
+            failed.append(f"sqlite_journal_mode:{jmode}")
+        integrity = str(conn.execute("PRAGMA integrity_check").fetchone()[0]).lower()
+        if integrity != "ok":
+            failed.append(f"sqlite_integrity_check:{integrity}")
+        tables = {
+            row[0]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+            ).fetchall()
+        }
+        views = conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='view'").fetchone()[0]
+        if tables != set(expected_tables):
+            failed.append(f"sqlite_tables:{sorted(tables)}")
+        if views != 0:
+            failed.append(f"sqlite_view_count:{views}")
+        if tables != set(expected_tables):
+            return {"db_path": str(db_path), "tables": sorted(tables)}, failed
+
+        counts = {
+            t: int(conn.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0])
+            for t in expected_tables
+        }
+        for t, cnt in counts.items():
+            if cnt <= 0:
+                failed.append(f"empty_table:{t}")
+
+        union_sql = " UNION ALL ".join(f'SELECT "比赛ID" FROM "{t}"' for t in expected_tables)
+        distinct_ids = [str(r[0]) for r in conn.execute(f"SELECT DISTINCT \"比赛ID\" FROM ({union_sql})").fetchall()]
+        if len(distinct_ids) != 1:
+            failed.append(f"final_identity_match:{distinct_ids}")
+        elif expected_match_id and distinct_ids[0] != str(expected_match_id):
+            failed.append(f"match_id_mismatch:{distinct_ids[0]}!={expected_match_id}")
+
+        if counts["欧指"] < MIN_EURO_CIDS:
+            failed.append(f"euro_rows_floor:{counts['欧指']}")
+        anchors = int(
+            conn.execute(
+                'SELECT COUNT(DISTINCT "机构编号") FROM "欧指" WHERE "机构编号" IN (80, 545, 281, 177)'
+            ).fetchone()[0]
+        )
+        if anchors != 4:
+            failed.append(f"euro_core_anchors:{anchors}")
+        bad_sources = int(
+            conn.execute('SELECT COUNT(*) FROM "欧指变盘" WHERE "来源端点" <> \'1x2d.js\'').fetchone()[0]
+        )
+        if bad_sources != 0:
+            failed.append(f"euro_history_sources:{bad_sources}")
+        for tbl, key in (("亚盘", "asian_rows"), ("大小球", "ou_rows")):
+            distinct_cids = int(conn.execute(f'SELECT COUNT(DISTINCT "机构编号") FROM "{tbl}"').fetchone()[0])
+            if not (1 <= counts[tbl] <= 7) or counts[tbl] != distinct_cids:
+                failed.append(f"{key}:{counts[tbl]}/{distinct_cids}")
+        team_cols = len(conn.execute("PRAGMA table_info('球队基本情况')").fetchall())
+        if team_cols != 14:
+            failed.append(f"team_info_cols:{team_cols}")
+        info_cnt = int(
+            conn.execute('SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" = \'比赛信息\'').fetchone()[0]
+        )
+        bad_types = int(
+            conn.execute(
+                'SELECT COUNT(*) FROM "球队基本情况" WHERE "数据类型" NOT IN (\'比赛信息\', \'阵容\', \'伤停\')'
+            ).fetchone()[0]
+        )
+        if info_cnt != 1 or bad_types != 0:
+            failed.append(f"team_info_types:info={info_cnt},bad={bad_types}")
+        return {
+            "db_path": str(db_path),
+            "journal_mode": jmode,
+            "integrity_check": integrity,
+            "match_ids": distinct_ids,
+            "counts": counts,
+            "euro_core_anchors": anchors,
+            "team_info_cols": team_cols,
+        }, failed
+    finally:
+        conn.close()
+
+
+def run_verify_db_mode(db_path_str: str, expected_match_id: str) -> int:
+    """Deterministic local SQLite GATE_FINAL check eliminating stdout-only silent-pass risk."""
+    db_path = Path(db_path_str)
+    try:
+        summary, failed = _verify_sqlite_invariants(db_path, expected_match_id=expected_match_id)
+    except sqlite3.Error as exc:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "mode": "verify-db",
+                    "db_path": str(db_path),
+                    "error": f"sqlite_error:{exc}",
+                },
+                ensure_ascii=False,
+            )
+        )
+        return 1
+    payload = {
+        "ok": len(failed) == 0,
+        "mode": "verify-db",
+        "violations": len(failed),
+        "failed_checks": failed,
+        **summary,
+    }
+    print(json.dumps(payload, ensure_ascii=False))
+    return 0 if not failed else 1
+
+
+def run_sync_status_mode(args: argparse.Namespace, root: Path) -> int:
+    """Offline single-writer sync of data/{sales_date}/meta.md 数据状态 from .db and cards/*.yaml."""
+    day_dir = root / "data" / args.sales_date
+    meta_path = day_dir / "meta.md"
+    if not meta_path.exists():
+        return _structured_error(
+            "sync-status",
+            "ERR_META_NOT_FOUND",
+            f"meta.md not found for sales date '{args.sales_date}' at {meta_path}",
+            retryable=False,
+            suggested_action=f"Run --mode schedule --sales-date {args.sales_date} first",
+        )
+    status_map = _existing_data_status_map(meta_path, day_dir)
+    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    changed = False
+    updated_rows: dict[str, dict[str, str]] = {}
+    new_lines: list[str] = []
+    status_col_idx: int | None = None
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("|") and "---" not in stripped:
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if "比赛 ID" in cells and "数据状态" in cells:
+                status_col_idx = cells.index("数据状态")
+            elif len(cells) >= 8 and cells[1].isdigit():
+                mid = cells[1]
+                idx = status_col_idx if status_col_idx is not None and status_col_idx < len(cells) else len(cells) - 1
+                target_state = status_map.get(mid, "[待进货]")
+                if cells[idx] != target_state:
+                    updated_rows[mid] = {"from": cells[idx], "to": target_state}
+                    cells[idx] = target_state
+                    changed = True
+                line = "| " + " | ".join(cells) + " |"
+        new_lines.append(line)
+    if changed and not args.no_write:
+        _atomic_write_text(meta_path, "\n".join(new_lines) + "\n")
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "sync-status",
+                "sales_date": args.sales_date,
+                "meta_path": str(meta_path),
+                "changed": changed,
+                "updated_count": len(updated_rows),
+                "updated": updated_rows,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
 
 
 def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) -> int:
@@ -1453,6 +1668,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--proxy", default=None, help="代理通道 URL，例如 http://127.0.0.1:10808")
     p.add_argument("--output", default=None, help="临时 JSONL 路径；默认在系统临时目录生成")
     p.add_argument("--force", action="store_true", help="跳过同一输出文件 10 分钟冷却；仅在主人明确要求重新分析时使用")
+    p.add_argument("--sync-status", action="store_true", help="离线单写者同步 data/{销售日}/meta.md 数据状态列（[待进货]/[已进货]/[已推演]）")
+    p.add_argument("--verify-db", default="", help="确定性 SQLite 七表/行底线/DELETE模式强验路径；违规退出码 1")
     p.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     return p
 
@@ -1476,6 +1693,8 @@ def _cached_capture_is_valid(path: Path, match_id: str) -> bool:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.verify_db:
+        return run_verify_db_mode(args.verify_db, args.match_id)
     root = Path(args.root)
     try:
         datetime.strptime(args.sales_date, "%Y-%m-%d")
@@ -1487,6 +1706,9 @@ def main(argv: list[str] | None = None) -> int:
             retryable=False,
             suggested_action="Pass --sales-date in YYYY-MM-DD format",
         )
+
+    if args.sync_status:
+        return run_sync_status_mode(args, root)
 
     if args.mode in {"schedule", "scores"}:
         contract = load_contract(root)
