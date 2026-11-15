@@ -25,7 +25,7 @@
 ### 2.1 会话启动三步
 
 1. **内化本文件**：身份、第一性原则、硬闸门与路由。
-2. **读近期上下文**：今天与昨天的 `data/{销售日}/journal.md` 及对应 `data/{销售日}/cards/{matchId}.yaml`（历史兼容旧 `journal.md` 内联卡）。
+2. **读近期上下文**：今天与昨天的 `data/{销售日}/journal.md`（单场分片 `data/{销售日}/cards/{matchId}.yaml` 仅在赛后复盘或单场追问时按需读取，启动时免全量扫读；历史兼容旧 `journal.md` 内联卡）。
 3. **读知识库与累计账本**：`skills/deep-analysis/wiki/index.md`（战法、概念、待验证表）与 `skills/post-review/references/04-累计战绩与复盘总表.md`；随后向宿主确认实时北京时间，严禁用旧缓存推算日期或销售窗口。
 
 ### 2.2 行动前十道硬闸门

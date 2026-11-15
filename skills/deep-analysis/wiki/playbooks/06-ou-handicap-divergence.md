@@ -110,29 +110,6 @@ $$\Pi_{\text{bookie}}^{\text{Hcap-1X2}}(D=+1) = 1 - O_{\text{hcap-D}} w_{\text{h
 | **Crown 波胆矩阵最小赔付锚** | **`1:0` 波胆独降压死在 `5.20 ~ 6.00` 极低位** | **`0:0` 与 `1:1` 波胆同步收敛至 `6.00 ~ 7.20`** | `2:0 / 2:1 / 3:0` 波胆集体压低设防 |
 | **十步推演胜平负与让球落槌** | **胜平负锁【优势方胜】，让球精准锁【让平】** | **胜平负防【平局】，让球锁【受让方 +1 赢盘】** | **卡口诱空证伪 $\to$ 顺庄锁【让胜穿盘】** |
 
-### 2.3 四大做市流派（尖锐/商业/哨兵/交易所）在大小球卡口诱空局中的三盘对质矩阵
-
-当亚盘让球深达 `-0.75 / -1.0` 而总进球被人为卡死在 `2.25 / 2.5` 时，四大流派在 1X2、亚盘与大小球三端的协同动作直接锁定了赛果究竟是落入 **`1:0`（让平）** 还是 **`0:0 / 1:1`（冷平）**：
-
-| 机构流派与法定 CID 锚点 | 大小球盘口（OU）卡口动作 | 亚洲让球盘（AH）门槛与水位控制 | 1X2 胜平负平赔与独赢分流 | 做市商三盘联动抽水最大化机理 |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. 尖锐标杆流派**：平博 (`177/47`) | 大小球死卡 `2.25 @ 0.96` 或 `2.50 @ 1.04` 满水（隐含总进球 $\mathbb{E}[T] \le 2.15$） | 亚盘卡在 `-0.75 @ 0.98`（形态 A）或 `-0.75 @ 1.05`（形态 B）拒绝给低水穿盘 | 形态 A 平赔高悬 `3.65`（$\pi_D^* = 25.8\%$）；形态 B 平赔压至 `3.22`（$\pi_D^* = 29.4\%$） | 平博大小球水位直接锁死 Skellam 分布的右尾方差 $\text{Var}(D) = \mu_H + \mu_A$，物理剥夺净胜 $\ge 2$ 球空间 |
-| **2. 商业散户零售流派**：皇冠 (`545/3`)、Bet365 (`281/8`) | 初盘虚开 `2.50 @ 0.88` 诱买大球，中盘升水至 `1.06` 或退盘至 `2.25` | 亚盘维持 `-0.75 / -1.0` 深让假象，吸引散户觉得“强队至少进 2–3 球” | 压低热门独赢至 `1.50 ~ 1.60` 吸引串关；Crown 波胆将 `1:0` 压至 `5.40` | 散户受深让盘蛊惑同时重注“上盘穿盘 + 大球”，完场 `1:0` 令做市商在大球端 $100\%$ 通吃、亚盘端减半赔付 |
-| **3. 欧陆体系防守哨兵**：威廉希尔 (`115`)、立博 (`82`)、澳彩 (`80/1`) | 澳彩 (`1`) 大小球初盘即比市场浅开半档（直开 `2.25` 小球低水） | 澳彩亚盘卡在 `-0.75 @ 0.94` 中高水，利用 `half_refund` 半一机制控赔 | 若威廉/立博平赔 $\ge 3.60$ 则护航 `1:0`；若平赔 $\le 3.30$ 则直指 `0:0 / 1:1` | 澳彩大小球提前退档是识别“假深盘、真小球”的最强先行哨兵信号 |
-| **4. 交易所与特许共识池**：必发 (`2`)、香港马会 (`432/48`)、体彩 (`1129`) | 马会与体彩总进球数玩法中，`1` 球与 `2` 球奖金被压至全网最低 | **体彩 `-1` 让球胜平负将“让平（净胜 1 球）”赔率压低至 `3.15 ~ 3.30`** | 必发大小球 Under 2.5 出现持续机构大单扫货 | 体彩 `HHAD(-1)` 的“让平”项本身就是散户最少下注的盲区（$w_{\text{hcap-D}} \le 8\%$），`1:0` 完场通杀让胜与让负两头 |
-
-### 2.4 全周期五阶段（T-72h $\to$ T-15m）大小球卡口锁死 `1:0` 让平完整数值算例
-
-设 Tier-1 防守反击型强队主场迎战铁桶阵弱旅，以下完整推演做市商如何通过“亚盘维持 `-0.75` 深让 + 大小球由 `2.5` 退卡 `2.25` + 欧指高平赔排斥真平局”精准导演 `1:0` 经济型小胜（体彩让平）：
-
-| 时间窗口与演化阶段 | 平博 `177` 欧指与去水 $(\pi_H^*, \pi_D^*, \pi_A^*)$ | 皇冠 `3` / 平博 `47` 亚盘 ($h @ w_H / w_A$) | 大小球主盘 ($L_{\text{OU}} @ w_{\text{Over}} / w_{\text{Under}}$) | 双变量泊松 $(\mu_H, \mu_A)$ 与条件比 $\frac{\Pr(D=+1 \mid T\le 2)}{\Pr(D\ge 2 \mid T\le 2)}$ | Crown 波胆 (`1:0` / `2:0` / `0:0` / `1:1`) 与三盘清算损益 |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **W1：T-48h 初盘伪装** | `1.58 / 3.75 / 6.20` ($60.8\% / 25.1\% / 14.1\%$) | `-0.75 @ 0.88 / 1.00` | `2.50 @ 0.94 / 0.94` | $(1.62, \, 0.78)$，条件比 $= 1.48$ | `1:0 (6.20)`、`2:0 (6.50)`、`0:0 (9.50)`、`1:1 (7.00)`；初盘看似支持 `2:0` 穿盘 |
-| **W2：T-24h 大球升水** | `1.56 / 3.70 / 6.40` ($61.5\% / 25.4\% / 13.1\%$) | `-0.75 @ 0.92 / 0.96`（上盘微升水） | **`2.50 @ 1.04 / 0.84`（大球顶上满水！）** | $(1.52, \, 0.68)$，条件比升至 $1.76$ | `1:0` 降至 `5.80`，`2:0` 升至 `6.80`；做市商开始暗中压缩总进球期望 |
-| **W3：T-6h 退盘卡口** | `1.55 / 3.65 / 6.50`（平赔仍高悬 $\ge 3.60$） | `-0.75 @ 0.96 / 0.92`（死卡半一不退 `-0.5`） | **全网退盘至 `2.25 @ 0.92 / 0.96`** | $(1.40, \, 0.58)$，**条件比突破 $2.12$** | `1:0` 再砸至 `5.40`；散户仍迷信 `-0.75` 深盘追买让胜与大球 |
-| **W4：T-1h 首发锁死** | **`1.54 / 3.62 / 6.60`** ($62.1\% / 25.8\% / 12.1\%$) | **`-0.75 @ 0.98 / 0.90`**（高水阻穿盘） | **`2.25 @ 0.98 / 0.90`（小球低水封死）** | **$(1.34, \, 0.52)$，$\Pr(T \le 2) = 71.8\%$，条件比 $= 2.34$** | **`1:0 (5.10)` 独居波胆榜首**；体彩 `HHAD(-1)` 让平压至 `3.20` |
-| **W5：完场清算 (`1:0`)** | 胜平负主胜 `1.54` 顺利打出 | 亚盘 `-0.75` 仅赢半水（庄家兑付减半） | 大小球 `2.25` 大球 $100\%$ 全输（庄家净赚 $+52\%$） | Feng (2017) 领先后下半场进攻率下调 $-28\%$ 锁死 `1:0` | **三端落槌全中**：胜平负【主胜】+ 让球【让平】+ 比分【`1:0`】 |
-
 ---
 
 ## 三、落槌与次选防线
@@ -152,33 +129,12 @@ $$\Pi_{\text{bookie}}^{\text{Hcap-1X2}}(D=+1) = 1 - O_{\text{hcap-D}} w_{\text{h
 - **大球破锁证伪**：若临盘大小球逆势升档至 `2.75 / 3.0` 球且大球水位滑落至 $\le 0.88$ 中低水，说明总进球上限已被打开，卡口诱空假设立即证伪。
 - **亚盘与大小球双线升档共振证伪**：若临盘 3 小时内亚盘从 `-0.75` 升入 `-1.00 @ 0.84` 低水，且大小球同步从 `2.50` 升至 `2.75 @ 0.86`，代表做市商在总进球 $T$ 与净胜球 $D$ 双维度同步上调优势方进攻上限，此时应果断切换至 [04-tiered-defense-mismatch](04-tiered-defense-mismatch.md) 顺庄正路。
 - **超大球对攻解构分流证伪**：若亚盘虽挂 `-1.0 / -1.25` 高水，但大小球并非卡在 `2.25` 小球，而是逆势高开在 `3.25 / 3.50` 超大球盘口，则不属于“进球空间压缩卡口”，而是属于 [07-false-favorite-trap](07-false-favorite-trap.md) 的“开放对攻释放受让方进球解构穿盘”，此时比分应防 `2:1 / 2:2` 而非 `1:0 / 0:0`。
-
-### 4.1 大小球卡口锁让平/闷平 vs 临盘大球破锁真穿盘双轨对照复盘表
-
-| 复盘对账维度 | 正例剧本：半一高水 + 2.25 卡口局（完场 `1:0` 让平或 `1:1` 冷平） | 反例剧本：临盘大小球升 2.75 低水破锁局（完场 `3:0 / 2:0` 穿盘） | 赛后残差归因与防刻舟求剑准则 |
-| :--- | :--- | :--- | :--- |
-| **亚盘与大小球几何张力** | 亚盘 `-0.75 / -1.0` 深让，大小球却死卡 `2.25 / 2.5` 满水（严重倒挂） | 亚盘 `-1.0 @ 0.84` 低水，大小球同步升至 `2.75 @ 0.86`（几何自洽） | 违背 $(T, D)$ 奇偶互锁去追深盘穿盘，赛后计入 `Gap-3 (三盘几何失察)` |
-| **Skellam 穿盘支撑集** | $T \le 2$ 占 $70\%+$，$D \ge 2$ 仅剩 `{2:0}` 单点，`1:0` 概率是 `2:0` 的 $2.2$ 倍 | $T \ge 3$ 占 $55\%+$，`2:0 / 3:0 / 3:1` 多点支撑 $D \ge 2$ 穿盘 | 严禁在 $\mathbb{E}[T] \le 2.15$ 的小球卡口局单挑 `-1.5` 让胜 |
-| **欧指平赔分流开关** | 平赔 $\ge 3.50$ 高悬 $\to$ 锁 `1:0` 让平；平赔 $\le 3.30$ 下压 $\to$ 锁 `0:0 / 1:1` | 平赔高企 $\ge 4.00$ 且主胜去水率 $\ge 66\%$ $\to$ 正路大胜 | 严格区分形态 A（`1:0` 小胜让平）与形态 B（`0:0/1:1` 闷平） |
-| **下半场领先收缩效应** | 强队 `1:0` 领先后主动降速控球（Feng 2017 $\lambda_H$ 衰减 $-28\%$） | 强队全场高压逼抢，尾盘 75–90m 替补扩大比分 | 结合教头战术风格验证领先收缩傾向 |
-| **CORP 与对数得分审计** | 精准锁定【让平】或【受让 +1】，规避上盘赢半/走水耗损 | 识别临盘破锁信号及时切换正路穿盘 | 遵循 [10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md) 概率校准纪律 |
-
-### 4.2 十步推演机位勾选与 19 篇学术原典定理逐条核验清单
-
-| 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
-| :---: | :--- | :--- | :--- |
-| **Step 2 欧洲指数** | 核查平博 (`177`) 与五巨头平赔水位，判定属形态 A（高平赔）还是形态 B（低平赔） | Goto (2026) OO-EPC；Štrumbelj (2014)；Kaunitz (2017) | 形态 A 平赔 $\ge 3.50$ 且主胜去水居首；形态 B 平赔 $\le 3.35$ |
-| **Step 3 亚洲让球** | 检验亚盘是否处于 `-0.75`（半一）中高水或 `-1.0`（一球）高水阻穿状态 | Constantinou (2022) `.75` 半一赢半保護机制；Hegarty-Whelan (2023) | 亚盘上盘水位 $\ge 0.94$，拒绝给出 $\le 0.82$ 的无条件穿盘超低水 |
-| **Step 6 伤停阵容** | 检查优势方是否缺乏替补爆点或面临双赛轮换控场需求 | Macri et al. (2025) 动态泊松与首发窗口权重；Winkelmann (2026) | 临盘大小球未因首发公布而升档破锁 |
-| **Step 8 大小球波胆** | 核算 $(T, D)$ 奇偶同余锁死方程与条件概率比 $\Pr(D=+1 \mid T\le 2)/\Pr(D\ge 2 \mid T\le 2)$ | Feng et al. (2017) 与 Egidi et al. (2018) 双变量泊松-Skellam 几何相容性定理 | 大小球死卡 `2.0 / 2.25 / 2.5` 高水，波胆 `1:0` 或 `1:1` 独降领跑 |
-| **Step 9 庄散博弈** | 代入式 (3a)–(3b) 核算 `1:0` 落点下做市商在 OU、AH、HHAD 三池的联合收益率 | Levitt (2004) 净赔付极小化；Dimitriadis (2021) CORP；GW-CPA & e-process | 让球列刚性锁定【让平】或【受让 +1】，推荐比分严格收敛在 $\le 2$ 球区间 |
-
 - **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)、[08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md)、[09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)、[10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md)、[11-conditional-predictive-ability-and-e-processes](../concepts/11-conditional-predictive-ability-and-e-processes.md)、[05-draw-compression-lock](05-draw-compression-lock.md)、[07-false-favorite-trap](07-false-favorite-trap.md)。
 
 ---
 
-## 五、学术原典脚注与物理页码原句锚点（Per-Claim Attribution）
+## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12: "Goal arrivals follow a non-homogeneous time- and state-dependent Poisson process coupling total-goals (Over/Under) and goal-difference (Asian Handicap) distributions... The support of the goal difference is strictly bounded by total goals scored."
-[^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores*, arXiv:1802.08848, Section 2–3 & Table 1–3, pp. 3–9: "Jointly modeling home and away goal counts $(X, Y)$ links the marginal distribution of total goals $X+Y$ directly to the Skellam-type distribution of goal difference $X-Y$."
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18: "On a $-0.75$ Asian Handicap line, a one-goal victory by the favorite yields only half of the quoted net payout, protecting the bookmaker against narrow 1-0 outcomes."
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12.
+[^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores*, arXiv:1802.08848, Section 2–3 & Table 1–3, pp. 3–9.
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.

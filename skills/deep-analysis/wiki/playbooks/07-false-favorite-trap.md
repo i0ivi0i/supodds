@@ -115,29 +115,6 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 | **`-1.50` 满水 ($w_S \ge 1.05$)** | **`3.50 / 3.75` 低水** | **$(2.45, 1.25)$** | **$71.3\%$** | **$1.92$ 球 (极宽)** | **$33.8\%$ (穿盘瓦解)** | $0.0\%$ (生死盘全输) | 受让方进 1–2 球直接击穿 `-1.5` 生死盘，锁死受让胜 |
 | **深盘 `1.5/1.25` 连退至 `1.0` 整球盘** | **逆势从 `2.75` 升至 `3.0` 球** | **$(\mu_{\text{fav}}\downarrow, \, \mu_{\text{dog}}\uparrow\uparrow)$** | **$>68.0\%$** | **$1.80+$ 球** | **$<32.0\%$ (后防崩盘)** | **退整球吸筹买命盘** | **战法 07 退档吸筹爆冷态**：平博欧指暴涨 $\ge +0.15$ + 必发平赔狂拉 $\ge +0.50$ 走两头 $\to$ 严禁误判为降维护盘，直接覆盖**受让爆冷独赢** |
 
-### 3.3 四大做市流派（尖锐/商业/哨兵/交易所）在深盘满水派发与超大球对攻局中的对质矩阵
-
-在客场名气豪门深让（$\le -1.0 / -1.25$）且大小球飙升至 $\ge 3.25 / 3.50$ 的开放对攻局中，四大流派在临盘 6 小时（W4/W5）的盘路裂变直接揭示了做市商的高位派发（Distribution）意图：
-
-| 机构流派与法定 CID 锚点 | 亚洲让球盘（AH）升盘挂满水动作 | 1X2 胜平负临盘 6h 反抽与分流 | 大小球（OU）超大球开放动作 | 做市商派发账本与 `Underdog Upset Hedge` 触发 |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. 尖锐标杆流派**：平博 (`177/47`) | 亚盘 `-1.25` 上盘贴水长期高挂 `1.04 ~ 1.08` 满水（受让 `+1.25` 压至 `0.80 ~ 0.84` 低水） | **热门独赢在临盘 6h 滞涨反抽**（如从 `1.42` 回升至 `1.51`），受让独赢从 `7.20` 暴跌至 `5.60` | 大小球高开 `3.50 @ 0.88` 低水，明牌确认双方对攻、后防不设防 | 触发 `【掩护出货算子】` 与 `Underdog Upset Hedge`：平博临盘反抽热门、暴砸受让，警示热门连 1 球小胜都未必稳 |
-| **2. 商业散户零售流派**：皇冠 (`545/3`)、Bet365 (`281/8`) | 借豪门 3 连胜题材从中盘 `-1.0` 强升 `-1.25 / -1.5`，但上盘挂 `1.05` 超高满水大口接单 | 1X2 热门赔率维持 `1.44` 表面低位吸引散户串关，平赔顶在 `4.80+` | 大球 `3.25 / 3.5` 低水鼓励散户买“豪门大比分屠杀” | 顺应 Levitt (2004) 客场热门偏见（公众注单占 $70.2\%$），在最高水位向上盘狂热散户派发筹码 |
-| **3. 欧陆体系防守哨兵**：威廉希尔 (`115`)、立博 (`82`)、澳彩 (`80/1`) | 澳彩 (`1`) 拒绝跟升 `-1.25`，死守 `-1.0 @ 0.98` 高水（比商业庄浅半档） | 威廉/立博在临盘下调平赔（`4.60 \to 4.20`）与受让主胜（`6.50 \to 5.40`） | 澳彩大小球开 `3.25 @ 0.84` 低水，确认主队受让方具备强力破门能力 | 哨兵亚盘“拒升深档”与欧指“暗降受让”，双重锁定客场豪门穿盘无望 |
-| **4. 交易所与特许共识池**：必发 (`2`)、香港马会 (`432/48`)、体彩 (`1129`) | 必发亚盘上盘虽然散户买单汹涌，但机构在 `2.04` 满水位无限量挂出卖单（Lay）供给 | 马会 (`432`) 与体彩 (`1129`) 的让球平（`+1` 平）与受让胜赔率显著低于理论值 | Crown 波胆中 `1:2 (8.00)`、`2:2 (11.0)`、`2:3 (19.0)` 高比分带球项显著压低 | 必发满水无限供应坐实庄家绝不担心上盘打穿；完场 `2:1 / 2:2` 通吃深盘 |
-
-### 3.4 全周期五阶段（T-72h $\to$ T-15m）客场豪门深盘满水派发与对攻解构完整算例
-
-设 Tier-1 客场 3 连胜进攻豪门挑战主场球风彪悍的中游球队（散户受客场热门偏见与热手谬误双重驱动，上盘注码占比高达 $w_{\text{fav}} = 0.78$）。以下完整推演做市商如何通过“升盘挂满水 + 超大球释放主队进球 + 临盘平博反抽”收割全场：
-
-| 时间窗口与演化阶段 | 平博 `177` 欧指 ($O_H / O_D / O_A$) 与 $\Delta_{\text{revert}}^{\text{Pin}}$ | 皇冠 `3` / 平博 `47` 亚盘 ($h @ w_{\text{dog}} / w_{\text{fav}}$) | 大小球主盘 ($M_{\text{OU}}$) 与隐含进球 $(\mu_{\text{dog}}, \mu_{\text{fav}})$ | 受让主队破门率 $\Pr(Y_{\text{dog}}\ge 1)$ 与穿盘率 $P_{S2}$ | 做市商上盘穿仓敞口 vs 下盘留存利润演算 |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **W1：T-48h 初盘建仓** | `6.20 / 4.50 / 1.48`（客胜去水 $65.2\%$） | 主受让 `+1.00 @ 0.96 / 0.92`（客让一球中水） | `3.00 @ 0.90 / 0.98`；$(\mu_{\text{dog}}=0.98, \, \mu_{\text{fav}}=2.02)$ | 主队破门率 $62.5\%$，客穿盘率 $41.2\%$ | 散户初盘押客队 $w_{\text{fav}}=0.70$，庄家一球盘走水缓冲尚可控 |
-| **W2：T-24h 强升诱上** | `6.80 / 4.75 / 1.42`（顺应连胜热度下调） | **商业庄强升客让 `-1.25 @ 1.02`**（主受让 `+1.25 @ 0.86`） | **升至 `3.25 @ 0.88 / 1.00`**；$(\mu_{\text{dog}}=1.05, \, \mu_{\text{fav}}=2.20)$ | 主队破门率 $65.0\%$，客穿盘率降至 $38.0\%$ | 散户见升盘 `-1.25` 且赔率 `2.02` 满水极具诱惑，注码涌入使 $w_{\text{fav}} \to 0.78$ |
-| **W3：T-6h 满水派发** | `6.40 / 4.65 / 1.45`（平博客胜停止下跌） | **客让 `-1.25` 贴水推高至 `1.06` 满水**（主受让 `+1.25 @ 0.82`） | **再升 `3.50 @ 0.92 / 0.96`**；$(\mu_{\text{dog}}=1.18, \, \mu_{\text{fav}}=2.32)$ | **主队破门率跃升至 $69.3\%$**，Skellam 标准差扩至 $1.87$ 球 | 若客队 $\ge 2$ 球穿盘，庄家净亏 $-60.7\%$（绝对禁赔死穴！庄家绝无可能让其穿盘） |
-| **W4：T-1h 临盘反抽** | **平博客胜反抽至 `1.52`，主胜暴跌至 `5.50`** ($\Delta_{\text{revert}} = +0.10$) | **客让 `-1.25 @ 1.08` 极值满水（澳彩退回 `-1.0 @ 0.98`）** | `3.50 @ 0.86 / 1.02`（确认大球开放对攻） | **主队破门率 $71.5\%$，客穿盘率坍缩至 $34.1\%$** | 首发公布客队防线轮换，聪明钱疯狂抢筹主受让 `+1.25 @ 0.80` 与冷平/主胜 |
-| **W5：完场清算 (`2:2` 或 `2:3`)** | 若 `2:2` 冷平：1X2 池庄家通吃 $78\%$ 客胜重注 | 若 `2:3` 客赢 1 球：亚盘 `-1.25` 上盘输半、下盘赢半，体彩让平通杀 | 大球 `3.50` 顺利打出（主队攻入 2 球彻底解构客队深盘） | 印证 Feng (2017) 超大球对攻解构穿盘定理 | **无论 `2:2` 冷平还是 `2:3` 赢球输盘，受让 `+1.25` 下盘稳操胜券！** |
-
 ---
 
 ## 四、落槌与次选防线
@@ -152,35 +129,14 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 - **临盘杀水封口证伪**：若临盘平博欧指继续单边下砸（如跌破 `1.40`），且亚盘贴水从满水断崖回压至 $\le 0.85$ 低水、大小球控制在 `2.5 / 2.75` 常规盘位，说明做市商在临盘完成真金白银封口设防，派发假设立即证伪。
 - **去泡沫均值回归保护**：若欧指虽从早盘过度低位小幅上浮，但始终未突破当前亚盘档位的 Constantinou (2022) 公允折算上限，且亚盘主盘贴水稳守 $\le 0.94$ 中水未退档，则属于正常去泡沫（De-bubbling），严禁滥用本战法一刀切判热门死刑。
 - **小球卡口单边控场分流证伪**：若亚盘挂 `-1.0 / -1.25` 满水，但大小球并未高开 $\ge 3.25$，而是反向死卡在 `2.25 / 2.50` 高水（即 $\mu_{\text{dog}} \le 0.50$，受让方缺乏破门能力），则不属于对攻解构型，应转入 [06-ou-handicap-divergence](06-ou-handicap-divergence.md) 按 `1:0` 经济小胜（让平）或 `0:0` 闷平处理。
-
-### 5.1 深盘满水派发对攻解构 vs 深盘超低水真防屠杀双轨对照复盘表
-
-| 复盘对账维度 | 正例剧本：客场豪门 `-1.25` 满水 + `3.5` 超大球对攻解构局（完场 `2:2 / 1:2`） | 反例剧本：豪门 `-1.25` 临盘杀入 `0.80` 低水 + `2.75` 控场局（完场 `0:3` 穿盘） | 赛后残差归因与防刻舟求剑准则 |
-| :--- | :--- | :--- | :--- |
-| **亚盘贴水与分位墙位置** | 上盘贴水长期悬在 `1.02 ~ 1.08`（触及 Hegarty-Whelan 90% 分位阻力墙 $2.08$） | 上盘贴水在临盘压死在 `0.78 ~ 0.84`（处于 10%–25% 超低水分位安全区） | 满水派发 vs 低水封口是区分庄家“诱上”与“防穿”的核心分水岭 |
-| **平博 (`177`) 临盘 6h 方向** | **热门独赢滞涨反抽 ($\Delta_{\text{revert}} > 0$)**，受让方独赢暴跌设防 | **热门独赢继续单边下砸 ($\Delta_{\text{revert}} < 0$)**，去水胜率突破 $70\%$ | 核查契约卡 `delta_p_pin`：临盘负向跳水触发 `Underdog Upset Hedge` |
-| **大小球与受让方进球 $\mu_{\text{dog}}$** | 大小球飙至 `3.25 / 3.50` 低水，$\mu_{\text{dog}} \ge 1.15$ 球（破门率 $>68\%$） | 大小球稳守 `2.75 / 3.00`，受让方 xG 低迷（$\mu_{\text{dog}} \le 0.65$ 球，易被零封） | 依式 (3) 联立 $(M_{\text{OU}}, \Delta \mu)$ 精确解出受让方破门期望 |
-| **散户行为偏差共振度** | 客场作战 + 近期 $\ge 3$ 连胜，散户热门注单占比 $w_{\text{fav}} \ge 70.2\%$ | 主场常规让球或刚经历平局降温，筹码分布相对均衡 | 联动 Levitt (2004) Table I 客场热门偏见与 Andrikogiannopoulou 热手审计 |
-| **赛后残差归因分类** | 若盲目信豪门名气追 `-1.25` 穿盘，计入 `Gap-2 (名气/连胜偏见未剥离)` | 临盘杀水封口后顺庄正路穿盘，校准无偏 | 严禁被单场豪门名气绑架，100% 锚定终盘贴水与总进球耦合 |
-
-### 5.2 十步推演机位勾选与 19 篇学术原典定理逐条核验清单
-
-| 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
-| :---: | :--- | :--- | :--- |
-| **Step 2 欧洲指数** | 监测平博 (`177`) 热门独赢在临盘 6h 是否滞涨反抽、受让独赢是否暗降 | Goto (2026) OO-EPC；Štrumbelj (2014)；Kaunitz (2017) 跨机构共识 | 平博热门去水胜率临盘回落（$\Delta \pi_{\text{pin}} \le -1.2\%$），商业庄维持表面低赔引流 |
-| **Step 3 亚洲让球** | 核查强队（尤其客场）升盘后是否长期挂 $w_S \ge 1.00$ 满水拒不杀水 | Hegarty & Whelan (2023) Figure 1 亚盘 90% 分位墙 ($O_S = 2.08$)；Constantinou (2022) | 亚盘主盘贴水 $w_S \in [1.00, 1.09]$，或欧亚折算背离 $\Delta_{\text{AH-1X2}} \ge +0.12$ |
-| **Step 5 交锋近况** | 审计客场热门是否叠加 $\ge 3$ 连胜热手溢价与散户盲目追捧 | Levitt (2004) Table I 客场热门赢盘率 $46.6\%$；Andrikogiannopoulou (2011) Table 6 | 客场深让或连胜大热，公众资金集中度处于 $>68\%$ 极值区 |
-| **Step 8 大小球波胆** | 代入式 (3) 求解受让方期望进球 $\mu_{\text{dog}} = (M_{\text{OU}} - \Delta \mu)/2$ 与破门率 | Feng et al. (2017) 与 Egidi et al. (2018) 双变量泊松-Skellam 方差膨胀定理 | $M_{\text{OU}} \ge 3.25$ 且 $\Pr(Y_{\text{dog}} \ge 1) \ge 65\%$，波胆 `2:1 / 2:2` 低位设防 |
-| **Step 9 庄散博弈** | 执行式 (4) 去泡沫 vs 满水派发二元裁决，激活 `Underdog Upset Hedge` | Macri (2025) 首发窗口权重；Dimitriadis (2021) CORP；GW-CPA & e-process | 让球盘锁死受让方 `+1/+2` 赢盘（或让平），胜平负双选必防高比分冷平/冷负 |
-
 - **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[05-forecast-evaluation-and-bias-audit](../concepts/05-forecast-evaluation-and-bias-audit.md)、[06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)、[07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)、[08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md)、[09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)、[10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md)、[11-conditional-predictive-ability-and-e-processes](../concepts/11-conditional-predictive-ability-and-e-processes.md)、[03-price-over-handicap](03-price-over-handicap.md)、[06-ou-handicap-divergence](06-ou-handicap-divergence.md)。
 
 ---
 
-## 六、学术原典脚注与物理页码原句锚点（Per-Claim Attribution）
+## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section III & Table I–VI, pp. 10–22 (Physical pp. 8–16, 34, 37): "Visiting favorites attract a disproportionately large share of public wagers while winning against the spread less than 50 percent of the time, generating substantial excess returns for bookmakers... On road favorites, 70.2 percent of bets and 67.3 percent of dollars are placed on the favorite, yet road favorites win against the spread only 46.6 percent of the time."
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12 (Physical pp. 4–16): "High total-goal thresholds coupled with deep handicaps imply significant goal-scoring intensity from the underdog, increasing the variance of the final goal differential... Goal arrivals follow a non-homogeneous time- and state-dependent Poisson process where scoring intensity accelerates sharply in the final 15 minutes."
-[^macri_2025_dynamic]: Macri (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–4 & Table 1–7, pp. 4–11 (Physical pp. 6–19): "Late pre-match rebounds in sharp bookmaker odds reflect updated lineup and market information that overrides early public favorite pricing... By placing continuous spike-and-slab shrinkage priors on the regression coefficients, the model automatically shrinks irrelevant match covariates toward zero while retaining high-signal predictors."
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, SSRN 1786559, Section 3–5 & Table 1–8, pp. 11–20 (Physical pp. 16–21, 30–32): "Controlling for bookmaker implied probabilities and individual fixed effects, bettors exhibit a strong hot-hand fallacy with respect to team performance (increasing their propensity to bet on teams on 1-, 2-, and 3-game winning streaks by 0.63%, 2.53%, and 4.18%, respectively)."
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, Section 2–5, Equations (1)–(34), Table 1–7 & Figure 1–7, pp. 1–31 (Physical pp. 9, 18–30): "In contrast, we find that the Asian handicap betting market behaves in an efficient manner for the same set of matches. This market shows no pattern of favorite-longshot bias, its implied probabilities are unbiased and its implied ex ante expected loss rates accurately predict the actual ex post loss rates."
+[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section III & Table I–VI, pp. 8–16, 34, 37.
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 4–16.
+[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–4 & Table 1–7, pp. 6–19.
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, SSRN 1786559, Section 3–5 & Table 1–8, pp. 16–21, 30–32.
+[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, Section 2–5, Table 1–7 & Figure 1–7, pp. 9, 18–30.

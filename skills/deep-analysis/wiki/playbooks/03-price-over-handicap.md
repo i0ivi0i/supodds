@@ -115,29 +115,6 @@ Constantinou (2022, Table 1–3, pp. 6–10) 基于欧洲 14 个联赛 $N = 39,9
 | **大小球与 Skellam $(T, D)$ 耦合** | 大小球死卡 `2.25/2.5` 高水，压缩净胜球方差 | 大小球维持实盘中低水，进攻预期未受损 | 大小球同步升档压低大球贴水，释放穿盘空间 |
 | **十步推演标准裁决** | **100% 服从亚盘防守底线 $\to$ 锁受让方下盘 + 防冷平** | **剥离早期情绪溢价 $\to$ 按终盘实盘去水胜率顺正路** | **改判 [04-tiered-defense-mismatch](04-tiered-defense-mismatch.md) 顺庄正路** |
 
-### 2.3 四大做市流派（尖锐/商业/哨兵/交易所）在欧亚背离出货局中的分账对质矩阵
-
-在欧指 1X2 与亚洲让球盘（AH）发生结构性劈叉时，四大流派在两个市场的报价行为直接暴露了做市商的内部对冲账本（详见 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 与 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)）：
-
-| 机构流派与法定 CID 锚点 | 1X2 胜平负市场动作与去水胜率 | 亚洲让球盘（AH）动作与折合胜率 | 跨市场贴水背离 $\Delta_{\text{AH-1X2}}$ | 做市商跨市场引流与出货账本破译 |
-| :--- | :--- | :--- | :---: | :--- |
-| **1. 尖锐标杆流派**：平博 (`177/47`) | 1X2 热门胜赔 `1.52`（去水 $\pi_H^{\text{1X2}} = 63.8\%$，拒绝跟跌商业庄） | 亚盘卡在 `-0.75 @ 1.02` 高水（折合胜率 $p_H^{\text{AH}} = 57.5\%$，拒绝升 `-1.0`） | $+0.24$（亚盘比欧指显著看衰热门） | 平博亚盘（抽水仅 $2.1\%$）直接承受职业大单冲击，其 `-0.75` 高水拒赔是全场最真实的实力上限锚点 |
-| **2. 商业散户零售流派**：皇冠 (`545/3`)、Bet365 (`281/8`) | **1X2 热门胜赔从 `1.55` 单边狂砸至 `1.42`**（营造热门稳赢假象） | **皇冠亚盘 `-0.75` 贴水反而从 `0.88` 逆势飙升至 `1.06` 满水**（欧降亚升） | **$+0.34$（极端背离）** | 触发 `【掩护出货算子】`：在 $5.5\%$ 高抽水 1X2 市场降赔当诱饵，把散户引流进 `-0.75` 亚盘送“赢1球赢半”便宜 |
-| **3. 欧陆体系防守哨兵**：威廉希尔 (`115`)、立博 (`82`)、澳彩 (`80/1`) | 威廉/立博下调主胜至 `1.44`，但**平赔逆势压低至 `3.75`**（低于理论值 `4.40`） | 澳彩 (`1`) 初盘即浅开 `-0.75 @ 0.96`，全程拒绝升入 `-1.0` 一球盘 | $+0.22$（浅开卡死） | 澳彩亚盘浅开半档拒绝给予 `-1.0` 走水护垫，威廉平赔暗藏冷平防线 |
-| **4. 交易所与特许共识池**：必发 (`2`)、香港马会 (`432/48`)、体彩 (`1129`) | 体彩 (`1129`) 将独赢杀至 `1.33`；马会 (`432`) 胜赔 `1.40` 但平赔压至 `3.65` | 马会 (`48`) 让球盘卡在 `-0.5/-1.0 @ 1.00` 高水；必发亚盘上盘卖单堆积 | $+0.26$（全线拒防穿盘） | 散户在体彩与商业庄抢买独赢/半一上盘，机构在亚盘受让端 (`+0.75`) 建立海量多头头寸 |
-
-### 2.4 全周期五阶段（T-72h $\to$ T-15m）欧降亚升跨市场背离完整数值算例
-
-设 Tier-1 传统劲旅主场迎战中游韧性球队，以下完整展示做市商如何通过“欧指单边连降 + 亚盘浅卡满水”实施跨市场高位派发（设公允基准：欧指 `1.45` 对应 `-1.0 @ 0.88` 或 `-0.75 @ 0.68`）：
-
-| 时间窗口与演化阶段 | 商业庄 `281` 欧指 ($O_H / O_D / O_A$) | 平博 `177` 欧指与去水胜率 $\pi_H^{\text{1X2}}$ | 皇冠 `3` / 平博 `47` 亚盘 ($h @ w_{\text{actual}}$) | 理论公允贴水 $w_{\text{fair}}(-0.75)$ 与背离 $\Delta_{\text{AH-1X2}}$ | 大小球与 Hegarty-Whelan 双市场合成胜率 $\pi_H^{\text{joint}}$ |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **W1：T-48h 初盘同步** | `1.58 / 3.90 / 5.80` | `1.61 / 4.02 / 5.95` ($\pi_H = 60.2\%$) | `-0.75 @ 0.86 / 1.02` | $w_{\text{fair}} = 0.82$，$\Delta_{\text{AH-1X2}} = +0.04$（基本自洽） | 大小球 `2.50 @ 0.90`；合成胜率 $\pi_H^{\text{joint}} = 59.5\%$（初盘均衡） |
-| **W2：T-24h 欧指先行** | **主胜下调至 `1.50`**，平赔 `4.10` | `1.56 / 4.05 / 6.20` ($\pi_H = 62.1\%$) | **`-0.75 @ 0.92 / 0.96`（亚盘不降反升！）** | $w_{\text{fair}} = 0.75$，**$\Delta_{\text{AH-1X2}} = +0.17$（背离初显）** | 欧指胜率升 $+1.9\%$，亚盘却升水 $+0.06$；大小球 `2.50 @ 0.96` 滞涨 |
-| **W3：T-6h 劈叉扩大** | **主胜再砸至 `1.45`**，营造稳胜 | `1.53 / 3.95 / 6.40` ($\pi_H = 63.3\%$) | **`-0.75 @ 0.98 / 0.90`（死卡半一拒升 `-1.0`）** | $w_{\text{fair}} = 0.70$，**$\Delta_{\text{AH-1X2}} = +0.28$（严重背离）** | 散户见欧指 `1.45` 还能买 `-0.75`（赢1球赢半），疯狂涌入上盘 |
-| **W4：T-1h 首发确认** | **`1.42 / 4.20 / 7.50`**（广告极致） | `1.52 / 3.80 / 6.30`（平赔暗降） | **`-0.75 @ 1.04 / 0.84`（上盘顶上超高满水！）** | $w_{\text{fair}} = 0.68$，**$\Delta_{\text{AH-1X2}} = +0.36$（背离极值）** | 大小球退守 `2.25 @ 0.92`；双市场合成胜率 $\pi_H^{\text{joint}} = 56.4\%$（较欧指低估 $-7.4\%$！） |
-| **W5：完场清算 (`1:1`)** | 1X2 热门独赢全军覆没 | 平博低平赔 `3.80` 兑现冷平 | **亚盘 `-0.75` 上盘全输，受让 `+0.75 @ 0.84` 全赢** | 跨市场无套利引力强制将赛果拉回亚盘防守端 | 印证 Constantinou (2022)：当欧亚背离 $\Delta_{\text{AH-1X2}} \ge +0.15$ 时，亚盘拥有绝对否决权 |
-
 ---
 
 ## 三、落槌与次选防线
@@ -155,33 +132,12 @@ Constantinou (2022, Table 1–3, pp. 6–10) 基于欧洲 14 个联赛 $N = 39,9
 - **临盘补档压水证伪**：若临盘 3 小时内平博与皇冠亚盘补升一档（对齐欧指理论档位）并将贴水压入 $\le 0.85$ 低水，说明属于早盘亚盘滞后、临盘真实补防，出货假设立即证伪（参见 [09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)）。
 - **体彩结构性低开隔离法则**：国内竞彩（`1129`）因 $88\%$ 固定返还率（抽水约 $12\%$），其热门独赢表面数字天然低于外围 `0.12 ~ 0.18`；绝不可将体彩与外围亚盘的静态水差误判为跨市场背离，必须使用同一流派外围机构（如平博 `177` 对平博 `47`、Bet365 `281` 对 `8`）进行同源无套利对标。
 - **整数盘走水护垫误判证伪**：若欧指 `1.50`（去水胜率 $63.5\%$）对应亚盘已升入 `-1.00 @ 0.94` 整数一球中水，而非卡在 `-0.75` 满水，则此时 $\Delta_{\text{AH-1X2}}(-1.0) \approx 0.00$ 处于完全公允对齐状态，严禁将整数盘正常中水误判为欧亚背离。
-
-### 4.1 欧亚背离真出货 vs 早盘滞后临盘补档双轨对照复盘表
-
-| 复盘对账维度 | 正例剧本：欧降亚升浅卡满水出货局（完场 `1:1 / 0:1` 下盘全赢） | 反例剧本：早盘亚盘滞后 + 临盘跨档补升封死低水局（完场 `2:0 / 3:0` 穿盘） | 赛后残差归因与防刻舟求剑准则 |
-| :--- | :--- | :--- | :--- |
-| **欧指 1X2 走势特征** | 商业庄 (`281/82`) 单边砸至 `1.42`，但平博 (`177`) 停在 `1.52` 且平赔暗降 | 平博 (`177`) 与商业庄同步单边下砸至 `1.42`，去水胜率突破 $66.5\%$ | 区分“商业庄单边广告降赔”与“平博领跌全网共识降赔” |
-| **亚盘档位与贴水定格** | 全程死卡 `-0.75` 拒升 `-1.0`，且临盘贴水升至 `1.02 ~ 1.06` 满水 | 早盘暂卡 `-0.75 @ 0.84`，**临盘 3h 跨档补升至 `-1.0 @ 0.84` 低水** | 契约卡 `ah_euro_gap` 在正例中 $\ge +0.20$，在反例中临盘归零（$\le 0.00$） |
-| **四分之一盘便宜度检验** | 给散户保留“赢 1 球即赢半水”的 `-0.75` 虚假福利，实则准备平局全杀 | 临盘撤除 `-0.75` 赢半福利，升入 `-1.0 / -1.25` 提高上盘赢盘门槛 | 凡庄家真防热门大胜，必在临盘拔高亚盘门槛或封死 $\le 0.84$ 超低水 |
-| **大小球与波胆交叉印证** | 大小球卡在 `2.25 / 2.5` 高水，`1:1` 波胆压至全网最低 | 大小球升至 `2.75 / 3.0` 低水，`2:0 / 3:0` 波胆大幅下调 | 联动 [06-ou-handicap-divergence](06-ou-handicap-divergence.md) 验证总进球支撑 |
-| **赛后 MZ 回归与残差分类** | 若被欧指表面低赔诱骗买独赢，赛后归入 `Gap-3 (跨市场折算失察)` | 临盘补档后顺庄正路，归入 `Noise` / 校准通过 | 严格执行 `01-论文与庄家复盘.md` 残差分类矩阵 |
-
-### 4.2 十步推演机位勾选与 19 篇学术原典定理逐条核验清单
-
-| 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
-| :---: | :--- | :--- | :--- |
-| **Step 2 欧洲指数** | 提取平博 (`177`) OO-EPC 去水胜率 $\pi_H^*$，并与商业庄 (`281/545`) 降赔幅度比对 | Goto (2026) OO-EPC；Štrumbelj (2014)；Kaunitz (2017) 跨机构离群收敛 | 商业庄大幅降独赢，平博独赢高于商业庄且平局/受让去水率坚挺 |
-| **Step 3 亚洲让球** | 代入式 (1a)–(1d) 计算理论贴水 $w_{\text{fair}}(h)$ 与背离算子 $\Delta_{\text{AH-1X2}}$ | Constantinou (2022) 四分之一球分拆方程；Hegarty-Whelan (2023) 双市场权重 | $\Delta_{\text{AH-1X2}} \ge +0.08$（满水拒赔）或亚盘档位比欧指理论档位浅开 $\ge 1$ 档 |
-| **Step 6 伤停阵容** | 核查临盘 3 小时首发窗口（W4/W5）亚盘是否发生补升档位动作 | Macri et al. (2025) 时间加权似然与首发窗口 $\text{PIP}=0.964$；Winkelmann (2026) | 临盘 $t_{\text{latest}}$ 亚盘仍未补档、水位维持 $\ge 0.98$ 高水 |
-| **Step 8 大小球波胆** | 检查大小球是否拒绝配合欧指降赔而卡在中低档位 | Feng et al. (2017) & Egidi et al. (2018) Skellam 净胜球分布 | 大小球未给穿盘空间，波胆 `1:1 / 0:1` 防守严密 |
-| **Step 9 庄散博弈** | 核算 `-0.75 / -0.25` 浅盘诱买对散户期望收益率的剥削幅度 | Levitt (2004) 净赔付极小化；Dimitriadis (2021) CORP；GW-CPA & e-process | 100% 服从亚盘防守底线锁受让下盘，胜平负严禁遗漏受让方独赢/平局 |
-
 - **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)、[08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md)、[09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)、[10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md)、[11-conditional-predictive-ability-and-e-processes](../concepts/11-conditional-predictive-ability-and-e-processes.md)、[07-false-favorite-trap](07-false-favorite-trap.md)、[10-multi-book-consensus-collapse](10-multi-book-consensus-collapse.md)。
 
 ---
 
-## 五、学术原典脚注与物理页码原句锚点（Per-Claim Attribution）
+## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18: "Across 39,995 matches in 14 European leagues, Asian Handicap markets operate at substantially lower bookmaker margins than 1X2 markets and enforce strict arbitrage boundaries against 1X2 implied probabilities... Quarter-goal handicaps split stakes equally between adjacent whole and half-goal lines."
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Football Results and Market Efficiency Using Dual 1X2 and Asian Handicap Markets*, MPRA Paper No. 116925, Section 3–5 & Table 1–10, pp. 8–19: "Cross-market implied probability differentials between 1X2 and Asian Handicap lines isolate genuine information shifts from retail sentiment... Combining information from both markets improves out-of-sample log-loss and Brier score performance."
-[^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence*, arXiv:2604.17194, Section 2–3 & Table 1–4, pp. 1–7: "Under the Efficient Market Hypothesis, de-vigged probabilities derived via Equal-Profitability Confidence provide an unbiased baseline for cross-market fair price benchmarking."
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.
+[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Football Results and Market Efficiency Using Dual 1X2 and Asian Handicap Markets*, MPRA Paper No. 116925, Section 3–5 & Table 1–10, pp. 8–19.
+[^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence*, arXiv:2604.17194, Section 2–3 & Table 1–4, pp. 1–7.

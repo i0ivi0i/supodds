@@ -56,7 +56,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 8.5：Wiki OKF v0.2 沉淀与 Evo 自进化闭环（归属 `references/03`）
 
-- 读取 `references/03-巡检与Evo环境.md`：单向沉淀经验至 `skills/deep-analysis/wiki/` 并增量同步 `graphify-out/graph.json`；调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（禁裸读轨迹 JSON），若达双阈值（`evolution_due: true` 且 `new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）即全自动驱动 `EvolutionSession` 70/30 验证与晋升。
+- 读取 `references/03-巡检与Evo环境.md`：单向沉淀经验至 `skills/deep-analysis/wiki/` 并增量同步 `graphify-out/graph.json`；调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（禁裸读轨迹 JSON），只要满足 **`evolution_due: true` 且 `new_trajectories >= 30`**（样本充足即刻触发，无需苦等 7 天）即全自动驱动 `EvolutionSession` 70/30 验证与晋升。
 
 ### 步骤 9：交互与定时推送
 

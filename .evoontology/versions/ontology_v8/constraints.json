@@ -1,431 +1,222 @@
 [
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "Always order movement records by the physical timestamp 变盘时间 ascending. The earliest record is the opening snapshot and the latest record before kickoff is the latest snapshot. Never infer order from row position or from the word 初/即.",
-    "evidence": [
-      "ev_v0_movement_bounds"
-    ],
     "id": "constraint_timestamp_order",
-    "scope": "All 欧指变盘, 亚盘变盘, and 大小球变盘 reads.",
-    "severity": "block",
     "target": "term_odds_movement",
-    "trigger_keywords": [
-      "初盘",
-      "最新盘",
-      "变盘时间",
-      "时序",
-      "时间顺序",
-      "movement history"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Order movement by 变盘时间 ASC (min=open, max<=kickoff=latest); never use row order.",
+    "scope": "Movement tables",
+    "trigger_keywords": ["constraint_timestamp_order"],
+    "evidence": ["ev_v0_movement_bounds"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "The analytical database exposes exactly seven final SQLite tables and zero views. Do not use staging tables, raw JSON, Markdown match files, or a second database as analysis input.",
-    "evidence": [
-      "ev_v0_seven_tables"
-    ],
     "id": "constraint_seven_tables_only",
-    "scope": "All football match reads in this workspace.",
-    "severity": "block",
     "target": "term_match",
-    "trigger_keywords": [
-      "七表",
-      "视图",
-      "raw",
-      "md",
-      "staging",
-      "seven tables"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Read only the 7 final SQLite tables (0 views); no staging/JSON/MD.",
+    "scope": "Match DB",
+    "trigger_keywords": ["constraint_seven_tables_only"],
+    "evidence": ["ev_v0_seven_tables"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "data_quality",
-    "description": "Never fill a missing odd, line, timestamp, team, or status by estimation or fabrication. Missing data stays an explicit gap; a market absent from the seven tables is not offered.",
-    "evidence": [
-      "ev_v0_integrity"
-    ],
     "id": "constraint_no_fabrication",
-    "scope": "All seven tables and all downstream reads.",
-    "severity": "block",
     "target": "term_match",
-    "trigger_keywords": [
-      "造假",
-      "补值",
-      "伪造",
-      "缺失",
-      "fabricate",
-      "not_offered"
-    ]
+    "severity": "block",
+    "constraint_type": "data_quality",
+    "confidence": "high",
+    "description": "Never fabricate missing odds, lines, timestamps, or teams.",
+    "scope": "All 7 tables",
+    "trigger_keywords": ["constraint_no_fabrication"],
+    "evidence": ["ev_v0_seven_tables"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "data_quality",
-    "description": "球队基本情况 has exactly 14 columns and only three data types: 比赛信息 (one row per match), 阵容 (player lineup rows), and 伤停 (injury rows). A different shape means schema drift and must be treated as a data-quality failure.",
-    "evidence": [
-      "ev_v0_team_info_shape"
-    ],
     "id": "constraint_team_info_shape",
-    "scope": "球队基本情况 reads.",
+    "target": "term_lineup",
     "severity": "block",
-    "target": "term_match",
-    "trigger_keywords": [
-      "14列",
-      "比赛信息",
-      "阵容",
-      "伤停",
-      "schema drift",
-      "球队基本情况"
-    ]
+    "constraint_type": "data_quality",
+    "confidence": "high",
+    "description": "球队基本情况 has 14 cols and 数据类型 IN ('比赛信息','阵容','伤停').",
+    "scope": "球队基本情况",
+    "trigger_keywords": ["constraint_team_info_shape"],
+    "evidence": ["ev_v0_team_info_shape"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "enum_semantics",
-    "description": "The 1X2 table uses the 21 fixed euro cids: 80, 545, 281, 90, 177, 432, 115, 82, 81, 104, 255, 110, 2, 474, 649, 800, 482, 386, 826, 16, 1129. Match on cid, not on display name alone.",
-    "evidence": [
-      "ev_v0_euro_sample",
-      "ev_cid_dict"
-    ],
     "id": "constraint_euro_cids",
-    "scope": "欧指 and 欧指变盘 bookmaker identity.",
-    "severity": "block",
     "target": "term_bookmaker",
-    "trigger_keywords": [
-      "欧指",
-      "cid",
-      "21家",
-      "bookmaker id"
-    ]
+    "severity": "block",
+    "constraint_type": "enum_semantics",
+    "confidence": "high",
+    "description": "欧指 uses 21 CIDs: 80,545,281,90,177,432,115,82,81,104,255,110,2,474,649,800,482,386,826,16,1129.",
+    "scope": "欧指",
+    "trigger_keywords": ["constraint_euro_cids"],
+    "evidence": ["ev_cid_dict"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "The static summary tables (欧指, 亚盘, 大小球) store only opening and latest snapshots and cannot represent intraday extrema or pre-kickoff reversals. Any read of odds trajectory, intraday inflection points, or movement history must query the derived movement tables (欧指变盘, 亚盘变盘, 大小球变盘). When AH/OU static tables lack rows for active 7 Asian CIDs (1,3,8,12,42,47,48), left-join movement/rebound projections from the explicit 7-CID spine so rebounds are never erased.",
-    "evidence": [
-      "ev_v0_movement_bounds",
-      "ev_v0_row_counts",
-      "ev_cid_dict"
-    ],
     "id": "constraint_static_vs_movement_scope",
-    "scope": "All 欧指, 亚盘, 大小球, 欧指变盘, 亚盘变盘, and 大小球变盘 reads.",
-    "severity": "block",
     "target": "term_odds_movement",
-    "trigger_keywords": [
-      "变盘",
-      "赔率变化",
-      "极值",
-      "拐点",
-      "折返",
-      "时序",
-      "movement"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Query movement tables for trajectories and left-join from 7-CID spine (1,3,8,12,42,47,48).",
+    "scope": "All odds tables",
+    "trigger_keywords": ["constraint_static_vs_movement_scope"],
+    "evidence": ["ev_v0_movement_bounds"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "球队基本情况 stores 比赛信息, 阵容 (starters and substitutes), and 伤停 in the same table distinguished by 数据类型. Any read of team personnel status must query both 数据类型='阵容' (term_lineup) and 数据类型='伤停' (term_injury), never filtering by 伤停 alone when lineup rows are present.",
-    "evidence": [
-      "ev_v0_team_info_shape"
-    ],
     "id": "constraint_team_info_completeness",
-    "scope": "All 球队基本情况 personnel and fundamental reads.",
+    "target": "term_lineup",
     "severity": "block",
-    "target": "term_match",
-    "trigger_keywords": [
-      "阵容",
-      "首发",
-      "替补",
-      "伤停",
-      "球队基本情况",
-      "lineup"
-    ]
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Query both 数据类型='阵容' and 数据类型='伤停' in 球队基本情况.",
+    "scope": "球队基本情况",
+    "trigger_keywords": ["constraint_team_info_completeness"],
+    "evidence": ["ev_v0_team_info_shape"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "亚盘与大小球表存储多盘口静态切片（包含超高水>1.25或超低水<0.65的副盘）；亚盘变盘与大小球变盘表存储唯一官方权威主盘流水（状态 IN ('早','即')）。推演必须以亚盘变盘与大小球变盘中的主盘盘口及水位时序为准，严禁将亚盘表中的极端水位副盘误判为主盘设防。",
-    "evidence": [
-      "ev_v1_ah_multiline_vs_mainline",
-      "ev_v0_ah_ou_sample"
-    ],
     "id": "constraint_ah_ou_mainline_disambiguation",
-    "scope": "亚盘, 大小球, 亚盘变盘, 大小球变盘主副盘区分.",
-    "severity": "block",
     "target": "term_asian_handicap",
-    "trigger_keywords": [
-      "亚盘",
-      "主盘",
-      "副盘",
-      "盘口",
-      "让球",
-      "变盘"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Use 亚盘变盘/大小球变盘 (状态!='滚') for main-line trajectory; static tables contain auxiliary lines.",
+    "scope": "AH/OU tables",
+    "trigger_keywords": ["constraint_ah_ou_mainline_disambiguation"],
+    "evidence": ["ev_v1_same_line_rebound_isolation"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "欧指/欧指变盘与亚盘/大小球表使用独立的机构编号体系：欧指使用21个欧洲CIDs（平博=177, 皇冠=545, 澳彩=80, Bet365=281, 香港马会=432, 利记=474, 中国体彩=1129等）；亚盘/大小球及其变盘表使用7个亚洲机构编号（1=澳彩, 3=皇冠, 8=Bet365, 12=易胜博, 42=188Bet, 47=平博, 48=香港马会）。跨市场关联必须通过'机构'名称对应，严禁在亚盘表中查询欧指CID（如用177查亚盘将返回0行），严禁将利记(474)误当平博。",
-    "evidence": [
-      "ev_v1_cross_market_cids",
-      "ev_cid_dict"
-    ],
     "id": "constraint_cross_market_cid_mapping",
-    "scope": "Cross-market bookmaker mapping across Euro and Asian tables.",
-    "severity": "block",
     "target": "term_bookmaker",
-    "trigger_keywords": [
-      "做市商",
-      "机构编号",
-      "平博",
-      "皇冠",
-      "利记",
-      "SBOBET",
-      "Pinnacle",
-      "Crown"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Euro 21 CIDs (177,545,80,281,432,474,1129) != Asian 7 CIDs (1,3,8,12,42,47,48).",
+    "scope": "CIDs",
+    "trigger_keywords": ["constraint_cross_market_cid_mapping"],
+    "evidence": ["ev_cid_dict"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "data_quality",
-    "description": "查询变盘流水表时严禁使用无分页的盲目LIMIT截断（如LIMIT 10或LIMIT 15）。欧指变盘正确列名为'主胜赔率, 平局赔率, 客胜赔率'，统一通过 WHERE 来源端点 = '1x2d.js' 过滤旧源；亚盘/大小球变盘关键帧常规 <=95 行单次读完（truncated=false），若遇超高频赛事触发 truncated=true 则按7家机构分批 (1,3,8,12) 与 (42,47,48) 拆读，严禁破坏性LIMIT截断。",
-    "evidence": [
-      "ev_v1_euro_movement_dual_source",
-      "ev_v0_movement_bounds"
-    ],
     "id": "constraint_movement_no_limit_and_source_dedup",
-    "scope": "欧指变盘, 亚盘变盘, 大小球变盘 queries.",
-    "severity": "block",
     "target": "term_odds_movement",
-    "trigger_keywords": [
-      "变盘",
-      "时序",
-      "流水",
-      "欧指变盘",
-      "LIMIT",
-      "极值"
-    ]
+    "severity": "block",
+    "constraint_type": "data_quality",
+    "confidence": "high",
+    "description": "No destructive LIMIT; filter 欧指变盘 by 来源端点='1x2d.js'; split AH/OU by CIDs only if truncated=true.",
+    "scope": "Movement tables",
+    "trigger_keywords": ["constraint_movement_no_limit_and_source_dedup"],
+    "evidence": ["ev_v0_movement_bounds"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "读取《欧指变盘》《亚盘变盘》《大小球变盘》时，必须同时反映早盘演进与临盘冲刺段（并标注距开球小时数），严禁只输出首尾单段差值 Total Δ = Close - Open；同时严禁对同盘口历史拐点检索施加 T-6h 时间锁拦截（须支持全天候赛前任意提前量分析）。",
-    "evidence": [
-      "ev_v2_time_window_split",
-      "ev_v1_same_line_rebound_isolation"
-    ],
     "id": "constraint_movement_time_window_split",
-    "scope": "All 欧指变盘, 亚盘变盘, and 大小球变盘 temporal window analysis.",
-    "severity": "block",
     "target": "term_time_window_dynamics",
-    "trigger_keywords": [
-      "早盘",
-      "临盘",
-      "开赛前",
-      "时间窗口",
-      "拐点",
-      "折返",
-      "资金回流",
-      "time window"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Report open, extrema/inflection, and close with hours-to-kickoff; no T-6h filter lock.",
+    "scope": "Movement tables",
+    "trigger_keywords": ["constraint_movement_time_window_split"],
+    "evidence": ["ev_v2_time_window_split"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "读取多机构赔率时，必须在欧指SQL中覆盖全量21家（并将高抽水体彩 cid:1129 与尖锐平博 cid:177/47 成对对质），而送入 devig_oo_epc_batch 去水仅传递8家非体彩核心Tier-1机构(177,2,545,281,80,432,115,82)防止输出超限并剥离零售噪音。",
-    "evidence": [
-      "ev_v2_commercial_vs_sharp",
-      "ev_cid_dict"
-    ],
     "id": "constraint_commercial_vs_sharp_anchor",
-    "scope": "Cross-bookmaker comparison between commercial sportsbooks (especially 中国体彩 cid:1129) and sharp benchmarks (平博 cid:177).",
-    "severity": "block",
     "target": "term_commercial_divergence",
-    "trigger_keywords": [
-      "体彩",
-      "中国体彩",
-      "平博",
-      "商业庄",
-      "设防",
-      "诱买",
-      "出货",
-      "背离",
-      "commercial bias"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Query all 21 Euro books (1129 vs 177), pass 8 core non-Sporttery CIDs (177,2,545,281,80,432,115,82) to devig_oo_epc_batch.",
+    "scope": "1129 vs 177",
+    "trigger_keywords": ["constraint_commercial_vs_sharp_anchor"],
+    "evidence": ["ev_v2_commercial_vs_sharp"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "data_quality",
-    "description": "提取亚盘与大小球水位时，必须显式读取并引用变盘表中主水/客水/大球/小球的精确浮点数值（如 0.88、1.04），严禁脱离数据库真实数字凭空编造水位档位。",
-    "evidence": [
-      "ev_v2_handicap_water_grounding"
-    ],
     "id": "constraint_handicap_water_grounding",
-    "scope": "All 亚盘 and 亚盘变盘 water descriptions in pre-match analysis.",
-    "severity": "block",
     "target": "term_asian_handicap",
-    "trigger_keywords": [
-      "亚盘",
-      "主水",
-      "客水",
-      "水位",
-      "低水",
-      "满水",
-      "高水",
-      "water level"
-    ]
-  },
-  {
-    "confidence": "high",
+    "severity": "block",
     "constraint_type": "data_quality",
-    "description": "全七表零截断硬约束（con_seven_tables_zero_limit）：每场数据读取必须通过执行层标准6条聚合CTE查询完整覆盖全部7张物理表（球队基本情况、欧指、亚盘、大小球、欧指变盘、亚盘变盘、大小球变盘），确保每条主查询返回 truncated=false（若单一维度>100行则按子类别/CID分批补读至100%覆盖）。",
-    "evidence": [
-      "ev_v0_seven_tables",
-      "ev_v0_row_counts"
-    ],
+    "confidence": "high",
+    "description": "Cite exact float water values from the DB.",
+    "scope": "AH/OU tables",
+    "trigger_keywords": ["constraint_handicap_water_grounding"],
+    "evidence": ["ev_v1_same_line_rebound_isolation"]
+  },
+  {
     "id": "con_seven_tables_zero_limit",
-    "scope": "All 7 physical SQLite tables in the task-locked match database data/{销售日}/{matchId}.db.",
+    "target": "term_odds_movement",
     "severity": "block",
-    "target": "term_match",
-    "trigger_keywords": [
-      "全七表",
-      "零截断",
-      "七表全查",
-      "变盘零截断",
-      "truncated"
-    ]
+    "constraint_type": "data_quality",
+    "confidence": "high",
+    "description": "Run Query #1..#6 covering all 7 tables with truncated=false.",
+    "scope": "All 7 tables",
+    "trigger_keywords": ["con_seven_tables_zero_limit"],
+    "evidence": ["ev_v0_movement_bounds"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "体彩与平博并列读取约束（con_sporttery_pinnacle_crosscheck）：凡读取中国体彩（欧指 机构编号=1129，返还率约88%）赔率时，必须同屏并列提取平博（欧指 机构编号=177 / 亚盘大小球 机构编号=47，返还率约97.5%）初即赔率与剪刀差，严禁孤立引用体彩单家赔率；核心8家去水调用则排除1129仅算纯正定价基准。",
-    "evidence": [
-      "ev_v2_commercial_vs_sharp",
-      "ev_cid_dict"
-    ],
     "id": "con_sporttery_pinnacle_crosscheck",
-    "scope": "All China Sports Lottery (1129) and Pinnacle (177/47) reads.",
+    "target": "term_commercial_divergence",
     "severity": "block",
-    "target": "term_euro_odds",
-    "trigger_keywords": [
-      "剪刀差",
-      "1129对177",
-      "顺水诱盘",
-      "体彩平博对质"
-    ]
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Compare Sporttery (1129, ~88%) side-by-side with Pinnacle (177/47, ~97.5%).",
+    "scope": "1129 vs 177/47",
+    "trigger_keywords": ["con_sporttery_pinnacle_crosscheck"],
+    "evidence": ["ev_v2_commercial_vs_sharp"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "亚盘初盘骨架至临盘全链对齐约束（con_ah_open_to_close_full_chain）：读取亚盘时必须同时提取以7家CID为骨架的《亚盘》快照与《亚盘变盘》赛前（状态 != '滚'）关键帧正序流水，完整保留初盘盘口、每次跨档变盘拐点与终盘盘口。",
-    "evidence": [
-      "ev_v0_ah_ou_sample",
-      "ev_v1_ah_multiline_vs_mainline",
-      "ev_cid_dict"
-    ],
     "id": "con_ah_open_to_close_full_chain",
-    "scope": "All 亚盘 and 亚盘变盘 reads.",
+    "target": "term_time_window_dynamics",
     "severity": "block",
-    "target": "term_asian_handicap",
-    "trigger_keywords": [
-      "初盘是爹",
-      "连退两档",
-      "升生死盘",
-      "初终盘轨迹"
-    ]
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Extract full 7-CID AH trajectory from T0 open through line changes to pre-kickoff close.",
+    "scope": "亚盘 & 亚盘变盘",
+    "trigger_keywords": ["con_ah_open_to_close_full_chain"],
+    "evidence": ["ev_v2_time_window_split"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "欧亚大小球三盘联合提取约束（con_three_market_mandatory_join）：严禁脱离《大小球》主表与《大小球变盘》孤立读取《亚盘》或《欧指》；必须将欧指初终盘、亚盘盘口水位序列与大小球盘口水位序列同步提取交叉验证。",
-    "evidence": [
-      "ev_v1_three_market_join",
-      "ev_v0_ah_ou_sample"
-    ],
     "id": "con_three_market_mandatory_join",
-    "scope": "All cross-market reads across 欧指, 亚盘, and 大小球.",
-    "severity": "block",
     "target": "term_over_under",
-    "trigger_keywords": [
-      "三盘共振",
-      "大小球联审",
-      "平局空间张力",
-      "平局空间传感器"
-    ]
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Cross-check 1X2, Asian Handicap, and Over/Under together.",
+    "scope": "欧指, 亚盘, 大小球",
+    "trigger_keywords": ["con_three_market_mandatory_join"],
+    "evidence": ["ev_v1_three_market_join"]
   },
   {
-    "confidence": "high",
-    "constraint_type": "scope",
-    "description": "读取《球队基本情况》伤停记录时，必须与《亚盘变盘》及《欧指变盘》的初终盘及同盘水位位移并列对齐提取，严禁脱离盘赔时序单独提取伤停名单定性胜负。",
-    "evidence": [
-      "ev_v1_injury_vs_line",
-      "ev_v0_team_info_shape"
-    ],
     "id": "constraint_anti_injury_falsification",
-    "scope": "All pre-match deduction where lineup or injury differs from market line direction.",
-    "severity": "block",
     "target": "term_injury",
-    "trigger_keywords": [
-      "伤停",
-      "核心缺阵",
-      "进攻瘫痪",
-      "反向搏冷",
-      "弃守",
-      "设防",
-      "折返",
-      "injury impact"
-    ]
-  },
-  {
-    "confidence": "high",
-    "constraint_type": "unit",
-    "description": "凡对比不同返还率机构间赔率或计算初终盘概率差值时，必须调用 devig_oo_epc_batch 对8家核心非体彩机构(177,2,545,281,80,432,115,82)剥离抽水，以去水隐含概率与 ΔP_devig 作为统一度量单位，严禁直接将88%与97.5%裸赔做差。",
-    "evidence": [
-      "ev_v1_devig_margin_gap",
-      "ev_cid_dict"
-    ],
-    "id": "constraint_odds_devig_before_compare",
-    "scope": "All odds time series comparisons across bookmakers or timestamps",
     "severity": "block",
-    "target": "term_euro_odds",
-    "trigger_keywords": [
-      "升水",
-      "降水",
-      "升赔",
-      "降赔",
-      "去水",
-      "Margin",
-      "抽水",
-      "devig",
-      "OO-EPC"
-    ]
-  },
-  {
-    "confidence": "high",
     "constraint_type": "scope",
-    "description": "读取《亚盘》《亚盘变盘》与《大小球变盘》四时点回弹时，必须根据盘口 '-' 前缀动态对齐上/下盘水，且同盘口极值谷点必须严格限定同盘口(r.盘口 = l.最新盘口)且不加T-6h时间锁、不套外层COALESCE伪造0.0：若当前最新盘口无同盘前置极值谷，必须原样保留 NULL 并显式输出 cross_line_no_prior_trough 与伴随的前盘口收盘水位（prior_line_closing_water），严禁跨盘口混算回弹差。",
-    "evidence": [
-      "ev_v1_same_line_rebound_isolation",
-      "ev_v2_handicap_water_grounding"
-    ],
-    "id": "constraint_handicap_movement_direction",
-    "name": "Handicap_Movement_Direction_Constraint",
-    "scope": "All Asian Handicap and Over/Under water trajectory analysis in pre-match deduction",
+    "confidence": "high",
+    "description": "Align injury rows with AH/1X2 line and water trajectories (Anti-Injury-Bait).",
+    "scope": "球队基本情况 vs movement",
+    "trigger_keywords": ["constraint_anti_injury_falsification"],
+    "evidence": ["ev_v1_injury_vs_line"]
+  },
+  {
+    "id": "constraint_odds_devig_before_compare",
+    "target": "term_euro_odds",
     "severity": "block",
-    "target": "term_asian_handicap",
-    "trigger_keywords": [
-      "亚盘",
-      "主水",
-      "客水",
-      "上盘水",
-      "下盘水",
-      "水位位移",
-      "走高",
-      "走低",
-      "送水",
-      "控赔",
-      "弃守",
-      "cross_line_no_prior_trough"
-    ]
+    "constraint_type": "unit",
+    "confidence": "high",
+    "description": "Use devig_oo_epc_batch on 8 core CIDs (177,2,545,281,80,432,115,82) before comparing implied probabilities.",
+    "scope": "欧指 de-vigging",
+    "trigger_keywords": ["constraint_odds_devig_before_compare"],
+    "evidence": ["ev_v1_devig_margin_gap"]
+  },
+  {
+    "id": "constraint_handicap_movement_direction",
+    "target": "term_time_window_dynamics",
+    "severity": "block",
+    "constraint_type": "scope",
+    "confidence": "high",
+    "description": "Normalize water by '-' prefix; restrict rebound troughs to r.盘口=l.最新盘口 without T-6h lock or fake 0.0 COALESCE.",
+    "scope": "亚盘变盘 & 大小球变盘",
+    "trigger_keywords": ["constraint_handicap_movement_direction"],
+    "evidence": ["ev_v2_time_window_split"]
   }
 ]

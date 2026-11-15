@@ -6,9 +6,9 @@ okf_version: "0.2"
 
 > **QRH 飞行手册**（遵循 [Google OKF v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) §8 渐进式披露，本地镜像见 `docs/specs/OKF-SPEC-v0.2.md`）：机长 SOP（`SKILL.md`）管 10 步工序；盘赔异动按 **§三** 按需单跳直读 **当场命中 2~3 张卡**，禁盲读未命中卡片。
 >
-> **束规约与进化门禁**：仅允许 `index.md`（根含 `okf_version: "0.2"`）、`log.md`、`concepts/`（含 `concepts/evidence/`）与 `playbooks/`；禁建 `raw/`、`references/`、`README.md` 与 Wiki 双链语法；禁写具体队名与 7 位编号。复盘执行 `Route -> Enrich -> Fold -> Four-Gate Mint`：Step A（Enrich `stable` + `process:blind-test`）、Step B（Fold `draft` 同机理归并 `+1` 并刷新 `stale_after` +21d UTC）、Step C（Mint 正交独立+过四门+`r>=3` 新建）；满 5 场 $\ge 70\%$ 转正入卡记 `log.md`，反对 $\ge$ 支持或超时日落。三大受证计算（§10）：① `devig_oo_epc_batch`（限 **8 家非体彩核心** `177,2,545,281,80,432,115,82`，**严禁 `1129`**）；② **Query `#1..#6`**；③ Constantinou $w_{\text{fair}}(h)$（机构 ID 归 `config/datasources.json`）。
+> **束规约与进化门禁**：仅允许 `index.md`（根含 `okf_version: "0.2"`）、`log.md`、`concepts/`（含 [concepts/index.md](concepts/index.md) 与 [concepts/evidence/index.md](concepts/evidence/index.md)）、`playbooks/`（含 [playbooks/index.md](playbooks/index.md)）与 `computations/`（含 [computations/index.md](computations/index.md) 受证计算契约）；禁建 `raw/`、`references/`、`README.md` 与 Wiki 双链语法；禁写具体队名与 7 位编号。复盘执行 `Route -> Enrich -> Fold -> Four-Gate Mint`：Step A（Enrich `stable` + `process:blind-test`）、Step B（Fold `draft` 同机理归并 `+1` 并刷新 `stale_after` +21d UTC）、Step C（Mint 正交独立+过四门+`r>=3` 新建）；满 5 场 $\ge 70\%$ 转正入卡记 `log.md`，反对 $\ge$ 支持或超时日落。三大受证计算（§10，详规见 [q1-to-q6-sanctioned-queries](computations/q1-to-q6-sanctioned-queries.md)）：① `devig_oo_epc_batch`（限 **8 家非体彩核心** `177,2,545,281,80,432,115,82`，**严禁 `1129`**）；② **Query `#1..#6`**；③ Constantinou $w_{\text{fair}}(h)$（机构 ID 归 `config/datasources.json`）。
 
-## 一、核心概念层 (`wiki/concepts/`)
+## 一、核心概念层 (`wiki/concepts/` · [目录索引](concepts/index.md))
 
 * [01-de-vigging-and-oo-epc](concepts/01-de-vigging-and-oo-epc.md) - OO-EPC 去水、四大流派分工与三大合谋算子（掩护出货/共振设防/内幕警报）；绑定 `goto_2026`、`levitt_2004`、`kaunitz_2017`。
 * [02-odds-timeseries-dynamics](concepts/02-odds-timeseries-dynamics.md) - 五窗口、状态空间共同因子 $f_t$ vs 单庄冲击 $e_{it}$、$\Delta_{\text{surge}}/\Delta_{\text{revert}}$；绑定 `winkelmann_2026`、`bundesliga_2025`、`macri_2025`。
@@ -22,9 +22,10 @@ okf_version: "0.2"
 * [10-corp-isotonic-reliability-and-mcb-dsc-unc](concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md) - PAV 保序回归可靠性图、$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$ 与四类残差归因；绑定 `dimitriadis_2021`、`wheatcroft_2019`。
 * [11-conditional-predictive-ability-and-e-processes](concepts/11-conditional-predictive-ability-and-e-processes.md) - 有限窗口条件预测能力 CPA 与随时有效经验伯恩斯坦 e-进程；绑定 `giacomini_2006`、`choe_2023`。
 * [12-forecast-evaluation-pitfalls-and-rolling-validation](concepts/12-forecast-evaluation-pitfalls-and-rolling-validation.md) - 防泄漏防挑样本、奥卡姆剃刀定律与 5 场转正/21 天日落；绑定 `hewamalage_2023`、`wilkens_2026`。
-* [实证表子概念库 (concepts/evidence/)](concepts/evidence/) - 19 篇学术原典 Tables/Figures 与英文原句总矩阵（7 张子卡，按需直读）。
+* [实证表子概念库 (concepts/evidence/)](concepts/evidence/index.md) - 19 篇学术原典 Tables/Figures 与英文原句总矩阵（13 张子卡，按需直读）。
+* [受证计算契约库 (computations/)](computations/index.md) - 阶段 2 看数 `Query #1..#6` 关键帧下推与 `devig_oo_epc_batch` 去水受证计算契约（[q1-to-q6-sanctioned-queries](computations/q1-to-q6-sanctioned-queries.md)）。
 
-## 二、11 大做市商操盘战法库 (`wiki/playbooks/`)
+## 二、11 大做市商操盘战法库 (`wiki/playbooks/` · [目录索引](playbooks/index.md))
 
 * [01-head-fake · 假摔震仓](playbooks/01-head-fake.md) - 中盘退盘/满水，临盘回落且终盘 $\le$ 初盘；指向让球优势方独赢/赢盘。
 * [02-reverse-inducement · 高赔真空](playbooks/02-reverse-inducement.md) - 散户扎堆低赔，亚盘拒防且大小 $\le 2.25$；指向高赔冷平或受让通杀。

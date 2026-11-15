@@ -78,8 +78,8 @@ RETURN_TO: 执行步骤 8.5
 
 ### 2. 进化门禁唤醒与全自动自进化闭环（`evolve-ontology`）
 复盘末尾必须调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：
-- 未同时达双阈值（`new_trajectories < 30` 或 `days_since_checkpoint < 7`）：记录当前累积进度（如 `新轨迹: X/30 场，距上次 Checkpoint: Y/7 天`）；
-- 同时达标（`evolution_due: true` 且 `new_trajectories >= 30` 且 `days_since_checkpoint >= 7`）：无需等待人工指令，立即加载 `evolve-ontology` 全自动执行 `EvolutionSession` 闭环：
+- 样本未达标（`new_trajectories < 30`）：记录当前累积进度（如 `新轨迹: X/30 场，距上次 Checkpoint: Y 天`），防止仅因跨过 7 天但样本不足 30 场而触发欠采样空转；
+- 样本达标（**`evolution_due: true` 且 `new_trajectories >= 30`**，无需苦等 7 天时间锁）：无需等待人工指令，立即加载 `evolve-ontology` 全自动执行 `EvolutionSession` 闭环：
   1. **恢复或启动轮次**：`evolution_run_status`（有则 `resume_evolution_run`，无则 `start_evolution_run(parent_version=<active_version>, profile="full", max_rounds=4)`）+ `confirm_trajectory_sources`；
   2. **70/30 冻结切分**：前 70% Evolution Pool 诊断取数截断/极性/盲区并设计 `vN-c1`；后 30% Validation Reserve 严格保留（设计期禁窥）；
   3. **候选构建与校验**：`begin_evolution_round(candidate_version="vN-c1", hypothesis=...)` → `save_version` → `validate_semantics(version="vN-c1")`（必须 `passed: true`、`errors: []`，保持 `active.json` 不变）；

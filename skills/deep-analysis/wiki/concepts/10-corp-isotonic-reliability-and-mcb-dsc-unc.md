@@ -188,46 +188,10 @@ $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i
 
 ---
 
-## 三、实证数据表与图表视觉规律转写（Tables & Figures）
+## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
-本节 100% 完整转写 **Dimitriadis, Gneiting & Jordan (2021, *PNAS*, Tables 1–2 & Figures 1–5)** 的全部核心实证数据与图表视觉规律。
-
-### 3.1 Table 1：传统等宽/等频分箱 vs CORP 保序回归在模拟与实证中的评分分解稳定性对比表
-*基于 Dimitriadis et al. (2021, pp. 4–5, Figure 1 & Table 1 / SI Tables) 对比不同分箱方案（等宽分箱 $m \in \{5, 10, 20, 50\}$、等频分位分箱 $m \in \{5, 10, 20\}$ 与无参数 CORP）在相同数据集（$n = 1,000$ 校准样本及气象/宏观预测）下的表现。展示传统分箱如何导致 $\text{MCB}$ 与 $\text{DSC}$ 随分箱数 $m$ 剧烈跳变甚至产生残差断裂，而 CORP 唯一锁定真实分解。*
-
-| 评估方法与分箱设定 (Decomposition Method & Binning Choice) | 分箱数量 $m$ | 误校准项 $\text{MCB}$ (Brier $\times 10^2$) | 区分度项 $\text{DSC}$ (Brier $\times 10^2$) | 不确定性项 $\text{UNC}$ (Brier $\times 10^2$) | 分解残差项 $R = \bar{S} - (\text{MCB} - \text{DSC} + \text{UNC})$ | 对数评分（IGN）下是否保证 $\text{MCB}, \text{DSC} \ge 0$？ | 可复现性与稳定性诊断 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **传统等宽分箱 (Equal-Width Binning, $m=5$)** | $5$ | $0.18$ | $3.42$ | $21.00$ | **$-0.31$（残差不闭合！）** | 否（可出现负值） | 分箱过粗，抹平箱内斜率导致 $\text{DSC}$ 被严重低估 |
-| **传统等宽分箱 (Equal-Width Binning, $m=10$)** | $10$ | $0.41$ | $3.78$ | $21.00$ | **$-0.08$（残差不闭合）** | 否（可出现负值） | 边界微小移动即导致 $\text{MCB}$ 翻倍跳变 |
-| **传统等宽分箱 (Equal-Width Binning, $m=20$)** | $20$ | $0.79$ | $4.12$ | $21.00$ | **$-0.04$（残差不闭合）** | 否（空箱/极值无穷大） | 尾部出现单样本箱（$y_i \in \{0,1\}$），对数评分直接发散崩溃 |
-| **传统等宽分箱 (Equal-Width Binning, $m=50$)** | $50$ | **$1.65$** | $4.95$ | $21.00$ | $-0.01$ | 否（严重过拟合噪音） | 把随机二项方差当成误校准，$\text{MCB}$ 虚高 3 倍以上 |
-| **传统等频分位分箱 (Quantile Binning, $m=10$)** | $10$ | $0.38$ | $3.71$ | $21.00$ | **$-0.12$（残差不闭合）** | 否 | 依赖分位数打破规则（Tie-breaking），不同软件结果不一致 |
-| **CORP 保序回归分解 (PAV Isotonic, 本系统标准)** | **自适应 $M^*$** | **$0.34$（精确）** | **$3.89$（精确）** | **$21.00$（精确）** | **$0.0000$（100% 零残差闭合）** | **是（Theorem 1 & Prop 1 严格保证）** | **零超参数、全局唯一、跨软件 100% 可复现** |
-
-### 3.2 Table 2：真实世界概率预测系统（Niamey 气象降水集合预报与宏观经济调查）的 CORP Brier 评分分解实证表
-*100% 逐字对齐 Dimitriadis, Gneiting & Jordan (2021, Page 7, Table 2) 对 Niamey 降水概率四大预测模型（ENS、EPC、EMOS、Logistic）的 CORP Brier 分数分解（$\bar{\mathsf{S}}_{\text{X}} = \mathsf{MCB} - \mathsf{DSC} + \mathsf{UNC}$）原图真值，以及论文正文 Figure 1–3 所报告的模拟与费城联储 SPF 调查分解基准：*
-
-| 预测系统与评估数据集 (Forecasting System & Dataset) | 样本量 / 来源定位 | 原始平均 Brier 分 ($\bar{\mathsf{S}}_{\text{X}}$) | 误校准偏差 ($\mathsf{MCB} \downarrow$) | 区分度增益 ($\mathsf{DSC} \uparrow$) | 固有不确定性 ($\mathsf{UNC}$) | 校准闭合检验 ($\mathsf{MCB} - \mathsf{DSC} + \mathsf{UNC}$) | 精算结构诊断与本系统复盘映射 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Table 2 Row 1: ENS (ECMWF 52-Member Ensemble, Figs. 1, 2, 5)** | Page 7 Table 2 | **`0.266`** | **`0.066`** | **`0.044`** | **`0.244`** | `0.066 - 0.044 + 0.244 = 0.266` | 原始集合预报存在重度过度自信失准（$\mathsf{MCB}=0.066 \to$ `Gap-3`） |
-| **Table 2 Row 2: EPC (Extended Probabilistic Climatology, Figs. 1, 5)** | Page 7 Table 2 | **`0.234`** | **`0.022`** | **`0.032`** | **`0.244`** | `0.022 - 0.032 + 0.244 = 0.234` | 气候态延伸基准误校准显著下降，但区分度（$\mathsf{DSC}=0.032$）偏低 |
-| **Table 2 Row 3: EMOS (Ensemble Model Output Statistics, Figs. 2, 5)** | Page 7 Table 2 | **`0.232`** | **`0.018`** | **`0.030`** | **`0.244`** | `0.018 - 0.030 + 0.244 = 0.232` | 经统计后处理校准后，$\mathsf{MCB}$ 从 `0.066` 压降至 `0.018`（降幅 $72.7\%$） |
-| **Table 2 Row 4: Logistic Regression Forecast (Figs. 1, 5)** | Page 7 Table 2 | **`0.206`（最优）** | **`0.017`（最优）** | **`0.056`（最优）** | **`0.244`** | `0.017 - 0.056 + 0.244 = 0.205~0.206` | 同时实现最低误校准（`0.017`）与最高区分度（`0.056`），总分最优 |
-| **Table 1 Row 1–3: Binary Proper Scoring Rules Analytic Forms** | Page 7 Table 1 | Brier: $(x-y)^2$ | Log: $-y\log x - (1-y)\log(1-x)$ | 0-1 Error: $\mathbb{1}(x<\tfrac{1}{2},y=1)+\dots$ | — | Brier & Log 为 `Strict`，0-1 为 `Nonstrict` | 严格恰当评分规则保证 $\mathsf{MCB} \ge 0, \mathsf{DSC} \ge 0$ 恒成立 |
-| **本系统映射基准：平博 OO-EPC 去水标杆 vs 主观博弈修正概率** | 分桶 $n \ge 30$ | $\approx 0.193$ | **$< 0.003$** | $\approx 0.032$ | $\approx 0.222$ | $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$ | 平博 OO-EPC 去水概率满足 $\text{MCB} \to 0$；主观修正若推高 $\text{MCB}$ 则触发 `Gap-2/3` |
-
----
-
-### 3.3 Dimitriadis, Gneiting & Jordan (2021) 可靠性图视觉规律完整转写（Figures 1–5）
-
-Dimitriadis et al. (2021, pp. 2–6) 的 **Figures 1–5** 确立了现代概率预测可靠性图的视觉黄金标准，以下将其横纵坐标、曲线形态与诊断法则 100% 结构化转写：
-
-| 图表编号与主题 (Figure ID & Title) | 面板结构与坐标轴定义 | 视觉形态对比与关键定量特征 | 对本系统赛后复盘（`post-review`）的硬性工程指导 |
-| :--- | :--- | :--- | :--- |
-| **Figure 1：传统分箱可靠性图的不稳定性 vs CORP 可靠性图的唯一稳定性** (*Instability of classical reliability diagrams vs. CORP, p. 2*) | 四面板对比同一组 $n=1,024$ 完美校准样本（真实 $c(x)=x$）：(A) 等宽 10 箱；(B) 等宽 11 箱；(C) 等频 10 箱；(D) **CORP 可靠性图**。X 轴：预测概率 $x \in [0,1]$；Y 轴：条件事件频率 $\hat{c}(x) \in [0,1]$ | 在面板 A ($m=10$) 与 B ($m=11$) 之间，仅仅改变 1 个分箱数，传统折线就在 $x \in [0.6, 0.9]$ 处发生超过 $\pm 0.12$ 的剧烈锯齿翻转；而面板 D 的 **CORP 阶梯折线（红色实线）平滑紧贴对角线 $y=x$，且 100% 包裹在浅蓝色 90% Bootstrap 一致性带内** | **彻底废除人工分箱阈值**：复盘审计三端预测概率时，严禁手切“$30\%\sim 35\%$ 一档、$35\%\sim 40\%$ 一档”的死板等宽格子，必须按 PAV 单调合并检验是否越出一致性带 |
-| **Figure 2：气象集合降水概率预报的校准前后 CORP 对比图** (*Raw vs. Postprocessed Ensemble Forecasts, p. 3*) | 左图（Raw Ensemble）vs 右图（Postprocessed）；顶部内嵌 `MCB / DSC / UNC` 定量仪表框与底部预测分布直方图（Histogram / Rug plot） | 左图原始预报呈典型**反 S 型（Inverse S-shape）过度自信曲线**：当报出 $x = 0.05$ 时实际发生率 $\hat{c}=0.12$（低端低估），当报出 $x = 0.90$ 时实际发生率仅 $\hat{c}=0.74$（高端高估），大段突破 90% 一致性带（$\text{MCB}=0.0148$）；右图经校准后整条红线回归对角线带内（$\text{MCB}=0.0015$） | **过度自信识别镜**：当分析员在深盘局频繁给出 $p_{\text{主}} > 80\%$ 却屡遭冷平爆冷时，CORP 图高概率端会向下弯曲跌穿一致性带下沿，直观锁定 `[Gap-3: 逻辑适用越界]` |
-| **Figure 3：费城联储 SPF 经济衰退概率调查跨预测期（Q0 至 Q4）的 CORP 退化轨迹** (*Survey of Professional Forecasters Horizons Q0–Q4, p. 4*) | 5 个面板对应提前 0 季（Q0）至提前 4 季（Q4）的衰退概率预测（$n \approx 200$）；每个节点旁标注该 PAV 分箱的样本量与预测区间 | 从 Q0 到 Q4，CORP 阶梯曲线的**垂直跨度（Vertical Range）急剧萎缩**：Q0 时 $\hat{c}(x)$ 能从 $0.02$ 拉升至 $0.88$（$\text{DSC}=0.0684$），而到了 Q4，无论专家报多高概率，实际发生率 $\hat{c}(x)$ 都被拍扁在气候态均值 $\bar{y} \approx 0.14$ 附近（$\text{DSC}=0.0109$） | **早盘 vs 临盘信息锐度映射**：开球前 24h 以上的初盘试探期如同 Q4（区分度低），而开球前 1–3h 首发确认窗口如同 Q0（区分度 $\text{DSC}$ 最高），印证 [09-bayesian-time-weighted-lineup-dynamics](09-bayesian-time-weighted-lineup-dynamics.md) 时间加权律 |
-| **Figure 4 & Figure 5：离散/聚簇预测分布与机器学习分类器的 CORP 诊断图** (*Discrete / Clustered Forecast Distributions & ML Classifiers, pp. 5–6*) | 展示当预测概率高度聚簇在少数离散值（如评分卡或足球平局集中区 $x \in [0.24, 0.33]$）时的 CORP 表现及 95% 不确定性带 | 传统分箱在聚簇区外全部产生空箱，而 PAV 算法自动在密集区生成高分辨率细密阶梯、在稀疏区自动合并宽阶梯，且通过垂直误差条（Uncertainty Bars）精确标定每个阶梯的抽样不确定性 | **足球平局窄带审计利器**：足球平局去水概率天然聚集在 $22\% \sim 34\%$ 窄带，唯有 PAV 自适应合并能精准剥离“30% 平局的真实校准度”与“二项抽样波动” |
+> 为保持主概念卡聚焦 PAV 保序回归算法、`MCB - DSC + UNC` 分解定理、§2.5 Mincer-Zarnowitz 四分类残差归因映射与十步推演/复盘落地（`< 46,080` B 单次零截断直读），Dimitriadis, Gneiting & Jordan (2021, *PNAS*) 全部实证表（Tables 1–2）与可靠性图视觉规律（Figures 1–5）已无损剥离至同源 OKF 证据子卡，按需直读：
+> - **Dimitriadis, Gneiting & Jordan (2021) Tables 1–2 & Figures 1–5**（传统分箱残差断裂对比表、真实预测系统 CORP Brier 分解表与反 S 型过度自信可靠性图转写）：[10-dimitriadis-empirical-tables](evidence/10-dimitriadis-empirical-tables.md)
 
 ---
 
@@ -275,10 +239,6 @@ Dimitriadis et al. (2021, pp. 2–6) 的 **Figures 1–5** 确立了现代概率
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^dimitriadis_2021_corp]: Dimitriadis, T., Gneiting, T., & Jordan, A. I. (2021), *Stable reliability diagrams for probabilistic classifiers*, Proceedings of the National Academy of Sciences (PNAS), 118(8), e2016191118, pp. 1–12, Theorem 1, Proposition 1, Theorem 2, Tables 1–2, Figures 1–5:
-  - **Physical Page 1–2 (`## Page 01` – `## Page 02`, Figure 1) — 传统分箱可靠性图的不稳定性与 CORP 定义**：*"Classical reliability diagrams depend heavily on ad hoc choices of binning schemes and are notoriously unstable... We introduce the CORP (Consistent, Optimally Binned, and Reproducible) approach, which estimates the calibration curve by nonparametric isotonic regression implemented via the pool-adjacent-violators (PAV) algorithm, rendering reliability diagrams completely free of tuning parameters."*
-  - **Physical Page 2 (`## Page 02`, Theorem 1) — 全恰当评分规则下的普适最优性定理**：*"Theorem 1: The PAV algorithm yields an isotonic vector $\hat{\mathbf{c}} = (\hat{c}_1, \dots, \hat{c}_n)$ that simultaneously minimizes the empirical score $\frac{1}{n}\sum_{i=1}^n S(c_i, y_i)$ over all monotone nondecreasing vectors under ANY proper scoring rule $S$."*
-  - **Physical Page 3 (`## Page 03`, Asymptotic Distribution) — 立方根收敛速率与 Chernoff 极限分布**：*"Under mild regularity conditions, at any interior point $x \in (0, 1)$ where $f(x) > 0$ and $c'(x) > 0$, the isotonic estimator $\hat{c}_n(x)$ converges at rate $n^{-1/3}$ to a scaled Chernoff distribution, $Z = \arg\max_{t \in \mathbb{R}}(W(t) - t^2)$."*
-  - **Physical Page 4 (`## Page 04`, Proposition 1) — `MCB - DSC + UNC` 零残差精确闭合与严格非负分解**：*"Proposition 1: For any proper scoring rule $S$, the mean score $\bar{S}$ decomposes exactly as $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$, where $\text{MCB} = \bar{S} - \bar{S}_{\text{rc}} \ge 0$ and $\text{DSC} = \bar{S}_{\text{mg}} - \bar{S}_{\text{rc}} \ge 0$ without any remainder term."*
-[^wheatcroft_2019_scoring]: Wheatcroft, E. (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*, Journal of Quantitative Analysis in Sports, doi:10.1515/jqas-2018-0092, pp. 1–16: *"Strictly proper scoring rules such as the Ignorance Score ($\text{IGN} = -\log_2 p_y$) and multiclass Brier score reward honest probability calibration, whereas Ranked Probability Score (RPS) is non-local and insensitive to extreme probability distortions."*
-[^goto_2026_oo_epc]: Goto, T. (2026), *Odds-Only Equal-Profitability Confidence (OO-EPC) De-Vigging Model*, arXiv:2604.17194, pp. 1–16, Tables 1–4: *"We propose the Odds-Only Equal-Profitability Confidence (OO-EPC) model, which deducts the bookmaker's overround proportionally to the standard error $\sqrt{1-\pi_i}$ of each outcome."*
+[^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams for probabilistic classifiers* (`PNAS 118(8)`), pp. 1–12, Thm. 1–2, Prop. 1；见 [10-dimitriadis-empirical-tables](evidence/10-dimitriadis-empirical-tables.md)。
+[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score* (`JQAS`), pp. 1–16。
+[^goto_2026_oo_epc]: Goto, Takeishi & Yairi (2026), *Odds-Only Equal-Profitability Confidence (OO-EPC) De-Vigging Model* (`arXiv:2604.17194`), pp. 1–16；见 [01-goto-empirical-tables](evidence/01-goto-empirical-tables.md)。

@@ -224,21 +224,11 @@ $$\begin{aligned}
 
 ---
 
-### 3.4 亚盘盘型经验频率、退本率与主客/强弱亏损率实证表（Hegarty & Whelan 2023 Tables 3, 4, 6, 7）
+### 3.4 亚盘盘型经验频率与 Constantinou 23 级实力评级差（证据子卡渐进式路由）
 
-Hegarty & Whelan (2023, pp. 15, 21, 27–28) 对欧洲 22 个联赛 84,230 场比赛（168,460 笔亚盘注单）按盘型尾数的完整统计拆解如下[^hegarty_whelan_2023]：
-
-| 亚盘盘型类别（Handicap Category） | 样本场次 $N$ | 占总场次比例 | 强队全赢率 $P_{S2}$（预测 / 实际） | 弱队全赢率 $P_W$（预测 / 实际） | 走水或半退发生率 $P_{S1}$ | WLS 走水率相对整数盘系数（Table 4） | 对应 1X2 vs AH 强弱亏损率对比（Table 3 & 7） |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **平手盘（`h = 0.0` 子集）** | 14,320 | **17.00%** | 纳入整数盘统计 | 纳入整数盘统计 | 约 $28.3\%$（平局全退） | 基准组（Integer Baseline） | 1X2 平局注单平均亏损 **$7.96\%$** |
-| **非零整数盘（`h = ±1.0, ±2.0`）** | 9,410 | **11.17%** | 纳入整数盘统计 | 纳入整数盘统计 | 约 $28.3\%$（净胜 $k$ 球全退） | 基准组（Integer Baseline） | — |
-| **整数走水盘合计（Integer Total）** | **23,730** | **28.17%** | **$35.85\%$ / $35.50\%$** | **$35.82\%$ / $36.17\%$** | **$28.33\%$（全额退本）** | $0.0000$（Baseline） | 强弱全赢概率严格对称（$\approx 35.8\%$） |
-| **`.25` 上输半盘（`±0.25, ±1.25`）** | **29,250** | **34.73%** | **$42.31\%$ / $42.24\%$** | **$28.43\%$ / $28.50\%$** | **$29.26\%$（上输半/下赢半）** | **`+0.00884* (0.00400)`** | 市场第一大主力盘型（占 $34.73\%$）；半退率最高 |
-| **`.50` 生死盘（`±0.50, ±1.50`）** | **20,762** | **24.65%** | **$49.46\%$ / $48.89\%$** | **$50.54\%$ / $51.11\%$** | **$0.00\%$（无走水）** | 不适用（无退本状态） | 强弱胜率紧贴 $50\%\text{-}50\%$ 生死线 |
-| **`.75` 上赢半盘（`±0.75, ±1.75`）** | **10,488** | **12.45%** | **$30.42\%$ / $30.31\%$** | **$43.96\%$ / $44.07\%$** | **$25.62\%$（上赢半/下输半）** | **`-0.0260*** (0.00521)`** | 强队净胜 $\ge 2$ 球全赢率仅 $30.31\%$；半赢率 $25.62\%$ |
-| **全样本总计（All AH Matches）** | **84,230** | **100.00%** | — | — | 含退本盘共 $63,468$ 场（$75.35\%$） | 赔率系数 $0.0316 / 0.0235$ 不显著 | AH 强队亏 $4.17\%$ vs 弱队亏 **$3.28\%$**（1X2 强亏 $6.84\%$ vs 弱亏 **$8.70\%$**） |
-
-> **关键做市商洞察**：在全部 84,230 场欧洲联赛中，**`.25` 结尾的四分盘（主为 `-0.25` 平半盘）占比高达 $34.73\%$（29,250 场），居所有盘型之首**；且高达 **$75.35\%$（63,468 场）**的比赛落在含有退本/半退缓冲机制的盘口（Integer、`.25`、`.75`）上，仅有 $24.65\%$ 落在纯粹二元生死的 `.5` 半球盘上。这印证了做市商极度依赖退本缓冲带来精细调节净赔付。
+> Hegarty & Whelan (2023) 84,230 场亚盘盘型经验频率与走水率全表（`.25` 盘占 $34.73\%$，走水/半退率 $29.26\%$；整数盘走水率 $28.33\%$；`.75` 盘强队全赢率 $30.31\%$、赢半率 $25.62\%$）及 Constantinou (2022) 23 级实力评级差（RDL）向期望净胜球映射表已归口至同源证据子卡：
+> - **Hegarty & Whelan (2023) Tables 3, 4, 6, 7**：[03-hegarty-whelan-empirical-tables](evidence/03-hegarty-whelan-empirical-tables.md)
+> - **Constantinou (2022) Figures 3–4 (23 RDL Regimes)**：[03-constantinou-empirical-tables](evidence/03-constantinou-empirical-tables.md)
 
 ---
 
@@ -254,22 +244,6 @@ Hegarty & Whelan (2023, pp. 15, 21, 27–28) 对欧洲 22 个联赛 84,230 场�
 | **`T = 3`（3 球）** | **Over 大球** | `∅`（奇偶冲突） | **`1:2`**（奇同余合法） | `∅`（奇偶冲突） | **`2:1`**（奇同余合法：大球一球小胜卡口解） | `∅`（奇偶冲突：$T=3$ 绝无可能净胜 2 球） | **`3:0`**（奇同余合法） |
 | **`T = 4`（4 球）** | **Over 大球** | **`1:3`**（偶同余合法） | `∅`（奇偶冲突） | **`2:2`**（偶同余合法） | `∅`（奇偶冲突） | **`3:1`**（偶同余合法：主丢球后穿盘最低门槛） | `∅`（奇偶冲突） |
 | **`T = 5`（5 球）** | **Over 大球** | `∅`（奇偶冲突） | **`2:3`**（奇同余合法） | `∅`（奇偶冲突） | **`3:2`**（奇同余合法） | `∅`（奇偶冲突） | **`4:1`**（奇同余合法） |
-
----
-
-### 3.6 Constantinou (2022) 23 级实力评级差（RDL）向期望净胜球与亚盘档位的物理映射转写（Figure 3 & Figure 4，pp. 14, 17）
-
-结合 Constantinou (2022) Figure 3（p. 14）与 Figure 4（p. 17）的实证坐标，将先验评级差层级 $RDL \in \{1, \dots, 23\}$ 与期望净胜球 $\mathbb{E}[GD]$、控球率 $P$、射正差 $\Delta ST$ 及对应理论亚盘档位转写如下：
-
-| 评级差层级分组（RDL Regime） | 先验评级差区间 $RD = R_{XH}^{t-1} - R_{YA}^{t-1}$ | 主队期望控球率 $P$（Fig. 4a） | 主客射正差 $\Delta ST$（Fig. 4c） | 期望净胜球 $\mathbb{E}[GD]$（Fig. 3 & 4d） | 对应本系统五大盘口层级与理论亚盘锚 |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **`RDL 1 ~ 3`（主队极强统治级）** | $RD \in [1.765, +\infty)$ | $60\% \sim 65\%$ | $+4.8 \sim +6.5$ 次 | **$+1.75 \sim +2.18$ 球** | **第 1 层：深盘局**（球半 `-1.5` 至两球 `-2.0`） |
-| **`RDL 4 ~ 6`（主队明显强队）** | $RD \in [1.270, 1.765)$ | $56\% \sim 60\%$ | $+3.2 \sim +4.8$ 次 | **$+1.10 \sim +1.70$ 球** | **第 1 层：深盘局**（一球 `-1.0` 至一球/球半 `-1.25`） |
-| **`RDL 7 ~ 10`（主队中盘优势）** | $RD \in [0.610, 1.270)$ | $52\% \sim 56\%$ | $+1.8 \sim +3.2$ 次 | **$+0.55 \sim +1.05$ 球** | **第 2 层：中盘生死/四分局**（半球 `-0.5` 至半/一 `-0.75`） |
-| **`RDL 11 ~ 13`（主队微弱主场优势）** | $RD \in [0.115, 0.610)$ | $49\% \sim 52\%$ | $+0.6 \sim +1.8$ 次 | **$+0.20 \sim +0.50$ 球** | **第 3 层：浅盘平半局**（平/半 `-0.25`） |
-| **`RDL 14 ~ 15`（主客实力均势对冲）** | $RD \in [-0.215, 0.115)$ | $47\% \sim 49\%$ | $-0.3 \sim +0.6$ 次 | **$-0.10 \sim +0.18$ 球** | **第 4 层：均势平手局**（平手盘 `0.0`） |
-| **`RDL 16 ~ 19`（客队反客为主浅中让）** | $RD \in [-0.875, -0.215)$ | $42\% \sim 47\%$ | $-2.5 \sim -0.3$ 次 | **$-0.75 \sim -0.15$ 球** | **第 5 层：客让局**（客让平/半 `+0.25` 至客让半/一 `+0.75`） |
-| **`RDL 20 ~ 23`（客队豪门深盘强让）** | $RD \in (-\infty, -0.875)$ | $35\% \sim 42\%$ | $-5.0 \sim -2.5$ 次 | **$-1.38 \sim -0.80$ 球** | **第 5 层：客让深盘局**（客让一球 `+1.0` 至球半 `+1.5`） |
 
 ---
 
@@ -298,9 +272,9 @@ Hegarty & Whelan (2023, pp. 15, 21, 27–28) 对欧洲 22 个联赛 84,230 场�
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422 (Economic Journal 114(495), pp. 223–246), Section II–III & Table I–VI, pp. 6–20: "By setting handicap thresholds and prices strategically against predictable public wagering concentrations, bookmakers minimize worst-case payout exposure while maximizing expected profit."
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks*, arXiv:2103.11231, Section 2–3 & Table 1–15, pp. 3–17: "Whole-goal handicaps provide a full stake refund (push) on a tied handicap margin, whereas half-goal handicaps eliminate draws entirely and quarter-goal handicaps split stakes across both regimes... Specifically, traditional AH introduces a goal deficit to the team more likely to win before kick-off."
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, Section 2.2 & Section 4.1–4.5, Equations (9)–(34) & Table 1–7, pp. 6, 17–28: "Our calculated probabilities based on the Asian Handicap odds predict that for handicaps ending in .25, the bet on the strong team will earn a full payout 42% of the time and the bet on the weak team will earn a full payout 28% of the time, while for handicaps ending in .75, the bet on the strong team earns a full payout 30% of the time and the weak team earns a full payout 44% of the time." (p. 25).
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12: "Goal arrivals follow a non-homogeneous time- and state-dependent Poisson process where scoring intensity accelerates sharply in the final 15 minutes and depends non-linearly on the current goal differential $\Delta S_t$, coupling total-goals (Over/Under) and goal-difference (Asian Handicap) distributions."
-[^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores*, arXiv:1802.08848, Section 2–3, pp. 3–7: "Jointly modeling home and away goal counts $(X, Y)$ links the marginal distribution of total goals $X+Y$ directly to the Skellam-type distribution of goal difference $X-Y$."
-[^macri_2025_dynamic]: Macri (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–3 & Table 1–7, pp. 4–10: "Bivariate dynamic Poisson intensities govern both the 1X2 outcome probabilities and the implied Over/Under goal thresholds as kick-off approaches."
+[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 6–20；见 [06-levitt-andrikogiannopoulou-empirical-tables](evidence/06-levitt-andrikogiannopoulou-empirical-tables.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2103.11231`), pp. 3–17；见 [03-constantinou-empirical-tables](evidence/03-constantinou-empirical-tables.md)。
+[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 6, 17–28；见 [03-hegarty-whelan-empirical-tables](evidence/03-hegarty-whelan-empirical-tables.md)。
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency* (`arXiv:1705.00791v5`), pp. 3–12；见 [08-feng-egidi-empirical-tables](evidence/08-feng-egidi-empirical-tables.md)。
+[^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–7；见 [08-feng-egidi-empirical-tables](evidence/08-feng-egidi-empirical-tables.md)。
+[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction* (`arXiv:2508.05891`), pp. 4–10；见 [09-macri-empirical-tables](evidence/09-macri-empirical-tables.md)。

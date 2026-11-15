@@ -17,8 +17,8 @@ metadata: { "emoji": "🎯" }
 | # | 检查点 | 做什么 | 通过门 | 失败动作 |
 |---|---|---|---|---|
 | 1 | 接单 | 收齐本批 `announce` 与 Worker 终态，确认 N、场次、首选/次选、契约卡 | N 场均为 `completed`；资料验收通过 | `blocked`/`not_started`/缺场停线，只交中文阻断报告 |
-| 2 | 热封存核验 | 核验 N 场契约卡已落盘 `cards/{matchId}.yaml`（兼容旧日内联）；核验 `ten_steps=10`、`regime`/`market_vector` 齐全、`falsifiers` 非空 | `Count(契约卡) ≡ N`；缺卡停线 | 缺卡退回阶段 2 补写 `cards/{matchId}.yaml`，禁阶段 3 合并补塞 |
-| 3 | 批量链接与组装 | 优先查 §1.2 内置 22 联赛 `series_id` 表（未收录至多调 1 次 `/sports`），按去重联赛用 `curl.exe -s --compressed` 配合内存过滤拉取 Gamma 1X2 盘口，用 `startTime`/`gameStartTime` 匹配并以 CLOB `max(bids)/min(asks)` 核验深度；映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
+| 2 | 热封存核验 | 凭阶段 2 主会话已封签的 `< 2 KB` 指针回执与 `finish_ontology_task` 完结凭证核验 N 场契约卡已落盘 `cards/{matchId}.yaml`（常规免全量重读 `cards/*.yaml` 全文，仅跨会话恢复时按顶部 `1..35` 行读取 `worker_receipt + comprehensive_assessment`） | `Count(契约卡) ≡ N`；缺卡停线 | 缺卡退回阶段 2 补写 `cards/{matchId}.yaml`，禁阶段 3 合并补塞 |
+| 3 | 批量链接与组装 | 优先查 §1.2 内置 22 联赛 `series_id` 表（未收录至多调 1 次 `/sports`），按去重联赛用 `curl.exe -s --compressed` 配合内存过滤拉取 Gamma 赛事 `(slug, title, startTime)` 匹配单场直达链接；映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
 | 4 | 零 Shell 验签 | 核验真实工具轨迹、无降级卡、无假链接、双盘自洽、Wiki 路由 | 全通过 | 报警并阻断 |
 | 5 | 交付 | 在 `journal.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；`N>=2` 含 2~3 组 2 串 1 | 只补投递，不重算 |
 
@@ -33,13 +33,12 @@ metadata: { "emoji": "🎯" }
 - **全量与首/次选硬门**：`Count(进货) ≡ Count(工单) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ N`；第 3 列**首选与次选必为两个不同结果**（全低信心仍全量出表，2 串 1 写观望）。
 - **零场与单场**：筛选后 0 场写空 `## 推荐`（早盘零场不短路晚盘；抓取失败禁走零场分支）；单场进 7 列表，2 串 1 写“今日仅 1 场，无法组串，建议单买”。
 
-### 1.2 Polymarket 按联赛批量链接核验（Per-League Batched Gamma + CLOB）
+### 1.2 Polymarket 按联赛批量链接核验（Per-League Batched Event Link Lookup）
 
-- **内置 22 联赛 `series_id` 速查表 + 内存过滤拉取（防 39 MB JSON-RPC 管道溢出）**：对本批 N 场提取去重联赛集合：
+- **内置 22 联赛 `series_id` 速查表 + 内存三元组投影（防 39 MB JSON-RPC 管道溢出）**：只找对应场次的 **1 条主赛事交易链接**（`https://polymarket.com/event/{slug}`），**严禁拉取 CLOB 订单簿买一/卖一（`clob.polymarket.com/book`）或解析子盘口 `markets/clobTokenIds`**：
   1. **联赛 `series_id` 速查（免调 `/sports`）**：`欧国联(unl)=11446`、`英超(epl)=10188`、`西甲(lal)=10193`、`德甲(bun)=10194`、`意甲(sea)=10203`、`法甲(fl1)=10195`、`欧冠(ucl)=10204`、`欧联(uel)=10209`、`欧协联(conl)=10673`、`荷甲(ere)=10286`、`荷乙(ned2)=12353`、`葡超(por)=10330`、`英冠(elc)=10231`、`德乙(bun2)=10240`、`西乙(es2)=10243`、`意乙(itb)=10242`、`法乙(fl2)=10241`、`日职联(jap)=10360`、`日职乙(ja2)=10443`、`韩K联(kor)=10362`、`美职足(mls)=10189`、`世预赛(wcq)=10365`；**`日联杯`/`天皇杯`等未收录杯赛直接标 `[官方未开盘]`**。仅遇表外联赛时，整批至多调 **1 次** `curl.exe -s --compressed -A "Mozilla/5.0" "https://gamma-api.polymarket.com/sports"` 在内存过滤 `series`（严禁用 `scrapling.make_request` 裸拉 157 KB `/sports`）。
-  2. **按成交量倒序 + 内存投影防管道崩溃**：每个去重联赛仅调 **1 次** `GET https://gamma-api.polymarket.com/events?series_id={id}&active=true&closed=false&order=volume&ascending=false&limit=100`（必带 `order=volume&ascending=false` 防 1X2 沉入 100 条截断外）。**严禁用 `scrapling.make_request` 直拉 `/events?series_id=...`**（单次未裁剪 JSON 达 39 MB 会撑爆 MCP stdio JSON-RPC 帧上限）；须用 `curl.exe -s --compressed -A "Mozilla/5.0"` 配合内存管道仅投影主盘口（排除 `-more-markets`/`-exact-score`，仅留 `sportsMarketType -eq 'moneyline'` 的 `slug/title/startTime/markets[question,outcomes,clobTokenIds]`），将标准输出控制在 `< 2 KB`。
-  3. **真实开球时间窗口匹配**：内存按对阵、主客顺序、1X2 与**真实开球时间**（优先取 event `startTime`，缺省取 market `gameStartTime`；**严禁用 `startDate`/`endDate` 当开球日**）配对；未收录或未开出写 `[官方未开盘]`。
-- **CLOB 真实买一/卖一算价与展示格式**：取官方 `slug` 与首选 `tokenId`，调 `curl.exe -s --compressed -A "Mozilla/5.0" "https://clob.polymarket.com/book?token_id={tokenId}"` 并在内存取 `best_bid = max(bids.price)`、`best_ask = min(asks.price)`（**禁直取 `bids[0]`/`asks[0]`**，CLOB `bids` 升序、`asks` 降序，最优价在末尾）。第 2 列与第 7 列复用同一 `polymarketUrl`（不挂球探页）。第 7 列格式：`[{主队 vs 客队}（{首选方向} {best_ask*100}¢ / {1/best_ask:.2f}倍）](https://polymarket.com/event/{slug})`；未收录写 `[官方未开盘]`；失败写 `[链接未核验]`（队名纯文字）；已关闭写 `[已关闭/不可交易]`。严禁猜 slug。
+  2. **按成交量倒序 + 仅投影 `(slug, title, startTime)`**：每个去重联赛仅调 **1 次** `GET https://gamma-api.polymarket.com/events?series_id={id}&active=true&closed=false&order=volume&ascending=false&limit=100`（必带 `order=volume&ascending=false` 防主赛事沉入 100 条截断外）。**严禁用 `scrapling.make_request` 直拉 `/events?series_id=...`**（单次未裁剪 JSON 达 39 MB 会撑爆 MCP stdio JSON-RPC 帧上限）；须用 `curl.exe -s --compressed -A "Mozilla/5.0"` 配合内存管道排除 `-more-markets`/`-exact-score` 衍生盘，仅投影 `(slug, title, startTime)` 三元组，将标准输出控制在 `< 2 KB`。
+  3. **真实开球时间配对与展示格式**：内存按对阵、主客顺序与真实开球时间 `startTime`（严禁用 `startDate`/`endDate` 当开球日）配对。第 2 列与第 7 列复用同一 `polymarketUrl`（不挂球探页）。第 7 列格式：`[{主队 vs 客队}](https://polymarket.com/event/{slug})`；未收录写 `[官方未开盘]`；失败写 `[链接未核验]`（队名纯文字）；已关闭写 `[已关闭/不可交易]`。严禁猜 slug。
 
 ## 2. 法定 7 列
 
@@ -78,7 +77,7 @@ metadata: { "emoji": "🎯" }
 ### 4.1 输入契约卡节选（`data/{销售日}/cards/100001.yaml`）
 
 ```yaml
-worker_receipt: { state: "completed", matchId: "100001", task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v8", last_tool: "finish_ontology_task" }
+worker_receipt: { state: "completed", matchId: "100001", task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v9", last_tool: "finish_ontology_task" }
 announce:
   comprehensive_assessment:
     match_header: "周日001 | 100001 | 主队A vs 客队B | 开球 MM-DD HH:MM"
@@ -101,7 +100,7 @@ announce:
 
 直接复用 §2 表头；单行示例与表底 2 串 1：
 ```markdown
-| 周日001 MM-DD HH:MM | [主队A vs 客队B](https://polymarket.com/event/league-home-away-yyyy-mm-dd) | 首选：**平局**｜次选：**客胜** | **[+1] 让胜** | 胜 24.84% / 平 22.91% / 负 52.25% | 【初盘】客让半球0.79 →【中盘】客水0.93，主胜欧指下跌 →【临盘】抬客胜送水，防主队拿分 | [主队A vs 客队B（平局 24.5¢ / 4.08倍）](https://polymarket.com/event/league-home-away-yyyy-mm-dd) |
+| 周日001 MM-DD HH:MM | [主队A vs 客队B](https://polymarket.com/event/league-home-away-yyyy-mm-dd) | 首选：**平局**｜次选：**客胜** | **[+1] 让胜** | 胜 24.84% / 平 22.91% / 负 52.25% | 【初盘】客让半球0.79 →【中盘】客水0.93，主胜欧指下跌 →【临盘】抬客胜送水，防主队拿分 | [主队A vs 客队B](https://polymarket.com/event/league-home-away-yyyy-mm-dd) |
 
 - 稳健 2 串 1：主队A vs 客队B 平局（4.08） × 主队C vs 客队D 胜（1.85）｜联合 11.74%
 - 博高赔混投 2 串 1：主队A vs 客队B [+1]让胜（1.72） × 主队C vs 客队D 平局（3.12）｜联合 15.80%
@@ -128,7 +127,7 @@ announce:
 delivery:
   table: "唯一单张法定 7 列，N 行"
   parlay: "表底 2 串 1：N>=2 必出 2~3 组（仅 N<2 或全观望为 0 组）"
-  links: "Polymarket 链接（按联赛批量 Gamma + CLOB 深度核验）及状态"
+  links: "Polymarket 单场直达链接（按联赛批量 Gamma 匹配 slug）及状态"
   gate: "Count(进货) == Count(工单) == Count(推演) == Count(cards/{matchId}.yaml) == Count(交付行) == N"
   memory: "cards/{matchId}.yaml + journal.md(索引 + ## 推荐 + paper-application)"
   counts: {ingested: N, work_orders: N, analyzed: N, cards: N, delivered: N}

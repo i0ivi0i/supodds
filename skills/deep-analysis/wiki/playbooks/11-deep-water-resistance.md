@@ -111,29 +111,6 @@ $$\bar{S} = \underbrace{\frac{1}{n}\sum_{i=1}^n \left(S(p_i, y_i) - S(\hat{r}_i,
 | **双方 $0:0 / 1:1$ 闷平 ($D = 0, T \le 2$)** | **$+76.0\%$ (平局真空暴利)** | **$+60.4\%$ (通杀上盘 78% 筹码)** | **$+53.8\%$ (通杀大球 75% 筹码)** | **$+63.4\%$ (三线全盘通杀极大值)** | **战法 11 终极落点**：清空平局池后闷平通吃三盘 |
 | **弱队 $0:1 / 1:2$ 爆冷独赢 ($D = -1$)** | $+22.0\%$ ($w_{\text{dog}}=0.12, O_{\text{dog}}=6.5$) | $+60.4\%$ (下盘全赢) | $-14.5\%$ 或 $+53.8\%$ | $+22.6\% \sim +45.4\%$ | 次优通杀落点，配合受让 `+1` 稳赢 |
 
-### 3.3 四大做市流派（尖锐/商业/哨兵/交易所）在脉冲升盘满水驱赶冷平局中的对质矩阵
-
-当商业庄中盘突然跳档强升深盘（如 `-0.5 \to -0.75 / -1.0`）并伴随 `3.90 ~ 4.30` 极端高平赔时，必须通过四大流派的微观盘路拆穿做市商“清空平局池、诱上通杀”的阳谋：
-
-| 机构流派与法定 CID 锚点 | 亚洲让球盘（AH）脉冲跳档挂满水动作 | 1X2 胜平负高平赔驱赶动作 | 大小球（OU）虚拉高水与波胆背离 | 做市商三线通杀账本与 PAV 校准残差 |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. 尖锐标杆流派**：平博 (`177/47`) | 亚盘虽跟进挂 `-0.75 / -1.0`，但**上盘贴水死锁在 `1.05 ~ 1.10` 超高满水**（触及 90% 分位墙 $O_S = 2.08$），下盘压在 `0.78 ~ 0.82` | 强队独赢停滞在 `1.48 ~ 1.55` 不再下砸；平赔推高至 `3.95 ~ 4.25`（名义去水平率压至 $22.5\%$） | 大小球从 `2.5` 虚拉至 `2.75 @ 1.04` 满水（小球 `0.84` 低水暗防） | 满水 $O_S = 2.08$ 反演出强队穿盘率仅 $26.5\%$，而弱队不败率高达 $48.0\%$！ |
-| **2. 商业散户零售流派**：皇冠 (`545/3`)、Bet365 (`281/8`) | 制造中盘脉冲跳档（$\Delta_{\text{surge}} = -0.25$），用“升盘大胜”叙事吸引 $s_{\text{AH}} \ge 78\%$ 散户重注上盘 | 将平赔顶上 `4.00+` 心理关口，彻底打消散户买平局对冲的念头（$w_{\text{draw}} \le 6\%$） | 表面开 `2.75` 烘托大胜气氛，但 Crown 波胆中 **`0:0 (9.50)` 与 `1:1 (6.80)` 远低于泊松理论值** | 散户被高平赔彻底赶向“强队穿盘 + 大球”，平局池形成绝对筹码真空 |
-| **3. 欧陆体系防守哨兵**：威廉希尔 (`115`)、立博 (`82`)、澳彩 (`80/1`) | **澳彩 (`1`) 拒绝跟随脉冲升盘**，死守初盘 `-0.50 @ 0.88` 或 `-0.75 @ 0.98`（比商业庄浅半档） | 威廉/立博在临盘 2h 悄然将平赔从 `4.20` 回压至 `3.80`（哨兵临盘回补平局漏洞） | 澳彩大小球维持 `2.50 @ 0.96` 小球低水，拒绝升 `2.75` | 澳彩拒升深盘与大球，直接戳穿商业庄脉冲跳档的假摔本质 |
-| **4. 交易所与特许共识池**：必发 (`2`)、香港马会 (`432/48`)、体彩 (`1129`) | 必发上盘在 `2.08` 满水位遭遇机构天量卖单（Lay）封顶；马会 (`48`) 下盘水位锁死 `0.78` | **体彩 (`1129`) 让球胜平负 `HHAD(-1)` 中，让负（受让 `+1` 胜）赔率被压至 `2.25` 低位** | Polymarket 平局合约在 `21¢–24¢`（4.1–4.7x）出现聪明钱底部吸筹 | 满水无人敢封口 + 哨兵拒升 = 0:0 / 1:1 闷平三线通杀局！ |
-
-### 3.4 全周期五阶段（T-72h $\to$ T-15m）脉冲升盘满水 + 高平赔驱赶 `0:0 / 1:1` 通杀完整数值算例
-
-设强队客场（或杯赛轮换）面对五后卫铁桶阵弱旅，初盘仅开半一（`-0.75`），中盘商业庄突然脉冲升至一球（`-1.0`）满水，并将平赔顶至 `4.15`。以下完整推演做市商如何清空平局池并在完场 `0:0 / 1:1` 斩获 $+63.4\%$ 暴利：
-
-| 时间窗口与操作阶段 | 平博 `177` 欧指 ($O_H / O_D / O_A$) 与名义 $\pi_D^*$ | 皇冠 `3` / 平博 `47` 亚盘 ($h @ w_S / w_W$) | 澳彩 `1` 亚盘与大小球主盘 ($L_{\text{OU}}$) | 散户三池注码分布 ($w_{\text{fav}}, w_D; \, s_{\text{AH}}; \, s_{\text{Over}}$) | Hegarty-Whelan 穿盘率 $P_{S2}$ 与三池联合利润 $\Pi_{\text{total}}(D=0)$ |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **W1：T-48h 初盘诚实** | `1.58 / 3.65 / 6.20` ($\pi_D^* = 25.8\%$) | `-0.75 @ 0.92 / 0.96`（半一均水） | 亚盘 `-0.75 @ 0.90`；大小球 `2.50 @ 0.94` | 1X2: $(72\%, 16\%, 12\%)$；AH: $64\%$；OU: $60\%$ | $P_{S2} = 30.4\%$，下盘不败率 $P_W = 44.0\%$；平局池尚有 $16\%$ 散户对冲单 |
-| **W2：T-24h 脉冲跳档** | `1.48 / 4.05 / 6.80`（**平赔急拉 $+0.40$ 驱赶**） | **脉冲强升 `-1.00 @ 1.06 / 0.82`（触及满水墙！）** | 澳彩 `-0.75 @ 0.96`（拒升！）；OU 虚升 `2.75 @ 1.02` | 散户见升一球且平赔破 `4.0`，平局买单枯竭至 $w_D = 8\%$ | Winkelmann 状态空间识别：商业庄脉冲跳档但挂 `1.06` 满水属流动性诱盘 |
-| **W3：T-6h 满水悬空** | `1.46 / 4.15 / 7.00` ($\pi_D^* = 22.8\%$，PAV $\hat{r}_D = 27.5\%$) | **`-1.00 @ 1.08 / 0.80`（90% 分位极限满水悬空）** | 澳彩 `-0.75 @ 1.00`；OU `2.75 @ 1.06 / 0.82`（小球超低水） | **1X2: $(82\%, \mathbf{6\%}, 12\%)$；AH: $\mathbf{78\%}$；OU: $\mathbf{75\%}$** | 代入式 (1)：$O_S = 2.08$ 下真实穿盘率跌至 **$26.5\%$**，弱队不败率升至 **$48.2\%$** |
-| **W4：T-1h 临盘闪退/锁死** | `1.50 / 3.95 / 6.60`（威廉/立博平赔回压至 `3.80`） | 部分商业庄闪退 `-0.75 @ 0.98`，平博维持 `-1.0 @ 1.08` | 澳彩大小球退回 `2.50 @ 0.98`；波胆 `0:0 (9.00)`、`1:1 (6.60)` | 三池散户筹码已 100% 锁定在强队与大球端，无路可逃 | 代入式 (2) 预演：若 `0:0 / 1:1` 完场，庄家三池联合净收益率高达 **$+63.4\%$**！ |
-| **W5：完场清算 (`0:0`/`1:1`)** | **完场 `0:0`（或 `1:1`）闷平爆冷！** | 亚盘 `-1.0 / -0.75` 上盘 $78\%$ 筹码全军覆没 | 大小球 `2.75 / 2.50` 大球 $75\%$ 筹码全输 | 1X2 仅需兑付 $6\%$ 平局真空筹码（净赚 $+76.0\%$） | **三端落槌大捷**：受让 `+1` 稳赢 + Polymarket 23¢ (`4.3x`) 高倍冷平精准命中！ |
-
 ---
 
 ## 四、落槌与次选防线
@@ -149,35 +126,14 @@ $$\bar{S} = \underbrace{\frac{1}{n}\sum_{i=1}^n \left(S(p_i, y_i) - S(\hat{r}_i,
 - **升盘杀水真防证伪**：若强队升盘后，临盘平博与皇冠将上盘水位大幅下压至 $\le 0.85$ 超低水，且欧指胜赔同步压穿低位、大小球大球贴水压入低水，说明属于真实实力升盘防穿，假摔通杀假设立即证伪。
 - **CORP 保序校准与防结果偏见防线**：依据 Dimitriadis, Gneiting & Jordan (2021) CORP 可靠性分解 $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$ 与 Aiyer et al. (2023) 结果偏见防火墙（详见 [05-forecast-evaluation-and-bias-audit](../concepts/05-forecast-evaluation-and-bias-audit.md)），高平赔冷平即使在庄家驱赶局中的真实发生率也约为 $22\% \sim 28\%$（即必须与受让 `+1` 下盘或正路小胜组合双选对冲），严禁因单场未出平局就否定高平赔驱赶机理，也严禁在平博低水真防局盲目死搏冷平。
 - **弱队进攻犀利反击爆冷分流证伪**：若在强队脉冲升盘挂满水的同时，平博与澳彩并未将大小球压在小球低水，而是大幅下调受让弱队独赢赔率（如从 `6.80` 暴砸至 `4.90`）且波胆 `0:1 / 1:2` 急剧收敛，说明受让方不仅能守平，更具备反击一剑封喉直接赢球的能力（参考表 3.2 第 4 行），此时胜平负双选应覆盖【平 + 受让独赢】。
-
-### 5.1 脉冲升盘满水驱赶冷平 vs 升盘超低水封口真穿盘双轨对照复盘表
-
-| 复盘对账维度 | 正例剧本：脉冲升 `-1.0 @ 1.08` 满水 + 高平赔驱赶局（完场 `0:0 / 1:1`） | 反例剧本：升盘 `-1.0 @ 0.78` 超低水 + 大球低水共振局（完场 `3:0` 穿盘） | 赛后残差归因与防刻舟求剑准则 |
-| :--- | :--- | :--- | :--- |
-| **亚盘升盘后贴水位置** | **长期悬在 `1.05 ~ 1.12` 超高满水**（触及 Hegarty-Whelan 90% 分位墙 $2.08$） | **迅速杀入 `0.76 ~ 0.84` 超低水**（处于 10% 分位安全锁死区 $1.77$） | 混淆“满水悬空假摔”与“低水封口真防”，赛后计入 `Gap-1 (水位分位失察)` |
-| **Hegarty-Whelan 穿盘率 $P_{S2}$** | 跌至 **$25.8\% \sim 28.4\%$**，受让弱队不败率 $P_W \ge 47.4\%$ | 跃升至 **$44.8\% \sim 48.2\%$**，下盘不败率压缩至 $< 27\%$ | 严格按式 (1) 代入终盘含本赔率 $(O_S, O_W)$ 核算真实穿盘率 |
-| **高平赔 ($O_{\text{draw}} \ge 3.90$) 性质** | **情绪驱赶道具**：配合满水亚盘清空平局池（$w_{\text{draw}} \le 6\%$），PAV 校准上偏 $+4.5\%$ | **真实实力悬殊反映**：配合超低水亚盘与大球低水，真实平率确实 $< 18\%$ | 破除“平赔高就一定不出平”的散户线性思维（践行 Levitt 净赔付定律） |
-| **大小球与负二项零点厚度** | 大小球虚升 `2.75 @ 1.06` 满水或退 `2.50`，负二项 $\Pr(Y=0)$ 厚尾锁死 `0:0 / 1:1` | 大小球 `2.75 / 3.00 @ 0.84` 大球超低水，支持 $\ge 3$ 球屠杀 | 联动 Macri (2025) 负二项超离散参数 $\hat{\phi}$ 审计闷平概率 |
-| **三市场联合清算利润 $\Pi_{\text{total}}$** | 闷平 `0:0 / 1:1` 令庄家三线通杀斩获 **$+63.4\%$** 极值暴利 | 庄家靠压低上盘与大球赔付率控制净风险敞口 | 永远站在做市商 $\min \max$ 最小赔付落点一侧 |
-
-### 5.2 十步推演机位勾选与 19 篇学术原典定理逐条核验清单
-
-| 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
-| :---: | :--- | :--- | :--- |
-| **Step 2 欧洲指数** | 识别高平赔（`3.85 ~ 4.30`）是否伴随强队独赢滞涨与哨兵临盘回压平赔 | Goto (2026) OO-EPC；Levitt (2004) 筹码真空与净赔付定律 | 强队独赢未随升盘继续下砸，平局池处于散户筹码真空区 |
-| **Step 3 亚洲让球** | 核查中盘跳档升盘后上盘贴水是否悬在 $w_S \in [1.05, 1.12]$ 满水墙 | Hegarty & Whelan (2023) Figure 1 亚盘 90% 分位墙 ($O_S = 2.08$) & Table 6；Winkelmann (2026) | 满足脉冲升盘挂满水（或临盘闪退），反演穿盘率 $P_{S2} < 29\%$ |
-| **Step 5/6 战术伤停** | 确认受让弱队防线完整（5-4-1 铁桶阵）且强队破密防效率低 | Macri et al. (2025) 负二项超离散模型（Table 2, $\hat{\phi} \approx 8.42$ 提升零进球率） | 受让方场均失球可控，具备守出 `0:0 / 1:1` 的战术底子 |
-| **Step 8 大小球波胆** | 检查大小球大球端是否同样高水悬空，核查 `0:0 / 1:1` 波胆折价 | Feng et al. (2017) & Egidi et al. (2018) 修正 Skellam 与 Dixon-Coles 低比分增强 | 大球贴水 $\ge 1.00$ 或退盘，Crown 波胆 `0:0 / 1:1` 显著低于理论值 |
-| **Step 9 庄散博弈** | 代入式 (2)–(3) 核算三市场通杀利润率 $\Pi_{\text{total}}$ 与 CORP 保序校准溢价 | Dimitriadis, Gneiting & Jordan (2021) CORP 分解；Aiyer (2023)；GW-CPA & e-process | 让球盘 100% 锁受让 `+1` 赢盘，胜平负必带高倍【平】防线 |
-
 - **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[02-odds-timeseries-dynamics](../concepts/02-odds-timeseries-dynamics.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[05-forecast-evaluation-and-bias-audit](../concepts/05-forecast-evaluation-and-bias-audit.md)、[06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)、[07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)、[08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md)、[09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)、[10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md)、[11-conditional-predictive-ability-and-e-processes](../concepts/11-conditional-predictive-ability-and-e-processes.md)、[01-head-fake](01-head-fake.md)、[02-reverse-inducement](02-reverse-inducement.md)、[04-tiered-defense-mismatch](04-tiered-defense-mismatch.md)。
 
 ---
 
-## 六、学术原典脚注与物理页码原句锚点（Per-Claim Attribution）
+## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Deutscher & Ötting (2026), *Identifying Abnormal Odds Movements and Market Dynamics in Sports Betting*, arXiv:2605.30209, Section 2–3 & Table 1–3, pp. 4–9: "Transient bookmaker-specific line jumps accompanied by maximum water levels represent liquidity-driven shocks rather than genuine fundamental strength shifts."
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20: "By inflating draw prices to deter public hedging, bookmakers create a wagering vacuum on the draw outcome and capture both sides of the market when the favorite fails to win."
-[^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams for probabilistic classifiers*, PNAS 118(8), e2016191118, pp. 1–6: "CORP reliability decomposition demonstrates that low-probability draw outcomes retain substantial empirical realization frequency despite high nominal odds... Consistent, optimally binned, and reproducible (CORP) reliability diagrams via the pool-adjacent-violators (PAV) algorithm yield an exact decomposition of any proper scoring rule into miscalibration (MCB), discrimination (DSC), and uncertainty (UNC): $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$."
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, pp. 1–31, Section 2 & Section 4, Figure 1 (p. 9) & Table 6 (p. 27): "Asian handicap decimal odds have a mean of 1.92, with the 10th percentile at 1.77 and the 90th percentile at 2.08... For .75 handicaps, the predicted probability that the strong team wins the bet in full is 0.3042 (actual 0.3031), the weak team wins in full with probability 0.4396 (actual 0.4407), and a partial refund occurs with probability 0.2562."
-[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–4 & Table 1–7, pp. 4–22: "We propose a class of Bayesian dynamic models—encompassing Poisson, Negative Binomial, and Skellam distributions—combined with a time-weighting mechanism that assigns exponentially greater weight to recent matches and late pre-match information."
+[^winkelmann_2026_anomaly]: Winkelmann, Deutscher & Ötting (2026), *Identifying Abnormal Odds Movements and Market Dynamics in Sports Betting*, arXiv:2605.30209, Section 2–3 & Table 1–3, pp. 4–9.
+[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20.
+[^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams for probabilistic classifiers*, PNAS 118(8), e2016191118, pp. 1–6.
+[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, Section 2 & 4, Figure 1 & Table 6, pp. 9, 27.
+[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–4 & Table 1–7, pp. 4–22.

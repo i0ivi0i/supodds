@@ -117,29 +117,6 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{HAD}=\text{None}\righ
 | **体制 IV：外围公允区间去泡沫 (De-bubbling Safe)** | 体彩因国内散户串关被动杀水至 `1.80`，剪刀差表面拉大 | 外围亚盘稳守 `-0.25` 中水，平博欧指 `2.20` **严格处于 $[2.03, 2.38]$ 公允区间**（且初盘并非受让方 $\le 0.88$ 低水强升满水） | 平博去水胜率仍居三项第一（$\ge 42\%$），大小球 $\ge 2.25$ | 体彩封闭池被动自保，外围处于健康去泡沫均衡（见战法 10；**注：若初盘 `0.0` 受让方 $\le 0.88$ 低水、后市强升 `-0.25` 全网挂 $\ge 1.00$ 满水配 $\le 2.0$ 极小球，且体彩压低让球方引流，则属体制 III 假升盘诱上，严禁套体制 IV**） | **真去泡沫保留优势方独赢首选；若属初盘受让低水强升 `-0.25` 满水配 $\le 2.0$ 极小球则强制锁【受让胜+平】** |
 | **体制 V：深盘连退 `1.0` 整球盘吸筹爆冷 (Whole-Goal Retreat Trap)** | 体彩主胜同步大幅拉高 $\ge +0.10$，去水主胜率低于平博 $>1.5\%$ | **平博欧指主胜暴涨 $\ge +0.15$（去水暴跌 $\ge 5.0\%$），亚盘从 `1.5/1.25` 连退至 `1.0` 整球盘** | **大小球逆势从 `2.75` 升至 `3.0` 球**，必发平赔狂拉 $\ge +0.50$ 走两头 | 退至 `1.0` 整球盘制造“赢1球走水退本”幻觉吸筹，叠加“让球退、大小升”宣告强队后防崩盘 | **严禁误判为降维护盘或拿伤停洗白！双选直接覆盖【受让爆冷独赢】（如【负+平】或【胜+负】）** |
 
-### 3.3 四大做市流派（尖锐/商业/哨兵/交易所）在体彩 `HAD=None` 与本土哨兵局中的跨体制对质矩阵
-
-为了防止推演者被 $88\%$ 返还率体制的表面低赔迷惑，必须将中国体彩（`1129`）、香港马会（`432/48`）放入四大流派全局坐标系中进行去水剥离对质：
-
-| 机构流派与法定 CID 锚点 | 体制 I（`HAD=None` 关闭单固逼平）表现 | 体制 II（马会/体彩 + 平博同向真防）表现 | 体制 III（体彩单边低赔 + 平博逆向出货）表现 | 跨体制去水剥离与隔离纪律 |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. 尖锐标杆流派**：平博 (`177/47`) | 1X2 热门胜赔 `1.48` 滞涨，平赔 `4.10 \to 3.75` 暗降；亚盘 `-1.0 @ 1.02` 高水拒升 | **与马会同向急砸目标项**（$C_i = +1$），亚盘主盘贴水压入 `0.82 ~ 0.88` 低水 | **逆势推高热门独赢赔率**（$C_{\text{fav}} = -1$），亚盘退半档或挂 $\ge 1.04$ 满水 | 平博 `devig_oo_epc` 点概率是剥离本土高抽水假象的唯一客观标尺 |
-| **2. 商业散户零售流派**：皇冠 (`545/3`)、Bet365 (`281/8`) | 1X2 维持 `1.42` 表面低赔，亚盘卡在 `-0.75 / -1.0` 中高水吸纳串关资金 | 跟随平博与马会同步下调目标项赔率，缩窄跨市场套利空间 | 1X2 配合体彩低开吸引散户，亚盘却挂高水向散户派发筹码 | 商业庄在体制 III 中常与体彩形成“表面低赔合谋”，实则在亚盘出货 |
-| **3. 欧陆体系防守哨兵**：威廉希尔 (`115`)、立博 (`82`)、澳彩 (`80/1`) | **五巨头平赔集体压入 `3.30 ~ 3.60`**，澳彩大小球死卡 `2.25` 极小球 | 澳彩 (`80/1`) 与马会 (`432/48`) 形成港澳双哨兵共振，提前 3h 锁死低水 | 澳彩亚盘拒绝升档，威廉/立博暗中下调平赔或受让独赢 | 港澳双哨兵（`80` + `432`）同向砸盘且获平博确认时，触发最高级 `【共振设防算子】` |
-| **4. 交易所与特许共识池**：必发 (`2`)、香港马会 (`432/48`)、体彩 (`1129`) | **体彩 `HAD=None` 关停独赢**，仅开 `HHAD(-1)` 且将让平 (`3.25`) 与让负 (`2.15`) 压低 | 马会与体彩经 OO-EPC 去水后，目标项概率仍高出平博 $\Delta \hat{y}_i^{\text{Local-Pin}} \ge +2.5\%$ | 体彩独自杀低热门至 `1.38`，但必发交易所热门成交价持续走弱、卖单堆积 | 体彩 `1129` 严禁计入 22 家国际设防家数；`HAD=None` 是逼散户买让胜穿盘后通杀的顶级信号 |
-
-### 3.4 全周期五阶段（T-72h $\to$ T-15m）体彩 `HAD=None` 关闭单固逼平通杀完整数值算例
-
-设周中焦点战 Tier-1 强队主场让一球（`-1.0`），中国体彩官方罕见关闭普通胜平负（`HAD=None`），仅开售 `HHAD(-1)` 让球胜平负。以下完整推演做市商如何通过切断低赔独赢通道、配合外围小球降平实现三线通杀：
-
-| 时间窗口与演化阶段 | 中国体彩 `1129` 盘面 (`HAD` & `HHAD -1`) | 香港马会 `432` 欧指与 OO-EPC 去水 $(\hat{y}_H, \hat{y}_D, \hat{y}_A)$ | 平博 `177/47` 双线报价与去水 $(\hat{y}_H, \hat{y}_D, \hat{y}_A)$ | 外围大小球主盘 ($L_{\text{OU}}$) 与五巨头平赔 | 散户在 `HHAD(-1)` 的注码倾斜与庄家清算利润 $\Pi_{\text{Sporttery}}$ |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **W1：T-48h 开售定性** | **`HAD = None`（不开独赢）**；`HHAD(-1)`: `2.15 / 3.35 / 2.75` | `1.38 / 4.10 / 6.80` ($65.2\% / 21.8\% / 13.0\%$) | `1.48 / 4.35 / 7.20` ($65.5\% / 21.6\% / 12.9\%$)；亚盘 `-1.0 @ 0.90` | `2.50 @ 0.96 / 0.92`；五巨头平赔均值 `4.20` | 散户无法买 `1.38` 独赢稳胆，被迫涌入 `HHAD(-1)` 搏 `2.15` 让胜（$w_{\text{让胜}} = 0.68$） |
-| **W2：T-24h 亚盘阻滞** | `HHAD(-1)` 调整为 `2.22 / 3.30 / 2.65`（暗抬让胜、压让负） | `1.40 / 3.90 / 6.50` ($64.1\% / \mathbf{23.0\%} / 12.9\%$) | `1.51 / 4.05 / 6.80` ($64.2\% / \mathbf{23.3\%} / 12.5\%$)；**亚盘 `-1.0 @ 1.00`** | **大小球退至 `2.25 @ 0.92`**；五巨头平赔降至 `3.90` | 外围亚盘拒绝升 `-1.25` 反而升满水，大小球退 `2.25` 锁死总进球上限 |
-| **W3：T-6h 哨兵砸平** | `HHAD(-1)` 再调为 `2.30 / 3.20 / 2.55` | **马会平赔急砸至 `3.55`** ($\hat{y}_D^{(432)} = 25.4\%$) | **平博跟进砸平至 `3.75`** ($\hat{y}_D^{(177)} = 25.2\%, C_D = +1$)；**亚盘退 `-0.75 @ 0.96`** | `2.25 @ 0.98`（小球低水）；威廉/立博平赔压至 `3.50` | 马会与平博在平局端形成 $C_D = +1$ 同向共振（触发 `【共振设防算子】`） |
-| **W4：T-1h 终盘收网** | **`HHAD(-1)` 定格 `2.38 / 3.15 / 2.45`** | `1.45 / 3.40 / 6.20` ($\hat{y}_D^{(432)} = \mathbf{26.6\%}$) | **`1.56 / 3.55 / 6.40` ($\hat{y}_D^{(177)} = \mathbf{26.6\%}$)**；亚盘 `-0.75 @ 1.04` 满水 | **`2.00/2.25` 极小球**；Crown 波胆 `1:1 (6.20)`、`0:0 (7.50)` 锁死 | 国内散户仍有 $w_{\text{让胜}} = 0.66$ 死磕让胜，平局与让负处于绝对保护区 |
-| **W5：完场清算 (`1:1`)** | **完场 `1:1` 冷平（或 `1:0` 让平）** | 独赢热门爆冷，马会低平赔精准防住 | 外围亚盘 `-0.75` 上盘全输，小球全赢 | 印证 `AGENTS.md`：体彩关闭基础胜平负是最高级风控逼平信号 | **体彩在 `HHAD(-1)` 通杀 $66\%$ 让胜筹码，净留存率高达 $+58.4\%$！** |
-
 ---
 
 ## 四、落槌与次选防线
@@ -155,35 +132,14 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{HAD}=\text{None}\righ
 - **HAD 恢复上线证伪**：若临盘体彩重新恢复开售普通胜平负且亚盘超低水护航，单固逼平假设证伪。
 - **公允折算区间保护（防反向猎巫）**：若外围平博与主流欧指虽高于体彩，但严格处于当前亚盘档位的 Constantinou 公允折算区间内且亚盘中低水稳固，详见 [10-multi-book-consensus-collapse](10-multi-book-consensus-collapse.md)，严禁拿体彩剪刀差反向一票否决外围正路。
 - **单固开售且三盘超低水共振证伪**：若体彩正常开售普通胜平负（`HAD` 正常开启）或开出单场固定奖（单固），同时外围亚盘升入 `-1.25 / -1.50 @ 0.80` 超低水、大小球开放 `3.0` 低水，则属于庄家认可的正路稳胆，严禁无视亚盘超低水盲目套用“单固必冷”死尺子。
-
-### 5.1 本土哨兵共振真防 vs 逆向剪刀差顺水诱买双轨对照复盘表
-
-| 复盘对账维度 | 正例剧本：体彩 `HAD=None` 逼平 / 哨兵与平博 $C_i=+1$ 共振真防 | 反例剧本：体彩单边杀低热门 + 平博 $C_{\text{fav}}=-1$ 逆向拉升诱买 | 赛后残差归因与防刻舟求剑准则 |
-| :--- | :--- | :--- | :--- |
-| **OO-EPC 去水剪刀差 ($\Delta \hat{y}^{\text{Local-Pin}}$)** | 马会/体彩与平博在平局或冷门端同步抬升去水概率（$\Delta \hat{y}_D \ge +2.5\%$） | 仅体彩表面压低热门，剥离 $12\%$ 抽水后平博热门去水胜率反而单调下跌 | 未剥离抽水断层直接拿裸赔对比，计入 `Gap-3 (抽水断层误读)` |
-| **同向变盘算子 ($C_i$)** | **$C_i = +1$**（马会 `432` 与平博 `177` 在临盘 3h 同向降赔锁水） | **$C_{\text{fav}} = -1$**（体彩降热门，平博升热门、亚盘退档挂满水） | 必须有平博（`177/47`）同向确认才可定性为共振真防 |
-| **亚盘与大小球底线校验** | `HAD=None` 局亚盘卡在 `-0.75 / -1.0` 高水且大小球锁 `2.25` | 逆向诱买局外围亚盘挂 $\ge 1.02$ 满水拒付净胜球 | 遵循 `AGENTS.md` 让球防守优先律 |
-| **国际设防家数统计纪律** | 主流设防计数严格在 22 家国际/亚系机构中统计（体彩 `1129` 物理隔离） | 严禁把体彩 `1129` 的低赔混入国际机构共识均值 $\bar{p}_i$ | 捍卫 Kaunitz (2017) 共识池纯净度 |
-| **Polymarket 与终审交付映射** | `HAD=None` 逼平局优先核验 Polymarket 冷平（8–12¢ 高倍切入点） | 逆向剪刀差局坚决站在平博与受让下盘一侧 | 契合主人 Polymarket 交易偏好与实盘风控 |
-
-### 5.2 十步推演机位勾选与 19 篇学术原典定理逐条核验清单
-
-| 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
-| :---: | :--- | :--- | :--- |
-| **Step 1/2 欧指去水** | 调用 `devig_oo_epc_batch`（平博 `177`/马会 `432` 等 8 核）并结合 `Query #2` 体彩（`1129`）去水率列剥离 Booksum 断层 | Goto (2026) OO-EPC 等盈利率去水式 (1)；Štrumbelj (2014)；Mandadapu (2024) | 严禁裸赔做差；必须基于去水概率计算 $\Delta \hat{y}_i^{\text{Local-Pin}}$ 与共振算子 $C_i$ |
-| **Step 3 亚洲让球** | 核查体彩 `HAD` 是否为 `None`，并比对外围亚盘是否高水阻滞或退档 | Constantinou (2022) 跨市场无套利边界；Hegarty-Whelan (2023) | `HAD=None` 配合外围亚盘高水/退档时，触发最高级逼平/让平风控预警 |
-| **Step 6 伤停阵容** | 检查赛前 3–6h 马会 (`432/48`) 是否有领先全球的亚太信息调水并获平博跟进 | Macri et al. (2025) 临盘时间衰减权重；Winkelmann et al. (2026) 共同因子 $f_t$ | 马会领跌 $\ge 0.12$ 且平博 60m 内同向跟进 ($C_i = +1$)，定性为真防 |
-| **Step 8 大小球波胆** | 在 `HAD=None` 局核查外围大小球是否压在 `2.0 / 2.25` 极小球 | Feng et al. (2017) & Egidi et al. (2018) Skellam 零点与 `+1` 概率质量 | 小球锁死上限配合五巨头平赔暗降，锁定 `0:0 / 1:1 / 1:0` |
-| **Step 9 庄散博弈** | 代入式 (3) 核算体彩切分 `HAD` 与 `HHAD(-1)` 后的散户穿盘分流损耗 | Levitt (2004) 净赔付极小化；Kaunitz (2017)；Dimitriadis (2021) CORP；GW-CPA & e-process | 体制 I 狙击【平/受让】；体制 II 顺共振正路；体制 III 反打受让下盘 |
-
 - **关联概念与战法**：[01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)、[03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)、[04-handicap-tier-taxonomy](../concepts/04-handicap-tier-taxonomy.md)、[05-forecast-evaluation-and-bias-audit](../concepts/05-forecast-evaluation-and-bias-audit.md)、[06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)、[07-multi-bookmaker-consensus-and-mispricing-arbitrage](../concepts/07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)、[08-dynamic-goal-processes-and-skellam-coupling](../concepts/08-dynamic-goal-processes-and-skellam-coupling.md)、[09-bayesian-time-weighted-lineup-dynamics](../concepts/09-bayesian-time-weighted-lineup-dynamics.md)、[10-corp-isotonic-reliability-and-mcb-dsc-unc](../concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md)、[11-conditional-predictive-ability-and-e-processes](../concepts/11-conditional-predictive-ability-and-e-processes.md)、[05-draw-compression-lock](05-draw-compression-lock.md)、[10-multi-book-consensus-collapse](10-multi-book-consensus-collapse.md)。
 
 ---
 
-## 六、学术原典脚注与物理页码原句锚点（Per-Claim Attribution）
+## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20: "Bookmakers manage worst-case payout exposure against concentrated public favorite wagering by adjusting prices and market availability."
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18: "Differences in overround and contract structure between 1X2 and handicap markets must be stripped out before comparing cross-market implied probabilities."
-[^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Models*, arXiv:2604.17194, pp. 1–7, Table 1–4 (Physical pp. 4–9, Proposition 3 & Algorithm 5): "OO-EPC de-vigging removes bookmaker-specific overround distortions ($88\%$ vs. $97.5\%$ payout rates) to permit direct comparison of underlying implied probabilities... We propose a novel odds-only method that reduces all inverse odds by the same amount of standard errors to convert betting odds to probabilities."
-[^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation*, arXiv:2403.16282, pp. 1–10, Equation (1) & Tables I–X: "Bookmaker inverse-odds implied probabilities $\pi_i = 1/O_i$ and overround $M = \sum (1/O_i) - 1$ synthesize high-dimensional pre-match features; standalone machine learning models without bookmaker odds anchors fail to outperform the market baseline."
-[^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the bookies with their own numbers — and how the online sports betting market is rigged*, arXiv:1710.02824v2, pp. 1–17, Table 1 & Figure 3: "Significant divergence between an individual bookmaker's price and the multi-bookmaker consensus distribution signals delayed adjustment or localized book-balancing distortion."
+[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20.
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.
+[^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Models*, arXiv:2604.17194, Proposition 3 & Algorithm 5, Table 1–4, pp. 4–9.
+[^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation*, arXiv:2403.16282, Equation (1) & Tables I–X, pp. 1–10.
+[^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the bookies with their own numbers — and how the online sports betting market is rigged*, arXiv:1710.02824v2, Table 1 & Figure 3, pp. 1–17.
