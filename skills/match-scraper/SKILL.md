@@ -64,7 +64,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-dat
 
 ## 3. ETLX 七表、GATE_FINAL 与抗封纪律
 
-1. **环境与空库装配**：解析官方 Linking 版 `etlx`（`$env:ETLX_BIN` 或 `%LOCALAPPDATA%\etlx\*-linking*\etlx-windows-linking-amd64.exe`）并强制核验同目录存在 sibling `duckdb.dll`（仅 static 版无 `duckdb.dll` 时立即停线）；确保 `data/.build/` 目录存在（保留既有故障现场），设置 `ETLX_DEBUG_LOG_LEVEL=info` 后调用：
+1. **环境与空库装配**：解析官方 Linking 版 `etlx`（优先 `$env:ETLX_BIN`；扫描 `%LOCALAPPDATA%\etlx\*-linking*\etlx-windows-linking-amd64.exe` 时**必须按语义版本号降序选取最新版** `Sort-Object { [version]($_.Directory.Name -replace '-.*$','') } -Descending | Select-Object -First 1` 并断言版本 `>= 1.200.10`，严禁按字母序误选旧版 `1.156.x-linking` 引发 `$1 slice` 参数报错）并强制核验同目录存在 sibling `duckdb.dll`（仅 static 版无 `duckdb.dll` 时立即停线）；确保 `data/.build/` 目录存在（保留既有故障现场），设置 `ETLX_DEBUG_LOG_LEVEL=info` 后调用：
    `{etlx} -config {project_root}/data/pipeline.md -date {销售日} -file {jsonl}`
    建 7 张 STRICT 最终表（`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`）并用 DuckDB `TEMP TABLE` 装载（禁 `py -3.13 -c`）。
 2. **`GATE_FINAL` 日志审计、确定性强验与原子晋升**：上游 `etlx` CLI 即使报错/违规也可能 exit `0`，晋升前必须：① 设置 `ETLX_DEBUG_LOG_LEVEL=info` 核验 `etlx` 输出包含 **0 条** `Before error`/`ERR:`/`Validation Error`/`success:false`/`violations:[1-9]`，且 `FinalSevenTables`、`FinalSingleFileJournal`、`FinalSingleFileRows` 三项返回 `[map[violations:0]]`；② 执行确定性强验 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --verify-db data/.build/build.db --match-id {matchId}` 并断言 exit `0`（`"ok":true, "violations":0`）。确认无活跃读者、保留回滚副本后原子替换，过验哈希后再清工作库与副本。

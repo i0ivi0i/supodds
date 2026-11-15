@@ -39,7 +39,7 @@
 | 5 | Git 不擅自提交 | 未获明确“提交git”，不 `commit`/`push`、不建临时分支、不改历史 | 4.4 |
 | 6 | 阶段硬锁 | 无 `.db` 不读 `deep-analysis`、不定胜负；阶段 0/1 不空转 | 4.6 |
 | 7 | 双态权限 | 推演业务态自动执行；规划、架构、核心代码改动先交权 | 4.5 |
-| 8 | 唯一单写者 | 同一批日志与推荐段只由一个主会话写入；Worker 只回传 | 4.5 |
+| 8 | 单写者与分片直写 | 共享文件（`journal.md`/`meta.md`）仅主会话单写；单场独立卡 `cards/{matchId}.yaml` 由对应场次 Worker 分片直写（`ready_to_seal`）再由主会话验签翻转为 `completed` | 4.5 |
 | 9 | 全量 1:1 | `work_order` 内 N 场全部进表；少一场停线，不缩表 | 5.1 |
 | 10 | 数据先时序 | 先理清初盘、中盘、最新盘与开球时间，再谈胜负 | 5.3 |
 
@@ -47,7 +47,7 @@
 
 - **阶段 0：赛程索引**。调 `match-scraper` 模式一拉赛程落 `data/{销售日}/meta.md`；主会话只读 `meta.md`，按开球窗口、用户范围、编号/URL 做最小筛选并拼 `work_order`（不判实力或盘口）。
 - **阶段 1：物理进货**。只搬数据，不定胜负。`work_order` 场次一次抓完，逐场落 `.db` 并过七表 `GATE_FINAL`；不合格场次标跳过计入停线清单，不缩表。
-- **阶段 2：纯逻辑推演与逐场分卡热封存**。确认 `.db` 过验；由 `post-review` 完成赛前 EvoOntology 单批 `validate_semantics`、单写者查重绑定与身份探针后，进入 `deep-analysis` 看数推演。**1 场 = 1 卡原子热封存硬锁**：每场定稿后立即写入 `data/{销售日}/cards/{matchId}.yaml` 并在 `data/{销售日}/journal.md` 追加 1 行索引（控制 `journal.md < 40 KB`）；禁止等全批结束攒卡或留到阶段 3 补写。
+- **阶段 2：纯逻辑推演与逐场分卡热封存**。确认 `.db` 过验；由 `post-review` 完成赛前 EvoOntology 单批 `validate_semantics`、单写者查重绑定与身份探针后，进入 `deep-analysis` 看数推演。**1 场 = 1 卡分片直写与原子热封存硬锁**：每场定稿后直接写入本场专属分片 `data/{销售日}/cards/{matchId}.yaml`（Worker 写 `state: "ready_to_seal"` 并在对话仅回传 `< 2 KB` 指针回执，严禁在对话重复刷出 26 KB 全量 YAML；主会话完成 `finish_ontology_task` 验签后将 `state` 翻转为 `"completed"` 并在 `data/{销售日}/journal.md` 追加 1 行索引，控制 `journal.md < 40 KB`）；禁止等全批结束攒卡或留到阶段 3 补写。
 - **阶段 3：终场总装与交付**。确认 N 张 `cards/{matchId}.yaml` 已齐备（兼容旧日 `journal.md` 内联卡）；按 `recommendation` 凭 `data_ref` 零 Shell 验签后，按联赛批量拉 Polymarket 链接，仅追加写入 `journal.md` 的 `## 推荐` 段并直出 7 列表与 2 串 1。
 
 **停线例**：问“今天买什么” → 阶段 0→1 → 本场 `.db` 缺或未过验 → 闸门 6 触发 → 不读 `deep-analysis`、不定胜负 → 输出缺数据清单。
@@ -71,7 +71,7 @@
 - **宿主无关（Host-Agnostic）调度与六大纪律**：
   1. **确定性边界前置**：能由代码、SQL、状态机、数学工具与硬门禁锁死的逻辑，不在大模型博弈阶段空转；
   2. **轻量顶层路由**：主会话作 Central Scheduler 只管分流、派单与单写者落盘，不塞业务算式；
-  3. **上下文隔离与并发阈值（`N <= 2` vs `N >= 3`）**：保持宿主无关，不硬编码特定子代理工具名。**`N <= 2`** 主会话静默直推并逐场落 `cards/{matchId}.yaml`；**`N >= 3`** 调用当前宿主原生并行子代理（每批最多 3 场、同域名单并发、场次互斥、禁嵌套），Worker 只回传紧凑回执与契约卡，不写卷宗、不改代码、不做 Git；
+  3. **上下文隔离与并发阈值（`N <= 2` vs `N >= 3`）**：保持宿主无关，不硬编码特定子代理工具名。**`N <= 2`** 主会话静默直推并逐场落 `cards/{matchId}.yaml`；**`N >= 3`** 调用当前宿主原生并行子代理（每批最多 3 场、同域名单并发、场次互斥、禁嵌套），遵循 `/swarm` **One-Worker-Per-File 分片直写**：每个 Worker 仅直写本场独立文件 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`）并向主会话仅回传 `< 2 KB` 紧凑指针回执（含 `worker_receipt`、`final_answer`、1 行索引与 7 列表草稿，严禁在对话重贴整卡 YAML），严禁触碰共享文件（`journal.md`/`meta.md`）、严禁提前调 `finish_ontology_task`、严禁改代码或做 Git；
   4. **主动按需读上下文**：先查配置与索引，再按需加载命中 Wiki 卡；
   5. **扁平官方工具优先**：优先语义明确、参数扁平的官方 MCP 与内存回执，禁 Shell 裸读运行态大 JSON；
   6. **结构化自愈**：工具截断或参数错在后台按结构化返回修正，采集缺项退回 `match-scraper`；Stage 2 Worker 生命周期、超时与阻断归 `skills/deep-analysis/references/04-Worker可靠性协议.md`。

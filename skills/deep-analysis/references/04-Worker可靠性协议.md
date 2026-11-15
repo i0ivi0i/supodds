@@ -5,29 +5,28 @@
 ## 1. 状态机与紧凑回执
 
 - **批次状态**：`prepared -> dispatching -> draining -> complete | incomplete`（任一请求场次未完成有效热封存则必为 `incomplete`）。
-- **单场状态**：`not_started -> dispatched -> running -> ready_to_seal -> completed | retry_pending | blocked`（`blocked` 禁建契约卡；`completed` 须由主会话在官方完结与落盘后标记）。
-- 每个 Worker 只处理一场，不嵌套派单；阶段切换/终态仅传紧凑 `worker_receipt`（含 `matchId, batch_id, attempt(0|1), task_id, db_path, db_sha256, ontology_version, state, phase, last_success, last_tool, error_class(none|input_error|tool_error|data_constraint_error|worker_timeout|host_failure), error_detail, heartbeat(active|unknown|missing), coverage_state(present|valid_empty|missing_or_error), retry_count, disposition`），封卡时将其同步写入 `cards/{matchId}.yaml` 的 `data_ref.worker_receipt` 并把 `state` 置 `completed`。
+- **单场状态**：`not_started -> dispatched -> running -> ready_to_seal -> completed | retry_pending | blocked`（`blocked` 禁建契约卡；Worker 定稿直写本场专属分片 `cards/{matchId}.yaml` 置 `state: "ready_to_seal"`，主会话在官方完结验签后翻转为 `completed`）。
+- 每个 Worker 只处理一场，不嵌套派单；终态在对话中**仅回传 `< 2 KB` 紧凑指针回执**（含 `card_path`、`worker_receipt`、`final_answer <= 2 KB`、1 行 `journal` 索引与第 3~6 列草稿，**严禁在对话重复打印 26 KB 契约卡全文**），由主会话完成 `finish_ontology_task` 并将 `cards/{matchId}.yaml` 的 `state` 翻转为 `completed`。
 
 ## 2. 派单前核验、去重与看数异常处理
 
-1. **派单前核对与扁平工具模版内联**：校验 `work_order`、`.db` SHA-256、M1 身份探针、固定 `ontology_version` 与预建 `evo_task_id`；不一致按 `input_error` 停本场。Worker 缺 Task 禁自行 `configure/prepare/start`，退回 M1 owner。宿主不可用工具/路径限制随工单内联，禁 Worker 试探 `jq`/`PRAGMA`。**主会话必须在 Stage 2 子代理工单内强制内联下列五条硬化规则与扁平 MCP 参数速查表**（避免 Worker 翻读 MCP Schema JSON 浪费预算）：
-   - **硬规则**：预算上限 `<= 32` 次（常规 `24~28` 次）；**无条件严禁调用 `send_message`**（仅以最终回复文本交付）；只通读 `skills/deep-analysis/SKILL.md`（步 1 定价骨架按需加读 `references/02-三盘定价.md`，不预读 `01/03/04` 除非报错补证）。
+1. **派单前核对与扁平工具模版内联**：校验 `work_order`、`.db` SHA-256、M1 身份探针、固定 `ontology_version` 与预建 `evo_task_id`；不一致按 `input_error` 停本场。Worker 缺 Task 禁自行 `configure/prepare/start`，退回 M1 owner。宿主不可用工具/路径限制随工单内联，禁 Worker 试探 `jq`/`PRAGMA`。**主会话必须在 Stage 2 子代理工单内强制内联下列五条硬化规则与扁平 MCP 参数速查表**（严禁 Worker 调用 `read_file` 翻读 `mcp/*/*.json` 或 `recommendation/SKILL.md`）：
+   - **硬规则**：预算上限 `<= 26` 次（常规 `18~23` 次）；**无条件严禁调用 `send_message`**；只通读 `skills/deep-analysis/SKILL.md`（步 1 定价骨架按需加读 `references/02-三盘定价.md`，不预读 `01/03/04` 除非报错补证）；定稿后直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`），对话仅回传 `< 2 KB` 指针回执。
    - **5 个常用 MCP 扁平调用签名**：
-     1. `evo-semantic.browse_semantics({"workspace": ".../.evoontology", "query": "...", "version": "{ontology_version}", "limit": 6})`
-     2. `evo-semantic.resolve_ontology_task({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]})`
+     1. `evo-semantic.browse_semantics({"workspace": ".../.evoontology", "query": "...", "version": "{ontology_version}", "limit": 8})`
+     2. `evo-semantic.resolve_ontology_task({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]})`（若超 10 KB 溢出 `output.txt`，仅执行 1 次 `StartLine=1, EndLine=160` 读顶部 `constraints` 与 `skipped:[]`）
      3. `evo-semantic.execute_ontology_query({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_...", "query": "SELECT ..."})`
      4. `sports-math.devig_oo_epc_batch({"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]})`（仅传 8 家核心非体彩，最多 16 条）
      5. `graphify.query_graph({"question": "...", "mode": "bfs", "depth": 3, "demote_docs": false, "token_budget": 1500})`
-2. **去重幂等推进**：派单/恢复前先核查 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md`）与宿主回执：① 已有完整有效封存 $\to$ no-op；② 已有完整 `ready_to_seal` 待终结对象 $\to$ 直接补调用官方完结与封存；③ 仅缺片段 $\to$ 只补原对象，禁新派整场；④ 用户主动重推开新批默认刷新。
+2. **去重幂等推进**：派单/恢复前先核查 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md`）与宿主回执：① 已有完整有效封存 $\to$ no-op；② 已有完整 `ready_to_seal` 待终结卡片文件 $\to$ 直接补调用官方完结并翻转 `state: "completed"`；③ 仅缺片段 $\to$ 只补原对象，禁新派整场；④ 用户主动重推开新批默认刷新。
 3. **端点缺项与退回**：核对阶段 1 采集回执并附空项凭证后才准标 `valid_empty`；无凭证或疑漏采仅将该场退回 `match-scraper` 补抓（禁重跑整批）；若 `.db` 哈希变化须新建 M1 Task，不在旧 Task 换源。
 
 ## 3. 宿主有界监督、提交顺序与单场重试（`attempt <= 1`）
 
 - **有界等待**：派单前须确认宿主支持有界等待（否则报 `host_failure`）；到期仅结束当轮等待、**严禁发中断取消信号**，按宿主信号如实写 `heartbeat: active | unknown`，禁伪造心跳。总期限到期/确认失联方停等并报告触发条件与最后已知动作。
-- **官方完结与双写落盘严格顺序（1-Match = 1-Patch）**：
-  1. Worker 回传 `ready_to_seal`、`announce`、紧凑 `final_answer`（`<= 3 KB`，禁含长篇散文/SQL/manifest 全文）及覆盖回执（不在 Worker 内提前 `finish_ontology_task`）；
-  2. 主会话在 `journal.md ## 深度分析`（或状态记录）写入本场 **待终结状态**（保留精确 `final_answer`，标未封存、不计数）；
-  3. 仅调用 `finish_ontology_task(status="completed", final_answer=...)`；
-  4. 核验官方完成回执与四守恒定律（`03 §3.3`）全部通过后，**1 次原子写入完整契约卡至 `data/{销售日}/cards/{matchId}.yaml`**，并在同批**单独 1 次 patch** 将 `journal.md ## 深度分析` 待终结行更新为 1 行紧凑已完成索引（含 `cards/{matchId}.yaml` 路径）。整批（或单场重推）封卡结束后，由主会话运行 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --sync-status --sales-date {销售日}` 将 `meta.md` 同步为 `[已推演]`。
+- **官方完结与分片封存严格顺序（One-Worker-Per-Card + 1-Match = 1-Patch）**：
+  1. Worker 将完整契约卡直写至本场独立分片 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`），并在最终文本仅回传 `< 2 KB` 紧凑指针回执（含 `worker_receipt`、`final_answer <= 2 KB`、1 行索引与第 3~6 列草稿；不在 Worker 内提前 `finish_ontology_task` 或写共享文件 `journal.md`）；
+  2. 主会话核验 `cards/{matchId}.yaml` 四守恒定律（`03 §3.3`）后调用 `finish_ontology_task(status="completed", final_answer=...)`；
+  3. 确认官方完成回执有效后，主会话用轻量 `edit_file` 将 `data/{销售日}/cards/{matchId}.yaml` 内的 `state: "ready_to_seal"` 翻转为 `"completed"`（并填入 `task_completion`），同时在 `journal.md ## 深度分析` 更新 1 行紧凑已完成索引（含 `cards/{matchId}.yaml` 路径）。整批（或单场重推）封卡结束后，由主会话运行 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --sync-status --sales-date {销售日}` 将 `meta.md` 同步为 `[已推演]`。
   - 若 `ontology_workflow_status` 因历史遗留超 `46 KB` 触发截断溢出：仅允许执行 **1 次** 有界 `StartLine/EndLine` 读尾确认 `running_tasks`，禁止整本轮询或重查。
 - **整场重试与代际围栏（最多 1 次）**：仅可恢复工具错或确认超时可耗用 `attempt=1`——① 先在 `journal.md` 写入占用重试记录；② **代际围栏**：必先由宿主确认旧 Worker 停止且无在途调用（否则直接标 `blocked`），再用完全相同参数调用 `finish_ontology_task(status="interrupted")` 结束旧 Task；③ 经 M1 owner 签发新 `task_id` 后仅重派本场，迟到回执一律作废。第二次失败/违背约束/`blocked` 时写单条中文【Worker阻断诊断】（含场次、最后动作/工具/`event_id`、错因、`task_id`、重试 `1/1`）；未全部封存前禁止进阶段 3 交付 7 列表。

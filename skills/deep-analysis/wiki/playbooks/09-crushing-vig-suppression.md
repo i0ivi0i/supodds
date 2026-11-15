@@ -10,13 +10,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-10T06:00:00Z"
+  at: "2026-11-15T07:40:00Z"
 verified:
   - by: human:i0ivi0i
-    at: "2026-11-10T06:00:00Z"
+    at: "2026-11-15T07:40:00Z"
     method: actuarial-audit
   - by: process:blind-test
-    at: "2026-11-10T06:00:00Z"
+    at: "2026-11-15T07:40:00Z"
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
@@ -43,9 +43,9 @@ not:
   - term: 体彩/马会单边降赔但平博（177/47）全周期（t_0 -> t_latest）逆势净升水或必发走弱、亚盘临场抬满水时跟从特许池
     why: 严禁截取平博日内脉冲高点（t_ext）与终盘对比来伪造“同向降赔（C_i=+1）”；只要平博终盘较初盘 t_0 去水概率净下跌、必发（2）热门赔率拉升且皇冠/易胜博亚盘临场抬升至 >=0.98 满水，特许池低赔即为顺应散户热度的封闭池扭曲或掩护出货。
     instead: 严格以物理初盘 t_0 到终盘 t_latest 的净位移计算 C_i，触发 C_fav = -1 时 100% 归入体制 III（逆向剪刀差顺水诱买 / 掩护出货算子），反打受让方下盘。
-  - term: 未经 devig_oo_epc 去水直接拿体彩表面赔率与平博表面赔率做差比较
+  - term: 未经去水剥离抽水断层直接拿体彩表面赔率与平博表面赔率做差比较
     why: 88% 返还率与 97.5% 返还率之间存在约 10.8% 的账面总概率差（Booksum Differential），裸赔对比会产生系统性假阳性。
-    instead: 强制调用 devig_oo_epc 剥离抽水断层后再计算去水隐含概率剪刀差（参见 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md) 与 [06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)）。
+    instead: 强制调用 devig_oo_epc_batch 计算 8 家核心非体彩（含平博 177、马会 432）去水概率，并结合 Query #2 体彩（1129）去水列剥离 88% 抽水断层后再算剪刀差（严禁将 1129 混入 devig_oo_epc_batch 国际共识池；参见 [01-de-vigging-and-oo-epc](../concepts/01-de-vigging-and-oo-epc.md)）。
 ---
 
 # 战法 09：体彩单固逼平通杀与本土哨兵共振辨析型
@@ -92,7 +92,7 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{HAD}=\text{None}\righ
 ## 二、盘赔微观指纹
 
 - **HAD 开关检查**：核查体彩 `had` 字段是否为空（仅开 `hhad`）；
-- **去水断层比对**：调用 `devig_oo_epc` 分别计算体彩（`1129`）、马会（`432`）与平博（`177`）的去水点概率，并核对平博亚盘（`47`）水位是否 $\le 0.90$。
+- **去水断层比对**：调用 `devig_oo_epc_batch` 批量计算平博（`177`）、马会（`432`）等 8 家非体彩核心机构去水点概率，结合 `Query #2` 体彩（`1129`）去水率列算剪刀差（`1129` 不混入 `devig_oo_epc_batch`），并核对平博亚盘（`47`）水位是否 $\le 0.90$。
 
 ---
 
@@ -160,7 +160,7 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{HAD}=\text{None}\righ
 
 | 复盘对账维度 | 正例剧本：体彩 `HAD=None` 逼平 / 哨兵与平博 $C_i=+1$ 共振真防 | 反例剧本：体彩单边杀低热门 + 平博 $C_{\text{fav}}=-1$ 逆向拉升诱买 | 赛后残差归因与防刻舟求剑准则 |
 | :--- | :--- | :--- | :--- |
-| **OO-EPC 去水剪刀差 ($\Delta \hat{y}^{\text{Local-Pin}}$)** | 马会/体彩与平博在平局或冷门端同步抬升去水概率（$\Delta \hat{y}_D \ge +2.5\%$） | 仅体彩表面压低热门，剥离 $12\%$ 抽水后平博热门去水胜率反而单调下跌 | 未调用 `devig_oo_epc` 直接拿裸赔对比，计入 `Gap-3 (抽水断层误读)` |
+| **OO-EPC 去水剪刀差 ($\Delta \hat{y}^{\text{Local-Pin}}$)** | 马会/体彩与平博在平局或冷门端同步抬升去水概率（$\Delta \hat{y}_D \ge +2.5\%$） | 仅体彩表面压低热门，剥离 $12\%$ 抽水后平博热门去水胜率反而单调下跌 | 未剥离抽水断层直接拿裸赔对比，计入 `Gap-3 (抽水断层误读)` |
 | **同向变盘算子 ($C_i$)** | **$C_i = +1$**（马会 `432` 与平博 `177` 在临盘 3h 同向降赔锁水） | **$C_{\text{fav}} = -1$**（体彩降热门，平博升热门、亚盘退档挂满水） | 必须有平博（`177/47`）同向确认才可定性为共振真防 |
 | **亚盘与大小球底线校验** | `HAD=None` 局亚盘卡在 `-0.75 / -1.0` 高水且大小球锁 `2.25` | 逆向诱买局外围亚盘挂 $\ge 1.02$ 满水拒付净胜球 | 遵循 `AGENTS.md` 让球防守优先律 |
 | **国际设防家数统计纪律** | 主流设防计数严格在 22 家国际/亚系机构中统计（体彩 `1129` 物理隔离） | 严禁把体彩 `1129` 的低赔混入国际机构共识均值 $\bar{p}_i$ | 捍卫 Kaunitz (2017) 共识池纯净度 |
@@ -170,7 +170,7 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{HAD}=\text{None}\righ
 
 | 十步推演步骤 | 本战法强制核验动作 | 锚定学术原典与定量判据 | 通过条件（Pass Gate） |
 | :---: | :--- | :--- | :--- |
-| **Step 1/2 欧指去水** | 强制调用 `devig_oo_epc` 剥离体彩 ($88\%$) / 马会 ($89\%$) 与平博 ($97.6\%$) 的 Booksum 断层 | Goto (2026) OO-EPC 等盈利率去水式 (1)；Štrumbelj (2014)；Mandadapu (2024) | 严禁裸赔做差；必须基于去水概率计算 $\Delta \hat{y}_i^{\text{Local-Pin}}$ 与共振算子 $C_i$ |
+| **Step 1/2 欧指去水** | 调用 `devig_oo_epc_batch`（平博 `177`/马会 `432` 等 8 核）并结合 `Query #2` 体彩（`1129`）去水率列剥离 Booksum 断层 | Goto (2026) OO-EPC 等盈利率去水式 (1)；Štrumbelj (2014)；Mandadapu (2024) | 严禁裸赔做差；必须基于去水概率计算 $\Delta \hat{y}_i^{\text{Local-Pin}}$ 与共振算子 $C_i$ |
 | **Step 3 亚洲让球** | 核查体彩 `HAD` 是否为 `None`，并比对外围亚盘是否高水阻滞或退档 | Constantinou (2022) 跨市场无套利边界；Hegarty-Whelan (2023) | `HAD=None` 配合外围亚盘高水/退档时，触发最高级逼平/让平风控预警 |
 | **Step 6 伤停阵容** | 检查赛前 3–6h 马会 (`432/48`) 是否有领先全球的亚太信息调水并获平博跟进 | Macri et al. (2025) 临盘时间衰减权重；Winkelmann et al. (2026) 共同因子 $f_t$ | 马会领跌 $\ge 0.12$ 且平博 60m 内同向跟进 ($C_i = +1$)，定性为真防 |
 | **Step 8 大小球波胆** | 在 `HAD=None` 局核查外围大小球是否压在 `2.0 / 2.25` 极小球 | Feng et al. (2017) & Egidi et al. (2018) Skellam 零点与 `+1` 概率质量 | 小球锁死上限配合五巨头平赔暗降，锁定 `0:0 / 1:1 / 1:0` |

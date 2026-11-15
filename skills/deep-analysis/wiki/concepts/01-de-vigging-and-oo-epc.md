@@ -12,13 +12,13 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-10T06:00:00Z"
+  at: "2026-11-15T07:40:00Z"
 verified:
   - by: human:i0ivi0i
-    at: "2026-11-10T06:00:00Z"
+    at: "2026-11-15T07:40:00Z"
     method: actuarial-audit
   - by: process:blind-test
-    at: "2026-11-10T06:00:00Z"
+    at: "2026-11-15T07:40:00Z"
 sources:
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
@@ -61,11 +61,11 @@ sources:
     year: 2024
 usage_window:
   from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  to: "2026-11-15T07:40:00Z"
 not:
-  - term: 心算或比例归一替代 devig_oo_epc
+  - term: 心算或比例归一替代 devig_oo_epc_batch
     why: 比例归一（Multiplicative Conversion）假定庄家在所有赛果上均匀抽水（等价于假设幂律参数 beta=1.0），忽视了庄家在长尾高赔端承担的巨大赔付方差（Favorite-Longshot Bias），且大模型心算极易引入主观迎合偏差。
-    instead: "强制调用官方 sports-math 工具 devig_oo_epc 获取无偏去水概率与抽水率（详见 [06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)）。"
+    instead: "强制调用官方 sports-math 工具 devig_oo_epc_batch（单场批量 8 家核心非体彩）获取无偏去水概率与抽水率（详见 [06-bookmaker-industrial-organization-and-bettor-biases](../concepts/06-bookmaker-industrial-organization-and-bettor-biases.md)）。"
   - term: 单凭欧指 OO-EPC 去水概率直接拍板最终 1X2 结论
     why: OO-EPC 仅反映 1X2 单市场隐含共识，且单参数 FLB 去水在高抽水商业机构上存在轻微的平局低估偏差（Goto 2026 Figure 1），无法单独识别欧指降赔引流而亚盘拒不升档的跨市场出货。
     instead: "对照 [03-asian-handicap-and-euro-mapping](../concepts/03-asian-handicap-and-euro-mapping.md)\
@@ -282,41 +282,28 @@ Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–
 
 ## 四、十步推演与赛后复盘执行落点
 
-在**推演第 2 步（欧洲指数分析）**提取核心做市机构（平博 `177`、威廉希尔 `115`、立博 `82`、Bet365 `281`、澳彩 `80`、皇冠 `545`）的初盘与最新盘后，必须调用官方 `sports-math` MCP 工具 `devig_oo_epc`：
+在**推演第 2 步（欧洲指数分析）**提取 8 家核心非体彩机构（`177平博, 2必发, 545皇冠, 281Bet365, 80澳彩, 432香港马会, 115威廉希尔, 82立博`）初盘与最新盘后，必须单次批量调用官方 `sports-math` MCP 工具 `devig_oo_epc_batch`（至多 16 条，`1129` 体彩由 SQL 直接观察抽水与比例去水列，不进 `devig_oo_epc_batch`）：
 
-```python
-call_mcp_tool(
-    ServerName="sports-math",
-    ToolName="devig_oo_epc",
-    Arguments={"home_odds": 2.10, "draw_odds": 3.40, "away_odds": 3.55}
-)
+```json
+{"ServerName": "sports-math", "ToolName": "devig_oo_epc_batch", "Arguments": {"items": [{"cid": 177, "open": [2.10, 3.40, 3.55], "latest": [1.95, 3.50, 3.80]}]}}
 ```
 
-拿到返回的 `probabilities`、`percentages` 与 `margin` 后，按以下四项规约执行盘赔微观指纹审计与落槌：
+拿到返回的去水概率与 `margin` 后，按四项规约执行微观指纹审计与落槌：
 
-1. **抽水率（Margin）风控指纹审计**：
-   - 五大联赛主流商业机构常规抽水在 `4.0% ~ 6.5%`（平博尖锐账本在 `2.0% ~ 3.0%`，中国体彩 `1129` 高达 `11.5% ~ 12.5%`）；
-   - 若商业机构单场抽水异常拉升至 `8.0%+`，说明做市商对该场基本面信息透明度存疑，主动提高全盘防守安全垫；
-   - **体彩 vs 平博返还率断层校验**：体彩（88% 返还率）表面赔率低于平博（97.5% 返还率）属于数学常态，必须先经 `devig_oo_epc` 剥离抽水断层，比较两者的**去水隐含概率差**，严禁拿未去水的表面赔率差直接判定设防。
-2. **抽水压缩 vs 真实概率位移辨析**：
-   - 若某机构初盘至终盘三项赔率表面微调，但去水后三项隐含概率变化全部 $|\Delta P_{\text{devig}}| < 1.0\%$，定性为做市商在开球前常规压缩返还率（Margin Compression），严禁过度解读为单边诱盘或阻盘。
-3. **去水胜率第一主权（Probability Dominance）与平局去水补偿**：
-   - 凡平博（`177`）终盘 OO-EPC 去水真实胜率依然位居三项第一（$\ge 38\% \sim 40\%$），且亚盘仍维持让球或平手门槛，说明优势方依然掌握基本面与资金主权，严禁因临盘小幅退水或剪刀差将其机械排除出候选篮子；
-   - 依据 Goto et al. (2026, Figure 1)，Pinnacle（`177`）上的 OO-EPC 平局概率无显著低估，而高抽水欧陆哨兵（如 Interwetten `19`、Bwin `255`）上的 OO-EPC 平局概率会因统一 FLB 扣减被低估约 $0.5\% \sim 1.5\%$，故审计平局设防时必须以平博 OO-EPC 平局概率为主锚。
-4. **落槌与次选防线**：
-   - **破除散户半数错觉**：当主胜表面赔率为 `2.10` 时，散户常直觉认为主队胜率过半；而 OO-EPC 去水后真实胜率仅为 `46.06%`，平负合计（不败率）高达 `53.94%`。推演必须以去水真实胜率检验亚盘让球门槛是否深开或浅开。
-   - **跨市场几何对齐**：将平博与主流欧指的 OO-EPC 去水胜率对照 [03-asian-handicap-and-euro-mapping](03-asian-handicap-and-euro-mapping.md) 中的 7 级公允折算标尺，识别欧指低水引流与亚盘净胜球底线的张力。
-   - **双选篮子覆盖**：当受让方去水胜率显著高于平局去水概率（如受让方去水胜率 $31.4\% >$ 平局 $28.6\%$）且获得主流机构暴砸设防时，首选必须直指受让方独赢，平局退居次选对冲。
+1. **抽水率（Margin）风控指纹审计**：五大联赛商业机构常规抽水 `4.0%~6.5%`（平博 `177` 约 `2.0%~3.0%`，体彩 `1129` 约 `11.5%~12.5%`）；若商业机构抽水异常拉升至 `8.0%+`，表明做市商对基本面存疑、主动加厚全盘安全垫；跨机构对比必须比较**去水隐含概率差**，严禁拿未去水表面赔率差直接判定设防。
+2. **抽水压缩 vs 真实概率位移**：若初终盘表面赔率微调但去水概率变化全部 $|\Delta P_{\text{devig}}| < 1.0\%$，定性为开球前常规返还率压缩（Margin Compression），严禁过度解读为单边诱阻。
+3. **去水胜率第一主权与平局补偿**：凡平博（`177`）终盘 OO-EPC 去水胜率居首（$\ge 38\% \sim 40\%$）且亚盘维持让球/平手门槛，严禁因临盘小幅退水或剪刀差将其排除出双选篮子；依据 Figure 1，平博（`177`）OO-EPC 平局无显著低估，而高抽水哨兵（`104`、`255`）因统一 FLB 扣减会低估平局 $0.5\% \sim 1.5\%$，审计平局设防须以平博为主锚。
+4. **落槌与次选防线**：破除散户表面赔率半数错觉（如 `2.10` 去水仅 `46.06%`，不败率 `53.94%`）；将去水胜率对照 [03-asian-handicap-and-euro-mapping](03-asian-handicap-and-euro-mapping.md) 7 级标尺检验欧亚张力；当受让方去水胜率高于平局且获主流机构暴砸设防时，首选直指受让独赢、平局作次选对冲。
 
 ---
 
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
-1. **禁止心算伪造**：任何未经过 `devig_oo_epc` 实际调用而手写的百分比，一律视为违规无效。
-2. **非负约束边界（Algorithm 5 Step 6）**：当跨机构拼凑最高赔率导致账面总概率 $s \le t$，或极端悬殊赛事中超长赔率满足 $z \ge x_i^{-1}/\sigma_i$ 时，OO-EPC 会触发非负边界回退至比例去水法（Goto et al., 2026, p. 6）。
-3. **高抽水商业盘的平局低估修正边界**：在 Interwetten、Bwin 等高抽水机构（$s > 1.06$）上，单参数 FLB 去水会过度压缩平局（Goto et al., 2026, pp. 9–11），严禁仅凭商业机构单参数去水后的平局微降就否定平局设防，必须结合 [05-draw-compression-lock](../playbooks/05-draw-compression-lock.md) 与平博去水值交叉验证。
-4. **非终局裁决器**：OO-EPC 去水概率反映的是欧指单市场的隐含共识基准，当出现 [03-price-over-handicap](../playbooks/03-price-over-handicap.md)（欧亚背离高位出货）或 [01-head-fake](../playbooks/01-head-fake.md)（脉冲假摔）时，最终落槌必须服从三盘联动与让球防守底线。
-5. **关联概念与战法路由**：[02-odds-timeseries-dynamics](02-odds-timeseries-dynamics.md)、[05-forecast-evaluation-and-bias-audit](05-forecast-evaluation-and-bias-audit.md)、[06-bookmaker-industrial-organization-and-bettor-biases](06-bookmaker-industrial-organization-and-bettor-biases.md)、[07-multi-bookmaker-consensus-and-mispricing-arbitrage](07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)、[09-crushing-vig-suppression](../playbooks/09-crushing-vig-suppression.md)。
+1. **禁止心算伪造**：任何未经 `devig_oo_epc_batch`（或 `devig_oo_epc`）实际调用手写的去水百分比一律违规无效。
+2. **非负约束边界（Algorithm 5 Step 6）**：跨机构拼凑最高赔率致 $s \le t$ 或超长赔率满足 $z \ge x_i^{-1}/\sigma_i$ 时，自动回退比例去水法（Goto et al., 2026, p. 6）。
+3. **高抽水商业盘平局修正**：Interwetten、Bwin 等高抽水盘（$s > 1.06$）单参数去水会轻度压缩平局（pp. 9–11），须结合 [05-draw-compression-lock](../playbooks/05-draw-compression-lock.md) 与平博去水值交叉验证。
+4. **非终局裁决器**：遇到 [03-price-over-handicap](../playbooks/03-price-over-handicap.md)（欧亚背离出货）或 [01-head-fake](../playbooks/01-head-fake.md)（脉冲假摔）时，最终落槌服从三盘联动与让球防守底线。
+5. **关联路由**：[02-odds-timeseries-dynamics](02-odds-timeseries-dynamics.md)、[05-forecast-evaluation-and-bias-audit](05-forecast-evaluation-and-bias-audit.md)、[06-bookmaker-industrial-organization-and-bettor-biases](06-bookmaker-industrial-organization-and-bettor-biases.md)、[07-multi-bookmaker-consensus-and-mispricing-arbitrage](07-multi-bookmaker-consensus-and-mispricing-arbitrage.md)、[09-crushing-vig-suppression](../playbooks/09-crushing-vig-suppression.md)。
 
 ---
 

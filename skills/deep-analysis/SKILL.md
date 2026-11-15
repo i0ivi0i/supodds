@@ -1,11 +1,11 @@
 ---
 name: deep-analysis
-description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，输出 announce 交接。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写卷宗、不排版交付表。"
+description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，分片直写 cards/{matchId}.yaml 并回传紧凑指针回执。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写共享卷宗 journal.md、不排版交付表。"
 metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis · Stage 2 Worker 单次直读总手册）
 
-> **单文件闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**；`references/01..03` 仅为异常补证附录（若工位 3 第 1 步需判定骨架与 `regime`，按需直读 `references/02-三盘定价.md` 即可），`references/04` 仅限主会话调度器使用。**Worker 严禁空转前置读取 gate，严禁自行写入卷宗/YAML卡或提前调用 `finish_ontology_task`，无条件严禁调用 `send_message` 联络主会话或其他代理（终态结论仅作为子代理最终输出文本回传）；单场工具调用预算 $\le 32$ 次（常规目标 `24~28` 次）**。
+> **单文件闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**；`references/01..03` 仅为异常补证附录（若工位 3 第 1 步需判定骨架与 `regime`，按需直读 `references/02-三盘定价.md` 即可），`references/04` 仅限主会话调度器使用。**Worker 严禁空转前置读取 gate，严禁调用 `read_file` 读取 `mcp/*/*.json` 工具 Schema 或 `recommendation/SKILL.md`（5 个 MCP 签名已在工位 2 内联），严禁触碰共享文件 `journal.md`/`meta.md` 或提前调用 `finish_ontology_task`，无条件严禁调用 `send_message` 联络主会话或其他代理；Worker 定稿后必须直接将完整契约卡写入专属分片 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`），并在最终对话仅回传 `< 2 KB` 紧凑指针回执（严禁在对话重复刷出 26 KB 整卡 YAML）；单场工具调用预算 $\le 26$ 次（常规目标 `18~23` 次）**。
 
 ## 运行指挥台
 
@@ -15,7 +15,7 @@ metadata: { "emoji": "📊" }
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三`（按需点开 **2~3 张** `status:stable` 卡并核 `not:`）→ 走完 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | 回传一次定稿 `announce`（`comprehensive_assessment` + `memory_summary` v3）+ `worker_receipt(ready_to_seal)` + 紧凑 `final_answer`（`<= 3 KB`） | 由主会话按 `03/04` 验签、完结 Task 并热封存至 `cards/{matchId}.yaml`（**子代理严禁调用 `send_message`**） |
+| **5. 交接** | **直接 `write_file` 落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
 
 **严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**无条件严禁 Stage 2 子代理调用 `send_message` 联系主会话或其他代理（终态结论仅通过最终文本输出回传）**、不得向用户刷屏播报“SQL 打卡口号”。
 
@@ -31,9 +31,15 @@ metadata: { "emoji": "📊" }
 
 ## 工位 2：看数（Active Access 静默视网膜）
 
-### 2.1 语义接地与做市商核销（必须严格先于查表）
+### 2.1 语义接地、内联 MCP 签名与做市商核销（严禁读 `mcp/*/*.json` Schema）
 
-1. 复用 M1 `evo_task_id` 串行调用：**1 次 `browse_semantics`** ➔ **2 批 `resolve_ontology_task`（每批 `<= 5` 个 term，严禁超 5，直到全量核销且 `skipped ≡ []`）**：推荐直接用 `Batch 1: ["比赛","机构","欧指","亚盘","大小球"]` 与 `Batch 2: ["变盘","伤停","阵容","Time Window Dynamics","Commercial Divergence"]`，2 批即可一次集齐全部 `10` 表映射与 `20` 条 `block` 约束。
+- **5 个 MCP 工具内联精确签名（直接调用 `call_mcp_tool`，严禁调用 `read_file` 查看 `mcp/*/*.json`）**：
+  1. `ServerName="evo-semantic"`, `ToolName="browse_semantics"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "query": "比赛 机构 欧指 亚盘 大小球 变盘 伤停 阵容", "version": "{ontology_version}", "limit": 8}`
+  2. `ServerName="evo-semantic"`, `ToolName="resolve_ontology_task"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]}`
+  3. `ServerName="evo-semantic"`, `ToolName="execute_ontology_query"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_{matchId}", "query": "SELECT ..."}`
+  4. `ServerName="sports-math"`, `ToolName="devig_oo_epc_batch"`, `Arguments={"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]}`（传 8 家核心非体彩，最多 16 条）
+  5. `ServerName="graphify"`, `ToolName="query_graph"`, `Arguments={"question": "...", "mode": "bfs", "depth": 3, "demote_docs": false, "token_budget": 1500}`
+1. 复用 M1 `evo_task_id` 调用：**1 次 `browse_semantics`** ➔ **同轮并发 2 批 `resolve_ontology_task`（每批 `<= 5` 个 term，严禁超 5，直到全量核销且 `skipped ≡ []`）**：固定用 `Batch 1: ["比赛","机构","欧指","亚盘","大小球"]` 与 `Batch 2: ["变盘","伤停","阵容","Time Window Dynamics","Commercial Divergence"]`。**防大文件溢出浪费**：若 `resolve_ontology_task` 因内置 `evidence` 超过 `10 KB` 被宿主转存为 `output.txt`，**仅允许执行 1 次有界读取 `StartLine=1, EndLine=160`** 提取顶部 `constraints` 与 `skipped: []`，严禁通读底部的长篇历史样本 SQL！
 2. 审视返回的 `mappings` 与全量 `severity: "block"` 约束（记入 `data_ref.constraints_checked`，`constraints_source: "resolve"`）。
 3. **法定做市商名册（核销基准）**：
    - **欧指 21 家 CID**（`80澳彩, 545皇冠, 281Bet365, 90易胜博, 177平博, 432香港马会, 115威廉希尔, 82立博, 81伟德, 104Interwetten, 255Bwin, 110SNAI, 2必发, 474利记, 649沙巴, 800马拉松, 482必威, 386优胜客, 826PaddyPower, 16(10Bet), 1129中国体彩`）；核心 4 家 = `177, 281, 545, 80`。**覆盖门槛**：`21/21 = FULL`；`18-20/21 且不缺核心4家 = PARTIAL`（信心最高「中」、禁作串关核心）；`<18 或缺核心4家任一 = BLOCKED` 停线。
@@ -306,8 +312,6 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 ## 工位 4–5：落槌校验与 `announce` 双段交接
 
 1. **前后台绝对自洽**：后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
-2. **输出双段 `announce` 交接对象**（完整 `card_version: 3` 12 顶层块规范、四条黑盒守恒定律与 `final_answer` 合同严格归 `references/03-裁决与交接.md`；Worker 按工位 5 需核对完整字段时按需直读 `03` 即可）：
-   - `announce.comprehensive_assessment`：单场编号/ID/开球/分析时间、首选+次选（含胜平负、让球、大小球）、`poisson_status: 暂停（未算）`、OO-EPC 去水概率、覆盖分级、关键点/疑点/矛盾、信心度与风险；
-   - `announce.memory_summary`：`card_version: 3` 含 `identity`、`regime`、`market_vector`（含 `delta_p_pin`、`revert_ratio`、`delta_w_late`、`delta_over_late`、`ah_euro_gap`）、`wiki_scan`、`wiki_hits`、`data_ref`（含 `constraints_checked/total/failed`、`constraints_source: "resolve"`、`resolve_truncated: false`、`coverage_manifest`）、`ten_steps`（10 项全实数）、`decision`、`mechanism`（`graph_genes` + 四维 `contract_card`含 `W5` "假设" 与 `evo_block`）、`falsifiers`（F1/F2）、`premortem`；
-   - `worker_receipt`：`state: "ready_to_seal"`；
-   - 精确 `final_answer`：含 `identity`、`probabilities`（`devig_method: "devig_oo_epc_batch"`）、`verdict`、`evidence`（真实 `event_id` 列表）、`coverage`、`source`——**交由主会话完成 `finish_ontology_task(status="completed")` 并将契约卡原子落盘至 `data/{销售日}/cards/{matchId}.yaml`（同时仅向 `journal.md` 追加 1 行索引摘要）**。
+2. **分片直写 `cards/{matchId}.yaml` 与紧凑指针回执交接**（完整 `card_version: 3` 12 顶层块规范归 `references/03-裁决与交接.md`）：
+   - **第一步（分片直写落盘）**：Worker 直接调用 `write_file`（`Overwrite=true`）将完整单场契约卡（含顶层 `worker_receipt: {state: "ready_to_seal", ...}`、`announce.comprehensive_assessment` 与 `announce.memory_summary` `card_version: 3` 全套 10 步实证、图谱基因、四维契约卡与 `F1/F2` 反证开关，**严禁删减字数**）写入 **`data/{销售日}/cards/{matchId}.yaml`**（单场独占文件，零并发冲突；Worker 严禁写 `journal.md`/`meta.md`）；
+   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `journal_index_row`（1 行索引）与 `seven_col_draft`（第 3~6 列草稿）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `journal.md` 索引**。

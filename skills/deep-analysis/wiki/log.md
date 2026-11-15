@@ -2,6 +2,11 @@
 
 ## 2026-11-15
 
+- **`/ce-debug` 端到端全链路实测遥测与 6 项根因/瓶颈闭环修复（`BUG-1..3` + `BOTTLENECK-4..6`）**：
+  - **One-Worker-Per-File 分片直写与指针回执交接（`AGENTS.md`、`deep-analysis/SKILL.md`、`references/03..04`）**：消除 Stage 2 Worker 对话输出 `26 KB` YAML 与主会话重复手打 `78 KB` YAML 的双重耗时，由 Worker 直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`）并在对话仅回传 `< 2 KB` 指针回执，主会话验签后轻量翻转 `completed`；
+  - **5 个 MCP 签名内联与 `resolve` 溢出有界读取（`deep-analysis/SKILL.md §2.1`）**：内联 `browse_semantics`/`resolve_ontology_task`/`execute_ontology_query`/`devig_oo_epc_batch`/`query_graph` 参数签名，禁止 Worker 读取 `mcp/*/*.json`（立减 5 次调用/场）；锁定 `resolve` 溢出时仅读顶部 `1..160` 行；
+  - **OKF 概念卡 `01` 单次直读瘦身与 `devig_oo_epc_batch` 8 核对齐（`concepts/01`、`playbooks/05, 09`）**：将 `concepts/01-de-vigging-and-oo-epc.md` 压缩至 `43,938 B`（含 `read_file` 行号前缀 `< 46,080 B` 零截断单次直读），统一 `177,2,545,281,80,432,115,82` 8 家非体彩核心批量去水口径与 `1129` 体彩隔离准则；
+  - **ETLX 语义版本降序门禁与 Polymarket 22 联赛速查内存投影（`match-scraper`、`recommendation`、`post-review`）**：强制 `etlx` 按 `[version]` 降序选取 `>= 1.200.10`（杜绝误选 `1.156.1-linking`）；内置 22 联赛 `series_id` 速查表并强制 `curl.exe --compressed` 内存投影 `< 2 KB`（杜绝 39 MB JSON 撑爆 MCP stdio 管道）；M1 交叠执行 `probe(k)` 与 `configure(k+1)`。
 - **Google OKF v0.2 100% 官方一致性全面对齐整改**：
   - **移除束内非概念规范文件（§3.1, §11.1–11.2）**：将 `OKF-SPEC-v0.2.md` 原封不动迁出 `wiki/` 至 `docs/specs/OKF-SPEC-v0.2.md`，保持 OKF Bundle 纯净度且零 `skill-validator` 孤儿告警；
   - **全量索引文件合规化（§8, §11.3, §12）**：剥离 `concepts/evidence/index.md` 的 YAML Frontmatter 并改写为标准 `# Heading` + `* [Title](url) - description` 列表；根目录 `wiki/index.md` 仅保留 `okf_version: "0.2"` 并在全部章节统一采用 OKF §8 列表披露（同步更新 `SKILL.md` §三 指针且移除示例性双链字面量）；

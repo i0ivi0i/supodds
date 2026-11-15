@@ -49,7 +49,7 @@ RETURN_TO: 执行步骤 8.5
 
 ### 2. 赛前 M1 单写者查重、批量单次验身与并发边界
 - **单写者批前必检与批内标记**：M1 改写 `.evoontology` 全局指针与 `project.json` 仅由唯一主会话顺序执行。**每次新批开始（调用 `configure_ontology_project` 前）必须无条件单次调用** `ontology_workflow_status(workspace)`（仅 1 次，禁轮询）核查是否存在其他并发会话或心跳残留的 `running` Task，同时在 `data/{销售日}/journal.md` 写入本批 `[进行中]` 占位行（写完批即清除或替换为索引）；若发现活跃未知 `running` Task 或归属冲突，立即停线汇报 `host_failure`，严禁强抢。
-- **批前单次 `validate_semantics` + 串行 M1 预建（为什么 `configure` 安全）**：每个批次/销售日只需在首场前执行 **1 次** `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")`（断言官方实返 `passed: true` 且 `errors: []`，无需按 N 场重复 N 次调用）；随后主会话串行完成 `configure → prepare → start → ev_m1_probe`——官方 `start_ontology_task` 会在启动瞬间把 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故后续下一场调用 `configure_ontology_project(replace=true)` 不会覆盖已启动旧 `task_id` 的绑定源；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
+- **批前单次 `validate_semantics` + 流水线交叠预建（为什么 `configure` 交叠安全）**：每个批次/销售日只需在首轮**同轮并发调用** `ontology_workflow_status` + `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` + 第 1 场 `configure_ontology_project`（无需按 N 场重复调用 `validate_semantics`）；由于官方 `start_ontology_task` 会在启动瞬间把当前 `project.json` 的 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故第 $k$ 场 `start_ontology_task` 返回后，**下一轮即可同轮并发执行第 $k$ 场 `ev_m1_probe` 与第 $k+1$ 场 `configure_ontology_project(replace=true)`**（不会覆盖已启动旧 `task_id` 的绑定源，节省 $N+1$ 轮串行等待）；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 
 ### 3. M1 原生绑定与探针步骤（零终端、零轮询）
 1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件。
