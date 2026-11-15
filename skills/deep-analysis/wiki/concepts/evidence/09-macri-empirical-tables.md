@@ -27,16 +27,16 @@ not:
     instead: ../09-bayesian-time-weighted-lineup-dynamics.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Macri et al. (2025) 贝叶斯时间加权动态模型与 Spike-and-Slab 实证表全集
 
-> **父概念入口**：[09-bayesian-time-weighted-lineup-dynamics](../09-bayesian-time-weighted-lineup-dynamics.md)。本子卡 100% 无损收录 Macri Demartino, Egidi & Torelli (2025, `arXiv:2508.05891`) 的 Tables 1–7 与 Figures 1–8 全部实证数据。
+> **父概念入口**：[09-bayesian-time-weighted-lineup-dynamics](../09-bayesian-time-weighted-lineup-dynamics.md)。本子卡 100% 无损收录 Macri Demartino, Egidi & Torelli (2025, `arXiv:2508.05891`) 的 Tables 1–7 与 Figures 1–8 全部实证数据[^macri_2025_dynamic]。
 
 ## 3.1 Macri et al. (2025) 候选模型族、超参数设定与 MCMC 收敛诊断表（Tables 1–3）
 
@@ -118,3 +118,9 @@ verified:
 | **图 5–6：Spike-and-Slab 小提琴图** | 噪音特征（控球率 / 角球 / 早期旧伤停） | $\hat{\beta} \in [-0.08, +0.09]$ (过拟合发散) | **92% 质量坍缩于 $0 \pm 0.005$ (Spike 尖峰)** | $\Pr(z_p=1 \mid \mathcal{D}) < 0.15$ | **严禁拿控球率与已知老伤号说事**：庄家初盘早已出清 |
 | **图 5–6：Spike-and-Slab 小提琴图** | 核心信号（临盘去水位移 / 首发净战力） | 被共线噪音稀释 ($\hat{\beta} = +0.18$) | **后验分布完整落入 Slab ($\hat{\beta} \in [+0.28, +0.42]$)** | $\Pr(z_p=1 \mid \mathcal{D}) > 0.89$ | 首发确认窗口（W4/W5）的盘赔真金白银位移拥有绝对否决权 |
 | **图 7–8：时间衰减率 $\xi$ 寻优曲线** | $\xi \in [0.00, 0.15]$ 网格扫描 | $\xi = 0.00 \implies \text{RPS} = 0.2014$ | **$\hat{\xi} = 0.045 \implies \text{RPS}_{\min} = 0.1912$** | $\xi > 0.12$ 时因样本过短方差反弹 | 最优半衰期约 $\ln(2)/0.045 \approx 15.4$ 轮，兼顾长期底蕴与近期爆发 |
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^macri_2025_dynamic]: Macri Demartino, R., Egidi, L., & Torelli, N. (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction* (`https://arxiv.org/abs/2508.05891`, Tables 1–7, Figures 1–8).

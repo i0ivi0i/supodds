@@ -170,7 +170,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **`sports-math`** | [i0ivi0i/OO-EPC-MCP](https://github.com/i0ivi0i/OO-EPC-MCP) | [项目文档](https://github.com/i0ivi0i/OO-EPC-MCP#readme) | **纯数学与去水精算引擎**<br/>战报第 5 列法定无偏概率计算器 | `devig_oo_epc`, `poisson_dixon_coles`<br/>FastMCP 驱动；基于东京大学 Shota Goto (2026) 凸优化去水算法，0 外部 API 费用；Dixon-Coles 修正泊松依规暂停 |
 | **`evo-semantic`**<br>*(evoontology)* | [ruc-datalab/EvoOntology](https://github.com/ruc-datalab/EvoOntology) | [官方文档](https://github.com/ruc-datalab/EvoOntology#readme) | **专属只读数据视网膜（眼睛）**<br/>系统看数唯一合法入口，防止大模型裸读 | `browse_semantics`, `validate_semantics`, `evolution_status`<br/>动态分批概念接地与法定做市商名册核销（详细读取门禁归 `01-看数与物理基准.md`），Mapping 路径全量字段结构化提取与 Constraint 阻断对质，闭环 `TaskTrajectory` 自动进化 |
-| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>14.1MB 全息博弈图谱，支持三大战区调兵、疑难穿透、理论裁决与三重保鲜生命周期 |
+| **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>覆盖规约、Skill、Wiki 与论文；文档变更收尾执行官方语义增量更新 |
 | **`scrapling`** | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | [官方文档](https://scrapling.ai/) | **官方原生隐身数据采集通道**<br/>阶段 1 数据进货机械臂，穿透 WAF 反爬 | `make_request`, `open_request_session`, `browser_fetch_once`<br/>Spider 主路径配合 MCP 诊断降级；支持 `impersonate="safari184_ios"` 伪装指纹与三路端点参数分流，温和无感抓取赛程与初终倍率 |
 
 ### ⚙️ 核心数据装配与门禁引擎：ETLX
@@ -226,33 +226,13 @@ git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
 | **球探网 (Titan007)** | 赛程 Feed (`bf_jc.txt`) + 单场 20 个分析采集端点（欧/亚/大小球流水与阵容伤停） | 必须依托 `Scrapling` 携带 `safari184_ios` 伪装指纹温和拉取；单 IP 单域名强制 1~3 秒随机延迟 | 严禁并发爆破抓取；严禁调用高开销的有头独立浏览器 |
 | **Polymarket** | 阶段 3 交付前核验挂单深度、点位赔率与市场成交状态 | 仅通过 Gamma API 或只读 HTTP 请求核实流动性 | 严禁将其视为传统做市商混入阶段 2 的传统欧指/亚盘博弈矩阵 |
 
-### 🧠 Graphify 官方认知飞轮与三重保鲜生命周期 (The 3-Loop Freshness Engine)
+### 🧠 Graphify 文档语义增量更新
 
-全系统 14.1MB 博弈知识图谱与 19 篇顶刊论文资产绝非死数据，而是通过官方原生三重保鲜生命周期时刻满血自驱运转：
+本项目以规约、Skill、Wiki 与论文为主要知识来源。修改收尾由 Agent 执行官方 Skill 的语义增量更新，操作与验收统一归 [图谱增量同步](skills/post-review/references/03-巡检与Evo环境.md#步骤-85官方知识库与图谱同步wiki-ssot--graphify-graph-sync)。
 
-```mermaid
-flowchart TD
-    subgraph L1 ["循环 1：提交即保鲜 (Commit-Triggered)"]
-      C1["Git Commit 提交"] --> C2["post-commit / post-checkout hook"]
-      C2 --> C3["增量 AST 刷新 ➔ 更新 graphify-out/graph.json"]
-    end
+Git hooks 与 `graphify update` 维护代码结构；[官方 Watch](https://github.com/Graphify-Labs/graphify/blob/v8/graphify/skills/codex/references/add-watch.md) 对文档变更只标记待更新，不自动完成语义提取。图谱存在或文件时间变新，都不代表文档语义已同步。
 
-    subgraph L2 ["循环 2：长时守护态 (Daemon Watch)"]
-      W1["推演守护进程"] --> W2["graphify . --watch (3秒防抖监听)"]
-      W2 --> W3["实时感知变动 ➔ 镜像唯一真家 skills/deep-analysis/wiki/"]
-    end
-
-    subgraph L3 ["循环 3：复盘自愈闭环 (OKF v0.2 Wiki Flywheel)"]
-      R1["赛后复盘与四类残差归因"] --> R2["OKF v0.2 治理流转 (draft ➔ stable / deprecated)"]
-      R2 --> R3["单点沉淀 skills/deep-analysis/wiki/ ➔ 同步 graph.json"]
-    end
-
-    L1 -.时刻保鲜.-> L2 -.实战推演.-> L3 -.经验回流.-> L1
-```
-
-1. **循环 1（提交即保鲜 · Git Hook 增量刷新）**：依托系统已注册的 Git `post-commit` / `post-checkout` hooks，在每次代码、战法或文档提交后，秒级增量重构 AST 与拓扑关联，保证 `graphify-out/graph.json` 与本地代码库同步；
-2. **循环 2（长时守护态保鲜 · Watch 守护监听）**：在长时推演运行环境中，调度 `graphify . --watch` 后台守护，3 秒防抖自动捕获变更，知识源唯一绑定 `skills/deep-analysis/wiki/`（9 行 QRH 路由表 + 12 篇核心概念 + 11 大战法 + 顶刊原典），严禁在 `graphify-out/` 下派生平行维基；
-3. **循环 3（赛后自愈归卷 · OKF v0.2 唯一真家闭环）**：赛后复盘按四类残差（`Noise / Gap-1 / Gap-2 / Gap-3`）归因，通过 Google OKF v0.2 生命周期（`draft` 5 场样本外实盘检验 $\ge 70\%$ 晋升 `stable`、未达标或超 21 天 `stale_after` 归入 `deprecated`）单点沉淀至 `skills/deep-analysis/wiki/` 与 `wiki/log.md`，再同步至 `graphify-out/graph.json`。
+知识原文仍归 `skills/deep-analysis/wiki/`；`graphify-out/` 只作可重建的检索产物，不维护第二份 Wiki。
 
 ---
 

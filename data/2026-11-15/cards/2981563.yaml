@@ -1,0 +1,124 @@
+worker_receipt: { state: "completed", matchId: "2981563", evo_task_id: "task_5900fa1eece94ce7a495afb2f02d08fb", ontology_version: "ontology_v9", db_path: "data/2026-11-15/2981563.db", db_sha256: "3C369E7D316FB8F822B1DCCC1849DC569C9B58ECFE3FB8415E5DBAFCCC1CDD3C" }
+announce:
+  comprehensive_assessment:
+    match_header: "周日006 | 2981563 | 拉脱维亚 vs 亚美尼亚 | 开球 2026-11-15 22:00 | 分析 2026-11-15 21:28"
+    picks:
+      1x2_primary: "平"
+      1x2_secondary: "胜"
+      ah: "拉脱维亚 +0.25 (受让平半下盘不败)"
+      ou: "首选 小 2.25 (@0.80~0.85低水); 次选 小 2.0/2.5 (防1:1/0:0)"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 30.0% / 平 30.6% / 负 39.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "N型二次派发铁证：亚盘全网7/7机构在18:17-20:27下探客让-0.25谷底(0.85-0.91)吸筹后，20:51-21:21临盘1h内全线暴力反弹+0.10~+0.24至1.00-1.12满水(平博47=1.10/皇冠3=1.12/易胜博12=1.09)。"
+      - "商业诱买与尖锐背离：体彩(1129)客胜砸至1.93(较平博2.47/39.35%形成+6.1%剪刀差)，Bet365(281)停留在2.20(43.73%)；而平博(177=2.47)、必发(2=2.42)、皇冠(545=2.44)、利记(474=2.47)临盘集体拉升客胜超初盘。"
+      - "五巨头锁平+小球封口：威廉(2.90)/马会(2.97)/皇冠(3.10)/平博(3.14)/澳彩(3.18)/立博(3.20)/Bet365(3.25)全线平赔<=3.25，必发平局去水概率+2.38%(30.09%)；大小球日间下探2.0后弹回2.25大球1.00-1.08满水、小球0.80-0.85低水。"
+    doubts:
+      - "平博(177)最新OO-EPC客胜去水39.35%仍居三项第一，且按Constantinou式(1a)计算w_fair(-0.25)=1.152，平博实盘1.10尚未突破理论公允上沿(Delta=-0.052)。"
+      - "主胜去水30.03%略低于平局30.63%，且Bet365(281)主胜停在3.40、客胜2.20未跟进最后1小时外围回弹。"
+    contradictions:
+      - "【欧-亚商业背离】体彩1129(1.93)与Bet365(2.20)将客胜压成偏强热门，但亚盘7家机构拒绝升入-0.5生死盘并在临盘把客让-0.25水推高至1.00-1.12满水。"
+      - "【平博1X2静稳 vs 亚盘剧震】平博177欧指全周期去水客胜仅微涨+0.65%(2.46->2.47)，但盘中曾下探2.25随后与亚盘47(0.91->1.10)同步剧烈回吐。"
+    confidence: "中"
+    risks:
+      - "国家队欧国联战意与临场个人失误可能打破2.25小球平衡，若客队-0.25@1.10下仍以0:1小胜则下盘与1X2平胜双选全军覆没。"
+      - "21:21-22:00最后39分钟若出现平博/皇冠亚盘客水重挫至<=0.92真防信号，将触发F1认错。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2981563", league: "欧国联", homeTeam: "拉脱维亚", awayTeam: "亚美尼亚", kickoffTime: "2026-11-15 22:00", analysisTime: "2026-11-15 21:28" }
+    regime: { league_tier: "国家队赛事", ah_tier_and_refund: "客让平半(-0.25) ; half_refund", ou_tier: "小球锁死(<=2.25)" }
+    market_vector:
+      ah_line_water: "t0(11-14 18:01) -0.25@0.74/1.09 -> t_ext(20:22) -0.25@0.98/0.91 -> t_latest(21:20) -0.25@0.81/1.10 (CID=47平博); 皇冠3: 1.04->0.88->1.12; 澳彩1: 1.05->0.90->1.00; 易胜博12: 1.02->0.87->1.09"
+      euro_1x2: "t0(11-14 18:01) 3.05/3.06/2.46 -> t_ext(18:43) 3.63/3.13/2.25 -> t_latest(21:20) 3.20/3.14/2.47 (CID=177平博); 威廉115: 2.80/3.10/2.30->3.00/2.90/2.30; 皇冠545: 2.83/3.35/2.34->2.85/3.10/2.44"
+      ou_line_water: "t0(11-14 18:01) 2.25@1.00/0.80 -> t_mid(15 14:00) 2.0@0.79/1.10 -> t_latest(21:20) 2.25@1.02/0.85 (CID=47平博); 皇冠3: 2.25@0.90/0.90->2.0->2.25@1.08/0.80"
+      tier_divergence: "尖锐(177平博客2.47/39.35%, 47客-0.25@1.10) vs 商业(281Bet365客2.20/43.73%, 3皇冠-0.25@1.12) vs 哨兵(115威廉平2.90, 432马会平2.97) vs 交易所(2必发客2.42, 平+2.38%) vs 体彩(1129客1.93, 较平博+6.1%)"
+      tension_scalars: { delta_p_pin: "home -0.68% / draw +0.03% / away +0.65%", revert_ratio: "100%+ (客水谷底0.91弹回1.10超初盘1.09) | delta_w_late: +0.19 (CID=47; 皇冠+0.24) | delta_over_late: +0.03 (CID=47; 皇冠+0.08)", ah_euro_gap: "-0.052 (平博1.10 vs w_fair 1.152); Bet365=+0.093 (1.05 vs 0.957)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "playbooks/05-draw-compression-lock.md", status: "stable", not_check: "passed", trigger: "客让平半-0.25超高水+五巨头平赔<=3.25+平博去水客<40%+大小球2.25", effect: "激活体制A1锁平主态，首选平局并保护受让方主队不败" }
+      - { page: "playbooks/03-price-over-handicap.md", status: "stable", not_check: "passed", trigger: "商业庄281(2.20)与体彩1129(1.93)降客胜，但亚盘卡死-0.25@1.00-1.12拒绝升档且Bet365欧亚差+0.093", effect: "锁定亚盘受让方(+0.25)防守底线与防冷平/主胜" }
+      - { page: "concepts/01-de-vigging-and-oo-epc.md", status: "stable", not_check: "passed", trigger: "1129/281商业降赔造热客胜，平博全周期未降反微升(2.46->2.47)且亚盘delta_w_late=+0.19~+0.24 N型二次派发", effect: "触发掩护出货/N型派发戒律，排除客胜并锁受让不败" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_5900fa1eece94ce7a495afb2f02d08fb"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_anti_injury_falsification"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL + 21/21 + 缺项:无"
+      db_path: "data/2026-11-15/2981563.db"
+      db_sha256: "3C369E7D316FB8F822B1DCCC1849DC569C9B58ECFE3FB8415E5DBAFCCC1CDD3C"
+      odds_cutoff: "2026-11-15 21:21"
+      devig: "OO-EPC"
+      coverage: "FULL + 21/21 + 缺项:无"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛信息/阵容/伤停)", table: "球队基本情况", expected_rows: 46, observed_rows: 46, state: "present(比赛1+阵容45) / valid_empty(伤停0)", event_id: "q1_2981563", count_event_id: "q1_2981563", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与变盘全周期(21 CIDs)", table: "欧指+欧指变盘(1x2d.js)", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2981563", count_event_id: "q2_2981563", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态与7 CID回弹轨迹", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2981563", count_event_id: "q3_2981563", result: "ok; truncated=false" }
+        - { dimension: "大小球静态与7 CID回弹轨迹", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2981563", count_event_id: "q4_2981563", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧序列(7 CIDs)", table: "亚盘变盘", expected_rows: 30, observed_rows: 30, state: "present", event_id: "q5_2981563", count_event_id: "q5_2981563", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧序列(7 CIDs)", table: "大小球变盘", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q6_2981563", count_event_id: "q6_2981563", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(completed)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2981563+2026-11-15 21:28", odds_companies_time: "Euro 21CIDs cutoff 2026-11-15 21:21; AH/OU 7CIDs cutoff 2026-11-15 21:21", injury_source: "Query #1 球队基本情况 (比赛1行+阵容45行+伤停0行)" }
+    decision:
+      context: { injury_verification: "Query #1 主队11首发+12替补(23人)与客队11首发+11替补(22人)已全部公布，伤停表0行", motivation: "欧国联赛事，客队受商业市场追捧但两队实力差在半档以内，平局战意与主场阻力共存", not_collected: "按设计不采集" }
+      primary: "平"
+      secondary: "胜"
+      three_dimensions: { winner: "主队拉脱维亚不败（首选平、次选胜）", margin: "拉脱维亚 +0.25 (受让平半赢盘)", total_goals: "小 2.25 (参考 1:1 / 0:0 / 1:0)" }
+      probabilities: { home: 0.300255, draw: 0.30628, away: 0.393465, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 实盘均势客让平半(-0.25, half_refund)；t0客水0.96-1.09 -> 18:17-20:27下探谷底0.85-0.91 -> 20:51-21:21全线剧烈反弹至1.00-1.12满水(平博47 delta_w_late=+0.19, 皇冠3 +0.24)，属标准N型二次派发；平博w_actual=1.10对比w_fair(-0.25)=1.152虽属可解释高水(Delta=-0.052)，但Bet365(+0.093)与全网临盘拒防客队已锁定受让方(+0.25)下盘。", evidence: "Query #3/#5 7家全齐：1澳彩1.05->0.90->1.00；3皇冠1.04->0.88->1.12；8Bet365 1.05->0.85->1.05；12易胜博1.02->0.87->1.09；42 188Bet 0.96->0.85->1.05；47平博1.09->0.91->1.10；48马会0.0(0.95/0.82)->-0.25(1.05->0.86->1.05)。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21家FULL齐备，全周期呈先压客胜后回吐、平赔持续下压结构：平博177(3.05/3.06/2.46 -> 18:43客最低2.25 -> 21:20 3.20/3.14/2.47)客胜去水仅39.35%且终盘反超初盘；必发2(2.90/3.20/2.25 -> 3.45/3.30/2.42)平局去水大涨+2.38%；威廉115平2.90/马会432平2.97/皇冠545平3.10死锁；仅体彩1129砸客1.93(+6.1%剪刀差)与Bet365(2.20)偏离。", evidence: "devig_oo_epc_batch 8核心：177(30.0%/30.6%/39.3%, 3.58%)、2(28.8%/30.1%/41.1%, 0.61%)、545(32.3%/29.4%/38.3%, 8.33%)、281(27.4%/28.8%/43.7%, 5.64%)、80(31.5%/27.5%/40.9%, 11.23%)、432(30.6%/29.1%/40.3%, 13.2%)、115(29.5%/30.6%/39.9%, 11.29%)、82(30.3%/29.3%/40.4%, 5.7%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 全场2.25球低预期格局：6/7机构日间14:00-17:21曾退盘至2.0球(188Bet初盘2.5退2.25再退2.0)，晚间回升2.25后大球水全程高企1.00-1.08、小球水死守0.80-0.85低水(delta_over_late皇冠+0.08/188+0.05/平博+0.03)，严格压缩净胜球方差，支撑0:0/1:1闷平及1:0小胜。", evidence: "Query #4/#6：47平博2.25@1.00/0.80->2.0->2.25@1.02/0.85；3皇冠2.25@0.90/0.90->2.0->2.25@1.08/0.80；12易胜博2.25@1.01/0.83；1澳彩2.25@1.00/0.80；48马会2.25@0.89/0.81。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧国联国家队遭遇战，受限于赛会制与主客旅途特征，表面名气虽略偏客队，但Mandadapu(2024)证明基本面技统对平局召回率为0，需严防Tversky小数定律与热门光环误导。", evidence: "Query #1：2981563 | 欧国联 | 拉脱维亚 vs 亚美尼亚 | 开球 2026-11-15 22:00 | 周日006。" }
+      - { step: 6, name: "伤停", answer: "[W4] 【定价已消化】主队拉脱维亚11首发(马特雷维奇斯/巴洛迪斯/赛诺莫迪斯/古特科夫斯基斯等)+12替补共23人，客队亚美尼亚11首发(日拉伊尔·沙戈彦/阿图尔·塞罗比安/哈鲁特云扬等)+11替补共22人，伤停记录0行；临盘阵容完整落地后亚盘反手拉高客水至1.10-1.12，证实基本面已消化且资金未认可客队优势。", evidence: "Query #1 球队基本情况 46行全量（比赛信息1+主队阵容23+客队阵容22+伤停0）。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】体彩1129(1.93)与Bet365(2.20)将客胜压低，但亚盘7家客让-0.25挂1.00-1.12拒绝降半档，Bet365跨市场差+0.093构成矛盾；【亚-大】-0.25超高水配2.25小球低水0.80-0.85一致指向低比分僵持；【欧-大】五巨头平<=3.25与2.25小球完全共振。依Constantinou(2022)亚盘防守权重0.68-0.76及Levitt(2004)净赔付最小化，服从亚盘+小球锁平与主不败。", evidence: "Constantinou (2022) 式(1a)-(3) + Goto (2026) OO-EPC + Levitt (2004) NetPayout。" }
+      - { step: 8, name: "变动", answer: "跨三市场呈清晰两段节奏：18:17-20:43散户与商业端集中追捧客胜(177探底2.25、1129砸至1.93、亚盘47探底0.91)；20:51-21:21首发明牌后尖锐端(177/47/2/545/474/3/12)跨欧亚同步大幅回撤客方设防(客胜反弹2.42-2.47、客-0.25爆拉至1.05-1.12)。体彩1129未入主流计数。", evidence: "Query #2/#3/#5/#6 时间戳ASC全周期对齐。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：客胜端(39.35%)虽名义第一但获体彩1.93引流且临盘遭全网7家亚盘+0.10~+0.24反向派发，处于筹码拥挤高赔付端予以证伪排除；平局端(30.63%)获全网<=3.25平赔+必发+2.38%+2.25小球低水三重封口，且-0.25平局可最大化做市商双边抽水收益，立为首选；主胜端(30.03%)处筹码真空且受亚盘0.74-0.84低水保护，定为次选与后台让球落点。", evidence: "OO-EPC 177(30.03%/30.63%/39.35%) + 亚盘下盘0.74-0.84低水 + 大小球小球0.80-0.85。" }
+      - { step: 10, name: "风险", answer: "专项风险为临盘39分钟再现资金回流客胜或比赛早段意外红牌/点球打破2.25平衡；定量认错见F1/F2。落槌六问：①看到体彩1129砸客1.93与18-20点客热，临盘21点全网7家亚盘+0.19~+0.24暴涨客水、尖锐欧指客胜拉高至2.47、五巨头平<=3.25与2.25小球低水；②错在低估39.35%客胜在均势局一球小胜的随机性；③客胜端筹码拥挤且遭尖锐临盘抛压最弱；④矛盾项为体彩/Bet365低客赔与平博/亚盘高客水的商业背离；⑤覆盖FULL(21/21)无需停线；⑥假设主力方向错15%仍维持平/胜双选及+0.25下盘防线。", evidence: "落槌六问逐条核验完毕。" }
+    mechanism:
+      graph_genes: "[战法05浅盘平半锁平, 战法03欧亚背离, 商业庄vs尖锐平博背离, N型二次派发delta_w_late] | 演绎链：体彩1129(1.93)与Bet365(2.20)压客胜造热 -> 晚间18:30-20:27亚盘客让-0.25下探0.85-0.91吸筹 -> 临盘1h(20:51-21:21)7家亚盘集体暴力反弹+0.10~+0.24至1.00-1.12满水 + 平博/必发/皇冠客胜拉升至2.42-2.47 + 全网平赔<=3.25 & 大小2.25低水封锁 -> 锁【平+胜】与主队+0.25下盘"
+      contract_card:
+        selection_and_exclusion: "【选定】前台1X2首选平、次选胜，后台亚盘主队拉脱维亚+0.25(受让平半赢盘)，大小球小2.25；【排除】严格排除客胜单挑与客让-0.25上盘。"
+        key_decision: "在平博客胜去水仅39.35%(<40%)背景下，全网7/7亚盘于20:51-21:21触发+0.10~+0.24 N型二次派发，叠加全网<=3.25平赔与2.25小球低水，判定客胜为诱买热点，锁定受让方主队不败(平+胜)。"
+        bookmaker_hypothesis: "假设中晚盘(18:30-20:45)亚洲与国内散户受亚美尼亚名气及体彩1.93低赔诱导集中买入客胜与客让-0.25(-0.25打平只输半心理便宜)；假设做市商利用18:40-20:20短暂降水(0.85-0.91)吸足客队筹码后，在开球前1小时全线拉回1.00-1.12满水派发，并将真实赔付防线锁在平局(<=3.25)与主队+0.25(0.74-0.84低水)。"
+        competing_explanation: "竞争解释为平博-0.25@1.10对比w_fair(-0.25)=1.152尚未形成正的欧亚溢价(Delta=-0.052)，客水1.10可能只是39.35%弱客胜概率的自然高水反映，而非主动诱盘；但该解释无法说明为何7家亚盘都在最后1小时统一暴涨+0.19~+0.24且皇冠/平博/必发欧指同步拉高客胜超初盘。"
+        net_payout_logic: "依据Levitt(2004)与Constantinou(2022)平半清算方程：若客队筹码占比w_fav>=0.65，一旦打出平局(D=0)，庄家在-0.25盘面没收客方50%本金仅向下盘付半水(净收益率~+20%)，并在1X2通杀占注大头的客胜筹码；若主胜(1:0)打出则全额通杀客胜与客让上盘，实现净赔付极小化。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "Q1-Q6全表zero_truncation -> devig_oo_epc_batch得平博177客胜39.35%/平30.63%/主30.03% -> 算得w_fair(-0.25)=1.152 -> 捕获18:17-20:27下探0.85-0.91后20:51-21:21暴涨至1.00-1.12(delta_w_late=+0.19~+0.24)的N型二次派发 -> 联合五巨头平<=3.25及2.25小球0.80-0.85低水 -> 落槌平/胜与主队+0.25下盘。"
+    falsifiers:
+      - { id: "F1", statement: "临盘最后30分钟客让-0.25水位重新回落真防，N型派发信号消失", metric: "平博(47)与皇冠(3)客让-0.25上盘水位", trigger: "w_away <= 0.92 且 平博(177)客胜压回 <= 2.30", deadline: "开球前15分钟", source: "Query #3/#5 临盘复核" }
+      - { id: "F2", statement: "平局与小球预期在临盘瓦解，比赛转向开放分胜负", metric: "平博(177)平赔与大小球盘口", trigger: "平赔 >= 3.50 且 大小球升回 2.50 大球 <= 0.90", deadline: "开球前15分钟", source: "Query #2/#4 临盘复核" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为客队亚美尼亚在-0.25@1.10高水派发表象下仍于客场抓住单次反击0:1小胜，且平博177虽有+0.19回弹但1.10相对于w_fair(1.152)仍属39.35%胜率下的可出赛果，未能对客队1球小胜形成完全免疫。"

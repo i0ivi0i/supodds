@@ -677,6 +677,9 @@ from typing import Any
 
 from scrapling.spiders import Request, Spider
 
+# Suppress Scrapling's module logger INFO noise (e.g. ItemList.to_jsonl stderr output).
+logging.getLogger("scrapling").setLevel(logging.WARNING)
+
 ROOT = Path(__file__).resolve().parents[3]
 REFERER = "https://m.titan007.com/analy/Analysis/{match_id}.htm"
 
@@ -1692,6 +1695,7 @@ def _cached_capture_is_valid(path: Path, match_id: str) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
+    logging.getLogger("scrapling").setLevel(logging.WARNING)
     args = parser().parse_args(argv)
     if args.verify_db:
         return run_verify_db_mode(args.verify_db, args.match_id)

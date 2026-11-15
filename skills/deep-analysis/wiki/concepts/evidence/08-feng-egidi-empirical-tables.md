@@ -33,16 +33,16 @@ not:
     instead: ../08-dynamic-goal-processes-and-skellam-coupling.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Feng (2017) 与 Egidi (2018) 动态进球过程与 Skellam 实证表全集
 
-> **父概念入口**：[08-dynamic-goal-processes-and-skellam-coupling](../08-dynamic-goal-processes-and-skellam-coupling.md)。本子卡 100% 无损收录 Feng, Polson & Xu (2017) 交易所波胆矩阵与动态进球实证表（Tables 1–3, Figures 1–6）及 Egidi, Pauli & Torelli (2018) 层次贝叶斯赔率先验模型样本外验证全表（Tables 1–3, Figures 4–10）。
+> **父概念入口**：[08-dynamic-goal-processes-and-skellam-coupling](../08-dynamic-goal-processes-and-skellam-coupling.md)。本子卡 100% 无损收录 Feng, Polson & Xu (2017) 交易所波胆矩阵与动态进球实证表（Tables 1–3, Figures 1–6）[^feng_2017_goals] 及 Egidi, Pauli & Torelli (2018) 层次贝叶斯赔率先验模型样本外验证全表（Tables 1–3, Figures 4–10）[^egidi_2018_bayesian_odds]。
 
 ## 3.1 Feng, Polson & Xu (2017) 交易所波胆矩阵与动态进球实证表（Tables 1–3）
 
@@ -148,3 +148,10 @@ verified:
 | **45–60 分钟 ($I_4$)** | $\Delta S = +1$ (主队领先 1 球) | $0.0144$ (收缩 $-10.8\%$) | $0.0148$ (反扑 $+24.5\%$) | $0.438$ | 领先方战术回撤，落后方压上导致客队进球率首次反超主队 |
 | **60–75 分钟 ($I_5$)** | $\Delta S = -1$ (主队落后 1 球) | $0.0219$ (狂攻 $+31.0\%$) | $0.0107$ (死守 $-13.5\%$) | $0.489$ | 主场落后触发非对称围攻，主队单边进球率跃升至客队 2 倍以上 |
 | **75–90+ 分钟 ($I_6$)** | **任意焦灼状态 ($\lvert \Delta S \rvert \le 1$)** | **$0.0197 \sim 0.0258$** | **$0.0145 \sim 0.0181$** | **$0.513 \sim 0.658$** | **尾盘指数级陡峭上翘（$+78.4\%$）**：绝杀与大球穿盘最高发区 |
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^feng_2017_goals]: Feng, Y., Polson, N. G., & Xu, J. (2017), *Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions* (`https://arxiv.org/abs/1705.00791`, Tables 1–3, Figures 1–6).
+[^egidi_2018_bayesian_odds]: Egidi, L., Pauli, F., & Torelli, N. (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`https://arxiv.org/abs/1802.08848`, Tables 1–3, Figures 4–10).

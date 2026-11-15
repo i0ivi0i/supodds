@@ -27,16 +27,16 @@ not:
     instead: ../10-corp-isotonic-reliability-and-mcb-dsc-unc.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Dimitriadis et al. (2021) CORP 保序回归可靠性图实证表全集
 
-> **父概念入口**：[10-corp-isotonic-reliability-and-mcb-dsc-unc](../10-corp-isotonic-reliability-and-mcb-dsc-unc.md)。本子卡 100% 无损收录 Dimitriadis, Gneiting & Jordan (2021, *PNAS*, Tables 1–2 & Figures 1–5) 的全部核心实证数据与图表视觉规律。
+> **父概念入口**：[10-corp-isotonic-reliability-and-mcb-dsc-unc](../10-corp-isotonic-reliability-and-mcb-dsc-unc.md)。本子卡 100% 无损收录 Dimitriadis, Gneiting & Jordan (2021, *PNAS*, Tables 1–2 & Figures 1–5) 的全部核心实证数据与图表视觉规律[^dimitriadis_2021_corp]。
 
 ## 3.1 Table 1：传统等宽/等频分箱 vs CORP 保序回归在模拟与实证中的评分分解稳定性对比表
 
@@ -68,3 +68,9 @@ verified:
 | **Figure 2：气象集合降水概率预报的校准前后 CORP 对比图** (*Raw vs. Postprocessed Ensemble Forecasts, p. 3*) | 左图（Raw Ensemble）vs 右图（Postprocessed）；顶部内嵌 `MCB / DSC / UNC` 定量仪表框与底部预测分布直方图（Histogram / Rug plot） | 左图原始预报呈典型**反 S 型（Inverse S-shape）过度自信曲线**：当报出 $x = 0.05$ 时实际发生率 $\hat{c}=0.12$（低端低估），当报出 $x = 0.90$ 时实际发生率仅 $\hat{c}=0.74$（高端高估），大段突破 90% 一致性带（$\text{MCB}=0.0148$）；右图经校准后整条红线回归对角线带内（$\text{MCB}=0.0015$） | **过度自信识别镜**：当分析员在深盘局频繁给出 $p_{\text{主}} > 80\%$ 却屡遭冷平爆冷时，CORP 图高概率端会向下弯曲跌穿一致性带下沿，直观锁定 `[Gap-3: 逻辑适用越界]` |
 | **Figure 3：费城联储 SPF 经济衰退概率调查跨预测期（Q0 至 Q4）的 CORP 退化轨迹** (*Survey of Professional Forecasters Horizons Q0–Q4, p. 4*) | 5 个面板对应提前 0 季（Q0）至提前 4 季（Q4）的衰退概率预测（$n \approx 200$）；每个节点旁标注该 PAV 分箱的样本量与预测区间 | 从 Q0 到 Q4，CORP 阶梯曲线的**垂直跨度（Vertical Range）急剧萎缩**：Q0 时 $\hat{c}(x)$ 能从 $0.02$ 拉升至 $0.88$（$\text{DSC}=0.0684$），而到了 Q4，无论专家报多高概率，实际发生率 $\hat{c}(x)$ 都被拍扁在气候态均值 $\bar{y} \approx 0.14$ 附近（$\text{DSC}=0.0109$） | **早盘 vs 临盘信息锐度映射**：开球前 24h 以上的初盘试探期如同 Q4（区分度低），而开球前 1–3h 首发确认窗口如同 Q0（区分度 $\text{DSC}$ 最高），印证 [09-bayesian-time-weighted-lineup-dynamics](../09-bayesian-time-weighted-lineup-dynamics.md) 时间加权律 |
 | **Figure 4 & Figure 5：离散/聚簇预测分布与机器学习分类器的 CORP 诊断图** (*Discrete / Clustered Forecast Distributions & ML Classifiers, pp. 5–6*) | 展示当预测概率高度聚簇在少数离散值（如评分卡或足球平局集中区 $x \in [0.24, 0.33]$）时的 CORP 表现及 95% 不确定性带 | 传统分箱在聚簇区外全部产生空箱，而 PAV 算法自动在密集区生成高分辨率细密阶梯、在稀疏区自动合并宽阶梯，且通过垂直误差条（Uncertainty Bars）精确标定每个阶梯的抽样不确定性 | **足球平局窄带审计利器**：足球平局去水概率天然聚集在 $22\% \sim 34\%$ 窄带，唯有 PAV 自适应合并能精准剥离“30% 平局的真实校准度”与“二项抽样波动” |
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^dimitriadis_2021_corp]: Dimitriadis, T., Gneiting, T., & Jordan, A. I. (2021), *Stable reliability diagrams for probabilistic classifiers*, *PNAS* (`https://www.pnas.org/doi/10.1073/pnas.2016191118`, Tables 1–2, Figures 1–5).

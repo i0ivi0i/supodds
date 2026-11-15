@@ -32,16 +32,16 @@ not:
     instead: ../02-odds-timeseries-dynamics.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Winkelmann (2025, 2026) 高频状态空间与进球预感实证表全集
 
-> **父概念入口**：[02-odds-timeseries-dynamics](../02-odds-timeseries-dynamics.md)。本子卡 100% 无损收录 Winkelmann et al. (2026) 次级联赛高频状态空间实证表（Tables 1–4, Figures 1–3）与 Winkelmann & Deutscher (2025) 德甲 1Hz 进球倒计时检验表（Tables 1–8, Figure 2）。
+> **父概念入口**：[02-odds-timeseries-dynamics](../02-odds-timeseries-dynamics.md)。本子卡 100% 无损收录 Winkelmann et al. (2026) 次级联赛高频状态空间实证表（Tables 1–4, Figures 1–3）[^winkelmann_2026_anomaly] 与 Winkelmann & Deutscher (2025) 德甲 1Hz 进球倒计时检验表（Tables 1–8, Figure 2）[^bundesliga_2025_odds_info]。
 
 ## 3.1 Winkelmann et al. (2026) 次级联赛高频状态空间与异常检测实证表（Tables 1–4）
 
@@ -158,3 +158,10 @@ verified:
 - **曲线拐点与精算规律**：
   1. **强队隐含胜率确定性滑坡**：主队深度热门方（Home Fav）赛前隐含胜率高达 **74.7%**，随着 0:0 僵局延续，做市商隐含胜率呈单调平滑抛物线下降（$\hat{\beta}_4 = -0.004 < 0$），至第 79 分钟破门前一刻跌至 **57.4%**（累计缩水 **17.3%**）；而客队受让弱旅（Away Dog）隐含胜率全程贴底维持在 **9.5%** 左右，缩水份额全部转移至平局项。
   2. **大众筹码惯性黏着与零预感验证**：尽管主队胜率持续走低，彩民投向主队的相对注额均值仍高达客队的 **3 倍**（全时段 62 个交易分钟内仅有 1 分钟客队注额超过主队），且在破门前 1–5 分钟内既无赔率抢跑拉升，也无注额异常脉冲。
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^winkelmann_2026_anomaly]: Winkelmann, D., Vienken, L., Deutscher, C., & Langrock, R. (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics* (`https://arxiv.org/abs/2605.30209`, Tables 1–4, Figures 1–3).
+[^bundesliga_2025_odds_info]: Winkelmann, D., & Deutscher, C. (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`https://arxiv.org/abs/2502.04321`, Tables 1–8, Figure 2).

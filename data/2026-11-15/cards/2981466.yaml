@@ -1,0 +1,119 @@
+worker_receipt: { state: "completed", matchId: "2981466", evo_task_id: "task_38d8f616f7f34fd889b5915f0fcbc9ca", ontology_version: "ontology_v9", db_path: "data/2026-11-15/2981466.db", db_sha256: "6DD3C7842F6D1EDEF6E3CD59E9A98C5E435A1B2E586C0904114BC0CD6D230AC0" }
+announce:
+  comprehensive_assessment:
+    match_header: "周日011 | 2981466 | 比利时 vs 意大利 | 开球 2026-11-16 03:45 | 分析 2026-11-15 21:34"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "负", ah: "[-1] 让平/让负（亚盘比利时-0.25贴水0.98<公允1.0233，但防delta_w_late=+0.13仅小胜或客胜）", ou: "首选大2.5/3; 次选大2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 43.1% / 平 25.6% / 负 31.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "8家核心机构终盘OO-EPC高度收敛：主胜43.10%~44.27%居第一主权，平局仅23.14%~26.16%，客胜30.17%~33.57%显著高于平局"
+      - "亚盘7/7稳守-0.25(0/0.5)，平博最新贴水0.98仍低于理论公允w_fair(-0.25)=1.0233（残差-0.0433），欧亚未现背离弃守"
+      - "早盘马会(1.75)/体彩(1.81)名气低开泡沫已出清至2.07/2.13，且体彩最新反压意大利至2.67(比例去水32.86%>平博31.32%)，无体彩单边做热比利时迹象"
+      - "大小球6家升/稳2.5/3且大球水压至0.79~0.83(马会0.72)，配合平博3.75/必发3.85高平赔，指向开放分胜负格局"
+    doubts:
+      - "亚盘11-15呈现N型波动：11:02冲高0.99~1.05，17:31下探0.83~0.87，21:22反弹回0.95~0.99(delta_w_late=+0.13>=+0.05)且终盘0.98高于初盘0.86"
+      - "双方22人首发尚未公布（0行），比利时缺卢卡库、奥彭达、A·奥纳纳三名中前场主力，需T-45m复核锋线配置"
+    contradictions:
+      - "日内晚间上盘水位回弹(delta_w_late=+0.13)与平博欧指主胜全周期漂移(-2.06%)vs静态欧亚折合仍护上盘(-0.0433)存在张力，须依战法01熔断条款禁用假摔收网结论并配客胜防线"
+    confidence: "中"
+    risks:
+      - "距开球尚余6.3小时，若临盘首发公布后亚盘突破1.03~1.05满水或退0.0平手，则主胜公允免疫失效"
+      - "双选胜+负不覆盖平局(25.58%)，若比赛因中前场伤停转化为1:1僵持则1X2双选全损"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2981466", league: "欧国联", homeTeam: "比利时", awayTeam: "意大利", kickoffTime: "2026-11-16 03:45", analysisTime: "2026-11-15 21:34" }
+    regime: { league_tier: "国家队赛事", ah_tier_and_refund: "浅盘(-0.25) ; half_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "t0(11-13 10:08) 0/0.5@0.86/0.95 -> t_ext1(11-15 11:02) 0.99/0.92 -> t_ext2(11-15 17:31) 0.85/1.06 -> t_latest(11-15 21:22) 0.98/0.93 (CID=47平博); CID=8: 0.93->1.05->0.85->0.98; CID=42: 0.87->0.99->0.83->0.95"
+      euro_1x2: "t0(11-13 10:08) 2.13/3.69/3.14 -> t_max_h(11-15 20:10) 2.28 -> t_latest(11-15 21:25) 2.27/3.75/3.09 (CID=177平博); CID=545: 2.12/3.45/3.15->2.23/3.70/3.10; CID=115: 2.10/3.40/2.90->2.15/3.40/3.00"
+      ou_line_water: "t0(11-13 10:08) 2.5/3@0.84/0.97 -> t_ext1(11-15 12:38) 3@1.06/0.81 -> t_ext2(11-15 20:23) 2.5/3@0.88/1.00 -> t_latest(11-15 21:09) 2.5/3@0.83/1.07 (CID=47平博); CID=3: 2.5@0.90/0.90->3@1.07/0.81->2.5/3@0.83/1.05"
+      tier_divergence: "尖锐(177: 43.1/25.6/31.3, 47: -0.25@0.98) vs 商业(545: 43.6/25.6/30.9, 281: 43.7/25.0/31.4) vs 交易所(2: 43.7/25.8/30.6, 返还99.4%) vs 体彩(1129: 1.81/3.55/3.28->2.13/3.38/2.67, 比例去水41.2/26.0/32.9, 剪刀差-1.91/+0.38/+1.54%)"
+      tension_scalars: { delta_p_pin: "-2.06%主/+0.57%平/+1.49%客", revert_ratio: "92.9%(11:02峰0.99->17:31谷0.85->21:22弹0.98) | delta_w_late: +0.13 | delta_over_late: -0.05", ah_euro_gap: "-0.0433(w_actual=0.98 vs w_fair=1.0233)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "concepts/01-de-vigging-and-oo-epc.md", status: "stable", not_check: "passed", trigger: "路由9/路由2(delta_w_late=+0.13)转入核三大合谋算子与浅盘公允边界", effect: "免触发掩护出货算子(体彩1129剪刀差-1.91%未做热主胜，w_actual=0.98<=w_fair=1.0233+0.05，平博43.1%居首)，保留主胜第一主权并全量使用devig_oo_epc_batch实算" }
+      - { page: "playbooks/10-multi-book-consensus-collapse.md", status: "stable", not_check: "passed", trigger: "路由7+欧指2.13->2.27落在[2.03,2.38]公允区间且亚盘7/7稳守-0.25", effect: "确认早盘泡沫出清(马会1.75->2.07/体彩1.81->2.13)向8核43.1%~44.3%共识收敛，非真弃守" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_38d8f616f7f34fd889b5915f0fcbc9ca"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_anti_injury_falsification"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-15/2981466.db"
+      db_sha256: "6DD3C7842F6D1EDEF6E3CD59E9A98C5E435A1B2E586C0904114BC0CD6D230AC0"
+      odds_cutoff: "2026-11-15 21:25"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 6, observed_rows: 6, state: "present", event_id: "q1_2981466", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家)与1x2d变盘聚合", table: "欧指+欧指变盘(1x2d.js)", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2981466", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与回弹", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2981466", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与回弹", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2981466", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "q5_2981466", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 56, observed_rows: 56, state: "present", event_id: "q6_2981466", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(completed)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2981466+2026-11-15 21:34", odds_companies_time: "2026-11-15 21:25 (T-6.3h)", injury_source: "Query #1 球队基本情况(伤停5条/阵容0行)" }
+    decision:
+      context: { injury_verification: "比利时缺卢卡库(髋)/奥彭达(锋)/A·奥纳纳(中)；意大利缺G·拉斯帕多里(锋)/G·迪洛伦佐(卫)；[阵容未发布: 0行, 待开球前30-45m临盘复核]", motivation: "欧国联A组强强对话，大小球2.75低水指向开放对攻", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "负"
+      three_dimensions: { winner: "胜/负", margin: "[-1] 让平/让负（看比利时小胜1球或意大利不败）", total_goals: "大2.5/3（次选大2.5）" }
+      probabilities: { home: 0.431029, draw: 0.255791, away: 0.31318, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘属实盘浅盘骨架(-0.25, half_refund)，7/7机构终盘稳守0/0.5。11-15呈N型振荡(11:02冲高0.99->17:31回踩0.85->21:22反弹0.98，delta_w_late=+0.13)，依战法01 not条款熔断假摔收网解读；但平博最新水0.98低于欧指折算公允w_fair(-0.25)=1.0233(-0.0433)，尚无欧亚背离弃守。", evidence: "Query #3/#5: 47平博0.86->0.99->0.85->0.98(delta_w_late=+0.13); 8Bet365 0.93->1.05->0.85->0.98(+0.13); 42(188Bet) 0.87->0.99->0.83->0.95(+0.12); 1澳彩0.87->0.94(+0.07); 48马会0.5/1@1.09->0/0.5@0.92。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全量覆盖(FULL)。8核最新OO-EPC主胜43.10%~44.27%高度收敛并稳居第一，客胜30.17%~33.57%全线升幅高于平局23.14%~26.16%。平博主胜由2.13升至2.27(-2.06%)但仍处[-0.25]公允区间[2.03,2.38]；体彩1129未反向压低主胜，反而从3.28大幅砍客胜至2.67(32.86%)，剪刀差未触发掩护出货。", evidence: "devig_oo_epc_batch: 177(45.16->43.10% / 25.01->25.58% / 29.83->31.32%, margin 3.08%), 2(43.67/25.76/30.56%, margin 0.6%), 281(+2.34%客), 545(+1.83%客), 432(-9.11%主/+7.76%客), 1129(1.81/3.55/3.28->2.13/3.38/2.67)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 6/7主流稳守或升至2.5/3(皇冠/188Bet由2.5升2.75)，11-15午间试探3球(1.00~1.07)后回调2.5/3并将大球水位压至0.79~0.83超低水(马会0.72)，delta_over_late=-0.05(平博0.88->0.83)，明确防守开放进球(>=3球)，否定0:0/1:1闷平假设。", evidence: "Query #4/#6: 47平博2.5/3@0.84->3@1.06->2.5/3@0.88->0.83(小球1.07); 42(188Bet)2.5@0.82->3@1.03->2.5/3@0.79; 48马会2.5/3@0.72/1.00。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧国联A组比利时主场对意大利属一线名气强强对话。依Tversky小数定律与Mandadapu结论，名气与历史印象只能提供强弱模糊背景，严禁替代价格与对平局作零召回硬判。", evidence: "Query #1比赛信息(欧国联 比利时 vs 意大利 2026-11-16 03:45)，交手/名气叙事已反映在早盘马会1.75/体彩1.81低开及后续去泡沫回升至2.07/2.13中。" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行, 待开球前30-45m临盘复核]。伤停同屏：主队缺卢卡库(髋关节损伤)、11奥彭达(前锋)、24A·奥纳纳(中场)；客队缺10G·拉斯帕多里(前锋)、22G·迪洛伦佐(后卫)。定性【定价已消化】：比利时中轴/锋线3核心缺阵已由全市场主胜-1.2%~-2.1%去水漂移吸收，未见亚盘退平手弃守。", evidence: "Query #1: 主队伤停3人(卢卡库/奥彭达/A·奥纳纳)、客队伤停2人(拉斯帕多里/迪洛伦佐)、阵容0行。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】一致性通过(w_actual=0.98<w_fair=1.0233，均指向主让-0.25公允)；【亚-大】存在轻量张力：亚盘浅开-0.25且晚间上盘弹至0.98(防小胜或客不败)，但大小球2.5/3大球低水0.79~0.83看开放对攻。引Levitt(2004)净赔付极小化与Constantinou(2022)四分盘均衡：高平赔3.75与低大球水共指分胜负(如2:1/1:2)，且后台让球[-1]让平/让负优位于无底线大胜。", evidence: "ah_euro_gap=-0.0433；平博平3.75(25.58%)<客3.09(31.32%)；大小2.5/3大球0.83/小球1.07。" }
+      - { step: 8, name: "变动", answer: "早盘马会(1.75)/体彩(1.81)名气泡沫由11-14~11-15逐步向8核共识43.6%出清；11-15 11:02上盘冲顶(0.99~1.05)、17:31短暂压水(0.83~0.87，同步平博客赔脉冲至3.44)、21:22随晚间筹码回落至0.95~0.98，体彩同期将客胜从3.28重砸至2.67，形成外围主胜微优+商业/亚盘防客反抽的晚间共识。", evidence: "Query #2/#5/#6时间戳序列：11-13 10:08 -> 11-15 11:02 -> 11-15 17:31 -> 11-15 21:25，全流程早于开球6.3h。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：①主胜(43.10%)：亚盘-0.25@0.98低于公允1.0233且必发43.67%稳定，但缺卢卡库/奥彭达削弱净胜2+球穿盘力；②客胜(31.32%)：全核心机构一致降赔(+1.49%~+3.53%)且亚盘晚间弹水+0.13，体彩砸客至2.67，具真实对攻爆冷力；③平局(25.58%)：五巨头平3.40~3.75高悬、必发3.85、大小球2.75压大水0.83，处于三端最弱。故定首选胜、次选负，让球[-1]让平/让负。", evidence: "平博177(43.10%/25.58%/31.32%)，Bet365客胜3.25->3.00，澳彩客胜2.78->2.68，大球0.83。" }
+      - { step: 10, name: "风险", answer: "落槌六问：①看到：欧指去泡沫收敛43.1%~44.3%、亚盘-0.25@0.98<公允1.0233、大小2.75压大球0.83、亚盘晚间弹水+0.13与客胜全线降赔；②可能错哪：双选胜+负漏掉1:1平局，或临盘首发公布后再退0.0；③哪端更弱：平局最弱(25.58%且2.75低大球水不支持闷平)；④矛盾项：亚盘0.85->0.98晚间反弹与静态公允护主矛盾，已用次选负与[-1]让平/让负吸收；⑤敢停否：FULL(21/21)数据齐备无需停线，但信心压至中，T-45m必复核首发；⑥>=15%压力测试：受让端占优15%+可推升客胜至~35%，胜+负双选已覆盖74.4%去水概率与分胜负主轴。", evidence: "F1/F2开关设定于开球前15分钟复核亚盘水与平博客胜是否突破临界值。" }
+    mechanism:
+      graph_genes: "[战法 10：欧亚折合公允均衡, 1.3 四大做市流派分工与三大机构合谋判别算子, Late-Window Monotonicity Gate] | 演绎链：早盘泡沫(432:1.75/1129:1.81)出清 -> 8核主胜收敛43.1~44.3% -> 亚盘-0.25@0.98<=w_fair(1.0233)护胜首选 -> 17:31低水未守弹回0.98(+0.13)+客胜普降(31.32%>平25.58%)+大小2.75大水0.83 -> 双选胜+负配[-1]让平/让负"
+      contract_card:
+        selection_and_exclusion: "1X2首选【胜】(43.10%第一主权+w_actual=0.98<w_fair=1.0233)、次选【负】(31.32%显著高于平25.58%+全流派降客赔+亚盘晚间弹水+0.13)；排除【平】首选及单挑，因平博3.75/必发3.85/大小2.75压大水0.83均不支持低赔闷平；让球[-1]锁定【让平/让负】，排除[-1]让胜穿盘（比利时缺卢卡库/奥彭达且亚盘升水防大胜）。"
+        key_decision: "依据战法10与概念01浅盘公允免疫边界保留比利时胜第一主权，同时尊重战法01 not条款对delta_w_late=+0.13熔断假摔解读，放弃平局改以客胜作次选对冲，让球严格守[-1]让平/让负实现前后台自洽。"
+        bookmaker_hypothesis: "假设早盘筹码受比利时主场名气影响在特许池(体彩1.81/马会1.75)偏热，而欧洲早盘与11-15晚间资金受比利时卢卡库/奥彭达缺阵影响持续吸纳意大利(+0.25与客胜)；做市商通过将主胜稳定在2.20~2.27公允中枢与-0.25@0.98均衡双边净赔付，同时在2.5/3压低大球水至0.79~0.83防范开放对攻赛果，不让单边小赔穿仓。"
+        competing_explanation: "竞争假说为战法05或1:1冷平：若双方锋线缺人导致节奏僵持且临盘亚盘再跌破0.0平手，则平局(25.58%)风险上升。但当前五巨头平赔3.40~3.75远高于3.35锁平门槛，且大小球2.75低水0.83反向证伪闷平，故分胜负双选胜+负更契合价格重心。"
+        net_payout_logic: "假设常规筹码在主场-0.25与客队+0.25间相对分散，主胜2.27(43.1%)与客胜3.09(31.3%)构成主要双边敞口；做市商压低大小球大球水至0.83并维持高平赔3.75引导分胜负预期，[-1]让平(净胜1球)使亚盘赢半且竞彩让球不穿，是主胜端最优控赔落点。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "Q1-Q6全量7表零截断 -> devig_oo_epc_batch实算8核(177:43.10/25.58/31.32, w_fair=1.0233) -> 战法10确认2.13->2.27属去泡沫回归公允 -> 战法01因delta_w_late=+0.13熔断假摔改防客胜 -> 大小2.75大水0.83排除闷平 -> 落槌1X2[胜/负] + [-1][让平/让负] + [大2.5/3]。"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘退档至0.0平手或-0.25上盘水持续恶化突破1.05满水(超过w_fair+0.025)且平博去水主胜跌破39.5%", metric: "47平博AH水位/盘口 & 177平博OO-EPC主胜", trigger: "line==0.0 OR (line==-0.25 AND w_home>=1.05) OR pi_home<0.395", deadline: "开球前15分钟", source: "亚盘变盘(47) & 欧指(177)" }
+      - { id: "F2", statement: "临盘五巨头平赔急砸至<=3.35且大小球退守2.25/2.5大球升至>=0.98高水，触发冷平通杀警报", metric: "欧指平赔均值 & 47平博OU盘口/大球水", trigger: "draw_odds_177<=3.35 AND ou_line<=2.5 AND w_over>=0.98", deadline: "开球前15分钟", source: "欧指(177/281/545) & 大小球(47)" }
+    premortem:
+      failed_because: "这场比赛最后输了（打出1:1或2:2平局），是因为比利时缺少卢卡库和奥彭达后阵地攻坚效率下降、而意大利在迪洛伦佐缺阵下同样主打稳守反击，导致2.75大球低水与3.75高平赔形成双向诱分胜负错觉，最终双方握手言和令胜+负双选落空。"

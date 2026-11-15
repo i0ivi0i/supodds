@@ -38,8 +38,8 @@ metadata: { "emoji": "📊" }
   2. `ServerName="evo-semantic"`, `ToolName="resolve_ontology_task"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]}`
   3. `ServerName="evo-semantic"`, `ToolName="execute_ontology_query"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_{matchId}", "query": "SELECT ..."}`
   4. `ServerName="sports-math"`, `ToolName="devig_oo_epc_batch"`, `Arguments={"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]}`（传 8 家核心非体彩，最多 16 条）
-  5. `ServerName="graphify"`, `ToolName="query_graph"`, `Arguments={"question": "...", "mode": "bfs", "depth": 3, "demote_docs": false, "token_budget": 1500}`
-1. 复用 M1 `evo_task_id` 调用：**1 次 `browse_semantics`** ➔ **同轮并发 2 批 `resolve_ontology_task`（每批 `<= 5` 个 term，严禁超 5，直到全量核销且 `skipped ≡ []`）**：固定用 `Batch 1: ["比赛","机构","欧指","亚盘","大小球"]` 与 `Batch 2: ["变盘","伤停","阵容","Time Window Dynamics","Commercial Divergence"]`。**防大文件溢出浪费**：若 `resolve_ontology_task` 因内置 `evidence` 超过 `10 KB` 被宿主转存为 `output.txt`，**仅允许执行 1 次有界读取 `StartLine=1, EndLine=160`** 提取顶部 `constraints` 与 `skipped: []`，严禁通读底部的长篇历史样本 SQL！
+  5. `ServerName="graphify"`, `ToolName="query_graph"`, `Arguments={"project_path": "{当前项目绝对路径}", "question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200}`
+1. 复用 M1 `evo_task_id` 调用：**1 次 `browse_semantics`** ➔ **同轮并发 3 批 `resolve_ontology_task`（每批 `<= 4` 个 term，单批体积 `< 8 KB` 100% 内存直出，零 `output.txt` 溢出且 `skipped ≡ []`）**：固定用 `Batch 1: ["比赛","机构","阵容","伤停"]`、`Batch 2: ["欧指","亚盘","大小球"]` 与 `Batch 3: ["变盘","Time Window Dynamics","Commercial Divergence"]`。**兜底截断防线**：仅当未来本体扩容偶发超过宿主持内存阈值并转存 `output.txt` 时，才允许执行 1 次有界读取 `StartLine=1, EndLine=160` 提取约束与 `skipped: []`，严禁通读底层样本！
 2. 审视返回的 `mappings` 与全量 `severity: "block"` 约束（记入 `data_ref.constraints_checked`，`constraints_source: "resolve"`）。
 3. **法定做市商名册（核销基准）**：
    - **欧指 21 家 CID**（`80澳彩, 545皇冠, 281Bet365, 90易胜博, 177平博, 432香港马会, 115威廉希尔, 82立博, 81伟德, 104Interwetten, 255Bwin, 110SNAI, 2必发, 474利记, 649沙巴, 800马拉松, 482必威, 386优胜客, 826PaddyPower, 16(10Bet), 1129中国体彩`）；核心 4 家 = `177, 281, 545, 80`。**覆盖门槛**：`21/21 = FULL`；`18-20/21 且不缺核心4家 = PARTIAL`（信心最高「中」、禁作串关核心）；`<18 或缺核心4家任一 = BLOCKED` 停线。
@@ -317,7 +317,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
        wiki_scan: { table: "index.md#三", rows: 9, matched: 0 }
        wiki_hits: [] # 仅 status: stable 且 not_check: passed 填入 [{page, status, not_check, trigger, effect}]
        data_ref:
-         ontology_version: "ontology_v8"
+         ontology_version: "ontology_v9"
          evo_task_id: "task_..."
          seven_tables_zero_truncation: true
          constraints_checked: ["..."]
@@ -327,7 +327,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
          resolve_truncated: false
          truncated_events: []
          events_count: 6
-         semantic_calls_count: 3
+         semantic_calls_count: 4
          roster_target: "21 Euro + 7 AH + 7 OU"
          resolved_count: "..."
          euro_coverage: "FULL/PARTIAL + 实到/21 + 缺项"
@@ -366,4 +366,4 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
        premortem:
          failed_because: "用过去时写：这场比赛最后输了，是因为……"
    ```
-   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `journal_index_row`（1 行索引）与 `seven_col_draft`（第 3~6 列草稿）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `journal.md` 索引**。
+   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `journal_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `journal.md` 索引**。

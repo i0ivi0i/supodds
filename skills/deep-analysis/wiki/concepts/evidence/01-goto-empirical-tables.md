@@ -27,16 +27,16 @@ not:
     instead: ../01-de-vigging-and-oo-epc.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Goto et al. (2026) OO-EPC 与 FL-GLM 实证数据表全集
 
-> **父概念入口**：[01-de-vigging-and-oo-epc](../01-de-vigging-and-oo-epc.md)。本子卡 100% 无损收录 Goto, Takeishi & Yairi (2026, pp. 8–12) 在 90,014 场足球比赛（2012–2024 赛季，五大机构）及 9 届 Kaggle 篮球预测竞赛（2019–2025）上的全部 7 张实证数据表（Tables 1–7）与 2 幅预期平局柱状图（Figures 1–2）。
+> **父概念入口**：[01-de-vigging-and-oo-epc](../01-de-vigging-and-oo-epc.md)。本子卡 100% 无损收录 Goto, Takeishi & Yairi (2026, pp. 8–12) 在 90,014 场足球比赛（2012–2024 赛季，五大机构）及 9 届 Kaggle 篮球预测竞赛（2019–2025）上的全部 7 张实证数据表（Tables 1–7）与 2 幅预期平局柱状图（Figures 1–2）[^goto_2026_oo_epc]。
 
 ## 3.1 五大机构去水精度对数损失对比表（Goto Tables 1 & 2）
 
@@ -119,3 +119,9 @@ verified:
 | **2022 Mens / Womens** | 无奖牌 / **金牌 (98th)** | **银牌及以上率 (3/9)** | $33.3\%$ ($p = 0.0229^{*}$) | **2022 Mens vs Womens** | 男 $0.58480 / 0.60358 / 0.61141$ vs 女 **$0.41333 / 0.42675 / 0.43643$** |
 | **2023 Combined** | 无奖牌 | **金牌率 (1/9)** | $11.1\%$ ($p = 0.1225$) | **含女篮届次总奖牌率 (5/6)** | $83.3\%$ ($p = 0.0005^{***}$) |
 | **2024 / 2025 Combined** | **铜牌 (91st) / 铜牌 (90th)** | **含女篮银牌+ / 金牌率** | $50.0\%$ ($p = 0.0080^{**}$) / $16.7\%$ ($p = 0.0867$) | **信噪比结论** | 赛果噪音越小，OO-EPC 优势越显著 |
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^goto_2026_oo_epc]: Goto, K., Takeishi, N., & Yairi, T. (2026), *Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models* (`https://arxiv.org/abs/2604.17194`, Tables 1–7, Figures 1–2, pp. 8–12).

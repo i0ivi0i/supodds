@@ -1,0 +1,123 @@
+worker_receipt: { state: "completed", matchId: "2981565", evo_task_id: "task_31517f40cff54bb5a209d2a1b6f1ff53", ontology_version: "ontology_v9", db_path: "data/2026-11-15/2981565.db", db_sha256: "184A19355B6716862931CBE4225DCA642FD914295B8FE6656631BAA497292428" }
+announce:
+  comprehensive_assessment:
+    match_header: "周日008 | 2981565 | 芬兰 vs 圣马力诺 | 开球 2026-11-16 01:00 | 分析 2026-11-15 21:28"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "圣马力诺 +3.75（防赢球输盘/4:0赢半）", ou: "首选 小4/4.25（防4.0走水）; 次选 3-4球区间" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 95.8% / 平 4.0% / 负 0.2%（来源平博177）"
+    coverage: "PARTIAL(18/21, 缺 474利记/649沙巴/1129体彩; 核心4家177/281/545/80全齐)"
+    key_points:
+      - "平博(177)1.04/17.5/51.0与必发(2)1.04/32.0/95.0(返还99.67%)双核锁死芬兰主胜(OO-EPC 95.8%~96.1%)"
+      - "亚盘全网自3.0/3.25/3.5升至3.5/4(-3.75)，但平博(0.96)/皇冠(0.98)/188Bet(0.94, delta_w_late=+0.05)/易胜博(0.95)上盘中高水且下盘压低(0.86~0.91)，仅Bet365独压0.83(-0.05)引流"
+      - "大小球4家主流(47/3/12/42)在20:30~20:47冲4/4.5高水(0.99~1.09)后集体退回4.0整球盘，澳彩/马会4.25压死小球0.78~0.79，限制5+净胜全穿空间"
+    doubts:
+      - "欧指18/21属PARTIAL且缺1129中国体彩，无法观测国内零售盘剪刀差"
+      - "赛前约3.5小时双方22人首发阵容尚未发布(0行)，需开球前30-45m复核芬兰锋线轮换强度"
+      - "香港马会(432)欧指主胜1.00触发devig ODD_OUT_OF_RANGE(<=1.0)，且亚盘48号为官方not_offered"
+    contradictions:
+      - "亚盘从3.0/3.5升至-3.75营造大屠杀预期 vs 大小球4家主力冲4/4.5满水失败集体退守4.0球(Feng 2017 (T,D)支持集上限锁口)"
+      - "Bet365临盘将-3.75上盘猛压至0.83(delta_w_late=-0.05) vs 平博/皇冠/188Bet/易胜博维持0.94~0.98中高水(188Bet delta_w_late=+0.05)"
+      - "澳彩(80)欧指客胜从40.0砍至20.0(返还率89.97%) vs 必发(2)客胜拉升至95.0(返还率99.67%)"
+    confidence: "中"
+    risks:
+      - "PARTIAL覆盖降级：仅18/21且主胜1.04无赔率盈亏比价值，严禁作串关核心"
+      - "若圣马力诺2名主力后卫缺阵导致开场崩盘且芬兰下半场未降速，可能打出5:0/6:0击穿-3.75与4.0球"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2981565", league: "欧国联", homeTeam: "芬兰", awayTeam: "圣马力诺", kickoffTime: "2026-11-16 01:00", analysisTime: "2026-11-15 21:28" }
+    regime: { league_tier: "国家队赛事", ah_tier_and_refund: "深盘(-3.75) ; half_refund", ou_tier: "开放大球(>=2.75, 4.0/4.25)" }
+    market_vector:
+      ah_line_water: "t0 3.5@0.93/0.88(47)|3.25@0.85(3)|3.0@0.75(42) -> t_ext 3.5/4@1.02~1.04(47/3/12) -> t_latest 3.5/4@0.96/0.89(47)|0.98/0.91(3)|0.94/0.90(1)|0.83/0.98(8)"
+      euro_1x2: "t0 1.04/16.0/46.0(177)|1.04/13.0/36.0(2)|1.03/14.5/29.0(545) -> t_latest 1.04/17.5/51.0(177)|1.04/32.0/95.0(2)|1.01/17.0/29.0(545)|1.03/19.0/51.0(115)"
+      ou_line_water: "t0 4.0@0.89/0.89(47)|4.0@0.97/0.83(3) -> t_ext 4/4.5@1.03~1.09(47/3/12) -> t_latest 4.0@0.85/0.99(47)|4.0@0.88/1.00(3)|4/4.5@1.02/0.78(1)"
+      tier_divergence: "尖锐(177: 1.04/17.5/51.0; 47: 3.5/4@0.96/0.89) vs 商业(3: 3.5/4@0.98/0.91; 8: 3.5/4@0.83/0.98独压低水; 80: 1.01/14/20高抽水) vs 交易所(2: 1.04/32/95返还99.67%) vs 体彩(1129: 未开/缺失)"
+      tension_scalars: { delta_p_pin: "+0.07%", revert_ratio: "67%(47自1.02回踩0.93后再至0.96) | delta_w_late: +0.03(47/3), +0.05(42), -0.05(8) | delta_over_late: +0.02(47), +0.06(3/12)", ah_euro_gap: "欧指95.8%吻合超深盘，但3.5/4中高水0.94~0.98配大小4.0退守对5+全穿形成明显阻尼" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "concepts/03-asian-handicap-and-euro-mapping.md", status: "stable", not_check: "passed", trigger: "超深四分盘-3.75 half_refund与欧亚折算/净胜球边界校验", effect: "区分主场95.8%胜率绝对自洽与-3.75半退门槛(净胜4球赢半、5球全赢)的高赔付阻力" }
+      - { page: "playbooks/04-tiered-defense-mismatch.md", status: "stable", not_check: "passed", trigger: "客队圣马力诺2后卫伤停 + Bet365压0.83 vs 平博/皇冠维持0.96/0.98", effect: "依not边界拒绝将Bet365孤立低水当全网封口，认定2名早盘伤停已被定价消化(PIP=0.142)" }
+      - { page: "playbooks/06-ou-handicap-divergence.md", status: "stable", not_check: "passed", trigger: "亚盘-3.75深让 vs 大小球4家主力冲4/4.5满水失败退回4.0且澳彩4.25@1.02", effect: "依Feng(2017)(T,D)相容性定理限制5+净胜全穿想象，后台亚盘向受让+3.75防御倾斜" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_31517f40cff54bb5a209d2a1b6f1ff53"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_anti_injury_falsification"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "18/21 Euro (缺474,649,1129; 432马会1.00未入devig) + 6/7 AH (48马会not_offered) + 7/7 OU"
+      euro_coverage: "PARTIAL(18/21, 缺 474利记/649沙巴/1129体彩)"
+      db_path: "data/2026-11-15/2981565.db"
+      db_sha256: "184A19355B6716862931CBE4225DCA642FD914295B8FE6656631BAA497292428"
+      odds_cutoff: "2026-11-16 01:00"
+      devig: "OO-EPC"
+      coverage: "PARTIAL(18/21, 缺 474利记/649沙巴/1129体彩)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 3, observed_rows: 3, state: "present", valid_empty: "主队伤停=0行, 阵容=0行(未发布)", event_id: "q1_2981565", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家核销)", table: "欧指", expected_rows: 21, observed_rows: 18, state: "partial", missing: "474,649,1129", event_id: "q2_2981565", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 18, observed_rows: 18, state: "present", raw_rows: 369, event_id: "q2_2981565", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7家核销)", table: "亚盘", expected_rows: 7, observed_rows: 6, state: "valid_empty", missing_slot: "48香港马会(Stage1:not_offered)", event_id: "q3_2981565", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(状态!='滚')", table: "亚盘变盘", expected_rows: 7, observed_rows: 6, state: "valid_empty", missing_slot: "48香港马会(Stage1:not_offered); keyframes=66", event_id: "q5_2981565", result: "ok; truncated=false" }
+        - { dimension: "大小球(7家核销)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2981565", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(状态!='滚')", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", keyframes: 59, event_id: "q6_2981565", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(completed)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2981565+2026-11-15 21:28", odds_companies_time: "2026-11-15 21:23 (Q2-Q6最新至21:23)", injury_source: "data/2026-11-15/2981565.db#球队基本情况" }
+    decision:
+      context: { injury_verification: "客队圣马力诺2名后卫伤停(20号里卡迪左后卫半月板撕裂, 5号M·塞沃利中卫小腿问题); 主队芬兰伤停=0行; 阵容=0行(待开球前30-45m临盘复核)", motivation: "欧国联强弱极度悬殊局，芬兰主场稳拿三分但领先后存在轮换收力倾向", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "主胜(芬兰 95.8% OO-EPC)", margin: "圣马力诺 +3.75（防芬兰赢球输盘如3:0或4:0赢半）", total_goals: "小4/4.25（防4.0走水，3-4球区间）" }
+      probabilities: { home: 0.958, draw: 0.040, away: 0.002, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 国家队超深盘(-3.75, half_refund)；全网自3.0/3.25/3.5升至3.5/4后，平博/皇冠/188Bet/易胜博上盘定格0.94~0.98中高水(下盘0.86~0.91)，仅Bet365独压0.83诱上；欧亚方向吻合但净胜5球全穿门槛受高水阻尼", evidence: "Q3/Q5: t0 42开3.0@0.75(11-14 13:13)/47开3.5@0.93(18:01)/3与8开3/3.5@0.85；18:11~18:31全网6家集体升3.5/4；47于19:25(0.84)与20:42(0.82)两次回踩3.5后于20:47拉回3.5/4@1.02，谷点21:13(0.93)后收0.96/0.89(delta_w_late=+0.03)；3收0.98/0.91(+0.03)；42收0.94/0.86(+0.05)；8逆势压0.83/0.98(-0.05)；48马会not_offered" }
+      - { step: 2, name: "欧指", answer: "[W2] 实到18/21(PARTIAL，核心4家全齐，缺474/649/1129)；平博(1.04)与必发(1.04, 返还99.67%)双核锁死95.8%~96.1%主胜，商业庄微降收口，无体彩1129剪刀差数据", evidence: "Q2+devig_oo_epc_batch: 177初1.04/16/46(95.74%/4.19%/0.07%)->1.04/17.5/51(95.81%/3.99%/0.20%, 仅2变盘)；2初1.04/13/36->1.04/32/95(96.12%/2.98%/0.90%, +5.94%)；281(1.04->1.02)、115(1.04->1.03)、82(1.03->1.02)微降；80客胜40->20(返还89.97%)属高抽水端风控；432主胜1.00触发ODD_OUT_OF_RANGE不入devig" }
+      - { step: 3, name: "大小球", answer: "[W2] 7家全齐；4家主力(47/3/12/42)上试4/4.5高水后于20:33~20:53集体退回4.0整球盘，澳彩/马会4.25压死小球，构成对5+净胜全穿的明显进球天花板", evidence: "Q4/Q6: 47/3/12初4.0(42开3.5, 8开3.5/4)；18:14~18:31随亚盘升4/4.5；20:30~20:47冲至3@1.05/12@1.09/42@1.00/47@0.99高水后集体退回4.0，最新47(0.85/0.99, delta_over_late=+0.02)、3(0.88/1.00, +0.06)、12(0.83/1.00, +0.06)、42(0.83/0.98, +0.02)；澳彩留4/4.5@1.02/0.78，马会4/4.5@0.91/0.79，仅8留4/4.5@0.90/0.90" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧国联极度强弱分明对决，客观背景完全支持主胜，但按Tversky小数定律与Feng下半场领先衰减效应，需警惕大众盲追5+大屠杀与-3.75穿盘", evidence: "Q1: 2981565 欧国联 芬兰 vs 圣马力诺(2026-11-16 01:00)；欧指主胜1.01~1.04反映实力鸿沟，领先3~4球后强队控制节奏概率高于无止境追球" }
+      - { step: 6, name: "伤停", answer: "[W4] 阵容0行+主队伤停0行+客队伤停2行，贴标签【定价已消化】；防借客队后卫伤停诱导Bet365 0.83低水追-3.75上盘", evidence: "Q1同屏: [阵容未发布: 0行, 待开球前30-45m临盘复核]；芬兰伤停0行；圣马力诺伤停2行(20号里卡迪/左后卫/外侧半月板撕裂, 5号M·塞沃利/中卫/小腿问题)，按Macri(2025) PIP=0.142早已计入3.0->3.5/4升档先验" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】主胜方向自洽；【亚-大】存在核心张力(亚盘升-3.75需5+球全赢 vs 大小球4家主力退守4.0)，引Feng(2017) (T,D)约束与Levitt(2004)净赔付方程，后台亚盘向受让+3.75倾斜", evidence: "若圣马力诺难进球(客胜0.20%)则D=T；大小球退4.0且4.25小球0.78~0.79限制T>=5分布质量，3:0/4:0对应-3.75全输/赢半，庄家借Bet365 0.83与升盘吸引上盘筹码" }
+      - { step: 8, name: "变动", answer: "18:11~18:31亚盘与大小球共振上跳，20:30后大小球率先退4.0而亚盘47/3/42/12滞留-3.75中高水、仅8独压0.83，跨市场出现净胜球上限分化", evidence: "Q5/Q6时间戳序列：18:11~18:31全网升3.5/4及4/4.5 -> 20:33~20:53大小球先行退4.0 -> 21:09仅Bet365独自将-3.75压至0.83，同期平博/皇冠/188Bet/易胜博均在21:13~21:23上调或维持0.94~0.98" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端支撑：主胜(95.81%压倒性第一，平博/必发一致锁死) > 平(3.99%极低尾端但筹码真空) > 客胜(0.20%几无破门可能)；首选胜、次选平(防极端摆大巴)，后台让球守圣马力诺+3.75", evidence: "devig_oo_epc_batch: 177(95.8%/4.0%/0.2%)、2(96.1%/3.0%/0.9%)；胜平负双选胜/平既保95.8%概率主权又覆盖受让方拿分尾端，符合前后台自洽与首选!=次选" }
+      - { step: 10, name: "风险", answer: "落槌六问全过：看清1.04主胜与-3.75/4.0上限张力；最可能错在客队防线早早崩盘打出5:0/6:0；客胜(0.20%)与-3.75全穿(需5+球)最弱；矛盾为PARTIAL 18/21(缺1129)、阵容0行、Bet365 0.83背离与亚大剪刀差；已按PARTIAL限信心「中」且禁串关；>=15%下修压力测试下2:0/3:0经济胜正好落入圣马力诺+3.75全赢", evidence: "F1/F2开关已绑定开球前15分钟平博/皇冠AH<=0.84或OU>=4.25<=0.88破锁阈值，并待开球前30-45m临盘复核首发" }
+    mechanism:
+      graph_genes: "[战法04盘赔微观指纹, 战法06精算机理(T,D)约束, 欧亚双盘理论折算标尺(concepts/03)] | 演绎链：极低主胜1.04(95.8%)+客队2后卫伤停定价已消化 -> 18:11全网升-3.75后20:33大小球4家主力退守4.0 -> Bet365独压0.83诱上 vs 平博/皇冠/188Bet稳在0.94-0.98中高水(下盘0.86-0.91低水) -> 锁定主胜但防赢球输盘(受让+3.75)"
+      contract_card:
+        selection_and_exclusion: "胜平负首选「胜」(95.8%绝对主权)、次选「平」(4.0%尾端对冲，排除仅0.20%且无进攻依据的「负」)；后台让球选「圣马力诺 +3.75」(排除追高-3.75全穿，因4家主力大小球退4.0且仅Bet365压0.83)。"
+        key_decision: "以平博/皇冠/188Bet在-3.75挂0.94~0.98中高水(下盘0.86~0.91低水)及大小球从4/4.5退守4.0为核心锚，区分“赢球”与“赢盘5+球”，前台看胜、后台防圣马力诺+3.75。"
+        bookmaker_hypothesis: "假设散户受1.04主胜、早盘3.0->3.75连升及圣马力诺2名后卫伤停刺激而重注-3.75上盘与4.25大球，做市商通过大小球退4.0锁定3:0/4:0预期区间，并在-3.75保持0.94~0.98(除Bet365 0.83引流外)使-3.75上盘在3:0时全输、4:0时仅赢半从而控制净赔付。"
+        competing_explanation: "若圣马力诺2名后卫缺阵引发防线系统性塌方且芬兰全主力出场不收力，3.0->3.75的实升本身代表真强突破，可能直接5:0/6:0全穿，需由F1/F2在开球前15分钟监控。"
+        net_payout_logic: "NetPayout = V(O_i w_i - 1)：-3.75上盘筹码集中度假设高于下盘，在3:0(T=3, D=+3)时庄家全吃-3.75上盘与大球4.0筹码；在4:0时仅赔付-3.75半水且大小球4.0走水，实现极深盘下的最优赔付控制。"
+        evo_block: "【无违背·全量通过】20项block约束全核验(skipped=[])；欧指18/21 PARTIAL(缺474/649/1129，无1129体彩剪刀差)；亚盘48马会not_offered合法空槽；432马会欧指1.00触发devig ODD_OUT_OF_RANGE如实记录不编造。"
+        derivation_chain: "Q1(客2后卫伤停/阵容0行) + Q2(18/21 PARTIAL, 177=1.04/17.5/51, 2=1.04/32/95) + devig(95.81%/3.99%/0.20%) + Q3/Q5(全网升-3.75, 47/3/42/12收0.94-0.98, 仅8独0.83) + Q4/Q6(4家主力冲4/4.5满水失败退4.0) -> 胜/平 | 受让圣马力诺+3.75 | 小4/4.25"
+    falsifiers:
+      - { id: "F1", statement: "若临盘平博(47)与皇冠(3)亚盘从-3.75@0.96/0.98同步大幅压水至<=0.84低水或升入-4.0", metric: "AH_mainline_and_water (CID 47, 3)", trigger: "line <= -4.0 OR (line == -3.75 AND home_water <= 0.84)", deadline: "开球前15分钟", source: "亚盘变盘 (CID 47/3)" }
+      - { id: "F2", statement: "若临盘30-45m芬兰全主力首发且平博(47)/皇冠(3)大小球重回4/4.5且大球<=0.88低水", metric: "OU_line_and_water (CID 47, 3) + Lineup", trigger: "OU_line >= 4.25 AND over_water <= 0.88 AND home_full_strength", deadline: "开球前15分钟", source: "大小球变盘 (CID 47/3) & 球队基本情况" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为圣马力诺两名主力后卫缺阵导致防线开场即崩盘，芬兰全主力出战且下半场未鸣金收兵直接轰出 5:0 或 6:0 大屠杀，导致我们基于大小球退回 4.0 球而看守的受让方 +3.75 穿盘失败（或仅单看 1.04 主胜却忽略了 Bet365 0.83 低水与早盘 3.0->3.75 连续升三档的真实压迫动能）。"

@@ -34,16 +34,16 @@ not:
     instead: ../11-conditional-predictive-ability-and-e-processes.md
 generated:
   by: hermes/okf-decomposer-v8
-  at: "2026-11-15T16:20:00Z"
+  at: "2026-11-15T14:38:46Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-15T16:20:00Z"
-  method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: lossless-table-and-footnote-check
 ---
 
 # Giacomini & White (2006) 与 Choe & Ramdas (2023) 序贯预测比较实证表全集
 
-> **父概念入口**：[11-conditional-predictive-ability-and-e-processes](../11-conditional-predictive-ability-and-e-processes.md)。本子卡 100% 无损收录 Giacomini & White (2006, Tables I–V) 以及 Choe & Ramdas (2023, Tables 1–6 & Figures 1–14) 的全部模拟与实盘检验数据。
+> **父概念入口**：[11-conditional-predictive-ability-and-e-processes](../11-conditional-predictive-ability-and-e-processes.md)。本子卡 100% 无损收录 Giacomini & White (2006, Tables I–V)[^giacomini_2006_cpa] 以及 Choe & Ramdas (2023, Tables 1–6 & Figures 1–14)[^choe_2023_eprocess] 的全部模拟与实盘检验数据。
 
 ## 3.1 Giacomini & White (2006) 条件预测能力检验实证与 Monte Carlo 表（Tables I–V）
 
@@ -97,3 +97,10 @@ verified:
 | **Figure 1：固定样本置信区间（Fixed-Time CI）在连续监控下的假阳性失控轨迹** (*Failure of Fixed-Time CIs under Optional Stopping, p. 3*) | X：序贯场次 $t \in [1, 1000]$（对数坐标）；Y：累计平均得分差 $\hat{\bar{\Delta}}_t$（真实 $\Delta_t \equiv 0$）与 95% 置信带 | 蓝色传统 $z$-置信带过窄，均值随机游走轨迹在 $t \in [30, 400]$ 之间多次穿出传统置信带上下界（触发假阳性报警）；而红色 **EB-CM 置信序列（CS）如保护伞般全程包络随机游走零线** | 严禁把单周或单月（如 $n=15$ 场）的普通标准误区间当成战法转正依据；未过序贯边界一律留驻待验证表 |
 | **Figure 2–5：动态极差 $c_t = 2\lvert p_t - q_t \rvert$ 与经验方差对置信序列宽度的三级收紧效应** (*Tightening via Predictable Range $c_t$ and Empirical Variance, pp. 18–23*) | X：比赛场次 $t$；Y：置信序列宽度 $2 r_t(\alpha)$ 与首次击穿零线时刻 | 灰色曲线（Hoeffding 固定界）宽大迟钝；橙色曲线（引入 $c_t = 2\lvert p_t-q_t \rvert$）宽度骤降 $70\%$；红色曲线（**Empirical-Bernstein CM**）进一步随残差稳定而快速收窄，最早与零线脱离接触 | 当分析员在普通场次保持 $\mathbf{p}^{\text{final}} = \boldsymbol{\pi}^{\text{mkt}}$（$c_t = 0$）、仅在算子高置信触发时偏离市场，EB-CS 能以最少场次完成检验 |
 | **Figure 6–10：FiveThirtyEight 体育赛事逐场序贯 Brier / Winkler 置信序列与 e-进程轨迹** (*Sequential Comparison on Sports Forecasts, pp. 28–32*) | X：2010–2019 赛季按时间排序的比赛流 $t$；Y：上方面板为 $\hat{\bar{\Delta}}_t \pm r_t^{\text{EB}}$，下方面板为随时有效 $p$ 值 $p_t = 1/E_t$ | 在赛季初段（$t < 500$），庄家与模型的置信带包含 $0$（胜负难分）；随着场次推进，置信带稳步收窄并整体下移至 $0$ 以下，同时下方 $p_t$ 曲线单调阶梯式跌破 $\alpha = 0.05$ 红线 | 直观证明体育博彩市场边际优势（Edge）的验证必须依靠跨时间顺序的严格序贯积累，绝不能靠单场爆冷定论 |
+
+---
+
+## 学术原典脚注与物理页码锚点
+
+[^giacomini_2006_cpa]: Giacomini, R., & White, H. (2006), *Tests of Conditional Predictive Ability* (`https://doi.org/10.1111/j.1468-0262.2006.00718.x`, Tables I–V).
+[^choe_2023_eprocess]: Choe, Y. J., & Ramdas, A. (2023), *Comparing sequential forecasters* (`https://arxiv.org/abs/2110.00115`, Tables 1–6, Figures 1–14).

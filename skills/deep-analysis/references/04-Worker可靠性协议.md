@@ -14,10 +14,10 @@
    - **硬规则**：预算上限 `<= 22` 次（常规 `16~20` 次）；**无条件严禁调用 `send_message`**；只通读 `skills/deep-analysis/SKILL.md`（已 100% 内联 `01/02/03` 核心标尺与去重版 YAML Schema，常规严禁再读 `references/01..04`）；定稿后直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`，免重复抄写 `key_points/doubts/contradictions/risks`，`coverage_manifest` 单行流格式，目标体积 `~14 KB`），对话仅回传 `< 2 KB` 指针回执。
    - **5 个常用 MCP 扁平调用签名**：
      1. `evo-semantic.browse_semantics({"workspace": ".../.evoontology", "query": "...", "version": "{ontology_version}", "limit": 8})`
-     2. `evo-semantic.resolve_ontology_task({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]})`（`ontology_v9` 已压缩至 `< 10 KB` 100% 内存直出，零 `output.txt` 溢出）
+     2. `evo-semantic.resolve_ontology_task({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=4个概念"]})`（`ontology_v9` 拆 `4+3+3` 三批并发：`["比赛","机构","阵容","伤停"]` / `["欧指","亚盘","大小球"]` / `["变盘","Time Window Dynamics","Commercial Divergence"]`，单批 `< 8 KB` 100% 内存直出，零 `output.txt` 溢出）
      3. `evo-semantic.execute_ontology_query({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_...", "query": "SELECT ..."})`
      4. `sports-math.devig_oo_epc_batch({"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]})`（仅传 8 家核心非体彩，最多 16 条）
-     5. `graphify.query_graph({"question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200})`（单场合并为 1 次调用）
+     5. `graphify.query_graph({"project_path": "{当前项目绝对路径}", "question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200})`（单场合并为 1 次调用）
 2. **去重幂等推进**：派单/恢复前先核查 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md`）与宿主回执：① 已有完整有效封存 $\to$ no-op；② 已有完整 `ready_to_seal` 待终结卡片文件 $\to$ 直接补调用官方完结并翻转 `state: "completed"`；③ 仅缺片段 $\to$ 只补原对象，禁新派整场；④ 用户主动重推开新批默认刷新。
 3. **端点缺项与退回**：核对阶段 1 采集回执并附空项凭证后才准标 `valid_empty`；无凭证或疑漏采仅将该场退回 `match-scraper` 补抓（禁重跑整批）；若 `.db` 哈希变化须新建 M1 Task，不在旧 Task 换源。
 

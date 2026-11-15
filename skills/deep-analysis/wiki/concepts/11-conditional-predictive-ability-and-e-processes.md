@@ -12,11 +12,14 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-08T00:00:00Z"
+  at: "2026-11-15T09:31:33Z"
 verified:
-  by: human:i0ivi0i
-  at: "2026-11-08T00:00:00Z"
-  method: actuarial-audit
+  - by: human:i0ivi0i
+    at: "2026-11-08T00:00:00Z"
+    method: actuarial-audit
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: okf-v0.2-integrity-audit
 sources:
   - id: giacomini_2006_cpa
     resource: https://doi.org/10.1111/j.1468-0262.2006.00718.x

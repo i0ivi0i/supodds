@@ -2,6 +2,11 @@
 
 ## 2026-11-15
 
+- **Update (OKF v0.2 Provenance, Attested Computation & Footnote Integrity Calibration)**:
+  - Aligned [computations/q1-to-q6-sanctioned-queries.md](computations/q1-to-q6-sanctioned-queries.md) to OKF v0.2 §5/§7/§10.2 (`parameters`, `computation`, structured `executor`/`attester` receipts, `sources[].resource`, honest `generated`/`verified` UTC `2026-11-15T14:38:46Z`).
+  - Calibrated the 6 new empirical evidence cards ([01-goto](concepts/evidence/01-goto-empirical-tables.md), [02-winkelmann](concepts/evidence/02-winkelmann-empirical-tables.md), [08-feng-egidi](concepts/evidence/08-feng-egidi-empirical-tables.md), [09-macri](concepts/evidence/09-macri-empirical-tables.md), [10-dimitriadis](concepts/evidence/10-dimitriadis-empirical-tables.md), [11-giacomini-choe](concepts/evidence/11-giacomini-choe-empirical-tables.md)) to honest `process:okf-audit` (`machine-confirmed`) provenance at real UTC and bound inline `[^source_id]` footnotes + bottom reference anchors.
+  - Separated `generated.at` (`2026-11-15T09:31:33Z`, `d034f63` decomposition UTC) from pre-refactor `human:i0ivi0i` stamps across the 18 refactored `concepts/` & `playbooks/` cards and appended `process:okf-audit` audit attestations (`2026-11-15T14:38:46Z`).
+
 - **Official `ruc-datalab/EvoOntology` `run_4` Evolution (`ontology_v8 -> ontology_v9`) & 30-Trajectory Immediate Trigger Unlock**:
   - **解除 7 天人为死锁（`post-review/SKILL.md`、`references/03-巡检与Evo环境.md`）**：将自动进化门禁校准为 **`evolution_due: true` 且 `new_trajectories >= 30` 即刻触发**（仅拦截 `< 30` 场的纯时间触发欠采样空转，消除满 30 场仍被迫苦等 7 天的人为死锁）；
   - **`run_4` 官方状态机闭环晋升 `ontology_v9`（77 条真实新轨迹 -> `v8-c1` -> 4:0 零回归通过 -> `accept_evolution`）**：基于自 `run_3` 以来累积的 77 条真实任务轨迹（70/30 滚动切分，23 条独立 Validation Reserve），完整执行 `start_evolution_run` ➔ `confirm_trajectory_sources` ➔ `begin_evolution_round("v8-c1")` ➔ `save_version("v8-c1")` ➔ `validate_semantics`（0 errors）➔ `record_evolution_evaluation`（4:0 胜出、0 critical errors）➔ `accept_evolution("ontology_v9")` ➔ `annotate_ontology_version` ➔ `visualize_ontology`；将 `map_ah_movement` / `map_ou_movement` 关键帧边界收紧至 `<= 45 rows`，为全部 20 条 `relations.json` 补齐显式 SQLite `evidence` 锚点，并将 `.evoontology/active.json` 自动切换至 `ontology_v9`、推进 `state.json` Checkpoint（`new_trajectories: 0, evolution_due: false`）。

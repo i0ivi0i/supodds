@@ -9,7 +9,10 @@ RETURN_TO: 执行步骤 8.5
 1. **OKF v0.2 流转与元数据刷新**：
    - **`deprecated` / 21 天日落**：步骤 4.6 淘汰或 `now >= stale_after`（ISO-8601 UTC）条目，移出 `wiki/index.md` 活跃表并记 `wiki/log.md`；
    - **`stable` 快慢双轨与 Frontmatter 刷新**：`Gap-1/2` 满 5 场且 $\ge 70\%$ 并入 `wiki/playbooks/01..11.md`；`Gap-3` 修复卡片与 `not:` 并经零剧透盲测（`process:blind-test`）零回归验收；触发或修改的卡片必须刷新 `generated.at`、`usage_window.to`、累加 `sources[].usage_count`、追加 `verified`（`process:blind-test` + `human:i0ivi0i`）并记录 `wiki/log.md`（禁写具体队名或场次编号，守 H2）。
-2. **图谱增量同步（Graphify）**：核心规约、Skill 或 `wiki/` 修改后按宿主 `graphify/SKILL.md` 与 `references/update.md` 增量同步 AST + 文档语义；认证/提取失败保留旧图报原因，不原样循环重试，不删现有 HTML 与报告。
+2. **图谱增量同步（Graphify，唯一更新入口）**：核心规约、Skill、`wiki/` 或论文修改收尾时，由当前 Agent 按官方 `graphify/SKILL.md` 的 `--update` 流程及 `references/update.md` 执行文档语义增量提取（Codex 使用 `$graphify`）；不等 Git 提交，也不逐文件重复触发。范围遵循 `.graphifyignore`，排除比赛快照与运行态文件。
+   - **触发边界**：`graphify update` 与 Git hooks 只更新代码结构；官方 Watch 对文档只写 `needs_update` 标记，不能替代语义提取。不新增常驻脚本或定时任务。
+   - **提取与验收**：复用官方缓存，只提取变更或未完成的文件；按官方 Skill 使用可用模型，缺少独立 API Key 时由当前 Agent 提取。只给完整成功的来源写语义标记，核对本批来源覆盖、文件指纹及检索的 `source_file/source_location`；不得用图谱修改时间或节点数宣称全部最新。
+   - **查询与失败**：MCP 查询显式传当前项目绝对路径 `project_path` 与 `demote_docs=false`。认证、截断或提取失败时保留旧图、列明未完成来源与原因，不原样循环重试，不删现有 HTML 与报告。
 3. **诚实证据链（Honesty Rules）**：引述论文原句或战法必须附真实 `source_location` 与 `[^source_id]`（如 `source_location: "skills/deep-analysis/wiki/concepts/03-asian-handicap-and-euro-mapping.md#L102"`、`skills/deep-analysis/wiki/concepts/06-bookmaker-industrial-organization-and-bettor-biases.md#L85`、`skills/deep-analysis/wiki/concepts/10-corp-isotonic-reliability-and-mcb-dsc-unc.md#L60`），杜绝幻觉引用。
 
 ## 心跳与主动巡检补漏（Heartbeat & Patrol，唯一 SSOT）

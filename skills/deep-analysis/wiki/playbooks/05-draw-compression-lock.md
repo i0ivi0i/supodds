@@ -12,13 +12,16 @@ tags:
 status: stable
 generated:
   by: hermes/deep-analysis
-  at: "2026-11-10T06:00:00Z"
+  at: "2026-11-15T09:31:33Z"
 verified:
   - by: human:i0ivi0i
     at: "2026-11-10T06:00:00Z"
     method: actuarial-audit
   - by: process:blind-test
     at: "2026-11-10T06:00:00Z"
+  - by: process:okf-audit
+    at: "2026-11-15T14:38:46Z"
+    method: okf-v0.2-integrity-audit
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2103.11231

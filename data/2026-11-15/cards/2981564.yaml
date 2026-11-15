@@ -1,0 +1,140 @@
+worker_receipt: { state: "completed", matchId: "2981564", evo_task_id: "task_ecf661d330134a1ab1fa17e09a14e7c9", ontology_version: "ontology_v9", db_path: "data/2026-11-15/2981564.db", db_sha256: "D4373A458B3F879B5C989B3284C2693732220A2880016A03B89E25CC6EDEBBD0" }
+announce:
+  comprehensive_assessment:
+    match_header: "周日007 | 2981564 | 塞浦路斯 vs 黑山 | 开球 2026-11-15 22:00 | 分析 2026-11-15 21:28"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "胜"
+      ah: "客 -0.25（黑山；体彩主+1 让平/让胜防1球小胜）"
+      ou: "首选大2.5; 次选小2.5"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 32.3% / 平 27.3% / 负 40.4%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "7/7亚盘终盘坚守客让-0/0.5（47平博与8 Bet365在21:16-21:19短触0平手后于21:20立即回弹-0.25，delta_w_late=-0.02），47实盘客水1.09低于Constantinou公允理论水w_fair(-0.25)=1.14（-4.75%零高估背离）。"
+      - "平博177最新OO-EPC客胜40.39%（必发42.42%、马会41.52%、皇冠40.86%）稳居8核心机构第一主权，未触发平半退0弃守门槛。"
+      - "体彩1129从2.20单边砸客胜至1.81（去水51.3% vs 平博40.4%，剪刀差+10.9%），属封闭池散户跟风被动削水；马会432保持2.68/3.30/2.19（客41.5%）未跟进暴砸，须物理隔离。"
+      - "欧指全线同步降主升平：平博177主胜3.11->2.99(+2.28%)、平局3.16->3.50(-2.12%)，必发2平赔拉至3.70(26.67%)，且大小球由2.25升至2.75后回落2.5低水(0.83~0.88)，指向分胜负格局（次选防胜不盲推平）。"
+    doubts:
+      - "188Bet(42)初盘曾开客0.80低水，临盘拉升至1.03高水（+0.23），且8家核心欧指一致抬升主胜概率+0.3%~+4.2%，主队塞浦路斯主场爆冷抢分动能不可忽视。"
+      - "战法01假摔震仓命中not:#1（47/42/8/3临盘上盘客水1.03~1.09高于初盘且>=1.02），不能按假摔回踩低水套利逻辑单挑客穿。"
+    contradictions:
+      - "体彩1129强压客胜至1.81 vs 外围商业/尖锐欧指普遍上调主胜概率（威廉115主胜+4.16%、澳彩80主胜+2.32%、平博177主胜+2.28%）：定性为体彩封闭池被动防客热，外围资金真实对冲主队爆冷。"
+      - "亚盘客让-0.25挂1.03~1.09满水表面偏高 vs 欧指平博2.41对应w_fair=1.14：经Constantinou折算后实盘1.09反而低于理论值0.05，属高水阻上而非真弃守。"
+    confidence: "中"
+    risks:
+      - "客让-0.25高水与欧指主降平升下，若塞浦路斯借助主场首发锋线皮塔斯+爱德华兹率先破门，主胜(32.3%)或逼平(27.3%)将直接冲击客让。"
+      - "若临盘最后15分钟47/3/8再度实质退守0平手且拒不恢复，则平半公允假设即刻证伪。"
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "2981564"
+      league: "欧国联"
+      homeTeam: "塞浦路斯"
+      awayTeam: "黑山"
+      kickoffTime: "2026-11-15 22:00"
+      analysisTime: "2026-11-15 21:28"
+    regime:
+      league_tier: "国家队赛事"
+      ah_tier_and_refund: "客让浅盘(-0.25) ; half_refund"
+      ou_tier: "标准(2.5)"
+    market_vector:
+      ah_line_water: "t0(11-13 23:09 -0/0.5@0.80/1.01) -> t_ext1(11-15 01:33 -0/0.5@0.97/0.90) -> t_ext2(21:13 -0/0.5@0.80/1.11 -> 21:19 0@1.11/0.80) -> t_latest(21:20 -0/0.5@0.82/1.09) (CID=47平博)"
+      euro_1x2: "t0(11-13 23:09 3.11/3.16/2.35) -> t_6h(11-15 15:49 3.14/3.39/2.37) -> t_latest(11-15 21:20 2.99/3.50/2.41) (CID=177平博)"
+      ou_line_water: "t0(11-13 23:09 2.25@0.87/0.92) -> t_ext(17:36-19:54 2.75@1.05/0.83->0.90/0.97) -> t_latest(21:20 2.5@0.88/0.98) (CID=47平博)"
+      tier_divergence: "尖锐(177:32.3%/27.3%/40.4%, 47:-0.25@1.09) vs 商业(545/281/80:客40.5%~42.0%) vs 交易所(2:30.9%/26.7%/42.4%) vs 体彩(1129:3.30/3.52/1.81, 去水客51.3%剪刀差+10.9%)"
+      tension_scalars: { delta_p_pin: "主+2.28%/平-2.12%/客-0.17%", revert_ratio: "盘口0->-0.25回吐100%(水位1.11->1.09回吐9.5%) | delta_w_late: -0.02 | delta_over_late: +0.04", ah_euro_gap: "-4.75%(实盘客水1.09<公允w_fair=1.14)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "playbooks/09-crushing-vig-suppression.md", status: "stable", not_check: "passed", trigger: "路由7:体彩1129独降客胜1.81形成+10.9%剪刀差而马会432/平博177保持40.4%~41.5%去水均衡", effect: "隔离1129封闭池噪音，按体制IV保留外围平博第一概率主权" }
+      - { page: "playbooks/10-multi-book-consensus-collapse.md", status: "stable", not_check: "passed", trigger: "路由7/态A:7/7亚盘终盘守-0/0.5(47/8触0后21:20回弹-0.25),w_actual=1.00~1.09<=w_fair(1.14),平博客40.4%>=40%", effect: "排除真弃守猎巫误判，锁定客胜首选并配主胜防爆冷" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_ecf661d330134a1ab1fa17e09a14e7c9"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_anti_injury_falsification"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-15/2981564.db"
+      db_sha256: "D4373A458B3F879B5C989B3284C2693732220A2880016A03B89E25CC6EDEBBD0"
+      odds_cutoff: "2026-11-15 21:23"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q1_2981564", count_event_id: "q1_2981564", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家静态)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2981564", count_event_id: "q2_2981564", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 552, observed_rows: 21, state: "present", event_id: "q2_2981564", count_event_id: "q2_2981564", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7家外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2981564", count_event_id: "q3_2981564", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7家关键帧)", table: "亚盘变盘", expected_rows: 356, observed_rows: 32, state: "present", event_id: "q5_2981564", count_event_id: "q3_2981564", result: "ok; truncated=false" }
+        - { dimension: "大小球(7家外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2981564", count_event_id: "q4_2981564", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7家关键帧)", table: "大小球变盘", expected_rows: 324, observed_rows: 66, state: "present", event_id: "q6_2981564", count_event_id: "q4_2981564", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(completed)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2981564+2026-11-15 21:28", odds_companies_time: "21 Euro / 7 AH / 7 OU (截止2026-11-15 21:23)", injury_source: "球队基本情况(Query #1: 49行, 22人首发已发布)" }
+    decision:
+      context:
+        injury_verification: "已核实(Q1: 主卡库利斯肌肉问题, 客佩罗维奇韧带拉伸; 22人首发已全量发布)"
+        motivation: "欧国联正式赛事，黑山整体硬实力占优客让平半，塞浦路斯主场完整阵容具备反击抢分能力"
+        not_collected: "按设计不采集"
+      primary: "负"
+      secondary: "胜"
+      three_dimensions:
+        winner: "负(40.4%) > 胜(32.3%) > 平(27.3%)"
+        margin: "客让-0.25(黑山净胜1球为主；体彩主+1 让平/让胜覆盖1球小胜与主不败)"
+        total_goals: "大2.5(2.75回落2.5@0.83~0.88低水，防小2.5)"
+      probabilities: { home: 0.3226, draw: 0.2735, away: 0.4039, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 实盘客让浅盘-0.25(half_refund)。7/7机构终盘守-0/0.5(47/8在21:16-19短触0平手后于21:20立即弹回-0.25，delta_w_late=-0.02)，47客水1.09低于平博欧指折合w_fair(-0.25)=1.14，属零背离公允阻上。", evidence: "Q3/Q5: 47平博 t0(11-13 23:09 -0/0.5@0.80/1.01)->t_ext1(01:33 0.97/0.90)->t_ext2(21:13 0.80/1.11)->21:19 0@1.11/0.80->21:20 -0/0.5@0.82/1.09; 3皇冠0.85/1.04; 8 Bet365 0.78/1.03; 1澳彩0.84/1.00; 48马会0.77/1.00。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全量到齐。8核心去水一致指向客胜居首(40.2%~42.4%)、主胜居次(30.9%~33.6%)且全线升主降平；体彩1129独砸客胜1.81(去水51.3%)构成+10.9%单边剪刀差，与马会432/平博177隔离。", evidence: "Q2+OO-EPC: 177平博3.11/3.16/2.35->2.99/3.50/2.41(32.3%/27.3%/40.4%, 主+2.28%平-2.12%客-0.17%); 2必发3.20/3.70/2.34(30.9%/26.7%/42.4%); 115威廉3.10->2.80主(+4.16%); 1129体彩2.72/3.15/2.20->3.30/3.52/1.81。" }
+      - { step: 3, name: "大小球", answer: "[W2] 2.25/2.5早盘上冲2.75后临盘回落2.5低水，未触发极小球(<2.0)或高水卡口闷平特征，配合欧指拉高平赔至3.40~3.70倾向分胜负格局。", evidence: "Q4/Q6: 47平博2/2.5@0.87/0.92->17:36 2.5/3@1.05/0.83->21:20 2.5@0.88/0.98(delta_over_late=+0.04); 3皇冠2.5@0.85/1.03; 8 Bet365 2.5@0.83/0.98; 48马会2.5@0.78/0.92。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧国联国家队正式对战，黑山个人纸面略高一档但塞浦路斯主场韧性不弱，Mandadapu结论示技统对平局零召回，必须服从盘赔定价而非名气直觉。", evidence: "Q1: 塞浦路斯 vs 黑山（欧国联），排除热手与小数定律偏误。" }
+      - { step: 6, name: "伤停", answer: "[W4] 22人官方首发+24人替补已全量发布，主客仅各1名非核心伤停，贴标【定价已消化】，无>=8人空心造势触发。", evidence: "Q1(49行): 主队塞浦路斯伤停卡库利斯(中锋,肌肉问题), 首发含皮塔斯/卡斯塔诺斯/爱德华兹; 客队黑山伤停佩罗维奇(左中场,韧带拉伸), 首发含约维蒂奇/克尔斯托维奇/阿季奇。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】表面客水1.09略高但经Constantinou折算低于w_fair=1.14，实际自洽；【欧-大】拉高平赔3.50/3.70+大2.5低水自洽；【体彩-平博】+10.9%剪刀差按Levitt/Goto隔离体彩封闭池噪音。注意战法01因47/42/8终盘水位1.03~1.09>=1.02且大于初盘触发not:#1熔断，不盲追客穿。", evidence: "w_fair(-0.25)=(0.3226+0.5*0.2735)/0.4039=1.1375 > 47实盘1.09; 2必发平3.70与177平3.50同向排斥闷平。" }
+      - { step: 8, name: "变动", answer: "跨三市场呈‘早盘压客->临盘对冲主胜+抬平降总抽水->21:20急回-0.25’节奏：177/115/80/281全线降主胜、拉高平赔，47/8在21:19短触0平手试盘后1分钟内即回归-0.25，证明客让底线未被击穿但主胜防线明显加固。", evidence: "Q2/Q3/Q5/Q6时间线: 21:13 47(-0/0.5@1.11) -> 21:16-19 47/8(0@0.77~0.80) -> 21:20 47/8(-0/0.5@1.09/1.03) -> 21:20 177(2.99/3.50/2.41)。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：客胜(40.4%)有7/7-0.25低于w_fair、必发42.4%与马会41.5%支撑，但体彩1.81过热且188Bet升水；主胜(32.3%)获8/8主流欧指全线上调+2.3%与2.5大球低水共振且高出平局+4.9%；平局(27.3%)遭平博必发同降-2.12%且平赔达3.50~3.70筹码非压缩态。故定首选负(40.4%)、次选胜(32.3%)，让球列配主+1 让平/让胜（亚盘客-0.25）。", evidence: "平博OO-EPC 32.3%/27.3%/40.4%全网第一为负、第二为胜；前后台自洽：客1球小胜对应让平，主胜/平对应让胜。" }
+      - { step: 10, name: "风险", answer: "落槌六问：(1)看到7/7守-0.25且低于w_fair、体彩1129独砸1.81而外围全线升主降平；(2)可能错在2.5低水下踢成1:1平局或主队单边打穿；(3)平局端(27.3%)在平博必发被抛售最弱；(4)核心矛盾为体彩1.81热砸与外围主降(3.11->2.99)的对立，已用Goto去水剪刀差与Constantinou折算化解；(5)敢停且置信度克制为中；(6)若重验将-0.25水推至>=1.16或退0平手则即刻切受让不败。", evidence: "见下方F1/F2定量认错开关。" }
+    mechanism:
+      graph_genes: "[战法09:88%vs97.5%断层与体彩隔离, 战法10:平半-0.25动态公允w_fair边界, 概念03:去泡沫与借伤洗盘恢复门槛] | 演绎链：体彩1129独砸客胜1.81(+10.9%剪刀差)属封闭池引流；外围7/7亚盘守-0/0.5(47/8触0后21:20回弹)且客水1.03~1.09<=w_fair(1.14)属零背离公允阻上，平博/必发拉高平赔3.50~3.70+大小2.5低水指示分胜负，依概率主权首选负、次选跟随欧指主降+2.3%防胜"
+      contract_card:
+        selection_and_exclusion: "首选负(40.4%)、次选胜(32.3%)；排除平局(27.3%)作首选/次选主防，因平博与必发双双将平局去水概率下压-2.12%（赔率拉至3.50/3.70）且大小球2.5大球低水(0.83~0.88)不支持0:0/1:1压缩闷平。"
+        key_decision: "物理隔离体彩1129的1.81极低客赔噪音，同时拒绝因战法01触发not:#1熔断而盲目反杀外围第一概率项黑山，严格按Constantinou w_fair(-0.25)=1.14核验实盘1.09无高估背离后锁定负+胜走两头。"
+        bookmaker_hypothesis: "做市商假设：国内散户与名气偏好资金涌向黑山（致体彩1129被迫削水至1.81），外围做市商在客让-0.25挂1.03~1.09公允高水阻上吸收下盘并随真实资金流温和下调主胜（3.11->2.99），同时拉高平赔至3.50~3.70诱使两头分流，最有利净赔付区间落在主队爆冷胜或客队1球小胜（使让平/受让吃半交织）。"
+        competing_explanation: "竞争假设：临盘47/8曾于21:19触碰0平手、188Bet客水全周期抬升+0.23及8家欧指一致升主，可能代表知情资金暗中看高塞浦路斯主场不败（1:1或主胜），故次选必须覆盖胜并在体彩让球端用主+1 让平/让胜守住下盘得分边界。"
+        net_payout_logic: "Levitt NetPayout = V*(O_i*w_i - 1)：国内池1129在O_away=1.81上堆积了高占比散户筹码w_away，一旦塞浦路斯主场不败（胜/平）则体彩全额收割；外围市场因47/3/8将-0.25上盘维持在1.03~1.09且低于w_fair=1.14，即使黑山1球小胜也能通过让球盘高门槛与高水阻力控制净赔付敞口。"
+        evo_block: "【无违背·全量通过】20项block约束全核销（含1129与8核心去水池物理隔离、7-CID外骨架及变盘时间升序）；无未开盘虚构数据。"
+        derivation_chain: "Q1首发22人发布无重大伤停冲击 -> Q2 21/21完整(177=32.3%/27.3%/40.4%, 1129=1.81剪刀差+10.9%隔离) -> Q3/Q5 7/7终盘-0/0.5@1.00~1.09 <= w_fair(1.14)且47/8触0后21:20复原 -> Q4/Q6 2.5@0.83~0.88低水 -> 战法09/10命中、战法01因w>=1.02触发not:#1排除 -> 落槌首选负/次选胜（主+1 让平/让胜）。"
+    falsifiers:
+      - { id: "F1", statement: "外围主流亚盘在临盘终局实质性退守0.0平手且不再弹回-0.25", metric: "47/3/8临盘主盘口及177客胜去水概率", trigger: "47/3/8中>=2家退至0.0且177客胜OO-EPC跌破39.5%(欧指>=2.50)", deadline: "开球前15分钟", source: "Query #2/#3/#5" }
+      - { id: "F2", statement: "五巨头平赔同步跳水压低至锁平阈值", metric: "177/281/545/115/82平局赔率与177平局去水概率", trigger: "177平局赔率跌破<=3.25(去水>=28.8%)且五巨头平赔均<=3.30", deadline: "开球前15分钟", source: "Query #2" }
+    premortem:
+      failed_because: "这场比赛最后复盘发现推演失手，是因为忽视了8家核心欧指一致抬升主胜(+0.3%~+4.2%)且188Bet客水从0.80大幅升至1.03背后的主场抢分底牌，双方在中场缠斗下最终踢成1:1平局，导致走两头的负+胜双双落空。"
