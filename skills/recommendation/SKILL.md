@@ -94,7 +94,7 @@ announce:
     wiki_hits: [{ page: "playbooks/demo.md", status: "stable", not_check: "passed", trigger: "平赔压低至2.95且客水+0.14", effect: "约束首选与次选的比较；泛化示例，实际须定位真实章节" }]
     data_ref: { constraints_failed: 0, seven_tables_zero_truncation: true, task_completion: { status: "completed" } }
     ten_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    falsifiers: [{ id: "F1", trigger: "平博47客让-0.5水跌破<=0.82", deadline: "开球前30m" }]
+    falsifiers: [{ id: "F1", trigger: "平博47客让-0.5水跌破<=0.82", deadline: "按本次反证约定填写实际核验截止时间（ISO-8601，带时区）" }]
 ```
 
 ### 4.2 正常交付输出（7 列表 + 2 串 1）

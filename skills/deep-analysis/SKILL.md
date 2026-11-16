@@ -23,9 +23,9 @@ metadata: { "emoji": "📊" }
 
 ## 工位 1：接单四问与时点边界
 
-1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/status/db_path/db_sha256/ontology_version/evo_task_id/method_notes/prior_contract_card`）逐字一致。
+1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致。
 2. **七表可见**：`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘` 在绑定 Task 内可读。
-3. **默认重推与防未来函数**：未指定历史盲测时默认新抓重推（未开赛看赛前、已开赛看可核实局势、完场标「已知答案复演」）；盲测还原时赔率/伤停/基本面须严格限定于目标时点。途中开球按原证据完成并标「开球后发布」（不计赛前成绩）。
+3. **默认重推与防未来函数**：未指定历史盲测时默认新抓重推（未开赛看赛前、已开赛看当前可核实局势、完场标「已知答案复演」）；盲测还原时，`work_order.evidence_cutoff_at`、绑定数据库快照与 `db_sha256` 必须共同证明赔率/伤停/基本面均来自目标时点或更早；缺少截止凭证时不得声称盲测通过。途中开球按原证据完成并标「开球后发布」（不计赛前成绩）。
 
 ---
 
@@ -102,6 +102,8 @@ FROM 欧指 e LEFT JOIN mv m ON e.机构编号 = m.机构编号 ORDER BY e.机�
 
 **时间口径**：`最新已知t_latest` 表示本批实际采集到的最晚开球前行情，不等同于终盘。接单与给出胜平负不要求进入固定小时窗口；只用本次信息截止前已知的数据。知识卡中的时间窗口用于核对对应时段的信号，未覆盖就记“未观测”，继续使用已有证据分析，不推断尚未出现的后续走势；新数据到达后可复核。
 
+**历史盲测口径**：`evidence_cutoff_at` 是本次信息快照的截止凭证，不是接单时间窗口。盲测必须使用在该时点已形成的 `.db` 快照并核对 `db_sha256`；实时分析则填当前实际采集截止时点。查询统一排除开球后的盘口记录，已开赛分析另按当前可核实状态处理，不能把它当作赛前预测。
+
 **Query #3 — 亚盘 7 CID 外骨架 + 静态切片 + 无锁同盘回弹（固定 `= 7` 行，无 `T-6h` 锁、无伪 `0`）**
 ```sql
 WITH spine(机构编号, 机构) AS (VALUES (1,'澳彩'),(3,'皇冠'),(8,'Bet365'),(12,'易胜博'),(42,'188Bet'),(47,'平博'),(48,'香港马会')),
@@ -113,7 +115,8 @@ raw AS (
          CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水,
          CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水,
          ROW_NUMBER() OVER w_asc AS rn_asc, ROW_NUMBER() OVER w_desc AS rn_desc, COUNT(*) OVER p AS cnt
-  FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+  FROM 亚盘变盘 CROSS JOIN kick k
+  WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND (k.kickoff_at IS NULL OR 变盘时间 <= k.kickoff_at)
   WINDOW p AS (PARTITION BY 机构编号), w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 让球方向, 主水 AS 最新主水, 客水 AS 最新客水, 上盘水 AS 最新上盘水, 下盘水 AS 最新下盘水, cnt FROM raw WHERE rn_desc = 1),
@@ -157,7 +160,8 @@ st AS (SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘大球 || 
 raw AS (
   SELECT rowid AS rid, 机构编号, 变盘时间, 盘口, 大球, 小球,
          ROW_NUMBER() OVER w_asc AS rn_asc, ROW_NUMBER() OVER w_desc AS rn_desc, COUNT(*) OVER p AS cnt
-  FROM 大小球变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+  FROM 大小球变盘 CROSS JOIN kick k
+  WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND (k.kickoff_at IS NULL OR 变盘时间 <= k.kickoff_at)
   WINDOW p AS (PARTITION BY 机构编号), w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 大球 AS 最新大球, 小球 AS 最新小球, cnt FROM raw WHERE rn_desc = 1),
@@ -195,13 +199,18 @@ ORDER BY s.机构编号 ASC;
 
 **Query #5 — 亚盘变盘关键帧全序列（常规 $\le 95$ 行；仅 `truncated=true` 时按 `IN (1,3,8,12)` 与 `IN (42,47,48)` 拆读）**
 ```sql
-WITH base AS (
+WITH kick AS (
+  SELECT MAX(开球时间) AS kickoff_at
+  FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
+),
+base AS (
   SELECT rowid AS rid, 机构编号, 机构, 状态, 变盘时间, 主水, 盘口, 客水,
          CASE WHEN 盘口 LIKE '-%' THEN 客水 ELSE 主水 END AS 上盘水,
          CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水,
          LAG(盘口) OVER w_asc AS raw_prev_line, LAG(主水) OVER w_asc AS raw_prev_w,
          ROW_NUMBER() OVER w_asc AS raw_rn_asc, ROW_NUMBER() OVER w_desc AS raw_rn_desc
-  FROM 亚盘变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+  FROM 亚盘变盘 CROSS JOIN kick k
+  WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND (k.kickoff_at IS NULL OR 变盘时间 <= k.kickoff_at)
   WINDOW w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 主水 != raw_prev_w),
@@ -226,11 +235,16 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 **Query #6 — 大小球变盘关键帧全序列（常规 $\le 45$ 行；仅 `truncated=true` 时按 CID 拆读）**
 ```sql
-WITH base AS (
+WITH kick AS (
+  SELECT MAX(开球时间) AS kickoff_at
+  FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
+),
+base AS (
   SELECT rowid AS rid, 机构编号, 机构, 状态, 变盘时间, 大球, 盘口, 小球,
          LAG(盘口) OVER w_asc AS raw_prev_line, LAG(大球) OVER w_asc AS raw_prev_w,
          ROW_NUMBER() OVER w_asc AS raw_rn_asc, ROW_NUMBER() OVER w_desc AS raw_rn_desc
-  FROM 大小球变盘 WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48)
+  FROM 大小球变盘 CROSS JOIN kick k
+  WHERE 状态 != '滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND (k.kickoff_at IS NULL OR 变盘时间 <= k.kickoff_at)
   WINDOW w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 大球 != raw_prev_w),
