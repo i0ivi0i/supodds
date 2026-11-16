@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: 临盘剧烈摇水洗盘与极端超高水降级型（Volatility Wash & Extreme Outlier）
-description: 盘口在相邻两档间频繁跳动或单侧出现 >1.25 极端超高水噪音，做市商通过双向震仓分流筹码，推演须锚定三端大盘或降级观望。
+description: 盘口在相邻两档间频繁跳动或单侧出现 >1.25 极端超高水噪音，做市商通过双向震仓分流筹码，推演须锚定三端大盘，降低信心并保留不同次选。
 tags:
   - volatility-wash
   - extreme-water
@@ -9,8 +9,8 @@ tags:
   - risk-downgrade
 status: stable
 generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+  by: codex/three-outcome-contract-correction
+  at: 2026-11-16T14:41:48.521Z
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

@@ -60,11 +60,11 @@ ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 
 **Query #2 — 欧指全周期合一视图（`欧指` $\bowtie$ `欧指变盘 1x2d.js`，固定 $\le 21$ 行）**
 ```sql
 WITH kick AS (
-  SELECT MAX(开球时间) AS kickoff_at, strftime('%Y-%m-%d %H:%M', datetime(MAX(开球时间), '-6 hours')) AS t6h_cut
+  SELECT MAX(开球时间) AS kickoff_at
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
 base AS (
-  SELECT o.rowid AS rid, o.机构编号, o.机构, o.变盘时间, o.主胜赔率, o.平局赔率, o.客胜赔率, k.t6h_cut,
+  SELECT o.rowid AS rid, o.机构编号, o.机构, o.变盘时间, o.主胜赔率, o.平局赔率, o.客胜赔率,
          LAG(o.主胜赔率) OVER w_asc AS prev_h, LAG(o.平局赔率) OVER w_asc AS prev_d, LAG(o.客胜赔率) OVER w_asc AS prev_a,
          ROW_NUMBER() OVER w_asc AS rn_raw_asc, COUNT(*) OVER p AS raw_cnt
   FROM 欧指变盘 o CROSS JOIN kick k
@@ -78,8 +78,7 @@ ranked AS (
   SELECT *, COUNT(*) OVER p AS move_cnt, ROW_NUMBER() OVER w_open AS rn_open,
          MIN(主胜赔率) OVER p AS min_h, MAX(主胜赔率) OVER p AS max_h,
          MIN(平局赔率) OVER p AS min_d, MAX(平局赔率) OVER p AS max_d,
-         MIN(客胜赔率) OVER p AS min_a, MAX(客胜赔率) OVER p AS max_a,
-         MAX(CASE WHEN t6h_cut IS NOT NULL AND 变盘时间 <= t6h_cut THEN rn_raw_asc END) OVER p AS late6h_raw_rn
+         MIN(客胜赔率) OVER p AS min_a, MAX(客胜赔率) OVER p AS max_a
   FROM dedup
   WINDOW p AS (PARTITION BY 机构编号), w_open AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rid ASC)
 ),
@@ -92,16 +91,16 @@ mv AS (
          MIN(CASE WHEN 平局赔率 = max_d THEN substr(变盘时间,6) || ' ' || 平局赔率 END) AS 平最高,
          MIN(CASE WHEN 客胜赔率 = min_a THEN substr(变盘时间,6) || ' ' || 客胜赔率 END) AS 客最低,
          MIN(CASE WHEN 客胜赔率 = max_a THEN substr(变盘时间,6) || ' ' || 客胜赔率 END) AS 客最高,
-         COALESCE(MAX(CASE WHEN rn_raw_asc = late6h_raw_rn THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END),
-                  MAX(CASE WHEN rn_open = 1 THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END)) AS 临盘6h参考,
-         MAX(CASE WHEN rn_open = move_cnt THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 终盘t_latest
+         MAX(CASE WHEN rn_open = move_cnt THEN substr(变盘时间,6) || ' ' || 主胜赔率 || '/' || 平局赔率 || '/' || 客胜赔率 END) AS 最新已知t_latest
   FROM ranked GROUP BY 机构编号
 )
 SELECT e.比赛ID, e.机构编号, e.机构, e.初盘主胜, e.初盘平局, e.初盘客胜, e."初盘返还率(%)",
        e.最新主胜, e.最新平局, e.最新客胜, e."最新返还率(%)",
-       COALESCE(m.变盘次数, 0) AS 变盘次数, m.初盘t0, m.主最低, m.主最高, m.平最低, m.平最高, m.客最低, m.客最高, m.临盘6h参考, m.终盘t_latest
+       COALESCE(m.变盘次数, 0) AS 变盘次数, m.初盘t0, m.主最低, m.主最高, m.平最低, m.平最高, m.客最低, m.客最高, m.最新已知t_latest
 FROM 欧指 e LEFT JOIN mv m ON e.机构编号 = m.机构编号 ORDER BY e.机构编号 ASC;
 ```
+
+**时间口径**：`最新已知t_latest` 表示本批实际采集到的最晚开球前行情，不等同于终盘。接单与给出胜平负不要求进入固定小时窗口；只用本次信息截止前已知的数据。知识卡中的时间窗口用于核对对应时段的信号，未覆盖就记“未观测”，继续使用已有证据分析，不推断尚未出现的后续走势；新数据到达后可复核。
 
 **Query #3 — 亚盘 7 CID 外骨架 + 静态切片 + 无锁同盘回弹（固定 `= 7` 行，无 `T-6h` 锁、无伪 `0`）**
 ```sql
@@ -281,9 +280,9 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 | **3 大小球** | 按 Query #4/#6 对齐四时点与 `delta_over_late`；防 `2.75->3.0 >=1.04` 假升盘护小；三盘联审：**① `-0.5` 生死盘+受让重伤大热+必发反弹+平 $\ge 4.00$ 锁【平】防 `1:1`；② `<=2.0` 极小盘配强升 `-0.25` 满水锁受让不败；③ 退 `1.0` + 大小升 `3.0` 剪刀差锁受让爆冷独赢** | `[W2]` 四时点与 `delta_over_late` |
 | **4 泊松** | **2026-10-29 起暂停**：`answer` 固定写 `"不做泊松"`，`evidence` 写 `"用户决策：暂停泊松，容易被庄家反向利用"` | — |
 | **5 基本面** | 仅用 Query #1 联赛/积分客观背景作 Tversky 小数定律 & Gilovich 热手审计（Mandadapu: 技统只能判强弱，对平局召回率为 `0`） | — |
-| **6 伤停** | 核对 22 人首发 + 主客伤停同屏并列（`0` 行写 `[阵容未发布: 0行, 待开球前30-45m临盘复核]`）；必贴四标签之一（【定价已消化】/【做市借伤恐吓阻上】/【虚假题材诱下】/【真弃守出货】）；`>=8` 人核心全灭只触发下盘复核，**严禁以伤停单向否定盘口设防** | `[W4]` 首发+伤停同屏+标签 |
+| **6 伤停** | 核对 22 人首发 + 主客伤停同屏并列（`0` 行写 `[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]`）；必贴四标签之一（【定价已消化】/【做市借伤恐吓阻上】/【虚假题材诱下】/【真弃守出货】）；`>=8` 人核心全灭只触发下盘复核，**严禁以伤停单向否定盘口设防** | `[W4]` 首发+伤停同屏+标签 |
 | **7 合理性** | 逐组判【欧-亚】【亚-大】【欧-大】一致或矛盾（折合差 $\ge 0.5$ 档或同向水位反向即矛盾）；恒定坚守 **后台亚盘净胜球底线优位于前台胜平负**；有矛盾必引 Levitt/Tversky/Gilovich/Constantinou 至少一条学术纠偏 | `[W3]` 三组对照/`[W6]` 学术纠偏 |
-| **8 变动** | 跨三市场同步性、先动跟随者与临场 1–2h 共振归纳（体彩五玩法非五家独立加权） | — |
+| **8 变动** | 跨三市场同步性、先动跟随者与不同已采集时点的共振归纳（体彩五玩法非五家独立加权） | — |
 | **9 关键点** | 先写 **胜/平/负三端支撑与风险（含筹码真空度）** $\to$ 定首选 $\neq$ 次选；深盘必双选对冲禁裸奔；推平必证伪客胜（若受让去水 $>$ 平且被压低禁推平首选）；`1129` 剪刀差记于 `evo_block` 不孤立抹杀正路 | `[W1]` 补全 + `[W7]` 复核 |
 | **10 风险** | 专项/通用风险 + 定量 `F1/F2` 认错开关 + 逐条回答 **落槌六问**（看到什么/可能错哪/哪端更弱/矛盾项/敢停否/`>=15%` 压力测试对冲） | — |
 
@@ -291,7 +290,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 ## 工位 4–5：落槌校验与 `announce` 内联去重版 Schema 交接（免读 `03-裁决与交接.md`）
 
-1. **前后台绝对自洽**：后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
+1. **前后台绝对自洽**：胜平负首选与次选各取 `胜`、`平`、`负` 之一且互不相同；证据分歧写入风险、信心与竞争解释，不增加第四种结果。缺少必需数据仍按原门禁报错，不补造预测。后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
 2. **分片直写 `cards/{matchId}.yaml` 内联去重版 Schema（`card_version: 3`，目标体积 `~14 KB`）**：
    - **第一步（分片直写落盘）**：Worker 直接调用 `write_file`（`Overwrite=true`）将下方结构写入 **`data/{销售日}/cards/{matchId}.yaml`**（单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
    ```yaml
@@ -365,8 +364,8 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
            evo_block: "...（全通过标【无违背·全量通过】）"
            derivation_chain: "..."
        falsifiers:
-         - { id: "F1", statement: "...", metric: "...", trigger: "...", deadline: "开球前15分钟", source: "..." }
-         - { id: "F2", statement: "...", metric: "...", trigger: "...", deadline: "开球前15分钟", source: "..." }
+         - { id: "F1", statement: "...", metric: "...", trigger: "...", deadline: "按本次反证约定填写实际核验截止时间（ISO-8601，带时区）", source: "..." }
+         - { id: "F2", statement: "...", metric: "...", trigger: "...", deadline: "按本次反证约定填写实际核验截止时间（ISO-8601，带时区）", source: "..." }
        premortem:
          failed_because: "用过去时写：这场比赛最后输了，是因为……"
    ```

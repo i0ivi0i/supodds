@@ -1,0 +1,149 @@
+worker_receipt: {state: completed, matchId: '2981569', evo_task_id: task_5e12a9f94db94af58c497c42e0ee66ab, ontology_version: ontology_v9, db_path: 'data/2026-11-16/2981569.db', db_sha256: 937FEB98A10E26D49969DF40FF5D67FC9515AD1B12F84F565F50655D880B5D22}
+announce:
+  comprehensive_assessment:
+    match_header: '周一004 | 2981569 | 冰岛 vs 卢森堡 | 开球2026-11-17 01:00 | 修订2026-11-16 22:13:35+08:00'
+    picks: {1x2_primary: 胜, 1x2_secondary: 平, ah: 观望主让-1.75, ou: 观望2.75}
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: '胜81.1886% / 平13.7459% / 负5.0655%（平博177最新OO-EPC市场概率，不作主观加减）'
+    coverage: 'FULL：欧指21/21，亚盘7/7，大小球7/7；阵容未发布，伤停1行'
+    key_points:
+      - '平博主胜去水74.7708%升81.1886%，八核心均提高主胜市场概率，支持1X2胜/平排序，不等于深盘有正期望。'
+      - '七家AH最新主让1.75，主水0.80至0.92；四家曾短升2后回1.75；六家同盘谷后回升0.07至0.14，马会下降0.05。'
+      - 'OU最新七家均2.75，大球水0.76至0.90；平博0.89、皇冠0.90。未升3不等于总进球硬封顶。'
+    doubts:
+      - '撤回原主让优先及大2.75倾向：结算修正后，缺净胜2球及≥3球质量，不能从主胜概率识别-1.75收益；OU亦缺3球质量，改观望。'
+      - '证据截止20:11，距开球4小时49分；不覆盖最后3小时及首发窗口。修订时已进入T-3h，仍不得拿旧快照冒充临盘。'
+      - '体能负荷、出场权重、注额账本未采集；阵容四数组空态仅证明来源未发布。'
+    contradictions:
+      - '欧-亚全周期共同增强冰岛优势，但短升2回退及同盘反弹削弱追深让依据；强弱一致不等于穿盘价值已证。'
+      - '亚-大并非逻辑不相容：2:0可令-1.75赢半、3:0可令其全赢；2.75是报价而非硬上限，不能据此锁一球。'
+    confidence: 中
+    risks:
+      - '1X2失败状态是平/负；一球小胜仍是主胜，仅令-1.75全输。亚洲盘没有让平结果项，未采集体彩让球数，不套体彩[-1]让平。'
+      - '当前1X2排序不代表主胜低赔具有正期望；深盘、OU均观望，不自动反买下盘。'
+      - '筹码真空、拥挤及做市意图无账本只能称假设；不保证命中。'
+  memory_summary:
+    card_version: 3
+    identity: {matchId: '2981569', league: 欧国联, homeTeam: 冰岛, awayTeam: 卢森堡, lotteryNumber: 周一004, kickoffTime: '2026-11-17 01:00', analysisTime: '2026-11-16 22:13:35+08:00'}
+    revision: {original_analysisTime: '2026-11-16 21:51:24+08:00', reason: '纠正-1.75结算及其收益前提；不重跑成功数据、不改变冻结证据时点', prior_errors: '净胜1球输半及让平表述错误；一球胜误称非主胜风险；原events=6、semantic_calls=10混淆计数口径'}
+    regime: {league_tier: 国家队赛事, ah_tier_and_refund: '深盘；-1.75=半注-1.5+半注-2；D≤1全输，D=2赢半，D≥3全赢；半退本发生于D=2', ou_tier: '2.75偏开放报价；不是2.25卡口，也不是总进球硬上限'}
+    market_vector:
+      notation: '全部北京时间；AH正盘口表示主让，水为主/客；OU为大/小；欧指为胜/平/负。t_latest均仅指冻结样本最新，不是最终临盘。'
+      ah_line_water: '平博/皇冠以下四锚及两球短脉冲共同核对，不能跨档比较原始水差。'
+      euro_1x2: '177与281四锚见下；初终方向均压主，177晚间低点后仅小幅回升。'
+      ou_line_water: '47与3四锚见下；盘口不动不等于水位不动。'
+      four_anchors:
+        AH47: {t0: '11-14 18:59 主让1.5@0.98/0.83；T-54h01m', t_ext1: '11-16 08:43 主让1.75@1.06/0.82；T-16h17m', t_ext2: '11-16 18:46 主让1.75@0.83/1.07；T-6h14m', t_latest: '11-16 20:09 主让1.75@0.92/0.97；T-4h51m', delta: '同盘1.06→0.83→0.92；谷后+0.09；Q3最后同值谷19:29@0.83，未展示彼时客水，不补造', pulse: '19:40 主让2@1.08/0.82→19:43主让1.75@0.85/1.05→20:00@0.93/0.96→20:09@0.92/0.97；末一跳-0.01，不是持续单边升水'}
+        AH3: {t0: '11-15 02:51 主让1.5@0.90/0.92；T-46h09m', t_ext1: '11-16 02:49 主让1.75@1.05/0.83；T-22h11m', t_ext2: '11-16 18:43 主让1.75@0.78/1.12；T-6h17m', t_latest: '11-16 20:09 主让1.75@0.92/0.97；T-4h51m', delta: '同盘谷后+0.14；Q3最后同值谷18:46@0.78', pulse: '19:41主让2@1.06/0.83→19:46主让1.75@0.87/1.02→19:59@0.90/0.99→20:09@0.92/0.97'}
+        EURO177: {t0: '11-14 18:59 1.31/5.05/8.82', t_ext1: '11-14 19:04 1.33/4.98/8.44', t_ext2: '11-16 19:40 1.19/6.99/17.42', t_latest: '11-16 20:09 1.22/6.48/14.63', delta: '主胜初终-0.09；最低后+0.03；原始赔率回吐0.03/0.12=25%，非去水概率回吐率；Q2未求中盘去水，不编造'}
+        EURO281: {t0: '11-14 17:28 1.33/5.00/8.50', t_ext1: '11-16 18:42 1.20/6.25/13.00', t_ext2: '11-16 19:24 主1.18、平6.50；该刻客赔未在Q2摘要同屏，明确不补造', t_latest: '11-16 20:00 1.20/6.00/12.00', delta: '主胜初终-0.13；最低后+0.02'}
+        OU47: {t0: '11-14 18:59 2.75@1.00/0.80', t_ext1: '11-16 14:32 2.75@0.83/1.05；T-10h28m', t_ext2: '11-16 19:59 2.75@0.93/0.94', t_latest: '11-16 20:09 2.75@0.89/0.97', delta: '谷后+0.06；最近一跳-0.04；全程无换档，非无变盘'}
+        OU3: {t0: '11-15 02:51 2.75@0.97/0.83', t_ext1: '11-15 12:09 2.75@1.01/0.86', t_ext2: '11-16 14:34 2.75@0.82/1.06；T-10h26m', t_latest: '11-16 20:10 2.75@0.90/0.98', delta: '谷后+0.08；19:47@0.93/0.95后回落0.03；全程无换档，非无变盘'}
+      tier_divergence: '177/545最新主胜1.22，281为1.20，115为1.18；2为1.14且返还89.22%；80为1.13、432为1.10。高抽水差异不得当作独立资金票。1129初1.16/5.15/12@87.75%、最新1.08/6.6/16@87.72%，对177返还93.04%→95.94%只作标称剪刀差比较，未对1129去水。'
+      tension_scalars: {delta_p_pin: '主+6.4178pp、平-3.1749pp、客-3.2429pp（工具展示四舍五入+6.42/-3.17/-3.24）', revert_ratio: '177原始主赔回吐25%；AH同盘谷后六家+0.07至+0.14、48为-0.05；OU-0.05至+0.10；均非最终三小时导数', ah_euro_gap: '档位上1.22处于Wiki -1.75的1.18至1.25参考区间；没有D=2质量，公允水残差不能唯一识别，不编造±0.08标量'}
+      AH_summary: 'CID:源行数/初盘→最新@主客水/同盘谷后差；1:8/1.5→1.75@.90/.94/+.14；3:29/1.5→1.75@.92/.97/+.14；8:29/1.5→1.75@.85/.95/+.07；12:69/1.5→1.75@.90/.96/+.11；42:82/1.5→1.75@.86/.94/+.10；47:51/1.5→1.75@.92/.97/+.09；48:6/1.75→1.75@.80/.97/-.05。48未换档但有水位变化。'
+      OU_summary: 'CID:源行数/初盘→最新@大小水/谷后差；1:4/2.75→2.75@.90/.90/+.10；3:17/2.75→2.75@.90/.98/+.08；8:22/2.75→2.75@.88/.93/+.10；12:40/2.75→2.75@.88/.96/-.01；42:64/2.25@.54/1.40→2.75@.86/.94/+.07；47:36/2.75→2.75@.89/.97/+.06；48:4/2.75→2.75@.76/.94/-.05。42极端初水保留原值但不拿作共识主盘；17:21已转2.75@.88/.88。'
+    wiki_scan:
+      table: 'skills/deep-analysis/wiki/index.md#三，L48-L56九条逐条核对'
+      rows: 9
+      matched: 3
+      definition: 'matched仅指候选入口2/4/6；不是读卡数或采纳数，原matched=5无逐条依据已更正'
+      routes:
+        - {route: 1, matched: false, reason: '欧降成立，但AH最新非浅卡/≥1.02，未建立精确公允残差'}
+        - {route: 2, matched: true, reason: '深档满水后回压为候选；谷后又反弹，且缺最后3h，不能确认假摔收网'}
+        - {route: 3, matched: false, reason: '非均势-0.25，五巨头平赔不低于3.35'}
+        - {route: 4, matched: true, reason: '深档曾满水为候选；无连退1.0、无全周期平博升0.15、无OU升3，正文派发结论排除'}
+        - {route: 5, matched: false, reason: 'OU非2.25/2.5死卡，也无2.75转3@≥1.04'}
+        - {route: 6, matched: true, reason: '曾2@1.08及高平为候选；初盘本已1.5、最新非满水，且密防数据缺失，不能采纳锁平结论'}
+        - {route: 7, matched: false, reason: '1129有报价，未给未开售凭证，且不对1129去水，未证去水剪刀差触发'}
+        - {route: 8, matched: false, reason: '伤停仅1行，非爆伤停；不虚构阵容硬顶故事'}
+        - {route: 9, matched: false, reason: '177全周期+6.42pp，非不动|delta|小于1%'}
+    wiki_hits:
+      - {page: 'features/asian-handicap-euro-mapping.md#2.2与2.5', status: stable, source_location: 'L151-L154、L188-L207、L279、L322-L324', quote: '仅凭亚盘双边报价 (O_S,O_W) 在数学上不存在唯一解', trigger: '-1.75含D=2半退本；177主赔1.22档位相容但不提供净胜质量', effect: '正确分仓移位到D=2，撤销一球输半缓冲，AH观望；不照搬-0.75一球结算', not_check: '通过：不混退本、不套二元倒数和、不将小幅回升一票判弃守'}
+      - {page: 'features/de-vigging-oo-epc.md#1.3与四定价应用', status: stable, source_location: 'L67-L74、L119-L123、L215-L216', quote: '全周期（严格按初盘t0到终盘t_latest核算，严禁截取日内脉冲高点伪造降赔）', trigger: '177+6.42pp，2初终主赔下降而非上涨', effect: '掩护出货算子未证；保留最高市场概率胜项，但不直接据概率承诺投注价值', not_check: '通过：8核官方去水，无1129混入，无主观概率加减'}
+      - {page: 'features/odds-timeseries-dynamics.md#1.1四时点门禁', status: stable, source_location: 'L79-L96', quote: '在临盘最后3小时方向再次反转向上', trigger: '当前末段同盘回升存在，但报价仍T-4h51m，177全周期又优于初盘', effect: '只能列前置警报，不能定性终局N型派发或假摔收网；四锚与跨档脉冲分列', not_check: '通过：物理时间ASC、保留极值、不以行号或微跳声称内幕'}
+      - {page: 'features/lineup-bayesian-dynamics.md#1.2', status: stable, source_location: 'L32-L45、L63-L67', quote: '单凭公开伤停名单做散户式实力扣减', trigger: '主队18号安德森撞伤一行、首发未发布且无出场权重', effect: '不重复扣概率，不把一条伤停写成锋线全灭；伤停定价标签仅待验证', not_check: '通过：未虚构球员权重、MCMC、PIP或已发布首发'}
+    data_ref:
+      ontology_version: ontology_v9
+      evo_task_id: task_5e12a9f94db94af58c497c42e0ee66ab
+      seven_tables_zero_truncation: true
+      constraints_checked: [constraint_seven_tables_only, constraint_no_fabrication, constraint_euro_cids, constraint_cross_market_cid_mapping, constraint_team_info_shape, constraint_team_info_completeness, constraint_anti_injury_falsification, constraint_odds_devig_before_compare, constraint_ah_ou_mainline_disambiguation, constraint_handicap_water_grounding, con_three_market_mandatory_join, constraint_timestamp_order, constraint_static_vs_movement_scope, constraint_movement_no_limit_and_source_dedup, con_seven_tables_zero_limit, constraint_movement_time_window_split, con_ah_open_to_close_full_chain, constraint_handicap_movement_direction, constraint_commercial_vs_sharp_anchor, con_sporttery_pinnacle_crosscheck]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      resolve_skipped: []
+      truncated_events: []
+      events_count: 10
+      semantic_calls_count: 3
+      native_tool_calls_count: 7
+      query_events_count: 6
+      event_count_source: 'ontology_workflow_status 2026-11-16 22:05官方回执；10=ev_m1_probe+3 resolve+q1至q6；browse/status不计入Task semantic_calls'
+      semantic_event_ids: [semantic_b30cfafb4c0e4e99904c7f346400302d, semantic_159853f0303e479f92941f176447a727, semantic_79ef097e7e2e41e0a6e2ff219e737229]
+      native_event_ids: [ev_m1_probe, q1_2981569, q2_2981569, q3_2981569, q4_2981569, q5_2981569, q6_2981569]
+      preview_compressed_events: [semantic_b30cfafb4c0e4e99904c7f346400302d, semantic_159853f0303e479f92941f176447a727, semantic_79ef097e7e2e41e0a6e2ff219e737229, q2_2981569, q3_2981569, q5_2981569]
+      preview_note: 'workflow_status的result_truncated=true是2000字符审计预览压缩；原始三批resolve完整，4+3+3全部resolved、skipped=[]；六次query原始接受回执均status=ok且result.truncated=false；不得混作原始取数截断'
+      roster_target: '21 Euro + 7 AH + 7 OU'
+      resolved_count: '10概念，3批；20条唯一block约束逐项核对，全部mappings仅用七表'
+      euro_coverage: 'FULL 21/21，核心4家177/281/545/80与8核去水齐备'
+      euro_cids: [2, 16, 80, 81, 82, 90, 104, 110, 115, 177, 255, 281, 386, 432, 474, 482, 545, 649, 800, 826, 1129]
+      asian_ou_cids: [1, 3, 8, 12, 42, 47, 48]
+      db_path: 'data/2026-11-16/2981569.db'
+      db_sha256: 937FEB98A10E26D49969DF40FF5D67FC9515AD1B12F84F565F50655D880B5D22
+      hash_provenance: '沿用父会话签发工单与M1固定绑定，不经Shell重读数据库；官方status复核data_source及version一致'
+      odds_cutoff: '2026-11-16 20:11+08:00；Euro/AH最新20:09，OU最新20:11；非最终临盘'
+      devig: devig_oo_epc_batch
+      coverage: 'FULL七表；主会话范围计数2/21/440/7/274/7/187与六SQL覆盖一致'
+      coverage_manifest:
+        - {dimension: '比赛/伤停/阵容', table: 球队基本情况, expected_rows: 2, observed_rows: 2, output_rows: 2, state: present, event_id: q1_2981569, count_event_id: q1_2981569, result: 'ok; truncated=false; 比赛1+主队伤停1；阵容0有lineupObj四数组空态凭证，客伤停0不等于现实无伤'}
+        - {dimension: 欧指, table: 欧指, expected_rows: 21, observed_rows: 21, output_rows: 21, state: present, event_id: q2_2981569, count_event_id: q2_2981569, result: 'ok; truncated=false; 21公司逐家核销'}
+        - {dimension: 欧指变盘, table: 欧指变盘, expected_rows: 440, observed_rows: 440, output_rows: 21, state: present, event_id: q2_2981569, count_event_id: q2_2981569, result: 'ok; truncated=false; 1x2d.js；21家变盘次数22/28/11/42/8/35/17/6/23/57/17/32/13/7/45/19/11/11/11/18/7合440；窗口锚摘要非440行展示'}
+        - {dimension: 亚盘, table: 亚盘, expected_rows: 7, observed_rows: 7, output_rows: 7, state: present, event_id: q3_2981569, count_event_id: q3_2981569, result: 'ok; truncated=false; 静态与主盘分离'}
+        - {dimension: 亚盘变盘, table: 亚盘变盘, expected_rows: 274, observed_rows: 274, output_rows: 51, state: present, event_id: q5_2981569, count_event_id: q3_2981569, result: 'ok; truncated=false; Q3源范围8+29+29+69+82+51+6=274；Q5仅51关键帧展示，非274行展示'}
+        - {dimension: 大小球, table: 大小球, expected_rows: 7, observed_rows: 7, output_rows: 7, state: present, event_id: q4_2981569, count_event_id: q4_2981569, result: 'ok; truncated=false; 七家实到'}
+        - {dimension: 大小球变盘, table: 大小球变盘, expected_rows: 187, observed_rows: 187, output_rows: 31, state: present, event_id: q6_2981569, count_event_id: q4_2981569, result: 'ok; truncated=false; Q4源范围4+17+22+40+64+36+4=187；Q6关键帧3+5+5+5+6+4+3=31；非187行展示'}
+      task_completion: {status: completed, verified_by: finish_ontology_task, recorded_at: '2026-11-16T14:28:45.550068+00:00', event_count: 10, semantic_call_count: 3, native_tool_call_count: 7, error_count: 0, trajectory_persisted: true}
+      worker_receipt: completed
+      research: {paper_application: paper-application-v2, analysis_version: '2981569+2026-11-16T22:13:35+08:00', injury_source: q1_2981569, graphify: 'project_path正确、demote_docs=false；一次合并bfs。63/461节点预算截断，只作导航；关键裁决依据已实读Wiki正文，不拿标题代替原句，也未读历史赛果'}
+    decision:
+      context: {injury_verification: '主队18号安德森/左边锋/撞伤；客伤停0行不等于全员健康；主客首发替补均未发布', motivation: '仅确认欧国联；无积分、晋级与轮换数据，不补战意故事', not_collected: '体能负荷、球员出场权重、注额账本、技统与首发有效战力未采集'}
+      primary: 胜
+      secondary: 平
+      AH: 观望主让-1.75
+      OU: 观望2.75
+      three_dimensions: {winner: '1X2胜/平；客胜更弱但不为零', margin: 'D=1仍主胜但-1.75全输；D=2赢半，D≥3全赢，分布未识别，观望', total_goals: '2.75大球T≤2全输、T=3赢半、T≥4全赢；报价非硬上限，观望'}
+      probabilities: {home: 0.811886, draw: 0.137459, away: 0.050655, devig_method: devig_oo_epc_batch, source: '平博177最新市场OO-EPC；推荐不另造点概率'}
+      confidence: 中
+    ten_steps:
+      - {step: 1, name: 亚盘, answer: '[W1][W2][W7] 初盘六家主让1.5，48为1.75；最新全1.75。正确结算-1.75=半注-1.5及半注-2，一球全输、两球赢半、三球以上全赢。撤回原主让优先，AH观望。', evidence: 'q3/q5；47与3四时点及同盘差见market_vector；禁止把不同档位水变化直接当残差'}
+      - {step: 2, name: 欧指, answer: '[W2] 21家全核销；20家非体彩初终主胜标称皆降；8核去水方向皆升。掩护出货所需177全周期逆跌、必发初终涨主赔等不成立；不得由晚间小反抽偷换全周期。', evidence: 'q2_2981569；177主74.7708%→81.1886%；2为74.5718%→85.8162%，545为76.4529%→81.0016%，281为73.7028%→81.8402%，80为80.5941%→86.8114%，432为82.4023%→89.0166%，115为71.9625%→83.0738%，82为73.9091%→82.3752%；官方batch count8/errors=[]；1129未混入'}
+      - {step: 3, name: 大小球, answer: '[W2] 主流2.75水位先压后局部回升；47全程未换档但多次变水。不是3.0低水破锁，也不是≤2.25锁小；不具总球分布，撤回大球倾向，OU观望。', evidence: 'q4/q6；47谷0.83→0.93→0.89，3谷0.82→0.93→0.90；42异常早盘4分钟后转2.75，保留原数不将异常单点当全局信号'}
+      - {step: 4, name: 泊松, answer: 不做泊松, evidence: '用户决策：暂停泊松，容易被庄家反向利用'}
+      - {step: 5, name: 基本面, answer: '只确认身份与欧国联赛前状态。无积分、近期攻防、体能、出场权重，不做Tversky小数定律或Gilovich热手叙事加成，不宣称已训练XGBoost/MLP。', evidence: 'q1及工单；无足够样本或统计模型拟合'}
+      - {step: 6, name: 伤停, answer: '[W4] 主伤停1行，客0行；主客首发与替补0行，来源未发布，22人无法核对。伤停标签不做硬判，市场只显示全周期压主；不把盘口相关性当伤停已消化的因果。', evidence: 'q1_2981569：18号安德森、左边锋、撞伤；父会话lineupObj四数组空态；未获重抓授权'}
+      - {step: 7, name: 合理性, answer: '[W3][W6][W7] 欧-亚强弱一致，回撤是深让风险非自动反转；亚-大未证硬矛盾，2:0/3:0均几何允许；欧-大主胜优势不等价总球偏大。依Hegarty欠识别及Constantinou跨市场纠偏，缺D=2质量时不从1X2反演-1.75公允水。', evidence: 'asian-handicap-euro-mapping §2.2/2.5及not；q2/q3/q4。D=1为主胜子集，绝非平局或非主胜概率'}
+      - {step: 8, name: 变动, answer: '[W2] 欧亚全周期增强冰岛但中盘有两球短脉冲和谷后回弹；OU14:32至14:35先出现低水，AH两球19:13至19:41后出现。只按已知时点陈述，不捏造订单先后因果；最后3h未覆盖，真假摔与N型均未确认。', evidence: 'q2至q6原始ASC；3/47末锚T-4h51m，OU最晚T-4h49m'}
+      - {step: 9, name: 关键点, answer: '[W1][W7] 胜：81.1886%及全流派初终支持，风险是平/负且低赔未证价值；平：13.7459%高于客5.0655%，作为次选防守，风险是市场平概率全周期下降且无低平锁定；负：有极端尾部可能但无全周期压客共振，原始客价8.82→14.63，故比平更弱。筹码真空无账本不作事实。AH/OU观望与胜/平自洽，不声称受让不败。', evidence: 'q2官方8核batch；三端风险独立审视，不用一球胜给平局增加概率'}
+      - {step: 10, name: 风险, answer: '落槌六问：①看见全周期主胜增强、深盘短升回退；②可能错于临盘首发逆转或D=1质量大；③客胜证据弱于平；④两球门槛与总球分布未识别；⑤敢停，已撤AH/OU强推；⑥≥15%压力测试：仅作反事实将主胜市场81.1886%下移15个百分点仍66.1886%，不当更新概率，既有非胜18.8114%不可忽略；因此保平且不裸追深盘。', evidence: 'F1/F2见下；W5在Skill未单列定义，本卡仅以市场概率分源冻结作本地核对，不冒称外部校准通过'}
+    mechanism:
+      graph_genes: 'Graphify导航：假摔震仓、深盘派发、大小卡口、时序动力学；节点标题不作证据。演绎：胜率增强与升档确认优势→谷后反弹保留风险→正确D=1全输揭示原收益错误→胜/平保留，AH/OU观望。'
+      contract_card:
+        selection_and_exclusion: '保留胜/平排序，撤回主-1.75和大2.75方向推荐。主胜81.19%来自市场源，不等于净胜两球或以上概率；不另造推荐概率。'
+        key_decision: 'primary=胜；secondary=平；AH=观望主让-1.75；OU=观望2.75；confidence=中'
+        bookmaker_hypothesis: '若主胜注码拥挤，短升2可能吸引追深让，回1.75及反弹可能是风险再平衡；这只是无注额账本的假设，不得声称真实资金或内幕。'
+        competing_explanation: '实力信息逐步定价同样解释全周期增强。head-fake正文L85要求最后3h继续低水封口，未观测，不采纳收网结论；false-favorite-trap的not L41-L46指OU2.5/2.75及中低水可分流，本场缺超大球，不采纳对攻派发；deep-water-resistance L66/L98-L100需脉冲满水与防守证据，本场初盘本深且最新不满水，不能机械推平；ou-handicap-divergence L91-L95所需2.25/2.5卡口不符，不能锁一球。未采纳者不凑wiki_hits。'
+        net_payout_logic: '平博主-1.75净收益=0.92P(D≥3)+0.46P(D=2)-P(D≤1)；三项未知，仅P(D≥1)=0.811886不足闭合。大2.75亦需区分T=3半赢与T≥4全赢，故不报EV。无注额份额，不能计算庄家实际总赔付。'
+        evo_block: '20条resolve block约束逐项通过；原始六SQL均ok且未截断。事件预览压缩另列，计数已校正10/3/7；Task仍running，待父会话finish验签，非completed。'
+        derivation_chain: 'M1身份→resolve三批20约束→q1伤停空态→q2全欧指与8核OO-EPC→q3/q5 AH四锚及结算→q4/q6 OU四锚→Wiki九路由和not→三端质询及两开关→分市场裁决；未重跑任何成功范围。'
+    falsifiers:
+      - {id: F1, statement: '证伪冰岛1X2优势增强的延续假设，不是自动推荐受让', metric: '177主胜赔率及3/8/47 AH档水', trigger: '开球前15分钟，177主胜≥1.31且3/8/47至少两家退至主让≤1.5并主水≥0.98；若获授权更新，撤胜首选改观望并重审平/负', deadline: '2026-11-17 00:45+08:00', source: 'q2/q3/q5冻结锚；未来值未采集，未触发不等于不会触发'}
+      - {id: F2, statement: '检验深让是否得到总球空间同向确认；不以单一条件自动落注', metric: '47与3及8 AH/OU联合主盘', trigger: '开球前15分钟，47与3共同主让≥2且主水≤0.85，并OU≥3且大水≤0.88，才重审上盘及大球；反向OU≤2.5、大水≥1.02且AH退≤1.5则重审小球/主胜风险', deadline: '2026-11-17 00:45+08:00', source: 'q3/q4/q5/q6；两个方向均只是再评估开关，未取未来数据'}
+    premortem:
+      failed_because: '假想赛后：这场1X2输了，是因为最后三小时首发冲击令早前主胜增强逆转；若只赢一球，1X2未输但原深让全输，所以已纠错撤回让球推荐。不能用一球胜伪称胜负判断失败。'
+final_answer:
+  identity: {matchId: '2981569', lotteryNumber: 周一004, league: 欧国联, homeTeam: 冰岛, awayTeam: 卢森堡, kickoffTime: '2026-11-17 01:00', analysisTime: '2026-11-16 22:13:35+08:00', odds_cutoff: '2026-11-16 20:11+08:00'}
+  probabilities: {home: 0.811886, draw: 0.137459, away: 0.050655, devig_method: devig_oo_epc_batch}
+  verdict: {primary: 胜, secondary: 平, AH: 观望主让-1.75, OU: 观望2.75, confidence: 中}
+  evidence: [q1_2981569, q2_2981569, q3_2981569, q4_2981569, q5_2981569, q6_2981569]
+  coverage: {euro: '21/21', AH: '7/7', OU: '7/7', constraints: {checked: 20, total: 20, failed: [], source: resolve, resolve_truncated: false}, events_count: 10, truncated_events: [], semantic_calls_count: 3, native_tool_calls_count: 7}
+  source: {db_path: 'data/2026-11-16/2981569.db', db_sha256: 937FEB98A10E26D49969DF40FF5D67FC9515AD1B12F84F565F50655D880B5D22, ontology_version: ontology_v9, task_id: task_5e12a9f94db94af58c497c42e0ee66ab}
