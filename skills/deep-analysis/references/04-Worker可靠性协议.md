@@ -10,6 +10,8 @@
 
 ## 2. 派单前核验、去重与看数异常处理
 
+时点与阶段凭证沿用 [M1签发工位](../../post-review/references/03-巡检与Evo环境.md)，不在本册另定一套；随原工单完整传递并按分析工位执行。
+
 1. **派单前核对与扁平工具模版内联**：校验 `work_order`、`.db` SHA-256、M1 身份探针、固定 `ontology_version`、`evidence_cutoff_at` 与预建 `evo_task_id`；不一致按 `input_error` 停本场。Worker 缺 Task 禁自行 `configure/prepare/start`，退回 M1 owner。宿主不可用工具/路径限制随工单内联，禁 Worker 试探 `jq`/`PRAGMA`。**主会话必须在 Stage 2 子代理工单内强制内联下列五条硬化规则与扁平 MCP 参数速查表**（严禁 Worker 调用 `read_file` 翻读 `mcp/*/*.json` 或 `recommendation/SKILL.md`）：
    - **硬规则**：预算上限 `<= 22` 次（常规 `16~20` 次）；**无条件严禁调用 `send_message`**；只通读 `skills/deep-analysis/SKILL.md`（已 100% 内联 `01/02/03` 核心标尺与去重版 YAML Schema，常规严禁再读 `references/01..04`）；定稿后直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`，免重复抄写 `key_points/doubts/contradictions/risks`，`coverage_manifest` 单行流格式，目标体积 `~14 KB`），对话仅回传 `< 2 KB` 指针回执。
    - **5 个常用 MCP 扁平调用签名**：
@@ -18,7 +20,7 @@
      3. `evo-semantic.execute_ontology_query({"workspace": ".../.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_...", "query": "SELECT ..."})`
      4. `sports-math.devig_oo_epc_batch({"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]})`（仅传 8 家核心非体彩，最多 16 条）
      5. `graphify.query_graph({"project_path": "{当前项目绝对路径}", "question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200})`（单场合并为 1 次调用）
-2. **去重幂等推进**：派单/恢复前先核查 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md`）与宿主回执：① 已有完整有效封存 $\to$ no-op；② 已有完整 `ready_to_seal` 待终结卡片文件 $\to$ 直接补调用官方完结并翻转 `state: "completed"`；③ 仅缺片段 $\to$ 只补原对象，禁新派整场；④ 用户主动重推开新批默认刷新。
+2. **去重幂等推进**：派单/恢复前先核查 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md`）与宿主回执：① 已有完整有效封存 $\to$ no-op；② 已有完整 `ready_to_seal` 待终结卡片文件 $\to$ 直接补调用官方完结并翻转 `state: "completed"`；③ 仅缺片段 $\to$ 只补原对象，禁新派整场；④ 用户要求重新分析则开新批，按 M1 取数并重新签发；前三项是原批恢复，不得据此跳过用户的新重推请求。历史测试原件不得覆盖。
 3. **端点缺项与退回**：核对阶段 1 采集回执并附空项凭证后才准标 `valid_empty`；无凭证或疑漏采仅将该场退回 `match-scraper` 补抓（禁重跑整批）；若 `.db` 哈希变化须新建 M1 Task，不在旧 Task 换源。
 
 ## 3. 宿主有界监督、提交顺序与单场重试（`attempt <= 1`）

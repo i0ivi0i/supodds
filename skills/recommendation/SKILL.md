@@ -20,7 +20,7 @@ metadata: { "emoji": "🎯" }
 | 2 | 热封存核验 | 凭阶段 2 主会话已封签的 `< 2 KB` 指针回执与 `finish_ontology_task` 完结凭证核验 N 场契约卡已落盘 `cards/{matchId}.yaml`（常规免全量重读 `cards/*.yaml` 全文，仅跨会话恢复时按顶部 `1..35` 行读取 `worker_receipt + comprehensive_assessment`） | `Count(契约卡) ≡ N`；缺卡停线 | 缺卡退回阶段 2 补写 `cards/{matchId}.yaml`，禁阶段 3 合并补塞 |
 | 3 | 批量链接与组装 | 优先查 §1.2 内置 22 联赛 `series_id` 表（未收录至多调 1 次 `/sports`），按去重联赛用 PowerShell `.NET HttpClient + JavaScriptSerializer` 内存过滤拉取 Gamma 赛事 `(slug, title, startTime)` 匹配单场直达链接；映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
 | 4 | 零 Shell 验签 | 核验真实工具轨迹、无降级卡、无假链接、双盘自洽、Wiki 路由 | 全通过 | 报警并阻断 |
-| 5 | 交付 | 在 `journal.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；`N>=2` 含 2~3 组 2 串 1 | 只补投递，不重算 |
+| 5 | 交付 | 在 `journal.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；串关资格与组数按 §3.1 | 只补投递，不重算 |
 
 **Worker 终态硬门**：仅 `cards/{matchId}.yaml` 内 `worker_receipt.state=completed`、官方回执有效且契约卡完整封存的场次计入分子（`ready_to_seal` 不计；旧卡缺回执标「历史回执未留存」）。任一场为 `blocked`/`not_started`/缺卡时，只输出“场次 / 阶段 / 最后动作 / 最后工具 / 错误类型 / 重试次数 / 处置”中文阻断报告，禁发 7 列表或 2 串 1。
 
@@ -69,9 +69,10 @@ metadata: { "emoji": "🎯" }
 2. **零 Shell 轨迹验签与防空洞门禁**：
    - 汇总 Worker 终态：仅 `completed` 计入 `Count(cards)`；含 `blocked` / `not_started` 立即停线交阻断报告；
    - 核验每卡 `data_ref` 本体身份、版本、覆盖清单与硬约束通过标记完整封存，复用卡内回执；仅回执缺失时用 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task`，禁按场轮询或裸读轨迹 JSON；
+   - **时点验签**：卡内 `data_ref.odds_cutoff`、`db_sha256` 与主会话交付的本批 M1 公开凭证一致；只核对凭证，不自行改截止、换阶段或读取提供方私有实现；
    - **Wiki 路由校验**：`wiki_scan` 含完整九路由扫描记录，`wiki_hits` 数组必须存在、允许为空；复用阶段 2 已核对的采纳依据或原 `competing_explanation` 中的无适用项／反证排除理由。有采纳项时核对路径与章节、stable（含缺省）、否定自检、当场证据及 `effect`；`matched` 是路由匹配数，不要求等于采纳项数。缺扫描或用空数组掩盖缺证仍退回分析工位；必要时只读原卡对应段，不重读全库或改判，具体使用核对归 [分析工位 3](../deep-analysis/SKILL.md#工位-3wiki-渐进路由--10-步推演核心准则已内联-02-三盘定价-核心标尺)。
    - **防降级校验**：必含 `regime`、`market_vector`（含 `delta_w_late`、`delta_over_late`）、图谱基因、四维契约卡与十步实证（含四时点轨迹与首发/伤停核实，禁空洞占位）。任一不符按 `blocked` 拦截。
-3. **推送**：全通过后落盘并直出唯一 7 列表 + 2 串 1（超 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；开球后标“迟到报告”）。
+3. **推送**：全通过后落盘并直出唯一 7 列表 + 2 串 1（超 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；原样保留分析卡的赛前、赛中、开球后发布或已知答案复演标签）。
 
 ## 4. 输入→输出与阻断示例（泛化占位，禁写历史队名）
 

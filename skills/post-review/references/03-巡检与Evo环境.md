@@ -36,11 +36,11 @@ RETURN_TO: 执行步骤 8.5
 
 #### ① 赛前分析补漏清单
 - **触发**：收到用户指定、发现未完成场次或检测到新数据；不按固定时刻、销售截止或距开球剩余时长筛选。
-- **状态机**：有 `## 跳过分析` → 跳过；有 `## 推荐` → 未开赛场次续补赛前缺项，已开赛场次转当前状态分析或迟到报告，完场场次转事后审计（禁止把事后信息倒灌成赛前预测）；仅有 `## 赛程抓取` → 非零场续阶段 1/2（零场需核实零场凭证后跳过）；已有全部 `cards/{matchId}.yaml`（或 `## 深度分析`）但无 `## 推荐` → 续阶段 3；什么都没有 → 全流程。
+- **状态机**：有 `## 跳过分析` → 跳过；有 `## 推荐` → 按 [M1 状态分流](#3-m1-原生绑定与探针步骤零终端零轮询) 核对缺项、迟到交付或赛后审计，不自动新开赛中分析；仅有 `## 赛程抓取` → 非零场续阶段 1/2（零场需核实零场凭证后跳过）；已有全部 `cards/{matchId}.yaml`（或 `## 深度分析`）但无 `## 推荐` → 续阶段 3；什么都没有 → 全流程。涉及取数均先过 M1 状态分流。
 
 #### ② 数据更新后的动态复核补漏清单（随时可触发）
 - **触发**：用户要求、收到新赔率/首发/伤停，或检测到物理 `.db` 更新；不要求距开球特定分钟数。
-- **双轨刷新**：
+- **双轨刷新**：先按 M1 状态分流确认本批允许刷新，再执行：
   - 核查正式首发与终盘剧烈异动，经 `match-scraper` 礼貌排队重抓并**原子更新唯一物理存证 `data/{销售日}/{matchId}.db`（七表、0 视图；停旧 Task 后新签复核 `task_id`，禁重写人类简报 `.md`）**；
   - 经 EvoOntology 语义通道重跑 6 个标准 SQL 并结合原契约卡复核，输出【维持原判】、【微调修正】或【物理熔断】；抓取或校验失败置顶报警并记待办，绝不伪造记录。
 
@@ -61,17 +61,22 @@ RETURN_TO: 执行步骤 8.5
 - **批前单次 `validate_semantics` + 流水线交叠预建（为什么 `configure` 交叠安全）**：每个批次/销售日只需在首轮**同轮并发调用** `ontology_workflow_status` + `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` + 第 1 场 `configure_ontology_project`（无需按 N 场重复调用 `validate_semantics`）；由于官方 `start_ontology_task` 会在启动瞬间把当前 `project.json` 的 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故第 $k$ 场 `start_ontology_task` 返回后，**下一轮即可同轮并发执行第 $k$ 场 `ev_m1_probe` 与第 $k+1$ 场 `configure_ontology_project(replace=true)`**（不会覆盖已启动旧 `task_id` 的绑定源，节省 $N+1$ 轮串行等待）；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 
 ### 3. M1 原生绑定与探针步骤（零终端、零轮询）
+0. **取数前状态分流（主会话执行，唯一规则归属）**：先核实任务目的，再用进货工位的赛程／状态凭证核实比赛状态。常规预测、重新分析或刷新重推，尽量抓取较新数据，按本批实际采集截止重新签发，不自动沿用旧卡截止；未开赛标赛前，已开赛标赛中，完场取新资料标事后分析，不计赛前预测。历史测试、盲测或明确指定过去时点的复演才固定原快照；赛后对账保留原预测，不重写历史。状态不明先核实，不把已开赛或完场自动当成历史测试；新资料不得覆盖历史测试原件。盲测核实状态时不读取或传递目标赛果，未见答案且采集与信息隔离凭证齐全才称盲测；已见答案标复演，缺证如实说明。
 1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件。
-2. **先复用已签发凭证**：若本场有效 `task_id`、`ev_m1_probe` 回执与契约卡凭证齐全且 `db_sha256` 未变，直接复用（按 `04-Worker可靠性协议.md` 核对），**禁止调用总表轮询或按场重复建入口**。
+   - **本批信息时点（唯一签发归属）**：`work_order.evidence_cutoff_at` 是本批资料的信息截止，不是接单时间窗口。常规分析与刷新重推采用本批全部取数完成后的真实冻结时点，不沿用旧卡截止。固定过去时点的测试／复演采用指定截止；未指定时沿用原卡截止，无原卡则用原快照的真实采集时点，缺凭证不补造。时间用带显式时区的 ISO-8601，不用距开球小时数限制接单。
+   - **快照采集凭证**：复用进货回执中绑定该 `db_sha256` 的原始 `fetched_at`，以本批输入最晚的真实采集时间填写 `method_notes.snapshot_captured_at`；禁止用文件修改时间、最大变盘时间或当前时间补造历史采集凭证。历史盲测要求采集不晚于目标截止；缺证只是不准宣称盲测通过，不把事后资料伪装成旧快照。
+   - **阶段与赛况**：`method_notes.analysis_phase` 为 `prematch` 或 `live`；赛前历史测试或复演用前者，是否已见答案单独标注。赛中须由主会话复用进货工位原 `ScoreRecord`，核对比赛身份、实际进行中状态及不晚于截止的采集回执，在 `method_notes.match_status_receipt` 保留原凭证与来源指针；不修改提供方返回结构。历史盲测不读取或传递目标赛果。
+   - **签发与留痕**：主会话把同一凭证随工单交付，Worker按 [分析工位1与2](../../deep-analysis/SKILL.md) 渲染六查询；阶段、快照、截止或哈希变化须重新签发，不改旧 Task 绑定。最终卡复用 `data_ref.odds_cutoff` 保存信息截止，原 `research.odds_companies_time` 保存阶段、采集时点与来源指针；不增加数据库列或平行台账。
+2. **先复用已签发凭证**：仅在本场有效 `task_id`、`ev_m1_probe` 与契约卡齐全，且阶段、快照、截止、哈希与本体版本均匹配时复用（按 `04-Worker可靠性协议.md` 核对），**禁止调用总表轮询或按场重复建入口**。
 3. **验证激活本体（整批 1 次）**：`validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` → 确认 `passed: true`、`errors: []` 与 `version`。
 4. **独占绑定与同步 Workload（每场串行）**：
    - `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
-   - `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表全量赛前数据与变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
+   - `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表本批阶段数据与信息截止内变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
 5. **启动 `task_id` 与首条身份探针（`ev_m1_probe`）**：
    - `start_ontology_task(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得 `task_id`；
    - `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息';")`（只查 1 行身份，防截断）；
    - 确认 `status == "ok"` 且 `result.truncated == false`（或同 `event_id` 合法 `already_recorded` 且 `result_truncated == false`），返回恰好 1 行且 `比赛ID/主队/客队/开球时间/销售日` 与工单及 `db_sha256` 吻合方可签发；不符即失败闭合本 Task 并停线。
-6. **签发 M1 凭证**：将 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id)` 及探针结果随工单交付阶段 2；派单前与封存前复核哈希。
+6. **签发 M1 凭证**：将 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id, evidence_cutoff_at)`、上列 `method_notes` 时点与阶段凭证及探针结果随工单交付阶段2；派单前与封存前复核哈希。
 
 ### 4. 七表/字段变更与运行态提交边界
 - **重抓/改表**：七表结构不变时临盘重抓须先闭合旧 Task 再签新 `task_id`；`ALTER/DROP/RENAME` 时须同步更新 `mappings.json` / `evidence.json` 后跑 `validate_semantics` 与真实探针。

@@ -53,7 +53,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-dat
 ```text
 {python} skills/match-scraper/scripts/ingest_spider.py --match-id {matchId} --sales-date {YYYY-MM-DD} --home {主队} --away {客队} --output {jsonl} [--force]
 ```
-按 `config/datasources.json` 发 20 请求（`1x2d.js` 末位；`ah_42.html`/`ou_42.html` 维持 42 槽位），写 20 行仓库外 JSONL。10 分钟内同场完整缓存自动跳过（`ok:false, cached:true`），仅主人说“重新分析”才加 `--force`。常规日志用 `WARNING`，主会话只取摘要。
+按 `config/datasources.json` 发 20 请求（`1x2d.js` 末位；`ah_42.html`/`ou_42.html` 维持 42 槽位），写 20 行仓库外 JSONL。取数前按 [M1 状态分流](../post-review/references/03-巡检与Evo环境.md#3-m1-原生绑定与探针步骤零终端零轮询) 决策；需刷新时加 `--force` 绕过 10 分钟完整缓存（`ok:false, cached:true`），历史测试不覆盖原快照。常规日志用 `WARNING`，主会话只取摘要。
 
 ### 2.1 核销、防串号与失败语义
 
