@@ -13,7 +13,7 @@ metadata: { "emoji": "📊" }
 |---|---|---|
 | **1. 接单** | 核对 `work_order`、主客队名、`kickoffTime`、证据时点与 M1 绑定 `evo_task_id` | 身份不符/缺 `evo_task_id` → 停线退回主会话 |
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
-| **3. 推演** | 扫 `wiki/index.md#三`（按需点开 **2~3 张** `status:stable` 卡并核 `not:`）→ 走完 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
+| **3. 推演** | 扫 `wiki/index.md#三` → 按工位 3 的渐进阅读与使用核对完成 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
 | **5. 交接** | **直接 `write_file` 落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
 
@@ -263,7 +263,11 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 ## 工位 3：Wiki 渐进路由 + 10 步推演核心准则（已内联 `02-三盘定价` 核心标尺）
 
-> **OKF v0.2 渐进披露硬锁**：必须打开 `wiki/index.md` **§三（9条路由）** 逐行对照当场初盘、拐点与 `delta_w_late`；仅点开真实命中的 **最多 2~3 张** `wiki/` 卡，核验 `status: stable` 且未触碰 YAML `not:`（命中 `not:` 则改按 `instead`）；`draft/deprecated` 禁作裁决依据；命中写入 `wiki_scan` 与 `wiki_hits`。
+> **渐进阅读（OKF v0.2 §8；张数为本地预算）**：先打开 `wiki/index.md` §三的 9 条路由，逐行对照当场初盘、拐点与 `delta_w_late`；默认从 2–3 张相关卡起读，不为凑数多读。定义不清、反证未决或来源待核对时，沿特征、战法和证据链接追加必要章节，在对应 `ten_steps` 简述所解决的问题；没有战法命中也可查特征。评估卡按评分、校准或比较问题读取，不要求每场贯穿全库；同源证据不因跨卡重复引用而多投票。优先合并读取、复用结果，遵守既有工具总预算；关键证据仍不足按原停线规则处理。
+>
+> **适用性与使用核对**：`status` 缺省按 stable，缺少可选信任元数据不拒读；`draft/deprecated` 不作当前裁决依据。核对适用范围与 `not:`，命中否定条件则按 `instead` 转查；陈旧与状态分开，时效疑点记入原 `risks`，维护按现有工位处理。`wiki_scan.matched` 只数九条路由的匹配数，不等于读卡数或采纳数；`wiki_hits` 只记采纳项，原 `page` 定位到 Wiki 相对路径及相关章节，`trigger` 写当场证据，`effect` 写它改变、约束或确认了什么判断，`not_check` 如实记录核对。候选被排除的理由写原 `competing_explanation`，缺证写原 `doubts/risks`；扫描完整且无适用项或候选全部被反证排除时，允许 `wiki_hits: []` 并在原栏位说明原因，禁止为交付编造命中。
+>
+> **主会话引用核对**：复用当次真实读取内容或带可核对原句与 `source_location` 的 Graphify 结果；只有索引摘要、路径或 Worker 自述不足以证明关键引用，缺口仅补读相关章节。无独立阅读凭证就不声称已验证阅读，不捏造事件号，不把 Evo 数据回执当 Wiki 阅读证明；知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
 > **初盘四骨架与三张力内联速查（免读 `02-三盘定价.md`）**：
 > - **四骨架**：① **实盘（均势）** `0 / ±0.25`（主胜 `2.15–2.95`，无走水缓冲或输半）；② **错盘（浅/中盘）** `±0.5` 生死盘（主胜 `1.85–2.10`，无走水全输全赢，真假强分水岭）；③ **中深缓冲盘** `±0.75 / ±1.0`（赢1球赢半或走水，重点盯 `w_fair` 与退盘分歧）；④ **深盘** `>= ±1.25`（主胜 `<= 1.40`，必防 1 球小胜赢球输盘与掩护出货）。
 > - **三张力标量（`market_vector.tension_scalars`）**：`delta_p_pin`（平博最新与初盘 OO-EPC 差）、`revert_ratio`（中盘极值回吐比 + 末段 `delta_w_late` / `delta_over_late`）、`ah_euro_gap`（实盘水与 $w_{\text{fair}}$ 折合差）。
