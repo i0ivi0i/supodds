@@ -243,24 +243,67 @@ SELECT
 FROM read_json_auto('{file}');
 
 CREATE TEMP TABLE match_meta AS
-SELECT
-  trim(f[2]) AS match_id,
-  '{YYYY-MM-DD}' AS sales_date,
-  trim(f[1]) AS match_no,
-  trim(f[3]) AS league,
-  trim(f[4]) AS home_team,
-  trim(f[5]) AS away_team,
-  trim(f[6]) AS kickoff_at,
-  'data/{YYYY-MM-DD}/meta.md' AS source
-FROM (
-  SELECT string_split(trim(line, '|'), '|') AS f
+WITH all_lines AS (
+  SELECT
+    unnest(range(1, len(lines_arr) + 1)) AS ln,
+    trim(replace(unnest(lines_arr), chr(13), '')) AS raw_line,
+    list_transform(
+      string_split(trim(trim(replace(unnest(lines_arr), chr(13), '')), '|'), '|'),
+      lambda x: trim(x, ' ' || chr(9))
+    ) AS f
   FROM (
-    SELECT unnest(string_split(content, chr(10))) AS line
+    SELECT string_split(content, chr(10)) AS lines_arr
     FROM read_text('data/{YYYY-MM-DD}/meta.md')
-  ) lines
-  WHERE trim(line) LIKE '|%'
-) cells
-WHERE trim(f[2]) = (SELECT match_id FROM endpoint_payload LIMIT 1);
+  ) src
+),
+hdr AS (
+  SELECT
+    ln AS hdr_ln,
+    list_position(f, '场次编号') AS idx_no,
+    coalesce(nullif(list_position(f, '比赛 ID'), 0), list_position(f, '比赛ID')) AS idx_id,
+    list_position(f, '联赛') AS idx_lg,
+    list_position(f, '主队') AS idx_home,
+    list_position(f, '客队') AS idx_away,
+    coalesce(nullif(list_position(f, '开球时间'), 0), list_position(f, '开球时间（北京时间）')) AS idx_ko
+  FROM all_lines
+  WHERE raw_line LIKE '|%'
+    AND coalesce(list_position(f, '场次编号'), 0) > 0
+    AND (coalesce(list_position(f, '比赛 ID'), 0) > 0 OR coalesce(list_position(f, '比赛ID'), 0) > 0)
+    AND coalesce(list_position(f, '联赛'), 0) > 0
+    AND coalesce(list_position(f, '主队'), 0) > 0
+    AND coalesce(list_position(f, '客队'), 0) > 0
+    AND (coalesce(list_position(f, '开球时间'), 0) > 0 OR coalesce(list_position(f, '开球时间（北京时间）'), 0) > 0)
+  ORDER BY ln
+  LIMIT 1
+),
+table_end AS (
+  SELECT coalesce(
+    (SELECT min(a.ln) FROM all_lines a CROSS JOIN hdr h WHERE a.ln > h.hdr_ln AND a.raw_line NOT LIKE '|%'),
+    999999999
+  ) AS end_ln
+),
+aligned AS (
+  SELECT
+    r.f[h.idx_id] AS match_id,
+    '{YYYY-MM-DD}' AS sales_date,
+    r.f[h.idx_no] AS match_no,
+    r.f[h.idx_lg] AS league,
+    r.f[h.idx_home] AS home_team,
+    r.f[h.idx_away] AS away_team,
+    r.f[h.idx_ko] AS kickoff_at,
+    'data/{YYYY-MM-DD}/meta.md' AS source
+  FROM all_lines r
+  CROSS JOIN hdr h
+  CROSS JOIN table_end t
+  WHERE r.raw_line LIKE '|%'
+    AND r.ln > h.hdr_ln
+    AND r.ln < t.end_ln
+    AND len(r.f) >= greatest(h.idx_no, h.idx_id, h.idx_lg, h.idx_home, h.idx_away, h.idx_ko)
+    AND r.f[h.idx_id] NOT LIKE ':%'
+    AND r.f[h.idx_id] NOT LIKE '-%'
+)
+SELECT * FROM aligned
+WHERE match_id = (SELECT match_id FROM endpoint_payload LIMIT 1);
 
 CREATE TEMP TABLE euro_snapshot AS
 WITH raw AS (

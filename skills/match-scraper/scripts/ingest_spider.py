@@ -1149,6 +1149,34 @@ def _atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
+def _parse_primary_meta_rows(lines: list[str]) -> tuple[dict[str, int], int, list[tuple[int, list[str]]]]:
+    """Locate the primary schedule table in meta.md and return (col_map, id_idx, [(line_idx, cells)])."""
+    col_map: dict[str, int] = {}
+    id_idx = -1
+    rows: list[tuple[int, list[str]]] = []
+    in_table = False
+    for line_idx, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            if in_table:
+                break
+            continue
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        if all(set(c) <= set("-: ") for c in cells) and any("-" in c for c in cells):
+            continue
+        if not in_table:
+            cand_map = {name: i for i, name in enumerate(cells)}
+            cand_id = next((cand_map[k] for k in ("比赛 ID", "比赛ID") if k in cand_map), None)
+            if cand_id is not None and ("主队" in cand_map or "场次编号" in cand_map):
+                col_map = cand_map
+                id_idx = cand_id
+                in_table = True
+            continue
+        if id_idx < len(cells) and cells[id_idx].isdigit():
+            rows.append((line_idx, cells))
+    return col_map, id_idx, rows
+
+
 def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
     """Derive current match data status ([待进货]/[已进货]/[已推演]) from disk truth."""
     status_map: dict[str, str] = {}
@@ -1156,18 +1184,12 @@ def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
     # Legacy dates without cards/ retain [已推演] from meta.md; never retain stale [已进货] without a .db.
     if not cards_dir.is_dir() and meta_path.exists():
         try:
-            status_col_idx: int | None = None
-            for line in meta_path.read_text(encoding="utf-8").splitlines():
-                stripped = line.strip()
-                if not stripped.startswith("|") or "---" in stripped:
-                    continue
-                cells = [c.strip() for c in stripped.strip("|").split("|")]
-                if "比赛 ID" in cells and "数据状态" in cells:
-                    status_col_idx = cells.index("数据状态")
-                elif len(cells) >= 8 and cells[1].isdigit():
-                    idx = status_col_idx if status_col_idx is not None and status_col_idx < len(cells) else len(cells) - 1
-                    if cells[idx] == "[已推演]":
-                        status_map[cells[1]] = "[已推演]"
+            col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+            status_col_idx = col_map.get("数据状态")
+            if status_col_idx is not None:
+                for _, cells in rows:
+                    if status_col_idx < len(cells) and cells[status_col_idx] == "[已推演]":
+                        status_map[cells[id_idx]] = "[已推演]"
         except OSError:
             pass
     for db_file in day_dir.glob("*.db"):
@@ -1274,29 +1296,26 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
     if not meta_path.exists() or not score_map:
         return False
     lines = meta_path.read_text(encoding="utf-8").splitlines()
+    col_map, id_idx, rows = _parse_primary_meta_rows(lines)
+    status_idx = col_map.get("状态")
+    if status_idx is None:
+        return False
     changed = False
-    new_lines: list[str] = []
-    status_idx: int | None = None
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith("|") and "---" not in stripped:
-            cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if "比赛 ID" in cells and "状态" in cells:
-                status_idx = cells.index("状态")
-            elif len(cells) >= 8 and cells[1] in score_map:
-                idx = status_idx if status_idx is not None and status_idx < len(cells) else len(cells) - 2
-                rec = score_map[cells[1]]
-                if rec["status"] == "completed" and rec["score"]["home"] is not None:
-                    new_state = f"已完场 ({rec['score']['home']}:{rec['score']['away']})"
-                else:
-                    new_state = rec.get("status_cn", cells[idx])
-                if cells[idx] != new_state:
-                    cells[idx] = new_state
-                    changed = True
-                line = "| " + " | ".join(cells) + " |"
-        new_lines.append(line)
+    for line_idx, cells in rows:
+        mid = cells[id_idx]
+        if mid in score_map and status_idx < len(cells):
+            rec = score_map[mid]
+            new_state = (
+                f"已完场 ({rec['score']['home']}:{rec['score']['away']})"
+                if rec["status"] == "completed" and rec["score"]["home"] is not None
+                else rec.get("status_cn", cells[status_idx])
+            )
+            if cells[status_idx] != new_state:
+                cells[status_idx] = new_state
+                lines[line_idx] = "| " + " | ".join(cells) + " |"
+                changed = True
     if changed:
-        _atomic_write_text(meta_path, "\n".join(new_lines) + "\n")
+        _atomic_write_text(meta_path, "\n".join(lines) + "\n")
     return changed
 
 
@@ -1379,6 +1398,34 @@ def _verify_sqlite_invariants(db_path: Path, expected_match_id: str = "") -> tup
         )
         if info_cnt != 1 or bad_types != 0:
             failed.append(f"team_info_types:info={info_cnt},bad={bad_types}")
+        else:
+            info_row = conn.execute(
+                'SELECT "竞彩编号", "联赛", "主队", "客队", "开球时间", "销售日" '
+                'FROM "球队基本情况" WHERE "数据类型" = \'比赛信息\''
+            ).fetchone()
+            invalid_tokens = {"-", "--", "未开赛", "已完场", "[待进货]", "[已进货]", "[已推演]", "[官方未开盘]", "无", "NULL"}
+            mno, lg, home, away, ko, sdate = [("" if v is None else str(v)) for v in info_row]
+            for label, val, allow_digits in (
+                ("match_no", mno, True),
+                ("league", lg, False),
+                ("home_team", home, False),
+                ("away_team", away, False),
+            ):
+                if not val or val != val.strip() or val in invalid_tokens or (not allow_digits and val.isdigit()):
+                    failed.append(f"team_info_meta_invalid:{label}={val!r}")
+            if home and home == away:
+                failed.append(f"team_info_meta_invalid:home_equals_away={home!r}")
+            for label, val, pattern, fmt in (
+                ("kickoff_at", ko, r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", "%Y-%m-%d %H:%M"),
+                ("sales_date", sdate, r"\d{4}-\d{2}-\d{2}", "%Y-%m-%d"),
+            ):
+                if not re.fullmatch(pattern, val):
+                    failed.append(f"team_info_meta_invalid:{label}={val!r}")
+                else:
+                    try:
+                        datetime.strptime(val, fmt)
+                    except ValueError:
+                        failed.append(f"team_info_meta_invalid:{label}={val!r}")
         return {
             "db_path": str(db_path),
             "journal_mode": jmode,
@@ -1435,28 +1482,22 @@ def run_sync_status_mode(args: argparse.Namespace, root: Path) -> int:
         )
     status_map = _existing_data_status_map(meta_path, day_dir)
     lines = meta_path.read_text(encoding="utf-8").splitlines()
+    col_map, id_idx, rows = _parse_primary_meta_rows(lines)
+    status_col_idx = col_map.get("数据状态")
     changed = False
     updated_rows: dict[str, dict[str, str]] = {}
-    new_lines: list[str] = []
-    status_col_idx: int | None = None
-    for line in lines:
-        stripped = line.strip()
-        if stripped.startswith("|") and "---" not in stripped:
-            cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if "比赛 ID" in cells and "数据状态" in cells:
-                status_col_idx = cells.index("数据状态")
-            elif len(cells) >= 8 and cells[1].isdigit():
-                mid = cells[1]
-                idx = status_col_idx if status_col_idx is not None and status_col_idx < len(cells) else len(cells) - 1
+    if status_col_idx is not None:
+        for line_idx, cells in rows:
+            mid = cells[id_idx]
+            if status_col_idx < len(cells):
                 target_state = status_map.get(mid, "[待进货]")
-                if cells[idx] != target_state:
-                    updated_rows[mid] = {"from": cells[idx], "to": target_state}
-                    cells[idx] = target_state
+                if cells[status_col_idx] != target_state:
+                    updated_rows[mid] = {"from": cells[status_col_idx], "to": target_state}
+                    cells[status_col_idx] = target_state
+                    lines[line_idx] = "| " + " | ".join(cells) + " |"
                     changed = True
-                line = "| " + " | ".join(cells) + " |"
-        new_lines.append(line)
     if changed and not args.no_write:
-        _atomic_write_text(meta_path, "\n".join(new_lines) + "\n")
+        _atomic_write_text(meta_path, "\n".join(lines) + "\n")
     print(
         json.dumps(
             {
@@ -1569,12 +1610,8 @@ def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) ->
     else:
         meta_path = root / "data" / args.sales_date / "meta.md"
         if meta_path.exists():
-            for line in meta_path.read_text(encoding="utf-8").splitlines():
-                s = line.strip()
-                if s.startswith("|") and "---" not in s:
-                    cells = [c.strip() for c in s.strip("|").split("|")]
-                    if len(cells) >= 2 and cells[1].isdigit():
-                        target_ids.append(cells[1])
+            _, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+            target_ids = [cells[id_idx] for _, cells in rows]
 
     ts = int(time.time() * 1000)
     sched_url = f"{contract.base_urls.get('schedule', 'https://jc.titan007.com/xml/bf_jc.txt')}?{ts}"
