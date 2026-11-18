@@ -1,0 +1,277 @@
+worker_receipt:
+  state: completed
+  matchId: '2981519'
+  evo_task_id: task_4d6a821e7e17445a961812562eb708cd
+  ontology_version: ontology_v9
+  db_path: data/2026-11-17/2981519.db
+  db_sha256: 628418FFA2938FC6F5C3D646D3B6E8C02178D19BE7D4653E44152B0AA9F01DC2
+announce:
+  comprehensive_assessment:
+    match_header: '[竞彩编号未核实] | 2981519 | 以色列 vs 奥地利 | 开球 2026-11-18 03:45 | 分析 2026-11-17 21:20:43'
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 以色列+0.75（平博主盘，防守）
+      ou: 首选大2.75（皇冠）；次选小3.25（马会）
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜22.85% / 平23.38% / 负53.77%（平博177最新OO-EPC，市场基准）
+    coverage: PARTIAL(20/21)，缺1129；核心4家齐；AH6/7且48合法空；OU7/7
+    key_points:
+    - 平博客胜1.57→1.52→1.89→1.83；去水客胜62.05%→53.77%，优势回落但仍高于其余两端。
+    - 皇冠客让0.75→1→0.75→0.5@客0.87；平博0.5→0.75@客1.07→1.05，主流分歧限制穿盘判断。
+    - 大小2.75回升3，平博3@大0.90小0.99；皇冠仍2.75@大0.84；不能把不同盘位水值直接比较。
+    doubts:
+    - 没有投注额或成交分布；所谓吸引客胜与平局筹码偏少只是条件假设。
+    - 原网页采集时点在当前恢复上下文不可得；本卡只用于本次既有库赛前分析，不作历史盲测凭证。
+    contradictions:
+    - 欧-亚：半球低水与53.77%客胜基准大体吻合，但平博半一高水比商业主盘深0.25档，不能宣称全市场共同防两球。
+    - 亚-大：客队让幅较早盘回撤、大小恢复3，支持开放胜负但同时给主队得分机会。
+    - 欧-大：客胜仍第一与3球空间不矛盾；高平4.08不等于平局不发生。
+    confidence: 中
+    risks:
+    - 首发0行；主队伤停0行只表示本库无记录，不保证全员健康；奥地利3名伤停有名录但无发布时间。
+    - PARTIAL覆盖，缺体彩1129无法核对零售剪刀差；不列串关核心。
+    - 未采积分与出线、场地、双赛间隔及球员分钟；不得补造战意或疲劳。
+    - 平博与商业让幅分歧；以色列+0.75在客仅赢1球时输半，与客胜首选的组合体现防守而非无风险。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2981519'
+      league: 欧国联 B3
+      homeTeam: 以色列
+      awayTeam: 奥地利
+      kickoffTime: 2026-11-18 03:45
+      analysisTime: '2026-11-17 21:20:43'
+    regime:
+      league_tier: 国家队赛事
+      ah_tier_and_refund: 客让中深缓冲盘(-1.0起；最新平博-0.75) ; half_refund
+      ou_tier: 开放大球(3.0)；皇冠2.75、马会3.25分歧
+    market_vector:
+      ah_line_water: 47：11-15 03:45 -1@客0.95→11-15 07:21客0.85→11-17 05:24 -0.5@客0.87→18:45 -0.75@客1.07→19:26客1.05；3：初-0.75@客0.85→-1→05:27 -0.75@客1.05→05:28 -0.5@客0.84→12:35客0.87
+      euro_1x2: 177：11-15 03:45 5.12/4.30/1.57→07:21 5.76/4.49/1.52→11-17 05:55客1.89→19:31 4.17/4.08/1.83；545最新3.55/3.80/1.87；80最新3.31/3.78/1.84
+      ou_line_water: 47：11-15 03:45 3@大0.93→19:50 2.75@0.81→11-17 13:03 3@1.05→13:13 2.75@0.82→13:17 3@1.01→19:27 3@0.88→19:31 3@0.90；3：3→2.75@大0.84
+      tier_divergence: 8核非体彩客胜去水51.20%~56.31%均居首；47半一高水、3/1/8半球低水；2必发客胜1.58→1.75且初抽水19.46%，不把它当净资金流；1129无报价
+      tension_scalars:
+        delta_p_pin: 客胜-8.28个百分点
+        revert_ratio: 47客胜极值1.89回1.83，局部回落不抹早盘1.52→1.89；同盘delta_w_late=-0.02，delta_over_late=+0.02
+        ah_euro_gap: 半球理论零抽水客水约0.860，与皇冠实水0.87接近；半一净胜1球半赢，缺边际净胜分布，不唯一反算穿盘率
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 1
+    wiki_hits:
+    - page: features/asian-handicap-euro-mapping.md#22-亚盘三类盘口精算代数与3-方程-4-未知数走盘欠识别证明
+      status: stable
+      not_check: passed：按客让负号取客水；未把半一分裂盘当普通二元；未将欧指回升一刀切作弃守
+      trigger: 47 -0.75@客1.05，3 -0.5@客0.87；177客53.77%
+      effect: 保留客胜与不追穿盘的区别；将AH选择置于以色列受让防守，并用平局次选覆盖受让拿分端
+    - page: features/lineup-bayesian-dynamics.md#12-伤停不背锅律anti-injury-bait的贝叶斯精算本质
+      status: stable
+      not_check: passed：不按3人伤停机械扣胜率；无首发窗口不套首发逆势100%判断；不运行泊松
+      trigger: 客德米尔、A·普拉斯、X.施拉格3行伤停；首发0行，主无伤停记录
+      effect: 伤停与盘口一起审；不能断言此轮退盘由新伤导致，保留【定价已消化】为待验证假设
+    data_ref:
+      ontology_version: ontology_v9
+      evo_task_id: task_4d6a821e7e17445a961812562eb708cd
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 三批4+3+3，skipped=[]；20条block逐条核对；七表均实际读取
+      euro_coverage: PARTIAL20/21，1129缺，核心177/281/545/80全
+      db_path: data/2026-11-17/2981519.db
+      db_sha256: 628418FFA2938FC6F5C3D646D3B6E8C02178D19BE7D4653E44152B0AA9F01DC2
+      odds_cutoff: '2026-11-17T19:50:36.2690146+08:00'
+      devig: Goto-OO-EPC-Batch，8核非体彩，errors=[]
+      coverage: 欧20/21；AH6+1合法空；OU7/7；首发0明确未发布
+      coverage_manifest:
+      - dimension: 比赛信息
+        table: 球队基本情况
+        expected_rows: 1
+        observed_rows: 1
+        state: present
+        event_id: q1_2981519
+        count_event_id: ev_m1_probe
+        result: ok; truncated=false
+      - dimension: 双方伤停
+        table: 球队基本情况
+        expected_rows: 3
+        observed_rows: 3
+        state: present
+        event_id: q1_2981519
+        count_event_id: q1_2981519
+        result: 客3主0记录，未断言主健康；ok; truncated=false
+      - dimension: 首发
+        table: 球队基本情况
+        expected_rows: 22
+        observed_rows: 0
+        state: valid_empty
+        event_id: q1_2981519
+        count_event_id: q1_2981519
+        result: 阵容未发布；ok; truncated=false
+      - dimension: 欧指静态及全时序
+        table: 欧指+欧指变盘
+        expected_rows: 21
+        observed_rows: 20
+        state: present
+        event_id: q2_2981519
+        count_event_id: q2_2981519
+        result: PARTIAL缺1129；20家正数初最新；ok; truncated=false
+      - dimension: 亚盘静态与阶段时序
+        table: 亚盘+亚盘变盘
+        expected_rows: 7
+        observed_rows: 6
+        state: present
+        event_id: q3_2981519
+        count_event_id: q3_2981519
+        result: 7行骨架；6实到；48原HTTP200 hasData0合法空；阶段流水7/23/25/31/89/44/0；ok; truncated=false
+      - dimension: 大小静态与阶段时序
+        table: 大小球+大小球变盘
+        expected_rows: 7
+        observed_rows: 7
+        state: present
+        event_id: q4_2981519
+        count_event_id: q4_2981519
+        result: 7实到；流水3/9/32/36/67/45/3；ok; truncated=false
+      - dimension: 亚盘关键帧
+        table: 亚盘变盘
+        expected_rows: 53
+        observed_rows: 53
+        state: present
+        event_id: q5_2981519
+        count_event_id: q3_2981519
+        result: 6实到CID，53关键帧；时间ASC，首末跳档极值；ok; truncated=false
+      - dimension: 大小关键帧
+        table: 大小球变盘
+        expected_rows: 41
+        observed_rows: 41
+        state: present
+        event_id: q6_2981519
+        count_event_id: q4_2981519
+        result: 7CID，41关键帧；ok; truncated=false
+      task_completion:
+        status: completed
+        verified_by: finish_ontology_task
+        recorded_at: '2026-11-17T21:21:13+08:00'
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2981519+2026-11-17 21:20:43
+        odds_companies_time: 本批prematch；截止2026-11-17T19:50:36.2690146+08:00；同刻为主会话收到正式库回执时点，原网页fetched_at未恢复，不作历史盲测。实际最新177为19:31，AH47为19:26，OU47为19:31；不是终盘。
+        injury_source: q1_2981519球队基本情况：奥地利德米尔右边锋膝关节、A·普拉斯左中场腿筋、X.施拉格中前卫腿筋；主无记录；阵容0行
+        graphify: BFS depth2 budget1200；图导航有裁剪，仅作定位；核心引用实际补读正文。未用图替代物理数据。
+        source_snapshot: 原进货GATE_FINAL、M1身份已通过；不重抓不读人类简报不改DB
+      audit_preview:
+        outer_result_truncated: true
+        note: 官方完结回执对大查询与语义事件为裁剪预览；六SQL原实时输出逐条result.truncated=false，语义三批skipped=[]；不抹除外层标记、不拿预览证明完整性。
+    decision:
+      context:
+        injury_verification: 客3主0记录，首发未发布；【定价已消化】只作候选假设
+        motivation: 仅知欧国联B3；积分、出线及场地未知
+        not_collected: 投注额、球员分钟、间隔、独立技术统计按现有设计缺失，未补造
+      primary: 负
+      secondary: 平
+      AH: 以色列+0.75（平博主盘，防守）
+      OU: 首选大2.75（皇冠）；次选小3.25（马会）
+      three_dimensions:
+        winner: 奥地利首选独赢；平局次选；以色列独赢风险保留
+        margin: 不追客让0.75穿盘；以色列+0.75守平/小负，客赢1球仍输半，非保证
+        total_goals: 3附近双边争夺；大2.75遇3球赢半，小3.25遇3球赢半，仅作不同市场的参考情景
+      probabilities:
+        home: 0.2285
+        draw: 0.2338
+        away: 0.5377
+        source: 平博177最新OO-EPC四位小数，归一和1；市场镜像，未冒称独立校准模型
+      confidence: 中
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘客让1中深缓冲，退半球后47反复半一满水。47上盘水初0.95、低0.85、半一极1.07、末1.05；同盘末段-0.02。皇冠半一0.85→一球1.01→半一1.05→半球0.84→0.87，半球同盘+0.01；澳彩跨档无先前同盘谷，不造0。'
+      evidence: q3/q5：53帧，47最新19:26 -0.75@主0.86客1.05；3最新12:35 -0.5@主1.02客0.87；48合法空。
+    - step: 2
+      name: 欧指
+      answer: '[W2]20家完整报价，1129缺。177初5.12/4.30/1.57；极11-15 07:21 5.76/4.49/1.52；11-17 05:55客1.89；末4.17/4.08/1.83。客OO-EPC下降8.28点仍53.77%。545客1.67→1.52→1.87；80 1.51→1.43→1.84。不能把回吐说完全弃守。'
+      evidence: q2+devig_oo_epc_batch八核；全八家客胜仍单项第一。
+    - step: 3
+      name: 大小球
+      answer: '[W2]47：3@大0.93→2.75@0.81→3@1.05→2.75@0.82→3@1.01→0.88→0.90；同盘末+0.02，13:03峰至19:27谷-0.17，末回+0.02。3：3→2.75@0.89→0.87→0.84，delta=-0.03。高大球与高平不能当必分胜负。'
+      evidence: q4/q6 41帧；47最新3大0.90小0.99；48 3.25大1.15小0.62，非与3同盘。
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 只核实欧国联B3与主客身份；无积分与近期技统，不按队名编实力或必胜战意。Tversky小样本警戒：单次退盘也不是必冷因果。
+      evidence: q1及ev_m1_probe，未引外部近期赛果。
+    - step: 6
+      name: 伤停与阵容
+      answer: '[W4]主伤停0行≠无人伤，客德米尔、A·普拉斯、X.施拉格3人；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。标签【定价已消化】作为假设，缺伤停发布时间，不能认定新伤触发退盘或逆势硬顶。'
+      evidence: q1共4行=身份1+客伤停3；无阵容。
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚：皇冠半球客0.87与53.77%客胜基准基本吻合，47半一高水显示净胜球定价差，未达0.5档统一矛盾阈值但有流派分歧。亚-大：客让回撤而大球恢复3，主队得分能力不可抹除。欧-大：客胜第一与开放3并存，不能从进球盘唯一解出赛果。Constantinou区分半球与半一赔付；Levitt净赔付需筹码假设，避免高赔必冷。'
+      evidence: q2/q3/q4及实际阅读asian-handicap-euro-mapping §2.2/§2.5。
+    - step: 8
+      name: 跨市场变动
+      answer: 11-15强客压价后，11-17多家共同放宽客胜；47晚段加深半一和大小复3但商业仍半球，不伪称全体共振。没有注额，不能叫确认RLM；1129缺不臆测零售杀水。
+      evidence: q2时间锚+q5/q6，多机构更新时间不同。
+    - step: 9
+      name: 三端支撑、否定与落槌
+      answer: '[W1][W7]负：8核客胜均51.2%~56.3%居首，半球客低水仍防净胜1，故首负。平：47半一1.05叠高平4.08留防守出口，且平23.38%略高主22.85%，故次平。胜：主赔率5.12缩4.17及澳彩3.31支撑爆冷，但主胜仍不到客端一半，AH未退平手，现证不足升首；保留风险不归零。'
+      evidence: q2六派及八核去水；AH以色列+0.75，双选含平与受让端自洽；不能据一球分布未知断言穿盘。
+    - step: 10
+      name: 风险与落槌六问
+      answer: 看到：客概率首位但较初减弱、半一高水。错处：主端持续建仓或客半一恢复为真实新设防。弱端：主胜低于客且无盘口反转；平优先防守非确定。矛盾：47与商业让幅差。敢停：数据断裂不造数，现市场资料满足全量，缺首发降信。15%压力：若客概率相对下调15%，约45.70%，平相对上调15%约26.89%，仍需承认平/主共同尾部，双选不是保证。
+      evidence: F1/F2只作未来可核验触发约定；不声称已发生。
+    mechanism:
+      graph_genes: Graphify返回labels与source_location，无可核验node_id或完整边，未捏造节点ID；实际演绎链：features/asian-handicap-euro-mapping §2.2/2.5→盘型赔付→区分胜负与穿盘；features/lineup-bayesian-dynamics §1.2→不重复扣伤停；deep-water-resistance条件树→高平留对冲而非强判平。
+      contract_card:
+        selection_and_exclusion: 负/平。优势回撤不等于优势消失；平比主仅略高，主缩赔为明确风险。缺1129不编剪刀差。
+        key_decision: 皇冠与澳彩半球客0.87/0.84，177客53.77%仍首位支持客独赢；47半一1.05限制追穿盘，次平对冲。
+        bookmaker_hypothesis: 假设：若散户仍按初盘强客追净胜多球，恢复半一满水有吸收追穿盘资金的作用，客仅小胜或平都减轻穿盘赔付；无注额不能认定实际筹码位置。
+        competing_explanation: 另一解释是客实力修正后半球低水充分设防，47半一高水属于分仓而非诱多。九路由6局部命中，但高平较初4.30降低至4.08，未形成全网脉冲升深，故deep-water-resistance只保留冷平对冲，不套必平或强制反转；多家公允平半战法盘型不符，不采纳。
+        net_payout_logic: 全场平局令客独赢与客让盘口均输；客赢1球时客-0.75只赢半，主+0.75输半。哪个最少赔取决于真实筹码；高赔不自动等于低负债。
+        evo_block: 20项block已按本Task resolve和七表证据核对；PARTIAL20/21依既有门槛通过但不列串核心；AH48合法空附原凭证；无阵容不冒称全主力。
+        derivation_chain: 已有快照→身份/三批语义→六查询零SQL截断→8核去水→初盘/拐点/最新→三市场/伤停对质→负/平与受让防守→双反证与风险。
+    falsifiers:
+    - id: F1
+      statement: 客独赢优势继续坍塌则撤销客胜首位判断
+      metric: 平博177去水客概率与主流AH
+      trigger: 新资料中177客去水低于50%且47/3/8至少2家退至客让0.25或更浅；重新三端对质，不机械倒推历史
+      deadline: '2026-11-18T03:45:00+08:00'
+      source: 后续同场Evo七表；当前未触发、未重抓
+    - id: F2
+      statement: 反证半一高水的穿盘顾虑
+      metric: 47/3最新客让盘口与同盘客水
+      trigger: 新资料47和3均稳客让0.75或更深且客水<=0.90；证明当前流派分歧消失，复核受让防守与次选排序
+      deadline: '2026-11-18T03:45:00+08:00'
+      source: 后续同场Evo七表；当前3仍半球，不称已触发
+    premortem:
+      failed_because: 这场比赛最后输了，是因为主队赔率持续收紧确有新增有效信息，而我把客队仍居首的市场基准看得过重；无首发与筹码，没能辨清优势回落是正常修正还是反转起点。

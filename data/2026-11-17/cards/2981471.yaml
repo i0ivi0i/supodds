@@ -1,0 +1,89 @@
+worker_receipt: {"state":"completed","matchId":"2981471","evo_task_id":"task_6fe8a84be40741ee90bf497e015312b6","ontology_version":"ontology_v9","db_path":"data/2026-11-17/2981471.db","db_sha256":"b9c5312710e40aec2f72e4ea9774a803925e8edd35203992ca71a059b753715f"}
+announce:
+  comprehensive_assessment:
+    match_header: "周二006 | 2981471 | 丹麦 vs 挪威 | 开球2026-11-18 03:45 | 分析2026-11-18 01:35（北京时间）"
+    picks: {"1x2_primary":"负","1x2_secondary":"胜","ah":"亚盘挪威平手(0)，平局全退本；竞彩官方让球未采集","ou":"首选小3.5（平博/Bet365）；次选小3.25（弱）"}
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜37.6189% / 平22.7053% / 负39.6758%（177最新OO-EPC市场基准）"
+    coverage: "FULL(21/21)；AH7/7；OU7/7；阵容0行未发布"
+    key_points: ["均势0→主让0.25→退0；七家最新均平手且客水低于主水，47主1.02/客0.89、3为1.05/0.84、8为1.00/0.85。是主中盘优势消退，不把0称客让。","177主2.61→11-17 13:13低2.27→22:08高2.65→11-18 01:10最新2.59；客2.55→05:20高2.84→22:08低2.42→最新2.46。原主赔率中盘回吐94.12%，非概率回吐。","八核最新客概率177/2/545/281/80/432/115/82分别39.6758/39.4225/40.7584/40.2407/40.9438/40.9015/38.8566/37.9680%，82主客等权；客相对主仅领先2.0569pp。","OU由3升3.25/3.5。47最新3.5大1.04/小0.83、8为1.03/0.83，42小0.79；1/3/12仍3.25大0.80/0.82/0.84。首小3.5防四球门槛，非锁低比分。"]
+    doubts: ["22人首发未发布；积分、出线、轮换、负荷、伤停新闻时钟未知，不用队名补战意。","注额与成交量未采集，三端真空度未知；必发仅报价，不能声称真实资金流。"]
+    contradictions: ["欧-亚：177轻倾客与七家0客低水相符；未升客让限制强度。82主客2.50、115主2.45/客2.40保留主胜反证。","亚-大：撤主让与提高总分可共存；3.5小低非低总分锁死，3.25大低反对过度压小。","欧-大：20家非体彩均升平与高总分相容；高平或驱赶筹码，但无注额/低平/极小球证据，不硬锁平。"]
+    confidence: "中"
+    risks: ["主客窄差、无客让；AH末帧距开球2.5至5.3小时，最新非终盘；不作串关核心。","首负次胜漏平22.7053%，客0平退本不等于胜负平命中或组合保证盈利。","主5客1伤停且安德森仅疑似；定价已消化仅避免重复扣分，不证公布时间/战力损失。","OU信心较低；Graphify1200-token结果截断，仅导航；关键知识另实读两特征。"]
+  memory_summary:
+    card_version: 3
+    identity: {"matchId":"2981471","league":"欧国联 A4","homeTeam":"丹麦","awayTeam":"挪威","kickoffTime":"2026-11-18 03:45","analysisTime":"2026-11-18 01:35"}
+    regime: {"league_tier":"国家队赛事","ah_tier_and_refund":"均势0→主让0.25→0；当前full_refund平局全退本，中盘half_refund单列","ou_tier":"开放大球(>=2.75)，当前3.25/3.5分歧"}
+    market_vector:
+      ah_line_water: "47四时点：t0 11-14 20:15 0@0.93/0.88；t_ext1 11-17 13:13主让0.25@1.02/0.88；t_ext2 22:08退0@1.05/0.86；t_latest 11-18 01:13 0@1.02/0.89。3最新01:06 0@1.05/0.84；1最新11-17 22:30 0@0.98/0.86，主/客水。"
+      euro_1x2: "177 t0 11-14 20:15 2.61/3.54/2.55；t_ext1 11-17 13:13主低2.27（05:20客高2.84）；t_ext2 22:08主高2.65/客低2.42；t_latest 11-18 01:10 2.59/4.20/2.46。115最新11-17 23:16 2.45/3.80/2.40，545最新11-18 01:10 2.66/4.10/2.38。不同极值未拼同一报价。"
+      ou_line_water: "47 t0 11-14 20:15 3@0.91/0.89；t_ext1 11-17 14:01 3.5@0.90/0.90；t_ext2 16:34退3.25@0.90/0.95；t_latest 11-18 01:11再3.5@1.04/0.83，前盘00:54 3.25@0.85/1.05。3最新00:52 3.25@0.82/1.06，1最新00:48 3.25@0.80/1.00，大/小水。"
+      tier_divergence: "177/47、商业545/281、必发轻倾客；115偏移弱、82等权。1129最新2.49/3.90/2.08返还87.81%，177返还97.02%；标称客差-0.38、返还差-9.21pp仅抽水雷达，不推体彩去水剪刀差。"
+      tension_scalars: {"delta_p_pin":"主+1.19pp/平-3.51pp/客+2.33pp，初至最新非主概率崩溃","revert_ratio":"主原赔率回吐94.12%；47主水同盘谷22:34的0.97→1.02，delta_w_late=+0.05；47大3.5谷11-17 14:01的0.90→1.04，delta_over_late=+0.14","ah_euro_gap":"用177平率闭合平手等收益代数AH主37.3624%对欧主37.6189%差-0.2565pp，非独立概率；客0公平水0.9482对实0.89差-0.0582"}
+    wiki_scan: {"table":"index.md#三","rows":9,"matched":0}
+    wiki_hits:
+      - {"page":"features/asian-handicap-euro-mapping.md#2.2-整球走水盘；#2.5-折算标尺；#4.1-去泡沫与弃守","status":"stable","not_check":"passed：区分全/半退本，不以双边独立反演胜率，不凭升赔一票弃守","trigger":"七家0客低水，177客39.6758%略高于主37.6189%","effect":"以退本/欧亚代数保留客0，承认仅主中盘优势回吐，不套深盘出货或极小球假升"}
+      - {"page":"features/de-vigging-oo-epc.md#1.3-流派与合谋；#四-定价应用；#五-反证","status":"stable","not_check":"passed：八核去水排体彩、三盘复核，不截中盘伪造全周期下跌","trigger":"177主+1.19pp/客+2.33pp/平-3.51pp，商业/必发轻倾客但82等权","effect":"保主胜第二端，拒高平硬推平或套深盘冷平，不冒称独立模型增益"}
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_6fe8a84be40741ee90bf497e015312b6"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only","constraint_no_fabrication","constraint_euro_cids","constraint_cross_market_cid_mapping","constraint_team_info_shape","constraint_team_info_completeness","constraint_anti_injury_falsification","constraint_odds_devig_before_compare","constraint_ah_ou_mainline_disambiguation","constraint_handicap_water_grounding","con_three_market_mandatory_join","constraint_timestamp_order","constraint_static_vs_movement_scope","constraint_movement_no_limit_and_source_dedup","con_seven_tables_zero_limit","constraint_movement_time_window_split","con_ah_open_to_close_full_chain","constraint_handicap_movement_direction","constraint_commercial_vs_sharp_anchor","con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "3批4+3+3共10/10，skipped=[]；另1browse返回6项、matched_total8仅搜索命中非覆盖分母；20block逐项通过"
+      euro_coverage: "FULL 21/21，核心177/281/545/80实到，初/最新三项正数有时戳"
+      db_path: "data/2026-11-17/2981471.db"
+      db_sha256: "b9c5312710e40aec2f72e4ea9774a803925e8edd35203992ca71a059b753715f"
+      evidence_cutoff_at: "2026-11-18T01:25:15+08:00"
+      snapshot_captured_at: "2026-11-18T01:14:44+08:00"
+      analysis_phase: "prematch"
+      odds_cutoff: "2026-11-18T01:25:15+08:00"
+      devig: "Goto-OO-EPC-Batch count8/errors=[]；177/2/545/281/80/432/115/82初与最新，无1129"
+      coverage: "FULL：21欧/7亚/7大；首发0行不算阵容齐备"
+      coverage_manifest:
+        - {"dimension":"比赛身份","table":"球队基本情况","expected_rows":1,"observed_rows":1,"state":"present","event_id":"q1_2981471","count_event_id":"q1_2981471","result":"ok; truncated=false；丹麦/挪威/欧国联A4/周二006/03:45/销售日11-17与M1一致"}
+        - {"dimension":"双方伤停","table":"球队基本情况","expected_rows":6,"observed_rows":6,"state":"present","event_id":"q1_2981471","count_event_id":"q1_2981471","result":"ok; truncated=false；主5客1，安德森疑似非确定缺阵"}
+        - {"dimension":"首发及替补","table":"球队基本情况","expected_rows":0,"observed_rows":0,"state":"valid_empty","event_id":"q1_2981471","count_event_id":"q1_2981471","result":"ok; truncated=false；完整7行无阵容，未发布，不补22人"}
+        - {"dimension":"欧指实到机构","table":"欧指","expected_rows":21,"observed_rows":21,"state":"present","event_id":"q2_2981471","count_event_id":"q2_2981471","result":"ok; truncated=false；21 CID三项正数初/最新与时戳，不计NULL或名册占位"}
+        - {"dimension":"欧指时序","table":"欧指变盘","expected_rows":737,"observed_rows":737,"state":"present","event_id":"q2_2981471","count_event_id":"q2_2981471","result":"ok; truncated=false；21聚合行变盘次数合737与M1一致；1x2d.js/ASC/首末及极值"}
+        - {"dimension":"亚盘骨架及主线","table":"亚盘+亚盘变盘","expected_rows":7,"observed_rows":7,"state":"present","event_id":"q3_2981471","count_event_id":"q3_2981471","result":"ok; truncated=false；七CID1/3/8/12/42/47/48分别8/25/69/103/150/97/9笔合461；静态7/主线7"}
+        - {"dimension":"大小骨架及主线","table":"大小球+大小球变盘","expected_rows":7,"observed_rows":7,"state":"present","event_id":"q4_2981471","count_event_id":"q4_2981471","result":"ok; truncated=false；七CID分别8/12/64/99/150/74/10笔合417；静态7/主线7"}
+        - {"dimension":"亚盘关键帧","table":"亚盘变盘","expected_rows":57,"observed_rows":57,"state":"present","event_id":"q5_2981471","count_event_id":"q5_2981471","result":"ok; truncated=false；七CID分别5/8/11/9/8/11/5行；首末/跳档/极值全保留，ASC并rowid稳定排序"}
+        - {"dimension":"大小关键帧","table":"大小球变盘","expected_rows":55,"observed_rows":55,"state":"present","event_id":"q6_2981471","count_event_id":"q6_2981471","result":"ok; truncated=false；七CID分别6/5/11/8/10/9/6行；同分钟跳档保留、无LIMIT"}
+      task_completion: {"status":"completed","verified_by":"finish_ontology_task","task_status":"completed","ontology_version":"ontology_v9","native_tool_call_count":7,"semantic_call_count":3,"error_count":0,"recorded_at":"2026-11-17T17:59:33.041570+00:00","receipt_scope":"官方摘要大事件result_truncated=true仅预览；原六SQL无截断依Worker原成功结果及窗口范围计数核对，不凭摘要冒称全量。"}
+      worker_receipt: "completed"
+      research: {"paper_application":"paper-application-v2","analysis_version":"2981471+2026-11-18 01:35","odds_companies_time":"events_count6仅本Worker q1..q6全ok/truncated=false，非Task总数；前置M1探针/GATE_FINAL/verify/核SHA由主会话传入，不编event_id。北京时间、prematch非滚球、统一cutoff，snapshot<=cutoff；主会话已实时ChangeDate核not_started。","injury_source":"q1：主多尔贝里前锋、P·多尔古后卫、克里斯滕森中场、加埃后卫受伤；2号安德森中卫疑似伤病；客朗格斯中场受伤；阵容0行。","source_snapshot":"https://txt.titan007.com/1x2/2981471.js；rawsha256=915e7f38491a64714fde68d930b50c0ed3ceec1ee1b141e887502e3fe0f93e5e；主会话验收20端点全成功无空槽，七表7/21/737/7/461/7/417。","graphify":"1次query_graph depth2/demote_docs=false/budget1200；595命中，工具称展示76/595并截断，仅导航；未声称完整错题已核验，未引用旧规约位置。","knowledge_reading":"本轮read_file真实实读SOP433行、Wiki索引77行、mapping第1-300及301-333行、OO-EPC完整237行；两特征stable，未编阅读事件号。","calculation":"计算工具核21唯一正数/六分类/流水和，按逐时间戳列表核q5=57、q6=55，纠正首次目测分组55/54漏计，未重跑SQL。平手代数与15pp压力真实计算；不读库/运行态JSON、不落脚本。八核等权37.5665/22.5875/39.8459%仅校对。"}
+    decision:
+      context: {"injury_verification":"【定价已消化】仅避免重复扣分，非证明时钟；主5客1且安德森疑似；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]","motivation":"只确认欧国联A4与身份，积分/出线/轮换/体能未知","not_collected":"按设计不采注额/逐分钟负荷；无竞彩官方让球及首发，不伪造"}
+      primary: "负"
+      secondary: "胜"
+      three_dimensions: {"winner":"挪威窄幅客优，丹麦次选，平第三端","margin":"挪威0，平全退本，不推净胜几球","total_goals":"首小3.5、次小3.25弱；三家3.25大低水限强度"}
+      probabilities: {"home":0.376189,"draw":0.227053,"away":0.396758,"source":"综合点概率经三盘/多机构复核后采用177最新OO-EPC原样冻结；数值与市场镜像相同，无独立增益或主观加点"}
+      confidence: "中"
+    ten_steps:
+      - {"step":1,"name":"亚盘","answer":"[W1][W2][W7] 初0实盘。47曾主0.81，后两次试主让0.25；11-17 13:13主让0.25主1.02/客0.88，16:04退0主0.90/客1.01，22:08主1.05/客0.86，最新主1.02/客0.89。0→0.25→0是主中盘优势回吐，非客让。七家0客低水支持挪威0。客零抽水公平水0.9482对实0.89，主公平1.0547对实1.02，欧亚基本吻合未证价值。","evidence":"q3/q5；主水同盘delta1:+0.18/3:+0.23/8:+0.07/12:+0.04/42:-0.02/47:+0.05/48:+0.03。1/3谷距开球36.6/57h，非末两笔；0无上下盘，SQL上盘水只为主水口径。"}
+      - {"step":2,"name":"欧指","answer":"[W2] 四时点见market_vector。21家六类：升主赔升平赔降客赔10=16/82/90/110/255/482/545/649/826/1129；降主赔升平赔降客赔5=80/104/177/386/432；主赔不动升平赔降客赔2=281/800；升主赔升平赔客赔不动3=81/115/474；升主赔升平赔升客赔1=2；其它0。排1129后9/5/2/3/1/0共20，16降客/3不动/1升客，20均升平。","evidence":"q2完整21行。八核sports-math count8/errors=[]；177初36.4327/26.2194/37.3480%，最新37.6189/22.7053/39.6758%。主+1.19pp非全周期弃守；必发客标称2.48→2.52但去水+2.65pp，不伪造资金反客。"}
+      - {"step":3,"name":"大小球","answer":"[W2][W3] 47四时点3@0.91/0.89→3.5@0.90/0.90→退3.25@0.90/0.95→再3.5@1.04/0.83。1/3/12为3.25大0.80/0.82/0.84；8/42/47/48为3.5大1.03/1.02/1.04/0.85。3.5小低支持防四球；3.25大低反证，次小3.25弱。","evidence":"q4/q6；delta_over47:+0.14/8:+0.12/3:-0.01/1:-0.10/12:+0.06/42:0/48:-0.02。不同盘线不直接减水；3球小3.5全赢、小3.25赢半。"}
+      - {"step":4,"name":"泊松","answer":"不做泊松","evidence":"用户决策：暂停泊松，容易被庄家反向利用"}
+      - {"step":5,"name":"基本面","answer":"[W5][W6] 仅确认欧国联A4及主客，无积分/近况/出线条件。Tversky小数定律、Gilovich热手审计提醒不凭队名或少量印象改概率，未声称查得战绩。","evidence":"q1仅1比赛+6伤停，无体能/战意字段，无独立基本面量化修正。"}
+      - {"step":6,"name":"伤停与阵容","answer":"[W4] 主多尔贝里/P·多尔古/克里斯滕森/加埃受伤、安德森疑似；客朗格斯受伤。22人首发0行、未发布。【定价已消化】只作不重复扣分标签，缺时钟不能证明何时消化。主5不等于核心全灭；先看盘后校验，不按人数否定赔率。","evidence":"q1双方同屏；疑似不作确定、0阵容不作齐整，不外搜补人，不硬套真弃守。"}
+      - {"step":7,"name":"合理性","answer":"[W3][W6][W7] 欧-亚轻倾客与0客低水相符，用177平率闭合AH主残差-0.2565pp。亚-大撤让/大小升可并存，不推出客大胜；欧-大高平/高总分相容，小3.5不反推平。Constantinou跨市场核对与Hegarty欠识别禁止独立用平手水推平率；Levitt赔率×注额决定赔付，无账本不证诱导。","evidence":"两特征原文实读，折算非独立概率；保留3.25/3.5分歧，不混退本与前台双选。"}
+      - {"step":8,"name":"变动","answer":"[W2][W5] 47在11-16 11:55试主让、12:01退后17:54再升，42/3/8/12在11-17 03:35至03:47跟入。16:04至16:07多家退0，8在17:01短回主让后17:22再退，最新七家0。OU约13时升3.5、16:34附近退3.25，11-18 00:48至01:11部分再升。不同机构时点不拼同秒，不归因无时钟伤停。","evidence":"q5/q6 ASC；47谷后+0.05但0非深盘，不机械触发N型深盘受让不败；1129六帧仅一家雷达。"}
+      - {"step":9,"name":"三端落槌","answer":"[W1][W7] 胜获主场、中盘主让、82等权/115近均势支持；反证撤让未恢复、主水更高，故次选。平获均势0/高平或驱赶支持；反证177仅22.7053%、20升平、总分不低，无注额不能锁平。负获177/商业/必发轻居首及七家0客低水支持；反证窄差/无客让，故首选非稳胆。三端真空度未知，只是假设。","evidence":"39.6758%>37.6189%>22.7053%，首负次胜自洽；无充分证据改次平。客0仅平退本，不宣称双选覆盖平，不预测比分。"}
+      - {"step":10,"name":"风险与六问","answer":"[W5][W6] ①看到撤主让/七家客低水/八核轻倾客；②可能错于主场复位、首发或高平真空；③平基准最低且缺低平/低总分共振，胜仍强反证；④矛盾为82等权/115近均势/三家3.25大低水；⑤身份/必需赔率异常即停，首发缺口披露不编；⑥平加15pp、主客按比例扣后胜30.3185%/平37.7053%/负31.9762%，双选漏最高端。客0只平退本非全覆盖，新证若支持须重审，禁核心定位。","evidence":"压力为工具计算假设，不改冻结概率；F1/F2仅新签证据，不重抓。当前177基准下自身1X2三端EV均负、客0期望-2.3074%，未声称盈利优势。"}
+    mechanism:
+      graph_genes: "导航label：四时点盘口轨迹、asian-handicap-euro-mapping.md、de-vigging-oo-epc.md、净赔付极小化；无稳定ID/完整错题不伪造。链：均势0→中盘主让→撤0→客低水→三盘确认客窄优。"
+      contract_card: {"selection_and_exclusion":"首负次胜漏平22.7053%。R1无最新热门欧降亚背离；R2非中盘且谷后+0.05；R3平不低于3.35；R4非深盘；R5无深让卡小；R6无脉冲深盘；R7体彩有盘未算去水差；R8无8+核心全灭/逆势深升；R9客+2.33pp非不动。matched0，仍用两特征。","key_decision":"多流派支持负先，但窄差/无客让，信心中不作核心、OU更弱。新证据独立定稿后才为替换读旧卡，不沿用或强行换序。","bookmaker_hypothesis":"假设：中盘压主赔/升主让吸追涨，撤0抬主水压客水调赔付；另一假设是主伤题材使大众追客，客低水仅被动风控。无注额不升级真实意图。","competing_explanation":"A七家0客低及177/545/281/2支持客优；B初本0、177主全周期+1.19pp非全面弃守，保主次；C伤停诱客缺时钟/主逆势低水，不足翻主首；D高平真空无注额/锁小，不硬推平；E3.25大低与3.5小低可跨档自洽，不虚构进球分布。","net_payout_logic":"若主注拥挤，撤让抬主平手回报或继续吸主减少客单位赔付；若客注拥挤，客低水或被动风控。平注未知不称高平最小赔付甜点；乘积输入不足，不计算庄家真实利润。","evo_block":"【无违背·全量通过】指20block/六SQL全ok无截断/21欧7亚7大/八核非体彩；首发未发布、图导航截断单列，Task终结留主会话。","derivation_chain":"M1绑定/核SHA/身份状态→1browse+3resolve→六SQL新cutoff/snapshot/prematch→四时点ASC→亚盘先定→八核去水→大小联审→伤停后置→图导航/两特征原文→三端反证→冻结概率→ready_to_seal待finish。"}
+    falsifiers:
+      - {"id":"F1","statement":"若丹麦优势获尖锐欧指与主盘确认，撤客首选重审","metric":"新177主客概率排序及47/3主盘","trigger":"同一新快照177主概率>客概率且47/3均恢复丹麦让0.25；按新概率算公平水，不用固定满水值否决。当前均0未触发","deadline":"2026-11-18T03:45:00+08:00","source":"仅后续新签M1的Evo证据与sports-math，本Worker不抓/不调未来记录"}
+      - {"id":"F2","statement":"若四球门槛防守转大端，撤小3.5","metric":"新47/8主线、大水及跨档","trigger":"47/8同在>=3.5且大水均<=0.90，重现已见47在11-17 14:01的3.5大0.90而非当前1.04/1.03，或共同升3.75。本场对照非新增普适死尺","deadline":"2026-11-18T03:45:00+08:00","source":"仅后续新签M1的Evo大小时序，首发按赔率同步校验，不按人数硬改"}
+    premortem: {"failed_because":"这场比赛最后输了，是因为我把主中盘优势回吐后的微弱客优估得过稳，或漏主让恢复/首发重定价；两头暴露平局、小3.5低估高总分尾部。这是赛前预演不是已发生赛果，不把方差甩给伤停。"}
+
