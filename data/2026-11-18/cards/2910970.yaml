@@ -1,0 +1,120 @@
+worker_receipt: { state: "completed", matchId: "2910970", evo_task_id: "task_13d942115a5a4130acd8cc124c1f8e35", ontology_version: "ontology_v9", db_path: "data/2026-11-18/2910970.db", db_sha256: "8EB8547B5970D8D81AF155560C54F863BDEE2105088DD6834E5B1913BD40D97F", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周三002 | 2910970 | 弗拉门戈 vs 巴拉纳竞技 | 开球 2026-11-19 07:30 | 分析 2026-11-18 19:59"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "让平 / 让负（体彩-2；亚盘巴拉纳竞技+2.0）", ou: "首选大3/3.5; 次选小3/3.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 82.1% / 平 11.8% / 负 6.1%（来源平博177）"
+    coverage: "FULL(21/21欧指 + 7/7亚盘 + 7/7大小球；阵容未发布: 0行)"
+    key_points:
+      - "21家欧指全周期收紧主胜：平博177从1.25/6.29/9.69(78.8%/13.4%/7.8%)降至1.21/7.63/13.34(82.1%/11.8%/6.1%)，主胜去水+3.26%，但16:32触及1.18后于19:33小幅回弹至1.21，必发2亦从16:13低点1.20回升至19:39的1.23。"
+      - "7家亚盘在11-18 16:32-17:34由1.5/2跳升2.0满水(1.01-1.07)，18:07-19:39回落至0.93-0.98(澳彩0.93/0.85、皇冠0.96/0.93、Bet365 0.98/0.88、易胜博0.97/0.93、188Bet 0.93/0.88、平博0.96/0.93)，全市场6/6家-2.0盘下盘水位均低于上盘，马会48仍停1.5/2@0.76/1.04。"
+      - "7家大小球同步于16:31-16:55由3升3/3.5后全线压低大球水至0.82-0.88(澳彩0.82、188Bet 0.83、365 0.85、皇冠0.87、马会0.87、平博0.88、易胜博0.88)，指向高进球环境。"
+      - "伤停对等削弱防线：主队缺11帕奎塔(前腰膝伤)、13达尼洛(中卫面部骨折)、26桑德罗(左后卫腿筋)；客队缺25丹塔斯(中卫停赛)、26克劳迪奥(左后卫十字韧带)、9韦华奴斯(中锋红牌)。"
+    doubts:
+      - "目前距开球约11.6小时，22人首发阵容尚未发布(0行)，临盘6小时主力临场增减与W4/W5资金流尚不可见。"
+      - "巴拉纳竞技缺主力中锋韦华奴斯及两后卫，若客场进攻哑火被弗拉门戈打穿3球(3:0/4:0)，体彩[-2]让平/让负存在穿盘风险。"
+    contradictions:
+      - "欧指主胜82.1%且大小球3/3.5低水(0.82-0.88)偏强攻，但-2.0亚盘上盘水位(0.93-0.98)全市场高于下盘(0.85-0.93)且马会拒升-2.0，提示净胜>=3球穿盘并未获超低水封口。"
+    confidence: "中"
+    risks:
+      - "当前为T-11.6h早中盘截断，阵容未出且未观测临盘W4/W5走势，若临盘平博压破1.18且-2.0上盘降至<=0.85，则穿盘概率显著上升。"
+      - "巴西甲强弱局偶发主队定位球/红牌早破局导致净胜>=3球打穿，或主队缺帕奎塔下久攻不破被反击爆冷。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2910970", league: "巴西甲", homeTeam: "弗拉门戈", awayTeam: "巴拉纳竞技", kickoffTime: "2026-11-19 07:30", analysisTime: "2026-11-18 19:59" }
+    regime: { league_tier: "次级联赛", ah_tier_and_refund: "深盘(-2.0) ; full_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "1.5/2@0.92/0.90(11-08 04:12) -> 2@1.06/0.83(11-18 17:34) -> 2@0.96/0.93(11-18 18:56) (CID=47); 皇冠3: 1.5/2@0.89/0.99 -> 2@1.02/0.80 -> 2@0.96/0.93; 澳彩1: 1.5/2@0.85/0.93 -> 2@1.05/0.73 -> 2@0.93/0.85"
+      euro_1x2: "1.25/6.29/9.69(11-08 04:12) -> 1.18(16:32)/1.27(12:28) -> 1.21/7.63/13.34(11-18 19:33) (CID=177); 皇冠545: 1.23/6.0/9.8 -> 1.18/6.6/12.0; Bet365(281): 1.29/5.25/9.0 -> 1.20/7.0/13.0"
+      ou_line_water: "3/3.5@0.90/0.90(11-08 04:12) -> 3@0.85/1.03(11:50) -> 3/3.5@1.07/0.82(16:31) -> 3/3.5@0.88/1.00(18:18) (CID=47); 澳彩1: 3/3.5@0.95/0.77 -> 3@0.78/0.94 -> 3/3.5@0.82/0.90"
+      tier_divergence: "尖锐(177: 82.1%/11.8%/6.1%, -2.0@0.96/0.93) vs 商业(545: 83.3%/11.8%/4.9%; 281: 82.4%/12.1%/5.5; 澳彩80: 88.3%/9.3%/2.3) vs 交易所(2: 1.23/8.0/15.5, 81.3%/12.4%/6.3%) vs 体彩(1129: 1.10/6.3/14.0, 87.78%)"
+      tension_scalars: { delta_p_pin: "+3.26%(H)/-1.63%(D)/-1.63%(A)", revert_ratio: "72%(AH 2.0满水1.06->0.96) | delta_w_late: +0.01(平博)/-0.05(澳彩) | delta_over_late: +0.01(平博)/-0.08(365)", ah_euro_gap: "1.21对应-1.75中低水，升-2.0后上盘0.93-0.98高于下盘0.85-0.93(+0.03~+0.10)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "features/asian-handicap-euro-mapping.md#22-亚盘三类盘口精算代数与3-方程-4-未知数走盘欠识别证明hegarty--whelan-2023-equations-932", status: "stable", not_check: "passed", trigger: "AH升至-2.0整数全退本盘，需结合177去水82.06%约束P_S1走水率与P_S2穿盘率", effect: "确认-2.0@0.96/0.93折合净胜>=3球与<=1球近50/50均衡，阻止盲目当成必然穿盘" }
+      - { page: "playbooks/false-favorite-trap.md#12-超大球几何互锁与穿盘解构方程feng-et-al-2017--egidi-et-al-2018", status: "stable", not_check: "passed", trigger: "深盘-2.0上盘0.93-0.98配大小球3/3.5低水0.82-0.88，且主缺帕奎塔/达尼洛/桑德罗", effect: "放大Skellam净胜球方差并提示赢球输盘/走水(2:1/2:0/3:1)风险，约束后台[-2]不单挑让胜" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_13d942115a5a4130acd8cc124c1f8e35"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21, 无缺项)"
+      db_path: "data/2026-11-18/2910970.db"
+      db_sha256: "8EB8547B5970D8D81AF155560C54F863BDEE2105088DD6834E5B1913BD40D97F"
+      odds_cutoff: "2026-11-18T19:55:44+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21欧指 + 7/7亚盘 + 7/7大小球；阵容未发布: 0行)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 1, observed_rows: 7, state: "present", event_id: "q1_2910970", count_event_id: "q1_2910970", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家静态)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2910970", count_event_id: "q2_2910970", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2910970", count_event_id: "q2_2910970", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7家静态)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2910970", count_event_id: "q3_2910970", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7家关键帧)", table: "亚盘变盘", expected_rows: 7, observed_rows: 48, state: "present", event_id: "q5_2910970", count_event_id: "q3_2910970", result: "ok; truncated=false" }
+        - { dimension: "大小球(7家静态)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2910970", count_event_id: "q4_2910970", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7家关键帧)", table: "大小球变盘", expected_rows: 7, observed_rows: 50, state: "present", event_id: "q6_2910970", count_event_id: "q4_2910970", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_13d942115a5a4130acd8cc124c1f8e35", recorded_at: "2026-11-18T12:02:56.028278+00:00" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2910970+2026-11-18T19:59:30+08:00", odds_companies_time: "2026-11-18T19:49:24+08:00 (21 Euro, 7 AH, 7 OU)", injury_source: "Query #1 球队基本情况(伤停6行: 主3客3; 阵容0行)" }
+    decision:
+      context: { injury_verification: "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；伤停6行(主3: 11帕奎塔前腰/13达尼洛中卫/26桑德罗左后卫; 客3: 25丹塔斯中卫/26克劳迪奥左后卫/9韦华奴斯中锋)", motivation: "巴西甲常规联赛弗拉门戈主场迎战巴拉纳竞技", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "胜首选(82.1%)，平次选(11.8%)防冷；双选胜/平覆盖93.9%", margin: "体彩-2让球锁让平/让负（净胜<=2球，亚盘巴拉纳竞技+2.0低水方）", total_goals: "大3/3.5首选（0.82-0.88低水共振），小3/3.5次选" }
+      probabilities: { home: 0.8206, draw: 0.1180, away: 0.0614, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘(-2.0 full_refund)四时点先升后小幅回落但仍高于下盘水，折合-1.75公允对实盘-2.0略深", evidence: "Query #3/#5：t0 1.5/2@0.85-0.92(11-02..11-16) -> t_ext1 2.0@1.01-1.07(11-18 16:34-17:34) -> t_ext2 2.0@0.92-1.00(18:07-18:40) -> t_latest 2.0@0.93-0.98(18:48-19:39)，delta_w_late=-0.05(澳彩)/+0.01(平博)/+0.03(皇冠/365)；6/6家-2.0下盘0.85-0.93低于上盘，马会48维持1.5/2@0.76/1.04。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21家齐降主胜抬平负但平博/必发临近19:30止跌微弹，1129压低主胜抽水剪刀差明显", evidence: "Query #2+devig：177从1.25/6.29/9.69(78.8%/13.4%/7.8%)降至16:32低点1.18后于19:33收报1.21/7.63/13.34(82.1%/11.8%/6.1%)；必发2从16:13的1.20回升1.23(81.3%/12.4%/6.3%)；1129体彩1.10/6.3/14.0(87.78%)压低主胜并把平赔压在6.3低于177的7.63。" }
+      - { step: 3, name: "大小球", answer: "[W2] 四时点先回踩3球再齐升3/3.5且全线砸穿0.82-0.88低水，支撑开放进球局", evidence: "Query #4/#6：t0 3/3.5@0.90-1.00 -> 中盘11:50-12:05回落3@0.78-0.85 -> 16:31-16:55齐升3/3.5@0.97-1.07 -> 18:13-19:20全线压至0.82-0.88低水，delta_over_late=-0.08(365/马会)/-0.07(澳彩)/+0.01(平博)。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "弗拉门戈巴西甲主场实力占优但需防小数定律与强队连胜热手幻觉，T-11.6h信息有限", evidence: "Query #1：巴西甲弗拉门戈 vs 巴拉纳竞技，仅联赛背景，无积分榜夸张外推。" }
+      - { step: 6, name: "伤停", answer: "[W4] 首发0行缺口已标记，双方各伤停3人且各缺2名主力后卫，贴标签【定价已消化】与【真防线缺口催化大球】", evidence: "Query #1：[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主伤11帕奎塔(前腰)/13达尼洛(中卫)/26桑德罗(左后卫)，客伤25丹塔斯(中卫停)/26克劳迪奥(左后卫)/9韦华奴斯(中锋红牌)。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】主胜1.21与-2.0高水微背离，【亚-大】-2.0下盘低水与3/3.5大球低水自洽指向2:1/3:1/2:0，引Levitt与Hegarty-Whelan纠偏", evidence: "177主胜82.1%按Constantinou更吻合-1.75中低水，强升-2.0后上盘0.93-0.98高于下盘0.85-0.93，结合Levitt净赔付防散户单押[-2]穿盘及Hegarty-Whelan整数盘走水率，不盲从穿3球。" }
+      - { step: 8, name: "变动", answer: "16:30前后欧亚大三盘跨市场同步联动，主胜降赔但临盘19:30前177/2微幅回弹且-2.0未砸入低水", evidence: "16:31-16:40大小升3/3.5、亚盘升-2.0满水、欧指主胜探1.18低点；18:07-19:39大小续压低水而亚盘停在0.93-0.98、177回弹1.21。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：主胜82.1%硬支撑且客缺9号中锋；平局11.8%(体彩压至6.3)居次席且主缺帕奎塔防闷平/2:2；客胜6.1%筹码真空极弱；定首选胜、次选平，让球(-2)让平/让负", evidence: "深盘依规必双选对冲禁裸奔；-2.0下盘水0.85-0.93低于上盘0.93-0.98，与前台胜/平自洽。" }
+      - { step: 10, name: "风险", answer: "六问闭环：看到主胜压低但-2.0偏浅高水与大球低水；可能错在客缺中锋后卫被3:0/4:0打穿；客胜端最弱(6.1%)；矛盾在1.21与-2.0上盘高水；证据FULL但T-11.6h暂定中信心；15%压力测试已用胜/平与让平/让负双选对冲", evidence: "F1(T-1h平博<=1.17且-2.0上盘<=0.85)与F2(主胜>=1.30且退-1.5/2>=0.98)定量监控。" }
+    mechanism:
+      graph_genes: "[路由 4/5/2/11, 1129剪刀差, 伤停不背锅律, OO-EPC] | 演绎链：21家欧指齐降主胜(177: 1.25->1.21, 82.06%)与亚盘-1.75升-2.0同步，但升盘后7/7亚盘上盘停在0.93-0.98(高于下盘0.85-0.93)且马会死卡-1.75@0.76/1.04，叠加大小球3->3/3.5压至0.82-0.88低水，指向主胜正路但防客破门/主缺帕奎塔达尼洛桑德罗导致的2球走水(让平)或1球小胜/冷平(让负)"
+      contract_card:
+        selection_and_exclusion: "胜平负选胜/平（排除客胜6.1%）；让球(-2)选让平/让负（排除单挑让胜穿3球门槛）"
+        key_decision: "前台顺平博82.1%主胜主权双选胜/平防冷，后台亚盘-2.0全市场下盘低水(0.85-0.93)锁让平/让负"
+        bookmaker_hypothesis: "假设体彩1129主胜1.10与-2深盘吸引散户追弗拉门戈穿盘大胜；若做市商真惧3球以上穿盘，-2.0上盘应压入<=0.85超低水而非全市场维持0.93-0.98高于下盘0.85-0.93"
+        competing_explanation: "替代解释为大小球3/3.5压至0.82-0.88低水配客队中锋9号韦华奴斯红牌停赛+双防线缺人，主队存在3:0/4:0穿盘风险；head-fake/deep-water-resistance/tiered-defense-mismatch因终盘仍处0.93-0.98未压入<=0.90且OU开放低水而被排除"
+        net_payout_logic: "Levitt净赔付视角：散户追热弗拉门戈[-2]让胜与1.10主胜，2:0/3:1(让平)或2:1/1:0/平(让负)均可保护做市商免于-2.0上盘高水穿仓"
+        evo_block: "【无违背·全量通过】1129体彩(1.10/6.3/14.0, 87.78%)仅作偏见剪刀差雷达(主胜名义隐含90.91% vs 177去水82.06%)，未混入8家核心去水池"
+        derivation_chain: "11-08..11-18欧指1.25->1.21(82.06%) -> 16:32..17:34亚盘1.5/2跳-2.0@1.01-1.07 -> 18:07..19:39回落-2.0@0.93-0.98(仍高于下盘0.85-0.93) + 马会停-1.75 + 大小球3->3/3.5@0.82-0.88 -> 推胜/平 + [-2]让平/让负"
+    falsifiers:
+      - { id: "F1", statement: "临盘真金白银封口穿盘证伪：若临盘平博欧指跌破1.17且-2.0亚盘上盘水压低至<=0.85，则让平/让负防线承压", metric: "177主胜赔率 & 47亚盘-2.0主水", trigger: "177<=1.17 AND 47(-2.0主水)<=0.85", deadline: "2026-11-19T06:30:00+08:00", source: "欧指变盘/亚盘变盘" }
+      - { id: "F2", statement: "主胜正路坍塌证伪：若临盘平博欧指反弹>=1.30且亚盘退至-1.5/-1.75并挂>=0.98高水，则主胜首选失效", metric: "177主胜赔率 & 47亚盘主水", trigger: "177>=1.30 AND 47退盘>=-1.75且主水>=0.98", deadline: "2026-11-19T06:30:00+08:00", source: "欧指变盘/亚盘变盘" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为赛前T-11.6h尚未公布22人首发且未观测临盘6小时走势，弗拉门戈首发无帕奎塔反而在边路彻底打穿残阵巴拉纳竞技打出3:0/4:0穿盘（令[-2]让平/让负失效），或巴拉纳竞技反击1:0爆冷（令胜/平全挂）。"

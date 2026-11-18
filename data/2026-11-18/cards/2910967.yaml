@@ -1,0 +1,123 @@
+worker_receipt: { state: "completed", matchId: "2910967", evo_task_id: "task_5f305838303348dca17ce3eb43333310", ontology_version: "ontology_v9", db_path: "data/2026-11-18/2910967.db", db_sha256: "E13754431422A0D3F80F4615DC966450EB35CB695221497D8AF96DD16F68D5B1", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周三003 | 2910967 | 科林蒂安 vs 博塔弗戈 | 开球 2026-11-19 08:30 | 分析 2026-11-18 20:02"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "让平 / 让负", ou: "首选小球(2.5); 次选大球(2.5)" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 53.0% / 平 25.2% / 负 21.8%（来源平博177）"
+    coverage: "PARTIAL(20/21, 缺可选482必威; 核心4家177/281/545/80齐备; AH 7/7; OU 7/7; 阵容未发布0行)"
+    key_points:
+      - "外围亚盘生死门槛铁板护主：科林蒂安明牌9人伤停下，7家亚盘除马会0/0.5@0.67外全锁-0.5，平博0.84/皇冠0.83/Bet365 0.83/澳彩0.81均低于w_fair(-0.5)=0.886，拒绝退平半。"
+      - "平博去水第一主权稳固：177平博1.79/3.72/4.32->1.85/3.78/4.32，OO-EPC为53.03%/25.15%/21.82%，仍在Constantinou -0.5公允区间[1.85, 2.00]内，属去泡沫而非弃守。"
+      - "体彩1129剪刀差+易胜博/必发抬水提示防1球小胜与冷平：体彩主胜1.75->1.60（OO-EPC 58.84%，与平博剪刀差+5.81%），叠加以47平博两度试探0.5/1退回0.5、12易胜博升至0.90、2必发升至1.90，体彩让球(-1)慎追穿盘，锁定让平/让负。"
+    doubts:
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]——主队9人伤停含9号Y.阿尔贝托、77号林加德、5号拉马略、3号保利斯塔等中轴，替补首发质素尚未验证。"
+      - "12易胜博亚盘末段delta_w_late=+0.07（0.83->0.90）且2必发主胜由1.78升至1.90，临盘若继续向0.95+高水滑落需防范主胜受阻。"
+    contradictions:
+      - "【体彩1129 vs 尖锐欧指177/2必发】1129主胜1.75->1.60（OO-EPC 58.84%），177反由1.79->1.85（54.23%->53.03%），剪刀差+5.81%（C_fav=-1）；但外围亚盘0.5低水0.81~0.84未退0.0也未抬>=0.98满水，且281/115/82欧指同步降主胜1.85->1.80，构成分层市场张力。"
+      - "【主队9人伤停叙事 vs 亚盘-0.5低水】公开伤停人数>=8人看似利空，但平博/皇冠/Bet365拒绝退盘0/0.5反给0.83~0.84低水封口。"
+    confidence: "中"
+    risks:
+      - "PARTIAL覆盖（20/21，缺可选482必威）规则硬锁：信心最高为中，严禁作串关核心。"
+      - "开球前约12.5h若科林蒂安首发名单确认中轴替换极差、导致平博亚盘0.5突破0.95或退0/0.5高水，主胜根基将动摇。"
+      - "体彩1.60封闭池过热若引发庄家控赔，0:0/1:1冷平风险显著高于客胜。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2910967", league: "巴西甲", homeTeam: "科林蒂安", awayTeam: "博塔弗戈", kickoffTime: "2026-11-19 08:30", analysisTime: "2026-11-18 20:02" }
+    regime: { league_tier: "次级联赛", ah_tier_and_refund: "错盘/生死盘(-0.5) ; no_refund", ou_tier: "标准(2.5)" }
+    market_vector:
+      ah_line_water: "47平博 11-08 04:12 0.5/1@1.03/0.79 -> 11-18 12:03 0.5/1@1.07/0.81 -> 11-18 12:33 0.5@0.82/1.07 -> 11-18 19:38 0.5@0.84/1.05; 3皇冠 0.5@0.84->0.80->0.83/1.06; 8Bet365 11-18 17:17 0.5/1@1.05->19:32 0.5@0.83/1.03; 1澳彩 0.5@0.77->0.83->0.81/0.97; 12易胜博 0.5@0.83->0.90/1.00"
+      euro_1x2: "177平博 11-08 04:12 1.79/3.72/4.32 -> 11-18 08:33主高1.88/12:03平高3.86客高4.39 -> 11-18 19:38 1.85/3.78/4.32; 281Bet365 1.85/3.50/4.00->1.80/3.60/4.50; 545皇冠 1.84/3.65/3.80->1.83/3.65/3.85; 115威廉 1.85/3.30/3.90->1.80/3.50/4.00; 2必发 1.78/3.20/4.40->1.90/3.85/4.50"
+      ou_line_water: "47平博 11-08 04:12 2.5@0.88/0.92 -> 11-17 20:33 2.5@0.88 -> 11-18 18:27 2.5@0.91/0.96; 3皇冠 2.5@0.91/0.96->0.90/0.97; 8Bet365 2.5@0.90/0.95->0.85->0.90/0.95"
+      tier_divergence: "尖锐(177=1.85/3.78/4.32, 47=0.5@0.84/1.05) vs 商业(281=1.80/3.60/4.50, 545=1.83/3.65/3.85, 3=0.5@0.83/1.06) vs 交易所(2=1.90/3.85/4.50) vs 体彩(1129=1.60/3.45/4.45)"
+      tension_scalars: { delta_p_pin: "-1.21% (主54.23%->53.03%; 平+0.38%; 客+0.83%)", revert_ratio: "60% (47自0.5/1@1.07退0.5@0.82弹0.84) | delta_w_late: +0.02(47)/+0.03(3)/+0.07(12) | delta_over_late: +0.03(47)/+0.05(8)/0.00(3)", ah_euro_gap: "-0.046 (-4.6%, 实盘0.84低于w_fair(-0.5)=0.886)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "playbooks/tiered-defense-mismatch.md", status: "stable", not_check: "passed", trigger: "主队9人伤停(>=8人)且亚盘全网仍守-0.5@0.81~0.84低水封口(非跳深盘满水)", effect: "采纳Anti-Injury-Bait(PIP_early=0.142)，否定仅凭9人伤停盲目弃主；同时按>=8人缺阵禁追-1穿盘，以让平/让负控险" }
+      - { page: "playbooks/crushing-vig-suppression.md", status: "stable", not_check: "passed", trigger: "1129体彩主胜1.75->1.60(87.75%)与177平博1.79->1.85(96.47%)产生+5.81%去水剪刀差", effect: "隔离1129不计入市场共识均值，警惕体彩过热逼出让平(1球小胜)或冷平，但不因未见亚盘满水而一票否决主胜" }
+      - { page: "features/asian-handicap-euro-mapping.md", status: "stable", not_check: "passed", trigger: "177去水53.03%对应w_fair(-0.5)=0.886，实盘47平博0.84/3皇冠0.83/8Bet365 0.83低于公允水", effect: "确认177从1.79->1.85属-0.5公允区间[1.85,2.00]内去泡沫，亚盘贴水比欧指更硬(-4.6%)" }
+      - { page: "playbooks/multi-book-consensus-collapse.md", status: "stable", not_check: "passed", trigger: "20家欧指核心4家与7家亚盘在-0.5中低水保持高共识，1129封闭池独砸1.60", effect: "防止对体彩剪刀差反向猎巫，保留53.03%第一主权主胜为首选、平局为次选" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_5f305838303348dca17ce3eb43333310"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "20/21 Euro (missing optional 482) + 7/7 AH + 7/7 OU"
+      euro_coverage: "PARTIAL 20/21 (缺可选482必威; 核心4家177/281/545/80齐备)"
+      db_path: "data/2026-11-18/2910967.db"
+      db_sha256: "E13754431422A0D3F80F4615DC966450EB35CB695221497D8AF96DD16F68D5B1"
+      odds_cutoff: "2026-11-18T19:55:44+08:00"
+      devig: "OO-EPC"
+      coverage: "PARTIAL 20/21 Euro + 7/7 AH + 7/7 OU (阵容未发布: 0行)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 15, observed_rows: 15, state: "present", event_id: "q1_2910967", count_event_id: "q1_2910967", result: "ok; truncated=false; 比赛1+伤停14+阵容0" }
+        - { dimension: "欧指静态表", table: "欧指", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_2910967", count_event_id: "q2_2910967", result: "ok; truncated=false; PARTIAL 缺可选482" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_2910967", count_event_id: "q2_2910967", result: "ok; truncated=false; 1x2d.js全时序" }
+        - { dimension: "亚盘静态表", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2910967", count_event_id: "q3_2910967", result: "ok; truncated=false; 7/7" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_2910967", count_event_id: "q5_2910967", result: "ok; truncated=false; 34keyframes" }
+        - { dimension: "大小球静态表", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2910967", count_event_id: "q4_2910967", result: "ok; truncated=false; 7/7" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_2910967", count_event_id: "q6_2910967", result: "ok; truncated=false; 22keyframes" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_5f305838303348dca17ce3eb43333310", recorded_at: "2026-11-18T12:05:25.495928+00:00" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2910967+2026-11-18T20:02:00+08:00", odds_companies_time: "snapshot=2026-11-18T19:50:35+08:00; cutoff=2026-11-18T19:55:44+08:00; 177_latest=11-18 19:38; 47_latest=11-18 19:38; 1129_latest=11-18 18:58", injury_source: "data/2026-11-18/2910967.db#球队基本情况 (伤停14行: 主9/客5; 阵容0行)" }
+    decision:
+      context: { injury_verification: "主队科林蒂安9人伤停(14梅洛/23M.佩雷拉/3保利斯塔/31凯克/5拉马略/52拉比亚德/77林加德/80桑塔纳/9Y.阿尔贝托), 客队博塔弗戈5人伤停(14J·巴雷拉/21马查/3亚瑟·查维斯/31潘塔莱奥/8达尼洛); [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]", motivation: "巴西甲主场抢分，主队阵容减员严重制约大胜穿盘但主场门槛仍硬", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "主胜首选(177去水53.03%居首) / 平局次选防冷(25.15%)", margin: "体彩让球(-1)推让平/让负；外围亚盘-0.5@0.81~0.84低水封口但0.5/1已退0.5且主锋线减员，看1球小胜或平", total_goals: "2.5标准盘偏小球(47大球0.91偏高、双方中轴及防线伤停限制进球上限)" }
+      probabilities: { home: 0.5303, draw: 0.2515, away: 0.2182, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 错盘/生死盘(-0.5, no_refund)。47平博11-08开0.5/1@1.03后多次在0.5/1与0.5间测试，11-18 12:03收盘0.5/1@1.07后于12:33降至0.5@0.82（谷点距开球19.9h），19:38定格0.5@0.84/1.05（delta_w_late=+0.02）。8Bet365今天17:17仍试升0.5/1@1.05后19:32回0.5@0.83/1.03。实盘0.84低于w_fair(-0.5)=0.886，折合略深4.6%护主。", evidence: "Query #3/#5: 47(0.84/1.05), 3(0.83/1.06), 8(0.83/1.03), 1(0.81/0.97), 42(0.83/0.96), 12(0.90/1.00), 48(0/0.5@0.67/1.16)" }
+      - { step: 2, name: "欧指", answer: "[W2] 20/21家（缺可选482）。177平博1.79/3.72/4.32->1.85/3.78/4.32（去水53.03%/25.15%/21.82%，delta_p_pin=-1.21%）；2必发1.78->1.90/3.85/4.50（52.40%）；商业281/115/82反向由1.85降至1.80（53.0%~54.0%）；体彩1129由1.75降至1.60（OO-EPC 58.84%），拉出+5.81%剪刀差但外围未崩。", evidence: "Query #2 & devig_oo_epc_batch: 8核心去水均主胜51.5%~54.0%、平局24.5%~25.8%均高于客胜20.2%~23.5%" }
+      - { step: 3, name: "大小球", answer: "[W2] 7家全周期死锁2.5标准盘，无跨档诱导。47平博2.5@0.88/0.92->0.91/0.96（delta_over_late=+0.03），8Bet365 0.90->0.85->0.90（+0.05），3皇冠0.90/0.97（0.00），12易胜博0.95/0.93，大球水偏中高不支撑大比分穿盘。", evidence: "Query #4/#6: 7家100%锁2.5盘，无<=2.25极小或>=2.75大球异动" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "巴西甲常规赛事无杯赛轮换噪音。按Tversky小数定律与Mandadapu结论，传统名气与积分无法预测平局（平局召回率0），必须由-0.5生死门槛与低水赔付边界裁决。", evidence: "Query #1: 2910967 巴西甲 科林蒂安 vs 博塔弗戈 2026-11-19 08:30" }
+      - { step: 6, name: "伤停", answer: "[W4] 主队科林蒂安伤停9人(14梅洛/23M.佩雷拉/3保利斯塔/31凯克/5拉马略/52拉比亚德/77林加德/80桑塔纳/9Y.阿尔贝托)，客队博塔弗戈伤停5人(14J·巴雷拉/21马查/3亚瑟·查维斯/31潘塔莱奥/8达尼洛)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。贴标：【定价已消化】兼【做市借伤恐吓阻上】（明牌9人缺阵下主流仍死卡-0.5@0.81~0.84低水封口，但>=8人触发禁追-1穿盘限制）。", evidence: "Query #1: 伤停14行(主9/客5), 阵容0行; Query #3: 亚盘未退0/0.5" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】177主胜53.03%对应w_fair(-0.5)=0.886，实盘47平博0.84/3皇冠0.83低水比欧指更硬(-4.6%)，欧亚自洽；【亚-大】0.5低水配2.5@0.91偏小水指向1:0/2:1小胜或1:1；【欧-大】1129体彩1.60与177平博1.85剪刀差+5.81%，引Levitt(2004)封闭池净赔付防热与Constantinou(2022)亚盘优先底线裁定：外围低水护主优先，但以让平/让负规避-1穿盘风险。", evidence: "devig_oo_epc_batch + Query #3/#4 + Constantinou(2022)/Levitt(2004)" }
+      - { step: 8, name: "变动", answer: "早盘11-08平博高开0.5/1后回落0.5低水；11-18 12:03/17:17平博与Bet365均再试升0.5/1失败退回0.5@0.82~0.84；同期1129于09:31->18:58单边砸低主胜1.75->1.60，而12易胜博亚盘微抬0.83->0.90、2必发主胜抬1.78->1.90，显示外围护-0.5不护-0.75/-1。", evidence: "Query #2/#5/#6 时间升序流" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：胜端得亚盘-0.5@0.81~0.84低水封口与8核OO-EPC 51.5%~54.0%第一主权支撑，风险在9人伤停削弱攻击力；平端得0.5退自0.5/1、2.5偏小水、体彩+5.81%剪刀差与易胜博/必发微抬主胜支撑（25.15%第二高概率）；负端最弱，客队5人伤停且全市场客胜去水仅20.2%~23.5%（Bet365/必发客胜4.50高悬筹码真空）。故首选胜、次选平，让球(-1)推让平/让负。", evidence: "177 OO-EPC 53.03%>25.15%>21.82%; 亚盘-0.5低水" }
+      - { step: 10, name: "风险", answer: "落槌六问：(1)看到主9人伤停下-0.5@0.81~0.84低水死守但0.5/1退回、体彩1.60剪刀差+5.81%；(2)可能错在首发揭晓后科林蒂安替补崩盘或0:0闷平；(3)负端最弱（21.82%且客胜升至4.32~4.50）；(4)矛盾在1129降主胜vs177/2微升主胜，以亚盘低水不退档+让平/让负化解；(5)PARTIAL已降信心至中且禁串关，若临盘亚盘退0/0.5或超0.95即停；(6)压力测试>=15%场景下首选胜次选平+后台让平/让负已覆盖1:0/2:1/1:1/0:0。", evidence: "Query #1-#6全量闭环与F1/F2开关" }
+    mechanism:
+      graph_genes: "[路由 7：体彩剪刀差, 伤停 ≥ 8 人交叉核查, 路由 5：大小卡口, 03 裁决与交接] | 演绎链：9人明牌伤停(PIP=0.142被初盘消化)->外围亚盘死守-0.5@0.81~0.84(<w_fair 0.886)护主且退0.5/1不追深->体彩1.60(+5.81%剪刀差)防热但不改第一主权->落槌胜/平 + 让球(-1)让平/让负"
+      contract_card:
+        selection_and_exclusion: "首选胜(53.03%)、次选平(25.15%)，排除负(21.82%且客胜4.32~4.50弱势)；让球(-1)选让平/让负，排除让胜(0.5/1退0.5且缺主力锋线)。"
+        key_decision: "守住外围亚盘-0.5低水护主第一主权，同时拒绝因体彩1.60追买-1让胜穿盘，用让平/让负承接1球小胜与冷平。"
+        bookmaker_hypothesis: "假设国内封闭池散户受主场名气驱动追买主胜迫使1129压水至1.60（无注额账本假设），而外围庄家利用主队9人伤停恐吓散户将筹码赶往下盘，实则在-0.5@0.81~0.84低水封死1球小胜赔付，仅释放-0.75/-1穿盘筹码。"
+        competing_explanation: "若科林蒂安9人伤停（含中锋Y.阿尔贝托与前腰林加德）实际战力折损超过替补承受上限，12易胜博0.90(+0.07)与2必发1.90的抬水将兑现为0:0/1:1冷平甚至0:1客胜。"
+        net_payout_logic: "做市商在-0.5低水0.84锁定主胜低赔付，同时借0.5/1退0.5与2.5中高大球水收割体彩(-1)让胜穿盘筹码，净赔付甜点落于1:0/2:1让平及1:1让负。"
+        evo_block: "【无违背·全量通过】1129与177剪刀差+5.81%已独立隔离于evo_block监测，20条block约束全过，PARTIAL(缺482)已降信心至中并禁作串关核心。"
+        derivation_chain: "177(53.03%/25.15%/21.82%) -> w_fair(-0.5)=0.886 > 实盘0.84 -> 0.5/1退0.5+主9伤停+2.5@0.91 -> 首胜次平 / 让平让负"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘防线失守证伪", metric: "47平博或3皇冠-0.5主水及盘口", trigger: "开球前47平博/3皇冠退盘至0/0.5，或-0.5主水升破>=0.96且177主胜升破>=2.00", deadline: "2026-11-19T08:30:00+08:00", source: "亚盘变盘 & 1x2d.js" }
+      - { id: "F2", statement: "首发公布后战力坍塌证伪", metric: "官方22人首发及必发/平博末段位移", trigger: "首发公布显示中前场替补全非主力且177去水主胜跌破<49.0%(让平让负反转为客不败主导)", deadline: "2026-11-19T08:30:00+08:00", source: "球队基本情况(阵容) & 1x2d.js" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为科林蒂安9人伤停（含中锋Y.阿尔贝托与前腰林加德）在官方首发公布后战力折损超过初盘定价，体彩1.60低赔属国内封闭池顺势诱主，而必发1.90与易胜博0.90抬水才是聪明钱对0:0/1:1冷平或客胜防线的真实定价，临盘亚盘未能守住低水导致主胜穿透失败。"
