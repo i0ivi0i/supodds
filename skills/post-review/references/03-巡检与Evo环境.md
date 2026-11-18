@@ -62,20 +62,20 @@ RETURN_TO: 执行步骤 8.5
 
 ### 3. M1 原生绑定与探针步骤（零终端、零轮询）
 0. **取数前状态分流（主会话执行，唯一规则归属）**：先核实任务目的，再用进货工位的赛程／状态凭证核实比赛状态。常规预测、重新分析或刷新重推，尽量抓取较新数据，按本批实际采集截止重新签发，不自动沿用旧卡截止；未开赛标赛前，已开赛标赛中，完场取新资料标事后分析，不计赛前预测。历史测试、盲测或明确指定过去时点的复演才固定原快照；赛后对账保留原预测，不重写历史。状态不明先核实，不把已开赛或完场自动当成历史测试；新资料不得覆盖历史测试原件。盲测核实状态时不读取或传递目标赛果，未见答案且采集与信息隔离凭证齐全才称盲测；已见答案标复演，缺证如实说明。
-1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件。
-   - **本批信息时点（唯一签发归属）**：`work_order.evidence_cutoff_at` 是本批资料的信息截止，不是接单时间窗口。常规分析与刷新重推采用本批全部取数完成后的真实冻结时点，不沿用旧卡截止。固定过去时点的测试／复演采用指定截止；未指定时沿用原卡截止，无原卡则用原快照的真实采集时点，缺凭证不补造。时间用带显式时区的 ISO-8601，不用距开球小时数限制接单。
+1. 确认 `data/{销售日}/{matchId}.db` 已过 `GATE_FINAL`（七表、0 视图）并计算 `db_sha256` 冻结原件（文件创建/修改时间在普通重推仅作文件新旧快查，不替代真实 `fetched_at`、回执或比赛开球时间）。
+   - **本批信息时点（唯一签发归属）**：`work_order.evidence_cutoff_at` 是本批资料的信息截止，不是接单时间窗口。常规分析与刷新重推采用本批全部取数完成后的真实冻结时点，不沿用旧卡截止；现有最终报价不因报价日期早于今天而自动失效，无新报价时照实使用已知最终报价。固定过去时点的测试／复演采用指定截止；未指定时沿用原卡截止，无原卡则用原快照的真实采集时点，缺凭证不补造。时间用带显式时区的 ISO-8601，不用距开球小时数限制接单。
    - **快照采集凭证**：复用进货回执中绑定该 `db_sha256` 的原始 `fetched_at`，以本批输入最晚的真实采集时间填写 `method_notes.snapshot_captured_at`；禁止用文件修改时间、最大变盘时间或当前时间补造历史采集凭证。历史盲测要求采集不晚于目标截止；缺证只是不准宣称盲测通过，不把事后资料伪装成旧快照。
    - **阶段与赛况**：`method_notes.analysis_phase` 为 `prematch` 或 `live`；赛前历史测试或复演用前者，是否已见答案单独标注。赛中须由主会话复用进货工位原 `ScoreRecord`，核对比赛身份、实际进行中状态及不晚于截止的采集回执，在 `method_notes.match_status_receipt` 保留原凭证与来源指针；不修改提供方返回结构。历史盲测不读取或传递目标赛果。
-   - **签发与留痕**：主会话把同一凭证随工单交付，Worker按 [分析工位1与2](../../deep-analysis/SKILL.md) 渲染六查询；阶段、快照、截止或哈希变化须重新签发，不改旧 Task 绑定。最终卡复用 `data_ref.odds_cutoff` 保存信息截止，原 `research.odds_companies_time` 保存阶段、采集时点与来源指针；不增加数据库列或平行台账。
-2. **先复用已签发凭证**：仅在本场有效 `task_id`、`ev_m1_probe` 与契约卡齐全，且阶段、快照、截止、哈希与本体版本均匹配时复用（按 `04-Worker可靠性协议.md` 核对），**禁止调用总表轮询或按场重复建入口**。
+   - **签发与留痕**：每份绑定快照在 M1 统一验收一次固定凭证并随工单交付，Worker 按 [分析工位1与2](../../deep-analysis/SKILL.md) 执行一次绑定核对后渲染六查询（快照、截止、阶段或本体版本变化须重新签发，不改旧 Task 绑定，并保留派单前与封存前哈希核对）。最终卡复用 `data_ref.odds_cutoff` 保存信息截止，原 `research.odds_companies_time` 保存阶段、采集时点与来源指针；不增加数据库列或平行台账。
+2. **先复用已签发凭证**：仅在本场有效 `task_id`、`ev_m1_probe` 与契约卡齐全，且阶段、快照、截止、哈希与本体版本均匹配时复用（按 `04-Worker可靠性协议.md` 核对；普通重新分析尽量刷新，不因旧卡已完结而跳过），**禁止调用总表轮询或按场重复建入口**。
 3. **验证激活本体（整批 1 次）**：`validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` → 确认 `passed: true`、`errors: []` 与 `version`。
 4. **独占绑定与同步 Workload（每场串行）**：
    - `configure_ontology_project(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "D:/100-工作/200-交易/倍率分析推演/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
    - `prepare_ontology_workload(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表本批阶段数据与信息截止内变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
-5. **启动 `task_id` 与首条身份探针（`ev_m1_probe`）**：
+5. **启动 `task_id` 与首条身份暨固定凭证探针（`ev_m1_probe`）**：
    - `start_ontology_task(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得 `task_id`；
-   - `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息';")`（只查 1 行身份，防截断）；
-   - 确认 `status == "ok"` 且 `result.truncated == false`（或同 `event_id` 合法 `already_recorded` 且 `result_truncated == false`），返回恰好 1 行且 `比赛ID/主队/客队/开球时间/销售日` 与工单及 `db_sha256` 吻合方可签发；不符即失败闭合本 Task 并停线。
+   - `execute_ontology_query(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息' AND julianday('{evidence_cutoff_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') <= julianday('{evidence_cutoff_at}') AND julianday(开球时间 || '+08:00') IS NOT NULL AND '{analysis_phase}' IN ('prematch','live');")`（同一探针统一验收固定时点、采集不晚于截止、合法开球时间与阶段枚举，仍只查 1 行 `5` 列身份，不新增调用或返回列）；
+   - 确认 `status == "ok"` 且 `result.truncated == false`（或同 `event_id` 合法 `already_recorded` 且 `result_truncated == false`），返回恰好 1 行（无效凭证／未替换占位符／采集晚于截止返回 0 行）且 `比赛ID/主队/客队/开球时间/销售日` 与工单及 `db_sha256` 吻合方可签发；不符即失败闭合本 Task 并停线。
 6. **签发 M1 凭证**：将 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id, evidence_cutoff_at)`、上列 `method_notes` 时点与阶段凭证及探针结果随工单交付阶段2；派单前与封存前复核哈希。
 
 ### 4. 七表/字段变更与运行态提交边界

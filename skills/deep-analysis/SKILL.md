@@ -15,7 +15,7 @@ metadata: { "emoji": "📊" }
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三` → 按工位 3 的渐进阅读与使用核对完成 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | **直接 `write_file` 落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
+| **5. 交接** | **独立定稿后落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`；新卡直写，同场已有旧卡先完整读取再用宿主写入工具替换）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
 
 **严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**无条件严禁 Stage 2 子代理调用 `send_message` 联系主会话或其他代理（终态结论仅通过最终文本输出回传）**、不得向用户刷屏播报“SQL 打卡口号”。
 
@@ -25,7 +25,7 @@ metadata: { "emoji": "📊" }
 
 1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致。
 2. **七表可见**：`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘` 在绑定 Task 内可读。
-3. **取数与防未来函数**：按 [M1工位](../post-review/references/03-巡检与Evo环境.md) 区分新资料重推与历史测试，使用本批签发的阶段、快照与截止，不自动沿用旧卡。途中开球按原证据完成，标开球后发布，不计赛前成绩。
+3. **取数与一次绑定核对**：按 [M1工位](../post-review/references/03-巡检与Evo环境.md) 区分新资料重推与历史测试（普通重新分析尽量用新抓资料，不因旧卡已完结而跳过）；Worker 沿用 M1 签发回执在首条查询前执行一次绑定核对，使用本批阶段、快照与截止，不另定截止或自动沿用旧卡。途中开球按原证据完成，标开球后发布，不计赛前成绩。
 
 ---
 
@@ -49,7 +49,7 @@ metadata: { "emoji": "📊" }
 
 > 在固定 `evo_task_id` 下使用全新 `event_id` 顺序执行 **Query #1–#6**；仅接受 `status=="ok"`（或经核验原始事件无误的 `already_recorded`）且 **`truncated==false`** 的完整结果（本文件已内联全部规则，常规严禁再读 `references/01-看数与物理基准.md`）。
 
-**时点凭证**：将 `{evidence_cutoff_at}`、`{snapshot_captured_at}`、`{analysis_phase}` 统一替换为 [M1凭证](../post-review/references/03-巡检与Evo环境.md) 的值；前两项采用带显式时区的 ISO-8601，后一项只允许 `prematch` 或 `live`。这些是 SQL 模板，不是未绑定的 MCP 参数；未替换或值无效时不得继续推演。源表无时区的时间按北京时间（+08:00）比较。
+**时点凭证与一次绑定核对**：固定凭证由 [M1凭证](../post-review/references/03-巡检与Evo环境.md) 在 `ev_m1_probe` 统一验收一次（`snapshot_captured_at` 留存 M1 凭证，不再作为六查询模板参数）。Worker 在执行 Query #1 前按 M1 原回执核对一次所用值、任务与快照身份，将 `{evidence_cutoff_at}` 与 `{analysis_phase}` 统一替换为带显式时区 ISO-8601 与 `prematch`/`live`；未替换 `{...}` 或错值直接在调用前退回，不另增工具调用，不另定截止或补造采集证明。源表无时区的时间按北京时间（+08:00）比较。
 
 快照采集晚于信息截止、采集回执缺失或指纹不符时，不用于历史盲测。新资料按 M1 分流重新签发；已知答案复演须标注。六查询统一限制信息截止；赛前只取开球前非滚球记录，赛中只取对应阶段的滚球记录，欧指赛中来源还须核实为本场整场胜平负市场。
 
@@ -59,16 +59,8 @@ metadata: { "emoji": "📊" }
 
 **Query #1 — 球队基本情况（比赛信息 / 伤停 / 阵容）**
 ```sql
-WITH kick AS (
-  SELECT MAX(开球时间) AS kickoff_at,
-         julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
-         '{analysis_phase}' AS phase
-  FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
-)
 SELECT 比赛ID, 数据类型, 联赛, 主队, 客队, 开球时间, 竞彩编号, 销售日, 队伍, 身份, 号码, 姓名, 位置, 伤停原因
-FROM 球队基本情况 CROSS JOIN kick k
-WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live')
+FROM 球队基本情况
 ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 3 END, 队伍 ASC, 号码 ASC;
 ```
 > *降级规则*：仅当 Query #1 返回 `truncated=true`（极罕见 $>100$ 行）时，才按 `WHERE 数据类型='比赛信息'`、`='伤停'`、`='阵容'` 拆 3 次读取。
@@ -78,7 +70,6 @@ ORDER BY CASE 数据类型 WHEN '比赛信息' THEN 1 WHEN '伤停' THEN 2 ELSE 
 WITH kick AS (
   SELECT MAX(开球时间) AS kickoff_at,
          julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
          '{analysis_phase}' AS phase
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
@@ -87,7 +78,7 @@ base AS (
          LAG(o.主胜赔率) OVER w_asc AS prev_h, LAG(o.平局赔率) OVER w_asc AS prev_d, LAG(o.客胜赔率) OVER w_asc AS prev_a,
          ROW_NUMBER() OVER w_asc AS rn_raw_asc, COUNT(*) OVER p AS raw_cnt
   FROM 欧指变盘 o CROSS JOIN kick k
-  WHERE o.来源端点 = '1x2d.js' AND k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND julianday(o.变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(o.变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00')) OR (k.phase = 'live' AND julianday(o.变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00')))
+  WHERE o.来源端点 = '1x2d.js' AND julianday(o.变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(o.变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00')) OR (k.phase = 'live' AND julianday(o.变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00')))
   WINDOW p AS (PARTITION BY o.机构编号), w_asc AS (PARTITION BY o.机构编号 ORDER BY o.变盘时间 ASC, o.rowid ASC)
 ),
 dedup AS (
@@ -122,8 +113,7 @@ mv AS (
 SELECT e.比赛ID, e.机构编号, e.机构, m.初盘主胜, m.初盘平局, m.初盘客胜, CASE WHEN e.初盘主胜 = m.初盘主胜 AND e.初盘平局 = m.初盘平局 AND e.初盘客胜 = m.初盘客胜 THEN e."初盘返还率(%)" ELSE NULL END AS "初盘返还率(%)",
        m.最新主胜, m.最新平局, m.最新客胜, CASE WHEN e.最新主胜 = m.最新主胜 AND e.最新平局 = m.最新平局 AND e.最新客胜 = m.最新客胜 THEN e."最新返还率(%)" ELSE NULL END AS "最新返还率(%)",
        COALESCE(m.变盘次数, 0) AS 变盘次数, m.初盘t0, m.主最低, m.主最高, m.平最低, m.平最高, m.客最低, m.客最高, m.最新已知t_latest
-FROM 欧指 e CROSS JOIN kick k LEFT JOIN mv m ON e.机构编号 = m.机构编号
-WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live')
+FROM 欧指 e LEFT JOIN mv m ON e.机构编号 = m.机构编号
 ORDER BY e.机构编号 ASC;
 ```
 
@@ -137,11 +127,10 @@ WITH spine(机构编号, 机构) AS (VALUES (1,'澳彩'),(3,'皇冠'),(8,'Bet365
 kick AS (
   SELECT MAX(开球时间) AS kickoff_at,
          julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
          '{analysis_phase}' AS phase
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
-st AS (SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘主水 || '/' || 初盘客水 || '->' || 最新盘口 || '@' || 最新主水 || '/' || 最新客水, ' | ') AS 静态盘切片 FROM 亚盘 st_src CROSS JOIN kick k WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND k.phase = 'prematch' AND julianday(st_src.更新时间 || '+08:00') <= k.cutoff_jd AND julianday(st_src.更新时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') GROUP BY 机构编号),
+st AS (SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘主水 || '/' || 初盘客水 || '->' || 最新盘口 || '@' || 最新主水 || '/' || 最新客水, ' | ') AS 静态盘切片 FROM 亚盘 st_src CROSS JOIN kick k WHERE k.phase = 'prematch' AND julianday(st_src.更新时间 || '+08:00') <= k.cutoff_jd AND julianday(st_src.更新时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') GROUP BY 机构编号),
 raw AS (
   SELECT rowid AS rid, 机构编号, 变盘时间, 盘口, 主水, 客水,
          CASE WHEN 盘口 LIKE '-%' THEN '客让' WHEN 盘口 = '0' THEN '平手' ELSE '主让' END AS 让球方向,
@@ -149,7 +138,7 @@ raw AS (
          CASE WHEN 盘口 LIKE '-%' THEN 主水 ELSE 客水 END AS 下盘水,
          ROW_NUMBER() OVER w_asc AS rn_asc, ROW_NUMBER() OVER w_desc AS rn_desc, COUNT(*) OVER p AS cnt
   FROM 亚盘变盘 CROSS JOIN kick k
-  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
+  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
   WINDOW p AS (PARTITION BY 机构编号), w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 让球方向, 主水 AS 最新主水, 客水 AS 最新客水, 上盘水 AS 最新上盘水, 下盘水 AS 最新下盘水, cnt FROM raw WHERE rn_desc = 1),
@@ -182,7 +171,6 @@ SELECT s.机构编号, s.机构, COALESCE(l.cnt, 0) AS 当前阶段变盘次数,
 FROM spine s CROSS JOIN kick k LEFT JOIN st ON s.机构编号 = st.机构编号 LEFT JOIN raw o ON s.机构编号 = o.机构编号 AND o.rn_asc = 1
 LEFT JOIN latest l ON s.机构编号 = l.机构编号 LEFT JOIN same_line_peak psl ON s.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
 LEFT JOIN trough_candidates t ON s.机构编号 = t.机构编号 AND t.rn_min_same = 1 LEFT JOIN prior_line pl ON s.机构编号 = pl.机构编号 AND pl.rn_prior = 1
-WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live')
 ORDER BY s.机构编号 ASC;
 ```
 
@@ -192,16 +180,15 @@ WITH spine(机构编号, 机构) AS (VALUES (1,'澳彩'),(3,'皇冠'),(8,'Bet365
 kick AS (
   SELECT MAX(开球时间) AS kickoff_at,
          julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
          '{analysis_phase}' AS phase
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
-st AS (SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘大球 || '/' || 初盘小球 || '->' || 最新盘口 || '@' || 最新大球 || '/' || 最新小球, ' | ') AS 静态盘切片 FROM 大小球 st_src CROSS JOIN kick k WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND k.phase = 'prematch' AND julianday(st_src.更新时间 || '+08:00') <= k.cutoff_jd AND julianday(st_src.更新时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') GROUP BY 机构编号),
+st AS (SELECT 机构编号, GROUP_CONCAT(初盘盘口 || '@' || 初盘大球 || '/' || 初盘小球 || '->' || 最新盘口 || '@' || 最新大球 || '/' || 最新小球, ' | ') AS 静态盘切片 FROM 大小球 st_src CROSS JOIN kick k WHERE k.phase = 'prematch' AND julianday(st_src.更新时间 || '+08:00') <= k.cutoff_jd AND julianday(st_src.更新时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') GROUP BY 机构编号),
 raw AS (
   SELECT rowid AS rid, 机构编号, 变盘时间, 盘口, 大球, 小球,
          ROW_NUMBER() OVER w_asc AS rn_asc, ROW_NUMBER() OVER w_desc AS rn_desc, COUNT(*) OVER p AS cnt
   FROM 大小球变盘 CROSS JOIN kick k
-  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
+  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
   WINDOW p AS (PARTITION BY 机构编号), w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 latest AS (SELECT 机构编号, 变盘时间 AS 最新时间, 盘口 AS 最新盘口, 大球 AS 最新大球, 小球 AS 最新小球, cnt FROM raw WHERE rn_desc = 1),
@@ -234,7 +221,6 @@ SELECT s.机构编号, s.机构, COALESCE(l.cnt, 0) AS 当前阶段变盘次数,
 FROM spine s CROSS JOIN kick k LEFT JOIN st ON s.机构编号 = st.机构编号 LEFT JOIN raw o ON s.机构编号 = o.机构编号 AND o.rn_asc = 1
 LEFT JOIN latest l ON s.机构编号 = l.机构编号 LEFT JOIN same_line_peak psl ON s.机构编号 = psl.机构编号 AND psl.rn_sl_max = 1
 LEFT JOIN trough_candidates t ON s.机构编号 = t.机构编号 AND t.rn_min_same = 1 LEFT JOIN prior_line pl ON s.机构编号 = pl.机构编号 AND pl.rn_prior = 1
-WHERE k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live')
 ORDER BY s.机构编号 ASC;
 ```
 
@@ -243,7 +229,6 @@ ORDER BY s.机构编号 ASC;
 WITH kick AS (
   SELECT MAX(开球时间) AS kickoff_at,
          julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
          '{analysis_phase}' AS phase
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
@@ -254,7 +239,7 @@ base AS (
          LAG(盘口) OVER w_asc AS raw_prev_line, LAG(主水) OVER w_asc AS raw_prev_w,
          ROW_NUMBER() OVER w_asc AS raw_rn_asc, ROW_NUMBER() OVER w_desc AS raw_rn_desc
   FROM 亚盘变盘 CROSS JOIN kick k
-  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
+  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
   WINDOW w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 主水 != raw_prev_w),
@@ -282,7 +267,6 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 WITH kick AS (
   SELECT MAX(开球时间) AS kickoff_at,
          julianday('{evidence_cutoff_at}') AS cutoff_jd,
-         julianday('{snapshot_captured_at}') AS snapshot_jd,
          '{analysis_phase}' AS phase
   FROM 球队基本情况 WHERE 数据类型 = '比赛信息'
 ),
@@ -291,7 +275,7 @@ base AS (
          LAG(盘口) OVER w_asc AS raw_prev_line, LAG(大球) OVER w_asc AS raw_prev_w,
          ROW_NUMBER() OVER w_asc AS raw_rn_asc, ROW_NUMBER() OVER w_desc AS raw_rn_desc
   FROM 大小球变盘 CROSS JOIN kick k
-  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND k.cutoff_jd IS NOT NULL AND k.snapshot_jd IS NOT NULL AND k.snapshot_jd <= k.cutoff_jd AND julianday(k.kickoff_at || '+08:00') IS NOT NULL AND k.phase IN ('prematch','live') AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
+  WHERE 机构编号 IN (1,3,8,12,42,47,48) AND julianday(变盘时间 || '+08:00') <= k.cutoff_jd AND ((k.phase = 'prematch' AND julianday(变盘时间 || '+08:00') < julianday(k.kickoff_at || '+08:00') AND 状态 != '滚') OR (k.phase = 'live' AND julianday(变盘时间 || '+08:00') >= julianday(k.kickoff_at || '+08:00') AND 状态 = '滚'))
   WINDOW w_asc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 ASC, rowid ASC), w_desc AS (PARTITION BY 机构编号 ORDER BY 变盘时间 DESC, rowid DESC)
 ),
 dedup AS (SELECT * FROM base WHERE raw_rn_asc = 1 OR raw_rn_desc = 1 OR 盘口 != raw_prev_line OR 大球 != raw_prev_w),
@@ -353,7 +337,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 1. **前后台绝对自洽**：胜平负首选与次选各取 `胜`、`平`、`负` 之一且互不相同；证据分歧写入风险、信心与竞争解释，不增加第四种结果。缺少必需数据仍按原门禁报错，不补造预测。后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
 2. **分片直写 `cards/{matchId}.yaml` 内联去重版 Schema（`card_version: 3`，目标体积 `~14 KB`）**：
-   - **第一步（分片直写落盘）**：Worker 直接调用 `write_file`（`Overwrite=true`）将下方结构写入 **`data/{销售日}/cards/{matchId}.yaml`**（单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
+   - **第一步（分片直写落盘）**：Worker 须在**独立完成第 10 步与最终定稿后**，将下方结构写入 **`data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过；新文件直接创建，目标文件已存在时**须先完整读取当前文件后再以宿主支持的写入工具替换**，使用本轮数据、`evo_task_id` 与信息截止，遇文件变更或未读提示须补读当前文件后再提交，严禁原样重复提交失败写入；`state` 固定初始为 `"ready_to_seal"`，单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
    ```yaml
    worker_receipt: { state: "ready_to_seal", matchId: "...", evo_task_id: "task_...", ontology_version: "ontology_v9", db_path: "data/{销售日}/{matchId}.db", db_sha256: "..." }
    announce:

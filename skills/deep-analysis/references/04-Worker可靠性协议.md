@@ -10,9 +10,9 @@
 
 ## 2. 派单前核验、去重与看数异常处理
 
-时点与阶段凭证沿用 [M1签发工位](../../post-review/references/03-巡检与Evo环境.md)，不在本册另定一套；随原工单完整传递并按分析工位执行。
+时点与阶段凭证沿用 [M1签发工位](../../post-review/references/03-巡检与Evo环境.md)（M1 每份绑定快照统一验收一次并保留派单与封存哈希核对，不在本册另定一套）；随原工单完整传递并按分析工位执行。
 
-1. **派单前核对与扁平工具模版内联**：校验 `work_order`、`.db` SHA-256、M1 身份探针、固定 `ontology_version`、`evidence_cutoff_at` 与预建 `evo_task_id`；不一致按 `input_error` 停本场。Worker 缺 Task 禁自行 `configure/prepare/start`，退回 M1 owner。宿主不可用工具/路径限制随工单内联，禁 Worker 试探 `jq`/`PRAGMA`。**主会话必须在 Stage 2 子代理工单内强制内联下列五条硬化规则与扁平 MCP 参数速查表**（严禁 Worker 调用 `read_file` 翻读 `mcp/*/*.json` 或 `recommendation/SKILL.md`）：
+1. **派单前核对与一次绑定校验**：校验 `work_order`、`.db` SHA-256、M1 身份探针、固定 `ontology_version`、`evidence_cutoff_at`、`snapshot_captured_at`、`analysis_phase` 与预建 `evo_task_id`；快照、截止、阶段或本体版本任一变化须退回 M1 重签（不一致按 `input_error` 停本场，Worker 缺 Task 禁自行 `configure/prepare/start`）。Worker 在执行 Query #1 前利用 M1 原回执执行**一次模板绑定核对**（不增加工具调用）：只接受带显式时区 ISO-8601 的 `evidence_cutoff_at` 与 `prematch`/`live`，任何未替换占位符 `{...}` 或错误输入在调用前立即返回；Worker 不另定截止、不重造采集证明。宿主不可用工具/路径限制随工单内联，禁 Worker 试探 `jq`/`PRAGMA`。**主会话必须在 Stage 2 子代理工单内强制内联下列五条硬化规则与扁平 MCP 参数速查表**（严禁 Worker 调用 `read_file` 翻读 `mcp/*/*.json` 或 `recommendation/SKILL.md`）：
    - **硬规则**：预算上限 `<= 22` 次（常规 `16~20` 次）；**无条件严禁调用 `send_message`**；只通读 `skills/deep-analysis/SKILL.md`（已 100% 内联 `01/02/03` 核心标尺与去重版 YAML Schema，常规严禁再读 `references/01..04`）；定稿后直接 `write_file("data/{销售日}/cards/{matchId}.yaml")`（`state: "ready_to_seal"`，免重复抄写 `key_points/doubts/contradictions/risks`，`coverage_manifest` 单行流格式，目标体积 `~14 KB`），对话仅回传 `< 2 KB` 指针回执。
    - **5 个常用 MCP 扁平调用签名**：
      1. `evo-semantic.browse_semantics({"workspace": ".../.evoontology", "query": "...", "version": "{ontology_version}", "limit": 8})`
