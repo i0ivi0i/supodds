@@ -23,7 +23,7 @@ RETURN_TO: 执行步骤 8.5
 
 ## 心跳与主动巡检补漏（Heartbeat & Patrol，唯一 SSOT）
 
-> 巡检读取实时北京时间与每日卷宗，按实际场次与投递回执检查。补漏抓取独家调度 `match-scraper` 礼貌排队（单域名单并发），禁调重型独立浏览器或临时脚本。先查同批是否有 Cron/子任务在跑，禁止轮询或重复启动；永久缺失资料记「已完成但部分指标不可评分」，不伪造旧证据。阶段 2 Worker 超时与恢复归 `skills/deep-analysis/references/04-Worker可靠性协议.md`。
+> 巡检读取实时北京时间与每日卷宗，按实际场次与投递回执检查。补漏抓取独家调度 `match-scraper` 礼貌排队（单域名单并发），禁临时脚本。先查同批是否有 Cron/子任务在跑，禁止轮询或重复启动；永久缺失资料记「已完成但部分指标不可评分」，不伪造旧证据。阶段 2 Worker 超时与恢复归 `skills/deep-analysis/references/04-Worker可靠性协议.md`。
 
 ### 1. 心跳 vs Cron 使用边界
 

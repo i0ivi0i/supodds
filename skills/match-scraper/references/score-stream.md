@@ -1,12 +1,12 @@
 # 模式三·完场赛果极速流（Score Stream）实现规范
 
-> **定位**：完场赛果物理采集规范。本文件为 `skills/match-scraper/SKILL.md` 的一级参考文件，定义纯 HTTP、零浏览器的极速赛果抓取端点与字段解析。
+> **定位**：完场赛果物理采集规范。本文件为 `skills/match-scraper/SKILL.md` 的一级参考文件，定义纯 HTTP 极速赛果抓取端点与字段解析。
 
 ---
 
 ## 1. 直取全量赛果（第一优先级·扁平 CLI 耗时 < 0.5 秒）
 
-首选直接运行唯一生产脚本 `ingest_spider.py --mode scores`（内部复用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求，并在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算及 `data/{销售日}/meta.md` 完场比分顺手更新）：
+首选直接运行唯一生产脚本 `ingest_spider.py --mode scores`（内部复用 Scrapling 官方 `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 纯 HTTP 请求，并在代码内完成 `$`/`!`/`^` 确定性拆分、0 基月份换算及 `data/{销售日}/meta.md` 完场比分顺手更新）：
 
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-date {YYYY-MM-DD} [--match-ids id1,id2]

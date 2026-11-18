@@ -34,7 +34,7 @@ metadata:
 
 ### 1.1 模式一：`--mode schedule`
 
-运行生产脚本（内部用 Scrapling `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 零浏览器请求 `bf_jc.txt`，确定性解析 `$`/`!`/`^`、0 基月份 `M0+1`、按 `rangeDate` 过滤当日并丢弃跨日预售，默认原子写入 `data/{YYYY-MM-DD}/meta.md` 并更新 `journal.md` 的 `## 赛程抓取（{HH:MM}）`）：
+运行生产脚本（内部用 Scrapling `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 纯 HTTP 请求 `bf_jc.txt`，确定性解析 `$`/`!`/`^`、0 基月份 `M0+1`、按 `rangeDate` 过滤当日并丢弃跨日预售，默认原子写入 `data/{YYYY-MM-DD}/meta.md` 并更新 `journal.md` 的 `## 赛程抓取（{HH:MM}）`）：
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
 ```

@@ -15,7 +15,7 @@ metadata: { "emoji": "📊" }
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三` → 按工位 3 的渐进阅读与使用核对完成 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | **独立定稿后落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`；新卡直写，同场已有旧卡先完整读取再用宿主写入工具替换）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
+| **5. 交接** | **独立定稿后直接全量覆盖落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，允许覆盖同场旧卡，仅当宿主拒写提示“需先读”时才按需补读解锁）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
 
 **严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**无条件严禁 Stage 2 子代理调用 `send_message` 联系主会话或其他代理（终态结论仅通过最终文本输出回传）**、不得向用户刷屏播报“SQL 打卡口号”。
 
@@ -337,7 +337,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 1. **前后台绝对自洽**：胜平负首选与次选各取 `胜`、`平`、`负` 之一且互不相同；证据分歧写入风险、信心与竞争解释，不增加第四种结果。缺少必需数据仍按原门禁报错，不补造预测。后台让球推受让方不败（如 `[+1] 让胜/让负`）时，前台胜平负双选 **必须** 含受让方拿分项（平或受让胜），严禁单挑让球方独赢；深盘触发【掩护出货算子】或 N 型二次派发（`delta_w_late >= +0.05`）强制让球锁受让赢盘、胜平负锁受让不败；首选排序须与综合点概率自洽。
 2. **分片直写 `cards/{matchId}.yaml` 内联去重版 Schema（`card_version: 3`，目标体积 `~14 KB`）**：
-   - **第一步（分片直写落盘）**：Worker 须在**独立完成第 10 步与最终定稿后**，将下方结构写入 **`data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过；新文件直接创建，目标文件已存在时**须先完整读取当前文件后再以宿主支持的写入工具替换**，使用本轮数据、`evo_task_id` 与信息截止，遇文件变更或未读提示须补读当前文件后再提交，严禁原样重复提交失败写入；`state` 固定初始为 `"ready_to_seal"`，单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
+   - **第一步（分片直写落盘）**：Worker 须在**独立完成第 10 步与最终定稿后**，使用宿主写入工具（含其原生覆盖参数）**直接全量写入并覆盖 `data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过，默认禁先读旧卡以免污染上下文；**仅当**宿主拒写且明确报错“需先读取/版本冲突”时才按报错补读一次再重写，严禁原样重复失败请求；使用本轮数据、`evo_task_id` 与信息截止，`state` 固定初始为 `"ready_to_seal"`，单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
    ```yaml
    worker_receipt: { state: "ready_to_seal", matchId: "...", evo_task_id: "task_...", ontology_version: "ontology_v9", db_path: "data/{销售日}/{matchId}.db", db_sha256: "..." }
    announce:

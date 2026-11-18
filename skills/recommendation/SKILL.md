@@ -39,9 +39,9 @@ metadata: { "emoji": "🎯" }
 
 1. **定位赛事**：已有官方返回的 `slug` 时，单场查 `GET https://gamma-api.polymarket.com/events/slug/{slug}`，多场可用 `GET /events` 的 `slug` 数组参数（重复 `slug=`）批量复核。未知链接按去重联赛查 `GET /events/keyset?series_id={id}&closed=false&limit=100`；集齐本批主赛事即停，否则将返回的 `next_cursor` 作为 `after_cursor` 续页。第一页未命中不等于未开盘。
 2. **联赛缓存（项目加速约定，非官方固定名单）**：`欧国联(unl)=11446`、`英超(epl)=10188`、`西甲(lal)=10193`、`德甲(bun)=10194`、`意甲(sea)=10203`、`法甲(fl1)=10195`、`欧冠(ucl)=10204`、`欧联(uel)=10209`、`欧协联(conl)=10673`、`荷甲(ere)=10286`、`荷乙(ned2)=12353`、`葡超(por)=10330`、`英冠(elc)=10231`、`德乙(bun2)=10240`、`西乙(es2)=10243`、`意乙(itb)=10242`、`法乙(fl2)=10241`、`日职联(jap)=10360`、`日职乙(ja2)=10443`、`韩K联(kor)=10362`、`美职足(mls)=10189`、`世预赛(wcq)=10365`。未收录或查询不匹配时，整批复用一次 `GET https://gamma-api.polymarket.com/sports` 核对联赛与 `series`；不凭缓存缺项断言杯赛未开盘。
-3. **执行与输出边界（项目约定）**：使用宿主可用的 HTTP／JSON 能力或已安装的官方 SDK；不绑定操作系统、PowerShell 版本或解析库。大响应在内存解析、过滤后仅回传本批的 `slug/title/startTime/active/closed/teams.ordering` 等核验字段，不把完整大包直接输出到 MCP。仅找主赛事链接，不请求 CLOB 订单簿或展开子盘口 `markets/clobTokenIds`。**官方 API 核验覆盖本批全部主赛事后立即结束链接核验；不启动浏览器补验或回退。**
+3. **执行与输出边界**：仅调官方 Gamma API；HTTP 响应在内存过滤，仅回传 `slug/title/startTime/active/closed/teams.ordering`，严禁把原始大包或 CLOB/子盘口塞进上下文，集齐本批主赛事即止。
 4. **真实配对**：用主客队、`teams[].ordering`（有值时）、真实开球 `startTime` 对齐工单，核对 `active/closed`；不以 `startDate/endDate` 代替开球时间。排除 `-more-markets`、`-exact-score`、`-halftime-result`、`-second-half-result`、`-total-corners`、`-first-to-score`、`-player-props`、`-both-teams-to-score` 等附属事件，保留已核验主赛事。
-5. **链接与状态**：只用官方实际返回的 `slug` 生成 `https://polymarket.com/event/{slug}`；第 2、7 列复用同一链接，第 7 列格式为 `[{主队 vs 客队}](https://polymarket.com/event/{slug})`。官方查询覆盖本批范围且确认未收录才写 `[官方未开盘]`；超时、截断、匹配不明或尚未查完写 `[链接未核验]`；已关闭写 `[已关闭/不可交易]`。失败按 §5 有界重试（仅一次），仍失败记 `[链接未核验]` 并保留具体错误，**不追加浏览器兜底**，不猜 slug、不重算预测，失败不得冒充 `[官方未开盘]`。
+5. **链接与状态**：只用官方实际返回的 `slug` 生成 `https://polymarket.com/event/{slug}`；第 2、7 列复用同一链接，第 7 列格式为 `[{主队 vs 客队}](https://polymarket.com/event/{slug})`。官方查询覆盖本批范围且确认未收录才写 `[官方未开盘]`；超时、截断、匹配不明或尚未查完写 `[链接未核验]`；已关闭写 `[已关闭/不可交易]`。失败按 §5 重试一次仍败记 `[链接未核验]` 并保留报错，不猜 slug、不重算预测，失败不得冒充 `[官方未开盘]`。
 
 ## 2. 法定 7 列
 
