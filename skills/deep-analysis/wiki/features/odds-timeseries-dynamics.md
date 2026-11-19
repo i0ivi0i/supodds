@@ -22,7 +22,7 @@ sources:
     resource: https://arxiv.org/abs/2605.30209
     title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics\
   \ (arXiv:2605.30209, pp. 1–27, Table 1–4)"
-    author: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
+    x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
     usage_count: 268
   - id: bundesliga_2025_odds_info
@@ -30,25 +30,25 @@ sources:
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency\
   \ Odds Information Content and Match Prediction (arXiv:2502.04321 / 2505.21275,\
   \ pp. 1–26, Table 1–8)"
-    author: "David Winkelmann & Christian Deutscher"
+    x-authors: "David Winkelmann & Christian Deutscher"
     year: 2025
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction\
   \ (arXiv:2508.05891, pp. 1–26, Table 1–7)"
-    author: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
   \ Markets? (NBER w9422, pp. 1–35, Table I–VI)"
-    author: "Steven D. Levitt"
+    x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
     resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786559
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
   \ Biases in the Sports Betting Market (SSRN 1786559, pp. 1–28, Table 1–8)"
-    author: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
+    x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
 usage_window:
   from: "2026-10-10T00:00:00Z"

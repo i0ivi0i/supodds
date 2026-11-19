@@ -16,7 +16,7 @@ sources:
   - id: goto_2026_oo_epc
     resource: "https://arxiv.org/abs/2604.17194"
     title: "Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
-    author: "Goto, K., Takeishi, N., & Yairi, T."
+    x-authors: "Goto, K., Takeishi, N., & Yairi, T."
     year: 2026
     usage_count: 1
 usage_window:

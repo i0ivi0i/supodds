@@ -23,21 +23,21 @@ sources:
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
   \ Betting Market with Ratings and Bayesian Networks (Journal of Sports Analytics\
   \ 8(3), pp. 171–193 / arXiv:2103.11231, pp. 1–30, Table 1–15, Table A1–A2)"
-    author: "Anthony C. Constantinou"
+    x-authors: "Anthony C. Constantinou"
     year: 2022
     usage_count: 274
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan (2023) — Forecasting Soccer Matches With Betting Odds: A Tale of\
   \ Two Markets (MPRA Paper No. 116925, pp. 1–31, Table 1–7, Figure 1–7)"
-    author: "Tadgh Hegarty & Karl Whelan"
+    x-authors: "Tadgh Hegarty & Karl Whelan"
     year: 2023
     usage_count: 274
   - id: kaunitz_2017_mispricing
     resource: https://arxiv.org/abs/1710.02824
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824v2,\
   \ pp. 1–17, Table 1–4)"
-    author: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
+    x-authors: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
     year: 2017
 usage_window:
   from: "2026-10-10T00:00:00Z"

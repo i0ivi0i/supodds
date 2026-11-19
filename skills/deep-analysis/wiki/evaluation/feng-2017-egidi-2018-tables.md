@@ -16,13 +16,13 @@ sources:
   - id: feng_2017_goals
     resource: "https://arxiv.org/abs/1705.00791"
     title: "Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions"
-    author: "Feng, Y., Polson, N. G., & Xu, J."
+    x-authors: "Feng, Y., Polson, N. G., & Xu, J."
     year: 2017
     usage_count: 1
   - id: egidi_2018_bayesian_odds
     resource: "https://arxiv.org/abs/1802.08848"
     title: "Combining historical data and bookmakers' odds in modelling football scores"
-    author: "Egidi, L., Pauli, F., & Torelli, N."
+    x-authors: "Egidi, L., Pauli, F., & Torelli, N."
     year: 2018
     usage_count: 1
 usage_window:

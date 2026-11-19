@@ -1,6 +1,6 @@
 ---
 name: post-review
-description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 7 列表格胜负平+让球双列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 OKF v0.2 战法库自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。凡用户话语带有赛后回溯、对账、揭晓比分/赛果、追问红黑/错因/战绩等意图（不限是否出现「复盘」二字）或定时补漏触发时使用。"
+description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 7 列表格胜负平+让球双列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 OKF v0.3 战法库自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。凡用户话语带有赛后回溯、对账、揭晓比分/赛果、追问红黑/错因/战绩等意图（不限是否出现「复盘」二字）或定时补漏触发时使用。"
 metadata: { "emoji": "📋" }
 ---
 
@@ -17,7 +17,7 @@ metadata: { "emoji": "📋" }
 | **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `journal.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
 | **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、待验证 5 场 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
 | **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 7 列表报告、单写者更新 `journal.md` 与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
-| **M2：步骤 8.5 & 巡检** | Wiki OKF v0.2 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
+| **M2：步骤 8.5 & 巡检** | Wiki OKF v0.3 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
 
 ## 1. 闭环验收清单（处理状态与方法证据分开）
 
@@ -54,7 +54,7 @@ metadata: { "emoji": "📋" }
 
 - 读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`：① 计算当日与 `04` 总表差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘（提案只入 `wiki/`，不写进 `04`）；② 最顶部置顶唯一标准 7 列表格（表头引用 `recommendation/SKILL.md §2`，第 2 列带比分，第 3/4 列双标 `✅/❌/走水/赢半/输半`，禁设表二）；③ 单写者更新 `journal.md`（替换同名 `## 赛后复盘`）与 `04` 总表。
 
-### 步骤 8.5：Wiki OKF v0.2 沉淀与 Evo 自进化闭环（归属 `references/03`）
+### 步骤 8.5：Wiki OKF v0.3 沉淀与 Evo 自进化闭环（归属 `references/03`）
 
 - 读取 `references/03-巡检与Evo环境.md`：单向沉淀经验至 `skills/deep-analysis/wiki/` 并增量同步 `graphify-out/graph.json`；调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（禁裸读轨迹 JSON），只要满足 **`evolution_due: true` 且 `new_trajectories >= 30`**（样本充足即刻触发，无需苦等 7 天）即全自动驱动 `EvolutionSession` 70/30 验证与晋升。
 

@@ -16,7 +16,7 @@ sources:
   - id: macri_2025_dynamic
     resource: "https://arxiv.org/abs/2508.05891"
     title: "Bayesian Time-Weighted Dynamic Models for Football Match Prediction"
-    author: "Macri Demartino, R., Egidi, L., & Torelli, N."
+    x-authors: "Macri Demartino, R., Egidi, L., & Torelli, N."
     year: 2025
     usage_count: 1
 usage_window:

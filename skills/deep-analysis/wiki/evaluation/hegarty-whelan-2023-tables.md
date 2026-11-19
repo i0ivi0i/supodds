@@ -15,7 +15,7 @@ sources:
   - id: hegarty_whelan_2023
     resource: "https://mpra.ub.uni-muenchen.de/116925/"
     title: "Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-    author: "Hegarty, T. & Whelan, K."
+    x-authors: "Hegarty, T. & Whelan, K."
     year: 2023
     usage_count: 1
 usage_window:

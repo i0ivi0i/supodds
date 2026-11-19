@@ -22,7 +22,7 @@ sources:
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
   \ Markets? (NBER w9422 / Economic Journal 114(495), pp. 223–246, Table I–VI)"
-    author: "Steven D. Levitt"
+    x-authors: "Steven D. Levitt"
     year: 2004
     usage_count: 268
   - id: constantinou_2022_ah_1x2
@@ -30,33 +30,33 @@ sources:
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
   \ Betting Market with Ratings and Bayesian Networks (arXiv:2103.11231, pp. 1–30,\
   \ Table 1–15, Table A1–A2)"
-    author: "Anthony C. Constantinou"
+    x-authors: "Anthony C. Constantinou"
     year: 2022
     usage_count: 268
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan (2023) — Forecasting Soccer Matches With Betting Odds: A Tale of\
   \ Two Markets (MPRA Paper No. 116925, pp. 1–31, Table 1–7, Figure 1–7)"
-    author: "Tadgh Hegarty & Karl Whelan"
+    x-authors: "Tadgh Hegarty & Karl Whelan"
     year: 2023
     usage_count: 268
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1705.00791
     title: "Feng, Polson & Xu (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1705.00791v5,\
   \ pp. 1–18, Table 1–2)"
-    author: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
   - id: egidi_2018_bayesian_odds
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in\
   \ Modelling Football Scores (arXiv:1802.08848, pp. 1–12, Table 1–3)"
-    author: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
+    x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction\
   \ (arXiv:2508.05891, pp. 1–14, Table 1–7)"
-    author: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
 usage_window:
   from: "2026-10-10T00:00:00Z"

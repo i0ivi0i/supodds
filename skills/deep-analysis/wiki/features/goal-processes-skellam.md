@@ -22,7 +22,7 @@ sources:
     resource: https://arxiv.org/abs/1705.00791
     title: "Feng, Polson & Xu (2017) — Premier League Markets: Bayesian Implied Volatility and\
   \ Dynamic Goal Distributions (arXiv:1705.00791v5, pp. 1–24, Table 1–2, Figure 1–6)"
-    author: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
     usage_count: 142
   - id: egidi_2018_bayesian_odds
@@ -30,7 +30,7 @@ sources:
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in\
   \ Modelling Football Scores (Statistical Modelling / arXiv:1802.08848, pp. 1–31,\
   \ Equations 3.1–5.1, Table 1–3, Figure 1–10)"
-    author: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
+    x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
     usage_count: 185
 usage_window:

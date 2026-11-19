@@ -16,13 +16,13 @@ sources:
   - id: aiyer_2023_outcome_bias
     resource: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4390596"
     title: "Outcome bias in evaluation of decision-making: The role of probabilistic reasoning and information completeness"
-    author: "Aiyer, S., Biagini, G. & Harvey, N."
+    x-authors: "Aiyer, S., Biagini, G. & Harvey, N."
     year: 2023
     usage_count: 1
   - id: wheatcroft_2019_scoring
     resource: "https://doi.org/10.1515/jqas-2018-0092"
     title: "Evaluating probabilistic forecasts of football matches: the case against the ranked probability score"
-    author: "Wheatcroft, E."
+    x-authors: "Wheatcroft, E."
     year: 2019
     usage_count: 1
 usage_window:

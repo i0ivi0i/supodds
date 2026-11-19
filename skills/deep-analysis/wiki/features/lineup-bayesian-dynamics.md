@@ -23,7 +23,7 @@ sources:
     title: "Macri Demartino, Egidi & Torelli (2025) — Bayesian Time-Weighted Dynamic Models for\
   \ Football Match Prediction (arXiv:2508.05891, pp. 1–26, Equations 1–11, Table 1–7,\
   \ Figure 1–8)"
-    author: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
     usage_count: 196
 usage_window:

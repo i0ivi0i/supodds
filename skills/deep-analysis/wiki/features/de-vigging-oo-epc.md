@@ -23,39 +23,39 @@ sources:
     title: "Goto, Takeishi & Yairi (2026) — Forecast Sports Outcomes under Efficient Market Hypothesis:\
   \ Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models\
   \ (arXiv:2604.17194, pp. 1–13, Table 1–7, Figure 1–2)"
-    author: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
+    x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
     usage_count: 274
   - id: dimitriadis_2021_corp
     resource: https://doi.org/10.1073/pnas.2016191118
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic\
   \ Classifiers (CORP, PNAS 118(8), pp. 1–6)"
-    author: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
+    x-authors: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
     year: 2021
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
   \ Markets? (NBER w9422, pp. 1–42, Table I–VI)"
-    author: "Steven D. Levitt"
+    x-authors: "Steven D. Levitt"
     year: 2004
   - id: kaunitz_2017_mispricing
     resource: https://arxiv.org/abs/1710.02824
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824v2,\
   \ pp. 1–30, Table 1)"
-    author: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
+    x-authors: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
     year: 2017
   - id: egidi_2018_bayesian_odds
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in\
   \ Modelling Football Scores (arXiv:1802.08848, pp. 1–31, Table 1–3)"
-    author: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
+    x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
   - id: mandadapu_2024_ml_odds
     resource: https://arxiv.org/abs/2403.16282
     title: "Mandadapu (2024) — The Evolution of Football Betting: A Machine Learning Approach\
   \ to Match Outcome Forecasting and Bookmaker Odds Estimation (arXiv:2403.16282,\
   \ pp. 1–10, Table I–X)"
-    author: "Purnachandra Mandadapu"
+    x-authors: "Purnachandra Mandadapu"
     year: 2024
 usage_window:
   from: "2026-10-10T00:00:00Z"

@@ -16,7 +16,7 @@ sources:
   - id: dimitriadis_2021_corp
     resource: "https://www.pnas.org/doi/10.1073/pnas.2016191118"
     title: "Stable reliability diagrams for probabilistic classifiers"
-    author: "Dimitriadis, T., Gneiting, T., & Jordan, A. I."
+    x-authors: "Dimitriadis, T., Gneiting, T., & Jordan, A. I."
     year: 2021
     usage_count: 1
 usage_window:

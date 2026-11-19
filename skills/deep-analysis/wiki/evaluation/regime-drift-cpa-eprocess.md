@@ -22,20 +22,20 @@ sources:
     resource: https://doi.org/10.1111/j.1468-0262.2006.00718.x
     title: "Giacomini & White (2006) — Tests of Conditional Predictive Ability (Econometrica\
   \ 74(6), pp. 1545–1578, Theorems 1–4, Equations 1–14, Tables I–V)"
-    author: "Raffaella Giacomini & Halbert White"
+    x-authors: "Raffaella Giacomini & Halbert White"
     year: 2006
     usage_count: 268
   - id: choe_2023_eprocess
     resource: https://arxiv.org/abs/2110.00115
     title: "Choe & Ramdas (2023) — Comparing Sequential Forecasters (Operations Research / arXiv:2110.00115v6,\
   \ pp. 1–61, Theorems 1–3, Equations 1–26, Tables 1–6, Figures 1–14)"
-    author: "Yo Joong Choe & Aaditya Ramdas"
+    x-authors: "Yo Joong Choe & Aaditya Ramdas"
     year: 2023
   - id: wheatcroft_2019_scoring
     resource: https://doi.org/10.1515/jqas-2018-0092
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
-    author: "Edward Wheatcroft"
+    x-authors: "Edward Wheatcroft"
     year: 2019
 usage_window:
   from: "2026-10-10T00:00:00Z"

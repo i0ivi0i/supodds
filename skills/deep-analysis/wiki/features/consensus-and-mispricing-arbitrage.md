@@ -23,14 +23,14 @@ sources:
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers - and\
   \ How the Online Sports Betting Market is Rigged (arXiv:1710.02824v2, pp. 1–30,\
   \ Table 1, Figure 1–6)"
-    author: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
+    x-authors: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
     year: 2017
   - id: mandadapu_2024_ml_odds
     resource: https://arxiv.org/abs/2403.16282
     title: "Mandadapu (2024) — The Evolution of Football Betting: A Machine Learning Approach\
   \ to Match Outcome Forecasting and Bookmaker Odds Estimation (arXiv:2403.16282,\
   \ pp. 1–10, Table I–X, Figure 1)"
-    author: "Purnachandra Mandadapu"
+    x-authors: "Purnachandra Mandadapu"
     year: 2024
 usage_window:
   from: "2026-10-10T00:00:00Z"

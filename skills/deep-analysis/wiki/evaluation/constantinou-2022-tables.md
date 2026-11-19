@@ -15,7 +15,7 @@ sources:
   - id: constantinou_2022_ah_1x2
     resource: "https://arxiv.org/abs/2103.11231"
     title: "Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-    author: "Constantinou, A. C."
+    x-authors: "Constantinou, A. C."
     year: 2022
     usage_count: 1
 usage_window:

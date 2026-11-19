@@ -23,20 +23,20 @@ sources:
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic\
   \ Classifiers (Proceedings of the National Academy of Sciences, PNAS 118(8), e2016191118,\
   \ pp. 1–12, Theorem 1, Proposition 1, Theorem 2, Tables 1–2, Figures 1–5)"
-    author: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
+    x-authors: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
     year: 2021
     usage_count: 268
   - id: wheatcroft_2019_scoring
     resource: https://doi.org/10.1515/jqas-2018-0092
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
-    author: "Edward Wheatcroft"
+    x-authors: "Edward Wheatcroft"
     year: 2019
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
     title: "Goto (2026) — Odds-Only Equal-Profitability Confidence (OO-EPC) De-Vigging Model\
   \ (arXiv:2604.17194, pp. 1–16, Tables 1–4)"
-    author: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
+    x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"

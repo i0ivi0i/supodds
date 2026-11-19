@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-11-19
+- **升级至 OKF 官方 v0.3 规范并通过 `--strict` 零警告验真**：
+  - 根索引 `index.md` 升级为 `okf_version: "0.3"` 并补齐 §8.1 要求的 `title` 与一句话 `description`；
+  - 将 `features/`（8 篇）与 `evaluation/`（17 篇）共 25 篇卡片 `sources[]` 中 94 处学术作者字符串字段 `author` 规范化迁移为 `x-authors`（保留全部学术作者信息，消除 OKF v0.3 §7 `W103` Actor 语法警告）；本轮仅做格式与规范字段迁移，未改动领域正文、不刷新 `generated.at`、不补造 `verified`；
+  - 经官方 `okf-generate/scripts/validate.py --strict` 全库 41 份文件验真：`0 errors, 0 warnings`；如实披露 1 项 `I204`（`playbooks/late-whipsaw-wash.md` 的 `verified` 早于 `generated.at`，按 OKF 规则保留未复核状态待主人确认）与 36 项非 `x-` 扩展键 `I203`（保留既有 `not:` 等消费契约键）。
+
 ## 2026-11-18
 - M1合断言,Q1去kick,Q2-6去snapshot_jd,调用不变;SKILL45987->44230B/6SQL21212->18629B(等价非盲测);改直写覆盖/拒写补读,纯API查链;图谱超时留旧
 

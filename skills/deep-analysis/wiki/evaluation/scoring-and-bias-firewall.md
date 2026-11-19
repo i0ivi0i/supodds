@@ -24,7 +24,7 @@ sources:
     title: "Aiyer, Biagini & Harvey (2023) — Outcome Bias in Evaluation of Decision-Making: The\
   \ Role of Probabilistic Reasoning and Information Completeness (SSRN 4390596 / CogSci,\
   \ pp. 1–32, Experiments 1–5, Tables 1–7)"
-    author: "Sriram Aiyer, Giacomo Biagini & Nigel Harvey"
+    x-authors: "Sriram Aiyer, Giacomo Biagini & Nigel Harvey"
     year: 2023
     usage_count: 268
   - id: wheatcroft_2019_scoring
@@ -32,117 +32,117 @@ sources:
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (Journal of Quantitative Analysis in Sports,\
   \ doi:10.1515/jqas-2018-0092, pp. 1–16, Equations 1–10, Tables 1–5, Figures 1–7)"
-    author: "Edward Wheatcroft"
+    x-authors: "Edward Wheatcroft"
     year: 2019
   - id: dimitriadis_2021_corp
     resource: https://doi.org/10.1073/pnas.2016191118
     title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic\
   \ Classifiers (PNAS 118(8), e2016191118, pp. 1–12, Theorem 1, Proposition 1, Tables\
   \ 1–2, Figures 1–5)"
-    author: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
+    x-authors: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
     year: 2021
   - id: giacomini_2006_cpa
     resource: https://doi.org/10.1111/j.1468-0262.2006.00718.x
     title: "Giacomini & White (2006) — Tests of Conditional Predictive Ability (Econometrica\
   \ 74(6), pp. 1545–1578, Theorems 1–4, Equations 1–14, Tables I–V)"
-    author: "Raffaella Giacomini & Halbert White"
+    x-authors: "Raffaella Giacomini & Halbert White"
     year: 2006
   - id: choe_2023_eprocess
     resource: https://arxiv.org/abs/2110.00115
     title: "Choe & Ramdas (2023) — Comparing Sequential Forecasters (Operations Research / arXiv:2110.00115v6,\
   \ pp. 1–61, Theorems 1–3, Equations 1–26, Tables 1–6, Figures 1–14)"
-    author: "Yo Joong Choe & Aaditya Ramdas"
+    x-authors: "Yo Joong Choe & Aaditya Ramdas"
     year: 2023
   - id: hewamalage_2023_pitfalls
     resource: https://arxiv.org/abs/2203.10716
     title: "Hewamalage, Ackermann & Bergmeir (2023) — Forecast Evaluation for Data Scientists:\
   \ Common Pitfalls and Best Practices (Data Mining and Knowledge Discovery / arXiv:2203.10716,\
   \ pp. 1–47, Equations 1–14, Tables 1–9, Figures 1–8)"
-    author: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
+    x-authors: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
     year: 2023
   - id: wilkens_2026_rolling
     resource: https://doi.org/10.3233/JSA-240112
     title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
   \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.3233/JSA-240112,\
   \ pp. 1–24, Equations 1–8, Tables 1–5)"
-    author: "Sascha Wilkens"
+    x-authors: "Sascha Wilkens"
     year: 2026
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
   \ Markets? (NBER w9422 / Economic Journal 114(495), pp. 1–42, Tables I–VI, Figures\
   \ I–IV)"
-    author: "Steven D. Levitt"
+    x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
     resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786559
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
   \ Biases in the Sports Betting Market (SSRN 1786559, pp. 1–33, Tables 1–8)"
-    author: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
+    x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1705.00791
     title: "Feng, Polson & Xu (2017) — Premier League Markets: Bayesian Implied Volatility and\
   \ Dynamic Goal Distributions (arXiv:1705.00791v5, pp. 1–24, Tables 1–2, Figures\
   \ 1–6)"
-    author: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
   - id: kaunitz_2017_mispricing
     resource: https://arxiv.org/abs/1710.02824
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers (arXiv:1710.02824v2,\
   \ pp. 1–30, Table 1, Figures 1–6)"
-    author: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
+    x-authors: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
     year: 2017
   - id: egidi_2018_bayesian_odds
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in\
   \ Modelling Football Scores (arXiv:1802.08848, pp. 1–31, Tables 1–3, Figures 1–10)"
-    author: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
+    x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2103.11231
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
   \ Betting Market with Ratings and Bayesian Networks (arXiv:2103.11231, pp. 1–30,\
   \ Tables 1–15)"
-    author: "Anthony C. Constantinou"
+    x-authors: "Anthony C. Constantinou"
     year: 2022
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan (2023) — Forecasting Soccer Matches With Betting Odds: A Tale of\
   \ Two Markets (MPRA 116925, pp. 1–31, Tables 1–7, Figures 1–7)"
-    author: "Tadgh Hegarty & Karl Whelan"
+    x-authors: "Tadgh Hegarty & Karl Whelan"
     year: 2023
   - id: mandadapu_2024_ml_odds
     resource: https://arxiv.org/abs/2403.16282
     title: "Mandadapu (2024) — The Evolution of Football Betting: A Machine Learning Approach\
   \ to Match Outcome Forecasting and Bookmaker Odds Estimation (arXiv:2403.16282,\
   \ pp. 1–10, Tables I–X)"
-    author: "Purnachandra Mandadapu"
+    x-authors: "Purnachandra Mandadapu"
     year: 2024
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri Demartino, Egidi & Torelli (2025) — Bayesian Time-Weighted Dynamic Models for\
   \ Football Match Prediction (arXiv:2508.05891, pp. 1–26, Tables 1–7, Figures 1–8)"
-    author: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
   - id: bundesliga_2025_odds_info
     resource: https://arxiv.org/abs/2502.04321
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency\
   \ Odds Information Content and Match Prediction (arXiv:2502.04321, pp. 1–26, Tables\
   \ 1–8)"
-    author: "David Winkelmann & Christian Deutscher"
+    x-authors: "David Winkelmann & Christian Deutscher"
     year: 2025
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
     title: "Goto (2026) — Odds-Only Equal-Profitability Confidence (OO-EPC) De-Vigging Model\
   \ (arXiv:2604.17194, pp. 1–16, Tables 1–4)"
-    author: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
+    x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
   - id: winkelmann_2026_anomaly
     resource: https://arxiv.org/abs/2605.30209
     title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Identifying Abnormal Odds Movements\
   \ and Market Dynamics (arXiv:2605.30209, pp. 1–27, Tables 1–4)"
-    author: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
+    x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"

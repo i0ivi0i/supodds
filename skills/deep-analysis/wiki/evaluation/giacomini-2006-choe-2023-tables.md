@@ -17,13 +17,13 @@ sources:
   - id: giacomini_2006_cpa
     resource: "https://doi.org/10.1111/j.1468-0262.2006.00718.x"
     title: "Tests of Conditional Predictive Ability"
-    author: "Giacomini, R., & White, H."
+    x-authors: "Giacomini, R., & White, H."
     year: 2006
     usage_count: 1
   - id: choe_2023_eprocess
     resource: "https://arxiv.org/abs/2110.00115"
     title: "Comparing sequential forecasters"
-    author: "Choe, Y. J., & Ramdas, A."
+    x-authors: "Choe, Y. J., & Ramdas, A."
     year: 2023
     usage_count: 1
 usage_window:

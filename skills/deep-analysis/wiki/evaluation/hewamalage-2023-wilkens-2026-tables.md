@@ -23,7 +23,7 @@ sources:
     title: "Hewamalage, Ackermann & Bergmeir (2023) — Forecast Evaluation for Data Scientists:\
   \ Common Pitfalls and Best Practices (Data Mining and Knowledge Discovery 37, pp.\
   \ 788–832 / arXiv:2203.10716, pp. 1–47, Equations 1–14, Tables 1–9, Figures 1–8)"
-    author: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
+    x-authors: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
     year: 2023
     usage_count: 268
   - id: wilkens_2026_rolling
@@ -31,13 +31,13 @@ sources:
     title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
   \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.3233/JSA-240112,\
   \ pp. 1–24, Equations 1–8, Tables 1–5)"
-    author: "Sascha Wilkens"
+    x-authors: "Sascha Wilkens"
     year: 2026
   - id: wheatcroft_2019_scoring
     resource: https://doi.org/10.1515/jqas-2018-0092
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
-    author: "Edward Wheatcroft"
+    x-authors: "Edward Wheatcroft"
     year: 2019
 usage_window:
   from: "2026-10-10T00:00:00Z"

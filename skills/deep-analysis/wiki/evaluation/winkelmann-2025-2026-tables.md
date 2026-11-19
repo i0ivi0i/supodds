@@ -15,13 +15,13 @@ sources:
   - id: winkelmann_2026_anomaly
     resource: "https://arxiv.org/abs/2605.30209"
     title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
-    author: "Winkelmann, D., Vienken, L., Deutscher, C., & Langrock, R."
+    x-authors: "Winkelmann, D., Vienken, L., Deutscher, C., & Langrock, R."
     year: 2026
     usage_count: 1
   - id: bundesliga_2025_odds_info
     resource: "https://arxiv.org/abs/2502.04321"
     title: "Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
-    author: "Winkelmann, D., & Deutscher, C."
+    x-authors: "Winkelmann, D., & Deutscher, C."
     year: 2025
     usage_count: 1
 usage_window:

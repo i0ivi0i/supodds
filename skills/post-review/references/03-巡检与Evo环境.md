@@ -7,7 +7,7 @@ RETURN_TO: 执行步骤 8.5
 
 经验单向沉淀至唯一真相源 `skills/deep-analysis/wiki/`，严禁在 `graphify-out/` 建平行错题本：
 1. **OKF 生命周期、来源与信任维护（本工位唯一元数据操作归属）**：
-   - **先辨触发与唯一写者**：复用赛后复盘、现有维护检查或主人要求；同批只由当前主会话写知识、索引、日志。先读取目标知识与来源，再按 [本地验证状态机](01-论文与庄家复盘.md#步骤-46待验证回检与同源合流项目策略) 判定归并、晋升或业务淘汰；不新增后台定时任务。以下元数据语义取自 OKF v0.2 §5、§7–9；业务样本门槛属于本项目。
+   - **先辨触发与唯一写者**：复用赛后复盘、现有维护检查或主人要求；同批只由当前主会话写知识、索引、日志。先读取目标知识与来源，再按 [本地验证状态机](01-论文与庄家复盘.md#步骤-46待验证回检与同源合流项目策略) 判定归并、晋升或业务淘汰；不新增后台定时任务。以下元数据语义取自 OKF v0.3 §5、§7–9；业务样本门槛属于本项目。
    - **状态与过期独立**：缺省 status 为 stable；draft 表示待审，stable 表示可用，deprecated 保留历史且不作当前知识。按带时区的绝对时点比较 now >= stale_after（含等号）；到期只标记陈旧并进入复核，不自动改状态、续期或删除。读取、移位、重建索引与格式检查均不是时效复核。
    - **产出与验证分开**：实际有意义改写后记录真实 generated.by/at；verified 只记已经发生、范围明确的核对或盲测，允许早于最近产出时间。机器迁移核对不得标为预测盲测；只有主人实际确认了相应内容，才能记录 human:i0ivi0i，不得自动补签。保留未知扩展字段，时间值使用 ISO-8601 且带显式 UTC 偏移。
    - **来源、使用与观测窗口**：每项来源保留可追溯 resource，脚注标签对应 sources[].id；来源内容实际变化才更新 last_modified。usage_count 只统计 usage_window 内真实可核实的使用，修改卡、一般触发或重命名不自动加数；无统计凭证不改计数或窗口。
@@ -100,7 +100,7 @@ RETURN_TO: 执行步骤 8.5
   4. **独立保留池实测与采纳**：`record_evolution_evaluation` 记录 `gate_input`，严格执行 **$\text{Accept} \iff (E_c == 0) \land (W_c > W_p)$**——通过自动 `accept_evolution(new_version="ontology_vN+1")` → `annotate_ontology_version` → `visualize_ontology(open_browser=false)`；未通过则继续同 `run_N` 迭代或保留原版并汇报。
 
 ### 3. 防刻舟求剑与防死尺子五大禁令
-1. **严守 Eye & Camera Invariant**：`.evoontology` 仅进化数据感知层（`Terms / Mappings / Relations / Constraints`），**绝对禁止将胜负预测或盘口战法写入 `.evoontology` JSON**；博弈规律统一入 `skills/deep-analysis/wiki/`（OKF v0.2）与 Graphify，禁硬编码孤立数字死尺子。
+1. **严守 Eye & Camera Invariant**：`.evoontology` 仅进化数据感知层（`Terms / Mappings / Relations / Constraints`），**绝对禁止将胜负预测或盘口战法写入 `.evoontology` JSON**；博弈规律统一入 `skills/deep-analysis/wiki/`（OKF v0.3）与 Graphify，禁硬编码孤立数字死尺子。
 2. **偶发不可抗力禁入本体**：红牌、乌龙、折射、罢赛属随机方差，严禁入本体或战法规则。
 3. **独立 30% Validation Reserve 隔离**：严禁拿训练集自圆其说。
 4. **零负面回归门禁**：Candidate 必须提升感知覆盖率且 **历史合格轨迹负面回归严格为 0%**，不达标即 Reject。

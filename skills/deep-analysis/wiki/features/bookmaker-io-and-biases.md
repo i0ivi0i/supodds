@@ -23,13 +23,13 @@ sources:
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
   \ Markets? (NBER Working Paper w9422 / Economic Journal 114(495), pp. 1–42, Table\
   \ I–VI, Figure I–IV)"
-    author: "Steven D. Levitt"
+    x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
     resource: https://doi.org/10.2139/ssrn.1786559
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
   \ Biases in the Sports Betting Market (LSE Working Paper, pp. 1–33, Table 1–8)"
-    author: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
+    x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
 usage_window:
   from: "2026-10-10T00:00:00Z"
