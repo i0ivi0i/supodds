@@ -67,3 +67,60 @@
 - **全量守恒**：`Count(进货)=4 == Count(工单)=4 == Count(推演)=4 == Count(cards completed)=4 == Count(交付行)=4`；4 场均处于 `赛前(prematch)`，22 人首发均为 `0行 [阵容未发布]`。
 - **去水与暂停项**：OO-EPC（Goto 乘法）基于 8 家核心非体彩机构，平博(177)为基准；独立泊松固定暂停。
 - **Polymarket 核验**：经 `gamma-api.polymarket.com/sports` 查明巴西甲 `series_id=10359`，分页遍历 `/events/keyset?series_id=10359&closed=false&limit=50` 全数命中 4 场主盘口（`active=True, closed=False`）并交叉核对 `startTime` 与 `teams[].ordering`。
+
+## 赛后复盘
+
+处理状态：已完成（4/4 全量对账、CORP 概率分解与单写者落账完成）。
+方法证据：先审全部 4 张 `cards/{matchId}.yaml`（均 `completed`，`ontology_v9`）及 `F1/F2` 反证，再于 2026-11-19 10:43 执行 `ingest_spider.py --mode scores --sales-date 2026-11-18`（`ok=true`, `completed_count=4`, `sources=[bf_jc.txt, JcResult.aspx]`）并 `read_file("data/2026-11-18/meta.md")`。因截断于 `2026-11-18T19:55:44+08:00` 早中盘（开球前 10.6–12.6h，阵容 0 行），未抓 T-1h 首发与终盘，四场 `【反证触发判定】` 均为 `[未触发/早中盘截断]`。
+统计写入：已入账。入账键：`2910968/2910970/2910967/2910971 + chat_20261118 + 1X2_primary/AH/Parlay`；写前总数 `280/166`（截至 2026-11-15 基线），目标 `284/169`（`+4/+3`，注：11-16 `待入账` 与 11-17 仅快查场次未混入）。
+投递状态：本次聊天已完整输出标准 7 列表双对账复盘报告。
+
+### 一手比分存证与 EVO 门禁
+
+- `[SCORE-PROVENANCE-GATE] source=data/2026-11-18/meta.md:16 match_id=2910968 full_time=0:1 half_time=0:0`（体彩 `spf=负 1.70`, `rqspf=平(+1) 2.96`）
+- `[SCORE-PROVENANCE-GATE] source=data/2026-11-18/meta.md:17 match_id=2910970 full_time=2:1 half_time=2:1`（体彩 `spf=胜 1.10`, `rqspf=负(-2) 2.25`）
+- `[SCORE-PROVENANCE-GATE] source=data/2026-11-18/meta.md:18 match_id=2910967 full_time=4:0 half_time=2:0`（体彩 `spf=胜 1.60`, `rqspf=胜(-1) 3.60`）
+- `[SCORE-PROVENANCE-GATE] source=data/2026-11-18/meta.md:19 match_id=2910971 full_time=0:0 half_time=0:0`（体彩 `spf=平 3.00`, `rqspf=负(-1) 1.47`）
+- `evolution_status`：当前 `new_trajectories=39 >= 30`、`evolution_due=true`（`checkpoint_time=2026-11-15T09:27:22Z`，已达标待触发 `evolve-ontology`）。
+
+### 📊 赛前推演与赛果全对账总表（标准 7 列 · 胜负平+让球双对账）
+
+| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 胜/平/负点概率（OO-EPC去水） | 庄家诱盘破译 | Polymarket 真实链接 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 周三001 11-19 06:30 | [科里蒂巴 0:1 桑托斯](https://polymarket.com/event/bra-cor-san-2026-11-18) | 首选：**负** ✅首选中｜次选：平 | **[+1] 让平 / 让胜** ✅首选中（外围客-0.25 ✅全赢） | 胜 26.3% / 平 27.6% / 负 46.1% | ✅命中偷师：客8伤停作阻上题材，外围-0.25@0.77~0.83低水死守配平博46.1%兑现客胜1球小胜甜点。 | [科里蒂巴 vs 桑托斯](https://polymarket.com/event/bra-cor-san-2026-11-18) |
+| 周三002 11-19 07:30 | [弗拉门戈 2:1 巴拉纳竞技](https://polymarket.com/event/bra-fla-cap-2026-11-18) | 首选：**胜** ✅首选中｜次选：平 | **[-2] 让平 / 让负** ✅次选让负中（外围客+2.0 ✅全赢） | 胜 82.1% / 平 11.8% / 负 6.1% | ✅命中偷师：-2.0上盘0.93~0.98全市场高于下盘且马会拒升-2.0，精准预判赢球输盘（2:1出[-2]让负）。 | [弗拉门戈 vs 巴拉纳竞技](https://polymarket.com/event/bra-fla-cap-2026-11-18) |
+| 周三003 11-19 08:30 | [科林蒂安 4:0 博塔弗戈](https://polymarket.com/event/bra-cor1-bot-2026-11-18) | 首选：**胜** ✅首选中｜次选：平 | **[-1] 让平 / 让负** ❌未中（出让胜-1；外围-0.5 ✅全赢） | 胜 53.0% / 平 25.2% / 负 21.8% | 胜负平主权兑现；-0.5低水护主，但因主9人伤停保守避让[-1]穿盘，终场4:0大胜超出[-1]防线。 | [科林蒂安 vs 博塔弗戈](https://polymarket.com/event/bra-cor1-bot-2026-11-18) |
+| 周三004 11-19 08:30 | [格雷米奥 0:0 巴伊亚](https://polymarket.com/event/bra-gre-bah-2026-11-18) | 首选：胜｜次选：负 ❌未中（出平 3.00） | **[-1] 让负** ✅首选中（外围+0.25 ✅赢半） | 胜 43.1% / 平 26.0% / 负 30.9% | ❌胜负平漏平：-0.25高水0.97+主7伤停+体彩3.00压平被隔离，且误借2.75中低水大球排平，0:0双杀胜/负。 | [格雷米奥 vs 巴伊亚](https://polymarket.com/event/bra-gre-bah-2026-11-18) |
+
+### 复盘详析与学术穿透
+
+- ✅ **命中与覆盖回顾**：
+  - `[巴西甲]` 科里蒂巴 `0:1` 桑托斯｜胜负平首选 `负` ✅、让球 `[+1]让平` ✅（后台大2.75 ❌）
+  - `[巴西甲]` 弗拉门戈 `2:1` 巴拉纳竞技｜胜负平首选 `胜` ✅、让球 `[-2]让负` 次选 ✅（后台大3.25 输半）
+  - `[巴西甲]` 科林蒂安 `4:0` 博塔弗戈｜胜负平首选 `胜` ✅（-0.5 虽稳，体彩 `[-1]让平/让负` ❌；后台小2.5 ❌）
+- ❌ **核心未中解剖（格雷米奥 `0:0` 巴伊亚，周三004）**：
+  - 📐 三端有向残差：`e = (e_主 -0.4312, e_平 +0.7404, e_客 -0.3091)`，单场 `Brier = 0.830`，`IGN = 1.946 bits`｜MZ 正交：`delta_p_pin = -1.89%胜/+1.32%客`、`revert_ratio = 54.5%`、`delta_w_late = +0.04`（-0.25 上盘升至 `0.97` 高水）｜归因：`[Gap-1: 特征维度缺失]`（`2.75` 大球误排除平局 + 隔离体彩杀平 `3.00` 时未与主队 `7` 人中后场伤停叠高水做交叉预警）。
+  - ⚖️ 反证触发判定：`[未触发/截断于19:55]`（T-12.6h 缺首发与临盘 6h 资金位移）。
+  - 📚 论文穿透（verbatim）：
+    - `dimitriadis_2021_corp` (`skills/deep-analysis/wiki/evaluation/nineteen-papers-execution-matrix.md#L211`): *"Consistent, optimally binned, and reproducible (CORP) reliability diagrams via the pool-adjacent-violators (PAV) algorithm yield an exact decomposition of any proper scoring rule into miscalibration (MCB), discrimination (DSC), and uncertainty (UNC): $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$."*（`26.0%` 平局固有熵 $\text{UNC}$ 在单场打出属正常概率落点，单场方差不否决整体方法，需看样本区分度 `DSC`）。
+    - `constantinou_2022_ah_1x2` (`skills/deep-analysis/wiki/evaluation/nineteen-papers-execution-matrix.md#L221`): *"Across 39,995 matches in 14 European leagues, Asian Handicap markets operate at substantially lower bookmaker margins than 1X2 markets and split quarter-goal handicaps ($0.25/0.75$) into two equal half-stakes on adjacent whole and half-goal lines."*（`-0.25` 平半盘打平主队输半、受让方赢半，做市商 `0:0` 通杀 1X2 胜/负 `74.03%` 筹码与大 `2.75` 追高盘）。
+    - `aiyer_2023_outcome_bias` (`skills/deep-analysis/wiki/evaluation/nineteen-papers-execution-matrix.md#L204`): *"Evaluators systematically conflate ex-ante decision quality with ex-post outcome realization (outcome bias); rigorous evaluation requires auditing decisions strictly against the ex-ante information set before outcomes are observed."*
+- 🔄 **反事实分析（赛前平博真实报价对账）**：
+  - `2910971` 格雷米奥 `0:0`：赛前推 `胜/负`，实际 `0:0`（平博平赔 `3.67`、体彩平 `3.00`）；受 `-0.25` 高水与 `2.75` 开放大球盘影响双选舍平，而受让方 `+0.25` 与体彩 `[-1]让负 @1.47` 均兑现防线红利。
+  - `2910967` 科林蒂安 `4:0`：赛前推 `[-1]让平/让负`，实际 `4:0` 出体彩 `[-1]让胜 @3.60`；受 `9` 人伤停与 T-12.5h 无首发影响过度保守，放弃穿盘赔率。
+- 💡 **今日教训**：暂不立新规则（不因单场 `2.75` + `0:0` 防差立死尺子；仅提示 `-0.25` 高水 `>=0.95` 配 `>=7` 伤停且零售压平时，慎重用 `2.75` 大球当“完全无平局”单方面否决次选平）。
+- 📈 **概率打分（4 场均值）**：`Brier_avg = 0.412`、`IGN_avg = 1.066 bits`（泊松自 2026-10-29 起已暂停）。
+- 📈 **当日战绩**：
+  - 胜负平（1X2）：`4` 场推荐，首选命中 **`3/4`（75.0%）**，双选覆盖 **`3/4`（75.0%）**
+  - 让球（第 4 列交付口径）：覆盖 **`3/4`（75.0%）**；严格首选 `2/4`（50.0%）；亚盘实盘权重结算 **`2.5/4`（62.5%）**
+  - **2 串 1 组合**：稳健 2 串 1（`周三002 胜 × 周三001 负`，SP 约 `1.90`）**✅ 命中**；其余 2 组对冲/高赔混投 ❌，合计 **`1/3`**
+- 📈 **累计战绩**：`284` 场推荐，命中 `169` 场，命中率 **`59.5%`**（基于截至 `2026-11-15` 基线 `280/166` 叠加本批 `4/3`，`11-16`/`11-17` 未并账）。
+
+### 样本数据（仅记录本次已计算字段）
+
+| matchId | 联赛 | 主队 vs 客队 | 比分 | 胜平负命中（首选/覆盖分列） | 亚盘/让球命中 | 大小球严格(首选) | 大小球覆盖(首或次) | 三端有向残差 (e_主,e_平,e_客) | 残差分类 |
+| ------ | ---- | ----------- | ---- | --------------------- | -------- | --------------- | ------------------ | ------------------------- | -------- |
+| 2910968 | 巴西甲 | 科里蒂巴 vs 桑托斯 | 0:1 | 首选 ✅；覆盖 ✅ | ✅ 全赢(+1) | ❌(大2.75) | ✅(次选小) | (-0.2629,-0.2764,+0.5393) | 命中免标 |
+| 2910970 | 巴西甲 | 弗拉门戈 vs 巴拉纳竞技 | 2:1 | 首选 ✅；覆盖 ✅ | ✅ 次选让负/客+2.0(+1) | 输半(大3/3.5) | ✅(次选小) | (+0.1794,-0.1180,-0.0614) | 命中免标 |
+| 2910967 | 巴西甲 | 科林蒂安 vs 博塔弗戈 | 4:0 | 首选 ✅；覆盖 ✅ | ❌ 体彩[-1]让平/负未中(0) | ❌(小2.5) | ✅(次选大) | (+0.4697,-0.2515,-0.2182) | Noise(仅让球) |
+| 2910971 | 巴西甲 | 格雷米奥 vs 巴伊亚 | 0:0 | 首选 ❌；覆盖 ❌ | ✅ 让负/客+0.25赢半(+0.5) | ❌(大2.75) | ✅(次选小) | (-0.4312,+0.7404,-0.3091) | Gap-1 |
