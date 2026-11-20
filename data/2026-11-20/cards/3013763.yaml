@@ -1,0 +1,100 @@
+worker_receipt: { state: "completed", matchId: "3013763", evo_task_id: "task_d8655a00f4d94abd9b9df11f9b26cac1", ontology_version: "ontology_v9", db_path: "data/2026-11-20/3013763.db", db_sha256: "afcd58613e21bb0037a6f9a046b8fb4b490158623224000a5215a6182c465b04" }
+announce:
+  comprehensive_assessment:
+    match_header: "周五008 | 3013763 | 毕尔巴鄂竞技 vs 西班牙人 | 开球 2026-11-21 04:00 | 分析 2026-11-20 21:01"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "主让1球（3/1 走盘底线护主胜，防[-1]让平1球小胜）", ou: "首选大2.5/2.75球; 次选小2.75球（防1:0/2:0）" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 65.5% / 平 20.9% / 负 13.6%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧亚一致性设防：平博欧指 1.57->1.51(65.49%)，欧亚折合主-1球公允水约0.94(w_fair(-0.25)=0.495+0.25->-1球中水基准)，实盘7家全锁主让1球低水0.79~0.84（平博0.83/皇冠0.82/澳彩0.84/马会0.80），远低于理论水且末段仅微幅回调(delta_w_late +0.01~+0.06)，属真实压低上盘赔付。"
+      - "先升1/1.5高水(1.05~1.09)后回落1球低水洗盘：Bet365/188Bet初盘0.75升1球再试探1/1.5满水(1.05/1.04)后11-20退回1球0.79~0.83低水；皇冠/平博在11-16/11-17冲高1/1.5(1.08/1.09)后退守1球(0.82/0.83)，阻隔上盘穿两球幻想同时锁死输半/走水底线。"
+      - "大小球全线2.5低水升2.5/3(0.86~0.92)：15:50~16:42期间7家集体从2.5极低水(0.70~0.84)拉升至2.5/3中低水(0.86~0.92)，主让1球配2.75低水隐含2:0/2:1/3:1为主流分布。"
+      - "主队后防3中卫伤疑（D.维维安受伤/艾托帕雷德斯疑伤/U.埃吉卢兹十字韧带）+2前锋伤缺，客队4人伤缺（基克/卡拉特拉瓦/乌尔科等），市场未因主防线伤病退至0.75反而在1球锁0.82低水，符合【定价已消化/做市借伤震仓护上盘】。"
+      - "1129体彩剪刀差：体彩主胜1.37->1.28(75.26%)较平博(65.49%)高+9.77%，存在强商业抽水与散户追热门风险，次选必防1:1冷平。"
+    doubts:
+      - "主队3名中卫在伤停名单且22人首发尚未公布，若主防线临时替补配合失误可能被西班牙人偷球破门导致1:1。"
+      - "中国体彩主胜赔率压至1.28（剪刀差+9.77%），平赔顶高至4.60（平博4.55），需警惕高平赔情绪真空下的冷平。"
+    contradictions:
+      - "体彩主胜高出平博+9.77%剪刀差 vs 亚盘全线1球0.79~0.84低水护上盘：属零售渠道高抽水压赔，未破坏外围欧亚协同设防。"
+      - "平博/皇冠亚盘1/1.5退回1球 vs 大小球2.5升2.5/3：前者防止一球小胜输半资金流失并清理穿盘筹码，后者支撑主队至少2球输出或2:1/3:1，两市场在2:0/2:1区间交汇。"
+    confidence: "中"
+    risks:
+      - "22人首发未公布，主队中卫伤缺（维维安+帕雷德斯疑伤）若全缺阵削弱零封能力。"
+      - "主胜极低（1.47~1.51）且1球盘低水易形成单边热门，若临盘主胜反弹或1球水位升破0.90则诱上风险骤增。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3013763", league: "西甲", homeTeam: "毕尔巴鄂竞技", awayTeam: "西班牙人", kickoffTime: "2026-11-21 04:00", analysisTime: "2026-11-20 21:01" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "深盘(-1.0) ; full_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "11-04 1.0@1.00 -> 11-17 1.25@1.09 -> 11-20 1.0@0.83/1.10 (平博47); 皇冠3: 1.0@1.06->1.25@1.08->1.0@0.82/1.07"
+      euro_1x2: "1.57/4.08/5.44 -> 1.51/4.55/6.75 (177); 1.61/4.15/5.60 -> 1.47/4.45/7.20 (545); 1.62/3.70/5.00 -> 1.50/4.20/6.00 (115)"
+      ou_line_water: "11-04 2.5@0.81/1.00 -> 11-16 2.75@1.04 -> 11-20 2.75@0.91/1.00 (平博47)"
+      tier_divergence: "尖锐(177主65.5%) vs 商业(545主67.0%/281主65.4%) vs 必发(2主66.7%) vs 体彩(1129主75.3%,剪刀差+9.77%)"
+      tension_scalars: { delta_p_pin: "+3.47%", revert_ratio: "25% | delta_w_late: +0.03 | delta_over_late: +0.00", ah_euro_gap: "-0.11" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "wiki/features/de-vigging-oo-epc.md", status: "stable", not_check: "passed", trigger: "177去水65.49%(+3.47%) vs 1129主75.26%(剪刀差+9.77%)", effect: "剥离体彩零售溢价，确认外围尖锐与商业共识主胜未虚高" }
+      - { page: "wiki/playbooks/ou-handicap-divergence.md", status: "stable", not_check: "passed", trigger: "亚盘1球低水0.82~0.84配大小球升2.75@0.86~0.92", effect: "确认主胜2:0/2:1进球空间并防1球小胜走水风险" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_d8655a00f4d94abd9b9df11f9b26cac1"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: ["q2_3013763", "q3_3013763", "q4_3013763", "q5_3013763", "q6_3013763"]
+      events_count: 13
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL 21/21"
+      db_path: "data/2026-11-20/3013763.db"
+      db_sha256: "afcd58613e21bb0037a6f9a046b8fb4b490158623224000a5215a6182c465b04"
+      odds_cutoff: "2026-11-20T19:51:41+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL 21/21"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 10, observed_rows: 10, state: "present", event_id: "q1_3013763_v3", count_event_id: "q1_3013763_v3", result: "ok; truncated=false; lineup=0" }
+        - { dimension: "欧指(21家汇总)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3013763_v3a,q2_3013763_v3b", count_event_id: "q2_3013763_v3a", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心极值)", table: "欧指变盘", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q2_3013763_ext_v3", count_event_id: "q2_3013763_ext_v3", result: "ok; truncated=false" }
+        - { dimension: "亚盘与变盘(7家全量)", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3013763,q3_3013763_48_v3,q3_3013763_4748_v3", count_event_id: "q3_3013763_4748_v3", result: "ok; truncated=false" }
+        - { dimension: "大小球与变盘(7家全量)", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3013763,q4_3013763_48_v3,q4_3013763_48only_v3", count_event_id: "q4_3013763_48only_v3", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(2026-11-20T13:10:41Z, events=30, errors=0)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3013763+2026-11-20T21:01+08:00", odds_companies_time: "2026-11-20T19:51:41+08:00 (21 Euro + 7 AH + 7 OU)", injury_source: "球队基本情况(10行: 1比赛+5主伤停+4客伤停, 阵容0行)" }
+    decision:
+      context: { injury_verification: "主5伤停(埃吉卢兹/维维安/帕雷德斯3中卫+罗德里格斯/桑纳迪2中锋); 客4伤停(基克/卡拉特拉瓦/乔弗雷/乌尔科); 22人首发未公布", motivation: "西甲联赛主场抢分，市场深让1球低水压低赔付", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "主胜首选(65.5%)，次选防冷平(20.9%)", margin: "主让1球(0.79~0.84低水)防1球小胜走水及2球穿盘", total_goals: "2.5/3球(0.86~0.92)看大球方向，防2:0/2:1" }
+      probabilities: { home: 0.6549, draw: 0.2086, away: 0.1365, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘主让1球低水设防(0.79~0.84)", evidence: "皇冠/平博初1.0@1.06/1.00->11-16/17冲1/1.5@1.08/1.09->11-20退1.0@0.82/0.83(delta_w_late +0.01/+0.03)；365/易胜博/188Bet初0.75低水升1.0@0.79~0.83；澳彩/马会全程1.0@0.84/0.80" }
+      - { step: 2, name: "欧指", answer: "[W2] 21家齐降主胜抬平负，平博降主抬平负无掩护出货", evidence: "平博1.57/4.08/5.44->1.51/4.55/6.75(+3.47%主胜)，皇冠1.61->1.47(+5.92%)，365 1.60->1.50，威廉1.62->1.50，必发1.63->1.47；体彩1.37->1.28剪刀差+9.77%" }
+      - { step: 3, name: "大小球", answer: "[W2] 全线2.5极低水集体升2.5/3中低水", evidence: "7家除马会初2.5/3外，其余6家11-20 15:50~16:42由2.5低水(0.70~0.84)集体升2.5/3(0.86~0.92)，平博delta_over_late=0.00" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "西甲主强客弱定位下主让1球稳固，Tversky防强队光环溢价", evidence: "主场面对西班牙人开出0.75~1.0深盘，市场从0.75升1.0且主胜低水" }
+      - { step: 6, name: "伤停", answer: "[W4] 22人首发未公布[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；【定价已消化】", evidence: "主队U.埃吉卢兹/D.维维安/艾托帕雷德斯(疑)3中卫+G.罗德里格斯/桑纳迪伤缺；客队乔弗雷(疑)/基克/卡拉特拉瓦/乌尔科(疑)缺阵；亚盘未退0.75反压1球0.82低水" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧亚大三盘一致协同，Levitt净赔付视角下亚盘压低上盘赔付", evidence: "欧指1.47~1.51对应主让1球低水0.80~0.84高度自洽，大小球升2.5/3(0.88~0.92)匹配2:0/2:1/3:0结构；体彩+9.77%剪刀差按Constantinou跨市场规则隔离" }
+      - { step: 8, name: "变动", answer: "11-20下午15:50~19:39三市场同步定格", evidence: "大小球15:50集体升2.5/3，欧指主胜稳步下调至1.47~1.51，亚盘从1/1.5回1球低水并小幅震荡(+0.01~+0.06)" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：主胜核心(65.5%)，次选冷平(20.9%)，客胜最弱(13.6%)", evidence: "主胜受21家齐降+1球低水强支撑；平局有4.20~4.60高水真空及主队中卫伤病作次选对冲；客胜6.00~7.20无资金回补(澳彩5.70独低系高抽水)" }
+      - { step: 10, name: "风险", answer: "过落槌六问；设F1/F2认错开关", evidence: "看到主胜降+1球低水+大球升2.75；可能错在主中卫伤病导致防线失守1:1；客胜最弱；体彩剪刀差高但外围无背离；不需停线；压力测试主胜降15%仍有平局对冲" }
+    mechanism:
+      graph_genes: "[深盘, 升盘 + 降水, 欧亚折合公允均衡] | 演绎链：初0.75~1.0高水 -> 试探1.25满水清洗穿盘 -> 退回1.0低水0.82配大小2.75低水锁主胜"
+      contract_card:
+        selection_and_exclusion: "首选主胜、次选平局（1:0/2:0/2:1为主，防1:1），排除客胜（欧指抬至6.0~7.20且1球低水压死）"
+        key_decision: "主胜为核心，亚盘主让1球低水0.80~0.84真实减赔，大小球升2.5/3封堵闷平同时需防体彩高抽水下的1:1"
+        bookmaker_hypothesis: "假设散户追捧毕巴主场声望与体彩1.28超低胜赔，庄家通过1/1.5高水退守1球低水（赢1球走水）降低穿盘赔付压力，同时把平赔拉至4.40~4.60驱离平局筹码"
+        competing_explanation: "若主队3名中卫伤缺导致替补防线失误（且0.75初盘系浅开），则1球低水可能是诱上盘1:1逼平；该解释因平博亚盘升后稳守1.0@0.83且未退0.75而弱于主胜假设"
+        net_payout_logic: "Levitt净赔付视角下，庄家宁愿在1球盘放0.82低水承担小胜走水成本，也不愿给1/1.5满水或0.75高赔付，核心防线在主胜不败且优先主胜"
+        evo_block: "【无违背·全量通过】（20条resolve约束全检，6条基准SQL逻辑全覆；1129剪刀差+9.77%已按规则隔离不混入核心定价）"
+        derivation_chain: "1) 欧指21家降主胜至1.47~1.51(平博65.49%) -> 2) 亚盘1/1.5高水退回1球低水0.79~0.84 -> 3) 大小球集体2.5升2.5/3低水 -> 4) 伤停已被1球低水定价消化 -> 落槌主胜/平"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘1球主水飙升破0.92或退盘0.75", metric: "皇冠/平博1球主水及盘口", trigger: "主水 >= 0.92 或 盘口退至 0.75", deadline: "2026-11-21T03:55:00+08:00", source: "亚盘变盘(CID 3,47)" }
+      - { id: "F2", statement: "平博欧指主胜反弹且客胜大幅回落", metric: "平博177主胜与客胜赔率", trigger: "平博主胜 >= 1.60 且 客胜 <= 5.50", deadline: "2026-11-21T03:55:00+08:00", source: "欧指变盘(CID 177)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为主队U.埃吉卢兹/维维安/帕雷德斯等中卫伤病打击被低估，替补后防被西班牙人反击破门，体彩1.28超低胜赔叠加高平赔真空最终打出1:1冷平或爆冷。"

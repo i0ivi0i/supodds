@@ -1,0 +1,120 @@
+worker_receipt: { state: "completed", matchId: "2995406", evo_task_id: "task_56a6473326c44bc2b3b93d5f779990f3", ontology_version: "ontology_v9", db_path: "data/2026-11-20/2995406.db", db_sha256: "1b647098805e1f68cb808a5f8f41669dd329935adb1473bd19e1e2d1c89e9673" }
+announce:
+  comprehensive_assessment:
+    match_header: "周五007 | 2995406 | 特鲁瓦 vs 勒阿弗尔 | 开球 2026-11-21 03:45 | 分析 2026-11-20 21:00"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "特鲁瓦 -0.25", ou: "首选 小 2.5; 次选 大 2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 43.9% / 平 28.2% / 负 27.9%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "平博(177)最新OO-EPC胜43.89%>平28.22%>负27.89%，亚盘7家齐聚主让0/0.5@0.84~0.93贴近w_fair(-0.25)=0.96，主胜第一概率主权稳固。"
+      - "欧指全市场中盘退主拉平：平博平3.49->3.44(+1.61%)、皇冠3.70->3.35(+2.96%)、威廉/立博均降平至3.40，大小球由2.75降至2.5，次选防平。"
+      - "勒阿弗尔伤停7人含门将姆帕西与中卫扎加杜，但澳彩客胜3.05->2.83逆向压低且体彩1129主胜去水高出平博+5.85%，防主热走平。"
+    doubts:
+      - "体彩1129主胜1.93->1.86(去水49.74%)与平博2.16->2.24(去水43.89%)形成+5.85%剪刀差，商业端存在主热风险。"
+      - "澳彩欧指客胜3.05->2.83(去水31.49%高出平博+3.60%)与亚盘主水0.90/客水0.94存在局部跨市场分歧。"
+      - "截至2026-11-20T19:51:41+08:00官方22人首发阵容未发布(0行)，赛前伤停影响仍待首发确认。"
+    contradictions:
+      - "商业热捧 vs 尖锐微退：体彩1129压低主胜至1.86，平博却将主胜从2.16抬至2.24且仅压低平局(-0.05)。"
+      - "澳彩欧亚局部背离：澳彩欧指客胜压低至2.83，但亚盘仍维持0/0.5主水0.90低于客水0.94。"
+    confidence: "中"
+    risks:
+      - "主队特鲁瓦同样缺少两名中卫(迪亚兹停赛、戈齐伤病)与中锋科内，若首发替补防线不稳可能被客队反击破门。"
+      - "亚盘11-20 15:30曾集体冲高至0.97~1.02后回落至0.87~0.93，若临盘再次反弹突破1.00则主胜保护削弱。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2995406", league: "法甲", homeTeam: "特鲁瓦", awayTeam: "勒阿弗尔", kickoffTime: "2026-11-21 03:45", analysisTime: "2026-11-20 21:00" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "浅盘 ; half_refund", ou_tier: "标准(2.5)" }
+    market_vector:
+      ah_line_water: "0/0.5@0.88/0.94 -> 0.5@1.08/0.84 -> 0/0.5@0.93/1.00 (CID=47/3/1 主盘)"
+      euro_1x2: "2.16/3.49/3.24 -> 2.24/3.44/3.48 (CID=177/115/545)"
+      ou_line_water: "2.75@0.98/0.81 -> 2.5@0.93/0.97 (CID=47/3)"
+      tier_divergence: "尖锐(177/47: 43.9%/28.2%/27.9%) vs 商业(3/1/8: 0/0.5@0.90~0.93) vs 交易所(2: 45.9%/26.6%/27.5%) vs 体彩(1129: 49.7%/26.3%/23.9%，剪刀差+5.85%)"
+      tension_scalars: { delta_p_pin: "-0.63%", revert_ratio: "100% | delta_w_late: 0.00 | delta_over_late: 0.00", ah_euro_gap: "-3.1%" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "wiki/playbooks/draw-compression-lock.md", status: "stable", not_check: "passed", trigger: "亚盘主让0/0.5中高水0.90~0.93，皇冠平3.70->3.35且平博平3.49->3.44(+1.61%)", effect: "命中not规则#1：主胜OO-EPC=43.89%>=40.5%且|0.93-0.96|<=0.05属公允贴水，保护第一概率项胜为主选、平为次选，禁踢出主胜" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_56a6473326c44bc2b3b93d5f779990f3"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 10
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL (21/21, 无缺项)"
+      db_path: "data/2026-11-20/2995406.db"
+      db_sha256: "1b647098805e1f68cb808a5f8f41669dd329935adb1473bd19e1e2d1c89e9673"
+      odds_cutoff: "2026-11-20T19:51:41+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL (21/21, 无缺项)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 12, observed_rows: 12, state: "present", event_id: "q1_2995406", count_event_id: "q1_2995406", result: "ok; truncated=false; 阵容0行" }
+        - { dimension: "欧指(21家CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_full_2995406_v2", count_event_id: "q2_full_2995406_v2", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心1x2d.js)", table: "欧指变盘", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q2_core8_mv_2995406_v2", count_event_id: "q2_core8_mv_2995406_v2", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7家CID)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_hkjc_2995406_v2", count_event_id: "q3_hkjc_2995406_v2", result: "ok; truncated=false" }
+        - { dimension: "大小球(7家CID)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2995406", count_event_id: "q4_2995406", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(42/47补全)", table: "亚盘变盘", expected_rows: 23, observed_rows: 23, state: "present", event_id: "q5_42_47_2995406_v2", count_event_id: "q5_42_47_2995406_v2", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(关键帧)", table: "大小球变盘", expected_rows: 31, observed_rows: 31, state: "present", event_id: "q6_2995406", count_event_id: "q6_2995406", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(2026-11-20T13:10:41Z, events=25, errors=0)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2995406+2026-11-20 21:00", odds_companies_time: "cutoff 2026-11-20T19:51:41+08:00; Euro 21/21, AH 7/7, OU 7/7", injury_source: "球队基本情况(比赛1+伤停11+阵容0)" }
+    decision:
+      context: { injury_verification: "主伤停4人(迪亚兹/乌泽纳吉/科内/戈齐)，客伤停7人(曼比/耶勒特/恩迪耶/扎加杜/中村草太/彭比利/姆帕西)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]", motivation: "法甲中游积分卡位战，均势浅盘主队借主场微弱让步", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "特鲁瓦不败（首选胜、次选平）", margin: "小胜或战平（0或1球差，特鲁瓦 -0.25）", total_goals: "小 2.5 球为主（首选小2.5，次选大2.5）" }
+      probabilities: { home: 0.4389, draw: 0.2822, away: 0.2789, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 实盘浅盘主让0/0.5稳守，平博最新0.93近w_fair(-0.25)=0.96且末段无反抽，属欧亚公允护上盘。", evidence: "7家初盘0/0.5@0.79~0.88(易胜博0.5@1.11)，中盘曾试0.5@1.00~1.11，11-20 15:30震荡至0.97~1.02后回落至0.84~0.93；平博delta_w_late=0.00，皇冠-0.01，澳彩-0.08。" }
+      - { step: 2, name: "欧指", answer: "[W2] 主胜第一概率稳固但全市场普遍压低平局，体彩1129剪刀差+5.85%呈零售端主热信号。", evidence: "平博2.16/3.49/3.24->2.24/3.44/3.48(OO-EPC 43.9%/28.2%/27.9%)；皇冠平3.70->3.35；威廉立博平3.50/3.60->3.40；体彩1.93->1.86(49.7%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 大小球由2.75高水退守2.5中水，进球期望收敛支撑小胜或平局结构。", evidence: "皇冠/365/188/平博初盘2.5/3@0.89~1.02全部退至2.5，最新大球0.88~0.94/小球0.92~0.98，平博delta_over_late=0.00，澳彩/马会始终稳守2.5。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "法甲主让0/0.5均势对决，做市商未给予主场强势穿盘门槛，防市场过度外推主胜连贯性。", evidence: "Query #1 比赛信息确认法甲特鲁瓦(主)vs勒阿弗尔(客)，21家欧指主胜集中2.10~2.24；依Mandadapu结论基本面技统对平局召回率为0，须以盘赔定边界。" }
+      - { step: 6, name: "伤停", answer: "[W4] 主伤停4人 vs 客伤停7人含门将中卫，贴【定价已消化】标签。", evidence: "主队迪亚兹/戈齐/乌泽纳吉/科内缺阵；客队姆帕西/扎加杜/耶勒特/恩迪耶/曼比/彭比利/中村草太7人伤停；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；盘口仍停0/0.5未升0.5，已定价消化。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚-大三市场基本自洽，亚盘0/0.5@0.93贴合平博w_fair=0.96；仅体彩偏低与澳彩降客胜存轻度噪音。", evidence: "依据Constantinou(2022)与Levitt(2004)，零售端体彩1.86(-5.85%剪刀差)系抽水压低热门主胜以控赔付，不推翻尖锐端平博与7家亚盘0/0.5公允均衡。" }
+      - { step: 8, name: "变动", answer: "早盘试探0.5高水失败后回落0/0.5，11-20 15:30亚盘上水冲高震仓后统一回调，欧指同步微幅压低平局。", evidence: "188Bet/365/平博11-05~11-15多次冲0.5@1.00~1.08未稳；11-20 15:30 7家上水短暂走高(0.97~1.02)后至19:31回落(0.87~0.93)；欧指皇冠/威廉/立博/平博同步降平。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：胜端得OO-EPC 43.9%第一主权与亚盘0/0.5公允水支撑，风险在体彩偏热；平端得欧指多巨头降平+大小退2.5支撑，风险在赔率仍>=3.40；负端仅27.9%最弱但受澳彩2.83与主两中卫缺阵保护。定首选胜、次选平。", evidence: "平博OO-EPC 胜43.89%>平28.22%>负27.89%，亚盘实盘水0.93接近w_fair(-0.25)=0.96，符合第一概率项保护铁律，故取胜/平双选。" }
+      - { step: 10, name: "风险", answer: "综合信心「中」，主风险为体彩主热诱平与首发缺阵不确定性，已备F1/F2量化开关与压力对冲。", evidence: "六问：看到0/0.5公允+欧压平+大小退2.5；错在客队7伤残阵反击偷胜或1:1逼平；负端最弱(27.9%)；矛盾在体彩1.86vs平博2.24及澳彩客2.83；数据齐备不停线；主胜降>=15%等价0.5稳水或平赔<=3.20时已由胜/平双选覆盖。" }
+    mechanism:
+      graph_genes: "[路由 3：均势退/卡 -0.25, 浅盘平半真防锁平型, 路由 1：欧降热门亚盘浅卡] | 演绎链：0.5试盘失败->退稳0/0.5公允水->大小2.75退2.5->欧指微压平局->保胜防平"
+      contract_card:
+        selection_and_exclusion: "首选胜、次选平；排除负作主推因平博客胜3.24->3.48(27.9%)且客队伤停7人(含门将与主力中卫)支撑度最弱。"
+        key_decision: "守主胜第一概率主权(43.9%)配平局(28.2%)对冲，拒绝因体彩主热(1.86)或15:30震荡而将第一概率项踢出双选。"
+        bookmaker_hypothesis: "假设散户受客队7人伤停与体彩1.86低赔吸引单边重注主胜，做市商通过0/0.5@0.90~0.93配合2.5小球控制净赔付，若打平即可没收上盘半数本金并通杀单挑主胜注码。"
+        competing_explanation: "若客队反击效率超预期且主队两中卫缺阵防线崩盘，存在客队0:1偷鸡可能；但亚盘未退0.0且平博客胜升至3.48，暂列低概率反证分支。"
+        net_payout_logic: "主让0/0.5下，打平做市商稳收上盘50%本金仅赔下盘半水，净赔付最优；小胜1球则亚盘全赔但欧指与体彩主热对冲可控。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "特鲁瓦伤停4人vs勒阿弗尔伤停7人(门将+中卫) -> 亚盘试0.5未果稳守0/0.5公允水0.93 -> 大小2.75退2.5压缩进球 -> 欧指降平防1:1/0:0 -> 落槌胜/平双选与主让-0.25。"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘退至0.0平手盘或0/0.5主水反弹>=1.03", metric: "平博(47)/皇冠(3) 亚盘盘口与主水", trigger: "盘口='0' 或 delta_w_late >= +0.08 且主水 >= 1.03", deadline: "2026-11-21T03:45:00+08:00", source: "亚盘变盘" }
+      - { id: "F2", statement: "平博(177)客胜OO-EPC反超平局且幅度>=3%", metric: "平博(177) 最新1X2 OO-EPC概率", trigger: "away_prob - draw_prob >= 0.03 或 客胜赔率 <= 2.95", deadline: "2026-11-21T03:45:00+08:00", source: "欧指变盘/devig_oo_epc_batch" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为特鲁瓦两名中卫缺阵的隐患在首发公布后被放大，面对残阵勒阿弗尔的防守反击未能破门反被0:1或1:2偷袭得手，致使胜/平双选全部击穿。"

@@ -1,0 +1,122 @@
+worker_receipt: { state: "completed", matchId: "3018869", evo_task_id: "task_07217a64d17f47e3a0c4b96af2c1b543", ontology_version: "ontology_v9", db_path: "data/2026-11-20/3018869.db", db_sha256: "1616cce75a9e43a3189f5ac88f458fbd80b364f623d9412176bd4cf6220cd0b1" }
+announce:
+  comprehensive_assessment:
+    match_header: "周五006 | 3018869 | 拜仁慕尼黑 vs 科隆 | 开球 2026-11-21 03:30 | 分析 2026-11-20 20:55"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "拜仁慕尼黑 -3（主让3球） | 竞彩让球[-3] 推荐让胜(大胜穿盘)/防让平(净胜3球走水)；保守仅做不输球方向不追深穿", ou: "首选 大4.5; 次选 小4.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 91.3% / 平 6.0% / 负 2.7%（来源平博177最新1.09/13.47/23.72，初盘93.7%/4.3%/2.0%，delta_p_pin=-2.37%）"
+    coverage: "PARTIAL(20/21 + 缺1129中国体彩；核心4家全齐)"
+    key_points:
+      - "深盘3球阶梯推升与末段回弹：亚盘7家主流全线自初盘2.5/3（1/3/12，t0 11-05~11-15）或3（8/42/47/48）统一收束至3球主让，且47平博曾于11-19 21:21冲至3/3.5@1.01后于11-20 10:27回踩3@0.83低水，随后10:27→19:34同盘放水至1.01（delta_w_late=+0.18）；皇冠(+0.16)/易胜博(+0.20)/188Bet(+0.18)/澳彩(+0.12)全线同步末段抬水至0.93~1.03高位。"
+      - "欧亚双市场去泡沫 vs 满水派发张力：平博177主胜1.06→1.09（delta_p_pin=-2.37%），104 Interwetten 1.07→1.12，115 威廉1.06→1.08，281 Bet365 1.06→1.08，仅2 必发逆势压低至1.06（+1.72%）、545 皇冠1.10→1.08（+1.72%）；表面胜负无悬念（平博胜率仍高达91.31%），但让球[-3]维度商业/尖锐端临盘一致放高水（0.97~1.03）释放净胜<=3球空间。"
+      - "大小球4.5高位悬空：平博自4.0@0.80升至4.5@0.93（delta_over_late=+0.01），澳彩/皇冠/易胜博自4/4.5升至4.5@0.93~0.95，Bet365/188Bet稳守4.5@0.88~0.90；4.5球高位配合-3球亚盘推演隐含期望拜仁3.75球 vs 科隆0.75球，科隆一旦偷入1球则拜仁需进4+球才能净胜4球穿盘。"
+      - "伤停对称抵消与阵容未发布缺口：[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；Query #1伤停主队6人（诺伊尔/戴维斯/迪亚兹/格纳布里/塞巴里/恩迪亚耶）vs 客队6人（许伯斯/斯希里/朗纳阿赫/达林加/博格/隆迪克），科隆中轴后腰+双中卫+三中锋大面积缺阵，拜仁减员已被3球深盘定价消化。"
+    doubts:
+      - "PARTIAL(20/21)缺1129中国体彩未开售（或未入库），无法核算1129单固/普通胜平负抽水剪刀差，信心上限锁「中」且禁作串关核心。"
+      - "拜仁最后7.9h窗口（19:51至03:30开球）尚未覆盖，若临盘平博重新压回0.85低水或再冲3/3.5，则当前满水派发告警将被逆转。"
+    contradictions:
+      - "【亚盘-欧指结构背离】亚盘全周期从2.5/3升至3球，但主胜欧指中坚平博(1.06→1.09)、威廉(1.06→1.08)、Bet365(1.06→1.08)、Interwetten(1.07→1.12)却小幅抬升主胜并下调平负（商业必发1.08→1.06独降）；按Hegarty-Whelan(2023)与Levitt(2004)属于早盘名气泡沫挤出（De-bubbling）叠加临盘高水防穿盘。"
+      - "【亚盘末段抬水 vs 大小球4.5坚挺】亚盘7家临盘delta_w_late=+0.10~+0.20全面上水（平博1.01、易胜博1.03、皇冠1.00），但大小球稳定4.5球（0.88~0.95）未退4.0/4.25，按Feng(2017)反映总进球仍看4~5球大比分，分歧点集中在科隆能否破门将净胜差压回2~3球（如3:1/4:1）。"
+    confidence: "中"
+    risks:
+      - "PARTIAL(20/21)缺失1129中国体彩，按硬闸门最高信心为「中」，禁作串关核心。"
+      - "3球极端深盘下（177主胜1.09），拜仁大概率独赢（91.3%），但亚盘-3球临盘delta_w_late=+0.18且上盘挂1.01满水，存在2:0/3:0（输盘或走水）及4:1赢球不穿或3:1赢球输盘风险。"
+      - "22人官方首发未出（0行），主队诺伊尔/戴维斯/迪亚兹/格纳布里缺阵若引发拜仁替补轮换降速，存在爆冷小比分平局或1球小胜的极小概率长尾。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3018869", league: "德甲", homeTeam: "拜仁慕尼黑", awayTeam: "科隆", kickoffTime: "2026-11-21 03:30", analysisTime: "2026-11-20 20:55" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "深盘 ; full_refund(-3)", ou_tier: "开放大球(>=2.75)(4.5)" }
+    market_vector:
+      ah_line_water: "11-04 3@0.99/0.79 -> 11-19 3/3.5@1.01 -> 11-20 10:27 3@0.83 -> 19:34 3@1.01/0.88 (CID=47平博); 皇冠2.5/3@0.86->3@1.00/0.89"
+      euro_1x2: "11-04 1.06/14.32/21.19 -> 11-20 19:34 1.09/13.47/23.72 (CID=177平博); 威廉1.06/13/29->1.08/11/21; 必发1.08/14/29->1.06/16/31"
+      ou_line_water: "11-04 4@0.80/0.98 -> 11-18 4.5@1.00 -> 11-20 19:34 4.5@0.93/0.93 (CID=47平博); 澳彩4/4.5->4.5@0.95/0.85"
+      tier_divergence: "尖锐(177平博1.09/96.73%返还, 47平博3@1.01) vs 商业(2必发1.06独降, 545皇冠1.08, 3皇冠3@1.00) vs 哨兵(115威廉1.08/11/21, 80澳彩1.01/13/25) vs 体彩(1129缺失)"
+      tension_scalars: { delta_p_pin: "-2.37%", revert_ratio: "90% | delta_w_late: +0.18 | delta_over_late: +0.01", ah_euro_gap: "+8.5%（-3球@1.01隐含净胜>=3球净期望略低于91.3%胜率高开）" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - { page: "playbooks/false-favorite-trap.md", status: "stable", not_check: "passed（47/3/12临盘均>=1.00满水且4.5超大球释放客队破门空间；仅主胜1.09属极低胜赔非常规-1.25高冷，故用于解释让球-3穿盘阻力而非否定1X2主胜）", trigger: "深让-3且47平博1.01/12易胜博1.03/3皇冠1.00满水，delta_w_late=+0.18，177主胜1.06->1.09，大小球4.5", effect: "警示让球-3穿盘高水派发阻力与3:1/4:1赢球不穿风险，禁止无脑追让胜穿盘" }
+      - { page: "playbooks/deep-water-resistance.md", status: "stable", not_check: "passed（11-19脉冲升3/3.5@1.01后回吐至3球再放水1.01，平赔11.0~16.0远超3.90）", trigger: "47平博脉冲升3/3.5满水后回落3球再升水+0.18，平赔13.47", effect: "确认平局处绝对真空且为次选极小概率防线，不反推平局首选" }
+      - { page: "features/de-vigging-oo-epc.md", status: "stable", not_check: "passed（8家非体彩全走devig_oo_epc_batch，1129缺失未混算）", trigger: "2必发独降1.06 vs 177/115/281升主胜1.08~1.09且亚盘末段+0.18上水", effect: "定性商业热资金押拜仁与尖锐庄家挤泡沫并放高水接筹" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_07217a64d17f47e3a0c4b96af2c1b543"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: ["q2_3018869", "q3_3018869", "q4_3018869", "q5_3018869", "q6_3018869（均已分片补查q2_p1..p3/q3_p2/q5_p2/q6_p2实现全量100%无截断）"]
+      events_count: 13
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "20 Euro + 7 AH + 7 OU + 13 TeamInfo"
+      euro_coverage: "PARTIAL(20/21，缺1129中国体彩)"
+      db_path: "data/2026-11-20/3018869.db"
+      db_sha256: "1616cce75a9e43a3189f5ac88f458fbd80b364f623d9412176bd4cf6220cd0b1"
+      odds_cutoff: "2026-11-20T19:51:41+08:00"
+      devig: "OO-EPC"
+      coverage: "PARTIAL(20/21 + 缺1129中国体彩)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present(阵容0行valid_empty)", event_id: "q1_3018869", count_event_id: "q1_3018869", result: "ok; truncated=false" }
+        - { dimension: "欧指全周期(21CID)", table: "欧指+欧指变盘", expected_rows: 21, observed_rows: 20, state: "partial_missing_1129", event_id: "q2_p1..p3_3018869", count_event_id: "q_check_1129_3018869", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7CID)", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018869+q3_p2_3018869", count_event_id: "q3_3018869", result: "ok; truncated=false" }
+        - { dimension: "大小球(7CID)", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018869", count_event_id: "q4_3018869", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3018869+q5_p2_3018869", count_event_id: "q5_3018869", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3018869+q6_p2_3018869", count_event_id: "q6_3018869", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(2026-11-20T13:10:41Z, events=20, errors=0)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3018869+2026-11-20 20:55", odds_companies_time: "evidence_cutoff_at=2026-11-20T19:51:41+08:00; 7.9h_pre_kickoff", injury_source: "球队基本情况(12伤停:主6客6)" }
+    decision:
+      context: { injury_verification: "主6人(诺伊尔/迪亚兹/戴维斯/格纳布里/塞巴里/恩迪亚耶) vs 客6人(许伯斯/斯希里/隆迪克/达林加/博格/朗纳阿赫)；阵容0行未发布", motivation: "德甲主客强弱极度悬殊，拜仁主场深让3球", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "胜（次选防平，科隆客胜概率2.7%极低）", margin: "让球[-3]倾向受让不败或走水（+3/+3.5防线，主净胜2~3球高发，不盲追净胜4球大穿）", total_goals: "大4.5（偏4~5球格局，防3:1/4:1）" }
+      probabilities: { home: 0.9131, draw: 0.0596, away: 0.0273, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘三球骨架(full_refund)；7家初盘2.5/3(1/3/12)或3(8/42/47/48)→11-19平博脉冲升3/3.5@1.01→11-20 10:27回踩3@0.83→19:34末段同盘升水至1.01(delta_w_late=+0.18)。", evidence: "q3/q5: 47平博3@0.99->3/3.5@1.01->3@0.83(17.1h)->3@1.01/0.88(7.9h); 3皇冠2.5/3@0.86->3@0.84(15.5h)->1.00(+0.16); 12易胜博2.5/3@0.84->3@0.83->1.03(+0.20); 42 188Bet 3@0.79->0.97(+0.18); 1澳彩2.5/3@0.84->3@0.94(+0.12)。" }
+      - { step: 2, name: "欧指", answer: "[W2] 20/21家实到(缺1129体彩)；平博177自1.06/14.32/21.19升至1.09/13.47/23.72(delta_p_pin=-2.37%)，商业必发1.08→1.06与皇冠1.10→1.08逆向压低；主胜无悬念但净胜深度在挤泡沫。", evidence: "OO-EPC: 177(93.7%->91.3%/6.0%/2.7%), 2必发(92.2%->93.9%/4.6%/1.5%), 545皇冠(90.4%->92.1%), 115威廉(93.7%->91.8%), 281 Bet365(93.6%->91.9%), 82立博(92.0%->91.1%), 80澳彩(89.4%), 432马会(86.5%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 4.5球开放大球结构；1/3/12自4/4.5升至4.5@0.93~0.95，47平博自4.0@0.80升至4.5@0.93(delta_over_late=+0.01)，8 Bet365稳守4.5@0.88/0.98，末段大球未破水防4~5球。", evidence: "q4/q6: 47平博4@0.80->4.5@1.00->0.87->1.03->0.93/0.93; 1澳彩4/4.5@0.89->4.5@0.95/0.85(delta=+0.11); 3皇冠4.5@0.86->0.93/0.95(+0.07); 42 188Bet 4.5@0.82->0.90/0.91(+0.08)。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "拜仁德甲绝对霸主对阵保级/中下游科隆，按Tversky与Mandadapu仅确立主胜强弱基线，防热手连胜穿盘过度定价。", evidence: "Query #1: 周五006德甲 拜仁慕尼黑 vs 科隆，开球2026-11-21 03:30，市场定价主胜91.3%与-3球深盘。" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主客各6人伤停均已入价，标签：【定价已消化】。", evidence: "Query #1: 主队诺伊尔(门将)/戴维斯(左卫)/迪亚兹(左边)/格纳布里(影锋)/塞巴里/恩迪亚耶；客队许伯斯/博格(双中卫)/斯希里(后腰)/隆迪克/达林加/朗纳阿赫(三中锋)。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】主胜1.09微升挤泡沫 vs 亚盘-3末段+0.18放水阻穿；【亚-大】-3配4.5球几何兼容(隐含3.75:0.75)；引Levitt(2004)与Feng(2017)纠偏：91.3%独赢稳健，但让-3满水派发不护穿盘。", evidence: "177主胜+0.03与47亚盘delta_w_late=+0.18同向释放上盘净胜>=4球穿盘风险，符合De-bubbling+防穿盘不推深穿。" }
+      - { step: 8, name: "变动", answer: "早盘11-18/19各家升-3且47摸高3/3.5，11-20午间集体压低水至0.79~0.84吸筹，19:34前后集体抬升至0.97~1.03高位派发，1129未入库。", evidence: "q5时间链: 47(11-19 21:21 3/3.5)->11-20 10:27 3@0.83->19:34 3@1.01; 3/12/42同步在19:34~19:36拉升至0.97~1.03。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 胜端(91.3%共识+科隆双中卫后腰伤停)远强于平(6.0%筹码真空)与负(2.7%)；首选胜、次选防平，后台让-3不追穿盘，保守走+3/+3.5受让或让平边界。", evidence: "177 OO-EPC 91.31%/5.96%/2.73%，47亚盘-3@1.01/0.88(delta_w_late=+0.18)，1X2主胜绝对优势但让球边际受阻。" }
+      - { step: 10, name: "风险", answer: "缺1129体彩+缺首发0行+距开球7.9h；六问：①看到1.09配-3球+0.18放水与4.5大球；②错在拜仁替补轮换慢热致1:0/1:1；③平负端均极弱，平略强于负；④欧降必发vs亚盘抬水；⑤PARTIAL不缺核心可推但限中信心；⑥压力测试>=15%故1X2双选胜/平、让球避深穿。", evidence: "F1: 临盘平博-3跌破0.85或再升3/3.5；F2: 177主胜飙破1.16且-3退至2.5/3。" }
+    mechanism:
+      graph_genes: "[深盘, 假摔震仓做阻型, 3.2 深盘大小球总进球阈值] | 演绎链：科隆中轴伤停+拜仁霸权定价91.3%胜率→早盘冲3/3.5后回落-3@0.83诱上→19:34全线抬水至1.00~1.03(+0.18)释放-3穿盘阻力→大小4.5暗示客可偷1球防赢球不穿"
+      contract_card:
+        selection_and_exclusion: "1X2选胜(91.3%)防平(6.0%)，排除负(2.7%)；亚盘[-3]防受让不败或走水(3:0/3:1/4:1)，不追拜仁净胜4+球大穿。"
+        key_decision: "1X2首选胜/次选平（保底深盘不败）；让球方向偏保守受让+3（或[-3]让平/让负），大4.5为主。"
+        bookmaker_hypothesis: "假设公众80%以上筹码拥挤于拜仁穿盘(-3)与大球，做市商于11-20 10:27压至0.83吸筹后在19:34集中放水至1.01(+0.18)派发上盘筹码，利用科隆偷球或拜仁3球收手收割[-3]穿盘重注。"
+        competing_explanation: "若临盘最后6小时拜仁主力全数首发且平博重新将-3压回0.85以下甚至升3/3.5，则当前+0.18只是早间拉升后的常规平衡而非派发，拜仁存在4:0/5:0大穿可能。"
+        net_payout_logic: "3:0走水或3:1/2:0赢球输盘时，1X2主胜1.09低赔付可控，而做市商在亚盘-3@1.01高水端没收大量上盘穿盘资金实现净赔付极小化。"
+        evo_block: "【PARTIAL(20/21)缺1129中国体彩；核心4家177/281/545/80全齐；阵容0行未发布；20条resolve约束全通过】"
+        derivation_chain: "177(91.3%主胜,-2.37%微泄) + 亚盘-3(0.83→1.01, delta_w_late=+0.18) + 大小4.5(4.0→4.5@0.93) + 主客各6伤停 → 1X2胜/平(中信心) + 慎追-3穿盘"
+    falsifiers:
+      - { id: "F1", statement: "临盘平博重新压低-3贴水并封穿", metric: "47平博亚盘-3上盘贴水或盘口", trigger: "47平博上盘水<=0.85或升回-3/3.5且177主胜<=1.06", deadline: "2026-11-21T03:25:00+08:00", source: "亚盘变盘(CID=47) & 欧指变盘(CID=177)" }
+      - { id: "F2", statement: "拜仁严重轮换致亚盘退守且主胜暴涨", metric: "177主胜赔率与47亚盘盘口", trigger: "177主胜>=1.16且47亚盘退至-2.5/3高水", deadline: "2026-11-21T03:25:00+08:00", source: "欧指变盘(CID=177) & 亚盘变盘(CID=47)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为诺伊尔、戴维斯、迪亚兹、格纳布里缺阵叠加大面积轮换导致拜仁破密防效率骤降，科隆死守反击逼出冷平或1球爆冷，或[-3]强行被穿盘打成5:0。"
