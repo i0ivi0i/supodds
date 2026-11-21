@@ -13,7 +13,7 @@ domain: football-betting-actuarial
 parent: ../features/asian-handicap-euro-mapping.md
 sources:
   - id: constantinou_2022_ah_1x2
-    resource: "https://arxiv.org/abs/2103.11231"
+    resource: "https://arxiv.org/abs/2003.09384"
     title: "Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
     x-authors: "Constantinou, A. C."
     year: 2022
@@ -277,4 +277,4 @@ Constantinou (2022, Appendix A, pp. 29–30) 展示了 2010/11 赛季平均赔�
 
 ## 学术原典脚注与物理页码锚点
 
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks*, Journal of Sports Analytics 8(3), pp. 171–193 (arXiv:2103.11231, pp. 1–30, Section 2–6, Table 1–15 & Table A1–A2): "All types of AH betting offered by the bookmakers involve two possible outcomes. This means that the AH betting market reduces the possible match outcomes from three (i.e., 1X2) to two... Quarter-goal handicap: A team is given a quarter-goal handicap such as -0.25 or +0.25. This type of handicap is, in fact, a combined whole-goal and a half-goal handicap... The recommended AH bets tend to be on favourite outcomes with odds that typically average between 1.6 and 1.8 per season. Conversely, the recommended 1X2 bets tend to be on outsider outcomes with odds averaging above 3." (pp. 3, 5, 25).
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks*, Journal of Sports Analytics 8(3), pp. 171–193 (arXiv:2003.09384, pp. 1–30, Section 2–6, Table 1–15 & Table A1–A2): "All types of AH betting offered by the bookmakers involve two possible outcomes. This means that the AH betting market reduces the possible match outcomes from three (i.e., 1X2) to two... Quarter-goal handicap: A team is given a quarter-goal handicap such as -0.25 or +0.25. This type of handicap is, in fact, a combined whole-goal and a half-goal handicap... The recommended AH bets tend to be on favourite outcomes with odds that typically average between 1.6 and 1.8 per season. Conversely, the recommended 1X2 bets tend to be on outsider outcomes with odds averaging above 3." (pp. 3, 5, 25).

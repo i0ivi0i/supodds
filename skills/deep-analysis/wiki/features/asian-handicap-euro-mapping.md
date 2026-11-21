@@ -19,10 +19,10 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
+    resource: https://arxiv.org/abs/2003.09384
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
   \ Betting Market with Ratings and Bayesian Networks (Journal of Sports Analytics\
-  \ 8(3), pp. 171–193 / arXiv:2103.11231, pp. 1–30, Table 1–15, Table A1–A2)"
+  \ 8(3), pp. 171–193 / arXiv:2003.09384, pp. 1–30, Table 1–15, Table A1–A2)"
     x-authors: "Anthony C. Constantinou"
     year: 2022
     usage_count: 274
@@ -57,7 +57,7 @@ not:
 
 # 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析
 
-> **唯一真家（SSOT）**：本概念卡是全系统**推演第 1 步（亚盘赔率分析）、第 2 步（欧指赔率分析）、第 7 步（欧亚跨市场自洽裁决与 `W7` 折合让球核验）及第 9 步（双盘跨市场一致性对齐）**的唯一权威学术宿主，完整内化 Constantinou (2022, `arXiv:2103.11231`, pp. 1–30) 与 Hegarty & Whelan (2023, `MPRA 116925`, pp. 1–31) 的全部数学方程、实证数据表与图表视觉规律。
+> **唯一真家（SSOT）**：本概念卡是全系统**推演第 1 步（亚盘赔率分析）、第 2 步（欧指赔率分析）、第 7 步（欧亚跨市场自洽裁决与 `W7` 折合让球核验）及第 9 步（双盘跨市场一致性对齐）**的唯一权威学术宿主，完整内化 Constantinou (2022, `arXiv:2003.09384`, pp. 1–30) 与 Hegarty & Whelan (2023, `MPRA 116925`, pp. 1–31) 的全部数学方程、实证数据表与图表视觉规律。
 
 ---
 
@@ -328,6 +328,6 @@ R_{YA}^t &= R_{YA}^{t-1} + e_A \lambda k, &\qquad R_{YH}^t &= R_{YH}^{t-1} + \ga
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2103.11231`), pp. 1–30；物理页码原句与 Tables 1–15 全表见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), pp. 1–30；物理页码原句与 Tables 1–15 全表见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 1–33；物理页码原句与 Tables 1–7 全表见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
 [^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the bookies with their own numbers* (`arXiv:1710.02824v2`), pp. 1–30；详见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。

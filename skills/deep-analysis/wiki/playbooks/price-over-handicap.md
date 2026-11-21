@@ -19,8 +19,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
-    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2103.11231, pp. 4–18, Equations 1–4, Table 1–15)"
+    resource: https://arxiv.org/abs/2003.09384
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2003.09384, pp. 4–18, Equations 1–4, Table 1–15)"
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925, pp. 8–19, Equations 2–7, Table 1–10)"
@@ -146,6 +146,6 @@ Constantinou (2022, Table 1–3, pp. 6–10) 基于欧洲 14 个联赛 $N = 39,9
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2003.09384, Section 2–4 & Table 1–15, pp. 4–18.
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Football Results and Market Efficiency Using Dual 1X2 and Asian Handicap Markets*, MPRA Paper No. 116925, Section 3–5 & Table 1–10, pp. 8–19.
 [^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence*, arXiv:2604.17194, Section 2–3 & Table 1–4, pp. 1–7.

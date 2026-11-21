@@ -29,8 +29,8 @@ sources:
     resource: https://arxiv.org/abs/2502.04321
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga (arXiv:2502.04321, pp. 4–16, Table 1–4)"
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
-    title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football Betting Market with Ratings and Bayesian Networks (arXiv:2103.11231, pp. 1–30, Table 1–15)"
+    resource: https://arxiv.org/abs/2003.09384
+    title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football Betting Market with Ratings and Bayesian Networks (arXiv:2003.09384, pp. 1–30, Table 1–15)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"

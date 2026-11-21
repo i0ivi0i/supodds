@@ -20,8 +20,8 @@ sources:
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422, pp. 2–20, Table I–VI)"
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
-    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2103.11231, pp. 4–18, Table 1–15)"
+    resource: https://arxiv.org/abs/2003.09384
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2003.09384, pp. 4–18, Table 1–15)"
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
     title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194, pp. 1–7, Table 1–4)"
@@ -147,7 +147,7 @@ $$\Pi_{\text{Sporttery}}\!\left(D \in \{0, +1\} \mid \text{普通胜平负}=\tex
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20.
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2003.09384, Section 2–4 & Table 1–15, pp. 4–18.
 [^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Models*, arXiv:2604.17194, Proposition 3 & Algorithm 5, Table 1–4, pp. 4–9.
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation*, arXiv:2403.16282, Equation (1) & Tables I–X, pp. 1–10.
 [^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the bookies with their own numbers — and how the online sports betting market is rigged*, arXiv:1710.02824v2, Table 1 & Figure 3, pp. 1–17.

@@ -25,8 +25,8 @@ sources:
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in Modelling Football Scores (arXiv:1802.08848, pp. 3–9, Equations 1–9, Table 1–3)"
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
-    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2103.11231, pp. 4–18, Table 1–15)"
+    resource: https://arxiv.org/abs/2003.09384
+    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2003.09384, pp. 4–18, Table 1–15)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-10T06:00:00Z"
@@ -145,4 +145,4 @@ $$\Pi_{\text{bookie}}^{\text{Hcap-1X2}}(D=+1) = 1 - O_{\text{hcap-D}} w_{\text{h
 
 [^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12.
 [^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores*, arXiv:1802.08848, Section 2–3 & Table 1–3, pp. 3–9.
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2103.11231, Section 2–4 & Table 1–15, pp. 4–18.
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2003.09384, Section 2–4 & Table 1–15, pp. 4–18.

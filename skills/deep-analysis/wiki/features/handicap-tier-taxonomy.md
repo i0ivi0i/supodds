@@ -26,9 +26,9 @@ sources:
     year: 2004
     usage_count: 268
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
+    resource: https://arxiv.org/abs/2003.09384
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
-  \ Betting Market with Ratings and Bayesian Networks (arXiv:2103.11231, pp. 1–30,\
+  \ Betting Market with Ratings and Bayesian Networks (arXiv:2003.09384, pp. 1–30,\
   \ Table 1–15, Table A1–A2)"
     x-authors: "Anthony C. Constantinou"
     year: 2022
@@ -273,7 +273,7 @@ $$\begin{aligned}
 ## 六、学术原典脚注与物理页码原句锚点
 
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 6–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2103.11231`), pp. 3–17；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), pp. 3–17；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 6, 17–28；见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
 [^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency* (`arXiv:1705.00791v5`), pp. 3–12；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–7；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。

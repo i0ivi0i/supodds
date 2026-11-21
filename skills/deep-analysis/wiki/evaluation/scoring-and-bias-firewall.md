@@ -100,9 +100,9 @@ sources:
     x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
   - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2103.11231
+    resource: https://arxiv.org/abs/2003.09384
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football\
-  \ Betting Market with Ratings and Bayesian Networks (arXiv:2103.11231, pp. 1–30,\
+  \ Betting Market with Ratings and Bayesian Networks (arXiv:2003.09384, pp. 1–30,\
   \ Tables 1–15)"
     x-authors: "Anthony C. Constantinou"
     year: 2022
@@ -335,7 +335,7 @@ $$\overline{\Delta \log_2 W}_{A - B} = \frac{1}{N}\sum_{t=1}^N \log_2\left(\frac
 [^feng_2017_goals]: Feng, Polson & Xu (2017), *arXiv:1705.00791*; 详见 [goal-processes-skellam](../features/goal-processes-skellam.md)。
 [^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *arXiv:1710.02824*; 详见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)。
 [^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *arXiv:1802.08848*; 详见 [goal-processes-skellam](../features/goal-processes-skellam.md)。
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *arXiv:2103.11231*; 详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *arXiv:2003.09384*; 详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *MPRA 116925*; 详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)。
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *arXiv:2403.16282*; 详见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)。
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *arXiv:2508.05891*; 详见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)。
