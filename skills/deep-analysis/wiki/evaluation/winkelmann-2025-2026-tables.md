@@ -19,7 +19,7 @@ sources:
     year: 2026
     usage_count: 1
   - id: bundesliga_2025_odds_info
-    resource: "https://arxiv.org/abs/2502.04321"
+    resource: "https://arxiv.org/abs/2505.21275v1"
     title: "Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
     x-authors: "Winkelmann, D., & Deutscher, C."
     year: 2025
@@ -164,4 +164,4 @@ verified:
 ## 学术原典脚注与物理页码锚点
 
 [^winkelmann_2026_anomaly]: Winkelmann, D., Vienken, L., Deutscher, C., & Langrock, R. (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics* (`https://arxiv.org/abs/2605.30209`, Tables 1–4, Figures 1–3).
-[^bundesliga_2025_odds_info]: Winkelmann, D., & Deutscher, C. (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`https://arxiv.org/abs/2502.04321`, Tables 1–8, Figure 2).
+[^bundesliga_2025_odds_info]: Winkelmann, D., & Deutscher, C. (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`https://arxiv.org/abs/2505.21275v1`, Tables 1–8, Figure 2).

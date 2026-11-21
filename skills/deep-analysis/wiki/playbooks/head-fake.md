@@ -25,8 +25,8 @@ sources:
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri Demartino, Egidi & Torelli (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891, pp. 4–22, Equations 1–11, Table 1–7)"
   - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2502.04321
-    title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency Odds Information Content and Match Prediction (arXiv:2502.04321, pp. 4–16, Table 1–4)"
+    resource: https://arxiv.org/abs/2505.21275v1
+    title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency Odds Information Content and Match Prediction (arXiv:2505.21275v1, pp. 4–16, Table 1–4)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-10T06:00:00Z"
@@ -152,4 +152,4 @@ $$\Delta_{\text{surge}} = P(t_{\text{ext1}}) - P(t_0), \quad \Delta_{\text{rever
 
 [^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics*, arXiv:2605.30209, Section 2–4 & Table 1–4, pp. 4–18.
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–5 & Table 1–7, pp. 4–22.
-[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga*, arXiv:2502.04321, Section 3–5 & Table 1–4, pp. 4–16.
+[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga*, arXiv:2505.21275v1, Section 3–5 & Table 1–4, pp. 4–16.

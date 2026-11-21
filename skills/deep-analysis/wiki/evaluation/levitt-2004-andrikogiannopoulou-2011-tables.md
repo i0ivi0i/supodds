@@ -26,7 +26,7 @@ sources:
     x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
-    resource: https://doi.org/10.2139/ssrn.1786559
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
   \ Biases in the Sports Betting Market (LSE Working Paper, pp. 1–33, Table 1–8)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
@@ -275,7 +275,7 @@ Levitt (2004, pp. 40–42) 的 **Figures I–IV** 直观展示了 285 场比赛�
   - **Physical Page 2–4 (`## Page 02` – `## Page 04`) — 主动持仓剥削 vs 平衡账本假说**：*"In stark contrast to financial markets, bookmakers in sports betting markets announce a fixed price and stand ready to accept virtually unlimited bet volume at that price... Bookmakers do not simply attempt to balance the book; instead, they are more skilled at predicting outcomes than bettors and systematically exploit bettor biases by choosing prices that deviate from the market clearing price to maximize expected profit."*
   - **Physical Page 8–12 & Page 34 (`## Page 08` – `## Page 12`, `## Page 34`, Table I) — 四象限筹码失衡与客场热门陷阱**：*"Bettors have a strong preference for favorites, especially road favorites. Over 61 percent of bets and 62 percent of dollars are staked on the favorite... On road favorites, 70.2 percent of bets and 67.3 percent of dollars are placed on the favorite, yet road favorites win against the spread only 46.6 percent of the time."*
   - **Physical Page 14–16 & Page 37 (`## Page 14` – `## Page 16`, `## Page 37`, Table IV) — 做市商超额利润分解**：*"If the bookmaker simply set a price to clear the market and earned the vigorish, gross profit margins would be 4.55 percent. By systematically shading the spread against favorites and taking an active position, the bookmaker earns an actual gross profit margin of 5.94 percent—an increase of roughly one-third."*
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou, A., & Papakonstantinou, F. (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, LSE Working Paper (DOI: 10.2139/ssrn.1786559), pp. 1–33, Tables 1–8:
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou, A., & Papakonstantinou, F. (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, AUEB Working Paper PDF, pp. 1–33, Tables 1–8:
   - **Physical Page 11–13 & Page 28 (`## Page 11` – `## Page 13`, `## Page 28`, Table 4) — 足球平局冷门高估偏差**：*"We find that the favorite-longshot bias in the lowest probability deciles is almost entirely driven by bets on draws: in Decile 1, the mean implied probability for draws is 23.1% whereas the objective empirical probability is only 17.4%."*
   - **Physical Page 16–21 & Pages 30–32 (`## Page 16` – `## Page 21`, `## Page 30` – `## Page 32`, Tables 6–8) — 个体面板中的球队热手谬误与个人赌徒谬误**：*"Controlling for bookmaker implied probabilities and individual fixed effects, bettors exhibit a strong hot-hand fallacy with respect to team performance (increasing their propensity to bet on teams on 1-, 2-, and 3-game winning streaks by 0.63%, 2.53%, and 4.18%, respectively), while simultaneously exhibiting the gambler's fallacy with respect to their own betting history (increasing their stake size by 3.06%, 4.09%, and 6.15% following 1, 2, and 3 consecutive personal losses)."*
 

@@ -20,14 +20,14 @@ sources:
     resource: https://arxiv.org/abs/2605.30209
     title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209, pp. 4–9, Table 1–3)"
   - id: wilkens_2026_bundesliga
-    resource: https://doi.org/10.3233/JSA-240112
-    title: "Wilkens (2026) — Bundesliga Match Prediction and Rolling Out-of-Sample Validation (doi:10.3233/JSA-240112, pp. 8–16, Table 1–11)"
+    resource: https://doi.org/10.1177/22150218261416681
+    title: "Wilkens (2026) — Bundesliga Match Prediction and Rolling Out-of-Sample Validation (doi:10.1177/22150218261416681, pp. 8–16, Table 1–11)"
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422, pp. 2–20, Table I–VI)"
   - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2502.04321
-    title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga (arXiv:2502.04321, pp. 4–16, Table 1–4)"
+    resource: https://arxiv.org/abs/2505.21275v1
+    title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga (arXiv:2505.21275v1, pp. 4–16, Table 1–4)"
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384
     title: "Constantinou (2022) — Investigating the Efficiency of the Asian Handicap Football Betting Market with Ratings and Bayesian Networks (arXiv:2003.09384, pp. 1–30, Table 1–15)"
@@ -144,7 +144,7 @@ $$\nu_{it} = \beta_0 + \beta_1 \cdot \text{improbpre}_i + \beta_2 t_{it} + \beta
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
 [^winkelmann_2026_anomaly]: Winkelmann, Deutscher & Ötting (2026), *Identifying Abnormal Odds Movements and Market Dynamics in Sports Betting*, arXiv:2605.30209, Section 2–3 & Table 1–3, pp. 4–18.
-[^wilkens_2026_bundesliga]: Wilkens (2026), *Sports betting and machine learning vs. simple models in Bundesliga rolling validation*, Journal of Sports Analytics, doi:10.3233/JSA-240112, Section 3–5 & Table 1–11, pp. 8–16.
+[^wilkens_2026_bundesliga]: Wilkens (2026), *Sports betting and machine learning vs. simple models in Bundesliga rolling validation*, Journal of Sports Analytics, doi:10.1177/22150218261416681, Section 3–5 & Table 1–11, pp. 8–16.
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Table I–VI, pp. 2–20.
-[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga*, arXiv:2502.04321 / 2505.21275, Section 3–5 & Table 1–4, pp. 4–16.
+[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga*, arXiv:2505.21275v1, Section 3–5 & Table 1–4, pp. 4–16.
 [^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks*, Journal of Sports Analytics 8(3), Section 2, pp. 171–193.

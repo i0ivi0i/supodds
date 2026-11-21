@@ -27,9 +27,9 @@ sources:
     year: 2021
     usage_count: 268
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2018-0092
+    resource: https://doi.org/10.1515/jqas-2019-0089
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
-  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
+  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2019-0089, pp. 1–16)"
     x-authors: "Edward Wheatcroft"
     year: 2019
   - id: goto_2026_oo_epc

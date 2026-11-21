@@ -20,18 +20,18 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: aiyer_2023_outcome_bias
-    resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4390596
+    resource: https://doi.org/10.5334/irsp.751
     title: "Aiyer, Biagini & Harvey (2023) — Outcome Bias in Evaluation of Decision-Making: The\
-  \ Role of Probabilistic Reasoning and Information Completeness (SSRN 4390596 / CogSci,\
+  \ Role of Probabilistic Reasoning and Information Completeness (IRSP, doi:10.5334/irsp.751 / CogSci,\
   \ pp. 1–32, Experiments 1–5, Tables 1–7)"
     x-authors: "Sriram Aiyer, Giacomo Biagini & Nigel Harvey"
     year: 2023
     usage_count: 268
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2018-0092
+    resource: https://doi.org/10.1515/jqas-2019-0089
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (Journal of Quantitative Analysis in Sports,\
-  \ doi:10.1515/jqas-2018-0092, pp. 1–16, Equations 1–10, Tables 1–5, Figures 1–7)"
+  \ doi:10.1515/jqas-2019-0089, pp. 1–16, Equations 1–10, Tables 1–5, Figures 1–7)"
     x-authors: "Edward Wheatcroft"
     year: 2019
   - id: dimitriadis_2021_corp
@@ -61,9 +61,9 @@ sources:
     x-authors: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
     year: 2023
   - id: wilkens_2026_rolling
-    resource: https://doi.org/10.3233/JSA-240112
+    resource: https://doi.org/10.1177/22150218261416681
     title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
-  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.3233/JSA-240112,\
+  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.1177/22150218261416681,\
   \ pp. 1–24, Equations 1–8, Tables 1–5)"
     x-authors: "Sascha Wilkens"
     year: 2026
@@ -75,15 +75,15 @@ sources:
     x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
-    resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786559
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
-  \ Biases in the Sports Betting Market (SSRN 1786559, pp. 1–33, Tables 1–8)"
+  \ Biases in the Sports Betting Market (AUEB Working Paper PDF, pp. 1–33, Tables 1–8)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
   - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1705.00791
+    resource: https://arxiv.org/abs/1604.03614v5
     title: "Feng, Polson & Xu (2017) — Premier League Markets: Bayesian Implied Volatility and\
-  \ Dynamic Goal Distributions (arXiv:1705.00791v5, pp. 1–24, Tables 1–2, Figures\
+  \ Dynamic Goal Distributions (arXiv:1604.03614v5, pp. 1–24, Tables 1–2, Figures\
   \ 1–6)"
     x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
@@ -126,9 +126,9 @@ sources:
     x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
   - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2502.04321
+    resource: https://arxiv.org/abs/2505.21275v1
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency\
-  \ Odds Information Content and Match Prediction (arXiv:2502.04321, pp. 1–26, Tables\
+  \ Odds Information Content and Match Prediction (arXiv:2505.21275v1, pp. 1–26, Tables\
   \ 1–8)"
     x-authors: "David Winkelmann & Christian Deutscher"
     year: 2025
@@ -165,7 +165,7 @@ not:
 
 # 概率预测评估、结果偏见隔离、严格局部评分规则与 19 篇学术原典总矩阵
 
-> **唯一真家（SSOT）与全库 19 篇原典溯源总枢纽**：本概念卡是全系统**推演第 9–10 步（概率自洽与认知契约卡封存）**与**赛后复盘 `赛后审计`（步骤 1.5 结果偏见防火墙、步骤 3.6 严格局部评分规则与 CORP 布莱尔分解、步骤 4b Mincer-Zarnowitz 残差正交性审计、步骤 4.6 待验证 5 场样本外回检）**的总纲宿主。本卡完整内化 **Aiyer, Biagini & Harvey (2023, `SSRN 4390596`)** 与 **Wheatcroft (2019, `JQAS`)** 的全部数学定理、实验表与视觉曲线，并通过**全库 19 篇顶刊学术论文总矩阵**将各专题原子概念卡（特征与评估概念卡）与战法卡（11张语义命名战法卡）严密锚定。
+> **唯一真家（SSOT）与全库 19 篇原典溯源总枢纽**：本概念卡是全系统**推演第 9–10 步（概率自洽与认知契约卡封存）**与**赛后复盘 `赛后审计`（步骤 1.5 结果偏见防火墙、步骤 3.6 严格局部评分规则与 CORP 布莱尔分解、步骤 4b Mincer-Zarnowitz 残差正交性审计、步骤 4.6 待验证 5 场样本外回检）**的总纲宿主。本卡完整内化 **Aiyer, Biagini & Harvey (2023, `doi:10.5334/irsp.751`)** 与 **Wheatcroft (2019, `JQAS`)** 的全部数学定理、实验表与视觉曲线，并通过**全库 19 篇顶刊学术论文总矩阵**将各专题原子概念卡（特征与评估概念卡）与战法卡（11张语义命名战法卡）严密锚定。
 
 ---
 
@@ -323,22 +323,22 @@ $$\overline{\Delta \log_2 W}_{A - B} = \frac{1}{N}\sum_{t=1}^N \log_2\left(\frac
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^aiyer_2023_outcome_bias]: Aiyer, Biagini & Harvey (2023), *Outcome bias in evaluation of decision-making* (`SSRN 4390596`); 物理页码原句与 Tables 1–7 见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
-[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches* (`doi:10.1515/jqas-2018-0092`); 物理页码原句与 Tables 1–5 见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
+[^aiyer_2023_outcome_bias]: Aiyer, Biagini & Harvey (2023), *Outcome bias in evaluation of decision-making* (`doi:10.5334/irsp.751`); 物理页码原句与 Tables 1–7 见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
+[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches* (`doi:10.1515/jqas-2019-0089`); 物理页码原句与 Tables 1–5 见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
 [^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams* (`doi:10.1073/pnas.2016191118`); 详见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。
 [^giacomini_2006_cpa]: Giacomini & White (2006), *Tests of Conditional Predictive Ability* (`doi:10.1111/j.1468-0262.2006.00718.x`); 详见 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)。
 [^choe_2023_eprocess]: Choe & Ramdas (2023), *Comparing sequential forecasters* (`arXiv:2110.00115`); 详见 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)。
 [^hewamalage_2023_pitfalls]: Hewamalage, Ackermann & Bergmeir (2023), *Forecast evaluation for data scientists* (`arXiv:2203.10716`); 详见 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)。
-[^wilkens_2026_rolling]: Wilkens (2026), *Football match prediction in the German Bundesliga* (`doi:10.3233/JSA-240112`); 详见 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)。
+[^wilkens_2026_rolling]: Wilkens (2026), *Football match prediction in the German Bundesliga* (`doi:10.1177/22150218261416681`); 详见 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)。
 [^levitt_2004_bookmaker]: Levitt (2004), *NBER w9422*; 详见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)。
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *SSRN 1786559*; 详见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)。
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *arXiv:1705.00791*; 详见 [goal-processes-skellam](../features/goal-processes-skellam.md)。
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *AUEB Working Paper PDF*; 详见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)。
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *arXiv:1604.03614v5*; 详见 [goal-processes-skellam](../features/goal-processes-skellam.md)。
 [^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *arXiv:1710.02824*; 详见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)。
 [^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *arXiv:1802.08848*; 详见 [goal-processes-skellam](../features/goal-processes-skellam.md)。
 [^constantinou_2022_ah_1x2]: Constantinou (2022), *arXiv:2003.09384*; 详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *MPRA 116925*; 详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)。
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *arXiv:2403.16282*; 详见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)。
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *arXiv:2508.05891*; 详见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)。
-[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *arXiv:2502.04321*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
+[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *arXiv:2505.21275v1*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
 [^goto_2026_oo_epc]: Goto (2026), *arXiv:2604.17194*; 详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)。
 [^winkelmann_2026_anomaly]: Winkelmann et al. (2026), *arXiv:2605.30209*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。

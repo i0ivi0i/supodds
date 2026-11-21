@@ -26,9 +26,9 @@ sources:
     year: 2026
     usage_count: 268
   - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2502.04321
+    resource: https://arxiv.org/abs/2505.21275v1
     title: "Winkelmann & Deutscher (2025) — Do Betting Markets Sense a Goal Coming? High-Frequency\
-  \ Odds Information Content and Match Prediction (arXiv:2502.04321 / 2505.21275,\
+  \ Odds Information Content and Match Prediction (arXiv:2505.21275v1,\
   \ pp. 1–26, Table 1–8)"
     x-authors: "David Winkelmann & Christian Deutscher"
     year: 2025
@@ -45,9 +45,9 @@ sources:
     x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
-    resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786559
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
-  \ Biases in the Sports Betting Market (SSRN 1786559, pp. 1–28, Table 1–8)"
+  \ Biases in the Sports Betting Market (AUEB Working Paper PDF, pp. 1–28, Table 1–8)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
 usage_window:
@@ -74,7 +74,7 @@ not:
 
 ### 1.1 物理时间戳绝对升序公理与三时点两段位移
 
-赔率不是从“初盘”到“终盘”的一条直线。在开球前的数十小时内，做市商面对动态变化的伤停情报、散户从众情绪（热手谬误追连胜与赌徒谬误追断龙）以及职业对冲基金的订单流，通过调整盘位与水位来实现**极小化最大净赔付损失（Levitt 2004, Table I–VI）**[^levitt_2004_bookmaker][^andrikogiannopoulou_2011_bias]。Winkelmann et al. (2026) 状态空间模型将任意机构对数赔率或对数注额 $y_{it} = \mu_i + \beta_i f_t + e_{it}$ 分解为全市场持久基本面因子 $f_t$（或连续隐状态 $s_t$）与单庄瞬态诱盘冲击 $e_{it}$（Table 1–4, pp. 4–18）[^winkelmann_2026_anomaly]；德甲高频 1Hz 赔率实证（`arXiv:2502.04321`, Table 1–4, pp. 5–16）与 Macri (2025, Table 1–7, pp. 4–11) 证实临盘 6 小时至首发揭晓窗口的跨机构同步位移具备最高信息权重，而无公开基本面支撑的局部高频脉冲则属于微观结构噪音或情绪洗盘[^bundesliga_2025_odds_info][^macri_2025_dynamic]。
+赔率不是从“初盘”到“终盘”的一条直线。在开球前的数十小时内，做市商面对动态变化的伤停情报、散户从众情绪（热手谬误追连胜与赌徒谬误追断龙）以及职业对冲基金的订单流，通过调整盘位与水位来实现**极小化最大净赔付损失（Levitt 2004, Table I–VI）**[^levitt_2004_bookmaker][^andrikogiannopoulou_2011_bias]。Winkelmann et al. (2026) 状态空间模型将任意机构对数赔率或对数注额 $y_{it} = \mu_i + \beta_i f_t + e_{it}$ 分解为全市场持久基本面因子 $f_t$（或连续隐状态 $s_t$）与单庄瞬态诱盘冲击 $e_{it}$（Table 1–4, pp. 4–18）[^winkelmann_2026_anomaly]；德甲高频 1Hz 赔率实证（`arXiv:2505.21275v1`, Table 1–4, pp. 5–16）与 Macri (2025, Table 1–7, pp. 4–11) 证实临盘 6 小时至首发揭晓窗口的跨机构同步位移具备最高信息权重，而无公开基本面支撑的局部高频脉冲则属于微观结构噪音或情绪洗盘[^bundesliga_2025_odds_info][^macri_2025_dynamic]。
 
 源端数据库中的变盘流水常将开盘后的多笔过程变动全部标记为 `即`（即时状态）。因此，推演时必须执行**物理时间戳绝对升序公理（`ORDER BY 变盘时间 ASC`）**，并严格过滤开球后（$\ge T_{\text{kickoff}}$）的滚球数据：
 - **初盘起点 $t_0 = \min(t)$**：时间最早的一笔，代表做市商纯数学模型的初始实力骨架；
@@ -226,7 +226,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 ## 六、学术原典脚注与物理页码原句锚点
 
 [^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics* (`arXiv:2605.30209`), pp. 4–18；见 [winkelmann-2025-2026-tables](../evaluation/winkelmann-2025-2026-tables.md)。
-[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`arXiv:2502.04321`), pp. 4–16；见 [winkelmann-2025-2026-tables](../evaluation/winkelmann-2025-2026-tables.md)。
+[^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`arXiv:2505.21275v1`), pp. 4–16；见 [winkelmann-2025-2026-tables](../evaluation/winkelmann-2025-2026-tables.md)。
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction* (`arXiv:2508.05891`), pp. 4–11；见 [macri-2025-tables](../evaluation/macri-2025-tables.md)。
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 10–22；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market* (`SSRN 1786559`), pp. 11–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market* (`AUEB Working Paper PDF`), pp. 11–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。

@@ -19,8 +19,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1705.00791
-    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1705.00791v5, pp. 3–12, Equations 1–8, Table 1–2)"
+    resource: https://arxiv.org/abs/1604.03614v5
+    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1604.03614v5, pp. 3–12, Equations 1–8, Table 1–2)"
   - id: egidi_2018_poisson_odds
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli (2018) — Combining Historical Data and Bookmakers' Odds in Modelling Football Scores (arXiv:1802.08848, pp. 3–9, Equations 1–9, Table 1–3)"
@@ -143,6 +143,6 @@ $$\Pi_{\text{bookie}}^{\text{Hcap-1X2}}(D=+1) = 1 - O_{\text{hcap-D}} w_{\text{h
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 3–12.
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1604.03614v5, Section 2–4 & Table 1–2, pp. 3–12.
 [^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores*, arXiv:1802.08848, Section 2–3 & Table 1–3, pp. 3–9.
 [^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2003.09384, Section 2–4 & Table 1–15, pp. 4–18.

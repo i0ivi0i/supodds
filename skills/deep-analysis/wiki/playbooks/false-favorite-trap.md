@@ -20,14 +20,14 @@ sources:
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422, pp. 2–20, Table I–VI)"
   - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1705.00791
-    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1705.00791v5, pp. 3–12, Table 1–2)"
+    resource: https://arxiv.org/abs/1604.03614v5
+    title: "Feng et al. (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1604.03614v5, pp. 3–12, Table 1–2)"
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891, pp. 4–11, Table 1–7)"
   - id: andrikogiannopoulou_2011_bias
-    resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786559
-    title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral Biases in the Sports Betting Market (SSRN 1786559, pp. 11–20, Table 1–8)"
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
+    title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral Biases in the Sports Betting Market (AUEB Working Paper PDF, pp. 11–20, Table 1–8)"
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan (2023) — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets (MPRA Paper No. 116925, pp. 1–31, Table 1–7)"
@@ -146,7 +146,7 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section III & Table I–VI, pp. 8–16, 34, 37.
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1705.00791v5, Section 2–4 & Table 1–2, pp. 4–16.
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency*, arXiv:1604.03614v5, Section 2–4 & Table 1–2, pp. 4–16.
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–4 & Table 1–7, pp. 6–19.
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, SSRN 1786559, Section 3–5 & Table 1–8, pp. 16–21, 30–32.
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, AUEB Working Paper PDF, Section 3–5 & Table 1–8, pp. 16–21, 30–32.
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets*, MPRA Paper No. 116925, Section 2–5, Table 1–7 & Figure 1–7, pp. 9, 18–30.

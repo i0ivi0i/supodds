@@ -26,7 +26,7 @@ sources:
     x-authors: "Steven D. Levitt"
     year: 2004
   - id: andrikogiannopoulou_2011_bias
-    resource: https://doi.org/10.2139/ssrn.1786559
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
   \ Biases in the Sports Betting Market (LSE Working Paper, pp. 1–33, Table 1–8)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
@@ -191,4 +191,4 @@ Levitt (2004) 从总量账本证明了庄家系统性收割散户，而伦敦政
 
 
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 1–42；物理页码原句与 Tables I–VI 见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market* (`SSRN 1786559`), pp. 1–33；物理页码原句与 Tables 2–8 见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market* (`AUEB Working Paper PDF`), pp. 1–33；物理页码原句与 Tables 2–8 见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。

@@ -41,8 +41,8 @@ sources:
     year: 2023
     usage_count: 268
   - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1705.00791
-    title: "Feng, Polson & Xu (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1705.00791v5,\
+    resource: https://arxiv.org/abs/1604.03614v5
+    title: "Feng, Polson & Xu (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1604.03614v5,\
   \ pp. 1–18, Table 1–2)"
     x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
@@ -275,6 +275,6 @@ $$\begin{aligned}
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 6–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
 [^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), pp. 3–17；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 6, 17–28；见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency* (`arXiv:1705.00791v5`), pp. 3–12；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency* (`arXiv:1604.03614v5`), pp. 3–12；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–7；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction* (`arXiv:2508.05891`), pp. 4–10；见 [macri-2025-tables](../evaluation/macri-2025-tables.md)。

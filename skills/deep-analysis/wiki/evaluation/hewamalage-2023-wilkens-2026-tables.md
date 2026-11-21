@@ -27,16 +27,16 @@ sources:
     year: 2023
     usage_count: 268
   - id: wilkens_2026_rolling
-    resource: https://doi.org/10.3233/JSA-240112
+    resource: https://doi.org/10.1177/22150218261416681
     title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
-  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.3233/JSA-240112,\
+  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.1177/22150218261416681,\
   \ pp. 1–24, Equations 1–8, Tables 1–5)"
     x-authors: "Sascha Wilkens"
     year: 2026
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2018-0092
+    resource: https://doi.org/10.1515/jqas-2019-0089
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
-  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
+  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2019-0089, pp. 1–16)"
     x-authors: "Edward Wheatcroft"
     year: 2019
 usage_window:
@@ -67,7 +67,7 @@ not:
 
 > **领域说明与本地策略分离**：下文有限样本数字保留为既有项目验证口径的解释与算例，不是 OKF、CPA 或 e-进程论文规定的统一门槛；实际状态转移、复核与记录由维护工位负责。知识卡不触发自动晋升、续期或删除。
 
-> **领域与验证背景（本地策略示例）**：本概念卡是全系统**赛后复盘 简约性审计背景（奥卡姆剃刀防过拟合）与样本外验证背景（防前视数据泄漏、防事后挑样本 Cherry-Picking、同类偏差 $\ge 3$ 次复现立项、5 场样本外滚动验证 $\ge 70\%$ 毕业转正、21 天 `stale_after` 日落淘汰）**的唯一权威学术宿主，100% 完整内化 **Hewamalage, Ackermann & Bergmeir (2023, *Data Mining and Knowledge Discovery* 37, pp. 788–832)** 与 **Wilkens (2026, *Journal of Sports Analytics*, `doi:10.3233/JSA-240112`, pp. 1–24)** 的全部数学公式、误差分类矩阵与德甲多赛季滚动验证实证表。
+> **领域与验证背景（本地策略示例）**：本概念卡是全系统**赛后复盘 简约性审计背景（奥卡姆剃刀防过拟合）与样本外验证背景（防前视数据泄漏、防事后挑样本 Cherry-Picking、同类偏差 $\ge 3$ 次复现立项、5 场样本外滚动验证 $\ge 70\%$ 毕业转正、21 天 `stale_after` 日落淘汰）**的唯一权威学术宿主，100% 完整内化 **Hewamalage, Ackermann & Bergmeir (2023, *Data Mining and Knowledge Discovery* 37, pp. 788–832)** 与 **Wilkens (2026, *Journal of Sports Analytics*, `doi:10.1177/22150218261416681`, pp. 1–24)** 的全部数学公式、误差分类矩阵与德甲多赛季滚动验证实证表。
 
 ## 三、实证数据表与图表视觉规律转写（Tables & Figures）
 
@@ -210,8 +210,8 @@ not:
   - **Physical Page 4–14 (`## Page 04` – `## Page 14`, Section 2, Figures 1–3) — 时间序列数据泄漏分类学与滚动起点验证**：*"Random k-fold cross-validation is fundamentally invalid for non-stationary time series when temporal dependencies and structural shifts are present... Valid forecast evaluation strictly prohibits look-ahead data leakage, global scaling leakage, and post-hoc subset selection (cherry-picking); all candidate rules must be evaluated on chronological rolling-origin out-of-sample test windows."*
   - **Physical Page 15–32 (`## Page 15` – `## Page 32`, Sections 3–5, Equations 1–13, Tables 1–7) — 误差指标目标泛函对齐与 MAPE/sMAPE 废除证明**：*"MAPE and sMAPE suffer from severe asymmetry and division-by-zero singularities when observations approach zero... Probabilistic forecasts must be evaluated using strictly proper scoring rules such as the Logarithmic Score, Brier Score, Pinball Loss, Winkler Score, and CRPS."*
   - **Physical Page 33–38 (`## Page 33` – `## Page 38`, Section 6, Equation 14, Figure 8) — 多模型非参数 Friedman 秩检验与 Nemenyi 临界差图**：*"Comparing multiple forecasters across datasets requires non-parametric rank-based testing (Friedman test followed by Nemenyi or MCB post-hoc critical difference diagrams) rather than averaging raw scale-dependent errors."*
-[^wilkens_2026_rolling]: Wilkens, S. (2026), *Football match prediction in the German Bundesliga: probabilistic forecasting and rolling validation*, Journal of Sports Analytics, doi:10.3233/JSA-240112, pp. 1–24, Equations 1–8, Tables 1–5:
+[^wilkens_2026_rolling]: Wilkens, S. (2026), *Football match prediction in the German Bundesliga: probabilistic forecasting and rolling validation*, Journal of Sports Analytics, doi:10.1177/22150218261416681, pp. 1–24, Equations 1–8, Tables 1–5:
   - **Physical Page 1–10 (`## Page 01` – `## Page 10`, Sections 1–3, Equations 1–8, Tables 1–2) — 德甲 10 赛季 158 维特征与 9 大模型滚动验证设计**：*"We evaluate nine model families across 10 seasons of the German Bundesliga using 158 pre-match features under strict season-by-season and matchday rolling out-of-sample validation schemes."*
   - **Physical Page 11–17 (`## Page 11` – `## Page 17`, Section 4.1, Tables 3–4) — 简约赔率锚定模型击败高维黑箱 ML 的奥卡姆剃刀实证**：*"Complex over-parameterized machine learning models (Random Forests, Gradient Boosting, Neural Networks) trained on high-dimensional match statistics suffer severe out-of-sample degradation and fail to beat de-vigged bookmaker implied probabilities; parsimonious models anchored on odds (Ordered Probit, Multinomial Logit, Dixon-Coles) consistently enter the Model Confidence Set."*
   - **Physical Page 18–22 (`## Page 18` – `## Page 22`, Section 4.2, Table 5) — 统计精度与经济 ROI 解耦悖论**：*"Statistical forecasting accuracy (Hit Rate, Brier, RPS) does not directly translate into positive economic betting returns (ROI): naive favorite-backing yields high hit rates but negative ROI due to the bookmaker overround, whereas selective value betting requires superior tail calibration to overcome transaction margins."*
-[^wheatcroft_2019_scoring]: Wheatcroft, E. (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*, Journal of Quantitative Analysis in Sports, doi:10.1515/jqas-2018-0092, pp. 1–16: *"Strictly proper scoring rules such as the Ignorance Score ($\text{IGN} = -\log_2 p_y$) and multiclass Brier score reward honest probability calibration."*
+[^wheatcroft_2019_scoring]: Wheatcroft, E. (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*, Journal of Quantitative Analysis in Sports, doi:10.1515/jqas-2019-0089, pp. 1–16: *"Strictly proper scoring rules such as the Ignorance Score ($\text{IGN} = -\log_2 p_y$) and multiclass Brier score reward honest probability calibration."*

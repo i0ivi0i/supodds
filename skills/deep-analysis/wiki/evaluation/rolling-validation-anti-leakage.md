@@ -27,16 +27,16 @@ sources:
     year: 2023
     usage_count: 268
   - id: wilkens_2026_rolling
-    resource: https://doi.org/10.3233/JSA-240112
+    resource: https://doi.org/10.1177/22150218261416681
     title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
-  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.3233/JSA-240112,\
+  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.1177/22150218261416681,\
   \ pp. 1–24, Equations 1–8, Tables 1–5)"
     x-authors: "Sascha Wilkens"
     year: 2026
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2018-0092
+    resource: https://doi.org/10.1515/jqas-2019-0089
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
-  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2018-0092, pp. 1–16)"
+  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2019-0089, pp. 1–16)"
     x-authors: "Edward Wheatcroft"
     year: 2019
 usage_window:
@@ -63,7 +63,7 @@ not:
 
 > **领域说明与本地策略分离**：下文有限样本数字保留为既有项目验证口径的解释与算例，不是 OKF、CPA 或 e-进程论文规定的统一门槛；实际状态转移、复核与记录由维护工位负责。知识卡不触发自动晋升、续期或删除。
 
-> **领域与验证背景（本地策略示例）**：本概念卡是全系统**赛后复盘 简约性审计背景（奥卡姆剃刀防过拟合）与样本外验证背景（防前视数据泄漏、防事后挑样本 Cherry-Picking、同类偏差 $\ge 3$ 次复现立项、5 场样本外滚动验证 $\ge 70\%$ 毕业转正、21 天 `stale_after` 日落淘汰）**的唯一权威学术宿主，100% 完整内化 **Hewamalage, Ackermann & Bergmeir (2023, *Data Mining and Knowledge Discovery* 37, pp. 788–832)** 与 **Wilkens (2026, *Journal of Sports Analytics*, `doi:10.3233/JSA-240112`, pp. 1–24)** 的全部数学公式、误差分类矩阵与德甲多赛季滚动验证实证表。
+> **领域与验证背景（本地策略示例）**：本概念卡是全系统**赛后复盘 简约性审计背景（奥卡姆剃刀防过拟合）与样本外验证背景（防前视数据泄漏、防事后挑样本 Cherry-Picking、同类偏差 $\ge 3$ 次复现立项、5 场样本外滚动验证 $\ge 70\%$ 毕业转正、21 天 `stale_after` 日落淘汰）**的唯一权威学术宿主，100% 完整内化 **Hewamalage, Ackermann & Bergmeir (2023, *Data Mining and Knowledge Discovery* 37, pp. 788–832)** 与 **Wilkens (2026, *Journal of Sports Analytics*, `doi:10.1177/22150218261416681`, pp. 1–24)** 的全部数学公式、误差分类矩阵与德甲多赛季滚动验证实证表。
 
 ## 一、核心理念与做市商精算机理
 
@@ -203,5 +203,5 @@ Wilkens (2026) 的 Table 3 与 Table 5 为本项目的简约性原则——**“
 
 
 [^hewamalage_2023_pitfalls]: Hewamalage, Ackermann & Bergmeir (2023), *Forecast evaluation for data scientists* (`arXiv:2203.10716`), pp. 1–47；物理页码原句与 Tables 1–9 见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
-[^wilkens_2026_rolling]: Wilkens (2026), *Football match prediction in the German Bundesliga* (`doi:10.3233/JSA-240112`), pp. 1–24；物理页码原句与 Tables 1–5 见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
-[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches* (`doi:10.1515/jqas-2018-0092`), pp. 1–16；详见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
+[^wilkens_2026_rolling]: Wilkens (2026), *Football match prediction in the German Bundesliga* (`doi:10.1177/22150218261416681`), pp. 1–24；物理页码原句与 Tables 1–5 见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
+[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches* (`doi:10.1515/jqas-2019-0089`), pp. 1–16；详见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。

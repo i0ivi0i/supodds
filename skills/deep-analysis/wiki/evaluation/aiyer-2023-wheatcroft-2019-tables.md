@@ -14,13 +14,13 @@ domain: football-betting-actuarial
 parent: scoring-and-bias-firewall.md
 sources:
   - id: aiyer_2023_outcome_bias
-    resource: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4390596"
+    resource: "https://doi.org/10.5334/irsp.751"
     title: "Outcome bias in evaluation of decision-making: The role of probabilistic reasoning and information completeness"
     x-authors: "Aiyer, S., Biagini, G. & Harvey, N."
     year: 2023
     usage_count: 1
   - id: wheatcroft_2019_scoring
-    resource: "https://doi.org/10.1515/jqas-2018-0092"
+    resource: "https://doi.org/10.1515/jqas-2019-0089"
     title: "Evaluating probabilistic forecasts of football matches: the case against the ranked probability score"
     x-authors: "Wheatcroft, E."
     year: 2019
@@ -223,11 +223,11 @@ verified:
 
 ## 学术原典脚注与物理页码锚点
 
-[^aiyer_2023_outcome_bias]: Aiyer, S., Biagini, G., & Harvey, N. (2023), *Outcome bias in evaluation of decision-making: The role of probabilistic reasoning and information completeness*, SSRN Working Paper 4390596, pp. 1–32, Experiments 1–5, Tables 1–7, Figures 1–7:
+[^aiyer_2023_outcome_bias]: Aiyer, S., Biagini, G., & Harvey, N. (2023), *Outcome bias in evaluation of decision-making: The role of probabilistic reasoning and information completeness*, IRSP, doi:10.5334/irsp.751, pp. 1–32, Experiments 1–5, Tables 1–7, Figures 1–7:
   - **Physical Page 2–5 (`## Page 02` – `## Page 05`) — 结果偏见定义与信息推断假说检验**：*"Evaluators systematically conflate ex-ante decision quality with ex-post outcome realization (outcome bias); rigorous evaluation requires auditing decisions strictly against the ex-ante information set before outcomes are observed."*
   - **Physical Page 9–14 (`## Page 09` – `## Page 14`, Tables 1–2) — 完整事前信息无法消除结果偏见**：*"Across both medical and poker decision tasks, providing evaluators with complete information about the decision-maker's environment did not attenuate outcome bias: the main effect of outcome remained large ($\eta_p^2 = 0.42$ in Experiment 1; $\eta_p^2 = 0.38$ in Experiment 2), while the Outcome $\times$ Information Completeness interaction was non-significant ($p = 0.651$ and $p = 0.194$)."*
   - **Physical Page 19–24 (`## Page 19` – `## Page 24`, Table 3, Experiment 5) — 纯随机掷骰子下依然存在重度结果偏见**：*"Even in a transparent dice-rolling game where the decision-maker could not possibly possess private information, evaluators exhibited a massive outcome bias ($F(1, 100) = 61.24, p < 0.001, \eta_p^2 = 0.38$), refuting the rational Bayesian information-inference account."*
-[^wheatcroft_2019_scoring]: Wheatcroft, E. (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*, Journal of Quantitative Analysis in Sports, doi:10.1515/jqas-2018-0092, pp. 1–16, Equations 1–10, Tables 1–5, Figures 1–7:
+[^wheatcroft_2019_scoring]: Wheatcroft, E. (2019), *Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*, Journal of Quantitative Analysis in Sports, doi:10.1515/jqas-2019-0089, pp. 1–16, Equations 1–10, Tables 1–5, Figures 1–7:
   - **Physical Page 3–5 (`## Page 03` – `## Page 05`, Eq. 3 & Section 2.2) — RPS 平局消去与非局部性逆向惩罚证明**：*"For $r=3$, the RPS simplifies to $\frac{1}{2}[(p_1 - e_1)^2 + (p_3 - e_3)^2]$... Strictly proper scoring rules such as the Ignorance Score ($\text{IGN} = -\log_2 p_y$) and multiclass Brier score reward honest probability calibration, whereas Ranked Probability Score (RPS) is non-local and can award a worse score to a forecast that assigned a higher probability to the outcome that actually occurred."*
   - **Physical Page 5–6 (`## Page 05` – `## Page 06`, Tables 1–2) — 证伪 Constantinou & Fenton (2012) 单场实现谬误**：*"Constantinou and Fenton (2012) fall into the trap of judging scoring rules on the basis of single realizations rather than expected scores... When the expected scores are calculated under the assumption that Forecast A (or B) is the true distribution, all three proper scoring rules correctly prefer the true forecast in every single case."*
   - **Physical Page 9–13 (`## Page 09` – `## Page 13`, Tables 3–5) — 38,026 场足球联赛模型选择与凯利财富增长同构**：*"Under the Ignorance score, Model 3 (shots on target) significantly outperforms Model 1 ($95\%$ bootstrap interval $[-0.0033, -0.0005]$), whereas under the RPS the difference is statistically indistinguishable from zero ($[-0.0007, +0.0002]$)."*

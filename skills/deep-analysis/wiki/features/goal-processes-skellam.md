@@ -19,9 +19,9 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1705.00791
+    resource: https://arxiv.org/abs/1604.03614v5
     title: "Feng, Polson & Xu (2017) — Premier League Markets: Bayesian Implied Volatility and\
-  \ Dynamic Goal Distributions (arXiv:1705.00791v5, pp. 1–24, Table 1–2, Figure 1–6)"
+  \ Dynamic Goal Distributions (arXiv:1604.03614v5, pp. 1–24, Table 1–2, Figure 1–6)"
     x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
     usage_count: 142
@@ -189,5 +189,5 @@ $$T \ge |D| \qquad \text{且} \qquad T \equiv |D| \pmod 2$$
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions* (`arXiv:1705.00791v5`), pp. 3–16；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
+[^feng_2017_goals]: Feng, Polson & Xu (2017), *Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions* (`arXiv:1604.03614v5`), pp. 3–16；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–19；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。

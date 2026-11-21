@@ -22,7 +22,7 @@ sources:
     resource: https://www.nber.org/papers/w9422
     title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422, pp. 2–20, Table I–VI)"
   - id: andrikogiannopoulou_2011_bias
-    resource: https://doi.org/10.2139/ssrn.1786559
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral Biases in the Sports Betting Market (SSRN Working Paper, pp. 11–20, Equations 1–2, Table 1–8)"
   - id: dimitriadis_2021_corp
     resource: https://doi.org/10.1073/pnas.2016191118
@@ -143,7 +143,7 @@ $$\Pr(\text{Bet}_{i,m,t} = \text{Fav}) = \alpha_i + \beta_{\text{THH}} \text{Tea
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
 [^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422 (Economic Journal 114(495)), Section II–III & Table I–VI, pp. 2–20.
-[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, SSRN Working Paper (doi:10.2139/ssrn.1786559), Section 3–5 & Table 1–8, pp. 11–20.
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou (2011), *Market Efficiency and Behavioral Biases in the Sports Betting Market*, AUEB Working Paper PDF, Section 3–5 & Table 1–8, pp. 11–20.
 [^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams for probabilistic classifiers*, PNAS 118(8), e2016191118, pp. 1–6.
 [^gilovich_1985_hot_hand]: Gilovich, Vallone & Tversky (1985), *The Hot Hand in Basketball: On the Misperception of Random Sequences*, Cognitive Psychology 17(3), Table 1–4, pp. 295–314.
 [^tversky_1971_small_numbers]: Tversky & Kahneman (1971), *Belief in the Law of Small Numbers*, Psychological Bulletin 76(2), pp. 105–110.

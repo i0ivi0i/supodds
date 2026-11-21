@@ -14,7 +14,7 @@ domain: football-betting-actuarial
 parent: ../features/goal-processes-skellam.md
 sources:
   - id: feng_2017_goals
-    resource: "https://arxiv.org/abs/1705.00791"
+    resource: "https://arxiv.org/abs/1604.03614v5"
     title: "Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions"
     x-authors: "Feng, Y., Polson, N. G., & Xu, J."
     year: 2017
@@ -153,5 +153,5 @@ verified:
 
 ## 学术原典脚注与物理页码锚点
 
-[^feng_2017_goals]: Feng, Y., Polson, N. G., & Xu, J. (2017), *Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions* (`https://arxiv.org/abs/1705.00791`, Tables 1–3, Figures 1–6).
+[^feng_2017_goals]: Feng, Y., Polson, N. G., & Xu, J. (2017), *Premier League Markets: Bayesian Implied Volatility and Dynamic Goal Distributions* (`https://arxiv.org/abs/1604.03614v5`, Tables 1–3, Figures 1–6).
 [^egidi_2018_bayesian_odds]: Egidi, L., Pauli, F., & Torelli, N. (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`https://arxiv.org/abs/1802.08848`, Tables 1–3, Figures 4–10).

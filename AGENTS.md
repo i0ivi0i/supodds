@@ -108,7 +108,7 @@
 
 ### 5.5 记忆与演化
 
-- **落盘出口**：逐场契约卡归 `data/{销售日}/cards/{matchId}.yaml`，当日索引与总结归 `data/{销售日}/journal.md`（目标 `< 40 KB`，历史旧日期兼容读取 `journal.md ## 深度分析`）；累计统计归 `skills/post-review/references/04-累计战绩与复盘总表.md`；抽象做市认知沉淀 `skills/deep-analysis/wiki/`（与 `wiki/log.md`）。
+- **落盘出口与 OKF 官方规范**：逐场契约卡归 `data/{销售日}/cards/{matchId}.yaml`，当日索引与总结归 `data/{销售日}/journal.md`（目标 `< 40 KB`，历史旧日期兼容读取 `journal.md ## 深度分析`）；累计统计归 `skills/post-review/references/04-累计战绩与复盘总表.md`；抽象做市认知沉淀 `skills/deep-analysis/wiki/`（与 `wiki/log.md`），**全库须持续符合 OKF 官方最新版规范（`https://github.com/open-knowledge-format/open-knowledge-format`，本地镜像 `docs/specs/OKF-SPEC-v0.3.md`，维护归 `skills/post-review/references/03-巡检与Evo环境.md`）**。
 - **减法优先与双轮收敛**：复盘只提炼跨联赛通用做市因果，禁因单场方差或噪音打死尺子补丁；工程演化优先删冗余、合并重复并向「**超高内聚/零耦合/SSOT/模块化**」与「**防刻舟求剑/禁死尺子**」收敛。
 
 ## 六、硬习惯（必须遵守）
