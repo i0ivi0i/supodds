@@ -5,7 +5,7 @@ metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis · Stage 2 Worker 单次直读总手册）
 
-> **单文件 100% 闭环定位**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的**唯一必读操盘手册**，已 **100% 内联 `01/02/03` 核心标尺、窗口压缩 SQL 与精简去重版 `card_version: 3` YAML Schema**。**Worker 常规推演严禁再调用 `read_file` 读取 `references/01..03`、`mcp/*/*.json` 或 `recommendation/SKILL.md`（仅遇极端截断降级才按需查附录），严禁触碰共享文件 `journal.md`/`meta.md` 或提前调用 `finish_ontology_task`，无条件严禁调用 `send_message` 联络主会话或其他代理；Worker 定稿后必须直接将完整契约卡写入专属分片 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，已去重免双抄，目标体积 `~14 KB`），并在最终对话仅回传 `< 2 KB` 紧凑指针回执（严禁在对话重复刷出整卡 YAML）；单场工具调用预算 $\le 22$ 次（常规目标 `16~20` 次）**。
+> **分析入口**：本文件是阶段 2 分析 Worker（含 `N<=2` 主会话直推与 `N>=3` 子代理）的操盘入口，保留窗口压缩 SQL 与精简去重版 `card_version: 3` YAML Schema；公式、适用条件与战法以 Wiki 正文为准，按工位 3 读取，不用入口摘要替代。`references/01..03` 仅按具体问题查阅，不重复全读；不读取 `mcp/*/*.json` 或 `recommendation/SKILL.md`。**严禁触碰共享文件 `journal.md`/`meta.md` 或提前调用 `finish_ontology_task`，无条件严禁调用 `send_message` 联络主会话或其他代理；Worker 定稿后必须直接将完整契约卡写入专属分片 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，已去重免双抄，目标体积 `~14 KB`），并在最终对话仅回传 `< 2 KB` 紧凑指针回执（严禁在对话重复刷出整卡 YAML）；单场工具调用预算 $\le 22$ 次（常规目标 `16~20` 次），必要正文或反证尚缺时优先补齐，并在原 `doubts/risks` 说明超预算原因**。
 
 ## 运行指挥台
 
@@ -298,31 +298,30 @@ WHERE rn_asc = 1 OR rn_desc <= 2 OR rn_trans_first = 1 OR rn_trans_last = 1 OR r
 ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 ```
 
-### 2.3 核心 8 家 `devig_oo_epc_batch` 与 Graphify 单次合并探针（Attested Computation）
+### 2.3 核心 8 家 `devig_oo_epc_batch` 与 Graphify 单次合并探针
 
 1. **1 次批量去水（`mcp/sports-math` `devig_oo_epc_batch`）**：**只传入 Query #2 中实到的 8 家非体彩核心做市商（`177 平博, 2 必发, 545 皇冠, 281 Bet365, 80 澳彩, 432 香港马会, 115 威廉希尔, 82 立博`）的初盘与最新盘**（最多 `16` 条记录）；**严禁混入 `1129 中国体彩`**（体彩仅以标称赔率+返还率对比平博算剪刀差，见 [看数与物理基准](references/01-看数与物理基准.md)）。
 2. **1 次 Graphify 合并因果探针（`mcp/graphify` `query_graph`）**：将同盘型错题、当场盘口异动与伤停/洗盘反诱导合并为 **单场 1 次 `query_graph` 调用**（`depth=2, token_budget=1200`），严禁同场分拆 3 次重叠 BFS 查询浪费上下文；不可用时降级记录、不阻断。
 
 ---
 
-## 工位 3：Wiki 渐进路由 + 10 步推演核心准则（已内联 `02-三盘定价` 核心标尺）
+## 工位 3：Wiki 渐进路由与判断核对
 
-> **渐进阅读（OKF v0.3 §8；张数为本地预算）**：先打开 `wiki/index.md` §三的 9 条路由，逐行对照当场初盘、拐点与 `delta_w_late`；默认从 2–3 张相关卡起读，不为凑数多读。定义不清、反证未决或来源待核对时，沿特征、战法和证据链接追加必要章节，在对应 `ten_steps` 简述所解决的问题；没有战法命中也可查特征。评估卡按评分、校准或比较问题读取，不要求每场贯穿全库；同源证据不因跨卡重复引用而多投票。优先合并读取、复用结果，遵守既有工具总预算；关键证据仍不足按原停线规则处理。
+> **渐进阅读（[OKF v0.3 §8](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)；张数为本地预算）**：先打开 `wiki/index.md` §三的 9 条路由，逐行对照当场初盘、拐点与 `delta_w_late`；默认从 2–3 张相关卡起读，不为凑数多读，也不作为上限。先看元数据，再读所用定义、公式、适用条件及反证正文；沿相关链接查同主题的其他解释，直到能比较支持与反对证据。定义不清、反证未决或来源待核对时，追加必要章节，在对应 `ten_steps` 简述所解决的问题；没有战法命中也可查特征。评估卡按评分、校准或比较问题读取，不要求每场贯穿全库；同源证据不因跨卡重复引用而多投票。优先合并读取、复用结果。
 >
-> **适用性与使用核对**：`status` 缺省按 stable，缺少可选信任元数据不拒读；`draft/deprecated` 不作当前裁决依据。核对适用范围与 `not:`，命中否定条件则按 `instead` 转查；陈旧与状态分开，时效疑点记入原 `risks`，维护按现有工位处理。`wiki_scan.matched` 只数九条路由的匹配数，不等于读卡数或采纳数；`wiki_hits` 只记采纳项，原 `page` 定位到 Wiki 相对路径及相关章节，`trigger` 写当场证据，`effect` 写它改变、约束或确认了什么判断，`not_check` 如实记录核对。候选被排除的理由写原 `competing_explanation`，缺证写原 `doubts/risks`；扫描完整且无适用项或候选全部被反证排除时，允许 `wiki_hits: []` 并在原栏位说明原因，禁止为交付编造命中。
+> **适用性与使用核对**：`status` 缺省按 stable，缺少可选信任元数据不拒读；`draft/deprecated` 不作当前裁决依据（本项目策略）。stable 不等于公式已验证或战法已有预测增益；`verified` 按实际事件的时间及核对范围判断，陈旧与状态分开，疑点记入原 `risks`。核对适用范围与 `not:`，命中否定条件则按 `instead` 转查；`not:/instead` 与下列卡片字段是本地扩展，不称 OKF 标准字段。`wiki_scan.matched` 只数九条路由的匹配数，不等于读卡数或采纳数；`wiki_hits` 只记采纳项，`page` 定位到 Wiki 相对路径及相关章节，`trigger` 写本场机构、时点与证据，`not_check` 写通过结论及实际核对的否定条件与对应证据，不能只写 `passed`；`effect` 写这条知识具体改变、限制或确认了哪项推断，不能只写“确认护主”。相反解释及排除理由写原 `competing_explanation`，缺证写原 `doubts/risks`；扫描完整且无适用项或候选全部被反证排除时，允许 `wiki_hits: []` 并说明原因，禁止编造命中或补造历史使用。
 >
-> **主会话引用核对**：复用当次真实读取内容或带可核对原句与 `source_location` 的 Graphify 结果；只有索引摘要、路径或 Worker 自述不足以证明关键引用，缺口仅补读相关章节。无独立阅读凭证就不声称已验证阅读，不捏造事件号，不把 Evo 数据回执当 Wiki 阅读证明；知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
-> **初盘四骨架与三张力内联速查（免读 `02-三盘定价.md`）**：
-> - **四骨架**：① **实盘（均势）** `0 / ±0.25`（主胜 `2.15–2.95`，无走水缓冲或输半）；② **错盘（浅/中盘）** `±0.5` 生死盘（主胜 `1.85–2.10`，无走水全输全赢，真假强分水岭）；③ **中深缓冲盘** `±0.75 / ±1.0`（赢1球赢半或走水，重点盯 `w_fair` 与退盘分歧）；④ **深盘** `>= ±1.25`（主胜 `<= 1.40`，必防 1 球小胜赢球输盘与掩护出货）。
-> - **三张力标量（`market_vector.tension_scalars`）**：`delta_p_pin`（平博最新与初盘 OO-EPC 差）、`revert_ratio`（中盘极值回吐比 + 末段 `delta_w_late` / `delta_over_late`）、`ah_euro_gap`（实盘水与 $w_{\text{fair}}$ 折合差）。
+> **计算适用性**：从 [欧亚折算正文](wiki/features/asian-handicap-euro-mapping.md) §2.2 核对本场让球方向、盘口、退本结构与所需概率，再使用对应公式并交数学工具计算；仅有胜／平／负概率不足以确定一球盘公允水，缺净胜球概率时不填公允水与残差，也不据此证明设防。缺口只限制该项推断，不自动反选或否决整场；其余证据仍按三端对质处理。对声明了 `runtime/parameters/executor/attester` 的受证计算，按 [官方消费技能第 6 步](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/skills/okf-consume/SKILL.md) 只绑定参数、运行指定 executor 与 attester；未实际通过 attester 的工具计算不得称 `attested`，定义验证与本次运行验证分开。
+>
+> **主会话封存前引用核对**：复用当次真实读取内容或含相关原文、适用条件及 `source_location` 的 Graphify 结果，核对关键推断是否被原文支持、适用条件与计算参数是否齐全、反对证据是否已处理；只有索引摘要、路径或 Worker 自述不足以证明关键引用。缺口仅补读相关章节或补算，仍不足则撤回该项依据、修订原卡后再定稿；不靠删除引用掩盖尚依赖它的结论。无独立阅读凭证就不声称已验证阅读，不捏造事件号，不把 Evo 数据回执当 Wiki 阅读证明；知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
 
 ### 3.1 `W1–W7` 智慧检查与 10 步逐项口径（`[W#]` 写在 `answer` 开头）
 
-| 步骤 | 核心动作与精算规则（本表已 100% 内联，严禁常规读取 `references/01..03`） | 对应 W 检查 |
+| 步骤 | 核心动作与正文导航（公式、条件与反证读取命中章节） | 对应 W 检查 |
 |---|---|---|
-| **1 亚盘** | 先按上方四骨架定初盘骨架与 `regime` 层级；再按 Query #3/#5 时间升序对齐四时点（`t0`, `t_ext1`, `t_ext2`, `t_latest`）+ 末段导数 `delta_w_late`；用 `177` OO-EPC 与 [03-asian-handicap](wiki/features/asian-handicap-euro-mapping.md) 算 $w_{\text{fair}}(-0.25)=\frac{\pi_{\text{dog}}^*+0.5\pi_D^*}{\pi_{\text{fav}}^*}$：**区分【借伤退 `0.0` 后恢复 `-0.25` 符合公允水 $\le w_{\text{fair}}+0.05$ 护上盘】vs【初盘 `0.0` 受让低水 $\le 0.88$ 后强升 `-0.25` 满水 $\ge 1.00$ + 大小 $\le 2.0$ 假升盘锁受让不败】vs【`1.5/1.25 -> 1.0` 连退+平博暴涨+大小逆升 `3.0` 防线崩盘】**。空槽附凭证不投票，严禁取极端水位副盘 | `[W1]` 骨架/`[W2]` 四时点/`[W7]` 折合对实盘 |
-| **2 欧指** | 按 `Query #2` 遍历 21 家流派（177 尖锐 / 281,545 商业 / 115,82,80 哨兵 / 2 必发；`1129` 仅作偏见剪刀差雷达，禁混入决策均值）；解绑 OO-EPC（市场镜像 $\neq$ 推荐）；查位移（$\Delta\ge 0.15$ 实质位移）、反向 RLM 与三合谋算子（掩护出货/共振设防/内幕警报） | `[W2]` 五阶段与极值位移 |
-| **3 大小球** | 按 Query #4/#6 对齐四时点与 `delta_over_late`；防 `2.75->3.0 >=1.04` 假升盘护小；三盘联审：**① `-0.5` 生死盘+受让重伤大热+必发反弹+平 $\ge 4.00$ 锁【平】防 `1:1`；② `<=2.0` 极小盘配强升 `-0.25` 满水锁受让不败；③ 退 `1.0` + 大小升 `3.0` 剪刀差锁受让爆冷独赢** | `[W2]` 四时点与 `delta_over_late` |
+| **1 亚盘** | 按 [盘口层级与实盘/错盘正文](wiki/features/handicap-tier-taxonomy.md) 定初盘骨架与 `regime`；按 Query #3/#5 时间升序对齐四时点（`t0`, `t_ext1`, `t_ext2`, `t_latest`）与 `delta_w_late`。折算先读 [欧亚定价与退本结构](wiki/features/asian-handicap-euro-mapping.md)；恢复门槛、强升诱买、深退吸筹分别按 [公允均衡](wiki/playbooks/multi-book-consensus-collapse.md)、[欧亚背离](wiki/playbooks/price-over-handicap.md)、[伪强陷阱](wiki/playbooks/false-favorite-trap.md) 命中章节核对，必要时沿 [三盘导航](references/02-三盘定价.md) 定位。空槽附凭证不投票，严禁取极端水位副盘 | `[W1]` 骨架/`[W2]` 四时点/`[W7]` 折合对实盘 |
+| **2 欧指** | 按 `Query #2` 遍历 21 家流派（177 尖锐 / 281,545 商业 / 115,82,80 哨兵 / 2 必发；`1129` 仅作偏见剪刀差雷达，禁混入决策均值）；按 [去水定义](wiki/features/de-vigging-oo-epc.md) 区分市场概率与推荐，位移与 RLM 按 [做市偏见](wiki/features/bookmaker-io-and-biases.md) 的相关正文核对 | `[W2]` 五阶段与极值位移 |
+| **3 大小球** | 按 Query #4/#6 对齐四时点与 `delta_over_late`，结合让球与欧指读 [大小球背离](wiki/playbooks/ou-handicap-divergence.md)；假升盘、伤停诱导或深盘退让冲突时，沿 [九路由](wiki/index.md#三盘赔微元特征快速路由) 查对应战法及相反解释，以正文条件和本场证据比较三端 | `[W2]` 四时点与 `delta_over_late` |
 | **4 泊松** | **2026-10-29 起暂停**：`answer` 固定写 `"不做泊松"`，`evidence` 写 `"用户决策：暂停泊松，容易被庄家反向利用"` | — |
 | **5 基本面** | 仅用 Query #1 联赛/积分客观背景作 Tversky 小数定律 & Gilovich 热手审计（Mandadapu: 技统只能判强弱，对平局召回率为 `0`） | — |
 | **6 伤停** | 核对 22 人首发 + 主客伤停同屏并列（`0` 行写 `[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]`）；必贴四标签之一（【定价已消化】/【做市借伤恐吓阻上】/【虚假题材诱下】/【真弃守出货】）；`>=8` 人核心全灭只触发下盘复核，**严禁以伤停单向否定盘口设防** | `[W4]` 首发+伤停同屏+标签 |
@@ -363,7 +362,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
          tier_divergence: "尖锐(177/47) vs 商业(3/1/8) vs 交易所(2) vs 体彩(1129)"
          tension_scalars: { delta_p_pin: "+/-X.X%", revert_ratio: "XX% | delta_w_late: +/-0.XX | delta_over_late: +/-0.XX", ah_euro_gap: "+/-X.X%" }
        wiki_scan: { table: "index.md#三", rows: 9, matched: 0 }
-       wiki_hits: [] # 仅 status: stable 且 not_check: passed 填入 [{page, status, not_check, trigger, effect}]
+       wiki_hits: [] # [{page, status, not_check, trigger, effect}]；仅采纳项，填写口径见工位 3
        data_ref:
          ontology_version: "ontology_v9"
          evo_task_id: "task_..."

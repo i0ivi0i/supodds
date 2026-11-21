@@ -72,7 +72,7 @@ metadata: { "emoji": "🎯" }
    - 汇总 Worker 终态：仅 `completed` 计入 `Count(cards)`；含 `blocked` / `not_started` 立即停线交阻断报告；
    - 核验每卡 `data_ref` 本体身份、版本、覆盖清单与硬约束通过标记完整封存，复用卡内回执；仅回执缺失时用 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task`，禁按场轮询或裸读轨迹 JSON；
    - **时点验签**：卡内 `data_ref.odds_cutoff`、`db_sha256` 与主会话交付的本批 M1 公开凭证一致；只核对凭证，不自行改截止、换阶段或读取提供方私有实现；
-   - **Wiki 路由校验**：`wiki_scan` 含完整九路由扫描记录，`wiki_hits` 数组必须存在、允许为空；复用阶段 2 已核对的采纳依据或原 `competing_explanation` 中的无适用项／反证排除理由。有采纳项时核对路径与章节、stable（含缺省）、否定自检、当场证据及 `effect`；`matched` 是路由匹配数，不要求等于采纳项数。缺扫描或用空数组掩盖缺证仍退回分析工位；必要时只读原卡对应段，不重读全库或改判，具体使用核对归 [分析工位 3](../deep-analysis/SKILL.md#工位-3wiki-渐进路由--10-步推演核心准则已内联-02-三盘定价-核心标尺)。
+   - **Wiki 路由校验**：`wiki_scan` 含完整九路由扫描记录，`wiki_hits` 数组必须存在、允许为空；复用阶段 2 按 [分析工位 3](../deep-analysis/SKILL.md#工位-3wiki-渐进路由与判断核对) 完成的引用核对及原卡采纳／排除依据。`matched` 是路由匹配数，不要求等于采纳项数。缺扫描、缺核对或用空数组掩盖缺证仍退回分析工位；必要时只读原卡对应段，不重读全库或改判。
    - **防降级校验**：必含 `regime`、`market_vector`（含 `delta_w_late`、`delta_over_late`）、图谱基因、四维契约卡与十步实证（含四时点轨迹与首发/伤停核实，禁空洞占位）。任一不符按 `blocked` 拦截。
 3. **推送**：全通过后落盘并直出唯一 7 列表 + 2 串 1（超 4000 字符用 `⬇️ 接下文` / `⬆️ 接上文` 拆条；原样保留分析卡的赛前、赛中、开球后发布或已知答案复演标签）。
 
@@ -94,7 +94,7 @@ announce:
     regime: { ah_tier_and_refund: "客让(-0.5) ; full_refund", ou_tier: "中性(2.5)" }
     market_vector: { delta_w_late: "+0.14", delta_over_late: "+0.03" }
     wiki_scan: { table: "index.md#三", rows: 9, matched: 1 }
-    wiki_hits: [{ page: "playbooks/demo.md", status: "stable", not_check: "passed", trigger: "平赔压低至2.95且客水+0.14", effect: "约束首选与次选的比较；泛化示例，实际须定位真实章节" }]
+    wiki_hits: [] # 泛化结构示例未提供真实阅读与适用性证据；实际填写见分析工位 3
     data_ref: { constraints_failed: 0, seven_tables_zero_truncation: true, task_completion: { status: "completed" } }
     ten_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     falsifiers: [{ id: "F1", trigger: "平博47客让-0.5水跌破<=0.82", deadline: "按本次反证约定填写实际核验截止时间（ISO-8601，带时区）" }]
