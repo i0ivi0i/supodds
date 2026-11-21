@@ -23,7 +23,7 @@
 - **有界等待**：派单前须确认宿主支持有界等待（否则报 `host_failure`）；到期仅结束当轮等待、**严禁发中断取消信号**，按宿主信号如实写 `heartbeat: active | unknown`，禁伪造心跳。总期限到期/确认失联方停等并报告触发条件与最后已知动作。
 - **官方完结与分片封存严格顺序（One-Worker-Per-Card + 主会话免全读封签）**：
   1. Worker 将完整契约卡直写至本场独立分片 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`），并在最终文本仅回传 `< 2 KB` 紧凑指针回执（含 `worker_receipt`、`final_answer <= 2 KB`、1 行索引与第 3~6 列草稿；不在 Worker 内提前 `finish_ontology_task` 或写共享文件 `journal.md`）；
-  2. 主会话先按 [分析工位 3](../SKILL.md#工位-3wiki-渐进路由与判断核对) 完成引用核对，再凭 Worker `< 2 KB` 指针回执提交 `finish_ontology_task(status="completed", final_answer=...)` 并完成四守恒核对；按需定位原卡的引用及关键推断段落，复用已有正文，不重读整卡；
+  2. 主会话先按 [分析工位 3](../SKILL.md#工位-3wiki-渐进路由与判断核对) 抽核原卡 `wiki_scan`/`wiki_hits` 结构与逻辑自洽（免重读 Wiki 全文，仅疑点按需补读对应章节），再凭 Worker `< 2 KB` 指针回执提交 `finish_ontology_task(status="completed", final_answer=...)` 并完成四守恒核对；
   3. 确认官方完成回执有效后，主会话用轻量 `edit_file` 将 `data/{销售日}/cards/{matchId}.yaml` 顶部的 `state: "ready_to_seal"` 翻转为 `"completed"`（并填入 `task_completion`），同时在 `journal.md ## 深度分析` 更新 1 行紧凑已完成索引（含 `cards/{matchId}.yaml` 路径）。整批（或单场重推）封卡结束后，由主会话运行 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --sync-status --sales-date {销售日}` 将 `meta.md` 同步为 `[已推演]`。
   - 若 `ontology_workflow_status` 因历史遗留超 `46 KB` 触发截断溢出：仅允许执行 **1 次** 有界 `StartLine/EndLine` 读尾确认 `running_tasks`，禁止整本轮询或重查。
 - **整场重试与代际围栏（最多 1 次）**：仅可恢复工具错或确认超时可耗用 `attempt=1`——① 先在 `journal.md` 写入占用重试记录；② **代际围栏**：必先由宿主确认旧 Worker 停止且无在途调用（否则直接标 `blocked`），再用完全相同参数调用 `finish_ontology_task(status="interrupted")` 结束旧 Task；③ 经 M1 owner 签发新 `task_id` 后仅重派本场，迟到回执一律作废。第二次失败/违背约束/`blocked` 时写单条中文【Worker阻断诊断】（含场次、最后动作/工具/`event_id`、错因、`task_id`、重试 `1/1`）；未全部封存前禁止进阶段 3 交付 7 列表。

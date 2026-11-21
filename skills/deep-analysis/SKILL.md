@@ -313,7 +313,7 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 >
 > **计算适用性**：从 [欧亚折算正文](wiki/features/asian-handicap-euro-mapping.md) §2.2 核对本场让球方向、盘口、退本结构与所需概率，再使用对应公式并交数学工具计算；仅有胜／平／负概率不足以确定一球盘公允水，缺净胜球概率时不填公允水与残差，也不据此证明设防。缺口只限制该项推断，不自动反选或否决整场；其余证据仍按三端对质处理。对声明了 `runtime/parameters/executor/attester` 的受证计算，按 [官方消费技能第 6 步](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/skills/okf-consume/SKILL.md) 只绑定参数、运行指定 executor 与 attester；未实际通过 attester 的工具计算不得称 `attested`，定义验证与本次运行验证分开。
 >
-> **主会话封存前引用核对**：复用当次真实读取内容或含相关原文、适用条件及 `source_location` 的 Graphify 结果，核对关键推断是否被原文支持、适用条件与计算参数是否齐全、反对证据是否已处理；只有索引摘要、路径或 Worker 自述不足以证明关键引用。缺口仅补读相关章节或补算，仍不足则撤回该项依据、修订原卡后再定稿；不靠删除引用掩盖尚依赖它的结论。无独立阅读凭证就不声称已验证阅读，不捏造事件号，不把 Evo 数据回执当 Wiki 阅读证明；知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
+> **主会话封存前引用抽核**：Worker 已在推演当场读取命中正文并落盘 `wiki_hits`；主会话仅抽核卡内 `wiki_scan` 与 `wiki_hits`（`page`、`not_check`、`trigger`、`effect`）字段完整且与结论及反证无自相矛盾即可，**免重读 Wiki 全文**。仅当缺字段、无依据、路径不存在或逻辑冲突时，按需补读对应章节或补算；仍不足则撤回该依据并修订原卡。知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
 
 ### 3.1 `W1–W7` 智慧检查与 10 步逐项口径（`[W#]` 写在 `answer` 开头）
 

@@ -1,0 +1,123 @@
+worker_receipt: { state: "completed", matchId: "3003952", evo_task_id: "task_19fb56fee40f42809550fe78e2c27023", ontology_version: "ontology_v9", db_path: "data/2026-11-21/3003952.db", db_sha256: "8e2cb9331faa3f2f3afc36c7be96cd4fd02f897f4bf74d2cf096e153fee0cabb" }
+announce:
+  comprehensive_assessment:
+    match_header: "周六016 | 3003952 | 切尔西 vs 利兹联 | 开球 2026-11-21 23:00 | 分析 2026-11-21 20:20"
+    picks: { 1x2_primary: "平", 1x2_secondary: "负", ah: "利兹联 +0.5（竞彩 [+1] 让负）", ou: "首选 小2.5; 次选 大2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 47.4% / 平 27.2% / 负 25.4%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指全市场弃守降幅显著：平博177主胜从1.76飙升至2.08，OO-EPC去水主胜暴跌7.73个百分点至47.36%，平局升至27.25%、客胜升至25.39%；澳彩客胜3.23已低于平赔3.32。"
+      - "亚盘全周期退档挂满水：平博/365/188Bet/马会初盘均开0.75，中盘17:35-18:04集体退至0/0.5，截止20:20仅马会死卡0/0.5@0.68，其余6家回0.5却高挂1.00-1.08满水且末段贴水微升(平博delta_w_late=+0.03)。"
+      - "体彩1129逆向剪刀差诱买：外围主胜大涨之际，体彩反手将主胜从1.73杀低至1.66并顶高客胜至3.92，估算去水剪刀差约+5.5%(>=+3.5%)且C_fav=-1，命中体制III掩护出货算子。"
+      - "大小球同步压缩与伤停冲击：6家外围大小球从2.75集体退至2.5中高水；切尔西7人伤停(R.詹姆斯手术，凯塞多等6人疑似)而22人首发尚未公布，利兹联仅3人伤停。"
+    doubts:
+      - "官方22人首发阵容当前为0行，切尔西6名疑似伤病球员若临场多数复出，可能引发最后2小时回压降水。"
+      - "平博最新去水主胜仍有47.36%居单项第一，且外围半球1.08贴水恰好对齐2.08欧指(w_fair=1.11)，主胜绝对概率并未跌穿四成。"
+    contradictions:
+      - "中国体彩(1.66)与香港马会欧指(1.80)维持低主胜，与平博(2.08)/Bet365(2.05)/皇冠(2.04)全周期升主胜降平负形成体制割裂。"
+      - "澳彩亚盘0.5@1.00/0.84仍在半球档，但澳彩欧指客胜3.23已反超平赔3.32(27.08% vs 26.22%)，防客胜直接爆冷力度重于他庄。"
+    confidence: "中"
+    risks:
+      - "若临场首发名单公布切尔西核心悉数出战，且平博亚盘0.5主水急砸回<=0.90，切尔西1:0小胜将直接打穿受让。"
+      - "本批数据截止20:20距开球尚有2小时40分，尚未观测到临盘W4/W5首发窗口的最终资金定格。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3003952", league: "英超", homeTeam: "切尔西", awayTeam: "利兹联", kickoffTime: "2026-11-21 23:00", analysisTime: "2026-11-21 20:20" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "中盘 ; no_refund", ou_tier: "标准(2.5)" }
+    market_vector:
+      ah_line_water: "0.75@0.99/0.83(11-04) -> 0.25@0.82/1.10(11-21 17:37) -> 0.5@1.08/0.85(20:01) (CID=47平博)"
+      euro_1x2: "1.76/3.84/4.27(11-04) -> 2.14/3.44/3.67(11-21 16:56-17:37) -> 2.08/3.56/3.81(20:05) (CID=177平博)"
+      ou_line_water: "2.75@0.92/0.88(11-04) -> 2.5@0.83/1.05(11-20) -> 2.5@0.99/0.92(11-21 19:48) (CID=47平博)"
+      tier_divergence: "尖锐(177:2.08)与商业(545:2.04/281:2.05)一致升主胜降平负 vs 交易所(2:1.91稍滞后) vs 特许(432:1.80/1129:1.66逆势杀低主胜)"
+      tension_scalars: { delta_p_pin: "-7.73%", revert_ratio: "15.8% | delta_w_late: +0.03 | delta_over_late: -0.02", ah_euro_gap: "-3.15%" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "playbooks/crushing-vig-suppression.md#12-goto-2026-oo-epc-%E8%B7%A8%E4%BD%93%E5%88%B6%E6%8A%BD%E6%B0%B4%E5%89%A5%E7%A6%BB%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%89%AA%E5%88%80%E5%B7%AE%E7%AE%97%E5%AD%90", status: "stable", not_check: "通过:1129未混入8核计数且经OO-EPC剥离88%vs97.6%断层,C_fav=-1按t0至t_latest全程核算非-0.25退0.0免疫场景", trigger: "1129逆压1.73->1.66(剪刀差+5.5%) vs 177暴升1.76->2.08(-7.73%)", effect: "定性体制III顺水诱买，锁定让球反打利兹联+0.5并排除主胜首选" }
+      - { page: "features/de-vigging-oo-epc.md#13-%E5%9B%9B%E5%A4%A7%E5%81%9A%E5%B8%82%E6%B5%81%E6%B4%BE%E5%88%86%E5%B7%A5%E4%B8%8E%E4%B8%89%E5%A4%A7%E6%9C%BA%E6%9E%84%E5%90%88%E8%B0%8B%E5%88%A4%E5%88%AB%E7%AE%97%E5%AD%90", status: "stable", not_check: "通过:用devig_oo_epc_batch去水并联审欧亚大三盘,初盘为0.75/0.5非-0.25低水免疫场景", trigger: "1129/432压低滞留主胜 vs 177全周期跌7.73%+亚盘退0.5挂1.02-1.08满水(delta_w_late=+0.03)", effect: "触发掩护出货算子，严禁首选切尔西独赢并禁误套假摔震仓" }
+      - { page: "features/asian-handicap-euro-mapping.md#22-%E4%BA%9A%E7%9B%98%E4%B8%89%E7%B1%BB%E7%9B%98%E5%8F%A3%E7%B2%BE%E7%AE%97%E4%BB%A3%E6%95%B0%E4%B8%8E3-%E6%96%B9%E7%A8%8B-4-%E6%9C%AA%E7%9F%A5%E6%95%B0%E8%B5%B0%E7%9B%98%E6%AC%A0%E8%AF%86%E5%88%AB%E8%AF%81%E6%98%8E", status: "stable", not_check: "通过:明确0.5生死盘no_refund无走水代数,未混淆去泡沫与弃守,确认受让方不败52.64%>主胜47.36%", trigger: "平博0.5@1.08/0.85与欧指2.08(w_fair=1.11)再均衡但全周期退档降主胜", effect: "确立利兹联+0.5下盘高胜率底线" }
+      - { page: "features/bookmaker-io-and-biases.md#12-%E5%87%80%E8%B5%94%E4%BB%98%E6%9E%81%E5%B0%8F%E5%8C%96%E5%AE%9A%E5%BE%8B%E4%B8%8E%E8%B5%94%E7%8E%87--%E7%AD%B9%E7%A0%81%E9%9B%86%E4%B8%AD%E5%BA%A6%E7%A9%BF%E4%BB%93%E4%B9%98%E7%A7%AF%E9%93%81%E5%BE%8B", status: "stable", not_check: "通过:明确区分OO-EPC客观概率与散户筹码拥挤假设,未将纯去水算法混同注码分布", trigger: "假设体彩1.66豪门主场聚集超七成散户注码引发净赔付穿仓风险", effect: "支撑平(3.56)/客胜(3.81)低拥挤真空端通杀盈利假设" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_19fb56fee40f42809550fe78e2c27023"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-21/3003952.db"
+      db_sha256: "8e2cb9331faa3f2f3afc36c7be96cd4fd02f897f4bf74d2cf096e153fee0cabb"
+      odds_cutoff: "2026-11-21T20:20:40+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3003952", count_event_id: "q1_3003952", result: "ok; truncated=false (1比赛+10伤停, 阵容0行缺口)" }
+        - { dimension: "欧指(21 CIDs)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003952", count_event_id: "q2_3003952", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003952", count_event_id: "q2_3003952", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7 CIDs)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003952", count_event_id: "q3_3003952", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7 CIDs)", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3003952", count_event_id: "q5_3003952", result: "ok; truncated=false" }
+        - { dimension: "大小球(7 CIDs)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003952", count_event_id: "q4_3003952", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7 CIDs)", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3003952", count_event_id: "q6_3003952", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3003952+2026-11-21 20:20", odds_companies_time: "cutoff 2026-11-21T20:20:40+08:00; 177@20:05, 545@20:16, 281@20:13, 80@17:35, 1129@19:15; 47 AH@20:01, OU@19:48", injury_source: "球队基本情况(10伤停行, 阵容0行)" }
+    decision:
+      context: { injury_verification: "切尔西7人伤停(R.詹姆斯膝手术, 凯塞多/佩德罗等6人疑似) vs 利兹联3人伤停(M.约瑟夫十字韧带)", motivation: "按设计不采集", not_collected: "按设计不采集" }
+      primary: "平"
+      secondary: "负"
+      three_dimensions: { winner: "切尔西让球方向受阻，利兹联不败(平优先防客胜)", margin: "0球或客队净胜1球(利兹联+0.5赢盘)", total_goals: "小2.5为主(1:1/0:0/0:1)" }
+      probabilities: { home: 0.32, draw: 0.36, away: 0.32, source: "平博(177)最新OO-EPC(47.4/27.2/25.4)经体制III掩护出货与7人伤停首发未知风险校准" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘0.75/0.5强让骨架全面退守并挂满水，马会锁0/0.5，支持受让方利兹联+0.5赢盘", evidence: "47平博0.75@0.99->17:37退0/0.5@0.82->20:01定格0.5@1.08/0.85(delta_w_late=+0.03); 3皇冠0.5@0.83->1.04; 8Bet365 0.75->0.5@1.03; 12易胜博0.5@0.78->1.06; 48马会0.75->0/0.5@0.68不回升" }
+      - { step: 2, name: "欧指", answer: "[W2] 全市场21/21齐备，外围主流全周期升主胜降平负(平博去水-7.73%)，唯体彩1129与马会逆向偏低形成体制III剪刀差", evidence: "177平博1.76/3.84/4.27(55.1%/23.8%/21.1%)->2.08/3.56/3.81(47.4%/27.2%/25.4%); 281Bet365 1.75->2.05(-7.93%); 545皇冠1.83->2.04(-5.76%); 80澳彩2.00/3.32/3.23客赔低于平赔; 1129体彩1.73->1.66(87.8%)" }
+      - { step: 3, name: "大小球", answer: "[W2] 6家外围大小球由2.75集体退至2.5中高水，进攻预期收缩支撑小2.5与平局防线", evidence: "47平博2.75@0.92/0.88->2.5@0.99/0.92(delta_over_late=-0.02); 3皇冠2.75->2.5@0.94/0.95(-0.01); 42 188Bet 2.75->2.5@0.94/0.89(+0.01); 1澳彩2.75->2.5@0.98/0.82; 48马会2.5@0.79/0.91" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "英超豪门切尔西主场面对利兹联具备名气与声望吸引力，反衬出体彩1.66顺水吸筹土壤", evidence: "Query#1英超周六016切尔西vs利兹联，名气极度不对称易触发Tversky小数定律与热门光环追捧，技统对平局召回率为0" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；贴标签【真弃守出货】，切尔西7人伤停(R.詹姆斯手术+6疑似)直接映射外围降主胜", evidence: "主队伤停7人(24 R.詹姆斯膝手术, 25凯塞多/5拉克鲁瓦/34阿昌蓬/21哈托/11吉滕斯/9佩德罗疑似) vs 客队3人(0 M.约瑟夫十字韧带/18斯塔赫/3古德蒙松)" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】外围2.08与0.5@1.08完成再均衡但全周期退档、【亚-大】退半球配退2.5自洽、【体彩-外围】严重矛盾，引Levitt与Constantinou纠偏", evidence: "平博w_fair(-0.5)=1.11vs实盘1.08(ah_euro_gap=-3.15%)说明外围已充分折现利空(利兹联+0.5占52.64%>主胜47.36%); 体彩1.66剪刀差(+5.5%)由Levitt净赔付定律揭露为高拥挤穿仓风险端" }
+      - { step: 8, name: "变动", answer: "外围欧亚大小三盘跨流派同步向弱化切尔西方向移动，中盘17:35-18:04亚盘集体探底0/0.5后仅回升至半球满水", evidence: "47/3/8/42均在17:35-18:04同步探0/0.5，截至20:16回0.5挂1.02-1.08满水，大小球早先由2.75降2.5并维稳，唯48马会仍停0/0.5@0.68" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 胜端仅存名气主场与47.4%基准概率但筹码假设拥挤、体彩负EV(-21%); 平端(27.2%)与负端(25.4%)合计52.64%且筹码真空、大小退2.5护航，锁【平/负】+【利兹联+0.5】", evidence: "除澳彩外(177/545/115/82)平局去水26.9%-27.3%均高于客胜25.2%-25.4%，满足推平先验证伪客胜; 首选平、次选防客胜(澳彩3.23异动)，让球与前台同向锁受让不败" }
+      - { step: 10, name: "风险", answer: "1看到:外围升主胜退半球满水+体彩1.66背离; 2错哪:6疑似伤兵临场复出致主胜回流; 3更弱:让球端主让-0.5@1.08最弱(47.4%<52.6%); 4矛盾:体彩1.66与外围2.08劈叉; 5不停线(21/21FULL); 6对冲:>=15%逆压平博0.5<=0.90或欧指<1.90认错", evidence: "F1(盘赔临盘反转)/F2(22:15首发确认6疑似伤停复出>=4人)定量触发认错开关，严格控制中信心无盲目穿盘" }
+    mechanism:
+      graph_genes: "[路由 1：欧降热门/亚盘>=1.02, 体彩单固逼平通杀与本土哨兵共振辨析型, 1129 中国体彩隔离规则, 假摔震仓做阻型] | 演绎链：外围全周期升主胜(-7.73%)并退档0.5满水(马会0/0.5)完成伤停折价，体彩1.66反向杀水构成体制III剪刀差，排除假摔震仓与低水设防后，按Levitt净赔付定律锁受让不败"
+      contract_card:
+        selection_and_exclusion: "选择【平/负】与【利兹联+0.5([+1]让负)】，排除切尔西-0.5及体彩1.66主胜单胆；因外围全线升主胜退满水(47.4%<受让不败52.6%)且体彩反向压水构成掩护出货。"
+        key_decision: "依据体制III剪刀差(+5.5%, C_fav=-1)与亚盘0.5@1.00-1.08/马会0/0.5底线，前台以平局为首要落点、防客胜爆冷，后台锁利兹联+0.5。"
+        bookmaker_hypothesis: "假设国内零售彩池受切尔西豪门主场光环吸引重注1.66主胜，体彩被迫杀水防穿仓；而外围尖锐资金因7人伤停持续打入下盘，平(3.56)/客胜(3.81)成为筹码真空区最小赔付甜点。"
+        competing_explanation: "竞争解释A(假摔震仓head-fake): 中盘17:35-18:04退0/0.5后回0.5看似复位，但因全周期t_latest(1.08)>t_0(0.81-0.99)且delta_w_late=+0.03继续反抽，触发not条件熔断；竞争解释B(伤停不背锅tiered-defense): 无<=0.85低水封口反挂满水，不成立；竞争解释C(去泡沫再均衡): 外围2.08/0.5@1.08已自洽均衡，切尔西仍有47.4%基准概率，若首发复出存在1:0小胜风险。"
+        net_payout_logic: "设体彩主胜吸引75%以上筹码(1.66*0.75=1.245>1穿仓)，而外围受让方+0.5不败概率52.64%且下盘贴水压在0.81-0.85(马会0/0.5下盘1.17防主穿)，做市商在0:0/1:1/0:1下实现净赔付最小化。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "切尔西7人伤停(含R.詹姆斯手术) -> 平博1.76->2.08(-7.73%)且亚盘0.75/0.5退至0/0.5后回0.5@1.02-1.08满水(马会留0/0.5) -> 大小球2.75->2.5压缩进球 -> 体彩1129逆压1.66(+5.5%剪刀差) -> 命中体制III掩护出货 -> 锁利兹联+0.5与平/负"
+    falsifiers:
+      - { id: "F1", statement: "临盘最后1小时平博0.5上盘水位急砸回<=0.90且欧指主胜跌破1.90", metric: "CID=47平博AH主水 & CID=177平博1X2主胜", trigger: "w_home <= 0.90 且 O_home < 1.90", deadline: "2026-11-21T22:55:00+08:00", source: "欧指变盘/亚盘变盘" }
+      - { id: "F2", statement: "官方22人首发公布切尔西6名疑似伤停中至少4人健康首发(含凯塞多/佩德罗)", metric: "球队基本情况 阵容首发名单", trigger: "疑似伤停名单中>=4人进入首发11人且亚盘不再升水", deadline: "2026-11-21T22:15:00+08:00", source: "球队基本情况(阵容)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为20:20批次尚未包含22人首发名单，切尔西6名疑似伤病球员在赛前1小时大面积火线复出，引发聪明钱临盘急砸半球低水，切尔西凭借主场实力1:0或2:0全取三分。"

@@ -1,0 +1,132 @@
+worker_receipt: { state: "completed", matchId: "3003949", evo_task_id: "task_15762beee3f8408f9cd33f1e82ae0c97", ontology_version: "ontology_v9", db_path: "data/2026-11-21/3003949.db", db_sha256: "01abec8343ba21d1841c0960b2b6ba9927ed7967c8e9e4a4c4f4bef8a909537e" }
+announce:
+  comprehensive_assessment:
+    match_header: "周六012 | 3003949 | 伯恩茅斯 vs 诺丁汉森林 | 开球 2026-11-21 23:00 | 分析 2026-11-21 20:20"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "伯恩茅斯 -0.5（体彩[-1] 让平/让负）", ou: "首选小球(2.5); 次选小2.25" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 50.53% / 平 27.10% / 负 22.37%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧亚自洽于半球生死门槛下沿：平博最新1.95/3.57/4.29去水胜率50.53%/27.10%/22.37%，与主流6/7家亚盘稳守-0.5中水(0.90~0.95)无水公允值0.979高度吻合。"
+      - "大小球全网7/7退盘压小：除澳彩外均由2.75退守2.5(马会先升后退)，21日15:33-20:07大球集体飙至1.05~1.08超高满水、小球压死在0.79~0.84低水(delta_over_late=+0.17~+0.27)，锁死<=2球空间。"
+      - "体彩1129极端剪刀差警报：体彩主胜从1.76砸低至1.58(OO-EPC 59.67%)，对比平博50.53%形成+9.14%剪刀差，而平博全周期主胜微升(1.88->1.95, -0.93%)且全额+2.08%压向平局(3.57)。"
+      - "主队-0.5生死盘无退本且去水仅50.53%微优，叠加大球退压2.5低水、多家欧陆商业庄压平至3.25~3.40及体彩主胜过热，净赔付甜点高度收敛于1:0窄胜或0:0/1:1闷平。"
+    doubts:
+      - "官方22人首发阵容尚未发布(Query #1阵容0行)，主队缺2名右后卫与2名中前卫、客队缺2名边卫与2名中前卫，临盘核心锋线/后腰出勤变化可能改变平局与客胜权重。"
+      - "英超盘口在最后2.5小时(20:20至23:00)仍有临场首发落水冲击风险，需盯防亚盘上盘是否跌破0.88或反抽>=1.00。"
+    contradictions:
+      - "中国体彩1129单边砸低主胜至1.58(+9.14%去水剪刀差) vs 平博177全周期主胜微升至1.95(-0.93%)且必发49.24%不足五成。"
+      - "亚盘稳守主让半球-0.5中水且无退档 vs 大小球全网从2.75退守2.5并把小球压至0.79~0.84超低水，压缩主胜穿盘上限至1:0或0:0/1:1。"
+    confidence: "中"
+    risks:
+      - "无真实注额账本，体彩1.58高集中度筹码拥挤假设依赖封闭彩池偏见反推。"
+      - "主队右后卫位置两名伤停(阿劳霍、桑切斯)叠加米洛萨夫列维奇缺阵，若被诺丁汉森林反击打穿边肋部并率先失球，2.5小球框架下存在0:1冷负风险。"
+      - "若临盘最后2小时伯恩茅斯主力锋线全部首发且大小球逆势降大球水至<=0.90，主队可能打出2:0穿盘击穿体彩[-1]让平/让负防线。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3003949", league: "英超", homeTeam: "伯恩茅斯", awayTeam: "诺丁汉森林", kickoffTime: "2026-11-21 23:00", analysisTime: "2026-11-21 20:20" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "中盘(-0.5) ; no_refund", ou_tier: "标准(2.5，从2.75退档压小)" }
+    market_vector:
+      ah_line_water: "t0 0.5@0.88/0.93 -> t_ext1 11-08退0/0.5@0.79且11-15冲0.5@1.04 -> t_ext2 11-21 15:55回落0.93 -> t_latest 0.5@0.95/0.97(平博47) / 0.5@0.94/0.95(皇冠3) / 0.5@0.90/0.94(澳彩1)"
+      euro_1x2: "t0 1.88/3.68/3.89 -> t_ext 11-08 2.08 -> t_latest 1.95/3.57/4.29(平博177) | 1.91/3.40/3.90(威廉115) | 1.93/3.50/4.15(皇冠545)"
+      ou_line_water: "t0 2.75@0.96/0.83(平博47) / 2.75@1.03/0.83(皇冠3) -> t_ext 11-09退2.5@0.88/0.99 -> t_latest 2.5@1.08/0.84(平博47) / 2.5@1.07/0.82(皇冠3)"
+      tier_divergence: "尖锐(177:1.95/3.57/4.29去水50.5%/27.1%/22.4%, 47:0.5@0.95) vs 商业(545:1.93/3.50/4.15, 281:1.91/3.40/4.20, 104:2.05/3.30/3.80) vs 交易所(2:2.02/3.70/4.10去水49.2%) vs 体彩(1129:1.58/3.65/4.30去水59.7%，剪刀差+9.14%)"
+      tension_scalars: { delta_p_pin: "-0.93%(主) / +2.08%(平) / -1.16%(客)", revert_ratio: "69% | delta_w_late: +0.02(平博47)/+0.03(3/8/12/42) | delta_over_late: +0.25(365)/+0.27(188)/+0.20(澳彩)", ah_euro_gap: "-2.9%（0.5无水公允0.979 vs 平博实盘0.95）" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "playbooks/crushing-vig-suppression.md#12-Goto-2026-OO-EPC-跨体制抽水剥离方程与剪刀差算子", status: "stable", not_check: "已隔离体彩1129不计入国际主流计数；按物理t0(1.88)->t_latest(1.95)算平博净升水C_fav=-1未截取11-08高点；经式(1)单独去水后比对剪刀差+9.14%(非裸赔差)，且因外围-0.5中水未退0.0未一刀砍死第一主权", trigger: "1129体彩11-21 18:20压主胜至1.58(去水59.67%)对比177平博20:09 1.95(50.53%)形成+9.14%剪刀差，且必发20:09前在2.02(49.24%)", effect: "剥离体彩低赔稳胆幻觉，明确主胜过热风险并强制次选锁平防闷平通杀体彩重注" }
+      - { page: "features/asian-handicap-euro-mapping.md#25-本系统实操标尺Constantinou-2022-欧亚-7-级理论折算刚性锚与水位五档分级", status: "stable", not_check: "未将Bet365(1.70->1.91)与威廉(1.75->1.91)的去泡沫回归判作弃守；明确-0.5为no_refund生死盘未混用退本尺；按无走水二元公式核对0.979公允水", trigger: "主流6/7家亚盘稳守-0.5中水(0.90~0.95)匹配平博50.53%去水胜率(踩中50%~54%半球下沿)", effect: "确认欧亚高度自洽，锁定主胜微优保留首选但缺乏深水穿盘支撑" }
+      - { page: "playbooks/ou-handicap-divergence.md#11-双变量泊松与-Skellam-T-D-奇偶锁死恒等式", status: "stable", not_check: "全网7/7大小球临盘均压在2.5大球满水(1.05~1.08)/小球低水(0.79~0.84)，无3.0低水破锁反例；本场为-0.5非-0.75未单挑让平；已联立(T,D)边界未推大比分穿盘", trigger: "初盘5家2.75全退守2.5且11-21 15:33-20:07大球飙升+0.17~+0.27至1.05~1.08满水、小球0.79~0.84低水", effect: "将总进球期望压缩至<=2球(T<=2)，锁定主胜1:0窄胜与0:0/1:1闷平区间，支撑体彩[-1]让平/让负" }
+      - { page: "features/odds-timeseries-dynamics.md#11-物理时间戳绝对升序公理与三时点两段位移", status: "stable", not_check: "全程按变盘时间ASC对齐四时点未按行号；已核对delta_w_late=+0.01~+0.03(<+0.05)排除N型二次派发；未将局部波动脑补为预感进球", trigger: "亚盘11-08短退0/0.5后弹回0.5并在11-21白天压回0.87~0.93谷点，末段仅微抬+0.02~+0.03至中水", effect: "证实亚盘未触发临盘满水派发出货，维持-0.5均衡阻上定性" }
+      - { page: "features/de-vigging-oo-epc.md#4-定价应用与事后审计", status: "stable", not_check: "全部概率经devig_oo_epc_batch与式(1)求解零心算；满足全正性未回退；已核高抽水IW(3.30)/马会(3.30)/澳彩(3.33)低平赔与平博27.10%共振", trigger: "平博最新margin 2.60%(50.53%/27.10%/22.37%)，平局去水全周期+2.08%", effect: "确立胜(50.53%)首选、平(27.10%)强对冲次选的精确概率排序" }
+      - { page: "features/bookmaker-io-and-biases.md#12-净赔付极小化定律与赔率--筹码集中度穿仓乘积铁律", status: "stable", not_check: "未将庄家视作50:50中介；先由OO-EPC定基线再按体彩1.58推导筹码集中假设", trigger: "体彩1.58低赔极易聚拢大众稳胆筹码(假设w_H偏高)，平局3.57/客胜4.29形成高收益缓冲池", effect: "强化防冷平(0:0/1:1)与1:0窄胜收割体彩[-1]让胜筹码的机制逻辑" }
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_15762beee3f8408f9cd33f1e82ae0c97"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU (球队基本情况 10行: 1比赛信息+9伤停+0阵容)"
+      euro_coverage: "FULL 21/21"
+      db_path: "data/2026-11-21/3003949.db"
+      db_sha256: "01abec8343ba21d1841c0960b2b6ba9927ed7967c8e9e4a4c4f4bef8a909537e"
+      odds_cutoff: "2026-11-21T20:20:40+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 10, observed_rows: 10, state: "present", event_id: "q1_3003949", count_event_id: "q1_3003949", result: "ok; truncated=false (阵容0行未发布)" }
+        - { dimension: "欧指静态与全周期(1x2d.js)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003949", count_event_id: "q2_3003949", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js汇总)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003949", count_event_id: "q2_3003949", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态7CID外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003949", count_event_id: "q3_3003949", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 34, observed_rows: 34, state: "present", event_id: "q5_3003949", count_event_id: "q5_3003949", result: "ok; truncated=false" }
+        - { dimension: "大小球静态7CID外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003949", count_event_id: "q4_3003949", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 37, observed_rows: 37, state: "present", event_id: "q6_3003949", count_event_id: "q6_3003949", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3003949+2026-11-21 20:20", odds_companies_time: "method_notes: prematch; snapshot_captured_at: 2026-11-21T20:14:55+08:00; fetched_at: 2026-11-21 20:14:55; source: match-scraper Mode2 20/20 ok; cutoff: 2026-11-21T20:20:40+08:00", injury_source: "Query #1 球队基本情况 (主队5人伤停/客队4人伤停/首发0行未发布)" }
+    decision:
+      context:
+        injury_verification: "主队伯恩茅斯伤停5人(克里斯蒂/T.阿莱克斯2名中前卫+阿劳霍/桑切斯2名右后卫+中卫米洛萨夫列维奇)，客队诺丁汉森林伤停4人(施拉格/多明格斯2名中前卫+威廉姆斯/萨沃纳2名边卫)，双方中后场减员体量对等；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]"
+        motivation: "英超常规赛抢分，主队主场让半球底线，客队密集防守反击"
+        not_collected: "按设计不采集"
+      primary: "胜"
+      secondary: "平"
+      three_dimensions:
+        winner: "主胜微优(50.53%)，次防平局(27.10%)"
+        margin: "净胜1球(1:0)或战平(0:0/1:1)，体彩[-1]防让平/让负；亚盘-0.5中水均势微倾主"
+        total_goals: "小球(<=2.5)，全网7/7退盘2.5且大球1.05~1.08满水、小球0.79~0.84低水"
+      probabilities: { home: 0.5053, draw: 0.271, away: 0.2237, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘6/7家开-0.5中低水(马会0.75@1.14)，11-08皇冠/平博短退0/0.5低水试探后迅速回弹0.5，11-12~15冲高至1.04~1.07；21日白天全网压至0.87~0.93谷点，截至20:12微幅回抬delta_w_late=+0.01~+0.03定格0.5@0.90~0.95中水(no_refund生死盘)，与平博50.53%无水理论水0.979完全吻合，无N型二次派发。", evidence: "Query #3 & #5: 澳彩0.90/0.94(11-18)、188Bet 0.90/0.92(20:12)、Bet365 0.93/0.93(17:44)、皇冠0.94/0.95(17:57)、易胜博0.94/0.99(20:10)、平博0.95/0.97(20:01)、马会0.5/1@1.10/0.72(17:37)。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全覆。早盘365(1.70)/威廉(1.75)低开主胜后向共识去泡沫回归至1.91，皇冠(2.06->1.93)/立博(2.05->1.91)/澳彩(2.04->1.90)反向收敛至1.90~1.95带；平博全周期主胜微升1.88->1.95(-0.93%)、平局3.68->3.57(+2.08%)、客胜3.89->4.29(-1.16%)；体彩1129砸低主胜1.76->1.58(59.67%)造+9.14%剪刀差，必发2.02(49.24%)滞后偏弱。", evidence: "Query #2 + devig_oo_epc_batch: 平博50.53%/27.10%/22.37%(margin 2.60%)，皇冠50.52%/27.00%/22.48%，365 50.75%/27.46%/21.78%，体彩1129 59.67%/22.31%/18.02%(margin 13.94%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 极强单边压小信号：初盘5家在2.75球，11-06~09全网退守2.5；21日15:33-20:07大球水集体飙升+0.17~+0.27至1.05~1.08超高满水，小球压低在0.79~0.84低水区，剧烈压缩总进球上限至<=2球(0:0/1:0/1:1/2:0)。", evidence: "Query #4 & #6: 平博2.5@1.08/0.84(17:53)、皇冠2.5@1.07/0.82(20:04)、易胜博2.5@1.06/0.84(20:07)、365 2.5@1.05/0.80(19:01)、188Bet 2.5@1.05/0.79(19:38)、澳彩2.5@1.00/0.80(15:33)、马会2.5@0.90/0.80(16:47)。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "仅以英超常规赛及双方伤停作Tversky小数定律与Gilovich热手审计：英超中游对抗中主场半一以下让球无天然稳胆，不凭主观名气高估伯恩茅斯穿盘能力。", evidence: "Query #1 比赛信息：2026-11-21 23:00 英超 伯恩茅斯 vs 诺丁汉森林。" }
+      - { step: 6, name: "伤停", answer: "[W4] 伯恩茅斯伤停5人(克里斯蒂、T.阿莱克斯、阿劳霍、桑切斯、米洛萨夫列维奇)，诺丁汉森林伤停4人(施拉格、多明格斯、威廉姆斯、萨沃纳)，双方中场与边卫减员对等；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。贴标：【定价已消化】。", evidence: "Query #1 伤停9行，双方未现单边>=8人中轴崩盘，亚盘始终稳守-0.5中水说明伤停已充分纳入定价。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】吻合(50.53%对应0.979无水理论值 vs 实盘0.95)；【亚-大】存在张力(主让半球生死盘未退但大小球从2.75强退2.5小球超低水)；【欧-大】吻合(平博平局+2.08%且多家商业庄压平至3.25~3.40)。引Constantinou(2022)与Feng(2017)(T,D)约束及Levitt(2004)净赔付定律：小球压低压缩穿盘空间，把结果锁死在1:0窄胜与0:0/1:1闷平。", evidence: "1129主胜59.67% vs 177主胜50.53%(+9.14%剪刀差)，必发49.24%(margin 0.92%)，大小球7/7退2.5压小。" }
+      - { step: 8, name: "变动", answer: "三市场共振清晰：欧指早盘分歧后向1.90~1.95共识收敛并暗压平局(平博+2.08%)；亚盘日内压水后微抬+0.02~+0.03定格0.5中水；大小球21日下午至20时单向暴拉大球满水(1.05~1.08)护小球，呈现强同步低进球定价。", evidence: "欧指11-21 13:49-20:09、亚盘11-21 17:37-20:12、大小球11-21 15:33-20:07时序共振。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：主胜端(50.53%)有亚盘-0.5中水与全网去水第一主权支撑，风险在于体彩1.58过热吸筹与2.5小球压缩穿盘；平局端(27.10%)获平博净增+2.08%、商业庄低平(3.25~3.40)及2.5小球低水强烈共振，为净赔付最优甜点；客胜端(22.37%)平博全周期净跌-1.16%(4.29)且亚盘下盘0.92~0.99未见低水吸筹，明显最弱。定首选胜、次选平，体彩[-1]让平/让负，大小球小球2.5。", evidence: "平博OO-EPC 50.53% > 27.10% > 22.37%；体彩剪刀差+9.14%；大小球7/7压小。" }
+      - { step: 10, name: "风险", answer: "专项风险：体彩单边砸主胜但外围未退平半，若临盘首发利好主队攻防，1:0可能转为2:0穿盘；通用风险：首发0行缺口。落槌六问：(1)看到欧亚自洽-0.5下沿+7/7大小球退2.5强压小球+体彩1.58过热；(2)可能错在主队右后卫伤停被客队反击0:1偷鸡或主队2:0完胜击穿让平；(3)客胜端(22.37%且全周期走弱)最弱；(4)矛盾项为体彩+9.14%剪刀差与大小球压小对主胜穿盘的压制；(5)敢停：若平博临盘主胜突破2.10且亚盘退0/0.5>=0.98则停手改判下盘；(6)>=15%压力测试：若平局概率低估15%(升至31.2%)且主胜降至46.4%，当前胜/平双选+[-1]让平/让负仍全额覆盖不穿仓。", evidence: "定量触发见F1/F2。" }
+    mechanism:
+      graph_genes: "[1129 中国体彩隔离规则, 体彩单固逼平通杀与本土哨兵共振辨析型, 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析, 大小球卡口诱空型] | 演绎链：欧亚自洽-0.5下沿(50.53%) + 体彩+9.14%剪刀差过热 + 全网大小球退2.5强压小球(0.79~0.84) -> 压缩穿盘至1:0窄胜与0:0/1:1闷平(胜/平 + [-1]让平/让负)"
+      contract_card:
+        selection_and_exclusion: "首选胜、次选平；排除客胜作为前二选(平博22.37%全周期净跌-1.16%且4.29走高，亚盘客受让0.92~0.99无低水设防)；后台亚盘-0.5中水五五开微倾主，体彩[-1]锁让平/让负。"
+        key_decision: "保留欧亚自洽的胜(50.53%)第一主权作首选，拒绝仅因体彩剪刀差一票否决；同时用平局(27.10%净增+2.08%配2.5小球低水)与[-1]让平/让负对冲主胜过热与窄胜格局。"
+        bookmaker_hypothesis: "假设体彩1.58低赔吸引国内大量散户串关及单固筹码集中押注伯恩茅斯主胜与让胜穿盘(无真实注额账本)；外围做市商通过-0.5中水维持平衡的同时在大小球2.5压死小球并暗降平赔，一旦打出1:0或0:0/1:1即可通杀体彩让胜与大球重注。"
+        competing_explanation: "竞争解释A：早盘365/威廉低开主胜后回升1.91仅仅是去泡沫回归均衡，伯恩茅斯主场仍可能2:0轻松拿下伤兵满营的森林；排除理由：大小球7/7从2.75退至2.5且大球飙升至1.05~1.08满水、平博平局去水净增+2.08%，不支持高概率净胜>=2球。竞争解释B：体彩+9.14%剪刀差代表主胜必死应直接转投客胜爆冷；排除理由：外围6/7亚盘稳守-0.5中水(未退0.0也未挂>=1.00满水)，平博客胜跌至22.37%(4.29)且必发客胜4.10，客胜缺乏资金与盘口支持。"
+        net_payout_logic: "设总投注额V，若体彩主胜1.58及让(-1)胜聚拢大量散户筹码w_H，在-0.5与[-1]结构下：0:0/1:1闷平通杀全部-0.5上盘与体彩胜/让胜，实现最小净赔付；1:0小胜则体彩[-1]让平(高赔筹码真空)与小球2.5通杀穿盘与大球筹码，做市商联合净赔付最可控。"
+        evo_block: "【无违背·全量通过】20条Evo约束全过；1129体彩剪刀差+9.14%已单独隔离作雷达审计，未混入8家devig_oo_epc_batch去水池。"
+        derivation_chain: "Q1伤停5v4对等(首发0行) -> Q2 21/21欧指收敛1.90~1.95(平博50.53%/27.10%/22.37%，平+2.08%) -> Q3/Q5亚盘稳守-0.5@0.90~0.95(delta_w_late=+0.02~+0.03) -> Q4/Q6大小球7/7退2.5压小(0.79~0.84) -> 体彩1129 1.58(+9.14%剪刀差) -> 落槌胜/平(让平/让负) + 小球2.5"
+    falsifiers:
+      - { id: "F1", statement: "若赛前最后2小时内平博亚盘退守0/0.5或-0.5上盘贴水飙升至>=1.02满水且平博欧指主胜突破2.08(去水胜率<47.5%)", metric: "平博47亚盘盘口/贴水 & 平博177 OO-EPC主胜概率", trigger: "ah_line >= -0.25 OR ah_water_home >= 1.02 OR pinnacle_oo_epc_home < 0.475", deadline: "2026-11-21T22:30:00+08:00", source: "平博(47/177)赛前更新" }
+      - { id: "F2", statement: "若官方首发公布主队中前场主力悉数出战且大小球在赛前逆势升回2.75或2.5大球水跌破<=0.88低水", metric: "官方22人首发 & 7家大小球主流盘口/大球水", trigger: "ou_line >= 2.75 OR ou_over_water <= 0.88", deadline: "2026-11-21T22:30:00+08:00", source: "Query #1首发 & Query #4/#6大小球更新" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为主队伯恩茅斯右后卫与中前卫多名伤停导致边肋部防线失位、在2.5小球格局下被诺丁汉森林反击0:1抢先破门后破密防无力爆冷客胜，或者主队在主力回归下打出2:0以上比分击穿了体彩[-1]让平/让负防守区间。"

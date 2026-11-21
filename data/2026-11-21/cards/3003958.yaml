@@ -1,0 +1,134 @@
+worker_receipt: { state: "completed", matchId: "3003958", evo_task_id: "task_65ec9466c1174e1cba3139fa701960fe", ontology_version: "ontology_v9", db_path: "data/2026-11-21/3003958.db", db_sha256: "5e7f1dc64ab58bbc8aa24f8054da4f290723b305ee8497d2f37799403bfd4f9a" }
+announce:
+  comprehensive_assessment:
+    match_header: "周六013 | 3003958 | 托特纳姆热刺 vs 伊普斯维奇 | 开球 2026-11-21 23:00 | 分析 2026-11-21 21:00"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "[-1] 让平/让胜（主让一球中低水压赔；胜平负双选主胜+防平）", ou: "首选 大3.0球; 次选 正3球走水（3.0球低水0.80~0.88放开，防2-1/3-0/2-0）" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 64.64% / 平 20.10% / 负 15.25%（来源平博177最新OO-EPC）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指21/21全齐且核心4家(177/281/545/80)齐全；平博(177)最新1.53/4.72/6.11（OO-EPC 64.64%/20.10%/15.25%，返还率97.17%）"
+      - "亚盘呈现中盘假摔震仓与临盘收网：澳彩(1)从0.90降0.84、易胜博(12)从1.25高水1.09回落1.0@0.81、188Bet(42)从1.25@1.06回落1.0@0.79、平博(47)从1.25@1.09回落1.0@0.85(delta_w_late=+0.01近零回弹)"
+      - "大小球6/7主流3.0球大球从高水回压至0.80~0.88中低水(澳彩0.97->0.80、皇冠0.99->0.86、Bet365 1.05->0.85、平博1.05->0.87)，进攻空间保持开放"
+      - "主队伤停7人(M.特尔/萨维尼奥/穆德里克/奥多波特/阿达拉比奥约/西蒙斯/理查利森)，但亚盘临盘未因伤停弃守而是重回1.0中低水0.79~0.85设防，符合伤停不背锅律"
+      - "体彩(1129)最新1.29/4.80/6.40（比例隐含主胜88.3%按87.74%返还率体制；平博64.64%与商业均值65.8%接近），剪刀差属国内零售抽水防串关叠加商业共识共振"
+    doubts:
+      - "Query #1截至2026-11-21T21:00:29+08:00官方22人首发阵容尚未入库(0行)，临场首发强度待开球前1h验证"
+      - "亚盘在1.0与1.25之间存在跨盘分流(澳彩/皇冠/易胜博/188Bet/平博在1.0@0.79~0.85，而Bet365与马会停在1.25@1.05/0.97)，需警惕一球小胜走水(让平)而非必穿1.25"
+    contradictions:
+      - "【平博欧指微升 vs 亚盘1.0收网低水】：平博欧指主胜从t0 1.47微升至1.53(去水-1.76%)，而必发/皇冠/Bet365/澳彩/马会/威廉/立博7家主胜均下调；但平博亚盘仍锚定1.0@0.85低水且从1.25@1.09回归1.0中低水，属去泡沫均值回归(De-bubbling)而非高位满水派发"
+      - "【伤停7人利空 vs 大小球3.0低水设防】：主队边锋与中前场伤停较多，但大小球主流3.0球大球反而压至0.80~0.88低水，反映市场对热刺主场进攻输出仍有信心，但同时需防主队防线缺阿达拉比奥约导致丢球"
+    confidence: "中"
+    risks:
+      - "【防平与防赢1球输半】：主队7人伤停含左路与中卫轮换受损，若伊普斯维奇偷袭破门或热刺破密防效率受限，存在1:1冷平或2:1一球小胜(亚盘-1.0走水/体彩-1让平)风险"
+      - "【临盘突发反抽风险】：若距开球最后1h平博1.0贴水反抽>=0.98或欧指主胜突破1.60，则去泡沫转为真实弃守"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3003958", league: "英超", homeTeam: "托特纳姆热刺", awayTeam: "伊普斯维奇", kickoffTime: "2026-11-21 23:00", analysisTime: "2026-11-21 21:00" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "深盘(-1.0主让) ; full_refund", ou_tier: "开放大球(3.0)" }
+    market_vector:
+      ah_line_water: "t0 1.25@1.00/0.81(平博47)|1.0@0.90/0.94(澳彩1) -> t_ext 1.25@1.09/0.82(平博19:07)|1.25@1.09/0.84(易胜博17:27) -> t_latest 1.0@0.85/1.09(平博20:01)|1.0@0.81/1.08(皇冠)|1.0@0.84/1.00(澳彩)"
+      euro_1x2: "t0 1.47/4.52/6.01(平博)|1.62/4.00/5.00(威廉)|1.51/4.75/5.80(皇冠) -> t_ext 1.60/4.31/6.49极值(平博) -> t_latest 1.53/4.72/6.11(平博)|1.50/4.50/5.80(威廉)|1.50/4.75/6.00(皇冠)"
+      ou_line_water: "t0 3.0@0.93/0.87(平博)|3.0@0.97/0.83(澳彩) -> t_ext 3.0@1.05/0.85(平博02:48) -> t_latest 3.0@0.87/1.05(平博)|3.0@0.80/1.00(澳彩)|3.0@0.86/1.03(皇冠)"
+      tier_divergence: "尖锐(平博177 64.64%/20.10%/15.25%, 返还率97.17%) vs 商业(皇冠65.6%/Bet365 65.8%/威廉65.2%/立博65.3%) vs 交易所(必发65.4%) vs 体彩(1129 1.29/4.80/6.40, 返还率87.74%)"
+      tension_scalars: { delta_p_pin: "-1.76%", revert_ratio: "104% | delta_w_late: +0.01 | delta_over_late: +0.02", ah_euro_gap: "-0.03" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3 }
+    wiki_hits:
+      - page: "playbooks/head-fake.md#一"
+        status: "stable"
+        not_check: "通过；核查not条件1(未定格>=1.02满水且末段delta_w_late仅+0.01<=0.02，平博1.0贴水从早盘0.98与1.25@1.09回落定格0.85，易胜博1.09->0.81、188Bet 1.06->0.79均收至0.79~0.85低水)，条件2(英超五大联赛非低流动性杯赛)，条件3(7人早先已知伤停符合Spike噪音)"
+        trigger: "平博(47)与易胜博(12)/188Bet(42)于11-21 17:27~19:31短暂拉升至1.25@1.06~1.09高水极值后，19:40~20:44同步回压1.0@0.79~0.85低水封口"
+        effect: "确认中盘高水震仓后临盘回归-1.0低水设防，排除真实弃守解释，支持主胜首选并配让平防一球走水"
+      - page: "playbooks/tiered-defense-mismatch.md#二"
+        status: "stable"
+        not_check: "通过；核查not条件1(未在临盘退破1.0挂>=1.00高水，主流5/7家亚盘在1.0稳守0.79~0.85低水)，条件2(伤停7人<8人且非连跳深盘满水空心诱多，大小球3.0低水0.80~0.88支撑)"
+        trigger: "Query #1主队伤停7人(M.特尔/萨维尼奥/穆德里克/奥多波特/阿达拉比奥约/西蒙斯/理查利森)，但澳彩(1)/皇冠(3)/易胜博(12)/188Bet(42)/平博(47)将1.0上盘压至0.79~0.85低水，Bet365(8)/马会(48)守1.25"
+        effect: "确认公开伤停未破坏做市商净胜球设防，阻断单纯按伤停人数机械做空主队的散户偏误"
+      - page: "features/asian-handicap-euro-mapping.md#25"
+        status: "stable"
+        not_check: "通过；核查not与适用条件(未以副盘极值代主盘，使用Query #2平博177最新OO-EPC 64.64%对应1.0整球盘公允区间61%~66%直接核验)"
+        trigger: "平博177最新OO-EPC主胜64.64%(1.53)严格落入一球盘(-1.0)理论区间61%~66%，与主流亚盘1.0@0.79~0.85完全对齐"
+        effect: "把平博欧指t0 1.47->t_latest 1.53(-1.76%)界定为去泡沫均值回归(De-bubbling)而非出货弃守，保留主胜第一概率主权"
+    data_ref:
+      ontology_version: "ontology_v9"
+      evo_task_id: "task_65ec9466c1174e1cba3139fa701960fe"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-21/3003958.db"
+      db_sha256: "5e7f1dc64ab58bbc8aa24f8054da4f290723b305ee8497d2f37799403bfd4f9a"
+      odds_cutoff: "2026-11-21T21:00:29+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_3003958", count_event_id: "q1_3003958", result: "ok; truncated=false; 比赛信息1行+伤停7行+阵容0行" }
+        - { dimension: "欧指全周期(21家CID)", table: "欧指/欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003958", count_event_id: "q2_3003958", result: "ok; truncated=false; 21/21核心4家齐" }
+        - { dimension: "亚盘7家骨架与无锁回弹", table: "亚盘/亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003958", count_event_id: "q3_3003958", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "大小球7家骨架与无锁回弹", table: "大小球/大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003958", count_event_id: "q4_3003958", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "亚盘关键帧时序", table: "亚盘变盘", expected_rows: 45, observed_rows: 45, state: "present", event_id: "q5_3003958", count_event_id: "q5_3003958", result: "ok; truncated=false" }
+        - { dimension: "大小球关键帧时序", table: "大小球变盘", expected_rows: 31, observed_rows: 31, state: "present", event_id: "q6_3003958", count_event_id: "q6_3003958", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3003958+2026-11-21 21:00", odds_companies_time: "prematch cutoff 2026-11-21T21:00:29+08:00; snapshot 2026-11-21T20:59:23+08:00", injury_source: "sqlite 球队基本情况 7行主队伤停/0行阵容" }
+    decision:
+      context: { injury_verification: "主队伤停7人(11 M.特尔/17 萨维尼奥/27 穆德里克/28 奥多波特/4 阿达拉比奥约/7 西蒙斯/9 理查利森)，客队0条；官方22人首发阵容未发布(0行)", motivation: "英超第12轮主场强弱对阵，热刺主场需拿分压制升班马", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "托特纳姆热刺胜（首选主胜；次选防平）", margin: "主净胜1球或2球以上（-1让平为主防、让胜并重，亚盘-1.0@0.79~0.85）", total_goals: "大3.0球为主，防正3球走水（2:1/3:0为主，防1:1）" }
+      probabilities: { home: 0.6464, draw: 0.2010, away: 0.1525, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘一球(-1.0)全退本骨架；主盘1.0@0.79~0.85低水设防，欧亚折合64.64%(-1.0区间61%~66%)对实盘1.0吻合", evidence: "Query #3/#5: 澳彩1.0(0.90->0.84)、皇冠1.0(0.80->0.93->0.80->0.81)、易胜博0.75->1.25@1.09->1.0@0.81、188Bet 1.0->1.25@1.06->1.0@0.79、平博1.25@1.00->1.0@0.87->1.25@1.09->1.0@0.84->0.85；Bet365与马会停在1.25@1.05/0.97" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全齐；7/8核心非体彩下调主胜并抬平赔，平博177由1.47微升1.53(-1.76%)属去泡沫后依然稳守1.0区间，返还率由93.64%升至97.17%", evidence: "devig_oo_epc_batch: 平博66.40%->64.64%(平20.10%/负15.25%)；必发63.05%->65.43%；皇冠65.12%->65.60%；Bet365 61.88%->65.83%；澳彩66.31%->67.37%；马会67.88%->70.70%；威廉59.98%->65.17%；立博63.93%->65.25%；体彩1129 1.37/4.35/5.6->1.29/4.8/6.4" }
+      - { step: 3, name: "大小球", answer: "[W2] 开放3.0球低水释放主队攻击预期；6/7主流大球由初盘高水下压至0.80~0.88，delta_over_late为-0.17~+0.02近零回弹", evidence: "Query #4/#6: 澳彩3.0(0.97->0.80)、皇冠3.0(0.99->1.00->0.86)、Bet365 3.0(0.88->1.05->0.83->0.85)、易胜博2.75->3.0(1.02->0.87->0.88)、188Bet 3.0(0.83->1.01->0.82->0.83)、平博3.0(0.93->1.05->0.85->0.87)、马会3.5->3.25@0.98/0.73" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "英超强弱对话定位(热刺主场迎战升班马伊普斯维奇)，客观实力梯队匹配一球深盘，禁用表面连胜/排名做热手或小数定律演绎", evidence: "Query #1 比赛信息：英超 周六013 托特纳姆热刺 vs 伊普斯维奇，开球2026-11-21 23:00" }
+      - { step: 6, name: "伤停", answer: "[W4] 首发22人未发布[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主队伤停7人而亚盘仍锁1.0@0.79~0.85低水，标签【做市借伤恐吓阻上】", evidence: "Query #1 伤停7行全在主队(11 M.特尔/17 萨维尼奥/27 穆德里克/28 奥多波特/4 阿达拉比奥约/7 西蒙斯/9 理查利森)，客队0行；主流亚盘临盘将1.0贴水压低至0.79~0.85未弃守" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧亚大三盘总体一致：欧指64.64%对齐亚盘1.0@0.79~0.85(无>0.5档背离)；仅平博欧指(-1.76%)与商业7家(+0.48%~+5.19%)方向微差，引Hegarty-Whelan去泡沫与Constantinou双市场对齐解之", evidence: "平博177 1.53(64.64%)对应一球盘公允区间61%~66%且亚盘47稳守1.0@0.85，同时3.0球大球0.80~0.88支持进球产出；Bet365/马会1.25高水(1.05/0.97)提醒一球穿两球存分歧" }
+      - { step: 8, name: "变动", answer: "三市场在11-21 17:27~20:44形成明确临盘共振：欧指商业主胜由1.57~1.62压至1.48~1.50、亚盘由1.25@1.06~1.09高水回调1.0@0.79~0.85、大小球3.0由1.01~1.05压回0.80~0.88", evidence: "Query #2/#5/#6物理时间戳升序：17:27~19:31平博/易胜博/188Bet最后冲高1.25@1.06~1.09，19:40~20:44同步锁定1.0@0.79~0.85；体彩仅87.74%单边1.29不作独立加权" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：主胜(64.64%)获全市场21家共识与亚盘1.0低水0.79~0.85+大小球3.0低水强支撑，为绝对主权；平局(20.10%)因主队7伤停+Bet365/马会1.25高水阻力及4.50~4.75平赔离散，为防冷次选；客胜(15.25%)全盘5.75~6.11无低水或平博砸盘信号，筹码极弱排除出篮子", evidence: "前后台自洽：1x2首选胜、次选平(不同项)；让球-1锁定让平/让胜并防一球走水；平博64.64%主胜第一主权不可被体彩1.29剪刀差误杀" }
+      - { step: 10, name: "风险", answer: "六问逐答：1)看到欧指商业与尖锐同框于64.6%~65.8%一球区间，亚盘1.0低水0.79~0.85与大小球3.0低水共振；2)可能错在主队7人伤停致防线失球或破密防仅1:1平；3)客胜(15.25%且亚盘1.0下盘高挂1.08~1.13)最弱；4)矛盾在平博欧指1.47->1.53微抬与Bet365/马会1.25高水；5)数据FULL(21/21)齐全不停线，仅缺22人首发已标疑；6)>=15%压力测试：若主胜真实概率下修至49.6%，平局升至30%+，次选平局已覆盖2:2/1:1冷门，-1.0走水护垫保本", evidence: "见falsifiers F1/F2：赛前最后2h平博1.0水与1.53主胜阈值，以及22人首发缺阵验证" }
+    mechanism:
+      graph_genes: "[亚盘与大小球水位标尺, 假摔震仓做阻型, 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析, 1129中国体彩隔离规则] | 演绎链：21/21欧指去泡沫收敛(64.6%~65.8%) -> 亚盘1.25高水脉冲回归1.0@0.79~0.85低水 -> 大小球3.0@0.80~0.88开放进攻 -> 7人伤停阻热而不破1.0防线 -> 前台主胜+防平 / 后台让平+让胜"
+      contract_card:
+        selection_and_exclusion: "首选主胜(64.64%)、次选平(20.10%)；排除客胜(15.25%无任何尖锐压赔或亚盘下盘低水支持)；让球(-1)推让平/让胜并重，防范恰好赢1球(2:1/1:0)"
+        key_decision: "以平博177(64.64%)与主流5/7亚盘1.0@0.79~0.85低水封口定为主胜正路，次选锁平防主队伤停后防丢球打出1:1/2:2"
+        bookmaker_hypothesis: "假设散户受主队7人伤停消息影响对一球穿盘犹豫，做市商在中盘短暂拉升1.25@1.06~1.09诱阻后于临盘回压1.0@0.79~0.85低水控赔，保留主胜与一球走水核心落点"
+        competing_explanation: "竞争解释为热刺受7人伤停(尤其阿达拉比奥约与边路替补缺阵)实际进攻效率下降且Bet365/马会卡在1.25@1.05/0.97高水派发，伊普斯维奇靠反击逼平1:1；排除主因是平博/皇冠/澳彩/易胜博/188Bet并未退破1.0且反将1.0压至0.79~0.85超低水，同时大小球3.0大球压低至0.80~0.88否定纯闷平"
+        net_payout_logic: "若主队净胜2球以上(-1让胜)，1.0超低水0.79~0.85压低了亚盘单边赔付；若主队恰好赢1球(2:1/1:0)，亚盘-1.0全退本走水而体彩-1让胜全输、让平吸筹极薄实现最小赔付"
+        evo_block: "【无违背·全量通过】1129体彩87.74%已完全隔离出共识均值，仅作零售抽水雷达；20条block约束零失败"
+        derivation_chain: "Query#1(7伤停/0阵容)->Query#2(21/21齐,平博177 64.64%)->Query#3/#5(1.25@1.09回归1.0@0.79~0.85,delta_w_late=+0.01)->Query#4/#6(3.0@0.80~0.88)->devig_oo_epc_batch->Wiki(head-fake/tiered-defense-mismatch/asian-handicap-euro-mapping)->落槌胜/平(-1让平/让胜)"
+    falsifiers:
+      - { id: "F1", statement: "临盘最后2小时平博(47)亚盘1.0贴水反抽>=0.98或平博(177)欧指主胜突破1.60(去水胜率跌破61%下界)", metric: "平博47上盘水 / 平博177 OO-EPC主胜概率", trigger: "w_pin_1.0 >= 0.98 或 prob_home_pin < 0.61", deadline: "2026-11-21T22:55:00+08:00", source: "赛前临盘亚欧变盘流" }
+      - { id: "F2", statement: "赛前1小时官方22人首发确认主力防线与中轴再损核心且大小球主流盘从3.0退至2.5/2.75高水", metric: "首发名单与大小球主盘盘口", trigger: "22人首发核心缺阵扩大 且 OU主盘 <= 2.75", deadline: "2026-11-21T22:15:00+08:00", source: "赛前官方首发与大小球终盘" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为主队托特纳姆热刺在7人伤停（含中卫阿达拉比奥约与多名边锋轮换）影响下临盘防线被伊普斯维奇反击洞穿，或临盘阵容公布后平博与商业亚盘未守住一球盘，最终热刺未能在主场全取三分（打出1:1冷平或客胜爆冷）。"

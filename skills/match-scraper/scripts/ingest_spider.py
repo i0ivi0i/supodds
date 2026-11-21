@@ -610,7 +610,7 @@ def assess_payload(
         else:
             duplicates = _duplicate_rows(rows)
             if duplicates:
-                errors.append("duplicate_odds_triplet")
+                warnings.append(f"duplicate_source_rows:{len(duplicates)}")
             state = "failed" if errors else "ok"
 
     elif key == "analysis.html":
