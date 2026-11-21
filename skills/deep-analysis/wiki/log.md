@@ -1,5 +1,13 @@
 # OKF Log
 
+## 2026-11-22
+
+- **全库 Wiki 原典保真还原修复与 OKF v0.3 严格对齐（`docs/plans/2026-11-22-0024-wiki-provenance-and-okf-v03-repair-plan.md`）**：
+  - **基准**：对照桌面 19 份原件 PDF 及同目录 ODL v2.5.23 缓存（19/19 `manifest.sha256` 一致），彻底废弃失真的旧 `备份/*.calibrated.md`，对全库 36 张正文卡、4 份索引及 `skills/deep-analysis/SKILL.md:326` 完成分批核校；
+  - **清除编造与改数**：清除 Aiyer 虚构「透明骰子/扑克实验」、Wheatcroft 虚构表 4/5、Mandadapu 虚构 Bet365 对照表与 `152 列 / 58.65%`、Wilkens 虚构 `158 维` 表、Andrikogiannopoulou 夸大样本（`20,429 人/310 万笔` 还原为 `100 人/10,852 场/22,118 笔`）、Levitt 虚构毛利（还原为 NFL `5.0% -> 6.16%`）、Giacomini 表 I/II 窗口与结论错置，以及 Feng/Egidi/Macrì/Goto/Dimitriadis/Winkelmann/Kaunitz 等虚构对照或改数；
+  - **真伪引文与本地策略隔离**：全库 25 处 `*"..."*` 英文引文 100% 逐字命中原 PDF（其余改写句已取消引号转为忠实中文概括）；所有实战经验门槛与数值推演算例显式标明 `【本地策略】` 或 `【假设数值算例】`，不混充论文实证；
+  - **OKF v0.3 诚实信任链与验收**：全部修改卡均刷新 `generated.at` 并保留原 `verified` 历史时间戳（`scan.py` 如实呈现 `verified_before_change: true`、`unverified: 36`，不伪造人工或盲测背书）；`okf-generate/scripts/validate.py --strict` 实测 **41 files checked: 0 errors, 0 warnings**；内部链接与锚点断链 `0`，最大单卡 `39,394 B`；未运行比赛预测、未动 `.db`、未提交 Git，图谱待按 `post-review` 官方增量流程同步。
+
 ## 2026-11-19
 - **升级至 OKF 官方 v0.3 规范并通过 `--strict` 零警告验真**：
   - 根索引 `index.md` 升级为 `okf_version: "0.3"` 并补齐 §8.1 要求的 `title` 与一句话 `description`；

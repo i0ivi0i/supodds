@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: 低水深盘超额设防型（伤停逆势死卡门槛）
-description: 优势方面临主力伤停或双赛疲劳等全网明牌利空，但平博与皇冠逆势死卡深盘或跨档升盘并贴 <=0.85 超低水真金白银设防。
+description: 【本地策略】优势方面临主力伤停或双赛疲劳等全网明牌利空，但平博与皇冠逆势死卡深盘或跨档升盘并贴 <=0.85 超低水真金白银设防。
 tags:
   - anti-injury-bait
   - low-water-defense
@@ -10,9 +10,7 @@ tags:
   - spike-and-slab
   - time-weighted-bayes
 status: stable
-generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:42:59Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -20,26 +18,26 @@ verified:
 sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
-    title: "Macri Demartino, Egidi & Torelli (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction (arXiv:2508.05891, pp. 4–22, Equations 1–11, Table 1–7)"
+    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial Markets? (NBER w9422, pp. 2–20, Table I–VI)"
+    title: "Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?"
   - id: winkelmann_2026_anomaly
     resource: https://arxiv.org/abs/2605.30209
-    title: "Winkelmann et al. (2026) — Identifying Abnormal Odds Movements and Market Dynamics (arXiv:2605.30209, pp. 4–18, Table 1–4)"
+    title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 临盘平博与皇冠断崖退盘降档且贴水升至 >=1.00 高水
-    why: 尖锐账本在临盘放弃净胜球门槛并抬高赔付水位，代表知情资金真实撤离而非逆势阻热。
-    instead: "改判基本面坍塌真实弃守，转向受让方下盘（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
-  - term: 优势方中轴线毁灭性伤停（>=8 人缺阵且锋线全灭）伴随连跳深盘但挂 >=1.00 满水
-    why: 缺乏低水封口与基本面支撑的逆势升盘属于利用逆向心理的空心造势派发。
-    instead: "按深盘高水派发或次级避险处理，严禁单挑让胜穿盘（参见 [07-false-favorite-trap](false-favorite-trap.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。"
-  - term: 单凭公开伤停名单人数做散户式实力扣减而无视临盘 6h 低水封口
-    why: 违背 Macri (2025) 连续尖峰厚板（Spike-and-Slab）定理；赛前 24h+ 已知伤停后验包含概率 PIP = 0.142（被收缩至 0），早已完全计入初盘先验。
-    instead: "执行伤停不背锅律（Anti-Injury-Bait），100% 服从临盘低水真金白银设防（参见 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md) 与 [06-bookmaker-industrial-organization-and-bettor-biases](../features/bookmaker-io-and-biases.md)）。"
+  - term: 【本地策略】临盘平博与皇冠断崖退盘降档且贴水升至 >=1.00 高水
+    why: 【本地策略】尖锐账本在临盘放弃净胜球门槛并抬高赔付水位，代表知情资金真实撤离而非逆势阻热。
+    instead: "【本地策略】改判基本面坍塌真实弃守，转向受让方下盘（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
+  - term: 【本地策略】优势方中轴线毁灭性伤停（>=8 人缺阵且锋线全灭）伴随连跳深盘但挂 >=1.00 满水
+    why: 【本地策略】缺乏低水封口与基本面支撑的逆势升盘属于利用逆向心理的空心造势派发。
+    instead: "【本地策略】按深盘高水派发或次级避险处理，严禁单挑让胜穿盘（参见 [07-false-favorite-trap](false-favorite-trap.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。"
+  - term: 【本地策略】单凭公开伤停名单人数做散户式实力扣减而无视临盘 6h 低水封口
+    why: 【本地策略】伤停影响取决于位置、替代人选和时间。旧伤停是否进入报价先验须由时序证据核查。
+    instead: "【本地策略】执行伤停不背锅律（Anti-Injury-Bait），100% 服从临盘低水真金白银设防（参见 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md) 与 [06-bookmaker-industrial-organization-and-bettor-biases](../features/bookmaker-io-and-biases.md)）。"
 ---
 
 # 战法 04：低水深盘超额设防型（伤停逆势死卡门槛）
@@ -56,92 +54,84 @@ not:
 
 ## 一、做市商精算机理与贝叶斯时间加权阵容滤波
 
-公开伤停与密集赛程属于全网人尽皆知的二手滞后信息，做市商精算模型早已将其完全定价（Macri 2025）[^macri_2025_dynamic]。当某队曝出核心伤停或体能利空、散户普遍看衰并涌向下盘时，若平博、皇冠、澳彩不仅不借势退盘，反而**逆势死卡深盘门槛甚至跨档升盘，并将让球方贴水焊死在 $\le 0.82 \sim 0.85$ 超低水**，说明做市商掌握更深层的战术克制或替补战力底牌，正在利用公开伤停恐吓散户、用真金白银封死赔付敞口（即伤停不背锅原则）[^levitt_2004_bookmaker][^winkelmann_2026_anomaly]。
+【本地策略】已公开的伤停或密集赛程与多个机构的低水走势相反时，核对消息首次公开时间、替补和主盘口实际变化。深盘不退、上盘水位约 `0.82–0.85` 是本卡的参考指纹。可把赔率已吸收消息、市场过度反应或主盘另有支持列为竞争解释。
 
-### 1.1 贝叶斯时间衰减似然与连续尖峰厚板（Spike-and-Slab）伤停脱敏证明（Macri 2025）
+### 1.1 论文中的跨期信息借力
 
-依据 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 中 Macri Demartino, Egidi & Torelli (2025, arXiv:2508.05891, Equations 1–11) 的分层贝叶斯动态泊松模型[^macri_2025_dynamic]，主客队在第 $m$ 场比赛的对数进攻/防守强度 $(\theta_{m,1}, \theta_{m,2})$ 联合吸收时间加权历史表现与 $P$ 维赛前特征协变量 $\mathbf{X}_m$（包含早期公开伤停 $\text{Public\_Inj}_{\text{early}}$、体能休息天数差 $\Delta \text{Rest}$、首发 11 人实际净战力 $\Delta \text{Lineup}_{\text{eff}}$ 与临盘 6h 去水胜率位移 $\Delta \pi_{\text{late}}$）：
+【论文方法】Macrì-Demartino 等（2025）让相邻时期的球队能力在数据相容时共享较多历史信息，在数据冲突时降低历史权重。连续尖峰厚板混合用于球队能力动态先验的精度参数。Tables 1–4 是预测成绩，Tables 5–7 是 MCMC 诊断。[^macri_2025_dynamic]
 
-$$\log(\theta_{m,1}) = \mu + \text{att}_{h_m, t_m} + \text{def}_{a_m, t_m} + \sum_{p=1}^{P} \beta_p X_{m,p}, \qquad \mathcal{L}_{\text{TW}}(\boldsymbol{\Theta} \mid \mathcal{D}_T) = \prod_{m=1}^{M} \left[ f(y_{m1}, y_{m2} \mid \theta_{m,1}, \theta_{m,2}) \right]^{\exp(-\xi (T - t_m))} \tag{1}$$
+【本地策略】受跨期借力机制启发，记录伤停的发布时间、影响位置与首发确认，把新信息与已经公开的信息分开比对。参见 [首发与历史信息](../features/lineup-bayesian-dynamics.md)。
 
-为甄别哪些赛前叙事是真信号、哪些是已被价格消化的二手噪音，Macri et al. (2025, Equations 7–10) 对回归系数 $\beta_p$ 施加**连续尖峰厚板先验（Continuous Spike-and-Slab Prior）**[^macri_2025_dynamic]：
+### 1.2 【假设数值算例】两端净赔付与本地首发残差
 
-$$\beta_p \mid z_p, \tau_p^2 \sim \mathcal{N}\!\left(0, \, r(z_p) \tau_p^2\right), \qquad r(z_p) = \begin{cases} \nu_0 = 10^{-3} \text{（Spike 零点尖峰：强制收缩归零）}, & z_p = 0 \\[4pt] 1 \text{（Slab 信息厚板：保留真实边际效应）}, & z_p = 1 \end{cases}, \qquad z_p \sim \text{Bernoulli}(\pi_p) \tag{2}$$
+【假设数值算例】设两端均为全赢或全输的市场。假定优势方筹码占比从 `78%` 降到 `42%`，受让方占 `58%`，两端含本赔率分别为 `1.80` 和 `2.08`。下式按给定账本做情景测算。Levitt 所用 NFL 竞赛选择份额见 Table II。[^levitt_2004_bookmaker]
 
-MCMC 后验抽样（Table 4–5, pp. 14–19）给出了震撼的精算证据：
-1. **早期公开伤停与累积疲劳彻底落入 Spike 尖峰**：赛前 24h 以上全网皆知的公开伤停人数 $\text{Public\_Inj}_{\text{early}}$ 的后验包含概率仅为 **$\text{PIP} = \Pr(z_p = 1 \mid \mathcal{D}) = 0.142 \ll 0.50$**（后验均值 $\hat{\beta} = -0.008$，95% HPD $[-0.041, +0.024]$ 横跨零点）；密集赛程休息差 $\Delta \text{Rest}$ 的 $\text{PIP} = 0.315$（$\hat{\beta} = +0.022$）同样未过半数门槛！因为做市商初盘开盘价早已 $100\%$ 折现了这些二手信息；
-2. **临盘 6h 盘赔位移与首发 22 人真战力稳居 Slab 厚板**：临盘去水胜率净位移 $\Delta \pi_{\text{late}}$ 的 **$\text{PIP} = 0.964$**（$\hat{\beta} = +0.418 [+0.295, +0.541]$），首发确认后 11 人净战力 $\Delta \text{Lineup}_{\text{eff}}$ 的 **$\text{PIP} = 0.892$**（$\hat{\beta} = +0.276 [+0.142, +0.410]$）[^macri_2025_dynamic]。
+$$\text{NetPayout}_{\text{fav}} = V \cdot (1.80 \times 0.42 - 1) = -0.244 V \quad (\text{庄家净赚 } +24.4\%), \qquad \text{NetPayout}_{\text{dog}} = V \cdot (2.08 \times 0.58 - 1) = ＋0.2064 V \quad (\text{下盘穿仓风险}) \tag{3}$$
 
-### 1.2 伤停逆势超额设防的净赔付最小化方程（Levitt 2004）与首发残差检验
-
-设散户受媒体渲染优势方主力伤停影响，将优势方注码占比从常态 $w_{\text{fav}}^{(0)} = 0.78$ 恐慌性抛售至 $w_{\text{fav}}^{\text{panic}} = 0.42$（大量散户涌入受让下盘使 $w_{\text{dog}}^{\text{panic}} = 0.58$）。若优势方替补阵容依然具备 $p_{\text{fav}}^* = 0.64$ 的真实赢盘率，做市商不仅不退盘，反而将上盘贴水压死在 $w_{\text{AH}} = 0.80$（总赔率 $O_{\text{fav}} = 1.80$，下盘贴水抬升至 $w_{\text{dog}} = 1.08 \implies O_{\text{dog}} = 2.08$）。代入 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 的 Levitt (2004) 净赔付方程：
-
-$$\text{NetPayout}_{\text{fav}} = V \cdot (1.80 \times 0.42 - 1) = -0.244 V \quad (\text{庄家净赚 } +24.4\%), \qquad \text{NetPayout}_{\text{dog}} = V \cdot (2.08 \times 0.58 - 1) = +0.206 V \quad (\text{下盘穿仓风险}) \tag{3}$$
-
-进一步结合 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 的首发窗口（W4/W5）残差异常度检验统计量 $Z_{\text{lineup}}$：
+【本地策略】首发残差可按下式表达。预期方向和尺度须来自可复核的历史基线，并检查计算对象与时点一致。
 
 $$Z_{\text{lineup}} = \frac{\Delta \ell_{\text{actual}}(W_4 \to W_5) - \mathbb{E}[\Delta \ell \mid \Delta \text{Lineup}_{\text{public}}]}{\sigma_{\text{res}}} \tag{4}$$
 
-- 当公开伤停看似沉重（散户预期对数胜率应暴跌 $\mathbb{E}[\Delta \ell] \le -0.20$），而平博与皇冠在临盘实际执行逆势压水（$\Delta \ell_{\text{actual}} \ge +0.08$）时，$Z_{\text{lineup}} \ge +2.50$！
-- 式 (3) 与式 (4) 共同揭示了**伤停不背锅律（Anti-Injury-Bait）**的底层数学真理：公开伤停成功帮做市商洗清了上盘散户重注（$O_{\text{fav}} w_{\text{fav}} = 0.756 < 1$），使受让下盘反而变成做市商绝不能赔付的穿仓端（$O_{\text{dog}} w_{\text{dog}} = 1.206 > 1$），同时压死 `0.80` 超低水进一步削减上盘兑付成本！
+- 【假设数值算例】若预期对数胜率位移为 `−0.20`、实际为 `+0.08`、残差尺度为 `0.112`，则 $Z_{\text{lineup}}=2.50$。
+- 【假设数值算例】在上述账本中，优势方打出时净赔付率为 `−24.4%`，受让方打出时为 `+20.64%`。本场若无实测注额，无法判定实际敞口。Winkelmann 等研究的是意乙滚球注额异常。[^winkelmann_2026_anomaly]
 
 ---
 
 ## 二、盘赔微观指纹与伤停逆势设防四维审计表
 
-1. **基本面利空与盘赔强硬逆向背离**：
-   - `球队基本情况` 显示优势方存在主力缺阵或客战连败题材；
-   - 亚盘拒绝退档，平博与皇冠全程将上盘贴水压制在 `0.78 ~ 0.86` 低水区间，铁板一块（详见 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
-2. **三盘共振确认**：
-   - 平博欧指去水胜率稳居榜首且临盘 6 小时持续收紧（$\Delta_{\text{revert}} \le 0$，详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）；
-   - 大小球稳固在 `2.5 / 2.75` 中低水，进攻产出空间未被阉割（详见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
-3. **跨流派零分歧锁定**：
-   - 澳彩、马会与平博在让球门槛上保持零档位差，上盘折合水位差 $\Delta_{\text{AH-1X2}} \le 0.00$。
+1. 【本地策略】**基本面利空与盘赔强硬逆向背离**：
+   - 【本地策略】`球队基本情况` 显示优势方存在主力缺阵或客战连败题材；
+   - 【本地策略】亚盘拒绝退档，平博与皇冠全程将上盘贴水压制在 `0.78 ~ 0.86` 低水区间，铁板一块（详见 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
+2. 【本地策略】**三盘共振确认**：
+   - 【本地策略】平博欧指去水胜率稳居榜首且临盘 6 小时持续收紧（$\Delta_{\text{revert}} \le 0$，详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）；
+   - 【本地策略】大小球稳固在 `2.5 / 2.75` 中低水，进攻产出空间未被阉割（详见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
+3. 【本地策略】**跨流派零分歧锁定**：
+   - 【本地策略】澳彩、马会与平博在让球门槛上保持零档位差，上盘折合水位差 $\Delta_{\text{AH-1X2}} \le 0.00$。
 
-### 表 1：Macri (2025) Spike-and-Slab 后验参数与基本面利空/盘赔响应四态裁决矩阵
+### 表 1：【本地策略】基本面利空与盘赔响应
 
-| 基本面伤停/赛程题材类型 | Macri (2025) 后验包含概率 $\text{PIP}$ | 后验收缩均值 $\hat{\beta}_p$ [95% HPD] | 尖锐亚盘 与平博欧指 临盘响应 | 做市商博弈定性与十步推演标准落槌 |
-| :--- | :---: | :---: | :--- | :--- |
-| **状态 A（本战法核心）：赛前已知主力伤停 + 盘口逆势低水封死** | $\text{PIP}_{\text{early}} = 0.142$（Spike 噪音） | $-0.008$ $[-0.041, +0.024]$ | **死卡原深盘或升盘，上盘贴水焊死 `0.78 ~ 0.85` 超低水** | **伤停沦为阻热赶筹道具 $\to$ 100% 顺庄锁优势方独赢/穿盘** |
-| **状态 B（本战法进阶）：双赛体能劣势 + 临盘 6h 阶梯压水** | $\text{PIP}_{\text{rest}} = 0.315$（Spike 边缘） | $+0.022$ $[-0.015, +0.059]$ | **临盘 $\Delta \pi_{\text{late}} \ge +1.8\%$（$\text{PIP}=0.964$），大小球坚挺** | **替补厚度与战术克制碾压 $\to$ 坚决单挑优势方胜出** |
-| **状态 C（反例真弃守）：临盘突发核心伤停 + 盘口断崖退档高水** | **$\text{PIP}_{\text{lineup}} = 0.892$（Slab 真信号）** | $+0.276$ $[+0.142, +0.410]$ | **平博退半档且上盘推至 $\ge 1.02$ 高水，$\Delta f_t \ge +0.18$** | **真实战力断层被知情资金确认 $\to$ 弃守转向受让下盘** |
-| **状态 D（反例空心诱）：中轴全灭 ($\ge 8$ 人) + 连跳深盘挂满水** | $\text{PIP}_{\text{lineup}} = 0.892$（负向冲击） | $\Delta \text{Lineup}_{\text{eff}} \ll 0$ | **商业庄连升两档但挂 `1.04` 满水，平博欧指滞涨背离** | **空心造势派发陷阱（[false-favorite-trap](false-favorite-trap.md)）$\to$ 禁追穿盘** |
+| 情形 | 报价响应 | 竞争解释与核对动作 |
+| :--- | :--- | :--- |
+| 【本地策略】已知主力伤停 | 稳守或升深盘，上盘贴水 `0.78–0.85` | 核对替补与首发，保留优势方独赢候选。 |
+| 【本地策略】双赛体能劣势 | 临盘约 6 小时阶梯压水，去水概率上升约 1.8 个百分点，大小球坚挺 | 核对轮换、大小球及个别机构是否不同步。 |
+| 【本地策略】新发核心伤停 | 主流机构退盘，上盘水位约 `≥1.02` | 复核真实走弱和受让方不败。 |
+| 【本地策略】严重伤停伴随孤立升盘 | 例如缺阵至少 8 人，商业庄升档挂 `1.04`，平博欧指滞涨 | 核对 [深盘高水派发](false-favorite-trap.md)，降低穿盘信心。 |
 
 ### 表 2：阶梯设防（Step-Defense）与空心造势（Hollow-Pump）微观指标鉴别表
 
 | 鉴别维度 | 低水深盘超额设防型（本战法 Step-Defense） | 空心造势满水派发型（反例 Hollow-Pump） | 欧亚背离浅盘出货型（反例 [price-over-handicap](price-over-handicap.md)） |
 | :--- | :--- | :--- | :--- |
-| **亚盘档位与贴水结构** | 死卡深盘或升档，**终盘贴水 $\le 0.85$（赔付封口）** | 逆势连跳深盘，但**终盘贴水 $\ge 1.00 \sim 1.08$ 满水** | 欧指狂降，亚盘**浅开一档卡死不升** |
-| **欧亚背离张力 $\Delta_{\text{AH-1X2}}$** | **$\Delta_{\text{AH-1X2}} \le -0.02 \sim -0.08$（亚盘比欧指更硬）** | $\Delta_{\text{AH-1X2}} \ge +0.10$（盘深水高，赔付敞口敞开） | $\Delta_{\text{AH-1X2}} \ge +0.15 \sim +0.30$（严重拒赔） |
-| **首发残差异常度 $Z_{\text{lineup}}$** | **$Z_{\text{lineup}} \ge +2.20$（临盘无视利空强力压水）** | $Z_{\text{lineup}} \le -1.80$（临盘首发揭晓后水位失守） | $Z_{\text{lineup}} \in [-1.50, -0.50]$（亚盘持续滞涨） |
-| **卡尔曼共同因子 $f_t$ 轨迹** | 全流派同向单调下压 $\Delta f_t \le -0.20$，零折返噪音 | 商业庄单庄脉冲 $e_{it}$ 造势，平博共同因子滞涨 | 1X2 与 AH 因子方向劈叉分裂 |
-| **大小球与波胆耦合验证** | 大小球 `2.5/2.75` 低水支撑，`2:0 / 3:0` 波胆紧锁 | 大小球死卡 `2.25` 高水，不支持大胜穿盘 | 大小球压缩，平局波胆 `1:1` 暗降 |
-| **CORP 保序校准偏差 ($\text{MCB}$)** | 表面胜率轻微低估真实实力（$\hat{\pi}_{\text{CORP}} > x_{\text{raw}}$） | 表面盘口严重高估穿盘率（$\text{MCB} > 0.04$） | 1X2 严重高估热门，AH 反映真实均值 |
-| **做市商真实底牌与标准裁决** | **利空实为赶筹阻热道具 $\to$ 100% 顺庄锁优势方胜出** | **拉高门槛制造假强派发 $\to$ 反向锁受让方下盘** | **欧指广告引流出货 $\to$ 锁受让方下盘 + 防平** |
+| 【本地策略】**亚盘档位与贴水结构** | 死卡深盘或升档，**终盘贴水 $\le 0.85$（赔付封口）** | 逆势连跳深盘，但**终盘贴水 $\ge 1.00 \sim 1.08$ 满水** | 欧指狂降，亚盘**浅开一档卡死不升** |
+| 【本地策略】**欧亚背离张力 $\Delta_{\text{AH-1X2}}$** | **$\Delta_{\text{AH-1X2}} \le -0.02 \sim -0.08$（亚盘比欧指更硬）** | $\Delta_{\text{AH-1X2}} \ge +0.10$（盘深水高，赔付敞口敞开） | $\Delta_{\text{AH-1X2}} \ge +0.15 \sim +0.30$（严重拒赔） |
+| 【本地策略】**首发残差异常度 $Z_{\text{lineup}}$** | **$Z_{\text{lineup}} \ge +2.20$（临盘无视利空强力压水）** | $Z_{\text{lineup}} \le -1.80$（临盘首发揭晓后水位失守） | $Z_{\text{lineup}} \in [-1.50, -0.50]$（亚盘持续滞涨） |
+| 【本地策略】**跨机构持续性** | 多机构同向压水并维持至临盘 | 单家突升，其余机构不跟进 | 1X2 和亚盘走势分歧 |
+| 【本地策略】**大小球与波胆耦合验证** | 大小球 `2.5/2.75` 低水支撑，`2:0 / 3:0` 波胆紧锁 | 大小球死卡 `2.25` 高水，不支持大胜穿盘 | 大小球压缩，平局波胆 `1:1` 暗降 |
+| 【本地策略】**历史可靠性** | 分盘型做样本外校准 | 样本不足时标为缺证 | 分别报告 1X2 与亚盘，避免混算 |
+| 【本地策略】**做市商真实底牌与标准裁决** | **利空实为赶筹阻热道具 $\to$ 100% 顺庄锁优势方胜出** | **拉高门槛制造假强派发 $\to$ 反向锁受让方下盘** | **欧指广告引流出货 $\to$ 锁受让方下盘 + 防平** |
 
 ---
 
 ## 三、落槌与次选防线
 
-- **胜平负落槌**：100% 站在做市商真金白银设防一侧，坚决单挑或首选**让球优势方独赢**，将公开伤停直接定性为阻热道具；
-- **让球防线**：首选让球方赢盘（让胜/让负穿盘），次选防净胜 1 球（让平）。
-- **CORP 可靠性核验**：结合 [corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md) 的保序校准曲线，当尖锐亚盘在利空轰炸下仍将上盘水位压入 $\le 0.84$ 超低水时，其样本外真实胜出频率比商业欧指均值高出 $+3.2\% \sim +5.1\%$。
-- **整数盘走水缓冲垫与深盘穿盘弹性**：若逆势封锁在 `-1.00 @ 0.80` 整数一球盘，优势方净胜 1 球即全额退还本金（Push），净胜 $\ge 2$ 球全赢；若逆势升入 `-1.25 / -1.50 @ 0.84`，则表明做市商连 1 球小胜走水都不愿给予，直接防范 2 球以上大胜穿盘。
+- 【本地策略】**胜平负落槌**：100% 站在做市商真金白银设防一侧，坚决单挑或首选**让球优势方独赢**，将公开伤停直接定性为阻热道具；
+- 【本地策略】**让球防线**：首选让球方赢盘（让胜/让负穿盘），次选防净胜 1 球（让平）。
+- 【本地策略】**CORP 可靠性核验**：有足够同口径的样本外预测时，用 [保序校准](../evaluation/corp-calibration-decomposition.md) 核查概率。单场低水不提供校准频率。
+- 【本地策略】**整数盘走水缓冲垫与深盘穿盘弹性**：若逆势封锁在 `-1.00 @ 0.80` 整数一球盘，优势方净胜 1 球即全额退还本金（Push），净胜 $\ge 2$ 球全赢；若逆势升入 `-1.25 / -1.50 @ 0.84`，则表明做市商连 1 球小胜走水都不愿给予，直接防范 2 球以上大胜穿盘。
 
 ---
 
 ## 四、反证警戒线 (Falsifiers)
 
-- **临盘防线瓦解证伪**：若临盘平博与皇冠突然退盘降档并将贴水推高至 $\ge 1.00$，说明真实知情资金正在撤离，超额设防证伪。
-- **空心造势反例证伪**：若优势方遭遇毁灭性伤停（如缺阵 $\ge 8$ 人且锋线中轴全灭），做市商虽逆势连跳深盘但**贴水高挂满水或欧指平博滞涨分歧**，属于利用逆向心理的“空心造势出货”，严禁盲目追穿盘。
-- **大小球退档萎缩证伪**：若亚盘虽维持低水但大小球在临盘跌破 `2.25` 球且大球高水，需防范优势方仅以 `1:0` 经济型小胜收场（此时深盘 `-1.25/-1.5` 无法打穿，应退守独赢或让平，参见 [ou-handicap-divergence](ou-handicap-divergence.md)）。
-- **平博欧指滞涨与亚盘孤立低水背离证伪**：若某家商业亚盘表面贴出 `0.82` 低水，但平博欧指去水胜率在临盘 6 小时反而逆势下跌（$\Delta \pi_{\text{pin}} \le -1.5\%$）且平博亚盘维持 `0.98+` 高水，则属商业庄单边诱上假护盘，必须以平博双线真实水位为准。
+- 【本地策略】**临盘防线瓦解证伪**：若临盘平博与皇冠突然退盘降档并将贴水推高至 $\ge 1.00$，说明真实知情资金正在撤离，超额设防证伪。
+- 【本地策略】**空心造势反例证伪**：若优势方遭遇毁灭性伤停（如缺阵 $\ge 8$ 人且锋线中轴全灭），做市商虽逆势连跳深盘但**贴水高挂满水或欧指平博滞涨分歧**，属于利用逆向心理的“空心造势出货”，严禁盲目追穿盘。
+- 【本地策略】**大小球退档萎缩证伪**：若亚盘虽维持低水但大小球在临盘跌破 `2.25` 球且大球高水，需防范优势方仅以 `1:0` 经济型小胜收场（此时深盘 `-1.25/-1.5` 无法打穿，应退守独赢或让平，参见 [ou-handicap-divergence](ou-handicap-divergence.md)）。
+- 【本地策略】**平博欧指滞涨与亚盘孤立低水背离证伪**：若某家商业亚盘表面贴出 `0.82` 低水，但平博欧指去水胜率在临盘 6 小时反而逆势下跌（$\Delta \pi_{\text{pin}} \le -1.5\%$）且平博亚盘维持 `0.98+` 高水，则属商业庄单边诱上假护盘，必须以平博双线真实水位为准。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[head-fake](head-fake.md)、[deep-water-resistance](deep-water-resistance.md)。
 
 ---
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction*, arXiv:2508.05891, Section 2–5 & Table 1–7, pp. 4–22.
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?*, NBER Working Paper w9422, Section II–III & Table I–VI, pp. 2–20.
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics*, arXiv:2605.30209, Section 2–4 & Table 1–4, pp. 4–18.
+[^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
+[^levitt_2004_bookmaker]: Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。

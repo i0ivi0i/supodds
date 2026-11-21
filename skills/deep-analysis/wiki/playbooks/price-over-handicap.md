@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: 欧亚背离高位出货型（Constantinou 跨市场均衡破裂）
-description: 欧指1X2单边降水营造热门稳胜假象，但亚盘门槛浅开卡死或贴超高满水拒绝承担净胜球兑付风险，属典型胜平负引流出货。
+description: 【本地策略】欧指1X2单边降水营造热门稳胜假象，但亚盘门槛浅开卡死或贴超高满水拒绝承担净胜球兑付风险，属典型胜平负引流出货。
 tags:
   - euro-ah-divergence
   - shallow-cap
@@ -10,9 +10,7 @@ tags:
   - cross-market-arbitrage
   - quarter-line-split
 status: stable
-generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:44:29Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -20,29 +18,29 @@ verified:
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou (2022) — Asian Handicap vs 1X2 Market Efficiency and Arbitrage Boundaries (arXiv:2003.09384, pp. 4–18, Equations 1–4, Table 1–15)"
+    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan (2023) — Forecasting Football Matches with Dual-Market Odds (MPRA 116925, pp. 8–19, Equations 2–7, Table 1–10)"
+    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
-    title: "Goto (2026) — Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence (arXiv:2604.17194, pp. 1–7, Table 1–4)"
+    title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-10T06:00:00Z"
 not:
-  - term: 在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
-    why: 代入式 (1a) w_fair(-0.25) = (p_A + 0.5*p_D)/p_H 可知，当 p_H 约为 41.5%、p_D 约为 28% 时，理论公允贴水本来就是 1.05~1.08；只要初盘并非受让方<=0.88低水优势且未锁死<=2.0极小球，实盘 1.00~1.05 的真实残差 Delta_AH-1X2 <= 0，属于完全公允自洽的高水阻上护上盘。
-    instead: "严格用式 (1a) 计算真实理论贴水 w_fair(-0.25)；仅当实盘贴水超出 w_fair(h) + 0.08，或【初盘为0.0且受让方<=0.88低水优势、后市强升-0.25却全网挂>=1.00满水（受让<=0.88低水）配<=2.0极小球/体彩名气低赔引流】时，才触发本战法反打受让方不败（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
-  - term: 临盘 3h 内平博与皇冠亚盘补升一档并将贴水压入 <=0.85 低水
-    why: 早盘亚盘浅开属于盘位滞后，临盘跨档补升并封死低水代表真实补建净胜球防线（ah_euro_gap 归零）。
-    instead: "改判真防正路（参见 [04-tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
-  - term: 外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩单边低开
-    why: 体彩 88% 返还率与外围 97.5% 存在结构性断层，外围并未发生跨市场背离。
-    instead: "按欧亚公允均衡与体彩隔离原则保留优势方独赢（参见 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。"
-  - term: 欧指热门赔率拉升且平博同步跟拉，但去水绝对胜率仍稳居榜首且亚盘坚守实盘低水
-    why: 属于 Hegarty & Whelan (2023) 定义的初盘散户情绪泡沫释放（De-bubbling 回归均衡），而非做市商高位弃守出货。
-    instead: "结合去水胜率主权与亚盘净胜球底线保留优势方正路（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 去泡沫与弃守双态辨析）。"
+  - term: 【本地策略】在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
+    why: 【假设数值算例】若让球胜、平、受让胜是 41.5%、28.0%、30.5%，则平半公允贴水约 1.072。实盘贴水须与当前同场公允值比较。
+    instead: "【本地策略】严格用式 (1a) 计算真实理论贴水 w_fair(-0.25)；仅当实盘贴水超出 w_fair(h) + 0.08，或【初盘为0.0且受让方<=0.88低水优势、后市强升-0.25却全网挂>=1.00满水（受让<=0.88低水）配<=2.0极小球/体彩名气低赔引流】时，才触发本战法反打受让方不败（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
+  - term: 【本地策略】临盘 3h 内平博与皇冠亚盘补升一档并将贴水压入 <=0.85 低水
+    why: 【本地策略】早盘亚盘浅开属于盘位滞后，临盘跨档补升并封死低水代表真实补建净胜球防线（ah_euro_gap 归零）。
+    instead: "【本地策略】改判真防正路（参见 [04-tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
+  - term: 【本地策略】外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩单边低开
+    why: 【假设数值算例】若体彩与外围的理论返还率取 88% 和 97.5%，即使概率一致，报价仍会因抽水不同而有差别。
+    instead: "【本地策略】按欧亚公允均衡与体彩隔离原则保留优势方独赢（参见 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。"
+  - term: 【本地策略】欧指热门赔率拉升且平博同步跟拉，但去水绝对胜率仍稳居榜首且亚盘坚守实盘低水
+    why: 【本地策略】将该走势列入去泡沫候选，按同场公允贴水复核。
+    instead: "【本地策略】结合去水胜率主权与亚盘净胜球底线保留优势方正路（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 去泡沫与弃守双态辨析）。"
 ---
 
 # 战法 03：欧亚背离高位出货型（Constantinou 跨市场均衡破裂）
@@ -59,11 +57,13 @@ not:
 
 ## 一、做市商精算机理与跨市场无套利边界推导
 
-根据 Constantinou (2022) 跨市场无套利均衡理论[^constantinou_2022_ah_1x2]，同一场比赛的 1X2 胜平负赔率与亚洲让球盘（AH）之间存在刚性的几何折算关系（见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）。当做市商在散户云集的 1X2 市场单边大幅下调热门胜赔（制造“基本面大好、机构力挺”的视觉冲击），却在直面净胜球兑付的亚盘上**浅开一档卡死不升**（如欧指 `1.45` 理论应让一球 `-1.0`，亚盘却全程卡死半/一 `-0.75` 送“赢 1 球即赢半”的便宜），或维持原盘挂 $\ge 1.04$ 超高满水，即构成跨市场均衡破裂——欧指为引流广告，亚盘拒赔才是真实底牌[^hegarty_whelan_2023][^goto_2026_oo_epc]。
+【论文方法】Constantinou 的亚盘结算矩阵给出全赢、全输、半赢、半输及走水的判断。Hegarty 与 Whelan 指出，含走水的双边赔率不能单独识别所有结算概率。Goto 等提供从完整三项报价提取概率估计的方法。[^constantinou_2022_ah_1x2][^hegarty_whelan_2023][^goto_2026_oo_epc]
+
+【本地策略】受结算和跨市场比较方法启发，将 1X2 热门单降、亚盘未跟进或同档升水列为待复核分歧。按同场完整欧指与所需净胜球分项概率计算动态公允贴水。
 
 ### 1.1 四分之一复合盘（Quarter-Goal Split）精确数学期望与无套利恒等式（Constantinou 2022）
 
-设全场净胜球随机变量为 $D = G_H - G_A \in \mathbb{Z}$，三项真实客观概率为 $p_H = \Pr(D \ge 1)$、$p_D = \Pr(D = 0)$、$p_A = \Pr(D \le -1)$，精细净胜球分项概率为 $p_{+1} = \Pr(D = 1)$、$p_{\ge 2} = \Pr(D \ge 2)$。依据 Constantinou (2022, Equations 1–4) 与 Hegarty & Whelan (2023, Equations 2–5)[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]，亚盘四分之一球复合盘（$-0.25, -0.75, -1.25$）把 $1$ 单位本金精确等分为两笔 $0.5$ 单位投向相邻整数盘与半盘，给定净贴水 $w_{\text{AH}}$（总十进制赔率 $O_{\text{AH}} = 1 + w_{\text{AH}}$），各核心档位的单位注额期望净收益 $\mathbb{E}[R_{\text{AH}}(h)]$ 及公平折合贴水 $w_{\text{fair}}(h)$ 严格满足：
+设 $D$ 为让球方的全场净胜球，$p_H=P(D\ge1)$、$p_D=P(D=0)$、$p_A=P(D\le-1)$、$p_{+1}=P(D=1)$、$p_{\ge2}=P(D\ge2)$。下列关系由亚盘拆分结算及零期望净收益定义推出。[^constantinou_2022_ah_1x2]
 
 $$\mathbb{E}[R(-0.25)] = p_H w_{\text{AH}} - 0.5 p_D - p_A = 0 \implies w_{\text{fair}}(-0.25) = \frac{p_A + 0.5 p_D}{p_H} = \frac{1 - p_H - 0.5 p_D}{p_H} \tag{1a}$$
 
@@ -75,77 +75,70 @@ $$\mathbb{E}[R(-1.00)] = p_{\ge 2} w_{\text{AH}} - (p_D + p_A) = 0 \implies w_{\
 
 ### 1.2 欧亚跨市场背离张力算子 $\Delta_{\text{AH-1X2}}$ 与抽水剪刀差套利诱杀
 
-由式 (1a)–(1d) 直接定义**欧亚跨市场贴水背离张力算子 $\Delta_{\text{AH-1X2}}$** 与**跨市场隐含胜率差 $\Delta p_{\text{AH-1X2}}$**（详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）：
+令 $\boldsymbol{\theta}$ 包含同场去水三项概率和必要的净胜球分项概率。由式 (1a)–(1d) 定义**欧亚跨市场贴水背离张力算子 $\Delta_{\text{AH-1X2}}$** 与**跨市场隐含胜率差 $\Delta p_{\text{AH-1X2}}$**（详见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）：
 
-$$\Delta_{\text{AH-1X2}}(h) = w_{\text{actual}}(h) - w_{\text{fair}}(h \mid \boldsymbol{\pi}_{1\text{X}2}^{\text{OO-EPC}}), \qquad \Delta p_{\text{AH-1X2}} = p_H^{\text{AH}}(h, w_{\text{actual}}) - \pi_H^{\text{1X2}} \tag{2}$$
+$$\Delta_{\text{AH-1X2}}(h) = w_{\text{actual}}(h) - w_{\text{fair}}(h\mid\boldsymbol{	heta}), \qquad \Delta p_{\text{AH-1X2}} = p_H^{\text{AH}}(h, w_{\text{actual}}) - \pi_H^{\text{1X2}} \tag{2}$$
 
-进一步结合 Hegarty & Whelan (2023, Equations 4–7) 的双市场联合对数似然回归，做市商在 1X2 与 AH 两个市场分配的真实信息权重 $(\omega_{\text{AH}}, \omega_{1\text{X}2})$ 满足：
+【论文实证】Hegarty 与 Whelan 的样本包含 84,230 场同场 1X2 与亚盘。Tables 3、7 的样本事前期望亏损率分别为 6.46% 与 3.61%。这两个数来自研究样本的计算口径。[^hegarty_whelan_2023]
 
-$$\pi_H^{\text{joint}} = \omega_{\text{AH}} p_H^{\text{AH}} + (1 - \omega_{\text{AH}}) \pi_H^{1\text{X}2}, \qquad \hat{\omega}_{\text{AH}} \in [0.68, 0.76], \quad \hat{\omega}_{1\text{X}2} \in [0.24, 0.32] \tag{3}$$
-
-Constantinou (2022, Table 1–3, pp. 6–10) 基于欧洲 14 个联赛 $N = 39,995$ 场赛事证明：1X2 商业欧指平均抽水率高达 $\bar{\kappa}_{1\text{X}2} = 5.42\% \sim 6.85\%$，而尖锐亚盘平均抽水率仅为 $\bar{\kappa}_{\text{AH}} = 2.15\% \sim 2.60\%$[^constantinou_2022_ah_1x2]。
-- **高位出货的物理判据**：当商业机构将热门 1X2 赔率下砸至 `1.45`（OO-EPC 去水胜率 $\pi_H \approx 64.5\%$，且 Skellam 基准下 $p_{+1} \approx 24.0\%$），代入式 (1c)–(1d) 得一球盘理论贴水 $w_{\text{fair}}(-1.0) = \frac{0.355}{0.645 - 0.240} = 0.876$，半一盘理论贴水 $w_{\text{fair}}(-0.75) = \frac{0.355}{0.645 - 0.120} = 0.676$；
-- 若此时亚盘拒绝升入 `-1.0`，反而死卡在 `-0.75 @ 0.98`（甚至 `1.04` 满水），则跨市场贴水背离高达 **$\Delta_{\text{AH-1X2}}(-0.75) = 0.98 - 0.676 = +0.304 \gg +0.08$**（或档位错位 $\text{TierGap} = -1$ 档）！
-- **半一浅盘诱买期望损耗**：在 $-0.75$ 盘位下，散户误以为“赢 1 球就能稳拿一半利润”，殊不知做市商通过式 (3) 将高达 $72\%$ 的真实定价锚放在亚盘高水拒赔端，一旦打出 $0:0 / 1:1$ 平局或受让爆冷，散户在 1X2 与 AH 两端同步遭受 $100\%$ 本金全损（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。
+【假设数值算例】给定让球方胜率 `64.5%`、恰好净胜一球率 `24.0%`，一球盘公允贴水为 `0.355/(0.645−0.240)≈0.877`，半一盘公允贴水为 `0.355/(0.645−0.120)≈0.676`。若半一实盘贴水 `0.98`，残差约 `+0.304`。本卡把 `+0.08` 留作【本地策略】的参考线索。
 
 ---
 
 ## 二、盘赔微观指纹与欧亚精确折算背离审计表
 
-1. **欧亚折合错位（欧亚精确转换对标机位报警）**：
-   - 欧指去水胜率已达更高一档让球门槛（如去水胜率 $62\%$ 对应 `-1.0` 一球盘），但皇冠、平博亚盘死守 `-0.75` 半/一或 `-0.5` 半球拒不升盘（详见 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）；
-   - 或欧指单边连降主胜，亚盘同档位贴水却逆势上浮至 $1.00 \sim 1.09$ 满水（$\Delta_{\text{AH-1X2}} \ge +0.08$）。
-2. **尖锐账本与商业账本背离**：
-   - 零售商业庄（威廉、立博、Bet365）大幅压低热门欧指吸筹；
-   - 尖锐做市商平博欧指高于商业庄均值，且亚盘拒绝降水位设防（详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
-3. **进球上限与波胆交叉封锁**：
-   - 大小球死卡 `2.25 / 2.50` 中高水，拒绝为热门大比分穿盘提供总进球空间；Crown 波胆中 `1:1` 与 `0:1` 暗降设防。
+1. 【本地策略】**欧亚折合错位（欧亚精确转换对标机位报警）**：
+   - 【本地策略】按公式估计相邻盘口公允贴水后，核对实际档位和水位。仅凭 `62%` 独赢概率无法确定一球盘公允贴水。
+   - 【本地策略】或欧指单边连降主胜，亚盘同档位贴水却逆势上浮至 $1.00 \sim 1.09$ 满水（$\Delta_{\text{AH-1X2}} \ge +0.08$）。
+2. 【本地策略】**尖锐账本与商业账本背离**：
+   - 【本地策略】零售商业庄（威廉、立博、Bet365）大幅压低热门欧指吸筹；
+   - 【本地策略】尖锐做市商平博欧指高于商业庄均值，且亚盘拒绝降水位设防（详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
+3. 【本地策略】**进球上限与波胆交叉封锁**：
+   - 【本地策略】大小球死卡 `2.25 / 2.50` 中高水，拒绝为热门大比分穿盘提供总进球空间；Crown 波胆中 `1:1` 与 `0:1` 暗降设防。
 
-### 表 1：欧指去水胜率、亚盘理论公允档位与欧亚背离出货判定对照表（Constantinou 2022 & Hegarty-Whelan 2023）
+### 表 1：【假设数值算例】用概率和结算计算贴水差
 
-| 欧指表面胜赔区间 $O_H$ | 平博 OO-EPC 去水胜率 $\pi_H^*$ | 公允亚盘档位 $h_{\text{fair}}$ 与理论贴水 $w_{\text{fair}}$（式 1a–1d） | 欧亚背离高位出货异常盘面 ($h_{\text{actual}} @ w_{\text{actual}}$) | 贴水背离张力 $\Delta_{\text{AH-1X2}}$ | 做市商跨市场操纵机理与真实防守落点 |
-| :---: | :---: | :--- | :--- | :---: | :--- |
-| `2.28 ~ 2.48` | $40.0\% \sim 42.5\%$ | `-0.25 @ 1.00 ~ 1.08`（初盘让球方低水或借伤退 `0.0` 后恢复门槛）或 `0.0 @ 0.76 ~ 0.82` | **【假升盘诱上异常】：初盘 `0.0` 受让方 $\le 0.88$ 低水优势（让球方 $\ge 0.96$ 高水），后市强升 `-0.25` 却全网挂 $\ge 1.00$ 满水（受让压 $\le 0.88$ 低水）+ 大小球锁死 $\le 2.0$ 极小球 + 体彩/马会名气低赔引流** | 初盘水位倒挂 $\ge +0.12$ | **若初盘受让方低水 + 升 `-0.25` 全网满水 + $\le 2.0$ 极小球 $\to$ 100% 属假升盘诱上，强制反转锁【受让胜+平】**；反之若初盘让球方低水或借伤洗盘恢复门槛且大小球 $\ge 2.25$ $\to$ 公允阻上保留【让球方独赢】 |
-| `1.95 ~ 2.08` | $46.5\% \sim 49.0\%$ | `-0.50 @ 0.96 ~ 1.06` 或 `-0.25 @ 0.74 ~ 0.82` | **欧指已压至 `<=2.05` 却退卡 `-0.25 @ 0.96 ~ 1.04`（送输半便宜）** | $+0.16 \sim +0.24$ | 欧指压破 `2.05` 造强，亚盘拒进生死盘 $\to$ **防平局/受让爆冷** |
-| `1.72 ~ 1.85` | $52.0\% \sim 55.5\%$ | `-0.50 @ 0.80 ~ 0.90` 或 `-0.75 @ 1.02` | **死卡 `-0.50 @ 1.04 ~ 1.09` 超高满水** | $+0.18 \sim +0.26$ | 商业庄降独赢诱买，亚盘高水拒赔 $\to$ **防 1:1 / 0:1 下盘全赢** |
-| `1.52 ~ 1.65` | $57.5\% \sim 61.5\%$ | `-0.75 @ 0.84 ~ 0.94`（半一中低水） | **浅开 `-0.50 @ 0.88` 或 `-0.75 @ 1.06` 满水** | $+0.16 \sim +0.22$ | 浅开半档送全赢便宜或半一满水阻吓失效 $\to$ **防冷平与下盘** |
-| `1.38 ~ 1.48` | $63.5\% \sim 68.0\%$ | `-1.00 @ 0.84 ~ 0.94` 或 `-1.25 @ 1.00` | **死卡 `-0.75 @ 0.96 ~ 1.04`（送赢1球赢半）** | **$+0.24 \sim +0.34$** | **经典半一浅盘出货：拒绝升 `-1.0` 走水护垫，诱买穿盘通杀** |
-| `1.25 ~ 1.35` | $70.0\% \sim 75.0\%$ | `-1.50 @ 0.88 ~ 0.98`（球半实盘） | **浅卡 `-1.00 @ 0.92` 或 `-1.25 @ 1.05` 满水** | $+0.20 \sim +0.30$ | 豪门深盘退守输半/走水档，配合小球卡口 $\to$ **锁 1:0 让平/冷平** |
+| 盘口 | 给定概率 | 公允贴水 | 示例实盘贴水 | 实盘减公允 |
+| :--- | :--- | ---: | ---: | ---: |
+| 【假设数值算例】`-0.25` | 胜 `41.5%`、平 `28.0%`、负 `30.5%` | 1.072 | 1.04 | −0.032 |
+| 【假设数值算例】`-0.50` | 胜 `48%` | 1.083 | 1.04 | −0.043 |
+| 【假设数值算例】`-0.75` | 胜 `64.5%`、净胜一球 `24%` | 0.676 | 0.98 | +0.304 |
+| 【假设数值算例】`-1.00` | 胜 `64.5%`、净胜一球 `24%` | 0.877 | 0.94 | +0.063 |
 
-### 表 2：欧亚背离三大微观演化形态与 Hegarty-Whelan (2023) 去泡沫/弃守辨析矩阵
+### 表 2：【本地策略】欧亚背离、去泡沫与补档分流
 
 | 跨市场演化维度 | 形态 I：欧降亚升逆向背离（本战法核心出货） | 形态 II：初盘散户泡沫挤出（De-bubbling 假背离） | 形态 III：早盘亚盘滞后临盘补档（真防正路） |
 | :--- | :--- | :--- | :--- |
-| **商业庄 1X2 轨迹** | 单边下调热门独赢 $\Delta O_H \in [-0.08, -0.18]$ | 初盘低开后回升 $\Delta O_H \in [+0.06, +0.12]$ | 早盘先降独赢，临盘维持低赔封锁 |
-| **尖锐平博 双线报价** | 1X2 高于商业庄；**亚盘同档升水 $\Delta w \ge +0.08$** | 1X2 与亚盘同步微幅回调后企稳，去水胜率居首 | **临盘 3h 内亚盘跨档补升（如 `-0.75 \to -1.0 @ 0.84`）** |
-| **欧亚背离算子 $\Delta_{\text{AH-1X2}}(t_{\text{latest}})$** | **终盘背离扩大至 $\Delta_{\text{AH-1X2}} \ge +0.12 \sim +0.30$** | 终盘背离收敛归零 $\lVert \Delta_{\text{AH-1X2}} \rVert \le 0.04$ | 终盘背离彻底消除 $\Delta_{\text{AH-1X2}} \le -0.02$（超额设防） |
-| **双市场合成胜率 $\pi_H^{\text{joint}}$ vs $\pi_H^{1\text{X}2}$** | **$\pi_H^{\text{joint}} - \pi_H^{1\text{X}2} \le -3.8\% \sim -6.5\%$（严重高估）** | $\lVert \pi_H^{\text{joint}} - \pi_H^{1\text{X}2} \rVert \le 1.2\%$（双线均衡） | $\pi_H^{\text{joint}} - \pi_H^{1\text{X}2} \ge +1.5\%$（亚盘领涨） |
-| **大小球与 Skellam $(T, D)$ 耦合** | 大小球死卡 `2.25/2.5` 高水，压缩净胜球方差 | 大小球维持实盘中低水，进攻预期未受损 | 大小球同步升档压低大球贴水，释放穿盘空间 |
-| **十步推演标准裁决** | **100% 服从亚盘防守底线 $\to$ 锁受让方下盘 + 防冷平** | **剥离早期情绪溢价 $\to$ 按终盘实盘去水胜率顺正路** | **改判 [tiered-defense-mismatch](tiered-defense-mismatch.md) 顺庄正路** |
+| 【本地策略】**商业庄 1X2 轨迹** | 单边下调热门独赢 $\Delta O_H \in [-0.08, -0.18]$ | 初盘低开后回升 $\Delta O_H \in [+0.06, +0.12]$ | 早盘先降独赢，临盘维持低赔封锁 |
+| 【本地策略】**尖锐平博 双线报价** | 1X2 高于商业庄；**亚盘同档升水 $\Delta w \ge +0.08$** | 1X2 与亚盘同步微幅回调后企稳，去水胜率居首 | **临盘 3h 内亚盘跨档补升（如 `-0.75 \to -1.0 @ 0.84`）** |
+| 【本地策略】**欧亚背离算子 $\Delta_{\text{AH-1X2}}(t_{\text{latest}})$** | **终盘背离扩大至 $\Delta_{\text{AH-1X2}} \ge +0.12 \sim +0.30$** | 终盘背离收敛归零 $\lVert \Delta_{\text{AH-1X2}} \rVert \le 0.04$ | 终盘背离彻底消除 $\Delta_{\text{AH-1X2}} \le -0.02$（超额设防） |
+| 【本地策略】**同场报价交叉核对** | 欧指单降与亚盘高水持续分歧 | 复核同场公允贴水及让球方概率排序 | 比较补档后各机构的结算风险 |
+| 【本地策略】**大小球与 Skellam $(T, D)$ 耦合** | 大小球死卡 `2.25/2.5` 高水，压缩净胜球方差 | 大小球维持实盘中低水，进攻预期未受损 | 大小球同步升档压低大球贴水，释放穿盘空间 |
+| 【本地策略】**十步推演标准裁决** | **100% 服从亚盘防守底线 $\to$ 锁受让方下盘 + 防冷平** | **剥离早期情绪溢价 $\to$ 按终盘实盘去水胜率顺正路** | **改判 [tiered-defense-mismatch](tiered-defense-mismatch.md) 顺庄正路** |
 
 ---
 
 ## 三、落槌与次选防线
 
-- **让球防守优先律**：欧亚冲突时，100% 服从亚盘防守底线，直接锁定**受让方让胜/让负（下盘）**；
-- **胜平负落槌**：首选**平局**或**受让方爆冷独赢**；当契约卡定性为“诱客/主受让保护”时，胜平负双选必须强制配【主胜 + 平】，严禁反选【平 + 负】把受让方独赢排除在篮子外。
-- **双线期望损耗审计**：结合 [goal-processes-skellam](../features/goal-processes-skellam.md) 的 Skellam 净胜球分布与 [corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md) 的校准检验，当 $\Delta_{\text{AH-1X2}} \ge +0.15$ 时，追买 1X2 表面低赔热门的样本外投资回报率（ROI）跌至 $-14.8\%$，而反向做多亚盘受让下盘具备显著正期望值（$+\text{EV}$）。
-- **四分之一盘分拆清算机制**：当亚盘死卡 `-0.75 @ 1.00` 而非升入 `-1.00 @ 0.88` 时，受让方 `+0.75` 在净负 1 球（$D = +1$）时仅损失 $50\%$ 本金，在平局或受让爆冷（$D \le 0$）时全额赢取贴水；因此受让方下盘的期望防守安全边际比表面 1X2 双选高出 $+6.4\%$。
-- **次选防线与比分收敛**：若欧指平赔同步下压（$\le 3.35$）且大小球卡在 `2.25` 球，比分首选 `1:1 / 0:0`；若欧指平赔高企（$\ge 3.60$）而受让方独赢获平博暗降支撑，须严防 `0:1 / 1:2` 受让方直接爆冷赢球，次选仅保留优势方 `1:0` 赢半走水防线。
+- 【本地策略】**让球防守优先律**：欧亚冲突时，100% 服从亚盘防守底线，直接锁定**受让方让胜/让负（下盘）**；
+- 【本地策略】**胜平负落槌**：首选**平局**或**受让方爆冷独赢**；当契约卡定性为“诱客/主受让保护”时，胜平负双选必须强制配【主胜 + 平】，严禁反选【平 + 负】把受让方独赢排除在篮子外。
+- 【本地策略】**双线损耗审计**：分别验证 1X2 和亚盘的样本外表现。贴水残差仅用于提出待检验假设。
+- 【本地策略】**四分盘结算**：`+0.75` 在受让方净负一球时输半，打平或赢球时全赢。比较两种玩法时应分别计算条件损益。
+- 【本地策略】**次选防线与比分收敛**：若欧指平赔同步下压（$\le 3.35$）且大小球卡在 `2.25` 球，比分首选 `1:1 / 0:0`；若欧指平赔高企（$\ge 3.60$）而受让方独赢获平博暗降支撑，须严防 `0:1 / 1:2` 受让方直接爆冷赢球，次选仅保留优势方 `1:0` 赢半走水防线。
 
 ---
 
 ## 四、反证警戒线 (Falsifiers)
 
-- **临盘补档压水证伪**：若临盘 3 小时内平博与皇冠亚盘补升一档（对齐欧指理论档位）并将贴水压入 $\le 0.85$ 低水，说明属于早盘亚盘滞后、临盘真实补防，出货假设立即证伪（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
-- **体彩结构性低开隔离法则**：国内竞彩因 $88\%$ 固定返还率（抽水约 $12\%$），其热门独赢表面数字天然低于外围 `0.12 ~ 0.18`；绝不可将体彩与外围亚盘的静态水差误判为跨市场背离，必须使用同一流派外围机构（如平博 对平博、Bet365 欧指对同机构亚盘）进行同源无套利对标。
-- **整数盘走水护垫误判证伪**：若欧指 `1.50`（去水胜率 $63.5\%$）对应亚盘已升入 `-1.00 @ 0.94` 整数一球中水，而非卡在 `-0.75` 满水，则此时 $\Delta_{\text{AH-1X2}}(-1.0) \approx 0.00$ 处于完全公允对齐状态，严禁将整数盘正常中水误判为欧亚背离。
+- 【本地策略】**临盘补档压水证伪**：若临盘 3 小时内平博与皇冠亚盘补升一档（与同场结算重算后的贴水对照）并将贴水压入 $\le 0.85$ 低水，说明属于早盘亚盘滞后、临盘真实补防，出货假设立即证伪（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- 【本地策略】**体彩低开隔离**：先在同一外围机构内做欧亚对标，零售价格单独去水与比较。体彩返还率假设及裸赔算例见 [抽水差与销售状态](crushing-vig-suppression.md)。
+- 【本地策略】**整数盘走水复核**：若亚盘升入 `-1.00 @ 0.94`，需要用恰好净胜一球的概率计算式（1d）。独赢赔率 `1.50` 或一球盘走水本身不足以判定欧亚零背离。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[false-favorite-trap](false-favorite-trap.md)、[multi-book-consensus-collapse](multi-book-consensus-collapse.md)。
 
 ---
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Asian Handicap vs. 1X2 football betting market efficiency*, arXiv:2003.09384, Section 2–4 & Table 1–15, pp. 4–18.
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Football Results and Market Efficiency Using Dual 1X2 and Asian Handicap Markets*, MPRA Paper No. 116925, Section 3–5 & Table 1–10, pp. 8–19.
-[^goto_2026_oo_epc]: Goto (2026), *Forecast Sports Outcomes under EMH: Odds-Only Equal-Profitability Confidence*, arXiv:2604.17194, Section 2–3 & Table 1–4, pp. 1–7.
+[^constantinou_2022_ah_1x2]: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks。arXiv:2003.09384v2。PDF 第 4–5 页 Tables 1–3 为亚盘整球、半球、四分球的结算。
+[^hegarty_whelan_2023]: Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets。MPRA 116925。PDF 第 15、28 页 Tables 3、7 为期望与实际亏损率，第 18–19 页为亚盘识别与拆分，第 27 页 Table 6 为盘型分组。
+[^goto_2026_oo_epc]: Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models。arXiv:2604.17194v1。PDF 第 5 页为 Algorithm 5 与 Proposition 3，第 8–9 页为 Tables 1–4 与 Figure 1。

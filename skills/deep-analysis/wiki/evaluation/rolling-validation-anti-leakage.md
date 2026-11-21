@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: 预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证
-description: Hewamalage, Ackermann & Bergmeir (2023) 数据泄漏分类学（前视偏差、全局缩放泄漏、事后挑样本 Cherry-Picking）、点/概率评估误差矩阵（Equations 1–14, Tables 1–9）与 Friedman-Nemenyi 多模型秩检验，以及 Wilkens (2026) 德甲 10 赛季滚动样本外验证（Equations 1–8, Tables 1–5）、统计精度与经济 ROI 解耦悖论及待验证假说生命周期治理。
+description: 结合 Hewamalage 等（2023）的时间序列评估指南和 Wilkens（2026）的德甲 11 赛季研究，说明防泄漏的滚动验证、概率评分与经济回测，并标记候选假设的本地治理口径。
 tags:
   - forecast-evaluation-pitfalls
   - data-leakage-prevention
@@ -10,33 +10,26 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:14:06Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: hewamalage_2023_pitfalls
-    resource: https://arxiv.org/abs/2203.10716
-    title: "Hewamalage, Ackermann & Bergmeir (2023) — Forecast Evaluation for Data Scientists:\
-  \ Common Pitfalls and Best Practices (Data Mining and Knowledge Discovery 37, pp.\
-  \ 788–832 / arXiv:2203.10716, pp. 1–47, Equations 1–14, Tables 1–9, Figures 1–8)"
+    resource: https://doi.org/10.1007/s10618-022-00894-5
+    title: "Hewamalage, Ackermann & Bergmeir (2023) — Forecast evaluation for data scientists: common pitfalls and best practices (Data Mining and Knowledge Discovery 37, pp. 788–832, PDF pp. 1–45)"
     x-authors: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
     year: 2023
     usage_count: 268
   - id: wilkens_2026_rolling
     resource: https://doi.org/10.1177/22150218261416681
-    title: "Wilkens (2026) — Football Match Prediction in the German Bundesliga: Probabilistic\
-  \ Forecasting and Rolling Validation (Journal of Sports Analytics, doi:10.1177/22150218261416681,\
-  \ pp. 1–24, Equations 1–8, Tables 1–5)"
+    title: "Wilkens (2026) — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga (Journal of Sports Analytics, PDF pp. 1–18)"
     x-authors: "Sascha Wilkens"
     year: 2026
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2019-0089
-    title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
-  \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2019-0089, pp. 1–16)"
+    resource: https://arxiv.org/abs/1908.08980v1
+    title: "Wheatcroft (2019) — Evaluating probabilistic forecasts of football matches: The case against the Ranked Probability Score (arXiv:1908.08980v1, PDF pp. 1–29)"
     x-authors: "Edward Wheatcroft"
     year: 2019
 usage_window:
@@ -44,15 +37,15 @@ usage_window:
   to: "2026-11-08T00:00:00Z"
 not:
   - term: 对时间序列盘赔数据使用随机 k 折交叉验证（Random k-Fold CV）或混入未来场次计算均值/分位数（Look-Ahead & Global Scaling Leakage）
-    why: 足球赛程与庄家操盘具有强烈的时间非平稳性与跨场次截面相关性；随机打乱时间戳或用包含测试期的数据做归一化/阈值标定会引发严重的前视数据泄漏（Hewamalage et al. 2023, Section 2）。
-    instead: "严格执行时间顺序滚动起点验证（Chronological Rolling-Origin Evaluation），待验证假设只准用假设提出之后开球的全新样本外比赛检验（参见\
+    why: 全序列预处理或引入预测时点未可得的数据，会把测试期信息带入模型。见 Hewamalage 等（2023，PDF pp. 17–19，§3.5）。
+    instead: "【本地策略】严格执行时间顺序滚动起点验证（Chronological Rolling-Origin Evaluation），待验证假设只准用假设提出之后开球的全新样本外比赛检验（参见\
   \ [05-forecast-evaluation-and-bias-audit](scoring-and-bias-firewall.md)）。"
   - term: 迷信高维复杂黑箱特征工程或因单场冷门叠加碎片化死尺子补丁（Over-Parameterization）
-    why: Wilkens (2026) 在德甲 10 赛季 158 维特征实证中证明，高维复杂黑箱模型在样本外滚动验证中遭遇灾难性过拟合退化，被低维简约的赔率锚定模型（Ordered Probit / Multinomial Logit）与庄家去水概率全面击败。
-    instead: "坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
+    why: Wilkens（2026，PDF pp. 5–8）采用近期 xG、Skellam 与保序校准，并以市场赔率作对照。新增特征需用独立样本检验其增益。
+    instead: "【本地策略】坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
   - term: 把统计准确率（Accuracy）微弱领先直接等同于博彩正期望收益（ROI > 0）
-    why: Wilkens (2026, Tables 3–5) 揭示了“统计精度与经济利润解耦悖论”：在庄家 2.5%–5.0% 抽水壁垒下，单纯追求最高命中率（全押低赔大热）会导致负 ROI 亏损，而尾部校准失真则会让凯利账户爆仓。
-    instead: "戦法转正必须同时通过统计校准门禁（IGN / Brier 改善 + CORP MCB 达标，参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)）与样本外触发局\
+    why: Wilkens（2026，PDF pp. 10、12、15，表 2–5）分别报告概率评分和经济回测。赔率和执行方式会改变模拟回报。
+    instead: "【本地策略】战法转正必须同时通过统计校准门禁（IGN / Brier 改善 + CORP MCB 达标，参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)）与样本外触发局\
   \ >= 70%（5 场中 >= 4 场）硬门槛。"
 ---
 
@@ -61,125 +54,71 @@ not:
 
 ---
 
-> **领域说明与本地策略分离**：下文有限样本数字保留为既有项目验证口径的解释与算例，不是 OKF、CPA 或 e-进程论文规定的统一门槛；实际状态转移、复核与记录由维护工位负责。知识卡不触发自动晋升、续期或删除。
-
-> **领域与验证背景（本地策略示例）**：本概念卡是全系统**赛后复盘 简约性审计背景（奥卡姆剃刀防过拟合）与样本外验证背景（防前视数据泄漏、防事后挑样本 Cherry-Picking、同类偏差 $\ge 3$ 次复现立项、5 场样本外滚动验证 $\ge 70\%$ 毕业转正、21 天 `stale_after` 日落淘汰）**的唯一权威学术宿主，100% 完整内化 **Hewamalage, Ackermann & Bergmeir (2023, *Data Mining and Knowledge Discovery* 37, pp. 788–832)** 与 **Wilkens (2026, *Journal of Sports Analytics*, `doi:10.1177/22150218261416681`, pp. 1–24)** 的全部数学公式、误差分类矩阵与德甲多赛季滚动验证实证表。
+本卡用于设计按时间推进的验证，区分概率评分、经济回测与候选假设治理。候选假设的样本、支持率和观察期限是【本地策略】，由维护工位负责复核与记录。
 
 ## 一、核心理念与做市商精算机理
 
-### 1.1 为什么数据科学家的预测模型一上实盘就崩盘？——三大数据泄漏与评估陷阱（Hewamalage et al. 2023）
+### 1.1 预测评估中的泄漏与时间切分（Hewamalage 等，2023）
 
-在构建与复盘足球盘口推演规则时，最常见的自欺欺人是“在历史复盘里百发百中，一到明天未开球的比赛就连续黑单”。莫纳什大学（Monash University）Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir (2023, *DMKD*, pp. 788–805) 系统梳理了时间序列与概率预测评估中的**三大致命数据泄漏与评估反模式**[^hewamalage_2023_pitfalls]：
+- **预测时点与可得性**。每次预测只使用当时可获得的数据，并将训练窗口、预测起点和预测步长对齐。论文区分固定起点与滚动起点，讨论扩展窗和固定长度滚动窗（PDF pp. 4–6、19–25）。[^hewamalage_2023_pitfalls]
+- **预处理隔离**。全序列平滑、分解或归一化可能泄漏未来信息。在论文的随机游走模拟中，表 7 的朴素基准 RMSE 为 3.46，有泄漏模型为 3.12，无泄漏模型为 5.65（PDF pp. 17–19）。[^hewamalage_2023_pitfalls]
+- **【本地策略】样本规则先冻结**。筛选条件、窗口与评分口径须先于验证样本确定。用于提出假设或调整阈值的场次不能再计作该版本的独立前瞻验证。
 
-1. **前视数据泄漏（Look-Ahead Bias & Non-Chronological Splitting）**：
-   对具有时间趋势、周期性与非平稳结构漂移的序列采用随机 $k$ 折交叉验证（Random $k$-Fold CV），或者在总结某条盘口规律时，把“提出该假设当天已经完场的比赛”顺手塞进待验证表充当“第 1 场验证通过样本”。由于该场赛果在归纳假设时已经进入大脑（$\mathcal{F}_{t+\tau} \not\subset \mathcal{F}_t$），这属于 100% 的样本内自我循环论证！
-2. **全局缩放与分箱阈值泄漏（Global Scaling & Threshold Leakage）**：
-   在全量历史样本上先算出一个“平博赔率跌幅前 10% 分位数阈值（如跌幅 $\ge 0.18$）”或全局标准化均值方差，然后再倒回历史起点去做所谓的“滚动回测”。由于分位数阈值本身偷看了未来测试集的分布信息，回测胜率被虚假抬高 $8\% \sim 15\%$。
-3. **事后挑样本偏差（Post-Hoc Subset Selection / Cherry-Picking & Test-Set Tuning）**：
-   在测试集上反复微调死尺子阈值（比如把“亚盘水位 $\le 0.85$”改成“$\le 0.83$”以恰好绕过昨晚的一场黑单），或者只挑出符合心意的联赛/场次展示高胜率。Hewamalage et al. (2023, Section 2.4 & Table 1) 证明，一旦测试集被用于反哺阈值微调，它就瞬间退化为训练集（Validation Leakage），丧失一切样本外泛化证明力[^hewamalage_2023_pitfalls]！
+### 1.2 德甲 11 赛季滚动样本外验证（Wilkens，2026）
 
-### 1.2 德甲 10 赛季滚动验证震撼实证：为什么高维黑箱 ML 跑不赢简约赔率锚定模型？（Wilkens 2026）
+研究覆盖德甲 2014/15–2024/25 共 11 个赛季。以过去同主客场情境的近期 xG 估计进球强度，经 Skellam 分布得到胜平负概率，再用过去两个赛季逐类别做保序校准。首个样本外赛季为 2016/17，最后为 2024/25（PDF pp. 1、4–7、10、16）。[^wilkens_2026_rolling]
 
-为了在严格无泄漏的真实博彩市场中检验各类预测模型的真实样本外能力，Sascha Wilkens (2026, *Journal of Sports Analytics*, pp. 1–24) 对德国足球甲级联赛（Bundesliga）长达 **10 个完整赛季（3,060 场比赛）**、涵盖 **5 大信息模块共 158 个赛前特征**与 **9 大模型家族**，执行了极其严苛的**逐赛季与逐轮次滚动样本外验证（Rolling Out-of-Sample Validation）**，得出了三条颠覆性的精算定律[^wilkens_2026_rolling]：
+表 2 中，市场各单项二分类评分优于该模型。三分类结果随评分而变：模型和市场的 log-loss 分别为 1.2497 和 1.4075，Brier 分为 0.6254 和 0.5869（PDF p. 10）。[^wilkens_2026_rolling]
 
-1. **做市商赔率的信息统治力与高维黑箱过拟合崩溃（Parsimony Beats Complexity）**：
-   当把 158 个历史技统、球员身价、伤停、体能恢复天数一股脑喂给随机森林（Random Forest）、梯度提升树（XGBoost / LightGBM）与多层感知机神经网络（MLP）时，这些高容量黑箱模型在样本内拟合极佳，但在**滚动样本外测试**中遭遇严重退化（RPS 恶化至 $0.199 \sim 0.208$，对数损失 $> 1.015$）；相反，**去水后的庄家盘口隐含概率（Bookmaker Implied Probabilities）**与仅融合核心赔率及低维评级的**简约参数模型（Ordered Probit / Multinomial Logit / Dixon-Coles）**稳居样本外精度榜首（RPS $\approx 0.1932 \sim 0.1958$，全部进入 Hansen 90% 模型置信集 $\text{MCS}_{90\%}$）！
-2. **滚动窗口长度的“方差–漂移权衡”（Rolling Window vs. Expanding Window Trade-off）**：
-   Wilkens (2026, Tables 2–4) 对比了整赛季步进（Season-by-Season）、逐轮扩展窗口（Expanding Window）与逐轮固定滑动窗口（Rolling Fixed Window）。实证表明：足球战术环境（如五换人制、VAR 判罚尺度）存在持续结构漂移，任何复杂规则若长期不经样本外重检必然老化失效。
-3. **统计精度与经济利润解耦悖论（Statistical Accuracy vs. Economic ROI Decoupling）**：
-   在 Table 5 的实盘价值投注回测中，Wilkens (2026) 证明：**准确率（Hit Rate）或 RPS 排名第一的模型，在平注或凯利投注下并不自动产生正的投资回报率（ROI）**！因为庄家在热门端与冷门端施加了非对称抽水（$2.5\% \sim 5.2\%$），单纯追求高命中率而无脑追捧低赔大热，必然在抽水侵蚀与偶发爆冷中陷入负期望亏损（$\text{ROI} \approx -3.8\% \sim -1.5\%$）；唯有在庄家出现结构性错价（如跨盘口背离或逆向诱盘）且模型尾部概率校准极佳（低 $\text{MCB}$、低 $\text{IGN}$）的局部高价值场次出手，才能穿透抽水壁垒[^wilkens_2026_rolling]！
+按样本内总盈亏优化的平注回测中，同一组样本外选择使用平均收盘赔率和可得最佳赔率时，合计 ROI 分别为 9.5% 与 14.9%。表 5 单独比较注额方法。回报依赖可执行价格，论文也指出限额、佣金和滑点会压低实际收益（PDF pp. 11–12、15）。[^wilkens_2026_rolling]
 
 ---
 
 ## 二、数学模型、定理与核心公式推导
 
-### 2.1 Hewamalage, Ackermann & Bergmeir (2023) 预测评估数学体系（Equations 1–14）
+### 2.1 预测误差与多模型比较（Hewamalage 等，2023）
 
-设时间序列或按开球时间严格升序排列的比赛序列为 $t = 1, 2, \dots, n, n+1, \dots, n+h$，其中前 $n$ 期为历史训练窗，$n+1, \dots, n+h$ 为严格未来的样本外评估窗（Out-of-Sample Horizon）。记真实观测值为 $y_t$，点预测为 $\hat{y}_t$，累积分布预测为 $\hat{F}_t$，$(1-\alpha)$ 预测区间为 $[l_t, u_t]$。
+点预测指标应与预测目标一致。平方误差对应条件均值，绝对误差对应条件中位数。对真实值可能为零的序列，须特别检查 MAPE 的零分母。原文式（5）–（13）给出基础误差，表 8 列指标，表 9 按序列特征给出选择清单（PDF pp. 26–36）。[^hewamalage_2023_pitfalls]
 
-1. **点预测目标对齐定理：均值（Mean） vs 中位数（Median） vs 众数（Mode）（Equations 1–4, pp. 795–798）**：
-   Hewamalage et al. (2023, Section 3.1) 严格证明：不同的点误差指标隐式激励完全不同的分布泛函（Elicitable Functionals）：
-   $$\hat{y}_t^* = \arg\min_{\hat{y}} \mathbb{E}[(\hat{y} - Y_t)^2] = \mathbb{E}[Y_t] \text{ (Mean)}, \qquad \hat{y}_t^* = \arg\min_{\hat{y}} \mathbb{E}[|\hat{y} - Y_t|] = \text{Median}(Y_t) \tag{1}$$
-   在偏态分布（如足球单队进球数 Poisson/Skellam 分布，或高赔冷门收益分布）中，条件中位数严格小于条件均值。若用 MAE 评估一个预测期望均值的无偏模型，反而会错误判定该模型“系统性高估”！
+以原文表 8 的非季节缩放口径为例，令 $E$ 为样本外评估集、$y_1,\ldots,y_n$ 为训练观测，则：
 
-2. **百分比误差（MAPE / sMAPE）的非对称奇异性病理与标度无关误差（MASE / RMSSE, Equations 5–9, pp. 799–806）**：
-   - **MAPE 与 sMAPE 的数学缺陷（Equations 5–6）**：
-     $$\text{MAPE} = \frac{100\%}{h}\sum_{t=n+1}^{n+h} \left|\frac{y_t - \hat{y}_t}{y_t}\right|, \qquad \text{sMAPE} = \frac{200\%}{h}\sum_{t=n+1}^{n+h} \frac{|y_t - \hat{y}_t|}{|y_t| + |\hat{y}_t|} \tag{2}$$
-     当足球进球数 $y_t = 0$ 时 MAPE 分母为零直接爆炸（$\infty$）；且对相同幅度的误差 $|e_t| = c$，当真实值偏小或预测偏低时惩罚极度非对称。
-   - **标度无关绝对与均方根误差（MASE & RMSSE，Hyndman & Koehler 2006 / M5 标准，Equations 7–9）**：
-     用样本内朴素基准（In-sample Naive / Climatology Benchmark）的步进误差作为分母进行严格无泄漏归一化：
-     $$\text{MASE} = \frac{\frac{1}{h}\sum_{t=n+1}^{n+h} |y_t - \hat{y}_t|}{\frac{1}{n-m}\sum_{t=m+1}^n |y_t - y_{t-m}|}, \qquad \text{RMSSE} = \sqrt{ \frac{\frac{1}{h}\sum_{t=n+1}^{n+h} (y_t - \hat{y}_t)^2}{\frac{1}{n-m}\sum_{t=m+1}^n (y_t - y_{t-m})^2} } \tag{3}$$
-     当 $\text{RMSSE} < 1$（或博彩中的 **Brier Skill Score $\text{BSS} = 1 - \overline{\text{BS}}_{\text{model}} / \overline{\text{BS}}_{\text{mkt}} > 0$**）时，代表模型在样本外真正击败了基准。
+$$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\sum_{j=2}^{n}|y_j-y_{j-1}|},\qquad \mathrm{RMSSE}=\sqrt{\frac{\operatorname{mean}_{t\in E}(y_t-\hat y_t)^2}{\frac1{n-1}\sum_{j=2}^{n}(y_j-y_{j-1})^2}}.$$
 
-3. **分位数弹球损失（Pinball Loss）、Winkler 区间评分与连续分级概率评分（CRPS, Equations 10–14, pp. 808–815）**：
-   - **$\tau$-分位数弹球损失（Pinball / Quantile Loss, Equation 10）**：用于评估总进球数或让球净胜球的分位数预测 $\hat{q}_{t, \tau}$：
-     $$L_\tau(y_t, \hat{q}_{t, \tau}) = \begin{cases} \tau (y_t - \hat{q}_{t, \tau}), & \text{if } y_t \ge \hat{q}_{t, \tau} \\ (1 - \tau)(\hat{q}_{t, \tau} - y_t), & \text{if } y_t < \hat{q}_{t, \tau} \end{cases} = \big(y_t - \hat{q}_{t, \tau}\big)\big(\tau - \mathbb{I}(y_t < \hat{q}_{t, \tau})\big) \tag{4}$$
-   - **Winkler 区间评分（Winkler Interval Score, Equation 11）**：同时奖励狭窄的预测区间宽度 $(u_t - l_t)$ 并严惩越出区间的尾部失察：
-     $$W_\alpha(l_t, u_t, y_t) = (u_t - l_t) + \frac{2}{\alpha}(l_t - y_t)\mathbb{I}(y_t < l_t) + \frac{2}{\alpha}(y_t - u_t)\mathbb{I}(y_t > u_t) \tag{5}$$
-   - **连续分级概率评分（Continuous Ranked Probability Score, CRPS, Equations 12–13）**：所有分位数弹球损失在 $\tau \in [0, 1]$ 上的积分：
-     $$\text{CRPS}(\hat{F}_t, y_t) = \int_{-\infty}^{+\infty} \Big(\hat{F}_t(x) - \mathbb{I}(x \ge y_t)\Big)^2 dx = 2 \int_0^1 L_\tau\big(y_t, \hat{F}_t^{-1}(\tau)\big) d\tau \tag{6}$$
-   - **多模型非参数 Friedman 秩检验与 Nemenyi 临界差（Critical Difference, CD, Equation 14, p. 818）**：
-     在 $N$ 个测试窗口上比较 $K$ 个竞争规则，设规则 $k$ 的平均秩次为 $\bar{R}_k$。Friedman 统计量与 Nemenyi 事后检验的**临界差（Critical Difference, CD）**为：
-     $$\chi_F^2 = \frac{12 N}{K(K+1)}\left[\sum_{k=1}^K \bar{R}_k^2 - \frac{K(K+1)^2}{4}\right], \qquad \text{CD}_\alpha = q_{\alpha, K} \sqrt{\frac{K(K+1)}{6 N}} \tag{7}$$
-     只有当两规则的平均秩次之差 $|\bar{R}_j - \bar{R}_k| > \text{CD}_\alpha$ 时，才允许宣称存在统计显著差异[^hewamalage_2023_pitfalls]！
+分母只能使用训练窗，且须核对其是否为零。对多个方法，论文讨论 Friedman 秩检验及拒绝整体原假设后的 Nemenyi 等事后比较，并用临界差异图展示结果。重叠滚动窗不能直接当成独立重复（PDF pp. 37–39）。[^hewamalage_2023_pitfalls]
 
----
+### 2.2 德甲 xG、Skellam 与滚动回测（Wilkens，2026）
 
-### 2.2 Wilkens (2026) 德甲概率预测、滚动验证与经济价值回测数学体系（Equations 1–8）
-
-Wilkens (2026, pp. 4–11, Equations 1–8) 构建了从去水隐含概率、参数/非参数概率模型到滚动样本外统计与经济评估的完整闭环：
-
-1. **庄家赔率去水隐含概率与比例/幂次归一化（Equations 1–2, p. 5）**：
-   给定庄家三项十进制赔率 $(O_{i,H}, O_{i,D}, O_{i,A})$，名义水位和为 $S_i = \sum_{k \in \{H,D,A\}} O_{i,k}^{-1} = 1 + M_i$。基础比例去水（Basic Multiplicative）与 Shin (1993) / 幂次去水后的市场基准概率为：
-   $$\pi_{i, k}^{\text{basic}} = \frac{O_{i, k}^{-1}}{\sum_{j \in \{H,D,A\}} O_{i, j}^{-1}}, \qquad \pi_{i, k}^{\text{power}} = O_{i, k}^{-\gamma_i} \quad \text{s.t.} \quad \sum_{k \in \{H,D,A\}} O_{i, k}^{-\gamma_i} = 1 \tag{8}$$
-   （注：在本系统中，我们进一步采用精度更高的 Goto 2026 **OO-EPC 等盈利率信心去水公式** $\pi_{i,k}^{\text{OO-EPC}} = O_{i,k}^{-1} - M_i \frac{\sqrt{1 - O_{i,k}^{-1}}}{\sum_j \sqrt{1 - O_{i,j}^{-1}}}$，详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
-
-2. **有序 Probit（Ordered Probit）、多项式 Logit（Multinomial Logit）与双泊松模型（Equations 3–5, pp. 6–8）**：
-   - **Ordered Probit 模型（Equation 3）**：引入潜在净胜球实力连续变量 $y_i^* = \mathbf{x}_i^\top \boldsymbol{\beta} + \varepsilon_i$（$\varepsilon_i \sim \mathcal{N}(0, 1)$）与两个切点阈值 $\mu_1 < \mu_2$：
-     $$p_{i, A} = \Phi(\mu_1 - \mathbf{x}_i^\top \boldsymbol{\beta}), \qquad p_{i, D} = \Phi(\mu_2 - \mathbf{x}_i^\top \boldsymbol{\beta}) - \Phi(\mu_1 - \mathbf{x}_i^\top \boldsymbol{\beta}), \qquad p_{i, H} = 1 - \Phi(\mu_2 - \mathbf{x}_i^\top \boldsymbol{\beta}) \tag{9}$$
-   - **Multinomial Logit 模型（Equation 4）**：
-     $$p_{i, k} = \frac{\exp(\mathbf{x}_i^\top \boldsymbol{\beta}_k)}{\sum_{j \in \{H,D,A\}} \exp(\mathbf{x}_i^\top \boldsymbol{\beta}_j)} \tag{10}$$
-   - **Dixon-Coles 时间加权双泊松模型（Equation 5）**：对主客队进球 $(G_H, G_A)$ 建模，引入低比分相关修正因子 $\tau_{\lambda, \mu}(x, y)$ 与指数时间衰减权重 $w(t_0 - t_i) = \exp(-\xi (t_0 - t_i))$（详见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
-
-3. **滚动样本外统计评估指标与经济价值投注回报率（ROI, Equations 6–8, pp. 9–11）**：
-   在每个滚动起点 $t_0$，仅使用 $t < t_0$ 的历史比赛训练模型，对样本外测试集 $\mathcal{T}_{\text{OOS}}$ 同步计算：
-   - **分类准确率（Hit Rate / Accuracy, Equation 6a）**：$\text{Acc} = \frac{1}{|\mathcal{T}_{\text{OOS}}|} \sum_{i \in \mathcal{T}_{\text{OOS}}} \mathbb{I}\big(y_i = \arg\max_{k} p_{i, k}\big)$；
-   - **多分类 Brier Score、Log-Loss（即 $\ln 2 \cdot \text{IGN}$）与 RPS（Equations 6b–6d）**；
-   - **价值投注期望值（Expected Value, $\text{EV}_{i,k}$）与样本外经济投资回报率（Out-of-Sample Betting ROI, Equations 7–8）**：
-     当模型预测概率 $p_{i, k}$ 与庄家收盘最高/市场赔率 $O_{i, k}$ 满足边际正期望条件 $\text{EV}_{i, k} \equiv p_{i, k} O_{i, k} - 1 > \tau_{\text{edge}}$（阈值 $\tau_{\text{edge}} \in \{0\%, 2\%, 5\%\}$）时触发投注。记单场下注额为 $b_{i, k}$（平注 $b_{i,k} = 1$ 或分数凯利 $b_{i,k} = \kappa \frac{p_{i,k} O_{i,k} - 1}{O_{i,k} - 1}$），则样本外净收益率（ROI）为：
-     $$\text{ROI} = \frac{\sum_{i \in \mathcal{T}_{\text{bet}}} b_{i, k^*} \Big( O_{i, k^*} \mathbb{I}(y_i = k^*) - 1 \Big)}{\sum_{i \in \mathcal{T}_{\text{bet}}} b_{i, k^*}} \tag{11}$$
+1. **胜平负概率（原式 1–3，PDF pp. 5–7）**。基准模型对同主客场情境最近三场的 xG 取均值，作为独立泊松进球强度 $\lambda_H,\lambda_A$。净胜球 $D=G_H-G_A\sim\mathrm{Skellam}(\lambda_H,\lambda_A)$，按 $D>0,D=0,D<0$ 取三项概率。进球过程专题见 [goal-processes-skellam](../features/goal-processes-skellam.md)。[^wilkens_2026_rolling]
+2. **保序校准与市场基准（PDF pp. 7–10）**。在前两个赛季分别拟合主胜、平局、客胜的单调映射，映射值截断至 $[0.05,0.95]$ 后再归一化。市场概率由十进制赔率 $o_i$ 的倒数同比例归一化，即 $p_i^{\rm mkt}=o_i^{-1}/\sum_j o_j^{-1}$。两套概率都报告样本外 log-loss 与 Brier。[^wilkens_2026_rolling]
+3. **经济回测（原式 4–8，PDF pp. 9、11–12、15）**。单位注额的净期望是 $\mathrm{EV}_i=p_i^{\rm model}o_i-1$，相对市场的概率差是 $\Delta p_i=p_i^{\rm model}-p_i^{\rm mkt}$。按赛果在前两赛季搜索条件，以总盈亏、ROI 或 Sharpe 比率分别选参数。参数只应用于下一个赛季，随后向前滚动一年。论文另比较分数凯利与平注的回测结果。[^wilkens_2026_rolling]
 
 ---
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
-> 为保持主概念卡 `< 46,080` B 单次零截断直读，Hewamalage et al. (2023, Tables 1–9 & Figures 1–8) 与 Wilkens (2026, Tables 1–5 全部 11 个子面板) 已 100% 无损归档至同源 OKF 证据子卡：
-> - **实证全表与 35 项误差矩阵**：[hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)
+> Hewamalage 等的表 1–9 与 Wilkens 的表 1–5 按 PDF 页码索引至同源证据子卡。
+> - **原表、正文概括与物理页码**：[hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)
 
 ---
 
 ## 四、定价应用与事后审计
 
-### 4.1 为什么本系统严禁把胜负推演写成黑箱机器学习代码？（Wilkens 2026 奥卡姆剃刀定律）
+### 4.1 【本地策略】市场基准与样本外审计
 
-Wilkens (2026) 的 Table 3 与 Table 5 为本项目的简约性原则——**“零业务死代码与禁止孤立阈值一票否决”**——提供了最坚实的实证背书：
-1. **平博 OO-EPC 去水概率就是天然的 `BKM-IMP` 天花板基座**：
-   任何抛开盘口倍率、试图单靠历史进失球、控球率、射门角球或公开伤停去从头预测胜平负的模型（如 Table 3 中的 `ML-NoOdds` 与 `RF-158`），在样本外滚动测试中 100% 惨败于市场去水基准！因此，推演第 2 步与第 9 步必须以确定性 OO-EPC 算法计算出的平博/市场 OO-EPC 去水概率 `市场去水概率` 为唯一先验基座（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
-2. **只在跨盘口张力与做市商结构性错价时做简约修正（对应 Table 5 Panel D）**：
-   在常规无背离场次，强行偏离市场基准只会增加方差与抽水损耗；只有当捕获到多公司分歧坍塌（[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）、欧亚盘口背离（[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）或逆向诱导操盘时，才对 `最终判断概率` 施加有方向、可解释的博弈修正。
+冻结同期市场去水概率和模型判断，再在同一批样本比较。市场去水口径见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)。新增解释因素须先记录触发与反证条件，再按时间验证是否有增益。分别记录概率评分（IGN 与 Brier）和经济回测，随回测说明赔率可得性与执行条件。[^wheatcroft_2019_scoring]
 
 ### 4.2 候选假设的前瞻验证与时效边界
 
-结合 Hewamalage et al. (2023) 的防泄漏规范与 Wilkens (2026) 的滚动验证框架，[候选假设池](../index.md) 中的**待验证表（Pending Hypotheses Table）**严格实行以下生命周期治理：
+**【本地策略】** 下列为[候选假设池](../index.md)的项目口径。学术研究提供防泄漏与滚动验证方法。
 
 1. **立项门槛（$\ge 3$ 次同类 Gap 复现，防单场应激打补丁）**：
-   - 单场黑单或单次 `[Gap-2 / Gap-3]` 出现时，**严禁立即修改任何战法卡或立项新假设**（防 Pitfall 4 测试集过拟合）；
+   - 单场黑单或单次 `[Gap-2 / Gap-3]` 出现时，**严禁立即修改任何战法卡或立项新假设**；
    - 只有当完全相同的博弈偏差机制在跨场次复盘中**累计独立复现 $\ge 3$ 次**时，才允许抽象为不含具体队名与偶发比分的通用可证伪假说，进入 `wiki/index.md` 待验证表。
 2. **样本外滚动验证与毕业转正硬门槛（5 场全新触发局 $\ge 70\%$ + 零前视泄漏）**：
    - **零前视泄漏铁律（Anti-Look-Ahead）**：计入待验证表的每一场验证样本，其开球时间必须**严格晚于该假设写入待验证表的时间戳**（$t_{\text{kickoff}} > t_{\text{hypothesis\_created}}$）；严禁拿提出假设当天的已完场比赛充数！
-   - **5 场样本外毕业标准**：在满足该假设赛前触发条件（$\text{Trigger}_t = 1$）的连续 **5 场全新样本外比赛**中，必须取得 **至少 4 场支持（或有效样本外命中率 $\ge 70\%$）**，且在触发子集上实现无知度评分（IGN）与 Brier 分的净改善（$\Delta \overline{\text{IGN}} < 0, \Delta \overline{\text{BS}} < 0$，参照 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)）[^wheatcroft_2019_scoring]，方准正式升格并入 对应知识卡！
+   - **5 场样本外毕业标准**：在满足该假设赛前触发条件（$\text{Trigger}_t = 1$）的连续 **5 场全新样本外比赛**中，必须取得 **支持率 $\ge 70\%$（满 5 场时至少 4 场支持）**，且在触发子集上实现无知度评分（IGN）与 Brier 分的净改善（$\Delta \overline{\text{IGN}} < 0, \Delta \overline{\text{BS}} < 0$，参照 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)），方准正式升格并入 对应知识卡！
 3. **21 天滚动保鲜期与日落归档机制（21-Day `stale_after` Sunset Rule）**：
-   - 鉴于庄家操盘手法随赛季阶段动态迁移（Wilkens 2026, Table 4），既有项目以21天作为候选观察安排；`stale_after` 的值应为有时区的绝对时点，不能写成相对TTL：若自最后一次触发验证起连续 **21 天**未再遇到符合条件的触发场次，或累计样本外支持率跌破 $50\%$（反对票 $\ge 2$ 场），则进入时效与反证复核；过期和业务淘汰分别判断，退役仍保留知识与追溯记录。
+   - **【本地策略】** 以最后一次触发验证为起点，观察 21 天，`stale_after` 记录带时区的绝对时点。到期且未再触发时进入时效复核。累计样本外支持率跌破 50% 时进入反证复核。应同时记录支持票与反对票，过期和业务淘汰分别判断，退役仍保留知识与追溯记录。
 
 ---
 
@@ -188,11 +127,11 @@ Wilkens (2026) 的 Table 3 与 Table 5 为本项目的简约性原则——**“
 1. **禁止将“样本外平注 ROI 短期为正”当作免除概率校准审计的借口**：
    由于高赔冷门具有极大的单场赔付方差（例如命中一场 $O = 4.50$ 的冷门即可让 4 场小样本 ROI 飙升至 $+12.5\%$），短期数场比赛的账面正 ROI 极易由运气驱动。因此，任何战法转正必须同时核验其概率预测是否降低了对数无知度评分 $\text{IGN}$ 与保序误校准项 $\text{MCB}$。
 2. **跨联赛泛化检验要求（Cross-League Generalization Check）**：
-   Wilkens (2026) 的实证基于德甲联赛（高进球率、平局率约 $24.5\%$）；在将某条待验证规律转正入库前，5 场样本外验证场次原则上应跨越至少 2 个不同联赛（严禁把单一球队或单一小联赛的偶发特征固化为全局法则）。
+   Wilkens 的实证范围是德甲（PDF p. 4）。【本地策略】拟转正的 5 场样本外验证原则上覆盖至少 2 个不同联赛。[^wilkens_2026_rolling]
 3. **关联概念与战法路由**：
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)
-   - 结果偏见双盲隔离、Wheatcroft 局部评分规则与 19 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
+   - 结果信息隔离、Wheatcroft 局部评分规则与 19 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
    - 多庄家群体智慧共识与离群错价套利：[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)
    - CORP 保序回归可靠性图与 `MCB - DSC + UNC` 分解：[corp-calibration-decomposition](corp-calibration-decomposition.md)
    - 条件预测能力检验（CPA）与随时有效序贯 e-进程：[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)
@@ -202,6 +141,6 @@ Wilkens (2026) 的 Table 3 与 Table 5 为本项目的简约性原则——**“
 ## 六、学术原典脚注与物理页码原句锚点
 
 
-[^hewamalage_2023_pitfalls]: Hewamalage, Ackermann & Bergmeir (2023), *Forecast evaluation for data scientists* (`arXiv:2203.10716`), pp. 1–47；物理页码原句与 Tables 1–9 见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
-[^wilkens_2026_rolling]: Wilkens (2026), *Football match prediction in the German Bundesliga* (`doi:10.1177/22150218261416681`), pp. 1–24；物理页码原句与 Tables 1–5 见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
-[^wheatcroft_2019_scoring]: Wheatcroft (2019), *Evaluating probabilistic forecasts of football matches* (`doi:10.1515/jqas-2019-0089`), pp. 1–16；详见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
+[^hewamalage_2023_pitfalls]: Hewamalage、Ackermann 与 Bergmeir（2023），DOI 10.1007/s10618-022-00894-5。PDF pp. 17–19 为泄漏与表 7，pp. 20–25 为切分，pp. 26–39 为误差指标与模型比较。详见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
+[^wilkens_2026_rolling]: Wilkens（2026），DOI 10.1177/22150218261416681。PDF pp. 4–8 为样本与模型，p. 10 为概率评分，pp. 11–12、15–16 为经济回测、稳健性与边界。详见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
+[^wheatcroft_2019_scoring]: Wheatcroft（2019），arXiv:1908.08980v1，PDF p. 6 定义 IGN 与 Brier。详见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。

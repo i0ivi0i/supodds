@@ -11,8 +11,8 @@ tags:
   - parity-lock
 status: stable
 generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+  by: "codex/wiki-provenance-repair"
+  at: "2026-11-21T17:45:12Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -20,8 +20,7 @@ verified:
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
-  \ Markets? (NBER w9422 / Economic Journal 114(495), pp. 223–246, Table I–VI)"
+    title: "Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER w9422)"
     x-authors: "Steven D. Levitt"
     year: 2004
     usage_count: 268
@@ -42,8 +41,7 @@ sources:
     usage_count: 268
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1604.03614v5
-    title: "Feng, Polson & Xu (2017) — Premier League Odds and Dynamic Goal Distribution (arXiv:1604.03614v5,\
-  \ pp. 1–18, Table 1–2)"
+    title: "Feng, Polson & Xu — The Market for English Premier League (EPL) Odds (arXiv:1604.03614v5)"
     x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
     year: 2017
   - id: egidi_2018_bayesian_odds
@@ -54,8 +52,7 @@ sources:
     year: 2018
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
-    title: "Macri (2025) — Bayesian Time-Weighted Dynamic Models for Football Match Prediction\
-  \ (arXiv:2508.05891, pp. 1–14, Table 1–7)"
+    title: "Macrì Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction (arXiv:2508.05891)"
     x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
 usage_window:
@@ -63,20 +60,20 @@ usage_window:
   to: "2026-11-08T00:00:00Z"
 not:
   - term: 脱离两队攻防底牌机械套用“盘深必下盘、盘浅必上盘”
-    why: 真正具备两球以上实力差的强队开一球/球半属实盘而非错盘；名气大但攻防破产的伪强队开平半已属名气深开错盘。
+    why: 【本地策略】实开档位须与预期门槛及全周期水位互证，单个初盘档位不足以定性。
     instead: "先对比理论档位与实开档位界定实盘/错盘（参见 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)），再结合水位轨迹区分浅盘阻上与浅盘诱上（参见\
   \ [04-tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)）。"
   - term: 在平手盘（0.0 全退本）套用深盘低赔连降必出的逻辑
-    why: 均势平手盘打平全额退本走水，无明确正路上盘，单边微降常为散户跟风主客题材所致。
+    why: 平手盘比分打平时双方全退本。
     instead: "按均势盘三端去水概率与主客防守底线配置双选（参见 [08-late-whipsaw-wash](../playbooks/late-whipsaw-wash.md)）。"
   - term: 割裂亚盘净胜球差 D 与大小球总进球数 T 的联合奇偶与边界约束
-    why: 总进球 T = X+Y 与净胜球差 D = X-Y 必须严格满足 T >= |D| 且 T 与 |D| 奇偶同余，一球深盘配小球卡口会直接锁死净胜1球走水（参见 [06-ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)）。
+    why: 总进球 T 与净胜球差 D 满足 T >= |D| 且同奇偶。大小球盘口本身不设得分上限。
     instead: "执行推演第 3 步与第 7 步的欧亚大三盘联动奇偶锁校验。"
 ---
 
 # 五大盘口层级做市特征与实盘/错盘分类学
 
-> **唯一真家（SSOT）**：本概念卡是全系统**五大盘口层级分类学（`盘口层级`）、三类退本结构（`退本结构`）、实盘/错盘（浅盘阻上 vs 浅盘诱上）鉴别以及亚盘-大小球 $(T, D)$ 联合奇偶耦合锁**的唯一权威宿主，完整融合 Levitt (2004)、Constantinou (2022)、Hegarty & Whelan (2023)、Feng et al. (2017)、Egidi et al. (2018) 与 Macri (2025) 的精算机制。
+> **【本地策略】** 本卡统一 `盘口层级`、`退本结构` 与实盘、错盘判读。盘口分类与阈值是本地工具，结算代数与样本频率另附原典。
 
 ---
 
@@ -84,13 +81,11 @@ not:
 
 ### 1.1 “先骨架，后演戏”：实盘 vs 错盘的庄散资金博弈
 
-读盘的第一步是**“先骨架，后演戏”**：先根据主流亚盘（澳彩、皇冠、平博）的初盘档位与两队客观攻防底牌，界定本场属于**实盘**（盘口与客观实力差匹配）还是**错盘**（盘口显著深于或浅于客观实力差），并锚定其所处的五大盘口层级[^levitt_2004_bookmaker][^constantinou_2022_ah_1x2]。Feng et al. (2017, Table 1–2, pp. 3–12) 证明场上瞬时进球率 $\lambda_i(t, \Delta S_t)$ 在 75–90 分钟呈指数级跃升且受比分差 $\Delta S_t$ 反馈调制；总进球 $T = X+Y$（大小球）与净胜球差 $D = X-Y$（亚盘 Skellam 分布 $P(D=k) = e^{-(\mu_1+\mu_2)}(\mu_1/\mu_2)^{k/2} I_{|k|}(2\sqrt{\mu_1\mu_2})$）共享同一双变量进球过程并满足 $T \equiv |D| \pmod 2$ 与 $T \ge |D|$（Egidi et al. 2018, pp. 3–7；Macri 2025, pp. 4–10）[^feng_2017_goals][^egidi_2018_bayesian_odds][^macri_2025_dynamic]。不同盘口层级的散户筹码分布与做市商风控重心截然不同。
+**【本地策略】** 先记录同一时点的主流机构盘口与水位，用攻防和已知信息估计方向，再核对初终盘和大小球。筹码集中与主动引流属于待验证假设。
 
-### 1.2 为什么做市商需要五层盘口与三类退本清算机制？
+### 1.2 五层盘口与三类退本机制
 
-根据 Levitt (2004, Section II–III, pp. 6–20) 的做市商净赔付极小化原理与 Hegarty & Whelan (2023, Section 2.2 & 4.1, pp. 6, 17–27) 的双市场实证[^levitt_2004_bookmaker][^hegarty_whelan_2023]：
-1. **将偏态独赢分布拉平为二元均衡分布（Uniformity Optimization）**：在 1X2 市场中，强弱悬殊比赛的主胜概率高达 $70\% \sim 85\%$，散户资金在热门端形成极度拥挤的筹码洪峰（$w \ge 85\%$）。亚盘通过引入以 $0.25$ 球为刻度的虚拟净胜球让步 $h$，将强弱两队的赢盘赔率优化至 $1.92$（贴水 $0.92$，10%–90% 分位区间为 $[1.77, 2.08]$，Hegarty & Whelan 2023, Figure 1, p. 9）附近；
-2. **用四分盘分裂代数（Split-Stake Algebra）精确切割“一球小胜”与“平局”的赔付敞口**：在足球比赛中，平局（$D=0$，占比约 $25\% \sim 28\%$）与强队净胜 1 球（$D=+1$，占比约 $22\% \sim 29\%$）是最高频的两个离散净胜球态。做市商通过整球走水盘（`0.0, -1.0`）、四分上输半盘（`-0.25, -1.25`）、半球生死盘（`-0.5, -1.5`）与四分上赢半盘（`-0.75, -1.75`），在相邻整数净胜球之间架设了**半退本金缓冲带（Half-Refund Buffer）**，从而在不改变盘口整数梯度的前提下，将庄家在 $D=0$ 或 $D=+1$ 处的净赔付敞口精确压缩 $50\%$ 或 $100\%$[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]。
+五层盘口用于本系统分流。Constantinou 第 4–5 页与 Hegarty & Whelan 第 17–19 页说明整球、半球和四分盘的结算。四分盘将本金对半分到相邻的整球与半球。[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]
 
 ---
 
@@ -113,17 +108,17 @@ $$\Pi_S(D; h) = \frac{1}{2}\Pi_S(D + h - 0.25) + \frac{1}{2}\Pi_S(D + h + 0.25) 
 $$P_{S2} - P_W = \frac{(1 - P_{S1})(O_W - O_S) + P_{S1} O_W}{O_S + O_W} \tag{3}$$
 
 即使双边赔率完全对称（$O_S = O_W = 1.92$），只要半退概率 $P_{S1} > 0$（实证均值 $P_{S1} = 29.26\%$），强队全赢概率 $P_{S2}$ 就比弱队全赢概率 $P_W$ 高出 $\frac{1}{2}P_{S1} \approx 14.63\%$（实证 $42.31\%$ vs $28.43\%$）[^hegarty_whelan_2023]。
-2. **在 `.75` 盘（如 `-0.75` 半一盘、`-1.75` 球半/两球盘）中**：当 $D = +1$（半一盘赢 1 球）或 $D = +2$（球半/两球盘赢 2 球）时，$D + h = +0.25$，让球上盘处于**赢半（Half-Win，含本回报 $\frac{1+O_S}{2}$）**状态，受让下盘处于**输半（Half-Loss，含本回报 $0.5$）**状态。由 Hegarty & Whelan (2023, Equations 30–31, p. 19)，全赢概率差反转为：
+**【假设数值算例】** 两侧赔率相同且取退本频率 $29.26\%$，式 (3) 给出全赢概率差约 14.63 个百分点。Table 6 的 `.25` 预测均值为 42.31% 与 28.43%，对应整组异质报价（PDF 第 27 页）。[^hegarty_whelan_2023]
 
 $$P_{S2} - P_W = \frac{(1 - P_{S1})(O_W - O_S) - P_{S1} O_S}{O_S + O_W} \tag{4}$$
 
 在对称水位下，强队净胜 $\ge 2$ 球全赢穿盘的概率 $P_{S2}$ 反而比弱队不败全赢的概率 $P_W$ 低 $\frac{1}{2}P_{S1} \approx 12.81\%$（实证 $30.42\%$ vs $43.96\%$，半赢率 $P_{S1} = 25.62\%$）。这从数学上严格证明了：**半/一盘（`-0.75`）下强队净胜 $\ge 2$ 球穿盘的基准先验概率仅约 $30.4\%$，远低于散户直觉认为的 $50\%$**！
-
+**【假设数值算例】** 同赔率取 $P_{S1}=25.62\%$ 时，式 (4) 给出强队全赢率低约 12.81 个百分点。Table 6 的 `.75` 全赢预测均值为 30.42% 与 43.96%，实际频率为 30.31% 与 44.07%。各值为该组样本摘要。[^hegarty_whelan_2023]
 ---
 
 ### 2.2 双变量泊松-Skellam 分布与 $(T, D)$ 联合奇偶锁定理（Egidi et al. 2018；Macri 2025；Feng et al. 2017）
 
-设主队全场进球数 $X$ 与客队全场进球数 $Y$ 服从含公共协方差项 $\lambda_0 \ge 0$ 的双变量泊松过程：$X = U_1 + U_0,\ Y = U_2 + U_0$，其中独立分量 $U_1 \sim \text{Poisson}(\mu_1)$、$U_2 \sim \text{Poisson}(\mu_2)$、$U_0 \sim \text{Poisson}(\lambda_0)$（Egidi et al. 2018, Section 2, pp. 3–7；Macri 2025, Section 2, pp. 4–10）[^egidi_2018_bayesian_odds][^macri_2025_dynamic]。
+设 $X=U_1+U_0$、$Y=U_2+U_0$，三个独立泊松分量的均值为 $\mu_1,\mu_2,\lambda_0$。Feng 第 4–5 页与 Macrì 第 2–5 页说明公共分量构造。Egidi 第 10–11 页使用给定进球率条件独立的双泊松，即此处 $\lambda_0=0$。[^feng_2017_goals][^egidi_2018_bayesian_odds][^macri_2025_dynamic]
 1. **净胜球差 $D = X - Y$ 的 Skellam 边际分布（公共相关项 $\lambda_0$ 精确抵消）**：
    由于 $D = (U_1 + U_0) - (U_2 + U_0) = U_1 - U_2$，公共进攻节奏冲击 $\lambda_0$ 在净胜球差中恒等抵消，$D$ 严格服从以 $(\mu_1, \mu_2)$ 为参数的 **Skellam 分布**：
 
@@ -138,7 +133,7 @@ $$\mathbb{E}[D] = \mu_1 - \mu_2, \qquad \text{Var}(D) = \mu_1 + \mu_2 \tag{6}$$
 
 $$X = \frac{T + D}{2}, \qquad Y = \frac{T - D}{2} \tag{7}$$
 
-由于 $X, Y$ 必须是非负整数（$X, Y \in \{0, 1, 2, \dots\}$），任意合法的比赛终场状态 $(T, D)$ 必须同时满足**两条刚性数论与几何边界约束（Joint $(T, D)$ Parity & Cone Lock）**[^egidi_2018_bayesian_odds][^feng_2017_goals]：
+由 $X,Y$ 为非负整数可直接推出联合约束，无需假定进球分布。
 
 $$\begin{cases}
 \text{锥形下界锁（Cone Bound）：} & T \ge |D| \iff -T \le D \le T \\
@@ -150,22 +145,16 @@ $$\begin{cases}
 $$P(T = t, D = d) = \begin{cases} P\!\left(X = \frac{t+d}{2},\; Y = \frac{t-d}{2}\right), & \text{若 } t \ge |d| \text{ 且 } t \equiv |d| \pmod 2 \\ 0, & \text{否则（物理不可能状态，概率严格为 } 0\text{）} \end{cases} \tag{9}$$
 
 **定理 3（亚盘让球档位与大小球盘口的联合奇偶锁死效应）**：
-- **偶净胜球态（$D \in \{0, \pm 2, \pm 4\}$）只能由偶总进球数（$T \in \{0, 2, 4, 6\}$）产生**：例如平局 $D = 0$ 只能对应 $0\text{-}0\ (T=0)$、$1\text{-}1\ (T=2)$、$2\text{-}2\ (T=4)$；强队净胜 2 球穿盘 $D = +2$ 只能对应 $2\text{-}0\ (T=2)$、$3\text{-}1\ (T=4)$、$4\text{-}2\ (T=6)$（绝不可能出现 $T=1$ 或 $T=3$ 的净胜 2 球）；
-- **奇净胜球态（$D \in \{\pm 1, \pm 3\}$）只能由奇总进球数（$T \in \{1, 3, 5\}$）产生**：例如强队恰好净胜 1 球 $D = +1$ 只能对应 $1\text{-}0\ (T=1)$、$2\text{-}1\ (T=3)$、$3\text{-}2\ (T=5)$。
-- **精算推论**：当亚盘开出一球（`-1.0`）或半/一（`-0.75`）深盘，但大小球盘口被死死压制在 `2.0 / 2.25` 小球低水（即做市商判定 $T \le 2$ 的概率极高）时，一旦主队丢 1 球（$Y \ge 1$），若要净胜 $\ge 2$ 球穿盘（$D \ge +2$），由式（8）必有 $T = D + 2Y \ge 2 + 2 = 4$ 球（直接击穿小球防线）！因此在 `T <= 2` 的小球封顶约束下，主队赢球的唯一高发路径被压缩为 $1\text{-}0\ (T=1, D=+1)$ 或 $2\text{-}0\ (T=2, D=+2)$，一球小胜走水/赢半的概率 $P(D=+1 \mid T \le 2)$ 急剧膨胀（参见 [ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)）。
-
-3. **比赛末段非齐次状态依赖进球强度（Feng, Polson & Xu 2017, Section 2–4, pp. 3–12）**[^feng_2017_goals]：
-   设时刻 $t \in [0, 90]$ 时的实时净胜球差为 $\Delta S_t = X_t - Y_t$。主客队的瞬时进球强度 $\lambda_i(t, \Delta S_t)$ 并非齐次常数，而是满足状态调制方程：
-
-$$\lambda_i(t, \Delta S_t) = \lambda_{i,0}(t) \cdot \exp\left(\gamma_i(\Delta S_t) + \eta_i \cdot \mathbb{I}(t \in [75, 90])\right) \tag{10}$$
-
-当强队在 $t = 75$ 分钟仅以 $1\text{-}0$（$\Delta S_t = +1$）领先时，若当场为半球盘（`-0.5`），强队已满足赢盘条件且领先收缩（$\gamma_H(+1) < 0$），倾向于守住 1 球小胜；而在 `75–90` 分钟落后方倾巢而出导致绝杀/扳平的边际进球率跃升约 $1.6 \sim 2.0$ 倍，直接决定了 `-0.75 / -1.0` 盘口在末段是从 $D=+1$（走水/赢半）跃迁至 $D=+2$（反击穿盘）还是坍缩回 $D=0$（被绝平爆冷）。
+- $D$ 为偶数时 $T$ 为偶数。例如 $D=0$ 可对应 `0:0`、`1:1`、`2:2`，$D=2$ 可对应 `2:0`、`3:1`、`4:2`。
+- $D$ 为奇数时 $T$ 为奇数。例如 $D=1$ 可对应 `1:0`、`2:1`、`3:2`。
+- **【假设数值算例】** 在 $T\le2$ 的条件分支中，主胜仅可能是 `1:0` 或 `2:0`。若客队已有一球且主队净胜至少两球，则 $T=D+2Y\ge4$。盘口报价本身不保证 $T\le2$。
+- Feng 的 Table 3 是一场比赛在不同时点的赔率参数及隐含波动率（PDF 第 19 页）。模型见 [进球过程](goal-processes-skellam.md)。[^feng_2017_goals]
 
 ---
 
-### 2.3 做市商档位选择与错盘（诱上/阻上）的净赔付极小化模型（Levitt 2004）
+### 2.3 【本地策略】用净现金流比较档位与退本状态
 
-设散户在看到盘口门槛 $h$ 与上盘贴水 $w_S = O_S - 1$ 后，涌入上盘的注额占比为 $s(h, w_S) \in [0, 1]$，总注额为 $V$。做市商在强队穿盘（状态 $S_2$，概率 $p_2$）、强队恰好净胜 1 球或打平（边际状态 $S_1$，概率 $p_1$，含本退还比例为 $\rho_S(h) \in \{0, 0.5, 1, \frac{1+O_S}{2}\}$）与弱队赢盘（状态 $W$，概率 $p_W$）三个状态下的净现金流（庄家利润 $\Pi_{\text{book}}$）分别为[^levitt_2004_bookmaker]：
+设 $s(h,w_S)$ 为上盘资金占比、$V$ 为本市场总注额，$\rho_S,\rho_W$ 为边际状态每单位注的含本返还。以下是依据结算规则写出的现金流。Levitt 的 NFL 估算见 [做市商产业组织](bookmaker-io-and-biases.md)。[^levitt_2004_bookmaker]
 
 $$\begin{aligned}
 \Pi_{\text{book}}(S_2) &= V \cdot \left[1 - s(h, w_S) \cdot O_S\right] \\
@@ -173,27 +162,25 @@ $$\begin{aligned}
 \Pi_{\text{book}}(W) &= V \cdot \left[1 - \big(1 - s(h, w_S)\big) \cdot O_W\right]
 \end{aligned} \tag{11}$$
 
-由此立即推导出**错盘（浅盘诱上 vs 浅盘阻上）的精算判别式**：
-- **浅盘诱上（False Shallow Bait）**：当做市商掌握内部信息知晓强队真实穿盘率 $p_2$ 极低（真实不胜率 $p_W$ 极高），但散户因强队名气依然重注强队时，若开深盘（如 `-1.0`）会吓退部分散户；做市商故意**降档浅开（如仅开 `-0.5` 或 `-0.25`）并搭配中低水（$w_S \le 0.85$）**，使散户误以为“门槛极低且水位安全”，将上盘注码占比 $s(h, w_S)$ 推高至 $\ge 80\%$，最终在状态 $W$（下盘打出）下实现 $\Pi_{\text{book}}(W) = V[1 - (1-s)O_W] \gg 0$ 的最大化通杀收割！
-- **浅盘阻上（Shallow High-Water Resistance）**：当强队真实胜率 $p_2$ 极高（正路必出），做市商为防止 $\Pi_{\text{book}}(S_2) = V[1 - s \cdot O_S] \ll 0$ 穿仓，必须压低上盘筹码占比 $s(h, w_S)$。此时做市商稳守让球门槛不退，但长期挂出**高水/满水（$w_S \in [0.98, 1.06]$）**，利用散户“怕高水爆冷”的心理将资金驱赶至受让端（降低 $s$），在开赛前最后窗口再迅速降水锁死赔付。
+**【本地策略】** 浅盘配低水、浅盘配高水作为两条对立解释。分别比较结算，检查全周期水位与欧指、大小球能否佐证。由报价推测的注额占比标为假设。
 
 ---
 
 ## 三、实证数据表与图表视觉规律转写（Tables & Figures）
 
-### 3.1 五大盘口层级做市指纹总表（SSOT 核心分类表）
+### 3.1 【本地策略】五大盘口层级做市指纹总表（SSOT 核心分类表）
 
 | 盘口层级 | 亚盘区间 | 散户心理与注码偏度 | 做市商核心风控重心 | 典型衍生战法映射 |
 | :--- | :---: | :--- | :--- | :--- |
 | **1. 深盘局** | $\le -1.0$（一球及以上） | 散户盲信豪门大胜穿盘，独赢低赔端筹码高度拥挤 | 严格区分“超低水真防穿盘”与“升盘满水高位派发 / 小球卡口锁 1 球小胜” | [ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)、[false-favorite-trap](../playbooks/false-favorite-trap.md)、[deep-water-resistance](../playbooks/deep-water-resistance.md) |
 | **2. 中盘生死/四分盘** | `-0.5`（半球）至 `-0.75`（半/一） | 半球为生死关口（赢球全赢、打平全输）；半一提供净胜 1 球赢半缓冲 | 核查欧指是否折合一球却卡死半一超低水拒不升盘（浅盘诱上），或半一高水实防净胜 1 球（让平） | [price-over-handicap](../playbooks/price-over-handicap.md)、[tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md) |
-| **3. 浅盘平半局** | `-0.25`（平手/半球） | 散户贪图“打平只输半”的便宜涌入让球方，或厌恶平局分流两头 | 双态分流：① 五巨头压平赔 $\le 3.35$ 锁平通吃上盘半数本金；② 受让方去水胜率领跑且暴砸时防受让方独赢 | [draw-compression-lock](../playbooks/draw-compression-lock.md)、[multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md) |
-| **4. 均势平手局** | `0.0`（平手盘） | 无明确正路上盘，散户受主客场与近期连胜/连败题材左右 | 严禁套用“低赔热门连降必出”；平局点概率未破 $45\%$ 前双选优先保留主场或低水防守端不败 | [reverse-inducement](../playbooks/reverse-inducement.md)、[late-whipsaw-wash](../playbooks/late-whipsaw-wash.md) |
+| **3. 浅盘平半局** | `-0.25`（平手/半球） | 平局使让球方输半 | 同时检查平赔压缩、受让方独赢及强方全赢的证据 | [平局压缩](../playbooks/draw-compression-lock.md)、[多机构共识](../playbooks/multi-book-consensus-collapse.md) |
+| **4. 均势平手局** | `0.0`（平手盘） | 平局全退本 | 分辨三端概率、主客表现和报价变化 | [反向诱导](../playbooks/reverse-inducement.md)、[临盘折返](../playbooks/late-whipsaw-wash.md) |
 | **5. 客让/强让反客为主局** | 客让 `-0.25` 及以上 | 散户受主队主场声势或客队历史低胜率误导，不敢信客队让球 | 弱旅或客队逆势跨档让球且临盘压低水，往往代表持久信息位移（真防客胜）；若客场名气队升盘挂满水且欧指反弹则为派发 | [tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)、[false-favorite-trap](../playbooks/false-favorite-trap.md) |
 
 ---
 
-### 3.2 错盘辨析：浅盘阻上 vs 浅盘诱上核心鉴别矩阵
+### 3.2 【本地策略】错盘辨析：浅盘阻上 vs 浅盘诱上核心鉴别矩阵
 
 当基本面强势方开出的亚盘显著浅于理论档位（例如排名、近况、主客场全面碾压，理论应让半/一或一球，实际仅开半球或平半）时，必须结合**盘变与水位轨迹**区分阻上与诱上：
 
@@ -202,7 +189,7 @@ $$\begin{aligned}
 | **盘口轨迹** | 初盘偏浅，后市**始终维持浅盘拒不升档**（或从深盘退回浅盘定格） | 初盘偏浅或正常，后市顶住压力稳守门槛 |
 | **水位特征** | 让球方给**中低水甚至超低水（$\le 0.85$）**，让散户觉得“门槛低且稳赚” | 让球方长期挂**高水（$0.98 \sim 1.06$）**制造“赢盘太难、随时爆冷”的恐慌 |
 | **欧亚联动** | 欧指单边压低主胜配合造热，但平博亚盘拒绝升盘承担净胜球风险 | 平博与主流欧指去水胜率稳固，大小球与进攻底牌支撑 |
-| **真实底牌** | **让球方不胜（平局或受让方爆冷）** | **让球方顺利胜出（高水阻挡散户跟风成功）** |
+| **待检验的结果分支** | 平局或受让方爆冷 | 让球方胜出 |
 
 ---
 
@@ -226,9 +213,9 @@ $$\begin{aligned}
 
 ### 3.4 亚盘盘型经验频率与 Constantinou 23 级实力评级差（证据子卡渐进式路由）
 
-> Hegarty & Whelan (2023) 84,230 场亚盘盘型经验频率与走水率全表（`.25` 盘占 $34.73\%$，走水/半退率 $29.26\%$；整数盘走水率 $28.33\%$；`.75` 盘强队全赢率 $30.31\%$、赢半率 $25.62\%$）及 Constantinou (2022) 23 级实力评级差（RDL）向期望净胜球映射表已归口至同源证据子卡：
-> - **Hegarty & Whelan (2023) Tables 3, 4, 6, 7**：[hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)
-> - **Constantinou (2022) Figures 3–4 (23 RDL Regimes)**：[constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)
+> Hegarty & Whelan 的 Table 6（PDF 第 27 页）共 84,230 场，整数盘、`.25`、`.75` 的退本频率分别为 28.33%、29.26%、25.62%。`.75` 的强方全赢实际频率为 30.31%。[^hegarty_whelan_2023]
+> - [Hegarty & Whelan 证据表](../evaluation/hegarty-whelan-2023-tables.md)
+> - Constantinou 的 23 档评级差见 Table 4（PDF 第 8 页）、Figure 3（第 13–14 页）及 Table 8（第 16 页）。[^constantinou_2022_ah_1x2] [Constantinou 证据表](../evaluation/constantinou-2022-tables.md)
 
 ---
 
@@ -251,30 +238,25 @@ $$\begin{aligned}
 
 ### 4.1 十步推演中的档位定性与三盘耦合审计
 
-1. **第 1 步（亚盘初盘骨架与实盘/错盘定性）**：
-   - 对照两队基本面实力差（§3.6 RDL 期望净胜球映射）与 [asian-handicap-euro-mapping](asian-handicap-euro-mapping.md) 的 7 级折算标尺，先判定初盘属于五大盘口层级中的哪一层（写入契约卡 `盘口层级`），以及退本属性属于 `全退本`、`半退本` 还是 `无退本`（写入 `退本结构`）；
-   - 若基本面强队开盘显著浅于理论档位，立即启动 §3.2 **浅盘阻上 vs 浅盘诱上**四维矩阵审查：拒绝升档且挂 $\le 0.85$ 超低水顺滑吸筹者定性为**浅盘诱上**；稳守门槛且挂 $0.98 \sim 1.06$ 高水阻截并在临盘回落者定性为**浅盘阻上**。
-2. **第 3 步 & 第 7 步（大小球与亚盘 $(T, D)$ 联合奇偶锁审计）**：
-   - 对照 §3.5 联合奇偶锁矩阵，检查亚盘让球门槛 $h$ 与大小球盘口 $T$ 是否存在结构性卡口。凡深盘（`-1.0 / -1.25`）伴随大小球退盘或高水卡死在 `2.25 / 2.5`、且客队具备破门能力（$Y \ge 1$ 概率高）时，由于客队进 1 球后主队穿盘必须打入 $\ge 3$ 球（总进球 $T \ge 4$），小球约束直接锁死主队最多一球小胜（$2\text{-}1$，对应 $D=+1$ 让平）或平局（$1\text{-}1$，对应 $D=0$），触发 [ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)。
-3. **第 8 步 & 第 9 步（三端落槌与让球玩法校准）**：
-   - 在半/一盘（`-0.75`）与一球盘（`-1.0`）中，牢记 Hegarty & Whelan (2023) Table 6 的实证基准：`.75` 盘强队净胜 $\ge 2$ 球全赢穿盘率仅 $30.31\%$，恰好净胜 1 球（赢半）占 $25.62\%$；因此除非大小球大球低水共振且亚盘超低水真防穿盘，否则严禁盲目单挑让胜穿盘，必须重点防范净胜 1 球（让平）或下盘受让爆冷。
+**【本地策略】** 第 1 步登记 `盘口层级` 与 `退本结构`。档位与预期不同，按 §3.2 检验两种解释。
+
+第 3、7 步按 §3.5 核对深让与大小球的比分交集，区分大小球报价和实际得分约束。第 8、9 步分别写清全赢、退本和失守路径，并对齐前台和后台赛果。参见 [欧亚折算](asian-handicap-euro-mapping.md) 及 [大小球与让球背离](../playbooks/ou-handicap-divergence.md)。
 
 ---
 
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
-- **禁止脱离基本面空谈深浅**：真正具备两球以上碾压实力的榜首强队开出一球/球半属于**实盘**而非深盘错盘；名气大但攻防破产的伪强队开出平半已属**名气深开错盘**。
-- **禁止单凭一瞬间的水位定冷热**：必须将【盘位 + 水位 + 时间序列（$t_0 \to t_{\text{ext}} \to t_{\text{latest}}$）+ 主流机构共识度】四维联审，单截面的 0.80 水或 1.05 水不能单独作为拍板依据。
-- **禁止在均势平手盘（`0.0`）硬套上盘模版**：Hegarty & Whelan (2023) Table 6 证明整数盘强弱全赢概率完全对称（$35.50\%$ vs $36.17\%$，平局走水 $28.33\%$），平手盘不存在天然正路上盘，严禁套用深盘“低赔连降必出”逻辑。
+- **【本地策略】** 档位与水位须结合基本面、全周期时序及跨机构共识。
+- 整数盘全组的强弱全赢实际频率为 35.50% 与 36.17%，走水频率 28.33%（Table 6，PDF 第 27 页）。这一组包含不同整数盘口，平手盘按主队为强方编码。[^hegarty_whelan_2023]
 - **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[odds-timeseries-dynamics](odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[price-over-handicap](../playbooks/price-over-handicap.md)、[tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)、[draw-compression-lock](../playbooks/draw-compression-lock.md)、[ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)、[false-favorite-trap](../playbooks/false-favorite-trap.md)、[late-whipsaw-wash](../playbooks/late-whipsaw-wash.md)、[deep-water-resistance](../playbooks/deep-water-resistance.md)。
 
 ---
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 6–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
+[^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 9–10、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)
 [^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), pp. 3–17；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
 [^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 6, 17–28；见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
-[^feng_2017_goals]: Feng, Polson & Xu (2017), *Dynamic goal scoring processes and Premier League betting market efficiency* (`arXiv:1604.03614v5`), pp. 3–12；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
-[^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–7；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
-[^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *Bayesian Time-Weighted Dynamic Models for Football Match Prediction* (`arXiv:2508.05891`), pp. 4–10；见 [macri-2025-tables](../evaluation/macri-2025-tables.md)。
+[^feng_2017_goals]: Feng、Polson 与 Xu，arXiv:1604.03614v5，PDF 第 4–5、19 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
+[^egidi_2018_bayesian_odds]: Egidi、Pauli 与 Torelli，arXiv:1802.08848，PDF 第 10–11 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
+[^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 2–5 页。[原典证据表](../evaluation/macri-2025-tables.md)

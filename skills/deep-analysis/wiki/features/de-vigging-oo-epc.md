@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: OO-EPC 等置信收益去水与概率主权基准
-description: 东京大学 Goto (2026) OO-EPC 凸优化去水算法、FL-GLM 冷热偏差幂律校准、抽水溢价审计、四大做市流派分工与三大跨流派合谋算子（掩护出货/共振设防/内幕警报）。
+description: Goto 等的 OO-EPC 解析去水、FL-GLM 样本校准，以及本地机构流派与跨流派判读算子。
 tags:
   - oo-epc
   - de-vigging
@@ -11,8 +11,8 @@ tags:
   - collusion-operators
 status: stable
 generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+  by: "codex/wiki-provenance-repair"
+  at: "2026-11-21T17:49:08Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -34,8 +34,7 @@ sources:
     year: 2021
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
-  \ Markets? (NBER w9422, pp. 1–42, Table I–VI)"
+    title: "How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER w9422)"
     x-authors: "Steven D. Levitt"
     year: 2004
   - id: kaunitz_2017_mispricing
@@ -62,21 +61,21 @@ usage_window:
   to: "2026-11-15T07:40:00Z"
 not:
   - term: 心算或比例归一近似替代 OO-EPC
-    why: 比例归一（Multiplicative Conversion）假定庄家在所有赛果上均匀抽水（等价于假设幂律参数 beta=1.0），忽视了庄家在长尾高赔端承担的巨大赔付方差（Favorite-Longshot Bias），且大模型心算极易引入主观迎合偏差。
+    why: 比例去水与 OO-EPC 采用不同假设。原论文在 Algorithm 5 的正性条件失效时使用比例回退。
     instead: "采用等盈利置信度 OO-EPC 算法获得去水概率与抽水率，区分商业市场与高抽水零售体制（详见 [06-bookmaker-industrial-organization-and-bettor-biases](bookmaker-io-and-biases.md)）。"
   - term: 单凭欧指 OO-EPC 去水概率直接拍板最终 1X2 结论
-    why: OO-EPC 仅反映 1X2 单市场隐含共识，且单参数 FLB 去水在高抽水商业机构上存在轻微的平局低估偏差（Goto 2026 Figure 1），无法单独识别欧指降赔引流而亚盘拒不升档的跨市场出货。
+    why: 单机构去水估计不能独立解释跨盘口价差，平局偏差需区分机构和算法。
     instead: "对照 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)\
   \ 与 [03-price-over-handicap](../playbooks/price-over-handicap.md) 做欧亚三盘联审。"
   - term: 在深盘（<=-1.0）触发掩护出货算子时前台 1X2 双选仅配“主胜+平局”而机械排除受让方独赢
-    why: 深盘热门注码高度拥挤（>=85%），受让方独赢处于绝对筹码真空（<=5%），做市商掩护出货时的最大净赔付甜点包含受让方直接爆冷赢球（Levitt 2004 乘积真理）。
+    why: 【本地策略】深盘筹码集中的方向需要注额验证，净赔付随赔率及资金比例共同变化。
     instead: "触发掩护出货算子时严禁首选让球优势方独赢；前后台必须满足双盘自洽，后台让球落槌让负（受让赢盘），前台双选必须覆盖受让端爆冷（详见 [07-false-favorite-trap](../playbooks/false-favorite-trap.md)\
   \ 与 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。"
 ---
 
 # OO-EPC 等置信收益去水与概率主权基准
 
-> **唯一真家（SSOT）**：本概念卡是全系统**推演第 2 步（欧洲指数分析）**、**四大做市流派分工（`尖锐标杆` / `商业散户零售` / `欧陆体系防守哨兵` / `交易所与共识池`）**、**三大跨流派机构合谋判别算子（`【掩护出货算子】` / `【共振设防算子】` / `【内幕警报算子】`）**以及东京大学 Goto, Takeishi & Yairi (2026) **OO-EPC 与 FL-GLM 完整数学理论与 90,014 场实证数据**的唯一权威宿主。
+> 本卡用于第 2 步欧指去水。§1.3 是本系统四类机构和三个算子的归口，去水和拟合结果以 Goto 等原典为准。
 
 ---
 
@@ -84,49 +83,39 @@ not:
 
 ### 1.1 有效市场假说（EMH）下的去水刚需与两大心算失真
 
-博彩机构开出的胜平负赔率 $(O_{\text{主}}, O_{\text{平}}, O_{\text{客}})$ 并非无偏概率倒数，而是叠加了非对称风险溢价与抽水（Overround / Margin）的报价。在有效市场假说（Efficient Market Hypothesis, EMH; Malkiel, 1989）下，比赛胜负相关的全部公开与半公开信息（主场优势、球员能力、战术体系、伤停与战意）均已被做市商精算团队吸收并映射进实时赔率之中，使得赔率隐含概率的预测精度显著优于官方排名体系（Leitner et al., 2010; Goto et al., 2026, p. 1）[^goto_2026_oo_epc]。大语言模型不具备高精度凸优化浮点运算能力，若在推演中心算去水概率，极易产生两类系统性失真：
-1. **迎合偏见（Confirmation Bias）**：为迎合主观倾向捏造虚高概率；
-2. **长尾冷门偏差（Favorite-Longshot Bias, FLB）**：简单按比例归一（Proportional / Multiplicative Normalization）假设庄家在热门与冷门上均匀抽水，忽视了庄家在长尾高赔端承担的巨大赔付方差（Griffith, 1949; Hodges et al., 2003）。
+Goto 等把胜平负报价转换为市场隐含概率。设 $q_i=1/O_i$，在单一胜出市场，账面概率和为 $s=\sum_iq_i$，超额为 $s-1$。归一化估计的质量需要用实际赛果评估。[^goto_2026_oo_epc]
 
-本系统统一采用东京大学 Kaito Goto, Naoya Takeishi & Takehisa Yairi (2026) 提出的 **OO-EPC（Odds-Only Equal-Profitability-Confidence）** 模型与 **FL-GLM（Favourite-Longshot-Bias-Adjusted Generalised Linear Model）** 理论框架[^goto_2026_oo_epc]：
-- 庄家扣减抽水并非等比均摊，而是依据各赛果项的标准误差 $\sigma_i = \sqrt{1 - x_i^{-1}}$（或记作 $SE_i = \sqrt{1 - \pi_i}$）进行等置信度回退扣减，满足等盈利置信度条件 $(x_i^{-1} - \hat{y}_i)/\sqrt{1 - x_i^{-1}} = z$（即 $(q_i - \pi_i)/\sqrt{1 - \pi_i} = c$，Goto et al., 2026, Algorithm 5, Table 1–4, pp. 2–9）[^goto_2026_oo_epc]；
-- 低赔热门端方差极小、抽水率低，高赔长尾端方差极大、风险溢价高[^levitt_2004_bookmaker]；
-- 扣减后的三项无偏隐含概率严格满足全概率公理：$\pi_{\text{主}} + \pi_{\text{平}} + \pi_{\text{客}} = 1.000000$，并作为层次贝叶斯模型中的庄家先验基准（Egidi et al. 2018, Table 1–3, pp. 3–9；Mandadapu 2024, Table I–X, pp. 2–8）[^egidi_2018_bayesian_odds][^mandadapu_2024_ml_odds]；
-- **跨机构去水共识与期望值（EV）精算**：当目标机构报价 $O_i^{\text{target}}$ 偏离平博/多机构去水共识 $\pi_i^{\text{OO-EPC}}$ 时，期望收益率为 $\text{EV}_i = \pi_i^{\text{OO-EPC}} \cdot O_i^{\text{target}} - 1$（Kaunitz et al. 2017, Table 1, pp. 6–12）[^kaunitz_2017_mispricing]，赛后通过 CORP 保序回归校准度分解 $\bar{S} = \text{MCB} - \text{DSC} + \text{UNC}$ 审计概率可靠性（Dimitriadis et al. 2021, pp. 1–6）[^dimitriadis_2021_corp]。
+Egidi 研究的是基础归一化或 Shin 后的赔率信息先验。Mandadapu 给出概率与十进制赔率的倒数换算及分类结果，两者均未使用 OO-EPC。[^egidi_2018_bayesian_odds][^mandadapu_2024_ml_odds]
 
-### 1.2 传统去水算法（Multiplicative / Shin / Power）与传统多参数 GLM 的四重理论证伪
+**【本地策略】** 借用市场概率估算给定十进制赔率的净期望 $p_i O_i-1$。Kaunitz 论文的共识和触发式另见 [共识与错价](consensus-and-mispricing-arbitrage.md)。赛后可用 CORP 分解 $\bar S=\mathrm{MCB}-\mathrm{DSC}+\mathrm{UNC}$ 检查概率可靠性。[^kaunitz_2017_mispricing][^dimitriadis_2021_corp]
 
-Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–2024 赛季，覆盖五大机构）上从公理推导与实证检验两个层面，系统证伪了现有纯赔率去水方法与传统广义线性模型的隐含假设：
+### 1.2 去水假设与样本检验
 
-1. **比例去水法（Multiplicative Conversion, Chernov & Vovk 2009）的“等额期望亏损假设”破产**：
-   比例去水法假定赌客在所有赛果上承受相等的期望亏损率 $(1 - t/s)$（其中 $t$ 为胜出赛果数，$s = \sum x_i^{-1}$ 为账面总概率 Booksum）。根据 Goto et al. (2026) 的 **Property 5**，比例去水法等价于在 FL-GLM 模型中强行假设幂指数 $\beta = 1.0$（即市场不存在任何 FLB）。然而 Table 4 实证显示，五大机构的拟合幂参数 $\beta$ 全部显著大于 $1.0$（介于 $1.06 \sim 1.15$，校准倒数口径 $\alpha = 1/\beta \in [0.864, 0.912] < 1.0$），证明比例去水系统性高估冷门胜率、低估热门胜率。
-2. **Shin 转换（Numerical Shin, Štrumbelj 2014; Analytical Shin, Kizildemir et al. 2025）的“内幕交易驱动抽水假设”破产**：
-   Shin (1991, 1992) 假设庄家通过压低高赔率来防范占比为 $z$ 的内幕知情交易者（Insiders）。Goto et al. (2026) 通过 **Proposition 1** 与 **Proposition 2** 严格证明：无论是假设仅胜出赛果存在内幕者的数值变体，还是允许任意赛果存在内幕者的解析变体，当内幕比例趋于零（$z_\beta \to 0$ 或 $z_i \to 0$）时，均导出账面总概率 $s \to t$（即赔率退化为无抽水公平赔率）。这意味着：**若 Shin 假说成立，则抽水越薄（Booksum $s$ 越小）的市场，由于参与其中的知情内幕者越少，其赔率精度应当越差（Log-Loss 越高）**。但 Table 3 跨赛季实证表明，五大机构的平均 Booksum 与平均 Log-Loss 之间仅呈微弱正相关（$r \in [0.0661, 0.1085]$，即抽水越厚反而误差略大），且 $p$-value 全部高达 $0.4093 \sim 0.6159$（远超 $0.05$），彻底证伪了 Shin 转换的核心前提。
-3. **幂律去水法（Power Conversion, Clarke et al. 2017）的“无截距归一化假设”破产**：
-   Power 去水法通过数值迭代寻找常数 $\beta$ 使 $\sum_{i=1}^k x_i^{-\beta} = t$。根据 **Property 6**，该算法等价于在幂律回归 $\hat{y}_i = \exp(\beta_0) x_i^{-\beta}$ 中强行假定归一化截距项恒等于 $1.0$。然而 Table 4 显示，五大机构未强行截断前的平均归一化项均显著偏离 $1.0$（原始分母均值 $0.95 \sim 0.98 < 1.0$，校准倒数口径 $\bar{Y} \in [1.024, 1.094] > 1.0$），证明无截距幂律假设与真实赔率分布矛盾。
-4. **传统多参数 GLM（Multinomial & Ordered Logistic Regression）的“重复拟合 EMH 已捕获关系”破产**：
-   多项逻辑回归（Baxter, 1990）试图拟合不同选项赔率间的组合关系，序数逻辑回归（McCullagh, 1980）试图拟合赔率间的序数等级关系。然而在 EMH 下，做市商开出的赔率本身已经完整吸收了选项间的相对强弱与序数信息；用多参数模型重复拟合这些关系只会引入过拟合噪音，导致样本外 Log-Loss 全面劣于仅用单参数修正 FLB 的 FL-GLM（Table 2）。
+- **比例去水** 对各项施加同一比例，相当于 FL-GLM 的 $\beta=1$（Property 5）。Table 4 的拟合点估计为 1.06–1.15。
+- **Shin 转换** Table 3 的相关系数为 0.0661–0.1085，$p$ 值为 0.4093–0.6159。机构和赛季均值的比较未检出显著相关，样本没有为论文讨论的 Shin 前提提供显著支持。
+- **Power 法** 逐场选指数使概率和归一。Table 4 的 FL-GLM 平均归一化项为 0.95–0.98。
+- **传统 GLM** Table 2 的样本中，FL-GLM 显著优于另两种 Logistic 模型。以上是特定数据、指标与模型的比较（PDF 第 8–10 页）。[^goto_2026_oo_epc]
 
-### 1.3 四大做市流派分工与三大机构合谋判别算子（Faction Stratification & Collusion Operators）
-
+### 1.3 【本地策略】四大做市流派分工与三大机构合谋判别算子（Faction Stratification & Collusion Operators）
+以下机构分类、算子参数、时间窗口和分流条件属于本系统规则。报价共振用作复核信号。涉及真实注额、机构意图或内幕的判断须单列证据或标作假设。[^levitt_2004_bookmaker]
 1. **四大做市流派全谱系分工（戒除平博一言堂，每场强制至少 2 类不同流派交叉对质）**：
-   - ① **尖锐标杆流派（Low-Margin Sharp Anchor）**：平博（Pinnacle）、易胜博、沙巴（IBC/SBO）——抽水极低（`2.0%~2.5%`）、欢迎职业大单套利，其 OO-EPC 去水概率位移 $\Delta P_{\text{devig}}$ 与亚盘水位位移 $\Delta w$ 代表真实聪明钱底牌；
-   - ② **商业散户零售流派（Mass-Retail Market Makers）**：皇冠（Crown）、Bet365、188Bet、伟德——直面全球海量散户注码，常通过单边压低热门标称赔率营造“稳胜”假象引流出货；
-   - ③ **欧陆体系防守哨兵流派（European System Sentinels）**：威廉希尔（William Hill）、立博（Ladbrokes）、澳彩（Macauslot）、SNAI、Interwetten、Bwin——擅长在本土联赛与平局/受让端提前锁死赔付安全垫；
-   - ④ **交易所与共识池流派（Exchange & Consensus Pool）**：必发（Betfair）、香港马会（HKJC）、Marathon、Betway、Unibet、Paddy Power、10Bet——提供市场撮合深度与特许资金池交叉印证。
-   - **⚠️ 中国体彩物理隔离铁律**：体彩返还率约 $88\%$，不属于国际做市流派，**100% 隔离于“X 家主流机构同向下调/设防”计数分子分母之外**；唯一法定用途是与平博比对【体彩平博剪刀差】（详见 [crushing-vig-suppression](../playbooks/crushing-vig-suppression.md) 与 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。
+   - ① **尖锐标杆流派** 平博、易胜博、沙巴（IBC/SBO）。
+   - ② **商业散户零售流派** 皇冠、Bet365、188Bet、伟德。
+   - ③ **欧陆体系防守哨兵流派** 威廉希尔、立博、澳彩、SNAI、Interwetten、Bwin。
+   - ④ **交易所与共识池流派** 必发、香港马会、Marathon、Betway、Unibet、Paddy Power、10Bet。
+   - **体彩物理隔离** 体彩独立作体彩平博剪刀差，不计入国际机构同向变化的分子和分母。
 2. **三大跨流派机构合谋判别算子（Pinnacle × Retail × Sentinel 双轴测度）**：
-   - ① **【掩护出货算子】（特许/商业做热诱买 vs 尖锐/交易所逆势派发）**：特许彩池（体彩 / 马会）或部分商业庄单边大幅压低热门标称赔率造势（与平博形成 $\ge +3.5\%$ 的去水剪刀差），但尖锐标杆平博**全周期（严格按初盘 $t_0 \to$ 终盘 $t_{\text{latest}}$ 核算，严禁截取日内脉冲高点 $t_{\text{ext}}$ 伪造降赔）** OO-EPC 去水胜率实质逆向下跌（$\Delta P_{\text{devig}}(t_0 \to t_{\text{latest}}) \le -1.5\%$，或出现真實欧亚背离 $\Delta_{\text{AH-1X2}} = w_{\text{actual}} - w_{\text{fair}}(h) \ge +0.08$）、必发交易所热门胜赔较初盘明显拉升、欧陆哨兵（威廉 / 10Bet）逆势压低受让独赢或平赔，且亚盘（皇冠 / 易胜博 / 平博）退盘或在临盘最后 3–6 小时内上盘水位实质恶化（$\Delta w_{\text{late}} \ge +0.04$） ➔ **定性为掩护出货，严禁首选让球优势方独赢，亦严禁误套《战法 01 假摔震仓》或《战法 09 共振真防》**。
-     - **【浅盘公允高水、升盘阻上与借伤洗盘恢复 `-0.25` 门槛免疫边界 vs 初盘受让低水强升满水诱上否决律】**：在平手升平半（`0.0 -> -0.25`）、死守平半（`-0.25`）或**早中盘借重度公开伤停（如缺阵 $\ge 6$ 人）从 `-0.5` 恐慌退至 `0.0` 平手洗盘后、临盘 6h 内主流 $\ge 5/7$ 家亚盘（含平博 / 皇冠 / Bet365）集体重新升回 `-0.25` 恢复让球门槛**的浅盘局中，只要让球方平博终盘 OO-EPC 去水胜率 $\pi_{\text{fav}}^* \ge 40.0\%$ 稳居三项第一、实盘贴水满足 $\Delta_{\text{AH-1X2}} = w_{\text{actual}} - w_{\text{fair}}(-0.25) \le +0.05$ 且**未触发下方假升盘诱上条件**，即属零背离公允自洽、升盘或临盘恢复门槛高水阻上护上盘，免疫【掩护出货算子】。**但若同时满足：① 初盘为 `0.0`（平手）且现受让方在初盘处于 $\le 0.88$ 低水优势侧（现让球方初盘 $\ge 0.96$ 高水）；② 后市逆初盘强升至平半（`0.25` 或客让 `-0/0.5`），但平博欧指让球方独赢仍 $\ge 2.40$（$\pi_{\text{fav}}^* < 41.5\%$）且全市场主流亚盘临盘让球方水位 100% 高挂 $\ge 1.00$ 满水/超高水（受让方压在 $\le 0.88$ 低水）；③ 大小球死锁在 $\le 2.0$ 球极小盘（或体彩 / 马会 借名气与伤停单边压低让球方引流），则 100% 触发【掩护出货算子（平手强升平半满水诱上）】，严禁选让球方独赢，双选强制反转锁定受让方不败（【受让胜+平】）！**
-     - **深盘大热客胜/受让爆冷对冲与退档整球盘吸筹警报（Underdog Upset Hedge，Levitt 2004 乘积真理）**：在深盘热门局（让球 $\le -1.0$ 或 $-1.25$）中，散户筹码过度拥挤于优势方（$w_{\text{fav}} \ge 85\%$），受让方独赢处于全市场绝对筹码真空（$w_{\text{dog}} \le 5\%$）。触发【掩护出货算子】（含**亚盘从 `1.5/1.25` 深盘连退至 `1.0` 整球盘降低走水门槛吸筹 + 平博欧指主胜暴涨 $\ge +0.15$ 去水暴跌 $\ge 5.0\%$ + 大小球逆势从 `2.75` 升至 `3.0` 球大盘 + 必发平赔大幅拉高 $\ge +0.50$ 走两头**）时，做市商最小净赔付落点直指受让端爆冷（受让方独赢或冷平），后台让球盘强制落槌【让负】（受让方赢盘），前台 1X2 **严禁以“1球小胜走水也赢半下盘”或“双方伤停对冲”为借口保留热门独赢为首选**，双选必须直接覆盖**受让方爆冷独赢**（如【负+平】或【胜+负】）！
-   - ② **【共振设防算子】（全流派真金白银封口）**：优势方虽伴随公开伤停或轮换利空，但欧陆哨兵、商业零售庄与尖锐平博同步压低赔率与亚盘贴水（$\le 0.85 \sim 0.88$），且平博 OO-EPC 去水绝对胜率实质性抬升（$\Delta P_{\text{devig}} \ge +1.5\%$）、亚盘稳守或升档 $\rightarrow$ **定性为全流派共振设防，顺庄正路打穿**（参见 [tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)）。
-   - ③ **【内幕警报算子】（暗度陈仓锁让球/防逼平）**：商业零售庄表面下调平赔引流，而欧陆哨兵锁死高平赔却在让球盘受让端/一球门槛贴极限超低水，或尖锐平博在临盘独自单边暴砸受让端且亚盘同步下砸 $\ge 0.08$ 水（或体彩关闭单固 `普通胜平负未开售`） $\rightarrow$ **定性为暗度陈仓，锁定让球不败（让平/让负）或冷平通杀**（参见 [crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)）。
+   - ① **【掩护出货算子】** 检查特许或商业报价与平博分化、欧亚贴水背离和交易所方向。参考参数为去水剪刀差至少 3.5 个百分点、平博相对初盘下降至少 1.5 个百分点或欧亚贴水差至少 `+0.08`，以及亚盘退档或临盘贴水上升至少 `+0.04`。用全周期同口径核对。
+     - **浅盘复核** 平手升平半、守平半或退档后恢复平半时，比较动态公允贴水。`+0.05` 为本地复核参照。恢复平半的典型本地情景为临盘 6 小时内至少 5/7 家恢复盘位，且平博让球方去水概率居首并达到 40%。若初盘偏向现受让方（贴水 ≤0.88，现让球方 ≥0.96），升平半后强方报价仍 ≥2.40、上盘贴水 ≥1.00，且大小球线 ≤2.0，另核对假升盘诱上解释。公允计算见 [欧亚折算 §2.5](asian-handicap-euro-mapping.md#L262)。
+     - **深盘复核** 整球档退档伴随大球升档、优势方去水下跌时，审查受让独赢、平局及退本分支。`-1.50/-1.25` 退至 `-1.00`，同时参考平博独赢涨幅 `+0.15`、去水胜率下移 5 个百分点、大小球 `2.75→3.0` 及必发平赔抬升 `+0.50`，作为本地组合示例。**【假设数值算例】** 优势方筹码占 85%、受让方独赢占 5% 只用于比较净赔付情景。[净赔付恒等式](bookmaker-io-and-biases.md#L69) [多机构共识](../playbooks/multi-book-consensus-collapse.md)
+   - ② **【共振设防算子】** 对照跨流派同步变动、亚盘稳守或升档。贴水 `0.85–0.88`、平博去水抬升 `1.5` 个百分点作复核参数。[分层设防](../playbooks/tiered-defense-mismatch.md)
+   - ③ **【内幕警报算子】** 单庄急调且受让端出现同盘位跨市场响应时登记异常。亚盘贴水下降 `0.08` 可作提示，进一步核对停盘、采样时差及公开消息。[压赔压制](../playbooks/crushing-vig-suppression.md)
 
 ---
 
 ## 二、数学模型、定理与核心公式推导
 
-本节完整收录 Goto, Takeishi & Yairi (2026, pp. 2–7, 11) 的全部 6 个核心算法（Algorithms 1–6）、5 个理论命题（Propositions 1–4, 7）与 2 个等价性质（Properties 5–6）的严格数学推导。
+以下公式整理自 Goto 等（PDF 第 3–7、11 页），以足球单场仅一个胜出赛果为主要应用范围。[^goto_2026_oo_epc]
 
 ### 2.1 四类现有纯赔率去水算法数学定义（Algorithms 1–4）
 
@@ -147,19 +136,9 @@ Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–
    初始化幂常数 $\beta = 1.0$ 与极小正步长 $\alpha > 0$，当 $\sum_{i=1}^{k} x_i^{-\beta} > t$ 时递增 $\beta \leftarrow \beta + \alpha$，终止时输出：
    $$\hat{y}_i = x_i^{-\beta}, \quad i = 1, \dots, k$$
 
-### 2.2 Shin 转换极限命题与证明（Propositions 1 & 2）
+### 2.2 Shin 转换的极限（Propositions 1 & 2）
 
-- **Proposition 1**：*当成功赛果数 $t=1$ 时，随着内幕交易者比例 $z_\beta \to 0$，数值版 Shin 转换（Algorithm 2）下的博彩赔率逼近公平赔率（$s \to 1$）。*
-  **证明**：对 Algorithm 2 的 $\hat{y}_i$ 取 $z_\beta \to 0$ 极限：
-  $$\lim_{z_\beta \to 0} \hat{y}_i = \lim_{z_\beta \to 0} \frac{\sqrt{z_\beta^2 + 4(1 - z_\beta)\frac{x_i^{-2}}{s}} - z_\beta}{2(1 - z_\beta)} = \frac{\sqrt{4 \cdot \frac{x_i^{-2}}{s}}}{2} = \frac{x_i^{-1}}{\sqrt{s}}$$
-  对全部 $k$ 个赛果求和并代入全概率归一化条件 $\sum_{i=1}^{k} \hat{y}_i = 1$：
-  $$\lim_{z_\beta \to 0} \sum_{i=1}^{k} \hat{y}_i = \sum_{i=1}^{k} \frac{x_i^{-1}}{\sqrt{s}} = \frac{1}{\sqrt{s}} \sum_{i=1}^{k} x_i^{-1} = \frac{s}{\sqrt{s}} = \sqrt{s} = 1 \implies s = 1$$
-  故当 $z_\beta \to 0$ 时必有 $s \to 1$，证毕。$\blacksquare$
-
-- **Proposition 2**：*随着内幕交易者比例 $z_i \to 0$，解析版 Shin 转换（Algorithm 3）下的博彩赔率逼近公平赔率（$s = t$）。*
-  **证明**：对 Algorithm 3 的中间概率 $\hat{y}_i$ 取 $z_i \to 0$ 极限得 $\lim_{z_i \to 0} \hat{y}_i = \frac{x_i^{-1}}{\sqrt{s}}$，求和得 $\lim_{z_i \to 0} \sum_{i=1}^{k} \hat{y}_i = \sqrt{s}$。此时归一化因子 $t^* = \frac{1}{t}\sum_{i=1}^{k} \hat{y}_i \to \frac{\sqrt{s}}{t}$，归一化概率收敛为：
-  $$\bar{\hat{y}}_i = \frac{\hat{y}_i}{t^*} \xrightarrow{z_i \to 0} \frac{x_i^{-1} / \sqrt{s}}{\sqrt{s} / t} = \frac{x_i^{-1} \cdot t}{s}$$
-  结合 $z_i = \frac{(s-1)(c_i^2 - s)}{s(c_i^2 - 1)} \to 0$ 导出账面总概率满足 $s = t$，证毕。$\blacksquare$
+原文在第 3–4 页讨论内幕参数趋零的极限。数值变体在单一胜出且概率和为 1 的约束下得到 $s\to1$。解析变体归一化后的极限为比例转换。若 $s=t$，限值等于赔率倒数。不能仅由归一化后概率和为 $t$ 反推出 $s=t$。[^goto_2026_oo_epc]
 
 ### 2.3 OO-EPC 等盈利置信度去水模型推导（Proposition 3 & Algorithm 5）
 
@@ -173,7 +152,7 @@ Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–
   $$\sigma_i = \sqrt{\frac{x_i^{-1}\left(1 - x_i^{-1}\right)}{x_i^{-1}}} = \sqrt{1 - x_i^{-1}}, \quad i = 1, \dots, k$$
   为使所有赔率倒数扣减相同倍数 $z$ 的标准误差后总和恰好等于成功赛果数 $t$，统一扣减系数 $z$ 为：
   $$z = \frac{\left(\sum_{i=1}^{k} x_i^{-1}\right) - t}{\sum_{i=1}^{k} \sigma_i} = \frac{\left(\sum_{i=1}^{k} x_i^{-1}\right) - t}{\sum_{i=1}^{k} \sqrt{1 - x_i^{-1}}}$$
-  若满足全正性约束 $\forall i,\; z < \frac{x_i^{-1}}{\sigma_i}$（在 90,014 场足球历史库中满足率 $> 99.9\%$），则直接输出 OO-EPC 去水概率向量；否则回退运行 Algorithm 1：
+记 $q_i=x_i^{-1}$。论文 Algorithm 5 第 6 步严格要求对每项 $z<q_i/\sigma_i$，即每个候选输出 $q_i-z\sigma_i>0$。若任一项不满足，包括等于零，作者在实验中按 Algorithm 1 对同一组赔率做比例回退（PDF 第 5–6 页）。足球样本正性约束通过率超过 99.9%。
   $$\hat{y}_i = x_i^{-1} - z\sigma_i = \frac{1}{x_i} - \left(\frac{\sum_{j=1}^{k} x_j^{-1} - t}{\sum_{j=1}^{k} \sqrt{1 - x_j^{-1}}}\right)\sqrt{1 - \frac{1}{x_i}}, \quad i = 1, \dots, k$$
 
 ### 2.4 FL-GLM 广义线性模型、等价性质与双参数平局扩展（Algorithm 6, Proposition 4, Properties 5–6, Proposition 7）
@@ -183,46 +162,40 @@ Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–
 - **Proposition 4**：*当传统幂律回归 $\hat{y} = \exp(\beta_0) X^{-\beta}$ 的固定截距项 $\exp(\beta_0)$ 被自适应归一化项 $\exp(\beta_{0,i}) = 1 / \sum_{j=1}^{k} X_{ij}^{-\beta}$ 替换时，幂律回归严格等价于 FL-GLM。*
 - **Property 5**：*当 $\beta = 1.0$ 时，FL-GLM 退化为比例去水法（Algorithm 1）：$\bar{\hat{Y}}_{ij} = X_{ij}^{-1} / \sum_{m=1}^{k} X_{im}^{-1}$。*
 - **Property 6**：*当移除归一化分母（即假定 $\sum_{j=1}^{k} \hat{Y}_{ij} = 1$）并将 $\beta$ 替换为逐场参数向量时，FL-GLM 退化为幂律去水法（Algorithm 4）：$\bar{\hat{Y}}_i = x^{-\beta}$。*
-- **Proposition 7（Log-Loss 与做市商赔付率等价定理）**：*自然对数损失函数 $L(y, \hat{y}) = -\frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{3} y_{ij} \ln(\hat{y}_{ij})$ 精确捕获做市商盈利能力。*
-  **证明**：设对同一胜出赛果，庄家 A 与庄家 B 的赔率分别为 $x_A, x_B$，相对赔付比率为 $u = x_B / x_A$。两者在该赛果上的对数损失之差为 $v = -\ln(x_B^{-1}) + \ln(x_A^{-1}) = \ln(x_B / x_A)$，故 $u = \exp(-v)$（或逆向比率 $\exp(v)$），证明平均 Log-Loss 之差直接决定公平赔率下的平均赔付比率，证毕。$\blacksquare$
-- **双指数平局扩展模型（Two-Parameter Draw-Specific Extension, Goto et al. 2026, p. 11）**：为消除单一全局参数 $\beta$ 对平局概率的系统性低估，将决胜项（主胜/客胜）与平局项分离赋予独立幂参数 $\beta_{\text{decisive}}$ 与 $\beta_{\text{draw}}$（满足 $\beta_{\text{draw}} < \beta_{\text{decisive}}$）：
-  $$\hat{Y}_{\text{decisive}} = X_{\text{decisive}}^{-\beta_{\text{decisive}}}, \qquad \hat{Y}_{\text{draw}} = X_{\text{draw}}^{-\beta_{\text{draw}}}, \qquad p\left(D \mid \{\beta_{\text{decisive}}, \beta_{\text{draw}}\}\right) = \sum_{i=1}^{n} \sum_{j=1}^{k} Y_{ij} \ln \bar{\hat{Y}}_{ij}$$
-
+- **Proposition 7（对数损失与赔率比）** 对同一赛果，若 $L_B-L_A=\ln(O_B/O_A)$，则 $O_B/O_A=\exp(L_B-L_A)$。均值差对应几何平均比率。该式不包含实际投注份额，不能直接给出庄家现金毛利。原文第 7 页的比值方向与所写指数符号有出入，此处按定义推导。[^goto_2026_oo_epc]
+- **双幂平局扩展（PDF 第 11 页）** 属于未来工作。作者假设若平局冷热偏差更弱，拟合出的平局幂小于决胜幂。该稿未报告双幂扩展的实证结果。[^goto_2026_oo_epc]
 ---
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
-> 为保持主概念卡聚焦四大流派分工、三大合谋判别算子、OO-EPC 公式推导与十步推演落地（`< 46,080` B 单次零截断直读），Goto et al. (2026) 在 90,014 场欧洲足球比赛及 9 届 Kaggle 预测竞赛上的全部实证表（Tables 1–7）与平局偏差图（Figures 1–2）已无损剥离至同源 OKF 证据子卡，按需直读：
-> - **Goto, Takeishi & Yairi (2026) Tables 1–7 & Figures 1–2**（五大机构 Log-Loss 夺冠表、Booksum 不相关性证伪表、FL-GLM 幂指数表与平局低估检验）：[goto-2026-tables](../evaluation/goto-2026-tables.md)
+足球样本为 football-data.co.uk **2012–2024 赛季、90,014 场、五家机构**（PDF 第 7 页）。另有 **9 届 Kaggle 大学篮球预测竞赛**的解法结果（第 11–12 页 Tables 5–7），其中 5 届进入前 10%。参赛方案含其他处理，成绩不能单独归因于 OO-EPC。[^goto_2026_oo_epc]
 
-| 博彩机构与流派定位（Goto Table 4 核心指纹） | 原始 FL-GLM 幂参数 $\beta$ | 校准稿幂常数 $\alpha$ | 校准稿均值归一化项 $\bar{Y}$ | 做市流派微观指纹解读 |
-| :--- | :---: | :---: | :---: | :--- |
-| **Pinnacle（尖锐标杆）** | **1.06** | **0.912** | **1.024** | 抽水最薄（2.4%），FLB 最小（$\beta=1.06$），且 OO-EPC 平局无显著低估（Figure 1） |
-| **Bet365（商业散户零售）** | **1.08** | **0.881** | **1.052** | 标准商业抽水（5.2%），中等冷门风险溢价 |
-| **William Hill / Bwin** | **1.12** | **0.879 / 0.875** | **1.058 / 1.068** | 欧陆哨兵：抽水 5.8%–6.8%，对长尾冷门施加高额安全垫 |
-| **Interwetten（欧陆哨兵）** | **1.15** | **0.864** | **1.094** | **抽水最厚（9.4%）且 FLB 最强（$\beta=1.15$）**：一旦独降冷门即高危设防 |
+Table 1（第 8 页）中 OO-EPC 在 Bet&Win、Interwetten、Pinnacle 的对数损失比较领先。Bet365 的 Numerical Shin、Power 及 William Hill 的 Power 显著优于 OO-EPC。Figure 1（第 8–9 页）报告 OO-EPC 在部分机构显著低估平局，Pinnacle 和 William Hill 未达显著。[^goto_2026_oo_epc]
+
+下表是第 9 页 **Table 4** 的两项原指标。全部 Tables 1–7、Figures 1–2 见 [Goto 证据表](../evaluation/goto-2026-tables.md)。[^goto_2026_oo_epc]
+
+| Bookmaker | FL-GLM 的 β | FL-GLM 归一化项均值 |
+| --- | ---: | ---: |
+| Bet365 | 1.08 | 0.98 |
+| Bet&Win | 1.12 | 0.96 |
+| Interwetten | 1.15 | 0.95 |
+| Pinnacle | 1.06 | 0.97 |
+| William Hill | 1.12 | 0.96 |
 
 ---
 
 ## 四、定价应用与事后审计
 
-商业市场与零售市场分别按 OO-EPC 算法剥离抽水，比较同机构初盘与最新盘的三端概率变化；高抽水零售报价不混入商业市场共识基准。
-
-拿到返回的去水概率与 `margin` 后，按四项规约执行微观指纹审计与落槌：
-
-1. **抽水率（Margin）风控指纹审计**：五大联赛商业机构常规抽水 `4.0%~6.5%`（平博 约 `2.0%~3.0%`，体彩 约 `11.5%~12.5%`）；若商业机构抽水异常拉升至 `8.0%+`，表明做市商对基本面存疑、主动加厚全盘安全垫；跨机构对比必须比较**去水隐含概率差**，严禁拿未去水表面赔率差直接判定设防。
-2. **抽水压缩 vs 真实概率位移**：若初终盘表面赔率微调但去水概率变化全部 $|\Delta P_{\text{devig}}| < 1.0\%$，定性为开球前常规返还率压缩（Margin Compression），严禁过度解读为单边诱阻。
-3. **去水胜率第一主权与平局补偿**：凡平博终盘 OO-EPC 去水胜率居首（$\ge 38\% \sim 40\%$）且亚盘维持让球/平手门槛，严禁因临盘小幅退水或剪刀差将其排除出双选篮子；依据 Figure 1，平博OO-EPC 平局无显著低估，而高抽水哨兵机构因统一 FLB 扣减会低估平局 $0.5\% \sim 1.5\%$，审计平局设防须以平博为主锚。
-4. **落槌与次选防线**：破除散户表面赔率半数错觉（如 `2.10` 去水仅 `46.06%`，不败率 `53.94%`）；将去水胜率对照 [asian-handicap-euro-mapping](asian-handicap-euro-mapping.md) 7 级标尺检验欧亚张力；当受让方去水胜率高于平局且获主流机构暴砸设防时，首选直指受让独赢、平局作次选对冲。
+**【本地策略】** 分别保留商业机构、交易所、零售体制的报价快照。用同机构初终盘的去水变化、账面超额和实际让球贴水核对。抽水数值、平博领跑和机构集中只提供参考，记录替代解释与反证。盘口折算见 [欧亚折算](asian-handicap-euro-mapping.md)。
 
 ---
 
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
-1. **禁止心算伪造**：任何未经实际 OO-EPC 数学求解而手写的去水百分比均无效。
-2. **非负约束边界（Algorithm 5 Step 6）**：跨机构拼凑最高赔率致 $s \le t$ 或超长赔率满足 $z \ge x_i^{-1}/\sigma_i$ 时，自动回退比例去水法（Goto et al., 2026, p. 6）。
-3. **高抽水商业盘平局修正**：Interwetten、Bwin 等高抽水盘（$s > 1.06$）单参数去水会轻度压缩平局（pp. 9–11），须结合 [draw-compression-lock](../playbooks/draw-compression-lock.md) 与平博去水值交叉验证。
-4. **非终局裁决器**：遇到 [price-over-handicap](../playbooks/price-over-handicap.md)（欧亚背离出货）或 [head-fake](../playbooks/head-fake.md)（脉冲假摔）时，最终落槌服从三盘联动与让球防守底线。
+1. **【本地策略】** 使用数学工具计算去水，保留所用机构、三项完整报价、时间戳与概率口径。
+2. **论文回退边界** §2.3 的比例回退只对应原实验的正性条件不满足。它不等同于跨机构最高价拼盘、低账面概率和或输入缺失的业务处置规则。[^goto_2026_oo_epc]
+3. **【本地策略】** 当平局概率影响结论时，结合机构差异和 [平局压缩](../playbooks/draw-compression-lock.md) 核查。
+4. **【本地策略】** 按三盘结算解释背离。参见 [以赔换盘](../playbooks/price-over-handicap.md) 与 [假摔](../playbooks/head-fake.md)。
 5. **关联路由**：[odds-timeseries-dynamics](odds-timeseries-dynamics.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](consensus-and-mispricing-arbitrage.md)、[crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)。
 
 ---
@@ -231,7 +204,7 @@ Goto et al. (2026, pp. 2–6, 8–10) 在 90,014 场欧洲足球比赛（2012–
 
 [^goto_2026_oo_epc]: Goto, Takeishi & Yairi (2026), *Forecast Sports Outcomes under Efficient Market Hypothesis* (`arXiv:2604.17194v1`), pp. 1–13, Alg. 1–6, Prop. 1–7；实证全表见 [goto-2026-tables](../evaluation/goto-2026-tables.md)。
 [^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams for probabilistic classifiers* (`PNAS 118(8)`), pp. 1–6；见 [dimitriadis-2021-tables](../evaluation/dimitriadis-2021-tables.md)。
-[^levitt_2004_bookmaker]: Levitt (2004), *Why Are Gambling Markets Organised So Differently from Financial Markets?* (`NBER w9422`), pp. 2–20；见 [levitt-2004-andrikogiannopoulou-2011-tables](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
-[^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the bookies with their own numbers* (`arXiv:1710.02824v2`), pp. 1–17；见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。
-[^egidi_2018_bayesian_odds]: Egidi, Pauli & Torelli (2018), *Combining historical data and bookmakers' odds in modelling football scores* (`arXiv:1802.08848`), pp. 3–9；见 [feng-2017-egidi-2018-tables](../evaluation/feng-2017-egidi-2018-tables.md)。
+[^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 9–10、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)
+[^kaunitz_2017_mispricing]: Kaunitz 等，arXiv:1710.02824v2，PDF 第 6–9 页。[原典证据表](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)
+[^egidi_2018_bayesian_odds]: Egidi 等，arXiv:1802.08848，PDF 第 7–14 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting* (`arXiv:2403.16282`), pp. 1–10；见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。

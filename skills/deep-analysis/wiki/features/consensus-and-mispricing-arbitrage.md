@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: 多庄家群体智慧共识、离群错价套利与机器学习赔率锚定边界
-description: 东京大学/剑桥 Kaunitz, Zhong & Kreiner (2017) 跨 32 家机构 479,440 场比赛的群体智慧共识概率（Consensus Probability）、离群错价阈值套利与商业庄家限额封号微观实证，以及 Mandadapu (2024) 机器学习基本面特征工程与赔率逆向合成边界（平局零召回瓶颈）。
+description: Kaunitz 等以跨机构平均赔率识别离群报价，Mandadapu 比较英超比赛技术统计的三分类效果，本卡区分两篇论文的证据与本地盘口判读。
 tags:
   - multi-bookmaker-consensus
   - mispricing-arbitrage
@@ -11,8 +11,8 @@ tags:
   - draw-recall-bottleneck
 status: stable
 generated:
-  by: codex/wiki-domain-refactor
-  at: 2026-11-15T17:54:50.284Z
+  by: "codex/wiki-provenance-repair"
+  at: "2026-11-21T17:49:43Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -22,7 +22,7 @@ sources:
     resource: https://arxiv.org/abs/1710.02824
     title: "Kaunitz, Zhong & Kreiner (2017) — Beating the Bookies with Their Own Numbers - and\
   \ How the Online Sports Betting Market is Rigged (arXiv:1710.02824v2, pp. 1–30,\
-  \ Table 1, Figure 1–6)"
+  \ Table 1, Figures 1–4)"
     x-authors: "Lisandro Kaunitz, Shenjun Zhong & Javier Kreiner"
     year: 2017
   - id: mandadapu_2024_ml_odds
@@ -41,14 +41,14 @@ not:
     instead: "单一机构或截面去水算法统一调用 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md)\
   \ 中的 OO-EPC 工具与理论。"
   - term: 盲目迷信脱离庄家赔率锚点的纯基本面机器学习/技统统计模型（xG / 控球率 / 射门数）
-    why: Mandadapu (2024) 实证证明，即便输入 152 维高阶赛场技统（xG、SCA、PPDA 等）并遍历随机森林、SVM 与逻辑回归，纯基本面模型对足球平局的测试集召回率（Recall）也跌至 0.00，总体准确率天花板停滞在 58.65%，无法击败庄家赔率隐含基准。
+    why: Mandadapu 的平局召回随训练窗口与特征集变化，整体准确率不能代替逐类别评价，也不能据此判断相对真实开盘报价的优劣。
     instead: "将基本面与技统数据严格作为检验盘赔背离的辅助交叉证据，在 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)\
   \ 框架下以多机构盘赔主权为核心。"
 ---
 
 # 多庄家群体智慧共识、离群错价套利与机器学习赔率锚定边界
 
-> **一句话定位**：为什么任何复杂的纯基本面机器学习模型都难以在样本外击败庄家，但“用庄家自己的数字打败庄家（Beating the Bookies with Their Own Numbers）”却能稳定斩获 $+3.5\% \sim +9.9\%$ 的正期望超额收益？Kaunitz, Zhong & Kreiner (2017) 与 Mandadapu (2024) 从正反两个方向证明了同一条铁律：**单凭球队历史技统（xG、射门、控球率）训练的统计模型在足球三项预测中存在致命的“平局失明症（Draw Recall = 0）”，但聚合全球数十家做市商的去水共识概率（Consensus Probability）则凝聚了全市场最高精度的群体智慧；任何单一机构相对于全网共识的异常离群报价（Outlier Odds），要么是滞后调盘留下的套利错价，要么是商业庄家故意挂高诱买/挂低设防的操纵指纹。**
+> 多机构共识是比较报价的参照。两篇论文分别检验离群赔率筛选与球队视角三分类，适用样本与评估指标不同。
 
 ---
 
@@ -56,33 +56,38 @@ not:
 
 ### 1.1 为什么“用庄家自己的数字打败庄家”优于构建外部基本面模型？
 
-在体育预测与量化博彩文献中，绝大多数研究者试图利用历史比分、积分排名、球员身价与赛场技术统计（如期望进球 xG、射门转化率、传球网络等）构建统计或机器学习模型（如 Dixon & Coles, 1997; Constantinou et al., 2012）。然而，Kaunitz, Zhong & Kreiner (2017, pp. 1–3) 指出了这一传统路径的根本性结构劣势[^kaunitz_2017_mispricing]：
-1. **做市商的信息与算力垄断**：大型博彩公司雇佣庞大的精算师团队，不仅拥有远超学术界公开数据集的高频训练指标，还能实时观测全球真金白银的知情资金流（Sharp Order Flow）并动态修正报价；
-2. **群体智慧定理（Wisdom of Crowds, Surowiecki 2004）**：即便单家做市商的定价模型存在局部噪音或因自身账本头寸失衡而产生价格扭曲，当将全球 $N \in [10, 32]$ 家主流做市商在同一时刻的去水隐含概率进行截面均值聚合时，各家机构的独立定价误差相互抵消，所得的**多庄家共识概率（Multi-Bookmaker Consensus Probability）**便成为逼近比赛真实客观概率的无偏估计量！
+Kaunitz 等没有建立基本面对照模型。其历史终盘数据来自 **32 家机构、818 个联赛及级别、479,440 场比赛**（PDF 第 6–11 页）。先以跨机构平均赔率估计共识，再筛选高于调整后阈值的报价。Table 1（PDF 第 21 页）分列四个阶段：[^kaunitz_2017_mispricing]
 
-基于这一洞察，Kaunitz et al. (2017) 收集了全球 **32 家主流博彩公司在 2005 年至 2015 年长达 10 年间、覆盖 81 个国家 264 个足球联赛共计 479,440 场足球比赛**的完整历史赔率时序数据。他们完全抛弃一切球队基本面与技统特征，仅利用赔率本身构建“全网共识隐含概率 vs 最高离群报价（Maximum Outlier Odds）”对比引擎：
-- 当某家机构开出的最高赔率 $O_{\max}$ 高于全市场共识隐含概率倒数加上安全边际阈值 $(1 + \alpha)$ 时，即表明该机构出现了**滞后错价（Stale / Mispriced Outlier）**或极端孤立诱盘；
-- 在长达 10 年的历史回测、5 个月的无资金实盘模拟（Paper Trading）以及 5 个月的真金白银多账户实盘下注（Real-Money Execution）三重检验中，该純赔率共识策略在扣除庄家高达 $5\% \sim 8\%$ 的抽水后，依然持续斩获统计高度显著的正回报（实盘模拟收益率 $+5.5\%$，真金白银实盘收益率 **$+8.5\%$**，$p < 0.0005$）[^kaunitz_2017_mispricing]！
+| 口径 | 注单数 | 命中率 | 原表回报率 |
+| --- | ---: | ---: | ---: |
+| 历史终盘 | 56,435 | 44.4% | 3.5% |
+| 赛前 1–5 小时的连续赔率 | 6,994 | 47.6% | 9.9% |
+| 模拟下注 | 407 | 44.5% | 5.5% |
+| 真实下注 | 265 | 47.2% | 8.5% |
+
+PDF 第 15 页正文将模拟组命中率写为 44.4%，实盘写作 `47.%`。上表取 Table 1。实盘组按正文每笔 50 美元和净利 957.5 美元重算，与表中 8.5% 不一致。模拟与实盘合计对随机基准的比较为 $p=0.089$（第 15–16 页）。[^kaunitz_2017_mispricing]
 
 ### 1.2 零售博彩市场的微观真相：商业庄家如何对待长期赢家？
 
-既然多机构共识错价策略在数学上如此强大，为什么市场没有通过套利资金迅速消灭这些离群错价？Kaunitz et al. (2017, Section 2.4, pp. 14–18, Figures 5–6) 通过真金白银实盘实验，揭露了在线商业博彩行业秘而不宣的微观操纵机制（*"How the Online Sports Betting Market is Rigged"*）[^kaunitz_2017_mispricing]：
-- 在股票或期货交易所中，套利者（Arbitrageurs）通过买入低估资产、卖出高估资产推动价格向有效市场均衡收敛，交易所欢迎套利者提供流动性；
-- 但在商业零售博彩市场（如 Bet365、William Hill、Bwin、StanJames、BetVictor 等）中，庄家并非撮合中介，而是直接与赌客对赌的交易对手方；
-- 一旦商业庄家的后台风控系统识别出某个账户持续捕捉其滞后离群高赔（即具有正的收盘线价值 Closing Line Value 或正期望收益），庄家并不会仅仅修正自己的定价模型，而是直接对该账户实施**单笔注额限制（Stake Limiting，如将最高可投金额限制到几欧元甚至几美分）**、**人工延时审核拒单（Manual Bet Delay & Rejection）**或**强制封禁账户（Account Closure）**！
-- 在 Kaunitz et al. (2017) 为期 5 个月的真金白银实盘测试中，所用的 4 个主流商业庄家账户在短短 **2 至 3 个月内即有 3 个遭到严厉限额封杀**（単笔上限被砍至不足正常注额的 $1/10$）。
+Kaunitz 等在真实下注中记录了限额、人工核验与拒单。报价在核对时也可能已经变动，实验因此面临执行限制（PDF 第 14–17 页及第 25 页 Figure 4）。Figure 3 展示的是累计利润轨迹。限额记录本身无法识别某一笔离群报价的定价意图。[^kaunitz_2017_mispricing]
 
-> **对本系统的第一性原则启示**：商业零售庄（Bet365、威廉希尔、立博、Bwin）之所以经常出现背离平博的诡异高赔或低赔，绝不是因为它们“算错了不会改”，而是因为它们通过封杀职业套利客，把自己的盘口变成了一个**只面向娱乐散户的封闭诱捕池**！理解这一微观机制，正是领域分析中区分“商业庄滞后错价”与“商业庄故意掩护出货（`【掩护出货算子】`）”的理论基石。
+### 1.3 机器学习基本面预测与平局识别（Mandadapu 2024）
 
-### 1.3 机器学习基本面预测的天花板与“平局失明症”（Mandadapu 2024）
+FBref 数据覆盖英超 **2021–22、2022–23 两季**，每场按两队各记一行，共 **1,520 行 × 52 列**，其中包含描述字段。实验讨论全量 34 个统计特征和筛出的 10 个特征，对比 RF、SVM、KNN 与 XGBoost，考察不同训练窗口、递归特征消除（RFE）与相关性筛选（PDF 第 3–8 页）。[^mandadapu_2024_ml_odds]
 
-为了从反面验证“为何不能脱离庄家赔率单靠技统数据推演”，Mandadapu (2024, pp. 1–10) 构建了一个涵盖英超（Premier League）2018–2023 五个完整赛季（共 3,800 支球队场次记录、**152 维高阶赛场技统特征**，源自 FBref / StatsBomb）的机器学习实验平台[^mandadapu_2024_ml_odds]。该研究系统对比了随机森林（Random Forest）、支持向量机（SVM）与多项逻辑回归（Multinomial Logistic Regression）在三类任务上的表现：
-1. **三分类胜平负预测（Home / Draw / Away）**：
-   即便经过严格的递归特征消除（RFE）、最小绝对收缩与选择算子（Lasso L1）以及相关性过滤，精选出期望进球（`xG`）、非点球期望进球（`npxG`）、射门创造行动（`SCA`）、进球创造行动（`GCA`）、预期助攻（`xAG`）等 19 个核心指标，所有机器学习模型在测试集上的**平局召回率（Draw Recall）全部坍塌为 `0.00`（精确率 `0.00`、F1 分数 `0.00`）**！模型为了最大化整体准确率（最高仅达 $58.65\%$），在数学上彻底放弃了对平局的预测，将所有比赛一刀切地归入主胜或客胜（Tables III–V）。
-2. **二分类无平局预测（Home vs. Away）**：
-   当强行剔除所有平局场次后，逻辑回归的二分类测试集准确率跃升至 **$75.34\%$**（AUC 达 $0.82 \sim 0.84$，Tables VI–VIII）。这一强烈反差证明：**常规基本面与技统指标（xG、射门、控球）只能刻画主客双方的实力强弱差（一阶矩），却完全无法捕捉决定比赛是否陷入平局僵持的战术默契、防守收缩与做市商平局设防张力**！
-3. **逆向赔率估算（Bookmaker Odds Estimation, Equation 1）**：
-   当将模型输出的分类概率加上 $5\%$ 固定抽水转化为模拟赔率（Tables IX–X）并与 Bet365 真实赔率对比时，由于机器学习模型在平局上的概率失真，其生成的平局赔率与庄家真实平局防线存在巨大鸿沟。这从实证上锁死了本项目的核心纪律：**基本面与技统数据只能作为背景辅助，绝不能脱离庄家盘赔主线独立定胜负**。
+原表类别为球队视角 `0=平、1=胜、2=负`。每格为精确率／召回率／F1。以下选录用窗口与特征集区分平局表现，完整结果见 §三。[^mandadapu_2024_ml_odds]
+
+| 原表与设置 | 准确率 | 平 | 胜 | 负 |
+| --- | ---: | --- | --- | --- |
+| I · RF 最近 10 轮（p. 5） | 0.47 | 0 / 0 / 0 | 0.56 / 0.71 / 0.63 | 0.42 / 0.79 / 0.55 |
+| II · RF 全部特征（p. 5） | 0.68 | 0.43 / 0.28 / 0.34 | 0.68 / 0.78 / 0.72 | 0.77 / 0.80 / 0.78 |
+| II · RF 递归特征消除（p. 5） | 0.68 | 0.42 / 0.41 / 0.41 | 0.75 / 0.76 / 0.76 | 0.76 / 0.76 / 0.76 |
+| IV · SVM 最近 10 轮（p. 6） | 0.45 | 0.60 / 0.19 / 0.29 | 0.41 / 0.64 / 0.50 | 0.47 / 0.57 / 0.52 |
+| V · SVM 全部特征（p. 6） | 0.72 | 0.50 / 0.41 / 0.45 | 0.77 / 0.80 / 0.78 | 0.76 / 0.81 / 0.79 |
+| VII · KNN 最近 10 轮（p. 7） | 0.68 | 0.50 / 0.19 / 0.27 | 0.73 / 0.81 / 0.77 | 0.58 / 0.33 / 0.75 |
+| IX · XGBoost 最近 10 轮（p. 7） | 0.47 | 0.44 / 0.25 / 0.32 | 0.67 / 0.43 / 0.52 | 0.42 / 0.79 / 0.55 |
+
+KNN 最近 10 轮准确率在正文与原表之间不一致，且原表负类 F1 与同列精确率、召回率不相容。本卡按原表呈现。单一窗口中的零召回不能外推至其他模型、联赛或特征集。
 
 ---
 
@@ -90,47 +95,21 @@ not:
 
 ### 2.1 Kaunitz, Zhong & Kreiner (2017) 多庄家群体智慧共识与离群套利方程
 
-设某场足球比赛共有 $i \in \{1, 2, 3\}$（分别代表主胜 Home、平局 Draw、客胜 Away）三个互斥完备结果。在开赛前时刻 $t$，市场上共有 $M_i$ 家活跃博彩公司（$M_i \le 32$）对该比赛开出有效报价。记第 $m \in \{1, \dots, M_i\}$ 家博彩公司对结果 $i$ 开出的十进制赔率为 $O_i^{(m)}$。
+论文的共识量先对同一赛果的各机构十进制赔率求算术均值，再取倒数（PDF 第 7 页，Eq. 1）。历史拟合用截距调整，筛选式从 $E[	ext{净收益}]=p_{	ext{real}} O-1$ 出发（第 8–9 页，Eq. 2–7）。[^kaunitz_2017_mispricing]
 
-1. **单机构去水隐含概率（Individual Implied Probability, Equations 1–2, p. 4）**：
-   单家机构 $m$ 对结果 $i$ 的原始赔率倒数为 $1 / O_i^{(m)}$，归一化剥离该机构自身账面抽水后的去水隐含概率为：
-   $$p_i^{(m)} = \frac{1 / O_i^{(m)}}{\sum_{j \in \{1,2,3\}} \left(1 / O_j^{(m)}\right)}$$
-2. **多庄家群体智慧共识概率（Multi-Bookmaker Consensus Probability, Equation 3, p. 4）**：
-   聚合全市场全部 $M_i$ 家机构在结果 $i$ 上的去水隐含概率算术均值，定义为**市场共识概率（Consensus Probability）** $\bar{p}_i$（论文中亦直接对原始倒数取均值 $\tilde{p}_i = \frac{1}{M_i}\sum_{m=1}^{M_i} \frac{1}{O_i^{(m)}}$ 作为保守带水共识基准）：
-   $$\bar{p}_i = \frac{1}{M_i} \sum_{m=1}^{M_i} p_i^{(m)}, \qquad \tilde{p}_i = \frac{1}{M_i} \sum_{m=1}^{M_i} \frac{1}{O_i^{(m)}}$$
-   根据群体智慧大数定律，当 $M_i$ 足够大（如 $M_i \ge 10$）且各机构特质性定价噪音独立分布时，$\bar{p}_i$ 收敛于给定公开信息集 $\mathcal{I}_t$ 下的真实条件概率 $\Pr(Y = i \mid \mathcal{I}_t)$。
-3. **最高离群赔率（Maximum Outlier Odds）与期望超额收益率（Expected Excess Return）**：
-   定义时刻 $t$ 全市场在结果 $i$ 上可获得的最高赔率（离群极值报价）为：
-   $$O_i^{\max} = \max_{m \in \{1, \dots, M_i\}} O_i^{(m)}$$
-   若以多庄家共识概率 $\tilde{p}_i$（或去水共识 $\bar{p}_i$）作为真实命中概率的无偏（或保守）估计，则押注最高离群赔率 $O_i^{\max}$ 1 单位资金的**期望净收益率（Expected Return / Edge）**为：
-   $$\mathbb{E}[R_i] = \tilde{p}_i \cdot O_i^{\max} - 1 \quad \left(\text{或去水口径 } \text{EV}_i = \bar{p}_i \cdot O_i^{\max} - 1\right)$$
-4. **离群错价触发阈值规则（Mispricing Decision Rule, Equations 4–5, pp. 4–5）**：
-   引入安全边际阈值参数 $\alpha > 0$（论文基准设定为 $\alpha = 0.05$，即要求至少具备 $5\%$ 的超额安全垫以覆盖模型误差与水位滑点）。当且仅当满足以下不等式时，判定该最高赔率属于统计显著的**离群错价（Mispriced Outlier）**并触发信号：
-   $$O_i^{\max} > \frac{1 + \alpha}{\tilde{p}_i} \iff \tilde{p}_i \cdot O_i^{\max} - 1 > \alpha$$
-5. **组合投注收益与对立检验策略（Random vs. Maximum-Odds Benchmark, p. 6）**：
-   设在样本期内共触发 $N_{\text{bets}}$ 笔符合上述离群条件的注单，每笔注单固定投入 1 单位本金（Flat Staking），第 $k$ 笔注单的实际成交赔率为 $O_k^{\text{exec}}$，指示变量 $\mathbb{I}_k \in \{0, 1\}$ 表示第 $k$ 笔注单是否命中，则累计净收益 $W_{N_{\text{bets}}}$ 与平均投资回报率（ROI）为：
-   $$W_{N_{\text{bets}}} = \sum_{k=1}^{N_{\text{bets}}} \left(\mathbb{I}_k \cdot O_k^{\text{exec}} - 1\right), \qquad \text{ROI} = \frac{W_{N_{\text{bets}}}}{N_{\text{bets}}} = \frac{1}{N_{\text{bets}}} \sum_{k=1}^{N_{\text{bets}}} \mathbb{I}_k \cdot O_k^{\text{exec}} - 1$$
+$$p_{	ext{cons}}=1/\operatorname{mean}(\Omega),\qquad p_{\text{real}}\approx p_{\text{cons}}-\alpha,\qquad \max(\Omega)>1/(p_{\text{cons}}-\alpha)$$
+
+调整量在公式中从概率减去。原实验在 $0.01$ 至 $0.10$ 间比较后取 $\alpha=0.05$，且适用时分母须为正。**【本地策略】** 同时点先逐家去水、再对概率聚合用于盘口对比；这一口径不等同于论文的平均赔率倒数。
 
 ---
 
 ### 2.2 Mandadapu (2024) 机器学习分类器、特征筛选与逆向赔率合成方程
 
-1. **三分类与二分类多项逻辑回归 / 随机森林 / SVM 概率映射**：
-   设比赛特征向量为 $\mathbf{x} \in \mathbb{R}^{d}$（从 152 维原始特征经 RFE、Lasso 与皮尔逊相关系数 $|\rho|$ 筛选降至 $d = 19$ 维），逻辑回归通过 Softmax 函数输出三项预测概率 $\hat{P}(y = c \mid \mathbf{x})$：
-   $$\hat{P}(y = c \mid \mathbf{x}) = \frac{\exp\left(\mathbf{w}_c^\top \mathbf{x} + b_c\right)}{\sum_{j \in \{H, D, A\}} \exp\left(\mathbf{w}_j^\top \mathbf{x} + b_j\right)}, \quad c \in \{H, D, A\}$$
-2. **带抽水庄家赔率逆向合成公式（Bookmaker Odds Synthesis with Overround, Equation 1, p. 5）**：
-   为将机器学习模型预测的胜率 $\hat{P}_c$ 转化为可与商业庄家（Bet365）直接对标的带水十进制报价，Mandadapu (2024, p. 5, Eq. 1) 定义了带抽水率 $M$（论文取标准商业抽水 $M = 0.05$，即 $5\%$ Overround）的赔率生成方程：
-   $$\text{Odds}_c^{\text{ML}} = \frac{1}{\hat{P}_c \cdot (1 + M)} \quad \text{或归一化形式} \quad \text{AdjustedProb}_c = \hat{P}_c + \frac{M}{k}, \quad \text{Odds}_c^{\text{ML}} = \frac{1}{\text{AdjustedProb}_c}$$
-   当总隐含概率之和固定为 $\sum_{c} (1 / \text{Odds}_c^{\text{ML}}) = 1 + M = 1.05$ 时，任意一项预测概率 $\hat{P}_c$ 的微小校准失真都会在高赔端通过倒数非线性放大为剧烈的赔率偏差。
-3. **多维分类评估指标体系（Precision, Recall, F1-Score, ROC-AUC）**：
-   对于类别 $c \in \{H, D, A\}$，记真阳性为 $\text{TP}_c$、假阳性为 $\text{FP}_c$、假阴性为 $\text{FN}_c$：
-   $$\text{Precision}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FP}_c}, \qquad \text{Recall}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FN}_c}, \qquad F1_c = \frac{2 \cdot \text{Precision}_c \cdot \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c}$$
-
----
+PDF 第 2–3 页 Eq. (1) 给出十进制赔率 $O=1/P$，并讨论庄家超额概率；Tables IX–X（第 7–8 页）报告 XGBoost 分类表现。该稿未给出按固定抽水重建真实开盘赔率的逐场对照。模型评估应结合各类别精确率、召回率和 F1。[^mandadapu_2024_ml_odds]
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
-> 为保持主概念卡 `< 46,080` B 单次零截断直读，Kaunitz et al. (2017, Tables 1–4 & Figures 1–6) 与 Mandadapu (2024, Tables I–X & Figure 1 全流程表 §3.3.1) 已 100% 无损归档至同源 OKF 证据子卡：
+> 原典汇总涵盖 Kaunitz 的 Table 1 与 Figures 1–4，以及 Mandadapu 的 Tables I–X。
 > - **实证全表与资金曲线**：[kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)
 
 ---
@@ -139,31 +118,22 @@ not:
 
 ### 4.1 推演第 2 步与第 6 步：多机构共识坐标系与离群报价双向裁决协议
 
-结合 Kaunitz et al. (2017, Figure 3) 的“离群高赔收敛定理”与本系统 `de-vigging-oo-epc.md` 的四大流派分工，当我们在欧指表中观测到某家或某几家机构的赔率显著偏离全市场去水共识 $\bar{p}_i$（例如偏离幅度 $|\Delta P| \ge 2.5\%$ 或对应 $\alpha \ge 0.05$）时，绝不能单向解读，必须按**机构生态位 $\times$ 时序收敛方向**执行双向裁决：
+**【本地策略】** 同一时点以逐家去水共识为参照，比较离群幅度、变动方向及临盘是否持续。$|\Delta P|\ge 2.5$ 个百分点可作提醒线；报价差不提供庄家动机或成交可得性的证据。
 
-1. **情形 A：尖锐标杆（平博）与欧陆哨兵（威廉希尔、立博、澳彩）共同下调某项，唯独少数商业零售庄（Bet365、皇冠）高挂离群高赔且临场不降**：
-   - **精算定性**：这并非 Kaunitz (2017) 赛前 5 小时那种“即将向共识收敛的滞后错价”，而是典型的**商业庄逆势顶高阻热 / 掩护出货**（违反 Figure 3 收敛律）！
-   - **实战动作**：若高挂的是受让冷门端（同时商业庄压低热门端引流），说明商业庄在热门端吸筹出货、高挂冷门防套利，此时触发 `【掩护出货算子】`，坚决信平博与哨兵的设防方向；若高挂的是大热主胜端（平博与亚盘同步升水退盘），则是全市场共振弃守热门（参见 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。
-2. **情形 B：全市场多机构共识（Consensus $\bar{p}_i$）高度一致，某家高抽水哨兵或特许机构（如澳彩、Interwetten、香港马会）独自把平局或冷门压低到远低于全网共识（负向离群 $O_i^{(m)} \ll 1/\bar{p}_i$）**：
-   - **精算定性**：高抽水机构主动放弃吸金竞争力、强行把赔率砸穿全网共识下限，代表其针对该赛果启动了最高级别的净赔付锁死防御（触发 `【共振设防算子】` 或 `【内幕警报算子】`）。
-   - **实战动作**：立即调取亚盘与大小球检验该防守项是否具备跨盘口支撑（详见 [draw-compression-lock](../playbooks/draw-compression-lock.md) 与 [crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)）。
+- 商业机构高挂且其他流派继续向相反方向变化时，同时检验报价滞后和局部定价两种解释。以同盘位亚盘、大小球及后续报价互证。参见 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)。
+- 单家低挂时，先排除抽水、停盘和采样时差，再核对亚盘与大小球是否同向。参见 [draw-compression-lock](../playbooks/draw-compression-lock.md) 和 [crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)。
 
-### 4.2 推演第 4/5/7 步：克服基本面“平局失明症”的三端落槌纪律
+### 4.2 推演第 4/5/7 步：逐类别评价与三端落槌纪律
 
-依据 Mandadapu (2024, Tables III–V & VI–VIII) 的实证结论：
-- **基本面技统只管“分胜负强弱（Binary Tilt）”，盘赔微元才管“平局存亡（Draw Viability）”**：在推演第 4 步（基本面分析）与第 5 步（交锋与近况）中，xG、射正、控球率与近期积分只能用来判断“如果不打平，主胜和客胜谁占优（对应二分类 $75.34\%$ 准确率）”，**绝不能用“两队近期很少打平”或“进攻数据好”来排除平局**！
-- **平局裁决100%交由盘赔张力**：判断一场球是否出平，必须且只能看：① 平博与哨兵机构的 OO-EPC 平局去水概率与压缩幅度；② 亚盘是否卡在 `-0.25` 高水、`-0.5` 生死盘高水阻上或 `0.0` 平手盘均水吸筹；③ 大小球是否压在 `2.0 / 2.25` 小球低水锁死 `0-0 / 1-1` 比分支持集。
+**【本地策略】** 基本面和技术统计用于交叉检验。单独评估平局，再用同一时点的三项去水概率、亚盘退本结构与大小球约束核对三端，记录反证。
 
 ---
 
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
-1. **离群高赔的“滞后错价 vs 弃守陷阱”混淆警戒线（Kaunitz Figure 3 Boundary）**：
-   Kaunitz et al. (2017) 的离群套利策略建立在“同时持有 32 家机构账户、专门在赛前 1–5 小时狙击尚未调盘的滞后软庄高赔”之上；而在固定彩池（如中国竞彩或单一平台）推演胜平负方向时，我们的目标是**利用多机构共识 $\bar{p}_i$ 识别真实胜率最高或庄家设防最严的方向**，绝不是去买某家商业庄孤立高挂、全网尖锐庄都在抛售的“假高赔弃守项”！
-2. **体彩物理隔离边界**：
-   在计算多机构去水共识概率 $\bar{p}_i = \frac{1}{M}\sum_{m=1}^M p_i^{(m)}$ 时，分母 $M$ 仅限国际主流做市流派（尖锐标杆 + 商业零售 + 欧陆哨兵 + 交易所/马会），中国体彩因 $88\%$ 返还率体制差异，严禁混入国际机构共识均值计算（仅单独用于计算【体彩平博剪刀差】）。
-3. **纯技统模型禁用红线**：
-   严禁在推演报告中写出“根据两队场均射门/控球率/xG 测算本场平局概率极低”此类外行话术——Mandadapu (2024, Tables III–V) 已证明纯技统模型对平局的召回率为 `0.00`。
+1. **执行边界**：Kaunitz 的回测、模拟和真实下注为不同口径。离群报价可能变化或无法成交，Figure 3 不提供报价收敛检验。[^kaunitz_2017_mispricing]
+2. **【本地策略】体彩物理隔离**：体彩单列用于体彩与平博的价差对照，不计入国际机构去水共识。
+3. **模型评价边界**：平局召回是分类设置下的指标，不能直接用作单场平局概率。[^mandadapu_2024_ml_odds]
 4. **关联概念与战法路由**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[bookmaker-io-and-biases](bookmaker-io-and-biases.md)、[crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)、[multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)。
 
 ---
