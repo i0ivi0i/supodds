@@ -10,7 +10,7 @@ tags:
   - ml-odds-estimation
   - draw-recall-bottleneck
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T16:58:20Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -36,11 +36,11 @@ usage_window:
 not:
   - term: 单一机构赔率内部去水转换算法（OO-EPC / Shin / Power）
     why: 本概念卡聚焦跨多家做市商聚合群体智慧共识概率（Consensus Probability）以及检测离群高赔错价（Outlier Mispricing），不重复单一机构三项赔率内部的标准误差去水推导。
-    instead: "单一机构或截面去水算法统一调用 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)\
+    instead: "单一机构或截面去水算法统一调用 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)\
   \ 中的 OO-EPC 工具与理论。"
   - term: 仅凭比赛技统模型判定相对庄家报价的优势
     why: 该文比较同一英超数据集上的分类表现。平局召回随模型、训练窗口和特征集变化，论文未给出与真实庄家报价的逐场对照。
-    instead: "将基本面与技统数据严格作为检验盘赔背离的辅助交叉证据，在 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)\
+    instead: "将基本面与技统数据严格作为检验盘赔背离的辅助交叉证据，在 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)\
   \ 框架下以多机构盘赔主权为核心。"
 ---
 

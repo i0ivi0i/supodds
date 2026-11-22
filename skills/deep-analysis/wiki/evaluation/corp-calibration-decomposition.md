@@ -10,7 +10,7 @@ tags:
   - chernoff-distribution
   - mincer-zarnowitz
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T02:28:43Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 
 
 verified:
@@ -27,7 +27,7 @@ sources:
     year: 2021
     usage_count: 268
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2019-0089
+    resource: https://arxiv.org/abs/1908.08980v1
     title: "Wheatcroft (2019) — Evaluating Probabilistic Forecasts of Football Matches: The Case\
   \ Against the Ranked Probability Score (JQAS, doi:10.1515/jqas-2019-0089, pp. 1–16)"
     x-authors: "Edward Wheatcroft"

@@ -16,7 +16,7 @@ sources:
   - id: goto_2026_oo_epc
     resource: "https://arxiv.org/abs/2604.17194"
     title: "Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
-    x-authors: "Goto, K., Takeishi, N., & Yairi, T."
+    x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
     usage_count: 1
 usage_window:
@@ -25,7 +25,7 @@ usage_window:
 not:
   - when: 需要四大做市流派分工、三大合谋判别算子（掩护出货/共振设防/内幕警报）或 OO-EPC 十步推演法则
     instead: ../features/de-vigging-oo-epc.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:28:19Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

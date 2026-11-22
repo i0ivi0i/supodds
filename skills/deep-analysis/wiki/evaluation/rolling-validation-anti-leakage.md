@@ -10,7 +10,7 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated: {by: "codex/gpt-6", at: "2026-11-22T03:09:17Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -39,13 +39,13 @@ not:
   - term: 在非平稳或有时间顺序要求的盘赔预测任务中，以随机 k 折替代时序验证，或用全序列预处理结果预测过去
     why: 随机切分可能让未来观测进入训练集，也可能把预测任务变成缺失值插补；全序列平滑、分解、归一化亦可能泄漏测试期信息。Hewamalage 等同时指出，满足纯 AR、平稳及误差不相关等条件的特定问题可使用随机 CV，故此处不是对所有时间序列的普遍禁令（PDF pp. 17–19、21–24，§3.5、§4.1.3–4.1.4）。
     instead: "【本地策略】对本项目候选战法和具有漂移风险的盘赔序列，默认采用时间顺序滚动起点验证；待验证假设只用提出后开球的全新样本外比赛检验（参见\
-  \ [05-forecast-evaluation-and-bias-audit](scoring-and-bias-firewall.md)）。"
+  \ [scoring-and-bias-firewall](scoring-and-bias-firewall.md)）。"
   - term: 迷信高维复杂黑箱特征工程或因单场冷门叠加碎片化死尺子补丁（Over-Parameterization）
     why: Wilkens（2026，PDF pp. 5–8）采用近期 xG、Skellam 与保序校准，并以市场赔率作对照。新增特征需用独立样本检验其增益。
-    instead: "【本地策略】坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
+    instead: "【本地策略】坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
   - term: 把统计准确率（Accuracy）微弱领先直接等同于博彩正期望收益（ROI > 0）
     why: Wilkens（2026，PDF pp. 10、12、15，表 2–5）分别报告概率评分和经济回测。赔率和执行方式会改变模拟回报。
-    instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB 和样本外触发局；现行 5 场中至少 4 场支持仅作复核信号，不单独自动晋升或否决，并结合适用的 CPA/e-process 与三端对质。参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)。"
+    instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB 和样本外触发局；现行 5 场中至少 4 场支持仅作复核信号，不单独自动晋升或否决，并结合适用的 CPA/e-process 与三端对质。参见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。"
 ---
 
 # 预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证

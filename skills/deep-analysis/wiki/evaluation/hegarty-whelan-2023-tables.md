@@ -15,7 +15,7 @@ sources:
   - id: hegarty_whelan_2023
     resource: "https://mpra.ub.uni-muenchen.de/116925/"
     title: "Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-    x-authors: "Hegarty, T. & Whelan, K."
+    x-authors: "Tadgh Hegarty & Karl Whelan"
     year: 2023
     usage_count: 1
 usage_window:
@@ -26,7 +26,7 @@ not:
     instead: ../features/asian-handicap-euro-mapping.md
   - when: 需要 Constantinou (2022) Tables 1–15 与 Appendix A1–A2 实证表
     instead: constantinou-2022-tables.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:27:10Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

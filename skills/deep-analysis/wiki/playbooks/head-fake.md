@@ -10,7 +10,7 @@ tags:
   - state-space-model
   - kalman-filter
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -31,13 +31,13 @@ usage_window:
 not:
   - term: 【本地策略】Revert Ratio < 0.30 且终盘贴水 >= 1.02，或临盘末段反抽并使终盘贴水高于初盘
     why: 【本地策略】低回吐、终盘高水与临盘反抽共同构成不利于“假摔收网”解释的线索；单个条件不决定真假，也不直接推出赛果方向。
-    instead: "【本地策略】复核同一机构、同一主盘口的初盘至终盘贴水，并对照胜平负三项去水概率、亚盘净胜球结算和大小球情景。只有三端证据共同支持走弱时，才把受让方不败列为有条件候选；冲突未解则保留不确定性（参见 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)、[03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
+    instead: "【本地策略】复核同一机构、同一主盘口的初盘至终盘贴水，并对照胜平负三项去水概率、亚盘净胜球结算和大小球情景。只有三端证据共同支持走弱时，才把受让方不败列为有条件候选；冲突未解则保留不确定性（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
   - term: 【本地策略】低流动性次级杯赛或友谊赛早盘孤立跳水
     why: 【本地策略】浅资金池单笔注码即可造成水位失真，不具备主流联赛做市商中盘赶筹、临盘首发窗口收网的双向洗盘深度。
-    instead: "【本地策略】降低本战法解释权重，按均势或次级市场重新核对三端证据；样本不足时标为缺证（参见 [08-late-whipsaw-wash](late-whipsaw-wash.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。"
+    instead: "【本地策略】降低本战法解释权重，按均势或次级市场重新核对三端证据；样本不足时标为缺证（参见 [late-whipsaw-wash](late-whipsaw-wash.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。"
   - term: 【本地策略】把赛前已知老伤号或无基本面支撑的局部高频脉冲当成真弃守理由
     why: 【本地策略】旧伤停是否已被定价须结合信息发布时间与后续报价核查。单庄脉冲本身无法识别持久方向。
-    instead: "【本地策略】伤停名单本身不足以确认弃守；核查临盘 6 小时报价、首发确认时点、同盘口 Revert Ratio 与平博去水胜率，再与另外两端交叉比较（参见 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md) 与 [04-tiered-defense-mismatch](tiered-defense-mismatch.md)）。"
+    instead: "【本地策略】伤停名单本身不足以确认弃守；核查临盘 6 小时报价、首发确认时点、同盘口 Revert Ratio 与平博去水胜率，再与另外两端交叉比较（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。"
 ---
 
 # 战法 01：假摔震仓做阻型（暂时偏移与持续位移）

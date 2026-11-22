@@ -14,9 +14,9 @@ x-domain: football-betting-actuarial
 x-parent: corp-calibration-decomposition.md
 sources:
   - id: dimitriadis_2021_corp
-    resource: "https://www.pnas.org/doi/10.1073/pnas.2016191118"
+    resource: "https://doi.org/10.1073/pnas.2016191118"
     title: "Stable reliability diagrams for probabilistic classifiers"
-    x-authors: "Dimitriadis, T., Gneiting, T., & Jordan, A. I."
+    x-authors: "Timo Dimitriadis, Tilmann Gneiting & Alexander I. Jordan"
     year: 2021
     usage_count: 1
 usage_window:
@@ -25,7 +25,7 @@ usage_window:
 not:
   - when: 需要 PAV 保序回归算法、MCB - DSC + UNC 分解定理、Mincer-Zarnowitz 四分类残差归因映射或十步推演法则
     instead: corp-calibration-decomposition.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:28:19Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

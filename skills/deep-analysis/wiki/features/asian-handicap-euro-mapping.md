@@ -11,8 +11,8 @@ tags:
   - under-identification
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-22T02:36:00Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -45,14 +45,14 @@ usage_window:
 not:
   - term: 将处于亚盘档位公允折算区间内的欧指升水一刀切判为做市商弃守
     why: 【本地策略】同时检查盘口、贴水与时序，单独的欧指升水不足以判断弃守。
-    instead: "核对亚盘主盘是否稳守原档中低水且欧指未击穿该档位理论上限（参见 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。"
+    instead: "核对亚盘主盘是否稳守原档中低水且欧指未击穿该档位理论上限（参见 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。"
   - term: 混淆亚盘整球走水盘（全退本）、四分半退盘（半退本）与半球生死盘（无退本）的赔付边界
     why: 不同退本结构在平局或净胜1球时的庄散资金清算截然不同（Hegarty & Whelan 2023, pp. 17–19），不能混用同一水位标尺。
-    instead: "在契约卡 退本结构 中显式标定退本结构并匹配 [04-handicap-tier-taxonomy](handicap-tier-taxonomy.md)\
-  \ 与 [05-draw-compression-lock](../playbooks/draw-compression-lock.md)。"
+    instead: "在契约卡 退本结构 中显式标定退本结构并匹配 [handicap-tier-taxonomy](handicap-tier-taxonomy.md)\
+  \ 与 [draw-compression-lock](../playbooks/draw-compression-lock.md)。"
   - term: 直接对含走水退本的整球或四分盘套用二元倒数和公式计算真实胜率
     why: 整球盘与四分盘存在走水退本概率 P_S1，3 个线性方程含 4 个未知数（P_S2, P_S1, P_W, mu），纯双边赔率代数上欠识别（Hegarty & Whelan 2023, Equations 15–17, p. 18）。
-    instead: "结合欧指 1X2 去水概率基准（参见 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md)）与历史盘型走水锚定公式反解跨市场残差。"
+    instead: "结合欧指 1X2 去水概率基准（参见 [de-vigging-oo-epc](de-vigging-oo-epc.md)）与历史盘型走水锚定公式反解跨市场残差。"
 ---
 
 # 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析

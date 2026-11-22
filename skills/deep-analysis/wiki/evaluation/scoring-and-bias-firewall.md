@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/gpt-6", at: "2026-11-22T03:09:17Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -42,7 +42,7 @@ sources:
     x-authors: "Raffaella Giacomini & Halbert White"
     year: 2006
   - id: choe_2023_eprocess
-    resource: https://arxiv.org/abs/2110.00115
+    resource: https://arxiv.org/abs/2110.00115v6
     title: "Choe & Ramdas (2023) — Comparing Sequential Forecasters (Operations Research / arXiv:2110.00115v6,\
   \ pp. 1–61, Theorems 1–3, Equations 1–26, Tables 1–6, Figures 1–14)"
     x-authors: "Yo Joong Choe & Aaditya Ramdas"
@@ -75,7 +75,7 @@ sources:
     title: "Feng, Polson & Xu (2017) — Premier League Markets: Bayesian Implied Volatility and\
   \ Dynamic Goal Distributions (arXiv:1604.03614v5, pp. 1–24, Tables 1–2, Figures\
   \ 1–6)"
-    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas Polson & Jianeng Xu"
     year: 2017
   - id: kaunitz_2017_mispricing
     resource: https://arxiv.org/abs/1710.02824
@@ -113,7 +113,7 @@ sources:
     resource: https://arxiv.org/abs/2508.05891
     title: "Macri Demartino, Egidi & Torelli (2025) — Bayesian Time-Weighted Dynamic Models for\
   \ Football Match Prediction (arXiv:2508.05891, pp. 1–26, Tables 1–7, Figures 1–8)"
-    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
   - id: bundesliga_2025_odds_info
     resource: https://arxiv.org/abs/2505.21275v1
@@ -140,15 +140,15 @@ usage_window:
 not:
   - term: 以单场完场比分倒推赛前推演质量或因单场冷门增设一票否决死尺子
     why: 以事后赛果倒推赛前过程属于结果偏见。Aiyer 等（2023，PDF pp. 5–8）在医疗情景中检验了这一偏见。
-    instead: "【本地策略】揭比分前按赛前信息集和认知契约卡核对反证。新假设须有至少 3 次同类独立复现，并以至少 5 场提出后触发的样本外比赛作初步评估；这些是项目研究流程条件，不是单场比分或单项评分的一票否决，也不自动批准战法（参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md) 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)）。"
+    instead: "【本地策略】揭比分前按赛前信息集和认知契约卡核对反证。新假设须有至少 3 次同类独立复现，并以至少 5 场提出后触发的样本外比赛作初步评估；这些是项目研究流程条件，不是单场比分或单项评分的一票否决，也不自动批准战法（参见 [corp-calibration-decomposition](corp-calibration-decomposition.md) 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)）。"
   - term: 使用非局部的排序概率评分（RPS）评估足球三分类概率预测并掩盖尾部失准
     why: Wheatcroft（2019，PDF pp. 6–10）区分局部评分和非局部评分。单场 RPS 同时受未发生类别的分配影响，其排序可与 IGN 不同。
-    instead: "并用局部的对数无知度评分（IGN）与非局部的多分类 Brier 分数，并送入 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)\
+    instead: "并用局部的对数无知度评分（IGN）与非局部的多分类 Brier 分数，并送入 [corp-calibration-decomposition](corp-calibration-decomposition.md)\
   \ 执行 PAV 保序分解。"
   - term: 拿提出假设当天的旧比赛或已知赛果回填待验证表支持票
     why: 事后挑选有利样本（Cherry-picking）或混入样本内已知赛果会造成严重的前视偏差（Look-ahead Data Leakage，Hewamalage 2023）。
-    instead: "【本地策略】计入待验证表的样本均须来自假设提出之后开球的全新样本外比赛，并遵循 [11-conditional-predictive-ability-and-e-processes](regime-drift-cpa-eprocess.md)\
-  \ 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)\
+    instead: "【本地策略】计入待验证表的样本均须来自假设提出之后开球的全新样本外比赛，并遵循 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)\
+  \ 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)\
   \ 的滚动验证规范。"
 ---
 

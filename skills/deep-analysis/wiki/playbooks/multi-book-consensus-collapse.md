@@ -8,7 +8,7 @@ tags:
   - sporttery-isolation
   - anti-witch-hunt
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -35,10 +35,10 @@ usage_window:
 not:
   - term: 【本地策略】终盘主流退守 0.0 且平博去水热门胜率 <39.5%，或同场平半贴水残差达到 +0.08 时，需复核共识走弱
     why: 【本地策略】退守平手且热门胜率偏低是共识走弱的组合线索。残差 Δ_AH-1X2 = w_actual - w_fair(-0.25) 达到 +0.08 只触发报价、去水与结算假设复核，不单独证明弃守；临盘补档升回 -0.25 是反向证据。恢复门槛后仍须检查热门、平局与受让方三端。
-    instead: "【本地策略】同时核对同一时点主流盘口、平博去水三项概率与同场公允贴水。只有盘口未恢复平半、热门胜率低于 39.5%（并核对欧指高于 2.50）等证据相互支持时，才将真实走弱列为有条件解释；残差 +0.08 仅为复核线索。若临盘补档且压水，则把补档列为反向证据，完成胜平负、亚盘结算与大小球三端对质后再决定是否调整方向（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md)、[03-price-over-handicap](price-over-handicap.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。"
+    instead: "【本地策略】同时核对同一时点主流盘口、平博去水三项概率与同场公允贴水。只有盘口未恢复平半、热门胜率低于 39.5%（并核对欧指高于 2.50）等证据相互支持时，才将真实走弱列为有条件解释；残差 +0.08 仅为复核线索。若临盘补档且压水，则把补档列为反向证据，完成胜平负、亚盘结算与大小球三端对质后再决定是否调整方向（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[price-over-handicap](price-over-handicap.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。"
   - term: 【本地策略】拿国内体彩被动杀水形成的剪刀差一票否决外围欧亚自洽正路
     why: 【本地策略】体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
-    instead: "【本地策略】把外围亚盘平半、同场公允贴水与去水胜平负三端一并核对；若多端共同支持优势方，才保留其独赢候选。体彩报价单独作为一条证据，不能一票否决其他结果（参见 [09-crushing-vig-suppression](crushing-vig-suppression.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。"
+    instead: "【本地策略】把外围亚盘平半、同场公允贴水与去水胜平负三端一并核对；若多端共同支持优势方，才保留其独赢候选。体彩报价单独作为一条证据，不能一票否决其他结果（参见 [crushing-vig-suppression](crushing-vig-suppression.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。"
   - term: 【本地策略】把赛前 5 小时向全网共识均值正常收敛的商业庄赔率微调当成内幕崩盘
     why: 【本地策略】多机构均值提供报价比较基准，单家向均值靠拢也可能只是报价修正。Kaunitz 未给出这里的收敛比例。
     instead: 【本地策略】同时核对平博、主流欧亚方向和临盘持续性。赛前 6 小时是本地观察窗口。参见 [首发动态](../features/lineup-bayesian-dynamics.md)。

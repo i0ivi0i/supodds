@@ -11,8 +11,8 @@ tags:
   - parity-lock
 status: stable
 generated:
-  by: "codex/wiki-logic-repair"
-  at: "2026-11-22T02:28:43Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -42,7 +42,7 @@ sources:
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1604.03614v5
     title: "Feng, Polson & Xu — The Market for English Premier League (EPL) Odds (arXiv:1604.03614v5)"
-    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas Polson & Jianeng Xu"
     year: 2017
   - id: egidi_2018_bayesian_odds
     resource: https://arxiv.org/abs/1802.08848
@@ -53,7 +53,7 @@ sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macrì Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction (arXiv:2508.05891)"
-    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
 usage_window:
   from: "2026-10-10T00:00:00Z"
@@ -61,11 +61,11 @@ usage_window:
 not:
   - term: 脱离两队攻防底牌机械套用“盘深必下盘、盘浅必上盘”
     why: 【本地策略】实开档位须与预期门槛及全周期水位互证，单个初盘档位不足以定性。
-    instead: "先对比理论档位与实开档位界定实盘/错盘（参见 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)），再结合水位轨迹区分浅盘阻上与浅盘诱上（参见\
-  \ [04-tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)）。"
+    instead: "先对比理论档位与实开档位界定实盘/错盘（参见 [asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)），再结合水位轨迹区分浅盘阻上与浅盘诱上（参见\
+  \ [tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)）。"
   - term: 在平手盘（0.0 全退本）套用深盘低赔连降必出的逻辑
     why: 平手盘比分打平时双方全退本。
-    instead: "按均势盘三端去水概率与主客防守底线配置双选（参见 [08-late-whipsaw-wash](../playbooks/late-whipsaw-wash.md)）。"
+    instead: "按均势盘三端去水概率与主客防守底线配置双选（参见 [late-whipsaw-wash](../playbooks/late-whipsaw-wash.md)）。"
   - term: 割裂亚盘净胜球差 D 与大小球总进球数 T 的联合奇偶与边界约束
     why: 总进球 T 与净胜球差 D 满足 T >= |D| 且同奇偶。大小球盘口本身不设得分上限。
     instead: "执行推演第 3 步与第 7 步的欧亚大三盘联动奇偶锁校验。"

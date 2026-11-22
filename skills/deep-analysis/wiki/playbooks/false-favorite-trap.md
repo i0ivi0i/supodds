@@ -8,7 +8,7 @@ tags:
   - over-goals-shootout
   - late-rebound
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:42:59Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -35,10 +35,10 @@ usage_window:
 not:
   - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
     why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
-    instead: 【本地策略】改按假摔回踩或深盘真防处理（参见 [01-head-fake](head-fake.md)、[04-tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。
+    instead: 【本地策略】将假摔回踩与深盘真防列为竞争解释，经三端对质后再作判断（参见 [head-fake](head-fake.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
   - term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低
     why: 【本地策略】未出现 >=3.25/3.5 超大球开放对攻，受让方缺乏破门解构深盘的进攻期望。
-    instead: 【本地策略】核查大小球卡口与净胜 1 球让平边界（参见 [06-ou-handicap-divergence](ou-handicap-divergence.md) 与 [08-dynamic-goal-processes-and-skellam-coupling](../features/goal-processes-skellam.md)）。
+    instead: 【本地策略】核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
   - term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水
     why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间，并非做市商高位满水派发弃守。
     instead: 【本地策略】比较全周期方向与同场动态公允贴水，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md)。
@@ -50,8 +50,8 @@ not:
 
 1. **适用入口**：热门深让满水、尖锐赔率反抽与开放进球空间联动。该入口只定位原有适用场景，不单独确定胜负。
 2. **支持分支**：逐项核对[盘赔微观指纹](#二盘赔微观指纹)及原有精算矩阵；条件不成立或缺乏证据时，本树适用性未确认。
-3. **竞争解释分支**：对照[反证警戒线](#五反证警戒线-falsifiers)检查真实设防、弃守或其他分流；反证成立时沿原文指明的替代解释处理，不继续套用本树。
-4. **条件性结论分支**：支持证据完整且原有反证未触发，才进入[落槌与次选防线](#四落槌与次选防线)；保留其中全部例外与对冲边界。
+3. **竞争解释分支**：对照[反证警戒线](#五反证警戒线-falsifiers)检查真实设防、弃守或其他分流；出现反证线索时，将替代解释纳入三端对质，按整体证据调整判断。
+4. **条件性结论分支**：[落槌与次选防线](#四落槌与次选防线)按支持证据与反证的强弱排列候选，并说明例外与对冲边界。
 5. **缺证与失效出口**：不能核实支持／反证时标明未覆盖或缺证；不补造概率，不把多棵树引用的同一事实重复当作独立证据。
 
 此树是下文既有论证的导航与分支组织；公式、数值条件、原典和反例仍以下文逐项证据为准。
@@ -110,14 +110,14 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 
 ## 四、落槌与次选防线
 
-- 【本地策略】**让球防线**：严禁单挑深盘让胜/让负穿盘！直接锁定**受让方 `+1 / +2` 让球胜出**或净胜 1 球（让平）；
-- 【本地策略】**胜平负落槌**：警惕开放对攻下的高比分冷门（如 `2:2`、`3:2`）以及**“亚盘从 `1.5/1.25` 深盘连退至 `1.0` 整球盘降低走水门槛吸筹 + 平博欧指主胜暴涨 $\ge +0.15$（去水暴跌 $\ge 5.0\%$）+ 大小球逆势升盘至 `3.0` 球 + 必发平赔大幅拉高 $\ge +0.50$ 走两头”的强队防线崩盘爆冷局**，严禁拿公开伤停替退盘洗白，双选必须直接覆盖**受让方爆冷独赢**或冷平对冲（参见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md) 与 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)）。
+- 【本地策略】**让球防线**：对照胜平负三端与大小球，比较深盘让胜/让负穿盘、**受让方 `+1 / +2` 让球胜出**或净胜 1 球（让平）的结算情景，再按证据排序；
+- 【本地策略】**胜平负落槌**：警惕开放对攻下的高比分冷门（如 `2:2`、`3:2`）以及**“亚盘从 `1.5/1.25` 深盘连退至 `1.0` 整球盘降低走水门槛吸筹 + 平博欧指主胜暴涨 $\ge +0.15$（去水暴跌 $\ge 5.0\%$）+ 大小球逆势升盘至 `3.0` 球 + 必发平赔大幅拉高 $\ge +0.50$ 走两头”的强队防线承压情景**。核对公开伤停能否解释退盘，并与受让方爆冷独赢、冷平和优势方胜出完成三端对质。证据占优时，可将**受让方爆冷独赢**或冷平列为首选或次选候选（参见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md) 与 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)）。
 
 ---
 
 ## 五、反证警戒线 (Falsifiers)
 
-- 【本地策略】**临盘杀水封口证伪**：若临盘平博欧指继续单边下砸（如跌破 `1.40`），且亚盘贴水从满水断崖回压至 $\le 0.85$ 低水、大小球控制在 `2.5 / 2.75` 常规盘位，说明做市商在临盘完成真金白银封口设防，派发假设立即证伪。
+- 【本地策略】**临盘杀水封口反证**：若临盘平博欧指继续单边下砸（如跌破 `1.40`），且亚盘贴水从满水断崖回压至 $\le 0.85$ 低水、大小球控制在 `2.5 / 2.75` 常规盘位，则触发反证复核，将临盘真实设防与派发作为竞争解释。完成三端对质后按整体证据调整排序。
 - 【本地策略】**去泡沫分流**：欧指上浮但让球档位稳定、贴水约 `≤0.94` 且与同场动态公允贴水接近时，保留热门独赢候选。
 - 【本地策略】**小球卡口分流**：深让高水伴随 `2.25/2.50` 大小球的大球高水时，转 [大小球与让球背离](ou-handicap-divergence.md) 检查小胜和冷平。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[price-over-handicap](price-over-handicap.md)、[ou-handicap-divergence](ou-handicap-divergence.md)。

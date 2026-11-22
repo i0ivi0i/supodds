@@ -17,13 +17,13 @@ sources:
   - id: giacomini_2006_cpa
     resource: "https://doi.org/10.1111/j.1468-0262.2006.00718.x"
     title: "Tests of Conditional Predictive Ability"
-    x-authors: "Giacomini, R., & White, H."
+    x-authors: "Raffaella Giacomini & Halbert White"
     year: 2006
     usage_count: 1
   - id: choe_2023_eprocess
     resource: "https://arxiv.org/abs/2110.00115v6"
     title: "Comparing sequential forecasters"
-    x-authors: "Choe, Y. J., & Ramdas, A."
+    x-authors: "Yo Joong Choe & Aaditya Ramdas"
     year: 2023
     usage_count: 1
 usage_window:
@@ -32,7 +32,7 @@ usage_window:
 not:
   - when: 需要有限滚动窗口 CPA 检验定理、Ville 超鞅 e-进程公式或本地策略的 5 场样本外复核
     instead: regime-drift-cpa-eprocess.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:03:02Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

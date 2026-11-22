@@ -11,8 +11,8 @@ tags:
   - kalman-filter
 status: stable
 generated:
-  by: "codex/gpt-6"
-  at: "2026-11-22T03:09:17Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -32,7 +32,7 @@ sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Bayesian weighted discrete-time dynamic models for association football prediction (arXiv:2508.05891)"
-    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
@@ -51,15 +51,15 @@ usage_window:
 not:
   - term: 用网页行号或“即/早”状态字面替代物理时间戳排序
     why: 源端常将多笔过程变盘均标为“即”，按行号读取会颠倒初盘 t0、极值拐点 t_ext 与终盘 t_latest 的因果方向。
-    instead: "严格按变盘时间物理升序提取 t0 = min(t)、t_ext 与 t_latest = max(t) < T_kickoff，参照 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md)\
+    instead: "严格按变盘时间物理升序提取 t0 = min(t)、t_ext 与 t_latest = max(t) < T_kickoff，参照 [de-vigging-oo-epc](de-vigging-oo-epc.md)\
   \ 执行去水时序对比。"
   - term: 只看初终盘两头截面而丢弃日内极值拐点 t_ext
     why: 首末对比会掩盖中间反转，单庄与多庄同向位移需分别核对。
-    instead: "完整计算 Δ_surge、Δ_revert 与 Revert Ratio，结合 [01-head-fake](../playbooks/head-fake.md)\
+    instead: "完整计算 Δ_surge、Δ_revert 与 Revert Ratio，结合 [head-fake](../playbooks/head-fake.md)\
   \ 辨析瞬态冲击与持久位移。"
   - term: 将临盘或滚球正常时间衰减与局部微幅跳水当成庄家“预感进球/内幕消息”
     why: 德甲样本的赔率模型与状态空间注额模型中，首球倒计时倒数的 95% 区间均跨零。
-    instead: "分开审查赔率和投注额：两篇 Winkelmann 论文的状态空间部分建模投注额或相对投注额，不直接给出赔率位移的置信带。赔率异常须按同口径赔率序列另行建模，并与跨机构变化及其他证据对质；参照 [08-late-whipsaw-wash](../playbooks/late-whipsaw-wash.md) 启动调查。"
+    instead: "分开审查赔率和投注额：两篇 Winkelmann 论文的状态空间部分建模投注额或相对投注额，不直接给出赔率位移的置信带。赔率异常须按同口径赔率序列另行建模，并与跨机构变化及其他证据对质；参照 [late-whipsaw-wash](../playbooks/late-whipsaw-wash.md) 启动调查。"
 ---
 
 # 全周期倍率时序动力学与三时点两段位移

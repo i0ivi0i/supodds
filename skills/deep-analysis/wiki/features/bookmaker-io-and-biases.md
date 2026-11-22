@@ -11,8 +11,8 @@ tags:
   - draw-longshot-bias
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-22T02:36:00Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -37,11 +37,11 @@ usage_window:
 not:
   - term: 把做市商当成追求 50-50 双边注额平衡的金融撮合中介（Market-Clearing Broker）
     why: Levitt 的 NFL 竞赛选择存在冷热偏向，论文在明确假设下估算庄家偏离平衡账本可以提高期望毛利。
-    instead: "用净赔付恒等式评估各赛果敞口并记录筹码假设，参见 [02-reverse-inducement](../playbooks/reverse-inducement.md)
-  \ 与 [07-false-favorite-trap](../playbooks/false-favorite-trap.md)。"
+    instead: "用净赔付恒等式评估各赛果敞口并记录筹码假设，参见 [reverse-inducement](../playbooks/reverse-inducement.md)
+  \ 与 [false-favorite-trap](../playbooks/false-favorite-trap.md)。"
   - term: 将纯赔率去水算法（OO-EPC）混同于散户筹码集中度模型
     why: 去水概率根据报价估算，真实筹码分布须另有注额数据。
-    instead: "先通过 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md) 获取去水基准概率，再在本卡框架下评估筹码拥挤度与净赔付敞口。"
+    instead: "先通过 [de-vigging-oo-epc](de-vigging-oo-epc.md) 获取去水基准概率，再在本卡框架下评估筹码拥挤度与净赔付敞口。"
 ---
 
 # 做市商产业组织与散户行为偏误（Levitt 主动持仓模型与热手/赌徒谬误）

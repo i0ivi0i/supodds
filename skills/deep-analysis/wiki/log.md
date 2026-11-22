@@ -2,6 +2,10 @@
 
 ## 2026-11-22
 
+- **非表格随机抽检 P1/P2 收尾修复（`docs/plans/2026-11-22-1710-wiki-non-table-p1-p2-repair-plan.md`）**：
+  - **抽检结果**：另行随机抽取 `lineup-bayesian-dynamics.md`、`crushing-vig-suppression.md`、`rolling-validation-anti-leakage.md` 与 `nineteen-papers-execution-matrix.md` 核心非表格段对照桌面原件 PDF（ODL v2.5.23 缓存），确认 **0 处 `P0` 硬伤**；
+  - **P1/P2 收尾**：收口 5 张战法卡及 `de-vigging-oo-epc.md` 残余「坚决顺应/强制锁/直接覆盖/严禁单挑/刚性狙击/双选必须/立即证伪」措辞，纳入三端对质与反证复核；对照 19 份 PDF 第 1 页修正 `feng_2017_goals`（`Guanhao Feng`）与 `macri_2025_dynamic`（`Roberto Macrì-Demartino`）等拼写并统一全库 `x-authors` 及 4 篇同源 `resource` 权威 URI；合并 2 张评估卡双 `#` 一级标题并清理全库 87 处（原抽样后实际剩余）旧数字前缀链接显示名；
+  - **终验通过**：全部修改卡刷新 `generated.at` 并保留原 `verified` 历史时间戳；`validate.py --strict` 实测 **41 files: 0 errors, 0 warnings**，0 断链、0 残留、最大单卡 `39,393 B`，未改动 `data/`、`.evoontology/` 或生产代码。
 - **非表格逻辑、数学公式全库专项修复与 OKF v0.3 扩展键收口（`docs/plans/2026-11-22-1001-wiki-logic-formula-and-audit-repair-plan.md`）**：
   - **已抽检 P0/P1 根治**：修正 `ou-handicap-divergence.md` 错将 `3.0` 球高水等效 `2.75` 的结算断言（区分 3 球走水与赢半/输半）、统一 `<=0.88` 与主盘同步条件及 `T<=2` 条件枚举；修正 `price-over-handicap.md` 制表符、欠识别假设、与 `not:` `+0.08` 矛盾及 H1/H2 对齐；修正 `handicap-tier-taxonomy.md` 将 `.75` 样本估值 `30.42%`（实测 `30.31%`）冒充数学定理及客让符号方向；修正 `corp-calibration-decomposition.md` PAV 同预测值同拟合值前提、`√n / n^(1/3)` 渐近条件、原文 `Theorem 1` 标题及 `wheatcroft_2019_scoring` 正文闭环；
   - **全库 16 张剩余卡非表格扫雷与修复**：对全部 `features/`（8 卡）、`playbooks/`（11 卡）及评估方法卡完成公式前提、绝对化措辞与 `not:` 阈值自洽性排查；清零全库 `100% 服从/免疫`、`彻底失效`、`数学证明样本均值` 等违背三端对质与实证边界的表述；

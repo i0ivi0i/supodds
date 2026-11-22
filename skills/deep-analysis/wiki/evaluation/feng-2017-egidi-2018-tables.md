@@ -16,13 +16,13 @@ sources:
   - id: feng_2017_goals
     resource: "https://arxiv.org/abs/1604.03614v5"
     title: "The Market for English Premier League (EPL) Odds"
-    x-authors: "Feng, Y., Polson, N. G., & Xu, J."
+    x-authors: "Guanhao Feng, Nicholas Polson & Jianeng Xu"
     year: 2017
     usage_count: 1
   - id: egidi_2018_bayesian_odds
     resource: "https://arxiv.org/abs/1802.08848"
     title: "Combining historical data and bookmakers' odds in modelling football scores"
-    x-authors: "Egidi, L., Pauli, F., & Torelli, N."
+    x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
     usage_count: 1
 usage_window:
@@ -31,7 +31,7 @@ usage_window:
 not:
   - when: 需要总进球 T 与净胜球 D 联合支撑集奇偶互锁定理、表 3.2C 实操对账矩阵或十步推演法则
     instead: ../features/goal-processes-skellam.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:27:10Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

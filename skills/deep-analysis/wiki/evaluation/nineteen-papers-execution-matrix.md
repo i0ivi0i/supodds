@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:13:45Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -24,7 +24,7 @@ sources:
     year: 2023
     usage_count: 268
   - id: wheatcroft_2019_scoring
-    resource: https://doi.org/10.1515/jqas-2019-0089
+    resource: https://arxiv.org/abs/1908.08980v1
     title: "Evaluating probabilistic forecasts of football matches: The case against the Ranked Probability Score（arXiv:1908.08980v1，PDF 29 页）"
     x-authors: "Edward Wheatcroft"
     year: 2019
@@ -39,12 +39,12 @@ sources:
     x-authors: "Raffaella Giacomini & Halbert White"
     year: 2006
   - id: choe_2023_eprocess
-    resource: https://arxiv.org/abs/2110.00115
+    resource: https://arxiv.org/abs/2110.00115v6
     title: "Comparing Sequential Forecasters（arXiv:2110.00115v6，PDF 61 页）"
     x-authors: "Yo Joong Choe & Aaditya Ramdas"
     year: 2023
   - id: hewamalage_2023_pitfalls
-    resource: https://arxiv.org/abs/2203.10716
+    resource: https://doi.org/10.1007/s10618-022-00894-5
     title: "Forecast evaluation for data scientists: common pitfalls and best practices（Data Mining and Knowledge Discovery 37, pp. 788–832，PDF 45 页）"
     x-authors: "Hansika Hewamalage, Klaus Ackermann & Christoph Bergmeir"
     year: 2023
@@ -119,16 +119,16 @@ usage_window:
 not:
   - term: 以单场完场比分倒推赛前推演质量或因单场冷门增设一票否决死尺子
     why: Aiyer 等（2023，PDF pp. 5–8）在医疗情景中观察到，已实现结果会影响旁观者对决策质量的评价。
-    instead: "【本地策略】揭比分前按赛前信息与认知契约卡核验反证，单场 Noise 不改规，同类 Gap 的立项与样本外复核按现行复盘规约执行（参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)\
-  \ 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)）。"
+    instead: "【本地策略】揭比分前按赛前信息与认知契约卡核验反证，单场 Noise 不改规，同类 Gap 的立项与样本外复核按现行复盘规约执行（参见 [corp-calibration-decomposition](corp-calibration-decomposition.md)\
+  \ 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)）。"
   - term: 使用非局部的排序概率评分（RPS）评估足球三分类概率预测并掩盖尾部失准
     why: Wheatcroft（2019，PDF pp. 4–7）指出，RPS 和多分类 Brier 都受未发生类别的概率分配影响，只有对数无知度评分在三种候选评分中满足局部性。
-    instead: "用对数无知度评分（Ignorance Score）评价实际赛果的预测概率。按胜、平、负逐端计算二元 Brier 分数，再参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)\
+    instead: "用对数无知度评分（Ignorance Score）评价实际赛果的预测概率。按胜、平、负逐端计算二元 Brier 分数，再参见 [corp-calibration-decomposition](corp-calibration-decomposition.md)\
   \ 执行 PAV 保序分解。"
   - term: 拿提出假设当天的旧比赛或已知赛果回填待验证表支持票
     why: 事后挑选有利样本（Cherry-picking）或混入样本内已知赛果会造成严重的前视偏差（Look-ahead Data Leakage，Hewamalage 2023）。
-    instead: "【本地策略】待验证表样本须来自假设提出之后开球的全新比赛，并遵循 [11-conditional-predictive-ability-and-e-processes](regime-drift-cpa-eprocess.md)\
-  \ 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)\
+    instead: "【本地策略】待验证表样本须来自假设提出之后开球的全新比赛，并遵循 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)\
+  \ 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)\
   \ 的滚动验证规范。"
 ---
 
@@ -136,7 +136,7 @@ not:
 
 > 本卡汇总 19 篇论文的原件页码、逐字原句和执行入口。Aiyer 等的医疗结果偏见研究用于理解先审过程的本地复盘安排。Wheatcroft 的模拟比较用于理解概率评分的选择。[^aiyer_2023_outcome_bias][^wheatcroft_2019_scoring]
 
-# 19 篇学术原典全量执行落点与物理页码原句总矩阵
+## 19 篇学术原典全量执行落点与物理页码原句总矩阵
 
 > **上位主概念卡**：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
 
@@ -158,7 +158,7 @@ not:
 | 10 | `aiyer_2023_outcome_bias` | Aiyer et al. (2023) [doi:10.5334/irsp.751](https://doi.org/10.5334/irsp.751) | **主宿主：[05](scoring-and-bias-firewall.md)** | 复盘步骤 1.5（先审过程） | PDF p. 1 · *"We tested outcome bias by measuring participants’ ratings of the quality of decisions in medical scenarios."*[^aiyer_2023_outcome_bias] |
 | 11 | `choe_2023_eprocess` | Choe & Ramdas (2023) [arXiv:2110.00115](https://arxiv.org/abs/2110.00115) | **主宿主：[11](regime-drift-cpa-eprocess.md)**；协同：[05](scoring-and-bias-firewall.md) | 复盘步骤 4.6（置信序列与序贯比较参考） | PDF p. 1 · *"The widths of our CSs are adaptive to the underlying variance of the score differences."*[^choe_2023_eprocess] |
 | 12 | `hegarty_whelan_2023` | Hegarty & Whelan (2023) [MPRA 116925](https://mpra.ub.uni-muenchen.de/116925/) | **主宿主：[03](../features/asian-handicap-euro-mapping.md)**；协同：[pb/03](../playbooks/price-over-handicap.md), [07](../playbooks/false-favorite-trap.md), [10](../playbooks/multi-book-consensus-collapse.md), [11](../playbooks/deep-water-resistance.md) | 推演第 1, 2, 7, 9 步；复盘 4b-③ | PDF p. 2 · *"Conversely, we document how a betting market that has emerged in recent years, the Asian handicap market, can generate efficient forecasts for the same set of matches using a new methodology for mapping its odds into probabilities."*[^hegarty_whelan_2023] |
-| 13 | `hewamalage_2023_pitfalls` | Hewamalage, Ackermann & Bergmeir (2023) [arXiv:2203.10716](https://arxiv.org/abs/2203.10716) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[05](scoring-and-bias-firewall.md) | 复盘步骤 4.6（防前视泄漏与防挑样本） | PDF p. 17 · *"Data leakage refers to the inadvertent use of data from the test set, or more generally data not available during inference, while training a model."*[^hewamalage_2023_pitfalls] |
+| 13 | `hewamalage_2023_pitfalls` | Hewamalage, Ackermann & Bergmeir (2023) [doi:10.1007/s10618-022-00894-5](https://doi.org/10.1007/s10618-022-00894-5) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[05](scoring-and-bias-firewall.md) | 复盘步骤 4.6（防前视泄漏与防挑样本） | PDF p. 17 · *"Data leakage refers to the inadvertent use of data from the test set, or more generally data not available during inference, while training a model."*[^hewamalage_2023_pitfalls] |
 | 14 | `mandadapu_2024_ml_odds` | Mandadapu (2024) [arXiv:2403.16282](https://arxiv.org/abs/2403.16282) | **主宿主：[07](../features/consensus-and-mispricing-arbitrage.md)**；协同：[01](../features/de-vigging-oo-epc.md); [pb/09](../playbooks/crushing-vig-suppression.md) | 推演第 5 步（历史技统的分类表现参考） | PDF p. 3 · *"From each section, 34 pertinent statistics, alongside descriptive columns, are selected, resulting in a comprehensive table with 1520 rows and 52 columns."*[^mandadapu_2024_ml_odds] |
 | 15 | `macri_2025_dynamic` | Macrì-Demartino, Egidi & Torelli (2025) [arXiv:2508.05891](https://arxiv.org/abs/2508.05891) | **主宿主：[09](../features/lineup-bayesian-dynamics.md)**；协同：[02](../features/odds-timeseries-dynamics.md), [04](../features/handicap-tier-taxonomy.md); [pb/01](../playbooks/head-fake.md), [04](../playbooks/tiered-defense-mismatch.md), [10](../playbooks/multi-book-consensus-collapse.md) | 推演第 1, 2, 6, 8 步；复盘 4c-⑤ | PDF p. 1 · *"Our approach assigns separate, time-varying precisions for each ability and period, controlled via spike-and-slab hyperpriors."*[^macri_2025_dynamic] |
 | 16 | `bundesliga_2025_odds_info` | Winkelmann & Deutscher (2025) [arXiv:2505.21275v1](https://arxiv.org/abs/2505.21275v1) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/08](../playbooks/late-whipsaw-wash.md) | 推演第 8 步（仅作赛中异动的研究边界参考） | PDF p. 1 · *"Our results indicate that neither side of the market anticipates goals by significantly adjusting their behaviour."*[^bundesliga_2025_odds_info] |

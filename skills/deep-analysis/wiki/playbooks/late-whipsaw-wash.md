@@ -8,7 +8,7 @@ tags:
   - alternative-line
   - risk-downgrade
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -35,10 +35,10 @@ usage_window:
 not:
   - term: 【本地策略】将衍生深副盘（Alternative Line）的 >1.25 贴水直接解释为主盘口弃守
     why: 【本地策略】副盘和主盘的盘口、结算及公允价格不同；副盘的高贴水不能直接转成主盘方向结论。
-    instead: 【本地策略】先匹配机构、时点、主盘标记、盘口和让球方向，再比较胜平负概率、亚盘结算与大小球情景；>1.25 仅是需核查的本地异常提示（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [04-handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
+    instead: 【本地策略】先匹配机构、时点、主盘标记、盘口和让球方向，再比较胜平负概率、亚盘结算与大小球情景；>1.25 仅是需核查的本地异常提示（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
   - term: 【本地策略】主流欧指与平博亚盘持续同向走弱（无往返摇摆）
     why: 【本地策略】跨机构持续走弱削弱了单家短时回摆的解释。原因须结合实际消息和同档报价核查。
-    instead: 【本地策略】降低“短时摇摆”解释权重，核对胜平负、主盘口结算及大小球；三端共同支持持续走弱时，再把弃守或欧亚背离作为竞争解释（参见 [03-price-over-handicap](price-over-handicap.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+    instead: 【本地策略】降低“短时摇摆”解释权重，核对胜平负、主盘口结算及大小球；三端共同支持持续走弱时，再把弃守或欧亚背离作为竞争解释（参见 [price-over-handicap](price-over-handicap.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
   - term: 【本地策略】将孤立商业机构的微幅摇水神化为内幕进球预感或绝杀信号
     why: 【本地策略】德甲滚球首球研究只报告其样本中未见显著的提前反应。无法据此给单场赛前摇水归因。
     instead: 【本地策略】同步各机构主盘报价的时间、档位与方向，区分单家回摆和跨机构持续位移。参见 [盘口时序](../features/odds-timeseries-dynamics.md)。

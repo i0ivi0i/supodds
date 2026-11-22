@@ -16,7 +16,7 @@ sources:
   - id: macri_2025_dynamic
     resource: "https://arxiv.org/abs/2508.05891"
     title: "Bayesian weighted discrete-time dynamic models for association football prediction"
-    x-authors: "Macri Demartino, R., Egidi, L., & Torelli, N."
+    x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
     usage_count: 1
 usage_window:
@@ -25,7 +25,7 @@ usage_window:
 not:
   - when: 需要赛前首发确认窗口 vs 伤停诱盘的四象限精算裁决矩阵、伤停不背锅律或十步推演法则
     instead: ../features/lineup-bayesian-dynamics.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:27:10Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

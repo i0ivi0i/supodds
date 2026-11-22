@@ -10,7 +10,7 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:03:05Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -46,8 +46,6 @@ not:
     why: 命中率没有计入赔率和每次下注的盈亏。
     instead: "【本地策略】分别核查 IGN/Brier、[CORP 校准误差](corp-calibration-decomposition.md)与样本外表现，转正和复核由维护工位执行。"
 ---
-
-# 预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证
 
 # Hewamalage (2023) & Wilkens (2026) 实证数据表全集
 

@@ -11,8 +11,8 @@ tags:
   - negative-binomial
 status: stable
 generated:
-  by: "codex/gpt-6"
-  at: "2026-11-22T03:09:17Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -21,7 +21,7 @@ sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Bayesian weighted discrete-time dynamic models for association football prediction (arXiv:2508.05891)"
-    x-authors: "Francesco Macri Demartino, Leonardo Egidi & Nicola Torelli"
+    x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
     usage_count: 196
 usage_window:

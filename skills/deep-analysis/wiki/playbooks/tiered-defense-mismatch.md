@@ -10,7 +10,7 @@ tags:
   - spike-and-slab
   - time-weighted-bayes
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -31,13 +31,13 @@ usage_window:
 not:
   - term: 【本地策略】临盘平博与皇冠退盘降档且贴水升至 >=1.00
     why: 【本地策略】退档与升水是与持续低水设防相反的线索；须先确认机构、时点和主盘口一致，再检查其他赛果解释。
-    instead: "【本地策略】核对相同机构与主盘的时序，再比较胜平负三项概率、亚盘净胜球结算和大小球情景；只有三端证据共同支持走弱时，才把受让方候选提高优先级（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
+    instead: "【本地策略】核对相同机构与主盘的时序，再比较胜平负三项概率、亚盘净胜球结算和大小球情景；只有三端证据共同支持走弱时，才把受让方候选提高优先级（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
   - term: 【本地策略】严重伤停线索与升深盘、>=1.00 高水同时出现
     why: 【本地策略】升深盘与高水并存时，盘口升档不能单独证明优势方受保护；伤停人数只是需核对的背景信息。
-    instead: "【本地策略】同时检查主流机构时序、平博胜平负去水概率、大小球和亚盘结算；证据冲突时保留优势方胜、平局与受让方胜的竞争解释（参见 [07-false-favorite-trap](false-favorite-trap.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。"
+    instead: "【本地策略】同时检查主流机构时序、平博胜平负去水概率、大小球和亚盘结算；证据冲突时保留优势方胜、平局与受让方胜的竞争解释（参见 [false-favorite-trap](false-favorite-trap.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。"
   - term: 【本地策略】仅凭伤停人数推断实力，或仅凭临盘低水断定优势方必胜
     why: 【本地策略】Macrì 等人的 spike-and-slab 设定调整球队攻防能力动态先验的精度参数，不是伤停名单的因果效应定理，也不识别博彩公司意图。“伤停不背锅律”是本地核验策略。
-    instead: "【本地策略】核对伤停发布时间、位置影响与首发，再与同口径赔率时序、胜平负概率、亚盘结算和大小球共同对质；低水只是一条市场证据。若方向冲突，保留不确定性，不把伤停或低水单独当作结论（参见 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md) 与 [06-bookmaker-io-and-bettor-biases](../features/bookmaker-io-and-biases.md)）。"
+    instead: "【本地策略】核对伤停发布时间、位置影响与首发，再与同口径赔率时序、胜平负概率、亚盘结算和大小球共同对质；低水只是一条市场证据。若方向冲突，保留不确定性，不把伤停或低水单独当作结论（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。"
 ---
 
 # 战法 04：低水深盘超额设防型（伤停逆势死卡门槛）

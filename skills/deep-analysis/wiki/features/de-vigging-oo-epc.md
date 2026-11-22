@@ -11,8 +11,8 @@ tags:
   - collusion-operators
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:49:08Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:28:44Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -62,15 +62,15 @@ usage_window:
 not:
   - term: 心算或比例归一近似替代 OO-EPC
     why: 比例去水与 OO-EPC 采用不同假设。原论文在 Algorithm 5 的正性条件失效时使用比例回退。
-    instead: "采用等盈利置信度 OO-EPC 算法获得去水概率与抽水率，区分商业市场与高抽水零售体制（详见 [06-bookmaker-industrial-organization-and-bettor-biases](bookmaker-io-and-biases.md)）。"
+    instead: "采用等盈利置信度 OO-EPC 算法获得去水概率与抽水率，区分商业市场与高抽水零售体制（详见 [bookmaker-io-and-biases](bookmaker-io-and-biases.md)）。"
   - term: 单凭欧指 OO-EPC 去水概率直接拍板最终 1X2 结论
     why: 单机构去水估计不能独立解释跨盘口价差，平局偏差需区分机构和算法。
-    instead: "对照 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)\
-  \ 与 [03-price-over-handicap](../playbooks/price-over-handicap.md) 做欧亚三盘联审。"
+    instead: "对照 [asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)\
+  \ 与 [price-over-handicap](../playbooks/price-over-handicap.md) 做欧亚三盘联审。"
   - term: 在深盘（<=-1.0）触发掩护出货算子时前台 1X2 双选仅配“主胜+平局”而机械排除受让方独赢
     why: 【本地策略】深盘筹码集中的方向需要注额验证，净赔付随赔率及资金比例共同变化。
-    instead: "触发掩护出货算子时严禁首选让球优势方独赢；前后台必须满足双盘自洽，后台让球落槌让负（受让赢盘），前台双选必须覆盖受让端爆冷（详见 [07-false-favorite-trap](../playbooks/false-favorite-trap.md)\
-  \ 与 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。"
+    instead: "触发掩护出货算子时，把受让方独赢与受让方赢盘纳入胜平负三端、亚盘与大小球对质；若跨市场证据指向派发，可在前后台保持双盘自洽的前提下提高受让方爆冷与让负的优先级，并保留竞争解释（详见 [false-favorite-trap](../playbooks/false-favorite-trap.md)\
+  \ 与 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)）。"
 ---
 
 # OO-EPC 等置信收益去水与概率主权基准

@@ -15,13 +15,13 @@ sources:
   - id: winkelmann_2026_anomaly
     resource: "https://arxiv.org/abs/2605.30209"
     title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
-    x-authors: "Winkelmann, D., Vienken, M., Deutscher, C., & Langrock, R."
+    x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
     usage_count: 1
   - id: bundesliga_2025_odds_info
     resource: "https://arxiv.org/abs/2505.21275v1"
     title: "Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
-    x-authors: "Winkelmann, D., & Deutscher, C."
+    x-authors: "David Winkelmann & Christian Deutscher"
     year: 2025
     usage_count: 1
 usage_window:
@@ -30,7 +30,7 @@ usage_window:
 not:
   - when: 需要五窗口切片、共同市场因子 f_t vs 单庄瞬态冲击 e_{it} 或 Δ_surge/Δ_revert 十步推演法则
     instead: ../features/odds-timeseries-dynamics.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:28:19Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

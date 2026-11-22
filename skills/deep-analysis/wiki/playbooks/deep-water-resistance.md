@@ -8,7 +8,7 @@ tags:
   - zero-zero-sweep
   - full-water-bait
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:42:59Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -35,13 +35,13 @@ usage_window:
 not:
   - term: 【本地策略】强队升盘后临盘平博与皇冠将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
     why: 【本地策略】做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。
-    instead: 【本地策略】改按低水深盘超额设防正路落槌（参见 [04-tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [08-dynamic-goal-processes-and-skellam-coupling](../features/goal-processes-skellam.md)）。
+    instead: 【本地策略】复核低水深盘设防这一竞争解释，经三端对质后再确定方向（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
   - term: 【本地策略】单纯因为欧指平赔 >=3.90 就机械排除平局
     why: 【本地策略】高平赔是报价信号。仅凭报价无法得知平局端注额，仍需对照大小球、欧亚时序和受让方防守证据。
-    instead: 【本地策略】当跳档升盘挂 >=1.05 满水悬空且下盘密防硬朗时，保留冷平通杀防线（参见 [06-bookmaker-industrial-organization-and-bettor-biases](../features/bookmaker-io-and-biases.md) 与 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md)）。
+    instead: 【本地策略】当跳档升盘挂 >=1.05 满水悬空且下盘密防硬朗时，将冷平纳入三端对质，按支持证据与反证评估（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）。
   - term: 【本地策略】将单场冷平未打出（或打出）直接当成修改战法阈值的样本内证据
     why: 【本地策略】单场结果不足以估计概率校准或修改规则。
-    instead: 【本地策略】严格执行 CORP 三项分解与滚动样本外验证规约（参见 [05-forecast-evaluation-and-bias-audit](../evaluation/scoring-and-bias-firewall.md) 与 [09-bayesian-time-weighted-lineup-dynamics](../features/lineup-bayesian-dynamics.md)）。
+    instead: 【本地策略】严格执行 CORP 三项分解与滚动样本外验证规约（参见 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
 ---
 
 # 战法 11：深盘假摔驱赶冷平通杀型（脉冲升盘满水 & 高平赔情绪驱赶）
@@ -50,8 +50,8 @@ not:
 
 1. **适用入口**：中盘脉冲升深挂满水与高平赔驱赶同时出现。该入口只定位原有适用场景，不单独确定胜负。
 2. **支持分支**：逐项核对[盘赔微观指纹](#二盘赔微观指纹)及原有精算矩阵；条件不成立或缺乏证据时，本树适用性未确认。
-3. **竞争解释分支**：对照[反证警戒线](#五反证警戒线-falsifiers)检查真实设防、弃守或其他分流；反证成立时沿原文指明的替代解释处理，不继续套用本树。
-4. **条件性结论分支**：支持证据完整且原有反证未触发，才进入[落槌与次选防线](#四落槌与次选防线)；保留其中全部例外与对冲边界。
+3. **竞争解释分支**：对照[反证警戒线](#五反证警戒线-falsifiers)检查真实设防、弃守或其他分流；出现反证线索时，将替代解释纳入三端对质，按整体证据调整判断。
+4. **条件性结论分支**：[落槌与次选防线](#四落槌与次选防线)按支持证据与反证的强弱排列候选，并说明例外与对冲边界。
 5. **缺证与失效出口**：不能核实支持／反证时标明未覆盖或缺证；不补造概率，不把多棵树引用的同一事实重复当作独立证据。
 
 此树是下文既有论证的导航与分支组织；公式、数值条件、原典和反例仍以下文逐项证据为准。
@@ -114,15 +114,15 @@ not:
 
 ## 四、落槌与次选防线
 
-- 【本地策略】**胜平负落槌**：识破高平赔驱赶障眼法，**首选或次选刚性狙击【平】（高倍冷平）**，绝不因平赔 $\ge 3.90$ 而机械排除平局（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
-- 【本地策略】**让球防线**：锁定受让方 `+1` 让胜/让负（下盘全赢）；
+- 【本地策略】**胜平负落槌**：将平赔 $\ge 3.90$ 作为报价线索，结合欧亚时序、大小球与受让方防守完成三端对质。若平局证据相对占优，可将**【平】（高倍冷平）**列为首选或次选，并说明竞争解释（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
+- 【本地策略】**让球防线**：比较受让方 `+1` 让胜/让负（下盘全赢）与其他净胜球结算情景，整体证据支持时可列为候选防线；
 - 【本地策略】**比分参考**：重点防范 `0:0`、`1:1` 闷平（结合 [goal-processes-skellam](../features/goal-processes-skellam.md) 核查 Dixon-Coles 低比分增强效应与负二项零进球厚尾）。
 
 ---
 
 ## 五、反证警戒线 (Falsifiers)
 
-- 【本地策略】**升盘杀水真防证伪**：若强队升盘后，临盘平博与皇冠将上盘水位大幅下压至 $\le 0.85$ 超低水，且欧指胜赔同步压穿低位、大小球大球贴水压入低水，说明属于真实实力升盘防穿，假摔通杀假设立即证伪。
+- 【本地策略】**升盘杀水真防反证**：若强队升盘后，临盘平博与皇冠将上盘水位大幅下压至 $\le 0.85$ 超低水，且欧指胜赔同步压穿低位、大小球大球贴水压入低水，则触发反证复核，将真实升盘防穿纳入竞争解释。经三端对质后，按整体证据调整假摔通杀假设的权重。
 - 【本地策略】**校准反证**：以 [评分与结果偏见核对](../evaluation/scoring-and-bias-firewall.md) 检查足量样本外预测。单场冷平出现或落空都不能估计该形态的真实平局率。
 - 【本地策略】**受让端走强分流**：若受让独赢从 `6.80` 下调至 `4.90`，且波胆 `0:1 / 1:2` 同向收敛，复核受让独赢作为平局的竞争解释。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[head-fake](head-fake.md)、[reverse-inducement](reverse-inducement.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md)。

@@ -15,7 +15,7 @@ sources:
   - id: constantinou_2022_ah_1x2
     resource: "https://arxiv.org/abs/2003.09384"
     title: "Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-    x-authors: "Constantinou, A. C."
+    x-authors: "Anthony C. Constantinou"
     year: 2022
     usage_count: 1
 usage_window:
@@ -26,7 +26,7 @@ not:
     instead: ../features/asian-handicap-euro-mapping.md
   - when: 需要 Hegarty & Whelan (2023) 84,230 场盘口走水校正与四分盘分仓实证表
     instead: hegarty-whelan-2023-tables.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:28:42Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

@@ -11,8 +11,8 @@ tags:
   - goal-difference
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-22T02:36:00Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -21,7 +21,7 @@ sources:
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1604.03614v5
     title: "Feng, Polson & Xu (2017) — The Market for English Premier League (EPL) Odds (arXiv:1604.03614v5)"
-    x-authors: "Guanhao Feng, Nicholas G. Polson & Jianeng Xu"
+    x-authors: "Guanhao Feng, Nicholas Polson & Jianeng Xu"
     year: 2017
     usage_count: 142
   - id: egidi_2018_bayesian_odds
@@ -44,14 +44,14 @@ not:
   - term: 调用独立泊松或 Dixon-Coles 模型直接预测单场比分或替代盘赔裁决胜平负
     why: 【本地策略】自 2026-10-29 起暂停用独立泊松模型直接预测比分或裁决胜负。
     instead: "将论文中的 Skellam 与泊松方程保留为模型背景；本地仅用整数比分恒等关系核对大小球 T 与净胜球 D 的联合支撑及盘口结算，不据此生成概率或方向，参照\
-  \ [04-handicap-tier-taxonomy](handicap-tier-taxonomy.md) 与 [06-ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)。"
+  \ [handicap-tier-taxonomy](handicap-tier-taxonomy.md) 与 [ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)。"
   - term: 将全场 90 分钟进球速率视为恒定齐次常数（Homogeneous Constant Rate）或忽视当前比分差状态反作用
     why: Feng 等允许剩余时段的市场隐含参数随当时比分、赔率和已发生事件更新，单场示例不能给出通用分段进球率。
-    instead: "引入时间分段对数线性加速因子 α_m 与比分差状态乘子 γ_{k,Δ}，对照 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)\
+    instead: "引入时间分段对数线性加速因子 α_m 与比分差状态乘子 γ_{k,Δ}，对照 [asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)\
   \ 校验大小球水位与亚盘让球深度的动态相容性。"
   - term: 脱离庄家赔率先验孤立使用历史战绩技统估算球队攻防参数
     why: Egidi 等比较历史与赔率信息的组合，Tables 1–3 分别报告排名概率与三项平均正确概率。
-    instead: "采用庄家去水隐含对数赔率比 log(π_1/π_2) 作为攻防参数的信息先验锚点，参照 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md)\
+    instead: "采用庄家去水隐含对数赔率比 log(π_1/π_2) 作为攻防参数的信息先验锚点，参照 [de-vigging-oo-epc](de-vigging-oo-epc.md)\
   \ 执行先骨架后演戏推演。"
 ---
 

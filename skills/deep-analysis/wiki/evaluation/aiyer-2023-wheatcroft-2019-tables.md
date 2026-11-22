@@ -22,7 +22,7 @@ sources:
   - id: wheatcroft_2019_scoring
     resource: "https://arxiv.org/abs/1908.08980v1"
     title: "Evaluating probabilistic forecasts of football matches: The case against the Ranked Probability Score"
-    x-authors: "Wheatcroft, E."
+    x-authors: "Edward Wheatcroft"
     year: 2019
     usage_count: 1
 usage_window:
@@ -33,7 +33,7 @@ not:
     instead: scoring-and-bias-firewall.md
   - when: 需要全库 19 篇学术原典执行落点总矩阵
     instead: nineteen-papers-execution-matrix.md
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:03:05Z"}
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z

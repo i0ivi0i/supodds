@@ -11,8 +11,8 @@ tags:
   - draw-recall-bottleneck
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-22T02:36:00Z"
+  by: "codex/gpt-6.1-sol"
+  at: "2026-11-22T09:26:40Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -38,11 +38,11 @@ usage_window:
 not:
   - term: 单一机构赔率内部去水转换算法（OO-EPC / Shin / Power）
     why: 本概念卡聚焦跨多家做市商聚合群体智慧共识概率（Consensus Probability）以及检测离群高赔错价（Outlier Mispricing），不重复单一机构三项赔率内部的标准误差去水推导。
-    instead: "单一机构或截面去水算法统一调用 [01-de-vigging-and-oo-epc](de-vigging-oo-epc.md)\
+    instead: "单一机构或截面去水算法统一调用 [de-vigging-oo-epc](de-vigging-oo-epc.md)\
   \ 中的 OO-EPC 工具与理论。"
   - term: 盲目迷信脱离庄家赔率锚点的纯基本面机器学习/技统统计模型（xG / 控球率 / 射门数）
     why: Mandadapu 的平局召回随训练窗口与特征集变化，整体准确率不能代替逐类别评价，也不能据此判断相对真实开盘报价的优劣。
-    instead: "将基本面与技统数据严格作为检验盘赔背离的辅助交叉证据，在 [10-multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)\
+    instead: "将基本面与技统数据严格作为检验盘赔背离的辅助交叉证据，在 [multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)\
   \ 框架下以多机构盘赔主权为核心。"
 ---
 

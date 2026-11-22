@@ -10,7 +10,7 @@ tags:
   - cross-market-arbitrage
   - quarter-line-split
 status: stable
-generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T02:31:13Z"}
+generated: {by: "codex/gpt-6", at: "2026-11-22T09:28:44Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -31,16 +31,16 @@ usage_window:
 not:
   - term: 【本地策略】在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
     why: 【假设数值算例】若让球胜、平、受让胜是 41.5%、28.0%、30.5%，则平半公允贴水约 1.072。实盘贴水须与当前同场公允值比较。
-    instead: "【本地策略】将 +0.08 仅作本地异常复核线索，不作反打阈值。先核对同场赔率来源、抽水去除方法及平局概率 p_D；四分盘另核对恰胜一球概率 p_{+1}。再比较胜平负主胜/平/客胜、亚盘各结算区间与大小球情景。只有跨市场证据共同支持受让方不败，才将其列为有条件候选；残差本身不证明套利、出货或方向（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
+    instead: "【本地策略】将 +0.08 仅作本地异常复核线索，不作反打阈值。先核对同场赔率来源、抽水去除方法及平局概率 p_D；四分盘另核对恰胜一球概率 p_{+1}。再比较胜平负主胜/平/客胜、亚盘各结算区间与大小球情景。只有跨市场证据共同支持受让方不败，才将其列为有条件候选；残差本身不证明套利、出货或方向（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
   - term: 【本地策略】临盘 3h 内平博与皇冠亚盘补升一档并将贴水压入 <=0.85 低水
     why: 【本地策略】临盘跨档补升和低水可能反映净胜球风险上调，但不是“欧亚背离归零”的恒等条件，也不能单独确定胜负方向。
-    instead: "【本地策略】把补档与压水作为反向证据，按同一时点比较胜平负三端、亚盘净胜球各结算区间及大小球情景；只有这些证据整体支持时，才转列真防正路候选（参见 [04-tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [02-odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
+    instead: "【本地策略】把补档与压水作为反向证据，按同一时点比较胜平负三端、亚盘净胜球各结算区间及大小球情景；只有这些证据整体支持时，才转列真防正路候选（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
   - term: 【本地策略】外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩单边低开
     why: 【假设数值算例】若体彩与外围的理论返还率取 88% 和 97.5%，即使概率一致，报价仍会因抽水不同而有差别。
-    instead: "【本地策略】分别按同一机构与玩法核对欧亚抽水后再作比较；继续对质胜平负三端、亚盘结算及大小球线索，优势方独赢只在证据相对占优时列为条件性选择（参见 [10-multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。"
+    instead: "【本地策略】分别按同一机构与玩法核对欧亚抽水后再作比较；继续对质胜平负三端、亚盘结算及大小球线索，优势方独赢只在证据相对占优时列为条件性选择（参见 [multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。"
   - term: 【本地策略】欧指热门赔率拉升且平博同步跟拉，但去水绝对胜率仍稳居榜首且亚盘坚守实盘低水
     why: 【本地策略】将该走势列入去泡沫候选，按同场公允贴水复核。
-    instead: "【本地策略】将去水胜率与亚盘价格合并核验，并比较胜平负三端、亚盘结算和大小球证据；证据一致时才将优势方方向列为候选，冲突时保留风险与不确定性（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 去泡沫与弃守双态辨析）。"
+    instead: "【本地策略】将去水胜率与亚盘价格合并核验，并比较胜平负三端、亚盘结算和大小球证据；证据一致时才将优势方方向列为候选，冲突时保留风险与不确定性（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 去泡沫与弃守双态辨析）。"
 ---
 
 # 战法 03：欧亚背离高位出货型（Constantinou 跨市场均衡破裂）
@@ -49,8 +49,8 @@ not:
 
 1. **适用入口**：欧指造热与亚盘净胜球防守不一致。该入口只定位原有适用场景，不单独确定胜负。
 2. **支持分支**：逐项核对[盘赔微观指纹](#二盘赔微观指纹与欧亚精确折算背离审计表)及原有精算矩阵；条件不成立或缺乏证据时，本树适用性未确认。
-3. **竞争解释分支**：对照[反证警戒线](#四反证警戒线-falsifiers)检查真实设防、弃守或其他分流；反证成立时沿原文指明的替代解释处理，不继续套用本树。
-4. **条件性结论分支**：支持证据完整且原有反证未触发，才进入[落槌与次选防线](#三落槌与次选防线)；保留其中全部例外与对冲边界。
+3. **竞争解释分支**：对照[反证警戒线](#四反证警戒线-falsifiers)检查真实设防、弃守或其他分流；出现反证线索时，将替代解释纳入三端对质，按整体证据调整判断。
+4. **条件性结论分支**：[落槌与次选防线](#三落槌与次选防线)按支持证据与反证的强弱排列候选，并说明例外与对冲边界。
 5. **缺证与失效出口**：不能核实支持／反证时标明未覆盖或缺证；不补造概率，不把多棵树引用的同一事实重复当作独立证据。
 
 此树是下文既有论证的导航与分支组织；公式、数值条件、原典和反例仍以下文逐项证据为准。
@@ -134,7 +134,7 @@ $$\Delta_{\text{AH-1X2}}(h) = w_{\text{actual}}(h) - w_{\text{fair}}(h\mid\bolds
 
 ## 四、反证警戒线 (Falsifiers)
 
-- 【本地策略】**临盘补档压水证伪**：若临盘 3 小时内平博与皇冠亚盘补升一档（与同场结算重算后的贴水对照）并将贴水压入 $\le 0.85$ 低水，说明属于早盘亚盘滞后、临盘真实补防，出货假设立即证伪（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- 【本地策略】**临盘补档压水反证**：若临盘 3 小时内平博与皇冠亚盘补升一档（与同场结算重算后的贴水对照）并将贴水压入 $\le 0.85$ 低水，则触发反证复核。将早盘亚盘滞后、临盘补防列为出货的竞争解释，并结合胜平负三端、让球结算与大小球证据调整判断（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
 - 【本地策略】**体彩低开隔离**：先在同一外围机构内做欧亚对标，零售价格单独去水与比较。体彩返还率假设及裸赔算例见 [抽水差与销售状态](crushing-vig-suppression.md)。
 - 【本地策略】**整数盘走水复核**：若亚盘升入 `-1.00 @ 0.94`，需要用恰好净胜一球的概率计算式（1d）。独赢赔率 `1.50` 或一球盘走水本身不足以判定欧亚零背离。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[false-favorite-trap](false-favorite-trap.md)、[multi-book-consensus-collapse](multi-book-consensus-collapse.md)。
