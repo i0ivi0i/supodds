@@ -16,7 +16,7 @@ verified:
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?"
+    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384
     title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
@@ -149,7 +149,7 @@ $$\Delta \hat{y}_i^{\text{Local-Pin}} = \hat{y}_i^{(Local)}(t_{\text{latest}}) -
 
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^levitt_2004_bookmaker]: Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
+[^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^constantinou_2022_ah_1x2]: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks。arXiv:2003.09384v2。PDF 第 4–5 页 Tables 1–3 为亚盘整球、半球、四分球的结算。
 [^goto_2026_oo_epc]: Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models。arXiv:2604.17194v1。PDF 第 5 页为 Algorithm 5 与 Proposition 3，第 8–9 页为 Tables 1–4 与 Figure 1。
 [^mandadapu_2024_ml_odds]: Mandadapu — The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation。arXiv:2403.16282。PDF 第 2–3 页为赔率换算与数据，第 5–8 页为 Tables I–X。

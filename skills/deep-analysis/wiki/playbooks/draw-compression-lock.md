@@ -21,7 +21,7 @@ sources:
     title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?"
+    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
   - id: goto_2026_oo_epc
     resource: https://arxiv.org/abs/2604.17194
     title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
@@ -147,7 +147,7 @@ $$\Pi_{\text{bookie}}^{1\text{X}2}(D_F=0) = 1 - O_D w_D, \qquad \Pi_{\text{booki
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
 [^constantinou_2022_ah_1x2]: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks。arXiv:2003.09384v2。PDF 第 4–5 页 Tables 1–3 为亚盘整球、半球、四分球的结算。
-[^levitt_2004_bookmaker]: Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
+[^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^goto_2026_oo_epc]: Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models。arXiv:2604.17194v1。PDF 第 5 页为 Algorithm 5 与 Proposition 3，第 8–9 页为 Tables 1–4 与 Figure 1。
 [^hegarty_whelan_2023]: Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets。MPRA 116925。PDF 第 15、28 页 Tables 3、7 为期望与实际亏损率，第 18–19 页为亚盘识别与拆分，第 27 页 Table 6 为盘型分组。
 [^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores。arXiv:1802.08848v1。PDF 第 3–7 页为分层建模与赔率信息的使用，第 27 页 Table 3 为三项赛果的平均正确概率。

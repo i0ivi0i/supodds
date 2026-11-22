@@ -1,0 +1,139 @@
+worker_receipt: { state: "completed", matchId: "3003955", evo_task_id: "task_244838ed667940d0b0b5ad2c6ebcbf3f", ontology_version: "ontology_v10", db_path: "data/2026-11-22/3003955.db", db_sha256: "f12de4e3c5988b11c2e773b961db2182a3691ed1e6a10b3fe79f574ccd253046" }
+announce:
+  comprehensive_assessment:
+    match_header: "周日012 | 3003955 | 利物浦 vs 曼彻斯特联 | 开球 2026-11-23 00:30 | 分析 2026-11-22 22:48"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "负", ah: "[-1] 让负", ou: "首选大3; 次选小3（恰3球走水）" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜55.01% / 平22.97% / 负22.02%（平博177，11-22 22:05）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "外围20/20主赔低于客赔，核心8家去水均值56.34%/21.62%/22.05%。平博主胜仍第一，初至最新+1.51个百分点，主赔从全期低点1.68回升至1.79。"
+      - "亚盘7/7守主让半一，仅马会主水低于客水。平博1.01/0.92、皇冠0.98/0.91。体彩[-1]让负对应主队不胜，亚洲客+0.75在主队净胜一球时输半。"
+      - "平博和皇冠大小球从3.25回到3。5家整数3均大球低水，2家3.25均小球低水。"
+    doubts: ["缺首发、伤停消息时间及独立净胜球分项，半一公允水不可识别。", "必发最后报价为11-21 15:31，无当晚成交及真实注额。"]
+    contradictions: ["平博欧指全期主胜增强，末段回吐且亚盘主方贴水偏高。", "亚盘守半一，主流总球从3.25退3，整数盘和四分盘水位倾向分化。"]
+    confidence: "中"
+    risks: ["最后一小时未观察，首发变化可同时改写总球与净胜球。", "平局距客胜很近，胜/负组合漏平。", "体彩让负在主净胜一球时亦输，和亚盘小负半的结算不同。"]
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3003955", league: "英超", homeTeam: "利物浦", awayTeam: "曼彻斯特联", kickoffTime: "2026-11-23 00:30", analysisTime: "2026-11-22 22:48" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "中盘 ; half_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "主/客水。47: 11-04 21:41 -0.5@0.82/1.01 → 11-09 00:45 -0.75@1.00/0.84，同日17:10 0.87/0.99 → 11-22 22:15 -0.75@1.01/0.92。3: 11-05 07:22 -0.5@0.83/1.05 → 11-06 15:25 -0.75@1.04/0.84 → 11-22 22:16 0.98/0.91。1: 11-14 23:01 -0.75@0.91/0.93 → 11-21 04:09 0.86/0.98 → 11-22 21:00 0.94/0.90。"
+      euro_1x2: "177: 11-04 21:41 1.81/3.94/3.90 → 主低1.68(11-09 17:10) → 11-22 22:05 1.79/4.15/4.32。115: 1.73/4.00/4.50 → 主低1.67(11-22 01:52) → 1.75/4.00/4.00(21:43)。545: 1.83/4.10/3.95 → 主低1.68(11-22 18:26) → 1.76/4.30/4.15(22:16)。"
+      ou_line_water: "大/小水。47: 11-04 21:41 3@0.83/0.98 → 11-22 18:05 3.25@1.08/0.84 → 18:08 3@0.83/1.06、21:02 0.82/1.01 → 21:21 0.85/1.04。3: 11-05 07:22 3@0.96/0.90 → 11-22 18:16 3.25@1.08/0.81 → 21:38 3@0.83/1.06 → 22:02 0.84/1.05。"
+      tier_divergence: "平博全期主胜增强，但穿盘支持偏弱。皇冠/Bet365欧指护主、末段亚盘偏客。必发护主但报价较旧。澳彩/马会/威廉希尔相对初盘增客，体彩增客但分池观察。"
+      tension_scalars: { delta_p_pin: "+1.51个百分点（主胜初至最新）", revert_ratio: "84.62%（平博主胜裸赔1.81→1.68→1.79） | delta_w_late: +0.00（平博半一） | delta_over_late: +0.03（平博3球）", ah_euro_gap: "半一粗档吻合。缺恰胜一球概率，水差不可识别。" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "features/handicap-tier-taxonomy.md §2.2、§3.1、§3.3", status: "stable", trigger: "Q3/Q5由半球与半一并存集中到7/7半一。", not_check: "查主盘时序及方向，比分只用整数奇偶恒等式。", effect: "中盘半退本，明确主净胜一球上赢半及体彩让平的独立结算。" }
+      - { page: "features/asian-handicap-euro-mapping.md §2.2、§2.5", status: "stable", trigger: "平博11-04 21:41同刻半球主水0.82、主胜去水53.50%，最新半一主胜去水55.01%。", not_check: "分开半球、半一及整球退本。缺独立恰胜一球概率。", effect: "初盘半球公允0.8693可与实盘比，最新只判粗档吻合。" }
+      - { page: "features/de-vigging-oo-epc.md §1.3、§2.3、§五", status: "stable", trigger: "路由9：皇冠/Bet365主赔净降0.07/0.05，平博净降0.02且中段低点回升，亚盘同档回升。", not_check: "8家首末三项齐全，体彩隔离，已核并排除深盘例外。", effect: "冻结市场估计，独立评估末段穿盘风险。" }
+      - { page: "playbooks/crushing-vig-suppression.md §1.1–1.2、§四", status: "stable", trigger: "路由7：体彩有普通胜平负报价，返还87.74%对平博96.98%，客向位移相反。", not_check: "按初末同法去水，体彩未砸低主赔率，平博亚盘1.01处于待辨区。", effect: "体彩仅辅助核查客端，排除未开售或强诱导定性。" }
+      - { page: "features/odds-timeseries-dynamics.md §1.1–1.3", status: "stable", trigger: "平博主赔先降0.13后升0.11。", not_check: "按实际时间升序，跨档水位不作差，最后一小时不拿邻窗填充。", effect: "分离长期向主、样本内回吐及末段未观测。" }
+      - { page: "features/lineup-bayesian-dynamics.md §1.2、§4.1、§五", status: "stable", trigger: "Q1主7条客8条，官方首发0，平博/皇冠守半一。", not_check: "不按人数减实力，名单首次可见时刻和首发未确认。", effect: "已消化仅作工作假设，保留阵容反证。" }
+      - { page: "features/bookmaker-io-and-biases.md §1.2–1.3、§五", status: "stable", trigger: "平博主胜1.79与亚盘主高水并存，必发只见报价。", not_check: "缺注额，未把去水概率当筹码，未外推NFL份额。", effect: "按实际玩法结算评估三端赔付，资金意图保持假设。" }
+      - { page: "playbooks/ou-handicap-divergence.md §1.1、§三、§四", status: "stable", trigger: "平博18:08、皇冠21:38回到3球，但整数盘大球仍低水。", not_check: "3球显著高于严卡所需2.25/2.5。核对总球奇偶，盘口不作比分上限。", effect: "采纳结算兼容性。限定退档仅削减向4+追价的把握。" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_244838ed667940d0b0b5ad2c6ebcbf3f"
+      seven_tables_zero_truncation: true
+      constraints_checked: [constraint_seven_tables_only, constraint_no_fabrication, constraint_euro_cids, constraint_cross_market_cid_mapping, constraint_team_info_shape, constraint_team_info_completeness, constraint_anti_injury_falsification, constraint_odds_devig_before_compare, constraint_ah_ou_mainline_disambiguation, constraint_handicap_water_grounding, con_three_market_mandatory_join, constraint_timestamp_order, constraint_static_vs_movement_scope, constraint_movement_no_limit_and_source_dedup, con_seven_tables_zero_limit, constraint_movement_time_window_split, con_ah_open_to_close_full_chain, constraint_handicap_movement_direction, constraint_commercial_vs_sharp_anchor, con_sporttery_pinnacle_crosscheck]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: 10
+      euro_coverage: "FULL(21/21)，无缺项"
+      db_path: "data/2026-11-22/3003955.db"
+      db_sha256: "f12de4e3c5988b11c2e773b961db2182a3691ed1e6a10b3fe79f574ccd253046"
+      odds_cutoff: "2026-11-22T22:32:43+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)，AH 7/7，OU 7/7"
+      coverage_manifest:
+        - { dimension: "比赛信息及伤停", table: "球队基本情况", expected_rows: 16, observed_rows: 16, state: "present", event_id: "q1_3003955", count_event_id: "q1_3003955", result: "ok; truncated=false; 比赛1+伤停15" }
+        - { dimension: "官方阵容", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3003955", count_event_id: "q1_3003955", result: "ok; truncated=false; M1凭证为0行未发布" }
+        - { dimension: "欧指机构", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003955", count_event_id: "q2_3003955", result: "ok; truncated=false; 核心4家齐" }
+        - { dimension: "欧指变盘机构聚合", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003955", count_event_id: "q2_3003955", result: "ok; truncated=false; 1x2d.js全期去重汇总" }
+        - { dimension: "亚盘静态与动态主盘", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003955", count_event_id: "q3_3003955", result: "ok; truncated=false; 7槽均有实价" }
+        - { dimension: "亚盘变盘关键帧按机构计", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3003955", count_event_id: "q5_3003955", result: "ok; truncated=false; 50帧覆盖7个CID，Q3对齐首末" }
+        - { dimension: "大小球静态与动态主盘", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003955", count_event_id: "q4_3003955", result: "ok; truncated=false; 7槽均有实价" }
+        - { dimension: "大小球变盘关键帧按机构计", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3003955", count_event_id: "q6_3003955", result: "ok; truncated=false; 65帧覆盖7个CID，Q4对齐首末" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(task_244838ed667940d0b0b5ad2c6ebcbf3f)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3003955+2026-11-22 22:48", odds_companies_time: "北京时间。M1身份吻合，prematch，快照=截止22:32:43，开球00:30。六事件及三批resolve（skipped空）用同一任务。返回20条阻断约束。177最新22:05，47亚盘22:15、大小21:21；数学批8家，体彩另行两次单列；Graphify一轮合并。", injury_source: "M1快照及q1_3003955，阵容0行valid_empty，伤停主7客8，含2疑似。" }
+    decision:
+      context: { injury_verification: "双方伤停有行。首发未发布，无法确认位置替补与消息首发时刻。", motivation: "只确认英超对阵。排名、赛程压力与争冠动机在本批缺源。", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "负"
+      three_dimensions: { winner: "利物浦首选独赢，曼彻斯特联客胜对冲。", margin: "体彩主让-1首选让负，亚盘倾向客+0.75；主小胜一球是另一个相容结果，体彩结算为让平。", total_goals: "大3优先、小3对冲，恰3走水。" }
+      probabilities: { home: 0.54, draw: 0.22, away: 0.24, source: "综合判断点估。平博最新OO-EPC锚点55.01/22.97/22.02，结合核心8家排序、末段亚盘及零售客向复核。未校准。" }
+      confidence: "中"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: >-
+          [W1][W2][W7] 初盘半球3家、半一4家，最新全收敛主让半一且主低客高1/7。半一为中盘半退本。平博初盘半球同刻公允上水0.8693，实际0.82较紧。最新主胜55.01%刚入半一粗档，缺恰胜1球概率，半一及体彩整球均不能由1X2唯一确定公允水。
+        evidence: >-
+          Q3/Q5，主/客水。平博11-04 21:41半球0.82/1.01，11-09 00:45升半一1.00/0.84，17:10半一0.87/0.99，11-22 22:15半一1.01/0.92（T-2.3h）。24h高点21:32为1.02，谷22:05为1.01，距最新0.2h，末段+0.00。皇冠11-05 07:22半球0.83/1.05，11-06 15:25半一1.04/0.84，11-22 10:54谷0.87/1.01，22:16半一0.98/0.91（T-2.2h），24h高点22:03为1.00，限定谷22:12 0.99，末段-0.01。末段水差按1/3/8/12/42/47/48为未得/-0.01/+0.10/0/-0.01/0/+0.08，谷距依次未得/0.1/7.0/0.6/0.2/0.2/7.2h。澳彩旧谷0.86超窗。Bet365末0.95/0.90有单庄反抽且上下水倒挂，马会0.88/0.92仍主低，平博与皇冠未同步确认N型，不套全盘强锁。主净胜1球主赢半/客输半，净胜至少2球主全赢，主不胜客全赢。
+      - step: 2
+        name: "欧指"
+        answer: >-
+          [W2] 五个观察段中，初盘建立主优，早段见威廉与多家压主至各自低点，中段平博客赔先涨到高点，临盘回吐主方强势，最后1小时低于本批信息边界，记未观测。20/20主赔低于客赔，主15降3升2平，客6降11升3平。市场估计单独冻结。
+        evidence: >-
+          Q2，平博开1.81/3.94/3.90，11-09 17:10主低1.68，11-21 09:02平高4.36，11-22 16:14客高4.72（T-8h16m），22:05最新1.79/4.15/4.32（T-2h25m）；主赔率两段-0.13/+0.11，回吐84.62%，非概率回吐。初到最新平博去水53.50/23.12/23.38→55.01/22.97/22.02。核心CID 177/2/545/281/80/432/115/82最新去水主为55.01/57.72/55.68/55.68/59.14/56.76/55.18/55.51%，均值56.34/21.62/22.05%。皇冠与Bet365主胜净增2.25/1.67个百分点。澳彩、香港马会、威廉主降概率而客增，立博客增2.16个百分点。必发主增4.24但最后11-21 15:31（T-32h59m）。体彩另列于evo_block。RLM因缺注额与成交证据不确认。
+      - step: 3
+        name: "大小球"
+        answer: >-
+          [W2] 主流回到3，低门槛下偏大仍在。按同一3球线给大3优先、小3对冲，恰3走水。总球4+能对应主队两球优势如3:1，也能对应平如2:2或一球差如3:2；盘口不锁比分。3.25盘恰3球时大球输半、小球赢半，解释跨线水位分化。
+        evidence: >-
+          Q4/Q6，平博3@0.83/0.98开，11-22 18:05为3.25@1.08/0.84，18:08退3@0.83/1.06，21:02同盘谷0.82，21:21为3@0.85/1.04（谷距0.3h、末段+0.03、T-3.2h）。皇冠3@0.96/0.90开，18:36最后一笔3.25大1.08，21:38见整数3谷0.83，22:02为3@0.84/1.05（0.4h、+0.01、T-2.5h）。188Bet 18:10退回3，易胜博21:30，澳彩22:05。5家整数3大水0.78–0.85。Bet365仍3.25@1.05/0.80、马会3.25@0.90/0.80。按1/3/8/12/42/47/48末段大水差未得/+0.01/+0.02/-0.03/+0.02/+0.03/未得，无同盘谷不填0。
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - step: 5
+        name: "基本面"
+        answer: "英超联赛，主客身份已匹配。积分、近期战绩、射门质量、轮换及赛程压力没有本批存证。名气、短期连胜或交锋均不输入概率。"
+        evidence: "Q1身份行。Tversky小数定律与Gilovich热手用于防短样本过度外推。Mandadapu 2024 Table I–X中平局召回普遍偏弱，近10轮随机森林一项为0.00，SVM/KNN同窗均为0.19，不外推本场。"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] 【定价已消化】为暂列假设。[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。两队后防中场均有记录，客队8条触发复核，含2疑似，无法确认8人核心全灭。缺首次公布时点，不归因至单条调盘。"
+        evidence: >-
+          Q1及M1。主7：C·布拉德利、弗林蓬右后卫，G·莱奥尼、范戴克中卫，H·埃基蒂克中锋，赫拉芬贝赫后腰，维特斯拉夫门将（膝关节手术），其余记伤病。客8：达尔洛门将、A·海文中卫疑似伤病；巴莱巴、乌加特后腰，肖左后卫，舍什科中锋，马奎尔中卫，拉什福德左边锋伤病。对读Q2/Q3：平博全期主胜去水上升，亚盘未退半一却主水偏高，保留阵容未知与小胜解释。
+      - step: 7
+        name: "合理性"
+        answer: >-
+          [W3][W6] 欧-亚粗档一致、动能矛盾：主胜居首且全期增强，最新平博与皇冠半一主水高于客水。亚-大末段有张力：半一位置未退，3.25报价退回3削弱更高门槛，但整数3多数低大水，不是低比分硬锁。欧-大条件相容：主胜与3附近总球可以并存，对大胜需要更多进球证据，两盘口不直接共享概率。
+        evidence: "Q2至Q6。Constantinou提示亚盘按净胜球与退本结算，不能用独赢概率替代穿盘。Levitt持仓框架说明报价与注码共同决定赔付，本文只用作辨别假设，不以NFL实证判断英超赛果。"
+      - step: 8
+        name: "变动"
+        answer: "早期皇冠11-06先升半一，平博11-09跟到半一，未证明机构之间因果。赛日总球有序退档，亚盘未同步退档；欧指到22时仍见主赔回吐与哨兵收客。"
+        evidence: "Q2/Q3/Q5/Q6。赛日总球已观测顺序平博18:08、188Bet18:10、易胜博21:30、皇冠最迟21:38、澳彩22:05。平博亚盘22:15仍半一，皇冠22:16仍半一。体彩两个玩法由同一零售机构定价，其他玩法本批无证据，不加成多家。"
+      - step: 9
+        name: "关键点"
+        answer: >-
+          [W1][W5][W7] 三端按强弱排胜、负、平。主胜受20家定价和8家去水居首支持，但大胜缺同盘低主水支持。客胜全期受平博与必发反证，末段外围主赔回吐、平博客赔由4.72降至4.32、核心均值客略高于平、马会与威廉客端增强，扶为次选。平局有平博去水22.97%及退3支持，但8家均值21.62%低于客22.05%，平博平赔较初盘升且没有多家低平小球共振，故排三。
+        evidence: >-
+          筹码真空三端均未知。假设主端因名气获得较多筹码，则一球胜只赔半个亚盘上注的利润，比分持平或客胜时上注全输；假设平与客注额较薄，两者可分别降低赔付，不能仅按高赔率排序真实敞口。体彩让负押主不胜，亚洲客+0.75在主小胜输半；-1让平具对照价值，但缺净胜1球率，不升级为首选。
+      - step: 10
+        name: "风险"
+        answer: >-
+          ①看见全期欧强主、后段亚盘偏客、总球缩到3。②可能错在把短段客端回补读成持续支持，或把降盘补偿水当作总球再上修。③平弱于客仅是窄差，主胜强于两端，平仍可能打出。④欧亚矛盾集中在独赢与穿盘边际，亚大矛盾集中在半一稳守与总球退档，3.0与3.25结算边界解释分层。⑤敢停：新签快照见机构身份失配、数据污染或关键报价缺证即停，新证据命中F1/F2先撤方向复核。⑥15%压力测试：对综合主胜施加相对下调15%，转移8.1个百分点。全部给客时为45.9/22/32.1，胜负排序仍可用；全部给平则45.9/30.1/24，改胜/平，显示次选敏感。两情景仅作压力测试。
+        evidence: "Q1至Q6数据完整性合格。专项风险为首发、净胜球分项、最后一小时、必发时差。通用风险为赔率同步依赖、抽水制度差异与未知注额。F1复核让球及主胜，F2复核大3和冷门次选。"
+    mechanism:
+      graph_genes: "Graphify合并BFS节点：欧亚双盘理论折算标尺与去泡沫/弃守双态辨析、让球与大小球背离、假摔震仓做阻型。图谱定位用途，未见可核对历史同盘型错题，不作为实证票。按Wiki正文复核。"
+      contract_card:
+        selection_and_exclusion: "中盘守档、非深盘退穿。胜平负选胜和负。压平证据不足且客端在核心均值占优，平列第三。大小球按整数3。"
+        key_decision: "拆开独赢概率与净胜球风险。若最后一小时补档低水或客向反转，重审亚洲客+0.75和体彩让负。"
+        bookmaker_hypothesis: "假设盘口以保留主胜购买入口并管理穿盘敞口为主。报价变化也可能来自普通风险重定价。缺注额无法辨识庄家主动吸筹。"
+        competing_explanation: "保半一是长期主强修正，后段回升只消化早盘泡沫。真锁一球需比分或净胜球分布。路由1的全周期亚盘拒升不成立，路由2未获晚段同步回压，路由3非浅盘，路由4无一球深让及同步大球升，路由5无低总球，路由6无跳深档，路由8缺消息发布时间。单庄Bet365局部反抽仍计入下盘风险。"
+        net_payout_logic: "体彩[-1]让负在D≤0按1.92付中奖份额，让平D=1按3.65，让胜D≥2按2.90。相同报价下净赔付=总池×(含本赔×份额−1)，让球池与普通胜平负池的注额份额分开计。亚洲半一一球赢半与体彩让平是不同合约。"
+        evo_block: "【无违背·全量通过】就三批resolve实际返回的20项阻断约束。模板示例21未当作实到数。体彩had 1.58/3.95/3.95→1.65/3.85/3.65，返还87.74%对平博96.98%（差-9.24个百分点）。体彩单列OO-EPC最新56.8572/20.8350/22.3079%，对平博差+1.85/-2.14/+0.29个百分点。体彩主胜较初-2.82个百分点、客胜+2.15个百分点，与平博方向相反，不触发热门剪刀差强结论。hhad -1是2.90/3.65/1.92，未并入had去水。"
+        derivation_chain: "主让半一集中 → 客端低水偏多但欧指主胜独大 → 总球3及3.25分层 → 主胜保首，客胜排次，体彩让负偏防主不胜，大小先大3。"
+    falsifiers:
+      - { id: "F1", statement: "撤回下盘优先并重审让球次序。", metric: "主流主让档位及上盘净水，平博欧指去水主胜", trigger: "平博与皇冠在新快照同升主让1球且主水均≤0.88，同时平博1X2去水主胜≥57%。", deadline: "2026-11-23T00:30:00+08:00", source: "新签Evo Q2/Q3/Q5及8核去水" }
+      - { id: "F2", statement: "撤回大3优先并检验次选是否改平。", metric: "主流总球线、大水、平博1X2去水平客差", trigger: "若平博及皇冠同退总球≤2.75且大水≥0.95，撤回大3优先。若平博去水平高于客胜≥3个百分点且同见该退档，改审平为次选。", deadline: "2026-11-23T00:30:00+08:00", source: "新签Evo Q2/Q4/Q6及8核去水" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为把整数3的大球低水读得过强，低估了首发缺口与平局的概率，也没有及时等到新的同盘口报价来区分真实重定价与短段回补。"

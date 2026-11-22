@@ -17,7 +17,7 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209
+    resource: https://arxiv.org/abs/2605.30209v1
     title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
@@ -137,6 +137,6 @@ $$\Delta_{\text{surge}} = w_{\text{fav}}(t_{\text{ext1}}) - w_{\text{fav}}(t_0),
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
 [^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga。arXiv:2505.21275v1。PDF 第 11–12 页 Tables 2–3 为赔率模型，第 16 页 Table 4 为相对注额模型与结论。

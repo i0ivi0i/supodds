@@ -16,7 +16,7 @@ verified:
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?"
+    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
   - id: feng_2017_goals
     resource: https://arxiv.org/abs/1604.03614v5
     title: "Feng, Polson & Xu — The Market for English Premier League (EPL) Odds"
@@ -126,7 +126,7 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^levitt_2004_bookmaker]: Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
+[^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^feng_2017_goals]: Feng, Polson & Xu — The Market for English Premier League (EPL) Odds。arXiv:1604.03614v5。PDF 第 4–6 页为 Skellam 过程，第 16、17、19 页为 Tables 1–3。
 [^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
 [^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market。2011 年 5 月工作稿。PDF 第 8 页为样本，第 29 页 Table 3 为下注描述统计，第 32 页 Table 6 为赛果线性概率回归。

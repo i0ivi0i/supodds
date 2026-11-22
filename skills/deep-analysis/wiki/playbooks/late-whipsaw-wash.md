@@ -15,14 +15,14 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209
+    resource: https://arxiv.org/abs/2605.30209v1
     title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
   - id: wilkens_2026_bundesliga
     resource: https://doi.org/10.1177/22150218261416681
     title: "Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga"
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?"
+    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
   - id: bundesliga_2025_odds_info
     resource: https://arxiv.org/abs/2505.21275v1
     title: "Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
@@ -119,8 +119,8 @@ not:
 
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
 [^wilkens_2026_bundesliga]: Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga。DOI 10.1177/22150218261416681。PDF 第 5–8 页为 xG 模型与校准，第 10 页为 Table 2，第 11–12 页为滚动验证与 Table 3。
-[^levitt_2004_bookmaker]: Levitt — Why Are Gambling Markets Organised So Differently from Financial Markets?。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
+[^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga。arXiv:2505.21275v1。PDF 第 11–12 页 Tables 2–3 为赔率模型，第 16 页 Table 4 为相对注额模型与结论。
 [^constantinou_2022_ah_1x2]: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks。arXiv:2003.09384v2。PDF 第 4–5 页 Tables 1–3 为亚盘整球、半球、四分球的结算。

@@ -13,7 +13,7 @@ x-domain: football-betting-actuarial
 x-parent: ../features/odds-timeseries-dynamics.md
 sources:
   - id: winkelmann_2026_anomaly
-    resource: "https://arxiv.org/abs/2605.30209"
+    resource: "https://arxiv.org/abs/2605.30209v1"
     title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
@@ -210,5 +210,5 @@ verified:
 
 ## 学术原典脚注与物理页码锚点
 
-[^winkelmann_2026_anomaly]: Winkelmann, D., Vienken, M., Deutscher, C., & Langrock, R. (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics* (`https://arxiv.org/abs/2605.30209`, Tables 1–4，PDF 第 11、15、17、19 页；Figures 1–3，PDF 第 9、10、13 页）。
-[^bundesliga_2025_odds_info]: Winkelmann, D., & Deutscher, C. (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* (`https://arxiv.org/abs/2505.21275v1`, Tables 1–8，PDF 第 7、11–12、16、22–23、25–26 页；Figure 2，PDF 第 8 页）。
+[^winkelmann_2026_anomaly]: Winkelmann, D., Vienken, M., Deutscher, C., & Langrock, R. (2026), *Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics* ([arXiv:2605.30209v1](https://arxiv.org/abs/2605.30209v1), Tables 1–4，PDF 第 11、15、17、19 页；Figures 1–3，PDF 第 9、10、13 页）。
+[^bundesliga_2025_odds_info]: Winkelmann, D., & Deutscher, C. (2025), *Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga* ([arXiv:2505.21275v1](https://arxiv.org/abs/2505.21275v1), Tables 1–8，PDF 第 7、11–12、16、22–23、25–26 页；Figure 2，PDF 第 8 页）。

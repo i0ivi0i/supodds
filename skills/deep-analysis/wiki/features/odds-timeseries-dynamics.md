@@ -19,8 +19,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209
-    title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics (arXiv:2605.30209)"
+    resource: https://arxiv.org/abs/2605.30209v1
+    title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics (arXiv:2605.30209v1)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
     usage_count: 268
@@ -154,7 +154,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^winkelmann_2026_anomaly]: Winkelmann、Vienken、Deutscher 与 Langrock，arXiv:2605.30209，PDF 第 8–19 页。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
+[^winkelmann_2026_anomaly]: Winkelmann、Vienken、Deutscher 与 Langrock，arXiv:2605.30209v1，PDF 第 8–19 页。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
 [^bundesliga_2025_odds_info]: Winkelmann 与 Deutscher，arXiv:2505.21275v1，PDF 第 4–5、9–16、25–26 页。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 7–9 页。[原典证据表](../evaluation/macri-2025-tables.md)
 [^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 12–14、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)

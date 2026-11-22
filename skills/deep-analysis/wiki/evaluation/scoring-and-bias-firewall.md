@@ -59,11 +59,9 @@ sources:
     year: 2026
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
-    title: "Levitt (2004) — Why Are Gambling Markets Organised So Differently from Financial\
-  \ Markets? (NBER w9422 / Economic Journal 114(495), pp. 1–42, Tables I–VI, Figures\
-  \ I–IV)"
+    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
     x-authors: "Steven D. Levitt"
-    year: 2004
+    year: 2002
   - id: andrikogiannopoulou_2011_bias
     resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
     title: "Andrikogiannopoulou & Papakonstantinou (2011) — Market Efficiency and Behavioral\
@@ -129,9 +127,9 @@ sources:
     x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209
+    resource: https://arxiv.org/abs/2605.30209v1
     title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Identifying Abnormal Odds Movements\
-  \ and Market Dynamics (arXiv:2605.30209, pp. 1–27, Tables 1–4)"
+  \ and Market Dynamics (arXiv:2605.30209v1, pp. 1–27, Tables 1–4)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
 usage_window:
@@ -263,7 +261,7 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 [^wheatcroft_2019_scoring]: Wheatcroft（2019），arXiv:1908.08980v1。PDF pp. 6–7 评分与局部性，pp. 8、10、26 表 1–3，pp. 16–25 两项模拟与讨论。见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
 [^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan (2021), *Stable reliability diagrams* (`doi:10.1073/pnas.2016191118`); 详见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。
 [^giacomini_2006_cpa]: Giacomini & White (2006), *Tests of Conditional Predictive Ability* (`doi:10.1111/j.1468-0262.2006.00718.x`); 详见 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)。
-[^choe_2023_eprocess]: Choe & Ramdas (2023), *Comparing sequential forecasters* (`arXiv:2110.00115`); 详见 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)。
+[^choe_2023_eprocess]: Choe & Ramdas (2023), *Comparing sequential forecasters* ([arXiv:2110.00115v6](https://arxiv.org/abs/2110.00115v6)); 详见 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)。
 [^hewamalage_2023_pitfalls]: Hewamalage、Ackermann 与 Bergmeir（2023），DOI 10.1007/s10618-022-00894-5。见 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)。
 [^wilkens_2026_rolling]: Wilkens（2026），DOI 10.1177/22150218261416681。见 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)。
 [^levitt_2004_bookmaker]: Levitt (2004), *NBER w9422*; 详见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)。
@@ -277,4 +275,4 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *arXiv:2508.05891*; 详见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *arXiv:2505.21275v1*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
 [^goto_2026_oo_epc]: Goto (2026), *arXiv:2604.17194*; 详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)。
-[^winkelmann_2026_anomaly]: Winkelmann et al. (2026), *arXiv:2605.30209*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
+[^winkelmann_2026_anomaly]: Winkelmann et al. (2026), *arXiv:2605.30209v1*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
