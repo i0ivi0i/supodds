@@ -1,14 +1,14 @@
 {
-  "schema_version": 1,
-  "mode": "rolling_trajectory",
-  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-21/3003950.db",
-  "workload_source": {
-    "type": "project_workload"
+  "boundary": {
+    "strategy": "rolling_trajectory"
   },
+  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-15/2981565.db",
   "evaluation": {
     "type": "llm_judge"
   },
-  "boundary": {
-    "strategy": "rolling_trajectory"
+  "mode": "rolling_trajectory",
+  "schema_version": 1,
+  "workload_source": {
+    "type": "project_workload"
   }
 }

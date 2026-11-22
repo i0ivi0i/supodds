@@ -2,6 +2,10 @@
 
 ## 2026-11-22
 
+- 二轮平手护主。Dalton首盲3003953负/平，因Eq.(3)漏分早定0.0低水、N型二次派发误判盘内回水。修multi-book-consensus-collapse.md、asian-handicap-euro-mapping.md（§2.5 #L262）、draw-compression-lock.md、SKILL.md（45,925 B<46,080 B）、02/03附录。据回执，kedaya/gpt-6.1-sol隔离盲测未写卡、已归档。3003953去泡沫护主，胜/负（0.90<公允0.931）。3003952保留利兹联+0.5及+9.13%剪刀差，1X2胜/平，切尔西市场先验仍居首47.4%。图谱未重跑。docs/plans/2026-11-22-1955-fix-push-line-consensus-suppression-plan.md
+
+- 净水分母、24h同盘谷点窗、SQL方向聚合修复（docs/plans/2026-11-22-1848-fix-ah-fair-water-trough-and-consensus-scope-plan.md）；Evo接受ontology_v10：55轨迹70/30，Reserve A/B 4:0，0 critical errors，validate_semantics通过，resolve_semantics均<10 KB；同步asian-handicap-euro-mapping.md（§2.5 #L262）、multi-book-consensus-collapse.md、deep-analysis/SKILL.md（45,498 B<46,080 B）、03-裁决与交接.md、04-Worker可靠性协议.md、recommendation/SKILL.md；7场只读SQLite回归及截断隔离复演通过；未写data/2026-11-21/，图谱未同步。
+
 - **非表格随机抽检 P1/P2 收尾修复（`docs/plans/2026-11-22-1710-wiki-non-table-p1-p2-repair-plan.md`）**：
   - **抽检结果**：另行随机抽取 `lineup-bayesian-dynamics.md`、`crushing-vig-suppression.md`、`rolling-validation-anti-leakage.md` 与 `nineteen-papers-execution-matrix.md` 核心非表格段对照桌面原件 PDF（ODL v2.5.23 缓存），确认 **0 处 `P0` 硬伤**；
   - **P1/P2 收尾**：收口 5 张战法卡及 `de-vigging-oo-epc.md` 残余「坚决顺应/强制锁/直接覆盖/严禁单挑/刚性狙击/双选必须/立即证伪」措辞，纳入三端对质与反证复核；对照 19 份 PDF 第 1 页修正 `feng_2017_goals`（`Guanhao Feng`）与 `macri_2025_dynamic`（`Roberto Macrì-Demartino`）等拼写并统一全库 `x-authors` 及 4 篇同源 `resource` 权威 URI；合并 2 张评估卡双 `#` 一级标题并清理全库 87 处（原抽样后实际剩余）旧数字前缀链接显示名；

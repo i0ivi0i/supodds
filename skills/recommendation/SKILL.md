@@ -81,7 +81,7 @@ metadata: { "emoji": "🎯" }
 ### 4.1 输入契约卡节选（`data/{销售日}/cards/100001.yaml`）
 
 ```yaml
-worker_receipt: { state: "completed", matchId: "100001", task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v9", last_tool: "finish_ontology_task" }
+worker_receipt: { state: "completed", matchId: "100001", task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v10", last_tool: "finish_ontology_task" }
 announce:
   comprehensive_assessment:
     match_header: "周日001 | 100001 | 主队A vs 客队B | 开球 MM-DD HH:MM"

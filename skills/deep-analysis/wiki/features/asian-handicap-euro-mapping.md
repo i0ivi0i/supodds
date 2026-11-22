@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  at: "2026-11-22T11:20:58Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -263,8 +263,11 @@ R_{YA}^t &= R_{YA}^{t-1} + e_A \lambda k, &\qquad R_{YH}^t &= R_{YH}^{t-1} + \ga
 
 #### 1. 七级折算参考与四分盘公允贴水公式
 
-> 给定同一场的主胜、平局、客胜概率 $(\pi_H,\pi_D,\pi_A)$，主让 `-0.25` 的单位净收益在主胜为 $w$、平局为 $-0.5$、客胜为 $-1$。按分注结算推导零期望贴水（Constantinou 第 5 页、Hegarty & Whelan 第 18–19 页）。[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]
-> $$w_{\mathrm{fair}}(-0.25)=(\pi_A+0.5\pi_D)/\pi_H$$
+> 给定同一场的主胜、平局、客胜概率 $(\pi_H,\pi_D,\pi_A)$，按分注结算推导零期望净贴水（Constantinou 第 5 页、Hegarty & Whelan 第 18–19 页）。[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]
+> `0.0` 平手盘（全退本，平局走水）：$$w_{\mathrm{fair}}(0.0,\text{主})=\pi_A/\pi_H,\qquad w_{\mathrm{fair}}(0.0,\text{客})=\pi_H/\pi_A$$（己方概率在分母，对手概率在分子）。
+> `-0.25` 平半盘（半退本）：$$w_{\mathrm{fair}}(-0.25,\text{让})=(\pi_{\text{受让}}+0.5\pi_D)/\pi_{\text{让}}$$
+> `-0.5` 半球盘（无退本）：$$w_{\mathrm{fair}}(-0.5,\text{让})=(\pi_D+\pi_{\text{受让}})/\pi_{\text{让}}$$
+> **防倒算检查：** 分母始终为所评估一方的 1X2 去水胜率；对比同场实盘净贴水时，$w_{\text{actual}} < w_{\text{fair}}$ 表示亚盘贴水比 1X2 去水更紧（护该侧），$w_{\text{actual}} > w_{\text{fair}}$ 表示亚盘给水更松（不可将分母倒算并反解为看衰）。
 > **【假设数值算例】** 主胜 40.0%–42.5%、平局 25.0%–29.0% 时，按各端点组合计算，平半公允贴水约 1.01–1.19，平半含本赔率约 2.01–2.19。主胜的 1X2 公允赔率约 2.35–2.50。
 > **【本地策略】** 下表是粗档参考，赔率列按左侧胜率倒数换算。深让需结合净胜球分布。
 
@@ -296,6 +299,8 @@ R_{YA}^t &= R_{YA}^{t-1} + e_A \lambda k, &\qquad R_{YH}^t &= R_{YH}^{t-1} + \ga
 ### 4.1 落槌与次选防线：去泡沫回归（De-bubbling）vs 真实弃守（Liquidation）
 
 **【本地策略】** 欧指拉升时同时检验去泡沫与弃守。若主要亚盘保住门槛、终盘贴水接近 $w_{\mathrm{fair}}$，可保留去泡沫解释。广泛退档、下调去水胜率及同盘位贴水持续恶化时，增加对弃守的审查。贴水差 `+0.05` 或 `+0.08` 是复核提示，须结合初终盘、大小球及机构分化。[多机构共识](../playbooks/multi-book-consensus-collapse.md) · [以赔换盘](../playbooks/price-over-handicap.md) · [假热门](../playbooks/false-favorite-trap.md)
+
+**【本地策略】** `0.0` 平手盘中，主水低于同场公允水 $w_{\mathrm{fair}}(0.0,\text{主})$ 和客水，且主流亚盘以主低客高为主，说明亚盘相对 1X2 仍偏紧护主。同盘主水从超低水微幅回弹至低中水，终盘仍 `<0.96` 且低于公允水时，按盘内均衡解读，不得单凭回弹判为弃守或二次出货。
 
 ### 4.2 跨市场定价核对维度
 

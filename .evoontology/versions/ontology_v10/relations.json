@@ -1,0 +1,222 @@
+[
+  {
+    "connection_condition": "cid",
+    "description": "1X2 to bookmaker",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "rel_euro_bookmaker",
+    "relation_type": "association",
+    "source": "term_euro_odds",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "cid",
+    "description": "AH to bookmaker",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "rel_ah_bookmaker",
+    "relation_type": "association",
+    "source": "term_asian_handicap",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "cid",
+    "description": "OU to bookmaker",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "rel_ou_bookmaker",
+    "relation_type": "association",
+    "source": "term_over_under",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "id",
+    "description": "Match to 1X2",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "rel_match_euro",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_euro_odds"
+  },
+  {
+    "connection_condition": "id",
+    "description": "Match to AH",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "rel_match_ah",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_asian_handicap"
+  },
+  {
+    "connection_condition": "id",
+    "description": "Match to OU",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "rel_match_ou",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_over_under"
+  },
+  {
+    "connection_condition": "id",
+    "description": "Match to lineup",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "rel_match_lineup",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_lineup"
+  },
+  {
+    "connection_condition": "id",
+    "description": "Match to injury",
+    "evidence": [
+      "ev_v1_injury_vs_line"
+    ],
+    "id": "rel_match_injury",
+    "relation_type": "association",
+    "source": "term_match",
+    "target": "term_injury"
+  },
+  {
+    "connection_condition": "cid",
+    "description": "1X2 movement",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_euro_movement",
+    "relation_type": "derivation",
+    "source": "term_euro_odds",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "cid",
+    "description": "AH movement",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_ah_movement",
+    "relation_type": "derivation",
+    "source": "term_asian_handicap",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "cid",
+    "description": "OU movement",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "rel_ou_movement",
+    "relation_type": "derivation",
+    "source": "term_over_under",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "no T-6h lock",
+    "description": "Time window dynamics",
+    "evidence": [
+      "ev_v2_time_window_split"
+    ],
+    "id": "rel_time_window_movement",
+    "relation_type": "derivation",
+    "source": "term_time_window_dynamics",
+    "target": "term_odds_movement"
+  },
+  {
+    "connection_condition": "1129 vs 177",
+    "description": "Commercial vs sharp",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "rel_commercial_divergence_bookmaker",
+    "relation_type": "association",
+    "source": "term_commercial_divergence",
+    "target": "term_bookmaker"
+  },
+  {
+    "connection_condition": "cid 177",
+    "description": "Pinnacle anchors OO-EPC",
+    "evidence": [
+      "ev_v1_cross_market_cids"
+    ],
+    "id": "rel_pinnacle_benchmarks_1x2",
+    "relation_type": "association",
+    "source": "term_pinnacle_anchor",
+    "target": "term_oo_epc"
+  },
+  {
+    "connection_condition": "1129 vs 177",
+    "description": "Scissors sensor",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "rel_scissors_filters_sentinel",
+    "relation_type": "derivation",
+    "source": "term_sporttery_divergence",
+    "target": "term_sentinel_defense"
+  },
+  {
+    "connection_condition": "7 Asian CIDs",
+    "description": "AH rebound",
+    "evidence": [
+      "ev_v1_same_line_rebound_isolation"
+    ],
+    "id": "rel_ah_trajectory_feeds_headfake",
+    "relation_type": "derivation",
+    "source": "term_ah_skeleton_shift",
+    "target": "term_headfake_surge"
+  },
+  {
+    "connection_condition": "177 vs 47",
+    "description": "Euro-AH conversion",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "rel_conversion_detects_divergence",
+    "relation_type": "derivation",
+    "source": "term_euro_ah_conversion",
+    "target": "term_euro_asia_div"
+  },
+  {
+    "connection_condition": "7 Asian CIDs",
+    "description": "OU-AH cross-check",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "rel_ou_resonance_detects_squeeze",
+    "relation_type": "derivation",
+    "source": "term_ou_ah_resonance",
+    "target": "term_ou_cap_squeeze"
+  },
+  {
+    "connection_condition": "OU+1X2+AH",
+    "description": "Draw sensor input",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "rel_three_markets_feed_draw_sensor",
+    "relation_type": "composition",
+    "source": "term_ou_ah_resonance",
+    "target": "term_draw_space_sensor"
+  },
+  {
+    "connection_condition": "AH shift",
+    "description": "AH shift to draw sensor",
+    "evidence": [
+      "ev_v2_handicap_water_grounding"
+    ],
+    "id": "rel_ah_trajectory_feeds_draw_sensor",
+    "relation_type": "composition",
+    "source": "term_ah_skeleton_shift",
+    "target": "term_draw_space_sensor"
+  }
+]
