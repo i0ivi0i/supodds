@@ -1,5 +1,5 @@
 ---
-id: 11-giacomini-choe-empirical-tables
+x-id: 11-giacomini-choe-empirical-tables
 title: Giacomini & White (2006) 与 Choe & Ramdas (2023) 序贯预测比较实证表全集（Evidence Sub-Concept）
 type: Concept
 description: Giacomini & White (2006) 条件预测能力检验实证与 Monte Carlo 表（Tables I–V）及 Choe & Ramdas (2023) 博弈论序贯预测比较原始表格与图示摘要（Tables 1–6, Figures 1–14）。
@@ -11,8 +11,8 @@ tags:
   - giacomini-2006
   - choe-2023
 status: stable
-domain: football-betting-actuarial
-parent: regime-drift-cpa-eprocess.md
+x-domain: football-betting-actuarial
+x-parent: regime-drift-cpa-eprocess.md
 sources:
   - id: giacomini_2006_cpa
     resource: "https://doi.org/10.1111/j.1468-0262.2006.00718.x"

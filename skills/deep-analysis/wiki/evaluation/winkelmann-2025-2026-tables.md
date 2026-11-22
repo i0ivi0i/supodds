@@ -1,5 +1,5 @@
 ---
-id: 02-winkelmann-empirical-tables
+x-id: 02-winkelmann-empirical-tables
 title: Winkelmann (2025, 2026) 高频状态空间与进球预感实证表全集（Evidence Sub-Concept）
 type: Concept
 description: 意乙场内绝对注额状态空间模型与德甲首球前赔率和相对注额检验的原表及图示。
@@ -9,8 +9,8 @@ tags:
   - empirical-tables
   - winkelmann-2026
 status: stable
-domain: football-betting-actuarial
-parent: ../features/odds-timeseries-dynamics.md
+x-domain: football-betting-actuarial
+x-parent: ../features/odds-timeseries-dynamics.md
 sources:
   - id: winkelmann_2026_anomaly
     resource: "https://arxiv.org/abs/2605.30209"

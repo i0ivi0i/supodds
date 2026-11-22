@@ -1,5 +1,5 @@
 ---
-id: 05-aiyer-wheatcroft-empirical-tables
+x-id: 05-aiyer-wheatcroft-empirical-tables
 title: Aiyer (2023) & Wheatcroft (2019) 结果偏见与概率评分实证表全集（Evidence Sub-Concept）
 type: Concept
 description: Aiyer 等的医疗情景结果偏见复现实验与 Wheatcroft 的足球概率评分模拟，附原表数据和 PDF 物理页码。
@@ -10,8 +10,8 @@ tags:
   - aiyer-2023
   - wheatcroft-2019
 status: stable
-domain: football-betting-actuarial
-parent: scoring-and-bias-firewall.md
+x-domain: football-betting-actuarial
+x-parent: scoring-and-bias-firewall.md
 sources:
   - id: aiyer_2023_outcome_bias
     resource: "https://doi.org/10.5334/irsp.751"

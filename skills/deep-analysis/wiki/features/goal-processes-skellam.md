@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:49:08Z"
+  at: "2026-11-22T02:36:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -32,15 +32,19 @@ sources:
     x-authors: "Leonardo Egidi, Francesco Pauli & Nicola Torelli"
     year: 2018
     usage_count: 185
+  - id: constantinou_2022_ah_1x2
+    resource: https://arxiv.org/abs/2003.09384
+    title: "Constantinou (2022) — Asian handicap settlement rules (arXiv:2003.09384, pp. 4–5)"
+    x-authors: "Anthony C. Constantinou"
+    year: 2022
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
   - term: 调用独立泊松或 Dixon-Coles 模型直接预测单场比分或替代盘赔裁决胜平负
-    why: 【本地策略】 自 2026-10-29 起暂停使用独立泊松直接预测比分或定胜负。
-    instead: "严格将 Skellam 与非齐次泊松方程限定于推演第 3 步（大小球分析）与第 7 步（三盘联动）的【大小球 T vs 亚盘净胜球 D 联合支撑集奇偶互锁与厚尾波动率审计】，结合\
-  \ [04-handicap-tier-taxonomy](handicap-tier-taxonomy.md) 与 [06-ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)\
-  \ 裁决。"
+    why: 【本地策略】自 2026-10-29 起暂停用独立泊松模型直接预测比分或裁决胜负。
+    instead: "将论文中的 Skellam 与泊松方程保留为模型背景；本地仅用整数比分恒等关系核对大小球 T 与净胜球 D 的联合支撑及盘口结算，不据此生成概率或方向，参照\
+  \ [04-handicap-tier-taxonomy](handicap-tier-taxonomy.md) 与 [06-ou-handicap-divergence](../playbooks/ou-handicap-divergence.md)。"
   - term: 将全场 90 分钟进球速率视为恒定齐次常数（Homogeneous Constant Rate）或忽视当前比分差状态反作用
     why: Feng 等允许剩余时段的市场隐含参数随当时比分、赔率和已发生事件更新，单场示例不能给出通用分段进球率。
     instead: "引入时间分段对数线性加速因子 α_m 与比分差状态乘子 γ_{k,Δ}，对照 [03-asian-handicap-and-euro-mapping](asian-handicap-euro-mapping.md)\
@@ -91,7 +95,7 @@ $$\Pr(D=d\mid r_1,r_2)=e^{-(r_1+r_2)}(r_1/r_2)^{d/2}I_{|d|}(2\sqrt{r_1r_2}),\qqu
 
 $I_{|d|}$ 为第一类修正贝塞尔函数。积分消去不确定率后，方差还含条件均值的方差；两队胜率比与期望进球率比之间没有所称的对数恒等关系。
 
-### 2.3 总进球 $T$ 与净胜球 $D$ 的联合支撑集奇偶互锁定理（Joint Support-Set Parity Lock）
+### 2.3 总进球 $T$ 与净胜球 $D$ 的联合支撑集奇偶恒等式
 
 任意非负整数比分都满足 $Y_1=(T+D)/2$ 与 $Y_2=(T-D)/2$，故联合支撑集为
 
@@ -111,7 +115,7 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 
 | 让球方盘口 | 比分条件 | 上盘结算与总进球 |
 | --- | --- | --- |
-| `0.0` / `-0.25` | `0:0` 或 `1:1` | 前者盘口走水，后者盘口输半。比分的总进球分别为 0 和 2。 |
+| `0.0` / `-0.25` | `0:0` 或 `1:1` | 两个比分下，`0.0` 均走水，`-0.25` 均输半。总进球分别为 0 和 2。[^constantinou_2022_ah_1x2] |
 | `-0.75` / `-1.0` / `-1.25` | `1:0` | 依次赢半、走水、输半，总进球为 1。 |
 | `-1.5` | `2:0` 或 `3:1` | 均全赢，总进球分别为 2 和 4。 |
 | `-1.75` | `2:0` | 上盘赢半，总进球为 2。 |
@@ -136,3 +140,4 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 
 [^feng_2017_goals]: Feng、Polson 与 Xu，arXiv:1604.03614v5，PDF 第 4–12、15–19 页。见 [原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^egidi_2018_bayesian_odds]: Egidi、Pauli 与 Torelli，arXiv:1802.08848，PDF 第 7–14、22、27 页。见 [原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), arXiv:2003.09384, PDF pp. 4–5, quarter-goal settlement examples.

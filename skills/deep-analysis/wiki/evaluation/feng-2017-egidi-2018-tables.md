@@ -1,5 +1,5 @@
 ---
-id: 08-feng-egidi-empirical-tables
+x-id: 08-feng-egidi-empirical-tables
 title: Feng (2017) 与 Egidi (2018) 动态进球过程与 Skellam 实证表全集（Evidence Sub-Concept）
 type: Concept
 description: Feng 的英超 Skellam 赔率校准与单场动态示例，以及 Egidi 用历史赛果和赔率预测四联赛的实证表与图。
@@ -10,8 +10,8 @@ tags:
   - feng-2017
   - egidi-2018
 status: stable
-domain: football-betting-actuarial
-parent: ../features/goal-processes-skellam.md
+x-domain: football-betting-actuarial
+x-parent: ../features/goal-processes-skellam.md
 sources:
   - id: feng_2017_goals
     resource: "https://arxiv.org/abs/1604.03614v5"

@@ -8,7 +8,7 @@ tags:
   - alternative-line
   - risk-downgrade
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:44:29Z"}
+generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -33,12 +33,12 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 【本地策略】将衍生深副盘（Alternative Line）的 >1.25 超高贴水当成主盘口弃守信号
-    why: 【本地策略】多盘口表中深一档副盘的高贴水属于正常数学折算，并非主盘口被打爆。
-    instead: 【本地策略】严格锚定《亚盘》主盘口与亚盘报价时序主线（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [04-handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
+  - term: 【本地策略】将衍生深副盘（Alternative Line）的 >1.25 贴水直接解释为主盘口弃守
+    why: 【本地策略】副盘和主盘的盘口、结算及公允价格不同；副盘的高贴水不能直接转成主盘方向结论。
+    instead: 【本地策略】先匹配机构、时点、主盘标记、盘口和让球方向，再比较胜平负概率、亚盘结算与大小球情景；>1.25 仅是需核查的本地异常提示（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [04-handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
   - term: 【本地策略】主流欧指与平博亚盘持续同向走弱（无往返摇摆）
     why: 【本地策略】跨机构持续走弱削弱了单家短时回摆的解释。原因须结合实际消息和同档报价核查。
-    instead: 【本地策略】转入真实弃守或欧亚背离出货战法（参见 [03-price-over-handicap](price-over-handicap.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+    instead: 【本地策略】降低“短时摇摆”解释权重，核对胜平负、主盘口结算及大小球；三端共同支持持续走弱时，再把弃守或欧亚背离作为竞争解释（参见 [03-price-over-handicap](price-over-handicap.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
   - term: 【本地策略】将孤立商业机构的微幅摇水神化为内幕进球预感或绝杀信号
     why: 【本地策略】德甲滚球首球研究只报告其样本中未见显著的提前反应。无法据此给单场赛前摇水归因。
     instead: 【本地策略】同步各机构主盘报价的时间、档位与方向，区分单家回摆和跨机构持续位移。参见 [盘口时序](../features/odds-timeseries-dynamics.md)。
@@ -62,12 +62,12 @@ not:
 
 【论文实证】Winkelmann 等（2026）研究意乙滚球注额。模型分别处理零注额与正注额，后者用对数正态观测分布和潜在状态描述。研究根据偏离条件注额预期的程度筛查异常，Tables 2–4 是该模型的参数估计。[^winkelmann_2026_anomaly]
 
-【本地策略】受异常筛查启发，同步各机构报价时间、盘型和方向。区分持续的跨机构共振、孤立的来回跳动和主副盘切换。转向次数 $N_{\text{flip}}$ 和回吐率 RR 只比较同一盘口、同一方向上的有效变动。
+【本地策略】受异常筛查启发，同步各机构报价时间、盘型和方向。区分持续的跨机构共振、孤立的来回跳动和主副盘切换。$RR=|\Delta_{\text{revert}}|/|\Delta_{\text{surge}}|$ 只比较同一机构、同一盘口与同一方向的水位变动，且 $|\Delta_{\text{surge}}|>0$；分母为零或盘口、方向、报价不匹配时，标为不可计算。表中 $N_{\text{flip}}$、RR 和水位区间为本地观察示例，不作分类硬门槛。
 ### 1.2 论文场景与本卡适用边界
 
 【论文实证】Winkelmann 与 Deutscher（2025）检验德甲滚球 0:0 阶段，赔率与彩民相对注额在其模型中均未显示对首球的显著提前反应。该结果限于该样本和观测条件。[^bundesliga_2025_odds_info]
 
-【论文方法】Wilkens（2026）以近期 xG 建模，经 Skellam 分布生成胜平负概率，再做保序校准与滚动样本外评估。[^wilkens_2026_bundesliga]
+【论文方法】Wilkens（2026）以各队主场或客场最近三场 xG 的场地分组滚动均值作为进球强度，用 Skellam 分布生成胜平负概率；各赛果的保序校准使用两赛季滚动窗口，并在 2016/17 至 2024/25 赛季进行样本外评估。此口径属于论文的建模与验证设计，不是本卡的摇水阈值。[^wilkens_2026_bundesliga]
 
 【本地策略】按 [亚盘盘口结算](../features/asian-handicap-euro-mapping.md) 核对主副盘。不同盘口的全赢、走水与半赢条件不同，不能直接按贴水排序判弃守。[^constantinou_2022_ah_1x2] Levitt 对竞猜选择与定价的研究提示赔率和持仓要分别核算。无本场注额时，筹码迁移只作假设。[^levitt_2004_bookmaker]
 
@@ -76,7 +76,7 @@ not:
 1. 【本地策略】**高频跳档摇水**：
    - 【本地策略】单家或多家亚盘在两个相邻档位之间往返跳动 $\ge 4$ 次，水位在 `0.80` 与 `1.14` 之间反复横跳，缺乏单调方向。
 2. 【本地策略】**极端异常贴水（$> 1.25$ 超高水）**：
-   - 【本地策略】首先核查亚盘的主副盘口报价，确认该 `> 1.25` 水位属于**主盘口（Main Line）**还是**衍生深副盘（Alternative Line）**——副盘超高水属正常数学折算，绝非弃守；
+   - 【本地策略】首先核查亚盘的主副盘口报价，确认该 `>1.25` 水位属于**主盘口（Main Line）**还是**衍生深副盘（Alternative Line）**。副盘与主盘结算不同，其水位不能单独用于判定主盘弃守；
    - 【本地策略】若主盘口确实出现断崖跳水并伴随 $> 1.25$ 极端贴水，需核对平博与欧洲五巨头 1X2 去水概率是否同步坍塌。
 
 ---
@@ -88,9 +88,11 @@ not:
 | 形态 | 观察指纹 | 本地处置 |
 | :--- | :--- | :--- |
 | 【假设数值算例】衍生深副盘 | 主盘 `-0.25 @ 0.88` 稳定，副盘 `-0.5 @ 1.32` | 分别核对结算与报价，主盘结论使用主盘时序。 |
-| 【本地策略】双向摇水 | 同档贴水可在 `0.82–1.12` 往返，示意 `N_flip ≥ 4` 且 `RR` 在 `0.70–1.25` | 同时核对平博及主流欧指是否持续同向。 |
-| 【本地策略】均势客让退档 | 客让 `-0.25` 退 `0.0`，同一档内客水曾高于 `1.18`，欧指客端同步走弱 | 将主队不败纳入竞争解释。 |
+| 【本地策略】双向摇水 | 同档贴水可在 `0.80–1.14` 往返，示意 `N_flip ≥ 4` 且 `RR` 在 `0.70–1.25` | 同时核对平博及主流欧指是否持续同向。 |
+| 【本地策略】均势客让退档 | 客让 `-0.25` 退 `0.0`，同一档内客水曾高于 `1.18`，欧指客端同步走弱 | 将主队胜、平列为竞争解释，并与其他市场证据对质。 |
 | 【本地策略】跨机构持续走弱 | 主盘同向退档，上盘高水如 `>1.15`，主流欧指同向拉升且无回吐 | 复核 [欧亚背离](price-over-handicap.md) 或 [共识变化](multi-book-consensus-collapse.md)。 |
+
+【本地策略】表中区间和次数是观察样例，不是穷尽的分类边界。贴水在 `1.14–1.25`、`RR` 不在示例区间或数据不齐时标为未判定；同一主盘口 `>1.25` 也只触发复核，须以胜平负三项、亚盘结算和大小球共同裁决。
 
 ### 3.2 论文实证的核对入口
 
@@ -100,8 +102,8 @@ not:
 
 ## 四、落槌与次选防线
 
-- 【本地策略】**拒绝单一异常值拍板**：当出现 $> 1.25$ 超高水或剧烈摇水时，严禁单凭该异动一票否决主胜或客胜；必须回到平博 OO-EPC 去水点概率、主流机构共识度与攻防基本面综合裁决（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
-- 【本地策略】**均势受让主场保护**：在均势盘中，若客队让球盘崩退且客水被打爆至超高水，防守底线优先落在**受让方主胜或主不败（胜+平）**，严禁把平赔低锁直接等同于剔除主胜（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。
+- 【本地策略】**拒绝单一异常值拍板**：出现 $>1.25$ 超高水或剧烈摇水时，先核对同盘口平博 OO-EPC 去水概率、主流机构共识与攻防信息；分别检验主胜、平局和客胜，再看亚盘结算及大小球。单一异动不决定赛果（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+- 【本地策略】**均势受让主场核验**：在均势盘中，若客队让球盘退档且客水升至超高水，将主胜或主不败列为竞争结果；同时核对胜平负三项、大小球和受让盘结算，不能仅凭低平赔剔除主胜（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。
 - 【本地策略】**分歧降级原则**：若欧指、亚盘、大小球三端信号严重打架且多机构方向撕裂，将该场打入 `⚠️ 次级避险`，双选保守覆盖。
 
 ---
@@ -109,7 +111,7 @@ not:
 ## 五、反证警戒线 (Falsifiers)
 
 - 【本地策略】**全市场单边共识坍塌证伪**：若不仅亚盘单家爆出超高水，且 主流欧指与平博亚盘持续同向走弱（无往返摇摆），则降低短时摇水解释的权重，复核持续走弱（转入 [price-over-handicap](price-over-handicap.md) 或 [head-fake](head-fake.md) 反例）。
-- 【本地策略】**首发确认后单向锁水证伪**：若早中盘剧烈摇水，但在赛前 1 小时首发公布后全网迅速停止摇摆、平博与皇冠同步将某一方水位压死在 $\le 0.84$ 超低水定格，则洗盘阶段已结束，按临盘最终锁水方向落槌（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- 【本地策略】**首发确认后的持续锁水线索**：若早中盘摇水后，首发公布后平博与皇冠同步将某方水位压至 $\le0.84$ 并维持，可视为洗盘解释减弱的线索；仍须比较胜平负三项、亚盘结果和大小球，不能仅凭锁水方向落槌（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
 - 【本地策略】**主副盘混淆证伪**：贴水 `1.28 / 1.35` 须先核对该机构、该时点的主盘标记、让球方向和档位。未确认同档时暂不作主盘崩盘判断。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[rolling-validation-anti-leakage](../evaluation/rolling-validation-anti-leakage.md)、[head-fake](head-fake.md)、[price-over-handicap](price-over-handicap.md)。
 

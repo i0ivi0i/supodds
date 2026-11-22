@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:49:43Z"
+  at: "2026-11-22T02:36:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -95,11 +95,11 @@ KNN 最近 10 轮准确率在正文与原表之间不一致，且原表负类 F1
 
 ### 2.1 Kaunitz, Zhong & Kreiner (2017) 多庄家群体智慧共识与离群套利方程
 
-论文的共识量先对同一赛果的各机构十进制赔率求算术均值，再取倒数（PDF 第 7 页，Eq. 1）。历史拟合用截距调整，筛选式从 $E[	ext{净收益}]=p_{	ext{real}} O-1$ 出发（第 8–9 页，Eq. 2–7）。[^kaunitz_2017_mispricing]
+论文对同一赛果、同一时点的机构赔率集合 $\Omega=\{O_b:b\in B\}$ 求算术均值后取倒数（PDF 第 7 页，Eq. 1）。每单位净收益为 $E[\Pi]=p_{\text{real}}(O-1)+(1-p_{\text{real}})(-1)=p_{\text{real}}O-1$，再用历史拟合截距调整（第 8–9 页，Eq. 2–7）。[^kaunitz_2017_mispricing]
 
-$$p_{	ext{cons}}=1/\operatorname{mean}(\Omega),\qquad p_{\text{real}}\approx p_{\text{cons}}-\alpha,\qquad \max(\Omega)>1/(p_{\text{cons}}-\alpha)$$
+$$p_{\text{cons}}=\left(\frac{1}{|B|}\sum_{b\in B}O_b\right)^{-1},\qquad p_{\text{real}}\approx p_{\text{cons}}-\alpha,\qquad \max_{b\in B}O_b>\frac{1}{p_{\text{cons}}-\alpha}$$
 
-调整量在公式中从概率减去。原实验在 $0.01$ 至 $0.10$ 间比较后取 $\alpha=0.05$，且适用时分母须为正。**【本地策略】** 同时点先逐家去水、再对概率聚合用于盘口对比；这一口径不等同于论文的平均赔率倒数。
+主胜、平局、客胜的历史回归截距分别为 $0.034$、$0.057$、$0.037$；下注模拟另在 $0.01$ 至 $0.10$ 间比较并采用 $\alpha=0.05$（PDF 第 8–9 页）。这是该样本的校准与回测设置，不是普适常数；使用时须满足 $p_{\text{cons}}-\alpha>0$。**【本地策略】** 同时点先逐家去水、再对概率聚合用于盘口对比；这一口径不等同于论文的平均赔率倒数。
 
 ---
 

@@ -2,6 +2,10 @@
 
 ## 2026-11-22
 
+- **非表格逻辑、数学公式全库专项修复与 OKF v0.3 扩展键收口（`docs/plans/2026-11-22-1001-wiki-logic-formula-and-audit-repair-plan.md`）**：
+  - **已抽检 P0/P1 根治**：修正 `ou-handicap-divergence.md` 错将 `3.0` 球高水等效 `2.75` 的结算断言（区分 3 球走水与赢半/输半）、统一 `<=0.88` 与主盘同步条件及 `T<=2` 条件枚举；修正 `price-over-handicap.md` 制表符、欠识别假设、与 `not:` `+0.08` 矛盾及 H1/H2 对齐；修正 `handicap-tier-taxonomy.md` 将 `.75` 样本估值 `30.42%`（实测 `30.31%`）冒充数学定理及客让符号方向；修正 `corp-calibration-decomposition.md` PAV 同预测值同拟合值前提、`√n / n^(1/3)` 渐近条件、原文 `Theorem 1` 标题及 `wheatcroft_2019_scoring` 正文闭环；
+  - **全库 16 张剩余卡非表格扫雷与修复**：对全部 `features/`（8 卡）、`playbooks/`（11 卡）及评估方法卡完成公式前提、绝对化措辞与 `not:` 阈值自洽性排查；清零全库 `100% 服从/免疫`、`彻底失效`、`数学证明样本均值` 等违背三端对质与实证边界的表述；
+  - **OKF v0.3 扩展键收口与验收**：将 9 份表卡历史冗余键 `id/domain/parent` 规范化为 `x-` 前缀（仅保留下游消费契约键 `not`）；刷新全部修改卡 `generated.at` 并保留原 `verified` 历史时间戳；`validate.py --strict` 实测 **41 files: 0 errors, 0 warnings**，全库 0 断链、0 假引文，最大单卡 `< 40 KB`，未运行预测、未改 `.db` 与未提交 Git。
 - **全库 Wiki 原典保真还原修复与 OKF v0.3 严格对齐（`docs/plans/2026-11-22-0024-wiki-provenance-and-okf-v03-repair-plan.md`）**：
   - **基准**：对照桌面 19 份原件 PDF 及同目录 ODL v2.5.23 缓存（19/19 `manifest.sha256` 一致），彻底废弃失真的旧 `备份/*.calibrated.md`，对全库 36 张正文卡、4 份索引及 `skills/deep-analysis/SKILL.md:326` 完成分批核校；
   - **清除编造与改数**：清除 Aiyer 虚构「透明骰子/扑克实验」、Wheatcroft 虚构表 4/5、Mandadapu 虚构 Bet365 对照表与 `152 列 / 58.65%`、Wilkens 虚构 `158 维` 表、Andrikogiannopoulou 夸大样本（`20,429 人/310 万笔` 还原为 `100 人/10,852 场/22,118 笔`）、Levitt 虚构毛利（还原为 NFL `5.0% -> 6.16%`）、Giacomini 表 I/II 窗口与结论错置，以及 Feng/Egidi/Macrì/Goto/Dimitriadis/Winkelmann/Kaunitz 等虚构对照或改数；

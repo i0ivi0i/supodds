@@ -10,7 +10,7 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:14:06Z"}
+generated: {by: "codex/gpt-6", at: "2026-11-22T03:09:17Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -36,17 +36,16 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 对时间序列盘赔数据使用随机 k 折交叉验证（Random k-Fold CV）或混入未来场次计算均值/分位数（Look-Ahead & Global Scaling Leakage）
-    why: 全序列预处理或引入预测时点未可得的数据，会把测试期信息带入模型。见 Hewamalage 等（2023，PDF pp. 17–19，§3.5）。
-    instead: "【本地策略】严格执行时间顺序滚动起点验证（Chronological Rolling-Origin Evaluation），待验证假设只准用假设提出之后开球的全新样本外比赛检验（参见\
+  - term: 在非平稳或有时间顺序要求的盘赔预测任务中，以随机 k 折替代时序验证，或用全序列预处理结果预测过去
+    why: 随机切分可能让未来观测进入训练集，也可能把预测任务变成缺失值插补；全序列平滑、分解、归一化亦可能泄漏测试期信息。Hewamalage 等同时指出，满足纯 AR、平稳及误差不相关等条件的特定问题可使用随机 CV，故此处不是对所有时间序列的普遍禁令（PDF pp. 17–19、21–24，§3.5、§4.1.3–4.1.4）。
+    instead: "【本地策略】对本项目候选战法和具有漂移风险的盘赔序列，默认采用时间顺序滚动起点验证；待验证假设只用提出后开球的全新样本外比赛检验（参见\
   \ [05-forecast-evaluation-and-bias-audit](scoring-and-bias-firewall.md)）。"
   - term: 迷信高维复杂黑箱特征工程或因单场冷门叠加碎片化死尺子补丁（Over-Parameterization）
     why: Wilkens（2026，PDF pp. 5–8）采用近期 xG、Skellam 与保序校准，并以市场赔率作对照。新增特征需用独立样本检验其增益。
     instead: "【本地策略】坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
   - term: 把统计准确率（Accuracy）微弱领先直接等同于博彩正期望收益（ROI > 0）
     why: Wilkens（2026，PDF pp. 10、12、15，表 2–5）分别报告概率评分和经济回测。赔率和执行方式会改变模拟回报。
-    instead: "【本地策略】战法转正必须同时通过统计校准门禁（IGN / Brier 改善 + CORP MCB 达标，参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)）与样本外触发局\
-  \ >= 70%（5 场中 >= 4 场）硬门槛。"
+    instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB 和样本外触发局；现行 5 场中至少 4 场支持仅作复核信号，不单独自动晋升或否决，并结合适用的 CPA/e-process 与三端对质。参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)。"
 ---
 
 # 预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证
@@ -88,7 +87,7 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 
 ### 2.2 德甲 xG、Skellam 与滚动回测（Wilkens，2026）
 
-1. **胜平负概率（原式 1–3，PDF pp. 5–7）**。基准模型对同主客场情境最近三场的 xG 取均值，作为独立泊松进球强度 $\lambda_H,\lambda_A$。净胜球 $D=G_H-G_A\sim\mathrm{Skellam}(\lambda_H,\lambda_A)$，按 $D>0,D=0,D<0$ 取三项概率。进球过程专题见 [goal-processes-skellam](../features/goal-processes-skellam.md)。[^wilkens_2026_rolling]
+1. **胜平负概率（原式 1–3，PDF pp. 5–7）**。Wilkens 的论文基准模型对同主客场情境最近三场的 xG 取均值，作为独立泊松进球强度 $\lambda_H,\lambda_A$。净胜球 $D=G_H-G_A\sim\mathrm{Skellam}(\lambda_H,\lambda_A)$，按 $D>0,D=0,D<0$ 取三项概率。这是论文方法的忠实记录；**本系统自 2026-10-29 起暂停使用独立泊松推演**，不得将此处的文献描述解读成本地运行建议。进球过程专题见 [goal-processes-skellam](../features/goal-processes-skellam.md)。[^wilkens_2026_rolling]
 2. **保序校准与市场基准（PDF pp. 7–10）**。在前两个赛季分别拟合主胜、平局、客胜的单调映射，映射值截断至 $[0.05,0.95]$ 后再归一化。市场概率由十进制赔率 $o_i$ 的倒数同比例归一化，即 $p_i^{\rm mkt}=o_i^{-1}/\sum_j o_j^{-1}$。两套概率都报告样本外 log-loss 与 Brier。[^wilkens_2026_rolling]
 3. **经济回测（原式 4–8，PDF pp. 9、11–12、15）**。单位注额的净期望是 $\mathrm{EV}_i=p_i^{\rm model}o_i-1$，相对市场的概率差是 $\Delta p_i=p_i^{\rm model}-p_i^{\rm mkt}$。按赛果在前两赛季搜索条件，以总盈亏、ROI 或 Sharpe 比率分别选参数。参数只应用于下一个赛季，随后向前滚动一年。论文另比较分数凯利与平注的回测结果。[^wilkens_2026_rolling]
 
@@ -111,23 +110,23 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 
 **【本地策略】** 下列为[候选假设池](../index.md)的项目口径。学术研究提供防泄漏与滚动验证方法。
 
-1. **立项门槛（$\ge 3$ 次同类 Gap 复现，防单场应激打补丁）**：
+1. **立项复核条件（$\ge 3$ 次同类 Gap 复现；【本地策略】）**：
    - 单场黑单或单次 `[Gap-2 / Gap-3]` 出现时，**严禁立即修改任何战法卡或立项新假设**；
-   - 只有当完全相同的博弈偏差机制在跨场次复盘中**累计独立复现 $\ge 3$ 次**时，才允许抽象为不含具体队名与偶发比分的通用可证伪假说，进入 `wiki/index.md` 待验证表。
-2. **样本外滚动验证与毕业转正硬门槛（5 场全新触发局 $\ge 70\%$ + 零前视泄漏）**：
+    - 完全相同的博弈偏差机制在跨场次复盘中独立复现 $\ge 3$ 次，可作为提出通用、可证伪假说的本地复核条件；该数值用于抑制单场应激，不单独决定比赛落槌或自动批准规则。
+2. **样本外滚动验证与候选规则复核（5 场全新触发局；【本地策略】）**：
    - **零前视泄漏铁律（Anti-Look-Ahead）**：计入待验证表的每一场验证样本，其开球时间必须**严格晚于该假设写入待验证表的时间戳**（$t_{\text{kickoff}} > t_{\text{hypothesis\_created}}$）；严禁拿提出假设当天的已完场比赛充数！
-   - **5 场样本外毕业标准**：在满足该假设赛前触发条件（$\text{Trigger}_t = 1$）的连续 **5 场全新样本外比赛**中，必须取得 **支持率 $\ge 70\%$（满 5 场时至少 4 场支持）**，且在触发子集上实现无知度评分（IGN）与 Brier 分的净改善（$\Delta \overline{\text{IGN}} < 0, \Delta \overline{\text{BS}} < 0$，参照 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)），方准正式升格并入 对应知识卡！
-3. **21 天滚动保鲜期与日落归档机制（21-Day `stale_after` Sunset Rule）**：
-   - **【本地策略】** 以最后一次触发验证为起点，观察 21 天，`stale_after` 记录带时区的绝对时点。到期且未再触发时进入时效复核。累计样本外支持率跌破 50% 时进入反证复核。应同时记录支持票与反对票，过期和业务淘汰分别判断，退役仍保留知识与追溯记录。
+    - **候选复核信号**：观察提出假设之后的全新触发场次，并报告触发数、支持与反对证据、IGN 和 Brier 损失差；当前项目以至少 5 场、其中至少 4 场支持作为复核信号。该有限样本比例不等同 CPA/e-process 的统计拒绝，也不单独自动晋升或否决；还须结合预先选择的检验水平、适用的 CPA/e-process 结果及三端对质，最后由维护流程裁定。
+3. **候选假设的到期复核提醒**：
+   - **【本地策略】** 项目当前以最后一次触发验证后的 21 天作为复核提醒周期，`stale_after` 记录带时区的绝对时点。到期只触发时效复核，不自动判定假设失效或归档。累计样本外支持率低于 50% 是复核信号，不是一票否决；同时记录支持与反对证据，并分别判断时效和业务淘汰。
 
 ---
 
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
 1. **禁止将“样本外平注 ROI 短期为正”当作免除概率校准审计的借口**：
-   由于高赔冷门具有极大的单场赔付方差（例如命中一场 $O = 4.50$ 的冷门即可让 4 场小样本 ROI 飙升至 $+12.5\%$），短期数场比赛的账面正 ROI 极易由运气驱动。因此，任何战法转正必须同时核验其概率预测是否降低了对数无知度评分 $\text{IGN}$ 与保序误校准项 $\text{MCB}$。
+   由于高赔冷门具有较大的单场赔付波动（假设 4 场等额单位注额，其中一场以 $O=4.50$ 命中、其余 3 场未中，则样本 ROI 为 $+12.5\%$），短期正 ROI 可能受单场结果影响。因此，候选规则还应核验概率预测的 IGN 与保序校准项 MCB，并报告执行赔率与样本范围。
 2. **跨联赛泛化检验要求（Cross-League Generalization Check）**：
-   Wilkens 的实证范围是德甲（PDF p. 4）。【本地策略】拟转正的 5 场样本外验证原则上覆盖至少 2 个不同联赛。[^wilkens_2026_rolling]
+   Wilkens 的实证范围是德甲（PDF p. 4）。**【本地策略】** 候选规则的跨联赛可迁移性须单独评估；如有足够可比触发样本，可覆盖多个联赛，不能把德甲结果直接外推。[^wilkens_2026_rolling]
 3. **关联概念与战法路由**：
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)

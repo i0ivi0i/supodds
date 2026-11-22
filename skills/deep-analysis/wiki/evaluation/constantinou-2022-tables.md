@@ -1,5 +1,5 @@
 ---
-id: 03-constantinou-empirical-tables
+x-id: 03-constantinou-empirical-tables
 title: Constantinou (2022) 亚盘与 1X2 实证数据表全集（Evidence Sub-Concept）
 type: Concept
 description: Constantinou (2022) 13 季英超欧亚对照实证全表（Tables 1–15, A1–A2）与视觉规律图（Figures 1–6）。
@@ -9,8 +9,8 @@ tags:
   - empirical-tables
   - constantinou-2022
 status: stable
-domain: football-betting-actuarial
-parent: ../features/asian-handicap-euro-mapping.md
+x-domain: football-betting-actuarial
+x-parent: ../features/asian-handicap-euro-mapping.md
 sources:
   - id: constantinou_2022_ah_1x2
     resource: "https://arxiv.org/abs/2003.09384"

@@ -1,5 +1,5 @@
 ---
-id: 01-goto-empirical-tables
+x-id: 01-goto-empirical-tables
 title: Goto et al. (2026) OO-EPC 与 FL-GLM 实证数据表全集（Evidence Sub-Concept）
 type: Concept
 description: Goto、Takeishi 与 Yairi（2026）对 90,014 场足球比赛和 9 届 Kaggle 篮球竞赛的 Tables 1–7 与 Figures 1–2。
@@ -10,8 +10,8 @@ tags:
   - empirical-tables
   - goto-2026
 status: stable
-domain: football-betting-actuarial
-parent: ../features/de-vigging-oo-epc.md
+x-domain: football-betting-actuarial
+x-parent: ../features/de-vigging-oo-epc.md
 sources:
   - id: goto_2026_oo_epc
     resource: "https://arxiv.org/abs/2604.17194"

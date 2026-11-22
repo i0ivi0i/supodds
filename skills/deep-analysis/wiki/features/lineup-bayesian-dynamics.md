@@ -11,8 +11,8 @@ tags:
   - negative-binomial
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:40:31Z"
+  by: "codex/gpt-6"
+  at: "2026-11-22T03:09:17Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -43,7 +43,7 @@ not:
 
 ## 一、核心理念与做市商精算机理
 
-### 1.1 动态实力漂移与时间衰减加权定律（Time-Weighted Dynamic Evolution）
+### 1.1 分期攻防状态与自适应历史借力（Time-Weighted Dynamic Evolution）
 
 Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力以上一期为中心，估计分时期、分攻防的演化精度。精度高时更多借用上期信息，精度低时让本期数据有更大影响（PDF 第 6–9 页）。[^macri_2025_dynamic]
 
@@ -56,15 +56,21 @@ Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力�
 
 ### 2.1 六种进球与净胜球分布（Macrì 等 2025，PDF 第 2–6 页）
 
-论文比较双变量泊松、对角膨胀双变量泊松、双独立泊松、负二项、Skellam、零膨胀 Skellam。对角膨胀增加相同比分状态的质量，零膨胀 Skellam 则增加净胜球为零的质量。球队攻防与主场优势进入进球强度的对数线性式。[^macri_2025_dynamic]
+论文比较双变量泊松、对角膨胀双变量泊松、双独立泊松、负二项、Skellam、零膨胀 Skellam。对角膨胀增加相同比分状态的质量，零膨胀 Skellam 则增加净胜球为零的质量。球队攻防与主场优势进入进球强度的对数线性式。此处仅列论文比较对象；独立泊松在本系统自 2026-10-29 起暂停用于推演，见 [AGENTS.md](../../../../AGENTS.md)。[^macri_2025_dynamic]
 
 ### 2.2 连续尖峰厚板先验（Equations 8–11）
 
-对球队 $i$、攻防类型 $k$、半季 $\tau$，论文式 (10) 设
+对球队 $i$、攻防类型 $k\in\{\mathrm{att},\mathrm{def}\}$、半季 $\tau\ge2$，论文式 (10) 设
 
 $$\beta^k_{i,\tau}\mid\beta^k_{i,\tau-1},\phi_{k,\tau}\sim N(\beta^k_{i,\tau-1},1/\phi_{k,\tau}).$$
 
-式 (11) 对精度 $\phi_{k,\tau}$ 混合两个以零为下界的截断正态分布。尖峰均值、标准差为 $(100,0.1)$，厚板为 $(0,5)$，厚板先验概率 $0.99$（PDF 第 8–9 页）。前者促使状态接近上期，后者允许较大变化。[^macri_2025_dynamic]
+此处 $N(\mu,1/\phi)$ 的第二参数是方差；$\phi_{k,\tau}$ 按半季和攻防类型变化、各队共用，不是逐球员伤停系数。$\phi$ 越大，当前状态先验越集中于上期状态，历史借力越强；$\phi$ 趋近零时先验更分散，当前数据影响相对增大。首个时期 $\tau=1$ 无前期状态，论文另设 proper diffuse 初始化先验，不套用上述转移式。模型对每个半季的球队攻防状态施加零和约束 $\sum_i\beta^{\mathrm{att}}_{i,\tau}=\sum_i\beta^{\mathrm{def}}_{i,\tau}=0$，以保证可识别性（PDF 第 6–8 页，式（6）、（7）、（10））。[^macri_2025_dynamic]
+
+式（11）的连续混合先验为
+
+$$\phi_{k,\tau}\sim(1-\pi)\,\mathcal{N}_+(100,0.1)+\pi\,\mathcal{N}_+(0,5),\qquad \pi=0.99,$$
+
+其中 $\mathcal{N}_+(\mu,\sigma)$ 表示下界截于零、位置参数为 $\mu$、标准差为 $\sigma$ 的正态分布。$\pi$ 是厚板成分的先验概率，故该研究设置为厚板 $0.99$、尖峰 $0.01$；这些超参数是论文应用设置，不是普适先验定律（PDF 第 8–9 页，式（11）及应用设置）。[^macri_2025_dynamic]
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
@@ -97,7 +103,7 @@ Tables 1–2 报告 Brier／ACP（PDF 第 12–13 页），Tables 3–4 报告 R
 
 1. **【本地策略】** 无首发存证时，把名单及位置变化标为假设。
 2. **【本地策略】** 新教练、冬窗和阵容变化可以提示历史状态漂移。按证据强弱复核，半季精度与赛前小时权重分别评估。
-4. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[odds-timeseries-dynamics](odds-timeseries-dynamics.md)、[handicap-tier-taxonomy](handicap-tier-taxonomy.md)、[goal-processes-skellam](goal-processes-skellam.md)、[head-fake](../playbooks/head-fake.md)、[tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)、[multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)。
+3. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[odds-timeseries-dynamics](odds-timeseries-dynamics.md)、[handicap-tier-taxonomy](handicap-tier-taxonomy.md)、[goal-processes-skellam](goal-processes-skellam.md)、[head-fake](../playbooks/head-fake.md)、[tiered-defense-mismatch](../playbooks/tiered-defense-mismatch.md)、[multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)。
 
 ---
 

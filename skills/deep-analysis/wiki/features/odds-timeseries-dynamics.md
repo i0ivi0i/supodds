@@ -11,8 +11,8 @@ tags:
   - kalman-filter
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:49:08Z"
+  by: "codex/gpt-6"
+  at: "2026-11-22T03:09:17Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -59,8 +59,7 @@ not:
   \ 辨析瞬态冲击与持久位移。"
   - term: 将临盘或滚球正常时间衰减与局部微幅跳水当成庄家“预感进球/内幕消息”
     why: 德甲样本的赔率模型与状态空间注额模型中，首球倒计时倒数的 95% 区间均跨零。
-    instead: "先剥离赛前骨架锚定与时间二次衰减趋势，仅当观测位移突破状态空间模型（SSM）隐状态 AR(1) 置信带且伴随跨机构同步背离时，才结合 [08-late-whipsaw-wash](../playbooks/late-whipsaw-wash.md)\
-  \ 启动异常流审计。"
+    instead: "分开审查赔率和投注额：两篇 Winkelmann 论文的状态空间部分建模投注额或相对投注额，不直接给出赔率位移的置信带。赔率异常须按同口径赔率序列另行建模，并与跨机构变化及其他证据对质；参照 [08-late-whipsaw-wash](../playbooks/late-whipsaw-wash.md) 启动调查。"
 ---
 
 # 全周期倍率时序动力学与三时点两段位移
@@ -76,27 +75,29 @@ not:
 - **中盘拐点 $t_{\mathrm{ext}}$**：用于比较的实际报价或盘口变动节点。
 - **最新盘 $t_{\mathrm{latest}}$**：截止时所见最后一笔赛前报价。
 
+**【本地定义】** $P(t)$ 是固定口径的单一标量序列，优先使用同一赛果方向的去水概率；若分析赔率、水位或盘口档位，应分别构造同量纲序列，不跨口径直接相减。
+
 由此定义**两段核心位移**与**极值回吐率（Revert Ratio）**：
 
 $$\Delta_{\text{surge}} = P(t_{\text{ext}}) - P(t_0), \qquad \Delta_{\text{revert}} = P(t_{\text{latest}}) - P(t_{\text{ext}})$$
 
 $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|} = \frac{|P(t_{\text{latest}}) - P(t_{\text{ext}})|}{|P(t_{\text{ext}}) - P(t_0)|}$$
 
-**【本地策略】** 仅在起段位移非零时计算回吐率。两段反向且回吐比例较大，才构成折返；`0.65` 可作复核提示。同向位移与回吐比例大小分开记录。换档或改用另一概率口径时先对齐序列。
+**【本地策略】** 仅在起段位移非零时计算回吐率。$t_{\mathrm{ext}}$ 是按事先选定的概率方向与观察区间标记的局部极值点，不由五个小时窗口自动决定；若有多个候选拐点，应逐一列出或先固定选择规则。同一计算须保持赛果方向、去水口径、机构集合及盘口档位一致。两段反向且回吐比例较大，才构成折返；`0.65` 仅作复核提示。同向位移与回吐比例大小分开记录。
 
 若中盘出现两次拐点，单列末段位移 $P(t_{\mathrm{latest}})-P(t_{\mathrm{ext2}})$，并与初终盘变化比对。末段回抽、水位从低点反升、跨机构同步变化，都可能削弱原来的假摔解释。另见 [掩护出货算子](de-vigging-oo-epc.md)。
 
 ### 1.2 盘赔微观指纹：开球前五大博弈窗口
 
-**【本地策略】** 五个窗口用于切片，首发公布以实际存证为准。
+**【本地策略】** 下列五个小时窗口是本地切片口径，边界用于报价归档，不等于论文分组或统计检验窗口；它们也不替代 $t_0,t_{\mathrm{ext}},t_{\mathrm{latest}}$ 的实际时点定义。按左闭右开区间归档，某窗没有报价时留空，不从相邻窗补造。首发公布以实际存证为准。
 
 | 窗口 | 距开球 | 核对对象 |
 | --- | --- | --- |
-| 初盘 | 开盘至 24 小时前 | 最早报价及初始盘位 |
-| 早盘 | 24 至 8 小时前 | 各机构最早调盘的方向 |
-| 中盘 | 8 至 3 小时前 | 同向或反向脉冲与拐点 |
-| 临盘 | 3 至 1 小时前 | 更新盘口及当时已可见的首发信息 |
-| 终盘 | 最后 1 小时 | 以观察截止前的报价核对末段是否延续 |
+| 初盘 | 开盘至距开球 24 小时前 | 最早报价及初始盘位 |
+| 早盘 | 距开球 24 至 8 小时 | 各机构最早调盘的方向 |
+| 中盘 | 距开球 8 至 3 小时 | 同向或反向脉冲与拐点 |
+| 临盘 | 距开球 3 至 1 小时 | 更新盘口及当时已可见的首发信息 |
+| 终盘 | 距开球最后 1 小时至开球 | 以观察截止前的报价核对末段是否延续 |
 
 ### 1.3 四大经典微观变盘形态
 
@@ -104,7 +105,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 ### 1.4 德甲首球前检验与意乙场内注额样本
 
-德甲 2018/19 赛季剔除 17 场无进球后余 289 场，其中首球从第 6 分钟起发生的有 256 场。1Hz 原始数据聚合到分钟。PDF 第 5 页正文写 9,245 分钟，赔率回归 Tables 2–3（第 11–12 页）写 9,425 条，原文口径不一致。相对注额 Tables 4、7、8 为 9,185 条（第 16、25–26 页）。[^bundesliga_2025_odds_info]
+德甲 2018/19 赛季剔除 17 场无进球后余 289 场；首球在第 6 分钟或之后的 256 场进入首球前样本。原始投注记录为 1 Hz，聚合成分钟观测。PDF 第 5 页正文称该 0:0 样本含 9,245 分钟；赔率回归 Tables 2–3（PDF pp. 11–12）列 9,425 条观测。论文未解释此处 180 条差异，故保留两种原文口径，不推定其中一个是勘误。相对注额 Tables 4、7、8 为 9,185 条（PDF pp. 16、25–26）。[^bundesliga_2025_odds_info]
 
 意乙 2018/19–2020/21 数据库覆盖 1,097 场。论文另记 4 场缺数与 1 场中断被剔除，主客镜像后有 235,882 条球队视角分钟观测（PDF 第 8–9 页）。这组观测用于球队注额的状态空间模型。[^winkelmann_2026_anomaly]
 
@@ -118,13 +119,13 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 ### 2.2 两部跨栏对数正态 ARX(1) 状态空间模型与 HMM 网格似然逼近（Winkelmann et al. 2026）
 
-意乙样本按分钟建模绝对注额。观测分为零点质量与正注额的对数正态分布。零点概率用当时三项隐含概率的 Gini、标准化分钟及交互项解释。正注额的对数位置包含隐状态与协变量。论文将市场关闭分钟的零点概率固定为 1（PDF 第 12–17 页）。[^winkelmann_2026_anomaly]
+**原文模型并非**通用因子式 $y_{it}=\mu_i+\beta_i f_t+e_{it}$。意乙研究按球队-比赛分钟序列建模绝对注额：市场开放时使用零点门槛与正值对数正态观测，$\log(y_t)\mid y_t>0\sim N(\eta_t,\sigma^2)$，其中 $\eta_t=x_t^{(1)\top}\beta+s_t$；关闭市场时零注额概率固定为 1，开放市场的零点概率由当时 Gini、标准化分钟及交互项解释。状态方程为 $s_t=\rho s_{t-1}+x_t^{(2)\top}\gamma+\sigma_s\epsilon_t$，$|\rho|<1$、$\sigma_s>0$、$\epsilon_t\sim N(0,1)$，平稳初态 $s_1\sim N(0,\sigma_s^2/(1-\rho^2))$。$x_t^{(1)}$ 与 $x_t^{(2)}$ 分别进入观测位置和状态转移（PDF 第 12–14、16–18 页）。[^winkelmann_2026_anomaly]
 
-应用中的全模型让市场活跃度隐状态采用 ARX(1)，含进球后的衰减项、xG 差和中场休息。连续状态积分按网格离散并用隐马尔可夫前向递推近似似然（第 13–14、18–19 页，Eq. 1–2）。[^winkelmann_2026_anomaly]
+全模型的状态转移含进球后的衰减项、xG 差和中场休息。连续状态积分按网格离散，并用隐马尔可夫前向递推近似似然（PDF 第 13–14、18–19 页，式（1）–（2））。这是意乙球队视角绝对注额模型；不能将其隐状态误称为赔率因子或赔率置信带。[^winkelmann_2026_anomaly]
 
 ### 2.3 德甲首球倒计时回归与零一膨胀 Beta 状态空间模型
 
-赔率回归以先得分方的场内去水隐含胜率为因变量，逐步纳入赛前概率、时间、红牌、每分钟 xG 差和首球倒计时倒数。相对注额模型允许 0 和 1 的点质量，以 Beta 分布描述开区间上的占比，并用 AR(1) 隐状态解释连续变化（PDF 第 9–16 页）。[^bundesliga_2025_odds_info]
+德甲论文的赔率部分是回归，不是状态空间模型：因变量为先得分方的场内去水隐含胜率，逐步纳入赛前概率、时间、红牌、每分钟 xG 差及首球倒计时倒数。另一个相对注额模型采用零一膨胀 Beta 观测，$y_t$ 的均值为 $\mu_t=\operatorname{logit}^{-1}(\eta_t)$、$\eta_t=x_t^\top\beta+s_t$，隐状态为 $s_t=\rho s_{t-1}+\sigma_s\epsilon_t$、$|\rho|<1$、$\sigma_s>0$，平稳初态为 $s_1\sim N(0,\sigma_s^2/(1-\rho^2))$（PDF 第 12–16 页）。故两篇论文均不支持把 $y_{it}=\mu_i+\beta_i f_t+e_{it}$ 当作其原式；上式至多是另一种通用因子模型写法。[^bundesliga_2025_odds_info]
 
 倒计时倒数的系数在赔率 Model 4 为 $-0.005$（95% CI $[-0.012,0.002]$；第 12 页 Table 3），在注额 Final SSM 为 $0.096$（95% CI $[-0.031,0.222]$；第 16 页 Table 4）。这两个规格均未检出显著首球前调整。距首球时间只能在已知首球后计算（第 4 页脚注 2）。[^bundesliga_2025_odds_info]
 
@@ -147,7 +148,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 1. **【本地策略】** 只有初盘与最新盘时只报告首末差，回吐率不可判定。
 2. **【本地策略】** 多机构同步折返时复核原来的解释，记录缺报、停盘与换档。
 3. **论文边界** 德甲结论限于指定首球前样本与规格。意乙的异常注额是调查线索，不能仅凭模型残差判定操纵。[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]
-5. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[goal-processes-skellam](goal-processes-skellam.md)、[lineup-bayesian-dynamics](lineup-bayesian-dynamics.md)。
+4. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[goal-processes-skellam](goal-processes-skellam.md)、[lineup-bayesian-dynamics](lineup-bayesian-dynamics.md)。
 
 ---
 

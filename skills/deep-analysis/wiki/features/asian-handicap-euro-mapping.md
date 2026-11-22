@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:49:08Z"
+  at: "2026-11-22T02:36:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -84,7 +84,7 @@ Kaunitz 研究跨机构离群报价的筛选和执行，见 [共识与错价](co
 
 ## 二、数学模型、定理与核心公式推导
 
-### 2.1 有效市场假说下的 1X2 定价偏误与 FLB 扭曲定理（Hegarty & Whelan 2023, Equations 1–8）
+### 2.1 有效市场假设、1X2 定价偏误与 FLB 推导（Hegarty & Whelan 2023, Equations 1–8）
 
 设一场比赛有 $N$ 个互斥完备赛果（1X2 市场中 $N=3$），真实发生概率为 $P_i$（满足 $\sum_{i=1}^N P_i = 1$），欧洲十进制含本赔率为 $O_i$。在**有效市场且各端等期望回报率**假设下，每投注 $1$ 单位本金的期望含本回报率为常数 $\mu < 1$（Hegarty & Whelan 2023, Section 3.1, p. 10）[^hegarty_whelan_2023]：
 
@@ -108,13 +108,13 @@ $$\hat{P}_i = \frac{\hat{\mu}}{O_i} = \frac{\hat{\mu}}{\mu_i / P_i} = \left(\fra
 
 $$\mu_i \sum_{j=1}^N \frac{P_j}{\mu_j} = P_i + \sum_{j=1, j \neq i}^N P_j \left(\frac{\mu_i}{\mu_j}\right) \tag{7}$$
 
-**定理 1（FLB 对线性归一概率与表观亏损率的双向扭曲）**[^hegarty_whelan_2023]：
-1. **冷门高估与热门低估**：在返还率随真实概率严格增加的假设下，最低返还项有 $\hat P_i>P_i$，最高返还项有 $\hat P_i<P_i$。
-2. **表观抽水与事后亏损**：原文给出在该类赔率样本中适用的近似：
+**推论（返还率严格随真实概率递增时的归一化方向）**[^hegarty_whelan_2023]：当真实概率不全相同且返还率严格随真实概率增加时，由式（5）–（6）可得，最低返还项有 $\hat P_i>P_i$，最高返还项有 $\hat P_i<P_i$；条件不满足时不保证该方向。
+
+原文另报告表观返还率的近似关系；这是样本模型下的近似，不是恒等式或数学定理：
 
 $$\hat{\mu} \approx \sum_{i=1}^N P_i \mu_i \tag{8}$$
 
-在上述单调性假设下，概率加权的算术平均返还率高于各端等权的平均返还率。Table 3 的 1X2 赛前亏损率 6.46% 和事后三端等额亏损率 7.83% 对应该样本（PDF 第 14–15 页）。
+在返还率严格随真实概率增加且各端真实概率不全相同的假设下，概率加权的算术平均返还率高于各端等权平均；Table 3 的 1X2 赛前亏损率 6.46% 和事后三端等额亏损率 7.83% 是该样本的估计值，不是数学证明（PDF 第 14–15 页）。
 
 ---
 
@@ -148,10 +148,10 @@ P_W O_W + P_{S1} \cdot 1 = \mu & \text{(16) 弱队注单期望含本回报（走
 P_W + P_{S1} + P_{S2} = 1 & \text{(17) 三状态全概率归一条件}
 \end{cases}$$
 
-**定理 2（Hegarty & Whelan 2023 走盘概率代数欠识别定理，p. 18）**[^hegarty_whelan_2023]：
+**代数结论（由 Hegarty & Whelan 2023 式（15）–（17）整理，PDF p. 18）**[^hegarty_whelan_2023]：
 方程组（15）–（17）是由 **3 个独立线性方程构成的含 4 个未知数 $(P_{S2}, P_{S1}, P_W, \mu)$ 的欠定线性系统（Under-identified System）**，自由度为 $4 - 3 = 1$，因此**仅凭亚盘双边报价 $(O_S, O_W)$ 在数学上不存在唯一解**。
 - 若强行假设全市场所有比赛的期望返还率 $\mu$ 为固定常数来闭合方程，由于单场实际抽水随比赛显著波动，反解出的概率经常出现 $P < 0$ 或 $P > 1$ 的荒谬越界解（p. 18）；
-- 论文采用各有退本盘型的历史均值估计 $P_{S1}$（第 20–21 页）。本地若结合 1X2 须先对齐盘位、队伍和结算事件。给定 $P_{S1}$，式 (18)–(20) 给出条件解（第 18 页）：
+- 论文采用各有退本盘型的历史均值估计 $P_{S1}$（第 20–21 页）。本地若结合 1X2 须先对齐盘位、队伍和结算事件；代入后还须确认概率落在 $[0,1]$ 内。给定 $P_{S1}$，式 (18)–(20) 给出条件解（PDF p. 18）：
 
 $$P_{S2} = \frac{(1 - P_{S1}) O_W}{O_S + O_W} \tag{18}$$
 
@@ -162,7 +162,7 @@ $$\mu = P_{S1} + \frac{(1 - P_{S1}) O_S O_W}{O_S + O_W} \tag{20}$$
 注意当 $P_{S1} \to 0$ 时，式（18）–（20）连续退化为半球生死盘公式（9）–（11）。
 
 #### 3. 四分之一球分裂盘：上盘输半型（Handicap Ends in `.25`，如 $-0.25, -1.25$，`半退本`）
-根据 Constantinou (2022, Section 2.iii, p. 5) 与 Hegarty & Whelan (2023, Section 2.2 & 4.1, pp. 6, 18–19) 的**四分盘本金等分法则（Quarter-Goal Split-Stake Algebra）**[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]：投注 $1$ 单位本金于四分盘 $h = -1.25$（或 $-0.25$），等价于将本金严格拆分为两笔各 $0.5$ 单位的独立注单，分别押注于相邻的**整球盘 $h_1 = -1.0$（或 $0.0$）**与**半球盘 $h_2 = -1.5$（或 $-0.5$）**。
+根据 Constantinou (2022, Section 2.iii, pp. 4–5) 与 Hegarty & Whelan (2023, Sections 2.2、4.1, pp. 18–19) 的四分盘拆分结算说明[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]：投注 $1$ 单位于 $h=-1.25$（或 $-0.25$）时，按该四分盘的同一报价结算，可将本金各 $0.5$ 单位分到相邻的整球线 $h_1=-1.0$（或 $0.0$）与半球线 $h_2=-1.5$（或 $-0.5$）作结算等价表示；若在两条相邻盘口分别按各自市场报价下注，则不再是同一报价结构，以下方程不直接适用。
 当强队恰好净胜 $1$ 球（$-0.25$ 盘则为打平，发生概率记为 $P_{S1}$）时：
 - **押注强队（上盘）**：在 $-1.0$ 上的 $0.5$ 本金全额退回（$+0.5$），在 $-1.5$ 上的 $0.5$ 本金全输（$0$），合计含本回报为 $1/2$（净亏损 $-0.5$，即**输半 Half-Loss**）；
 - **押注弱队（下盘）**：在 $+1.0$ 上的 $0.5$ 本金全额退回（$+0.5$），在 $+1.5$ 上的 $0.5$ 本金按赔率 $O_W$ 全赢（$+0.5 O_W$），合计含本回报为 $\frac{1 + O_W}{2}$（净盈利 $+\frac{O_W - 1}{2}$，即**赢半 Half-Win**）。
@@ -175,13 +175,13 @@ P_W O_W + P_{S1} \left(\frac{1 + O_W}{2}\right) = \mu & \text{(22) 弱队注单�
 P_W + P_{S1} + P_{S2} = 1 & \text{(23) 三状态全概率归一条件}
 \end{cases}$$
 
-给定半退/半赢状态概率 $P_{S1}$ 后，闭式解为（Equations 24–26, p. 19）[^hegarty_whelan_2023]：
+给定半退/半赢状态概率 $P_{S1}$ 且所得 $P_{S2},P_W$ 均落在 $[0,1]$ 可行域内时，闭式解为（Equations 24–26, PDF p. 19）[^hegarty_whelan_2023]：
 
 $$P_{S2} = \frac{(1 - P_{S1}) O_W}{O_S + O_W} + \frac{P_{S1}}{2}\left(\frac{O_W}{O_S + O_W}\right) \tag{24}$$
 
 $$P_W = \frac{(1 - P_{S1}) O_S}{O_S + O_W} - \frac{P_{S1}}{2}\left(\frac{O_W}{O_S + O_W}\right) \tag{25}$$
 
-$$\mu = \frac{P_{S1}}{2} + \left(1-\frac{P_{S1}}{2}\right)\frac{O_S O_W}{O_S + O_W}$$
+$$\mu = \frac{P_{S1}}{2} + \left(1-\frac{P_{S1}}{2}\right)\frac{O_S O_W}{O_S + O_W} \tag{26}$$
 
 此返还式由式 (21) 与 (24) 代数推出。PDF 第 19 页印刷式 (26) 少了半注对应项。Table 6（第 27 页）的 `.25` 强弱全赢预测均值为 42.31%／28.43%，实际频率为 42.24%／28.50%。[^hegarty_whelan_2023]
 
@@ -198,7 +198,7 @@ P_W O_W + P_{S1} \left(\frac{1}{2}\right) = \mu & \text{(28) 弱队注单期望�
 P_W + P_{S1} + P_{S2} = 1 & \text{(29) 三状态全概率归一条件}
 \end{cases}$$
 
-给定 $P_{S1}$ 后的闭式解与 `.25` 盘严格镜像对称（Equations 30–32, p. 19，原文第 32 式仅印编号）：
+给定 $P_{S1}$ 且所得 $P_{S2},P_W$ 均在 $[0,1]$ 内时，闭式解与 `.25` 盘对称（Equations 30–32, PDF p. 19；原文第 32 式仅印编号）：
 
 $$P_{S2} = \frac{(1 - P_{S1}) O_W}{O_S + O_W} - \frac{P_{S1}}{2}\left(\frac{O_S}{O_S + O_W}\right) \tag{30}$$
 
@@ -210,16 +210,16 @@ $$P_W = \frac{(1 - P_{S1}) O_S}{O_S + O_W} + \frac{P_{S1}}{2}\left(\frac{O_S}{O_
 
 ### 2.3 加权最小二乘（WLS）异方差检验与走盘不可预测性方程（Hegarty & Whelan 2023, Equations 3, 33, 34）
 
-单注含本赔付方差为 $O^2p(1-p)$。论文用估计的赔付或退本方差构造 WLS（PDF 第 11、20、22 页）。1X2 全样本的标准误按比赛聚类。[^hegarty_whelan_2023]
+在无退本、只有全赢或全输两个结算值的注单中，若赢时含本回报为 $O$、赢的概率为 $p$，含本回报的方差为 $O^2p(1-p)$。有走水或半退本时应按实际多值结算计算方差。论文用估计的赔付或退本方差构造 WLS（PDF 第 11、20、22 页）；1X2 全样本的标准误按比赛聚类。[^hegarty_whelan_2023]
 
 1. **1X2 分位数赔付偏差回归（Equation 3, p. 11）**：
-   $$\Pi_{ijk} = \sum_{j=1}^{22} \alpha_j L_j + \sum_{k=1}^{11} \beta_k S_k + \sum_{n=1}^{10} \gamma_n D_n + v_{ijk} \tag{3}$$
+   $$\Pi_{ijk} = \sum_{\ell=1}^{22} \alpha_\ell L_\ell + \sum_{s=1}^{11} \beta_s S_s + \sum_{d=1}^{10} \gamma_d D_d + v_{ijk} \tag{3}$$
    其中 $L_j$ 为 22 个联赛虚拟变量，$S_k$ 为 11 个赛季虚拟变量，$D_n$ 为隐含胜率十等分位虚拟变量。
 2. **亚盘走盘/半退事件可预测性回归（Equation 33, p. 20）**：
    以是否走水或半退为因变量，用联赛、赛季、盘型虚拟变量与主客亚盘赔率作解释变量。PDF 第 20 页式 (33) 重复印出赛季项，此处按正文及 Table 4 的单组赛季虚拟变量解释。
    Table 4 的主客赔率系数为 $0.0316\ (0.0539)$、$0.0235\ (0.0546)$，该规格均未达显著，$R^2=0.003$。[^hegarty_whelan_2023]
 3. **亚盘分位数赔付无偏回归（Equation 34, p. 22）**：
-   $$\Pi_{ijkq}=\sum_{j=1}^{22}\alpha_j L_j+\sum_{k=1}^{11}\beta_k S_k+\sum_{q=1}^{4}\delta_q H_q+\sum_{n=1}^{10}\gamma_n D_n+v_{ijkq}\tag{34}$$
+   $$\Pi_{ijkq}=\sum_{\ell=1}^{22}\alpha_\ell L_\ell+\sum_{s=1}^{11}\beta_s S_s+\sum_{h=1}^{4}\delta_h H_h+\sum_{d=1}^{10}\gamma_d D_d+v_{ijkq}\tag{34}$$
 
 ---
 
@@ -241,12 +241,12 @@ R_{YA}^t &= R_{YA}^{t-1} + e_A \lambda k, &\qquad R_{YH}^t &= R_{YH}^{t-1} + \ga
 2. **Beta-Binomial 混合贝叶斯网络（Hybrid BN）条件概率方程（pp. 8–10）**：
    网络由评级差 $RD$ 输入，依 Table 4 划为 23 档。模型连接控球、射门、射正和进球。式 (35)–(40) 是本卡整理编号。
    - **节点 i（评级差高斯混合密度）**：
-     $$f(RD \mid \mu, \sigma^2, RDL) = \left[\frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(RD - \mu)^2}{2\sigma^2}} \,\middle|\, RDL\right], \qquad -\infty < RD < \infty \tag{36}$$
+      $$f(RD \mid RDL=k) = \frac{1}{\sqrt{2\pi\sigma_k^2}} e^{-\frac{(RD - \mu_k)^2}{2\sigma_k^2}}, \qquad -\infty < RD < \infty,\quad k=1,\ldots,23 \tag{36}$$
    - **节点 ii（主队控球率 Beta 分布，客队为 $1-P$）**：
-     $$f(P \mid a, \beta, RDL) = \left(\frac{P^{a-1}(1-P)^{\beta-1}}{\text{Beta}(a, \beta)} \,\middle|\, RDL\right), \qquad P \in [0, 1] \tag{37}$$
-     其中 $a$ 为主队控球分钟数，$\beta$ 为客队控球分钟数。
+      $$f(P \mid RDL=k) = \frac{P^{a_k-1}(1-P)^{\beta_k-1}}{\mathrm{B}(a_k, \beta_k)}, \qquad P \in [0,1],\quad a_k,\beta_k>0,\quad k=1,\ldots,23 \tag{37}$$
+      其中 $a_k,\beta_k$ 是该评级差档下的 Beta 形状参数，分别对应主、客队控球时间。
    - **节点 iii–viii（射门、射正与进球的层级 Beta-Binomial 过程）**：
-     主队每控球分钟射门率 $p(SM) \sim \text{Beta}(a, \beta) \mid RDL$，总射门数 $S \sim \text{Binomial}(n = P \times 90, p = p(SM))$（客队 $n = (1-P)\times 90$）：
+      主队每控球分钟射门率 $p(SM) \sim \text{Beta}(a, \beta) \mid RDL$，其形状参数来自射门数与控球分钟中未射门数；总射门数按论文记法 $S \sim \text{Binomial}(n=P\times90,p=p(SM))$（客队 $n=(1-P)\times90$）。标准二项分布要求整数 $n$；若 $P\times90$ 非整数，须说明相应的离散化或近似定义，不能直接把非整数 $n$ 代入阶乘式：
      $$f(k, n, p) = \Pr(k \mid n, p) = \Pr(S = k) = \frac{n!}{k!(n-k)!} p^k (1-p)^{n-k} \tag{38}$$
      同理，射正率 $p(ST) \sim \text{Beta}(a_{\text{on}}, \beta_{\text{off}}) \mid RDL$，射正数 $ST \sim \text{Binomial}(S, p(ST))$；射正转化率 $p(G) \sim \text{Beta}(a_{\text{goal}}, \beta_{\text{saved}}) \mid RDL$，进球数 $G \sim \text{Binomial}(ST, p(G))$。
    - **节点 ix–xi（赛果映射节点）**：

@@ -1,6 +1,6 @@
 ---
 type: Concept
-title: 概率预测评估、结果偏见隔离、严格局部评分规则与 19 篇学术原典总矩阵
+title: 概率预测评估、结果偏见隔离、局部与非局部评分及 19 篇学术原典总矩阵
 description: 结合 Aiyer 等（2023）的医疗情景复现与 Wheatcroft（2019）的足球概率评分模拟，说明赛后先审过程再揭赛果的本地流程，并索引 19 篇论文的执行落点与原典证据。
 tags:
   - forecast-evaluation
@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:14:06Z"}
+generated: {by: "codex/gpt-6", at: "2026-11-22T03:09:17Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -140,20 +140,19 @@ usage_window:
 not:
   - term: 以单场完场比分倒推赛前推演质量或因单场冷门增设一票否决死尺子
     why: 以事后赛果倒推赛前过程属于结果偏见。Aiyer 等（2023，PDF pp. 5–8）在医疗情景中检验了这一偏见。
-    instead: "【本地策略】揭比分前先按赛前信息集与认知契约卡执行反证布尔核验，单场 Noise 零改规，同类 Gap 累计 >= 3 次且满 5 场样本外验证才准转正（参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)\
-  \ 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)）。"
+    instead: "【本地策略】揭比分前按赛前信息集和认知契约卡核对反证。新假设须有至少 3 次同类独立复现，并以至少 5 场提出后触发的样本外比赛作初步评估；这些是项目研究流程条件，不是单场比分或单项评分的一票否决，也不自动批准战法（参见 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md) 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)）。"
   - term: 使用非局部的排序概率评分（RPS）评估足球三分类概率预测并掩盖尾部失准
     why: Wheatcroft（2019，PDF pp. 6–10）区分局部评分和非局部评分。单场 RPS 同时受未发生类别的分配影响，其排序可与 IGN 不同。
     instead: "并用局部的对数无知度评分（IGN）与非局部的多分类 Brier 分数，并送入 [10-corp-isotonic-reliability-and-mcb-dsc-unc](corp-calibration-decomposition.md)\
   \ 执行 PAV 保序分解。"
   - term: 拿提出假设当天的旧比赛或已知赛果回填待验证表支持票
     why: 事后挑选有利样本（Cherry-picking）或混入样本内已知赛果会造成严重的前视偏差（Look-ahead Data Leakage，Hewamalage 2023）。
-    instead: "待验证表样本必须 100% 来自假设提出之后开球的全新样本外比赛，并遵循 [11-conditional-predictive-ability-and-e-processes](regime-drift-cpa-eprocess.md)\
+    instead: "【本地策略】计入待验证表的样本均须来自假设提出之后开球的全新样本外比赛，并遵循 [11-conditional-predictive-ability-and-e-processes](regime-drift-cpa-eprocess.md)\
   \ 与 [12-forecast-evaluation-pitfalls-and-rolling-validation](rolling-validation-anti-leakage.md)\
   \ 的滚动验证规范。"
 ---
 
-# 概率预测评估、结果偏见隔离、严格局部评分规则与 19 篇学术原典总矩阵
+# 概率预测评估、结果偏见隔离、局部与非局部评分及 19 篇学术原典总矩阵
 
 > 本卡为推演第 9–10 步的概率冻结、赛后复盘步骤 1.5 的过程盲审，以及步骤 3.6、4b、4.6 的评分、残差与样本外审计提供方法背景。19 篇论文总矩阵入口见 §4.2。
 
@@ -191,17 +190,17 @@ Wheatcroft 的 2019 年预印本区分期望评分与一次结果的评分。表
 
 ### 2.1 恰当评分规则与三种评分函数（Wheatcroft，2019）
 
-设预测概率为 $\mathbf p=(p_H,p_D,p_A)$，实际结果指示向量为 $\mathbf e$。三种评分都越低越好。恰当性指真实分布 $\mathbf q$ 使期望评分最优，严格恰当性要求最优处唯一。三种评分见原 PDF p. 6 的式（1）–（3）。此处 RPS 采用项目的归一化写法。[^wheatcroft_2019_scoring]
+设 $\mathbf p=(p_H,p_D,p_A)$ 为和为 1 的预测分布，$\mathbf e$ 为胜、平、负类别的 one-hot 结果向量。以下损失越低越好；恰当性指真实分布 $\mathbf q$ 使期望损失最优，严格恰当性要求最优分布唯一。原 PDF p. 6 式（1）–（3）中的 Brier 与 RPS 均未除以类别数；此处 RPS 明确采用本地 $1/(r-1)$ 归一化，因此固定类别数下只差常数倍，数值不能与论文原表直接比较。[^wheatcroft_2019_scoring]
 
 - **Brier（原式 1）**：$\operatorname{BS}(\mathbf p,\mathbf e)=\sum_j(p_j-e_j)^2$。
-- **RPS（归一化口径）**：$\operatorname{RPS}(\mathbf p,\mathbf e)=\frac{1}{r-1}\sum_{k=1}^{r-1}(\sum_{j=1}^k(p_j-e_j))^2$，其中 $r$ 是按顺序排列的类别数。
+- **RPS（【本地归一化口径】）**：$\operatorname{RPS}(\mathbf p,\mathbf e)=\frac{1}{r-1}\sum_{k=1}^{r-1}(\sum_{j=1}^k(p_j-e_j))^2$，类别按序排列，$r$ 为类别数；Wheatcroft 原式没有前面的 $1/(r-1)$。
 - **IGN（原式 3）**：$\operatorname{IGN}(\mathbf p, y)=-\log_2 p_y$，其中 $y$ 是实际赛果，单位为比特。
 
 ### 2.2 局部性与足球三项 RPS 的展开
 
 IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发生类别如何分配概率。原文在其讨论的有限分类设定下引用既有结果，指出 IGN 兼具恰当性和局部性（PDF pp. 6–7、25）。[^wheatcroft_2019_scoring]
 
-将上面的归一化 RPS 代入胜、平、负三项，可得 $\operatorname{RPS}=\big[(p_H-e_H)^2+(p_A-e_A)^2\big]/2$，因为 $p_H+p_D=1-p_A$。平局项没有单独列出，但平局概率仍由两端概率共同确定，平局实现时两端指示值均为零。此展开不改变 RPS 的恰当性。[^wheatcroft_2019_scoring]
+将本地归一化 RPS 代入胜、平、负三项，可得 $\operatorname{RPS}=\big[(p_H-e_H)^2+(p_A-e_A)^2\big]/2$，因为 $p_H+p_D=1-p_A$。平局项没有单独列出，但平局概率仍由两端概率共同确定，平局实现时两端指示值均为零。此展开只使用概率和为 1 的约束，不改变恰当性或局部性分类。[^wheatcroft_2019_scoring]
 
 ### 2.3 相对 IGN 的解释
 
@@ -223,7 +222,7 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 ### 4.1 赛前十步推演与赛后复盘的硬性执行动作
 
 1. **赛前推演第 9–10 步（点概率冻结与反证条件前置封存）**：
-   - 在生成 `赛前判断记录` 认知契约卡时，必须同步冻结三项去水点概率 `市场去水概率` 与最终主观修正概率 `最终判断概率`（满足 $\sum p_k = 100\%$），并用一句话写死**第 ④ 项【可推翻反证与改变条件（Falsifier）】**（例如：“若临盘平博去水主胜跌破 $48.0\%$ 且亚盘退至平半高水，则本场主胜逻辑推翻”）。
+   - 在生成 `赛前判断记录` 认知契约卡时，冻结三项去水点概率 `市场去水概率` 与最终主观修正概率 `最终判断概率`（满足 $\sum p_k=1$），并记录**第 ④ 项【可推翻反证与改变条件（Falsifier）】**。**【假设数值算例】**：若临盘平博去水主胜低于 $48.0\%$ 且亚盘退至平半高水，则重查主胜逻辑；此数字不是通用阈值。
 2. **【本地策略】赛后复盘步骤 1.5（结果偏见防火墙）**：
    - 复盘启动时，**严禁先看比赛完场比分**！必须第一步仅凭赛前终盘数据核对契约卡第 ④ 项反证是否触发，先打出过程合规标记（`[反证未触发·过程合规]` 或 `[反证已触发·执拗死扛]`），第二步才允许揭晓完场比分计算残差。
 3. **赛后复盘步骤 3.6 & 4b & 4.6（评分分解与样本外演化）**：
@@ -240,9 +239,9 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
 1. **禁止拿单场无知度评分（IGN）或 Brier 分的高低替代过程盲审（Anti-Single-Match-Score-Worship）**：
-   Wheatcroft 比较的是重复结果下的平均评分。单场 IGN 取实际赛果的概率，例如实际打平时，$30\%$ 的平局概率产生 $-\log_2(0.30)\approx1.737$ 比特，分胜负时则取胜方的预测概率（PDF pp. 6、14–16）。过程盲审和样本层面的校准分别记录。校准方法见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。[^wheatcroft_2019_scoring]
-2. **对数无知度评分（IGN）在极端接近 0 概率处的截断保护（$\epsilon$-Clipping Boundary）**：
-   由于 $\lim_{p_i \to 0} (-\log_2 p_i) = +\infty$，在实务计算中，三端最终预测概率 `最终判断概率` 的任何一项均严禁设为绝对的 $0\%$ 或 $100\%$（足球比赛永远存在红牌、点球与乌龙球的内生随机性 $\text{UNC} > 0$，【本地策略】尾部概率下限为 $p_{\min} \ge 1.0\%$）。
+   Wheatcroft 比较的是重复结果下的平均评分。单场 IGN 取实际赛果的概率。**【假设数值算例】**：实际打平且预测平局概率为 $30\%$ 时，IGN 为 $-\log_2(0.30)\approx1.737$ 比特；分胜负时则取胜方的预测概率（PDF pp. 6、14–16）。过程盲审和样本层面的校准分别记录。校准方法见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。[^wheatcroft_2019_scoring]
+2. **对数无知度评分（IGN）的零概率边界与本地概率下限**：
+   $\lim_{p_y\to0}(-\log_2p_y)=+\infty$，所以零概率会令已发生结果的 IGN 无穷大。**【本地策略】** 若采用尾部下限 $\epsilon=0.01$，对三项已归一化概率使用 $p'_j=\epsilon+(1-3\epsilon)p_j$，则 $\sum_jp'_j=1$ 且各项不低于 $\epsilon$；这是本地平滑选择，不是 Wheatcroft 的评分定理或足球随机性的数学结论。
 3. **关联概念与战法路由**：
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)[^goto_2026_oo_epc]
    - 全周期赔率时序动力学与极值回吐率：[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]

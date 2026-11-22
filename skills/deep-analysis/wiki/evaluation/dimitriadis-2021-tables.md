@@ -1,5 +1,5 @@
 ---
-id: 10-dimitriadis-empirical-tables
+x-id: 10-dimitriadis-empirical-tables
 title: Dimitriadis et al. (2021) CORP 保序回归可靠性图实证表全集（Evidence Sub-Concept）
 type: Concept
 description: Dimitriadis、Gneiting 与 Jordan（2021）的二元评分规则与尼亚美降水预报评分分解（Tables 1–2），以及 CORP 可靠性、区分度与模拟结果（Figures 1–6）。
@@ -10,8 +10,8 @@ tags:
   - empirical-tables
   - dimitriadis-2021
 status: stable
-domain: football-betting-actuarial
-parent: corp-calibration-decomposition.md
+x-domain: football-betting-actuarial
+x-parent: corp-calibration-decomposition.md
 sources:
   - id: dimitriadis_2021_corp
     resource: "https://www.pnas.org/doi/10.1073/pnas.2016191118"

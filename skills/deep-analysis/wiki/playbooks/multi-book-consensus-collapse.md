@@ -1,14 +1,14 @@
 ---
 type: Playbook
 title: 欧亚折合公允均衡与剪刀差反向猎巫破局型（Constantinou 跨市场对齐 & Hegarty 去泡沫回归）
-description: 【本地策略】亚盘平半（-0.25）中水稳固且外围欧指严格处于 [2.03, 2.38] 公允折算区间，国内体彩因散户跟风被动杀水拉大剪刀差时，严禁将外围正常去泡沫误判为弃守。
+description: 【本地策略】核对平半盘口、欧指公允粗筛区间与零售去水差异，结合盘口时序和胜平负三端评估去泡沫或共识走弱。
 tags:
   - fair-conversion
   - de-bubbling
   - sporttery-isolation
   - anti-witch-hunt
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:44:29Z"}
+generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T03:54:38Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -33,12 +33,12 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-10T06:00:00Z"
 not:
-  - term: 【本地策略】外围主流亚盘（平博/皇冠/Bet365）终盘实质性退守 0.0 平手盘拒不恢复 -0.25 门槛，且平博去水胜率跌破 <39.5%（另核对欧指是否高于 2.50）
-    why: 【本地策略】唯有当主流亚盘终盘放弃 -0.25 让球门槛退守 0.0 平手且去水胜率跌破 39.5%（或实盘贴水超出动态公允值 w_fair(-0.25) + 0.08）时，才属于真实基本面弃守；若早中盘借重度伤停退 0.0 洗盘、但临盘 6h 内 >=5/7 家主流亚盘集体重新升回 -0.25 恢复门槛且平博去水 >=40.0% 稳居第一、w_actual <= w_fair(-0.25)，则属于借伤洗盘后恢复设防（高水阻上），严禁误判为真弃守！
-    instead: 【本地策略】仅在终盘主流退守 0.0 平手且去水跌破 <39.5% 时改判真实弃守；临盘恢复 -0.25 门槛且 w_actual <= w_fair(-0.25) 时坚持优势方独赢首选（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+  - term: 【本地策略】终盘主流退守 0.0 且平博去水热门胜率 <39.5%，或同场平半贴水残差达到 +0.08 时，需复核共识走弱
+    why: 【本地策略】退守平手且热门胜率偏低是共识走弱的组合线索。残差 Δ_AH-1X2 = w_actual - w_fair(-0.25) 达到 +0.08 只触发报价、去水与结算假设复核，不单独证明弃守；临盘补档升回 -0.25 是反向证据。恢复门槛后仍须检查热门、平局与受让方三端。
+    instead: "【本地策略】同时核对同一时点主流盘口、平博去水三项概率与同场公允贴水。只有盘口未恢复平半、热门胜率低于 39.5%（并核对欧指高于 2.50）等证据相互支持时，才将真实走弱列为有条件解释；残差 +0.08 仅为复核线索。若临盘补档且压水，则把补档列为反向证据，完成胜平负、亚盘结算与大小球三端对质后再决定是否调整方向（参见 [03-asian-handicap-and-euro-mapping](../features/asian-handicap-euro-mapping.md)、[03-price-over-handicap](price-over-handicap.md) 与 [07-multi-bookmaker-consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。"
   - term: 【本地策略】拿国内体彩被动杀水形成的剪刀差一票否决外围欧亚自洽正路
     why: 【本地策略】体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
-    instead: 【本地策略】只要外围亚盘平半中水稳固且去水胜率居首，坚持优势方独赢首选（参见 [09-crushing-vig-suppression](crushing-vig-suppression.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。
+    instead: "【本地策略】把外围亚盘平半、同场公允贴水与去水胜平负三端一并核对；若多端共同支持优势方，才保留其独赢候选。体彩报价单独作为一条证据，不能一票否决其他结果（参见 [09-crushing-vig-suppression](crushing-vig-suppression.md) 与 [01-de-vigging-and-oo-epc](../features/de-vigging-oo-epc.md)）。"
   - term: 【本地策略】把赛前 5 小时向全网共识均值正常收敛的商业庄赔率微调当成内幕崩盘
     why: 【本地策略】多机构均值提供报价比较基准，单家向均值靠拢也可能只是报价修正。Kaunitz 未给出这里的收敛比例。
     instead: 【本地策略】同时核对平博、主流欧亚方向和临盘持续性。赛前 6 小时是本地观察窗口。参见 [首发动态](../features/lineup-bayesian-dynamics.md)。
@@ -62,7 +62,7 @@ not:
 
 【论文实证】Constantinou 的 Tables 1–3 描述不同盘口的结算。Hegarty 与 Whelan 的 Table 6 按盘型对照预测和实际频率，其中 `.25` 分组有 29,250 场，半退事件实际频率为 29.26%。[^constantinou_2022_ah_1x2][^hegarty_whelan_2023]
 
-【本地策略】按同场去水三项概率计算平半公允贴水 $w_{\text{fair}}(-0.25)=(p_{\text{dog}}+0.5p_D)/p_{\text{fav}}$。平半中水配欧指 `[2.03, 2.38]` 是本地粗筛区间，需再按完整赔率和实际盘口结算复核。去水方法参见 [OO-EPC](../features/de-vigging-oo-epc.md)。[^goto_2026_oo_epc]
+【本地策略】平半上盘 $-0.25$ 的公允净贴水由零期望结算推得：胜球全赢，平局一半走水、一半输，受让方胜全输，因此 $w_{\text{fair}}(-0.25)=(p_{\text{dog}}+0.5p_D)/p_{\text{fav}}$。这里 $p_{\text{fav}},p_D,p_{\text{dog}}$ 须来自同一时点、同一 1X2 市场的去水概率，且 $p_{\text{fav}}>0$；实际贴水 $w_{\text{actual}}$ 指不含返还本金的净赔率。定义 $\Delta_{\text{AH-1X2}}=w_{\text{actual}}-w_{\text{fair}}(-0.25)$。平半与欧指 `[2.03, 2.38]` 是本地粗筛线索，不代替同场完整报价、抽水与实际结算复核。平半结算依 Constantinou 的盘口规则[^constantinou_2022_ah_1x2]；去水方法参见 [OO-EPC](../features/de-vigging-oo-epc.md)。[^goto_2026_oo_epc]
 
 【假设数值算例】外围欧指 `2.05 → 2.25`、亚盘稳在 `-0.25 @ 0.90–0.96`、体彩独赢 `1.80–1.85` 时，先检查外围同期完整三项报价与公允贴水，再比较零售去水报价。报价只能提示竞争解释。
 
@@ -74,11 +74,13 @@ not:
 
 ### 1.3 去泡沫（De-bubbling）与多机构共识崩塌（Consensus Collapse）的定量分界判据
 
-【本地策略】受 Macrì-Demartino 等的跨期比较方法启发，同时检查赛前时序、同场公允贴水与多机构持续性。以下判据是本地复核线索。[^macri_2025_dynamic]
+【本地策略】受 Macrì-Demartino 等的跨期比较方法启发，同时检查赛前时序、同场公允贴水与多机构持续性。以下阈值均为本地复核线索，不是论文结论或赛果定理。[^macri_2025_dynamic]
 
-$$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubbling / Late Restoration（战法 10 正路保留）}, & \text{若主流 } h_{t_{\text{latest}}} = -0.25,\; w_{\text{actual}} \le w_{\text{fair}}(-0.25) + 0.05,\; \pi_{\text{fav}}^* \ge 40.0\% \text{ 且居首} \\ \text{Multi-Book Consensus Collapse（真弃守）}, & \text{若主流 } h_{t_{\text{latest}}} = 0.0\text{（终盘未恢复 }-0.25\text{）},\; \pi_{\text{fav}}^* < 39.5\%\text{（}O_{\text{1X2}}^{\text{Pin}} > 2.50\text{）} \end{cases} \tag{3}$$
+$$\text{Regime}(t_{\text{latest}})=\begin{cases}\text{去泡沫／恢复线索}, & h=-0.25,\; \Delta_{\text{AH-1X2}}\le +0.05,\; \pi_{\text{fav}}^*\ge 40.0\%\text{且居首}\\\text{共识走弱候选}, & h=0.0\text{且未恢复}-0.25,\; \pi_{\text{fav}}^*<39.5\%\text{并核对}O_{\text{1X2}}^{\text{Pin}}>2.50\\\text{未判定}, & \text{其余组合或关键数据缺失}\end{cases} \tag{3}$$
 
-【本地策略】若主流在临盘约 6 小时内退 `0.0` 且未恢复 `-0.25`，平博去水胜率低于约 `39.5%`，复核共识走弱。若主流至少约 `5/7` 家恢复或坚守平半、平博去水胜率仍居首且约 `≥40.0%`，贴水接近同场公允值，保留去泡沫或借伤后恢复解释。
+【本地策略】式（3）中的去泡沫支持余量 `+0.05` 是本地筛查线，贴水残差 `+0.08` 是进一步复核提示，两者不是相互替代的裁决阈值；`+0.05 < Δ_AH-1X2 < +0.08` 明确归入未判定。残差达到或超过 `+0.08` 时复核公允值、来源与结算，仍需三端证据决定方向。平半临盘补档与压水依 [price-over-handicap](price-over-handicap.md) 作为反向证据处理。去水热门胜率在 `39.5% ≤ π_fav < 40.0%` 或平博欧指在 `2.38 < O ≤ 2.50` 时不进入式（3）的任一方向分支，归为未判定。
+
+【本地策略】若主流在临盘约 6 小时内退 `0.0` 且未恢复 `-0.25`，并且平博去水胜率低于约 `39.5%`（同时核对欧指高于 `2.50`），可复核共识走弱；`39.5%–40.0%` 间、盘口与概率不相配或残差在 `+0.05` 与 `+0.08` 之间时均为未判定。若主流至少约 `5/7` 家恢复或坚守平半、平博去水胜率仍居首且约 `≥40.0%`，且贴水接近同场公允值，可保留去泡沫或临盘恢复解释。`5/7` 是本地观察线索，不能替代三端核验。
 
 【假设数值算例】取优势方胜、平、受让方胜为 `40% / 28% / 32%`，同场平半公允贴水为 `1.15`。实际水位 `1.05–1.12` 在这个算例中低于公允值。
 
@@ -88,7 +90,7 @@ $$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubblin
 
 1. 【本地策略】**欧亚高度自洽**：
    - 【本地策略】主流亚盘稳守 `-0.25`（平半）中水（`0.88 ~ 0.96`），未退平手、未挂满水；
-   - 【本地策略】立博、威廉、皇冠、平博欧指落在 `2.15 ~ 2.28` 之间，可作平半中水的本地粗筛场景，且去水胜率稳居三项第一（$\ge 42\%$）。
+   - 【本地策略】立博、威廉、皇冠、平博欧指落在 `2.15 ~ 2.28` 之间，可作平半中水的本地粗筛场景；去水热门胜率需至少约 `40.0%` 且居三项第一，之后再核对公允贴水。
 2. 【本地策略】**体彩隔离原则**：
    - 【本地策略】体彩单边低赔仅反映国内散户追热导致的被动削水（Defensive Margin Cut），不改变外围欧亚自洽的真实实力护航。
 
@@ -101,10 +103,10 @@ $$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubblin
 | 核心审计维度 | 态 A：欧亚公允去泡沫（De-bubbling 战法 10） | 态 B：双线共振共识崩塌（Multi-Book Liquidation） | 态 C：欧指低开亚盘拒赔（Euro-AH Divergence 战法 03） |
 | :--- | :--- | :--- | :--- |
 | 【本地策略】**外围亚盘主盘 ($h, w_S$)** | **稳守 `-0.25` 中水（$0.88 \sim 0.96$）**，未退档 | **实质退盘至 `0.0` 平手高水**，或挂 $\ge 1.05$ 满水 | 死卡 `-0.25` 满水（$\ge 1.02$）拒绝升 `-0.5` |
-| 【本地策略】**平博与主流欧指轨迹** | 从早盘 `2.05` 回升至 **`2.18 \sim 2.28`**（落在 `[2.03, 2.38]` 内） | 全网单调飙升突破 **`> 2.45`**（击穿平半公允上限） | 商业庄单边压至 `1.85 \sim 1.95`（伪装半球盘） |
-| 【本地策略】**跨机构离散度 $\sigma_i$ 与 $ah\_euro\_gap$** | **$\sigma_i < 0.8\%$（高度共识）**，$\lvert ah\_euro\_gap \rvert \le 1.2\%$ | $\sigma_i$ 短暂扩大后在 `> 2.50` 重聚，胜率跌破 $38\%$ | **$\lvert ah\_euro\_gap \rvert > 3.0\%$**（欧指虚高胜率） |
+| 【本地策略】**平博与主流欧指轨迹** | 从早盘 `2.05` 回升至 **`2.18 \sim 2.28`**（落在 `[2.03, 2.38]` 内） | 未恢复平半且平博去水热门胜率 `<39.5%`，另核对平博欧指 `>2.50` | 商业庄单边压至 `1.85 \sim 1.95`（伪装半球盘） |
+| 【本地策略】**跨机构离散度 $\sigma_i$ 与 $ah\_euro\_gap$** | **$\sigma_i < 0.8\%$（本地高度共识线索）**，$\lvert ah\_euro\_gap \rvert \le 1.2\%$ | 离散度扩大是复核线索；共识走弱仍须核对平手、去水热门胜率 `<39.5%` 与欧指 `>2.50` | **$\lvert ah\_euro\_gap \rvert > 3.0\%$**（欧指虚高胜率线索） |
 | 【本地策略】**国内体彩 剪刀差定性** | 体彩杀至 `1.82` 属封闭池防串关自保，**物理隔离忽略** | 外围与体彩同步上调弃守，全市场看衰 | 体彩配合商业庄低开引流，掩护外围亚盘出货 |
-| 【本地策略】**十步推演标准落槌** | **首选优势方独赢正路**（次选防平局输半） | **果断弃守优势方**，转投受让方赢盘不败 | **服从亚盘底线锁受让下盘**（平或受让独赢） |
+| 【本地策略】**十步推演标准落槌** | 三端对质后，若证据一致则保留优势方候选（次选核对平局） | 把受让方不败列为竞争候选，须再核验三端及欧亚关系 | 把受让方及平局列入竞争解释，与胜平负概率、亚盘结算和大小球共同裁决 |
 
 ### 3.2 【论文实证】Kaunitz 四阶段 Table 1（PDF 第 21 页）[^kaunitz_2017_mispricing]
 
@@ -121,16 +123,16 @@ $$\text{Regime}\!\left(t_{\text{latest}}\right) = \begin{cases} \text{De-bubblin
 
 ## 四、落槌与次选防线
 
-- 【本地策略】**胜平负落槌**：尊重去水胜率第一主权与欧亚公允自洽，**首选锁定让球优势方独赢**（如 `1:2`、`0:1` 经济型小胜，亚盘赢半控赔），次选配平局对冲（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
+- 【本地策略】**胜平负三端对质**：比较热门胜、平局与受让方胜的同源去水概率，再与平半公允贴水、盘口时序及大小球交叉核验。只有多端证据共同支持时才把优势方独赢列为有条件首选；保留对平局或受让方的反证与风险边界（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
 - 【本地策略】**让球防线**：若体彩让球盘让球方门槛过高，让球列配受让方让平/让胜对冲净胜 1 球。
 
 ---
 
 ## 五、反证警戒线 (Falsifiers)
 
-- 【本地策略】**击穿折算上限真弃守证伪**：唯有当外围主流亚盘（平博 / 皇冠 / Bet365）在终盘实质性退守 `0.0` 平手盘（未恢复 `-0.25` 门槛），且平博去水胜率跌破 $39.5\%$（欧指飙升突破 `> 2.50`）时，去泡沫假设才告证伪，转为真实弃守；**反之，若早中盘借大面积公开伤停退至 `0.0` 平手洗盘、但临盘 6h 内主流 $\ge 5/7$ 家亚盘集体从 `0.0` 重新升回 `-0.25` 恢复让球门槛且 $\pi_{\text{fav}}^* \ge 40.0\%$ 居首、$w_{\text{actual}} \le w_{\text{fair}}(-0.25)$，则属于借伤洗盘后临盘恢复设防（高水阻上），严禁误判为真弃守！**
+- 【本地策略】**共识走弱与临盘补档反证**：主流终盘仍为 `0.0`、平博去水热门胜率 `<39.5%` 且欧指 `>2.50` 是共识走弱候选线索，仍须与受让方和平局概率、大小球及机构一致性对质。若临盘约 6 小时内至少 `5/7` 家补档升回 `-0.25`，且热门概率 `≥40.0%` 并居首、同场贴水不高于公允值，则补档构成反向证据；两组线索冲突或指标落在区间之间时归为未判定，不强判方向。
 - 【本地策略】**受让方概率主权夺权证伪**：若在平半盘下，受让方独赢在临盘获得平博与澳彩断崖式暴砸，导致受让方 OO-EPC 去水胜率反超平局甚至逼近让球方（$\pi_{\text{fav}}^* \le 39.5\%$），则转入 [draw-compression-lock](draw-compression-lock.md) 的受让方爆冷分流态。
-- 【本地策略】**亚盘超额满水悬空拒赔与初盘受让低水强升满水诱上证伪**：① 若外围欧指虽停留在 `2.05 ~ 2.20`（另用同场三项去水概率计算公允贴水），但平博与皇冠亚盘将 `-0.25` 上盘贴水推高至 `1.04 ~ 1.08` 满水（真实残差 $\Delta_{\text{AH-1X2}} = w_{\text{actual}} - w_{\text{fair}}(-0.25) \ge +0.08$），此时不再满足公允贴水条件，应转入 [price-over-handicap](price-over-handicap.md) 防范平局或受让爆冷；② **【初盘受让低水强升 `-0.25` 满水配极小球诱上强制证伪】**：**若初盘为 `0.0`（平手）且现受让方在初盘处于 $\le 0.88$ 低水优势侧（现让球方初盘 $\ge 0.96$ 高水），后市逆初盘强升至平半（`0.25` 或客让 `-0/0.5`），但平博欧指让球方独赢仍 $\ge 2.40$（$\pi_{\text{fav}}^* < 41.5\%$）、全市场主流亚盘临盘让球方水位 100% 高挂 $\ge 1.00$ 满水/超高水（受让方压在 $\le 0.88$ 低水），且伴随大小球死锁在 $\le 2.0$ 球极小盘（或体彩 / 马会 借名气与伤停将让球方欧指压至远低于平博引流），则 100% 证伪本战法，定性为“初盘底牌看受让、借名气强升平半满水诱上”，严禁选让球方独赢，双选强制反转锁定受让方不败（【受让胜+平】）！**（反之，若初盘让球方低水或早盘 `-0.5` 借伤退 `0.0` 洗盘后临盘恢复 `-0.25` 且大小球 $\ge 2.25$，则实盘 `1.00 ~ 1.12` 满足 $w_{\text{actual}} \le w_{\text{fair}}(-0.25)$ 属零背离公允阻上）。
+- 【本地策略】**贴水与初盘结构反证线索**：若平半实盘相对同场公允贴水的残差 $\Delta_{\text{AH-1X2}}\ge+0.08$，该数值只触发复核；按 [price-over-handicap](price-over-handicap.md) 核验欧指、亚盘和大小球，不能单独推出弃守。初盘为平手、受让方低水而后升平半满水并伴随极小球时，作为受让方走强的竞争解释；需再比较同源三项概率和净胜球结算。相反，早盘退平手后临盘补档且贴水不高于同场公允值，是恢复防守的反向证据，不自动证明优势方胜出。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[draw-compression-lock](draw-compression-lock.md)、[crushing-vig-suppression](crushing-vig-suppression.md)。
 
 ---

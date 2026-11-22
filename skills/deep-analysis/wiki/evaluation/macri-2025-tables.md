@@ -1,5 +1,5 @@
 ---
-id: 09-macri-empirical-tables
+x-id: 09-macri-empirical-tables
 title: Macrì-Demartino 等 (2025) 贝叶斯加权动态模型实证表
 type: Concept
 description: 德甲、英超和西甲的三种动态方法与六种进球模型的预测评分、MCMC 诊断和原图。
@@ -10,8 +10,8 @@ tags:
   - empirical-tables
   - macri-2025
 status: stable
-domain: football-betting-actuarial
-parent: ../features/lineup-bayesian-dynamics.md
+x-domain: football-betting-actuarial
+x-parent: ../features/lineup-bayesian-dynamics.md
 sources:
   - id: macri_2025_dynamic
     resource: "https://arxiv.org/abs/2508.05891"

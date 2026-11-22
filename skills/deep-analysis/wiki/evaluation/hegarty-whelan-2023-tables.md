@@ -1,5 +1,5 @@
 ---
-id: 03-hegarty-whelan-empirical-tables
+x-id: 03-hegarty-whelan-empirical-tables
 title: Hegarty & Whelan (2023) 欧亚走水校正与实证数据表全集（Evidence Sub-Concept）
 type: Concept
 description: Hegarty & Whelan (2023) 84,230 场同场欧亚对照、走水欠识别校正与校准图全集（Tables 1–7, Figures 1–7）。
@@ -9,8 +9,8 @@ tags:
   - empirical-tables
   - hegarty-whelan-2023
 status: stable
-domain: football-betting-actuarial
-parent: ../features/asian-handicap-euro-mapping.md
+x-domain: football-betting-actuarial
+x-parent: ../features/asian-handicap-euro-mapping.md
 sources:
   - id: hegarty_whelan_2023
     resource: "https://mpra.ub.uni-muenchen.de/116925/"

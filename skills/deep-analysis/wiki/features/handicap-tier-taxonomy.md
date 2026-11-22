@@ -11,8 +11,8 @@ tags:
   - parity-lock
 status: stable
 generated:
-  by: "codex/wiki-provenance-repair"
-  at: "2026-11-21T17:45:12Z"
+  by: "codex/wiki-logic-repair"
+  at: "2026-11-22T02:28:43Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -93,32 +93,34 @@ not:
 
 ### 2.1 亚盘逐档结算函数与期望净收益通式（Constantinou 2022, Section 2；Hegarty & Whelan 2023, Section 4.1）
 
-设主客队全场进球数为 $(X, Y)$，实际净胜球差为 $D = X - Y \in \mathbb{Z}$。对于任意亚盘让球门槛 $h \in \{0, \pm 0.25, \pm 0.5, \pm 0.75, \pm 1.0, \pm 1.25, \pm 1.5, \pm 1.75, \pm 2.0\}$，定义**让球结算净分差（Settlement Score）**为 $\Delta_{\text{AH}} = D + h$（Constantinou 2022, Section 2, pp. 3–5）[^constantinou_2022_ah_1x2]。
-- 若 $h$ 为整数（$h \in \mathbb{Z}$）或半整数（$h \in \mathbb{Z} + 0.5$），单笔 $1$ 单位本金注单在十进制含本赔率 $O_S$（让球上盘）与 $O_W$（受让下盘）下的含本回报函数 $\Pi_S(\Delta_{\text{AH}})$ 为：
+令 $S$ 表示当前计算回报的投注侧，$W$ 为对手，$D_S=G_S-G_W$ 为从该侧视角计算的净胜球差，$h_S$ 为施加在该侧的带符号让球值（让球记负、受让记正），$\Delta_S=D_S+h_S$。因此客队为让球方时，$D_S=G_{客}-G_{主}$；此处不把主减客的定义套用于客让盘。对手侧相应定义 $D_W=-D_S$、$h_W=-h_S$。下列单注回报以 $\Delta_S$ 判断；后文强弱概率记号中的 $S/W$ 分别指强方和弱方。Constantinou 的结算分差示例见 PDF 第 4 页。[^constantinou_2022_ah_1x2]
+- 若 $h_S$ 为整数（$h_S \in \mathbb{Z}$）或半整数（$h_S \in \mathbb{Z} + 0.5$），单笔 $1$ 单位本金注单在十进制含本赔率 $O_S$ 下的含本回报函数 $\Pi_S(\Delta_S)$ 为：
 
-$$\Pi_S(\Delta_{\text{AH}}) = \begin{cases} O_S, & \Delta_{\text{AH}} > 0 \quad (\text{Full Win 全赢，净利 } O_S - 1) \\ 1, & \Delta_{\text{AH}} = 0 \quad (\text{Void / Push 走水退本，净利 } 0) \\ 0, & \Delta_{\text{AH}} < 0 \quad (\text{Full Loss 全输，净利 } -1) \end{cases} \tag{1}$$
+$$\Pi_S(\Delta_S) = \begin{cases} O_S, & \Delta_S > 0 \quad (\text{Full Win 全赢，净利 } O_S - 1) \\ 1, & \Delta_S = 0 \quad (\text{Void / Push 走水退本，净利 } 0) \\ 0, & \Delta_S < 0 \quad (\text{Full Loss 全输，净利 } -1) \end{cases} \tag{1}$$
 
-- 若 $h$ 为四分之一球盘（$h \in \mathbb{Z} \pm 0.25$），根据 Constantinou (2022, Section 2.iii, p. 5) 的**四分盘本金等分公理**，系统自动将 $1$ 单位本金拆分为两笔 $0.5$ 单位的独立子注单，分别落入下界盘 $h_1 = h - 0.25$ 与上界盘 $h_2 = h + 0.25$（其中必有一个为整球盘、一个为半球盘）。因此四分盘的总含本回报函数严格等于两个相邻边界盘回报的算术平均：
+- 若 $h_S$ 为四分之一球盘（$h_S \in \mathbb{Z} \pm 0.25$），将 $1$ 单位本金拆分为两笔 $0.5$ 单位、分别落在 $h_{S,1}=h_S-0.25$ 与 $h_{S,2}=h_S+0.25$ 的子注单。式（2）采用 Hegarty & Whelan 在 PDF 第 18–19 页式（21）–（31）的报价口径：两个半注均按四分盘的同一个报价 $O_S$ 计算回报。Constantinou PDF 第 4 页另举四分盘拆成两个相邻盘口、并分别使用不同赔率的示例；该示例是不同报价口径，不用于推导式（2）。[^hegarty_whelan_2023][^constantinou_2022_ah_1x2]
 
-$$\Pi_S(D; h) = \frac{1}{2}\Pi_S(D + h - 0.25) + \frac{1}{2}\Pi_S(D + h + 0.25) = \begin{cases} O_S, & D + h \ge +0.75 \quad (\text{Full Win 全赢，净利 } +w_S) \\ \frac{1 + O_S}{2}, & D + h = +0.25 \quad (\text{Half-Win 赢半，净利 } +\frac{1}{2}w_S) \\ \frac{1}{2}, & D + h = -0.25 \quad (\text{Half-Loss 输半，净利 } -0.5) \\ 0, & D + h \le -0.75 \quad (\text{Full Loss 全输，净利 } -1.0) \end{cases} \tag{2}$$
+$$\Pi_S(D_S; h_S) = \frac{1}{2}\Pi_S(D_S + h_S - 0.25) + \frac{1}{2}\Pi_S(D_S + h_S + 0.25) = \begin{cases} O_S, & \Delta_S \ge +0.75 \quad (\text{Full Win 全赢，净利 } +w_S) \\ \frac{1 + O_S}{2}, & \Delta_S = +0.25 \quad (\text{Half-Win 赢半，净利 } +\frac{1}{2}w_S) \\ \frac{1}{2}, & \Delta_S = -0.25 \quad (\text{Half-Loss 输半，净利 } -0.5) \\ 0, & \Delta_S \le -0.75 \quad (\text{Full Loss 全输，净利 } -1.0) \end{cases} \tag{2}$$
 
-其中 $w_S = O_S - 1$ 为盘中贴水。这产生了亚盘最核心的**非对称风险-收益结构（Asymmetric Risk-Reward Profile）**：
-1. **在 `.25` 盘（如 `-0.25` 平半盘、`-1.25` 一球/球半盘）中**：当 $D = 0$（平半盘打平）或 $D = +1$（一球/球半盘恰好赢 1 球）时，$D + h = -0.25$，让球上盘处于**输半（Half-Loss，含本回报 $0.5$）**状态，受让下盘处于**赢半（Half-Win，含本回报 $\frac{1+O_W}{2}$）**状态。根据 Hegarty & Whelan (2023, Equations 24–25, p. 19)，在双边等期望返还率 $\mu$ 下，强队全赢（$D+h \ge +0.75$）的真实概率 $P_{S2}$ 与弱队全赢（$D+h \le -0.75$）的真实概率 $P_W$ 满足非对称偏移：
+其中 $w_S=O_S-1$ 为净利对应的赔率差。式（2）是结算代数，不预设胜率。它产生的半赢、半输取决于同一让球侧的 $\Delta_S$：
+1. **`.25` 盘**：在让球方 $h_S=-0.25$ 或 $-1.25$ 时，$D_S=0$ 或 $+1$ 分别使 $\Delta_S=-0.25$，即让球方输半、受让方赢半。令 $P_{S1}$ 为该半输/半赢状态概率，$P_{S2}$ 为让球方全赢概率，$P_W$ 为受让方全赢概率。Hegarty & Whelan 的等期望返还假设及其 PDF 第 19 页式（24）–（26）给出：
 
 $$P_{S2} - P_W = \frac{(1 - P_{S1})(O_W - O_S) + P_{S1} O_W}{O_S + O_W} \tag{3}$$
 
-即使双边赔率完全对称（$O_S = O_W = 1.92$），只要半退概率 $P_{S1} > 0$（实证均值 $P_{S1} = 29.26\%$），强队全赢概率 $P_{S2}$ 就比弱队全赢概率 $P_W$ 高出 $\frac{1}{2}P_{S1} \approx 14.63\%$（实证 $42.31\%$ vs $28.43\%$）[^hegarty_whelan_2023]。
-**【假设数值算例】** 两侧赔率相同且取退本频率 $29.26\%$，式 (3) 给出全赢概率差约 14.63 个百分点。Table 6 的 `.25` 预测均值为 42.31% 与 28.43%，对应整组异质报价（PDF 第 27 页）。[^hegarty_whelan_2023]
+式（3）是在给定 $P_{S1}$、并假设强弱两侧等期望返还 $\mu$ 时得到的恒等式，不是无需条件的概率定理。若再令两侧报价相同，代数上有 $P_{S2}-P_W=P_{S1}/2$；代入 $P_{S1}=29.26\%$ 仅作示例，差值为 14.63 个百分点。Hegarty & Whelan PDF 第 27 页 Table 6 报告 `.25` 组的样本均值估计为 42.31% 与 28.43%，实际频率为 42.24% 与 28.50%（29,250 场）；这些是该样本的摘要，不是式（3）推出的先验。[^hegarty_whelan_2023]
 
 $$P_{S2} - P_W = \frac{(1 - P_{S1})(O_W - O_S) - P_{S1} O_S}{O_S + O_W} \tag{4}$$
 
-在对称水位下，强队净胜 $\ge 2$ 球全赢穿盘的概率 $P_{S2}$ 反而比弱队不败全赢的概率 $P_W$ 低 $\frac{1}{2}P_{S1} \approx 12.81\%$（实证 $30.42\%$ vs $43.96\%$，半赢率 $P_{S1} = 25.62\%$）。这从数学上严格证明了：**半/一盘（`-0.75`）下强队净胜 $\ge 2$ 球穿盘的基准先验概率仅约 $30.4\%$，远低于散户直觉认为的 $50\%$**！
-**【假设数值算例】** 同赔率取 $P_{S1}=25.62\%$ 时，式 (4) 给出强队全赢率低约 12.81 个百分点。Table 6 的 `.75` 全赢预测均值为 30.42% 与 43.96%，实际频率为 30.31% 与 44.07%。各值为该组样本摘要。[^hegarty_whelan_2023]
+2. **`.75` 盘**：当让球方 $h_S=-0.75$ 且 $D_S=+1$ 时，$\Delta_S=+0.25$，让球方赢半、受让方输半；令该概率为 $P_{S1}$。Hegarty & Whelan 的等期望返还假设及 PDF 第 19 页式（27）–（31）给出式（4）。它同样是给定 $P_{S1}$ 与双边等期望返还假设下的恒等式，不是无条件先验。两侧报价相同时，式（4）简化为 $P_{S2}-P_W=-P_{S1}/2$；代入 $P_{S1}=25.62\%$ 仅作示例，差值为 −12.81 个百分点。Table 6 的 `.75` 组样本均值估计为 30.42% 与 43.96%，实际频率为 30.31% 与 44.07%（10,488 场）。这些数值分别是样本估计与样本频率，不据此设定通用先验。[^hegarty_whelan_2023]
 ---
 
-### 2.2 双变量泊松-Skellam 分布与 $(T, D)$ 联合奇偶锁定理（Egidi et al. 2018；Macri 2025；Feng et al. 2017）
+### 2.2 双变量泊松-Skellam 分布与 $(T, D)$ 联合奇偶约束（整数比分恒等式；自研整理）
 
-设 $X=U_1+U_0$、$Y=U_2+U_0$，三个独立泊松分量的均值为 $\mu_1,\mu_2,\lambda_0$。Feng 第 4–5 页与 Macrì 第 2–5 页说明公共分量构造。Egidi 第 10–11 页使用给定进球率条件独立的双泊松，即此处 $\lambda_0=0$。[^feng_2017_goals][^egidi_2018_bayesian_odds][^macri_2025_dynamic]
+先区分模型假设与比分恒等式。Feng 第 4–5 页令两队各自的进球过程为 Poisson，并允许公共项为独立的非负整数值过程；公共项不必是 Poisson。把 $X=U_1+U_0$、$Y=U_2+U_0$ 且令三个分量相互独立、各自服从 Poisson，属于更具体的三独立泊松分量假设。Egidi 第 10–11 页讨论给定进球率下的独立双泊松特例（此时 $\lambda_0=0$）；Macrì 第 2–5 页讨论足球动态模型中的 Poisson、双变量 Poisson 与 Skellam 形式。[^feng_2017_goals][^egidi_2018_bayesian_odds][^macri_2025_dynamic]
+
+以下 $(T,D)$ 关系只由整数比分推得，是本卡整理的数学恒等式，并非 Egidi 或 Macrì 原论文定理。额外写出三独立泊松模型仅用于说明某个概率分布假设下的推导；与 `AGENTS.md` 暂停独立泊松推演政策相容之处仅限于数学记录，不构成实际推演许可。
+
+在三独立泊松分量这一额外模型设定下，令其均值为 $\mu_1,\mu_2,\lambda_0$。定义 $D=X-Y$ 仅表示主队减客队，用于本节比分恒等式（不同于 §2.1 的让球方视角差值）。
 1. **净胜球差 $D = X - Y$ 的 Skellam 边际分布（公共相关项 $\lambda_0$ 精确抵消）**：
    由于 $D = (U_1 + U_0) - (U_2 + U_0) = U_1 - U_2$，公共进攻节奏冲击 $\lambda_0$ 在净胜球差中恒等抵消，$D$ 严格服从以 $(\mu_1, \mu_2)$ 为参数的 **Skellam 分布**：
 
@@ -128,7 +130,7 @@ $$P(D = k) = e^{-(\mu_1 + \mu_2)} \left(\frac{\mu_1}{\mu_2}\right)^{k/2} I_{|k|}
 
 $$\mathbb{E}[D] = \mu_1 - \mu_2, \qquad \text{Var}(D) = \mu_1 + \mu_2 \tag{6}$$
 
-2. **总进球数 $T = X + Y$ 的分布与 $(T, D)$ 联合雅可比映射（Parity Lock Theorem）**：
+2. **总进球数 $T = X + Y$ 与 $(T, D)$ 的联合映射及奇偶约束**：
    总进球数 $T = U_1 + U_2 + 2U_0$ 的期望与方差为 $\mathbb{E}[T] = \mu_1 + \mu_2 + 2\lambda_0$，$\text{Var}(T) = \mu_1 + \mu_2 + 4\lambda_0$。将主客进球网格 $(X, Y) \in \mathbb{N}_0^2$ 线性变换为大小球与亚盘的联合坐标 $(T, D) = (X+Y, X-Y)$，逆变换为：
 
 $$X = \frac{T + D}{2}, \qquad Y = \frac{T - D}{2} \tag{7}$$
@@ -144,7 +146,7 @@ $$\begin{cases}
 
 $$P(T = t, D = d) = \begin{cases} P\!\left(X = \frac{t+d}{2},\; Y = \frac{t-d}{2}\right), & \text{若 } t \ge |d| \text{ 且 } t \equiv |d| \pmod 2 \\ 0, & \text{否则（物理不可能状态，概率严格为 } 0\text{）} \end{cases} \tag{9}$$
 
-**定理 3（亚盘让球档位与大小球盘口的联合奇偶锁死效应）**：
+**【自研整理的整数比分恒等式】亚盘净胜球差与总进球数的联合奇偶约束**：
 - $D$ 为偶数时 $T$ 为偶数。例如 $D=0$ 可对应 `0:0`、`1:1`、`2:2`，$D=2$ 可对应 `2:0`、`3:1`、`4:2`。
 - $D$ 为奇数时 $T$ 为奇数。例如 $D=1$ 可对应 `1:0`、`2:1`、`3:2`。
 - **【假设数值算例】** 在 $T\le2$ 的条件分支中，主胜仅可能是 `1:0` 或 `2:0`。若客队已有一球且主队净胜至少两球，则 $T=D+2Y\ge4$。盘口报价本身不保证 $T\le2$。
@@ -213,7 +215,7 @@ $$\begin{aligned}
 
 ### 3.4 亚盘盘型经验频率与 Constantinou 23 级实力评级差（证据子卡渐进式路由）
 
-> Hegarty & Whelan 的 Table 6（PDF 第 27 页）共 84,230 场，整数盘、`.25`、`.75` 的退本频率分别为 28.33%、29.26%、25.62%。`.75` 的强方全赢实际频率为 30.31%。[^hegarty_whelan_2023]
+> Hegarty & Whelan PDF 第 27 页 Table 6 汇总 84,230 场比赛。`.25` 组（29,250 场）让球方全赢概率的样本均值估计为 42.31%（实际频率 42.24%），受让方全赢为 28.43%（实际频率 28.50%），半输/半赢概率为 29.26%；`.75` 组（10,488 场）让球方全赢概率的样本均值估计为 30.42%（实际频率 30.31%），受让方全赢为 43.96%（实际频率 44.07%），半赢/半输概率为 25.62%。[^hegarty_whelan_2023]
 > - [Hegarty & Whelan 证据表](../evaluation/hegarty-whelan-2023-tables.md)
 > - Constantinou 的 23 档评级差见 Table 4（PDF 第 8 页）、Figure 3（第 13–14 页）及 Table 8（第 16 页）。[^constantinou_2022_ah_1x2] [Constantinou 证据表](../evaluation/constantinou-2022-tables.md)
 
@@ -221,7 +223,7 @@ $$\begin{aligned}
 
 ### 3.5 亚盘净胜球差 $D$ 与大小球总进球数 $T$ 联合奇偶锁（Joint $(T, D)$ Parity Lock）完全映射矩阵
 
-依据 §2.2 式（7）–（9）的 $T \ge |D|$ 与 $T \equiv |D| \pmod 2$ 定理，下表给出常见总进球数 $T \in \{0, 1, 2, 3, 4, 5\}$ 与净胜球差 $D \in \{-2, -1, 0, +1, +2, +3\}$ 的唯一合法比分 $(X:Y)$、禁止格（`∅` 概率严格为 $0$）及三盘联动结算含义：
+依据 §2.2 式（7）–（9）的整数比分恒等式 $T \ge |D|$ 与 $T \equiv |D| \pmod 2$，下表给出常见总进球数 $T \in \{0, 1, 2, 3, 4, 5\}$ 与净胜球差 $D \in \{-2, -1, 0, +1, +2, +3\}$ 的唯一合法比分 $(X:Y)$、禁止格（`∅` 概率严格为 $0$）及三盘联动结算含义：
 
 | 总进球数 $T = X+Y$ | 大小球 `2.5` 结算 | $D = -2$（客净胜 2） | $D = -1$（客净胜 1） | $D = 0$（双方打平） | $D = +1$（主净胜 1：`-1` 走水 / `-0.75` 赢半） | $D = +2$（主净胜 2：`-1/-1.25/-1.5` 穿盘） | $D = +3$（主净胜 3：深盘大穿） |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -255,8 +257,8 @@ $$\begin{aligned}
 ## 六、学术原典脚注与物理页码原句锚点
 
 [^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 9–10、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)
-[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), pp. 3–17；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
-[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), pp. 6, 17–28；见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
+[^constantinou_2022_ah_1x2]: Constantinou (2022), *Investigating the efficiency of the Asian handicap football betting market* (`arXiv:2003.09384`), PDF 第 4–5 页为盘口结算和四分盘分拆报价示例；见 [constantinou-2022-tables](../evaluation/constantinou-2022-tables.md)。
+[^hegarty_whelan_2023]: Hegarty & Whelan (2023), *Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets* (`MPRA 116925`), PDF 第 18–19 页式（21）–（31）及第 27 页 Table 6；见 [hegarty-whelan-2023-tables](../evaluation/hegarty-whelan-2023-tables.md)。
 [^feng_2017_goals]: Feng、Polson 与 Xu，arXiv:1604.03614v5，PDF 第 4–5、19 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
 [^egidi_2018_bayesian_odds]: Egidi、Pauli 与 Torelli，arXiv:1802.08848，PDF 第 10–11 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 2–5 页。[原典证据表](../evaluation/macri-2025-tables.md)

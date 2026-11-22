@@ -10,7 +10,7 @@ tags:
   - chernoff-distribution
   - mincer-zarnowitz
 status: stable
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:28:19Z"}
+generated: {by: "codex/wiki-logic-repair", at: "2026-11-22T02:28:43Z"}
 
 
 verified:
@@ -64,11 +64,11 @@ not:
 
 ## 一、核心理念与做市商精算机理
 
-### 1.1 为什么传统分箱可靠性图（Binned Reliability Diagrams）在足球盘赔复盘中彻底失效？
+### 1.1 传统人工分箱可靠性图的分箱敏感性与适用边界
 
 可靠性图比较预测概率 $x$ 与条件事件概率 $\mathbb{P}(Y=1\mid X=x)$。传统方法在指定的分箱内估算事件频率，详见 PDF 第 1–2 页。[^dimitriadis_2021_corp]
 
-论文讨论了人工分箱带来的估计问题。[^dimitriadis_2021_corp]
+论文讨论了人工分箱带来的估计问题。固定箱数与边界会影响图形；该文没有给出对所有预测分布都统一最优的固定箱数规则。[^dimitriadis_2021_corp]
 1. **分箱敏感性**。
    同一尼亚美 EMOS 样本的 9、10、11 个等宽箱产生不同图形（图 2A–C，PDF 第 3–4 页）。10 箱图中的尖峰说明稀疏箱容易造成波动。
 2. **分解的适用边界**。
@@ -76,9 +76,9 @@ not:
 3. **抽样不确定性**。
    CORP 用一致性带判断在完全校准的假设下观察到的偏离是否罕见（PDF 第 4 页）。**【假设数值算例】** 20 场均报 30% 平局、实际平 4 场，单凭这个差额不足以判为系统误校准。
 
-### 1.2 CORP 革命：一致性（Consistent）、最优分箱（Optimally Binned）与完全可复现（Reproducible）
+### 1.2 CORP 的一致性（Consistent）、自适应分箱与可复现性（Reproducible）
 
-为彻底终结分箱乱象，Dimitriadis, Gneiting & Jordan (2021, pp. 2–6) 提出了 **CORP（Consistent, Optimally Binned, and Reproducible）** 可靠性图与评分分解框架[^dimitriadis_2021_corp]：
+为减少人工选择箱数与边界带来的不稳定性，Dimitriadis, Gneiting & Jordan (2021, pp. 2–6) 提出了 **CORP（Consistent, Optimally Binned, and Reproducible）** 可靠性图与评分分解框架[^dimitriadis_2021_corp]：
 - **保序回归**。以 PAV 估计单调非减的条件事件概率，相同拟合值构成水平分段，原文在各个不同预测值之间线性插值（PDF 第 3–4 页）。
 - **可复现**。PAV 自适应确定分箱，无须手工指定箱数或边界。
 - **有限样本最优性**。在单调约束下，PAV 解适用于恰当评分规则。严格恰当性与非严格恰当性应区分（PDF 第 3–4、7 页）。
@@ -96,7 +96,7 @@ $$0 \le x_1 \le x_2 \le \dots \le x_n \le 1 \tag{1}$$
 
 1. **保序最小二乘**（PDF 第 3–4 页，本卡式（2）为展开写法）。
    寻找一个单调非减的校准后概率序列 $\hat{\mathbf{c}} = (\hat{c}_1, \dots, \hat{c}_n) \in [0, 1]^n$，最小化经验二次损失：
-   $$\hat{\mathbf{c}} = \arg\min_{(c_1, \dots, c_n) \in [0, 1]^n} \sum_{i=1}^{n} (c_i - y_i)^2 \qquad \text{subject to} \quad c_1 \le c_2 \le \dots \le c_n \tag{2}$$
+   $$\hat{\mathbf{c}} = \arg\min_{(c_1, \dots, c_n) \in [0, 1]^n} \sum_{i=1}^{n} (c_i - y_i)^2 \quad \text{subject to} \quad c_1 \le c_2 \le \dots \le c_n, \quad (x_i=x_j \implies c_i=c_j)\;\forall i,j \tag{2}$$
 
 2. **PAV 算法的 $O(n)$ 精确递推步骤（Pool-Adjacent-Violators Exact Procedure）**：
    - **初始化**。将同一预测值的观测置于同一初始块，权重为样本数，块值为事件频率。
@@ -114,7 +114,7 @@ $$0 \le x_1 \le x_2 \le \dots \le x_n \le 1 \tag{1}$$
 
 **PAV 最优性**见 PDF 第 3–4 页及第 7 页的讨论。
 在保序约束下，平方损失给出的 PAV 解也能使恰当评分规则的经验损失最小。相同预测值须有相同拟合值。
-$$\hat{\mathbf{c}} \in \arg\min_{0 \le c_1 \le c_2 \le \dots \le c_n \le 1} \frac{1}{n} \sum_{i=1}^{n} S(c_i, y_i) \tag{6}$$
+$$\hat{\mathbf{c}} \in \arg\min_{\substack{0 \le c_1 \le c_2 \le \dots \le c_n \le 1 \\ x_i=x_j \implies c_i=c_j\;\forall i,j}} \frac{1}{n} \sum_{i=1}^{n} S(c_i, y_i) \tag{6}$$
 严格恰当规则下可用同一 PAV 拟合值；非严格恰当规则下，也可能有其他最优解。原表 1 使用对数评分 $-y\log x-(1-y)\log(1-x)$。
 
 **依据**。
@@ -122,9 +122,9 @@ $$\hat{\mathbf{c}} \in \arg\min_{0 \le c_1 \le c_2 \le \dots \le c_n \le 1} \fra
 
 ---
 
-### 2.3 Proposition 1：CORP `MCB - DSC + UNC` 精确零残差分解与严格非负定理
+### 2.3 Theorem 1（原文）：CORP `MCB - DSC + UNC` 精确零残差分解与严格非负定理
 
-标题沿用历史锚点。原文对应 PDF 第 5 页式 [1]、第 6 页式 [2]–[3] 与第 9 页定理 1。记原预测为 $x_i$，PAV 重校准概率为 $\hat c_i$，边际频率为 $\bar y=n^{-1}\sum_i y_i$。
+原文为附录 C 的 Theorem 1（PDF 第 9 页）；公式依据见 PDF 第 5 页式 [1]、第 6 页式 [2]–[3]。记原预测为 $x_i$，PAV 重校准概率为 $\hat c_i$，边际频率为 $\bar y=n^{-1}\sum_i y_i$。
 $$\bar{S} = \frac{1}{n}\sum_{i=1}^n S(x_i, y_i), \qquad \bar{S}_{\text{rc}} = \frac{1}{n}\sum_{i=1}^n S(\hat{c}_i, y_i), \qquad \bar{S}_{\text{mg}} = \frac{1}{n}\sum_{i=1}^n S(\bar{y}, y_i) \tag{7}$$
 
 **CORP 精确分解与非负性**（PDF 第 6 页及附录 C 第 9 页定理 1）。[^dimitriadis_2021_corp]
@@ -153,14 +153,15 @@ $$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC} \tag{9}$$
    $$\text{MCB}_{\text{IGN}}=\frac{1}{n}\sum_i [S(x_i,y_i)-S(\hat c_i,y_i)],\quad \text{DSC}_{\text{IGN}}=\frac{1}{n}\sum_i D_{\mathrm{KL},2}(\mathrm{Bern}(\hat c_i)\,\|\,\mathrm{Bern}(\bar y)),\quad \text{UNC}_{\text{IGN}}=H_2(\bar y)\tag{11}$$
    其中 $H_2$ 为二元熵，$D_{\mathrm{KL},2}$ 使用以 2 为底的对数。
 
+   Wheatcroft（2019）PDF 第 6 页定义多类别 Brier、RPS 与 IGN 评分，并指出不同恰当评分规则可能对不完美预测给出不同排序；此处仅将其作为评分选择与解释背景，不把该论点归为 CORP 结果。[^wheatcroft_2019_scoring]
+
 ---
 
 ### 2.4 PAV 可靠性曲线的渐近分布与不确定性带
 
-论文 PDF 第 4 页区分离散与连续预测的渐近理论，附录 B 在第 7–8 页讨论估计效率。[^dimitriadis_2021_corp]
+论文区分取值数量固定且有限的离散预测，与连续分布的预测值；渐近结果也要求预测值边际分布与真实条件事件概率（CEP）满足相应正则条件。离散情形下，CEP 对预测值单调非减，估计误差按 $n^{1/2}$ 缩放后收敛到正态混合分布。连续情形下，CEP 需单调且光滑；用于 Chernoff 渐近结果的条件包括 CEP 可微且导数严格为正，误差按 $n^{1/3}$ 缩放。上述渐近理论以预测值与结果组成的样本独立，或至少可交换为前提（PDF 第 4–5 页；附录 B 第 8 页比较近水平 CEP 下的效率反例）。[^dimitriadis_2021_corp]
 
-在论文给出的条件下，离散预测的估计误差按 $n^{1/2}$ 缩放，极限为正态分布或其混合。连续预测的误差按 $n^{1/3}$ 缩放，极限为 Chernoff 分布。
-连续情形的渐近理论通常要求真实条件事件概率可微且导数严格为正。
+附录 B 还报告：真实 CEP 接近水平时，CORP 的效率可略低于仅使用少量箱的传统分箱估计。因此，分箱方法对箱数和边界敏感，但不应概括为在所有数据条件下都失效。[^dimitriadis_2021_corp]
 
 
 
@@ -172,9 +173,9 @@ $$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC} \tag{9}$$
 
 ---
 
-### 2.5 Mincer-Zarnowitz (1969) 残差正交性审计与四分类归因映射（`Noise / Gap-1 / Gap-2 / Gap-3`）
+### 2.5 【本地策略】Mincer-Zarnowitz (1969) 残差诊断与四分类归因映射（`Noise / Gap-1 / Gap-2 / Gap-3`）
 
-**【本地策略】** 赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。以下映射表是本系统归因口径。
+赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。此处为本地策略；1969 年原典不在本地 19 篇 PDF 库中，本节不声称已据原典核验其细节。以下映射表是本系统归因口径。
 
 $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k}, \qquad \text{或等价残差形式} \quad e_{i,k} = y_{i,k} - p_{i,k} = \alpha_k + (\beta_k - 1) p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k} \tag{13}$$
 其中 $\mathbf{z}_i$ 只用赛前可见特征。对给定回归设定检验 $H_0: \alpha_k=0,\beta_k=1,\boldsymbol{\gamma}_k=\mathbf{0}$。分解与回归结果是诊断线索。归因仍需核对样本、盘口和赛前证据。
