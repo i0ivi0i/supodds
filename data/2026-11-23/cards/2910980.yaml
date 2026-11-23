@@ -1,0 +1,136 @@
+worker_receipt: { state: "completed", matchId: "2910980", evo_task_id: "task_af0f6ee65c194f39a3ee4312e59b44ec", ontology_version: "ontology_v10", db_path: "data/2026-11-23/2910980.db", db_sha256: "8fa8a9a51977ec3807f4c251a4d9da985ab77335413ee3e3a63c53534dd18416" }
+announce:
+  comprehensive_assessment:
+    match_header: "周一007 | 2910980 | 博塔弗戈 vs 圣保罗 | 开球 2026-11-24 07:00 | 分析 2026-11-23 21:29"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "负", ah: "博塔弗戈-0.25", ou: "首选小2.5; 次选大2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜42.3541% / 平28.1943% / 负29.4516%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "20家非体彩最新均主赔低于客赔；八核OO-EPC主胜均第一，最新41.6858%至43.8396%；平博主42.3541%、必发41.9847%、Bet36543.8396%。"
+      - "主流七家最新主让平半；平博主0.99/客0.91，主方零期望公允净水1.028206，残差-0.038206，当前报价仍未高于公允。Bet365本日07:33由平手回平半。"
+      - "末段支持下降必须保留：平博18:28主胜43.9402%至20:31的42.3541%；皇冠19:32的43.5431%至20:48的41.6858%，两家日内主胜均回落。"
+      - "七家大小球均2.5且小水低于大水；平博大0.98/小0.91、皇冠大0.99/小0.88，故大小首选小2.5，但2.5不是进球上限。"
+    doubts:
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；伤停共8行而非主队8人：主3客5，不能据总数说一队中轴全灭。"
+      - "亚盘主低客高0/7，47/3/8/12/42主水自谷回升0.08/0.11/0.10/0.09/0.09；公允比较尚未破防，但末段转弱是真实反证。"
+      - "没有注额、成交量、积分、近况、战意及消息时间，不能证明主队筹码拥挤或客队防线减员的真实作用。"
+    contradictions:
+      - "欧-亚报价方向张力：欧指主低客高20/20、亚盘0/7；平半退本不对称天然可形成主高客低，须对照公允1.028206，不将7家客低水直接当7票客胜。"
+      - "平博主胜初至今-0.74pp，Bet365+4.33pp、必发+2.52pp、威廉+2.35pp；最新主胜仍聚集约42%，不能只拿早盘方向定共识崩塌。"
+      - "体彩平赔3.12压至2.71，外围平博3.38至3.42、Bet3653.40至3.50；零售防平与外围不同步，禁止用体彩一票锁平。"
+    confidence: "低"
+    risks:
+      - "首选主胜只有42.35%，小于50%；主胜最可能不等于主队大概率稳赢，AH平半打平输半、客胜全输。"
+      - "负29.4516%、平28.1943%均高于15%；胜/负双选只对冲客胜，漏平28.19%，次选与平只差1.2573pp，替补首发或后续报价可改变排序。"
+      - "平博与皇冠亚盘最新仍距开球10.5h/10.3h；香港马会亚盘83.4h未更新、澳彩及香港马会大小球约83h未更新，完整实到不等于全部新鲜或同步。"
+      - "末段回水速度与主胜概率回落若持续，主让平半可能失去公允支持；当前不能把未观测的临盘、终盘和首发补入赛前证据。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2910980", league: "巴西甲", homeTeam: "博塔弗戈", awayTeam: "圣保罗", kickoffTime: "2026-11-24 07:00", analysisTime: "2026-11-23 21:29" }
+    regime: { league_tier: "巴西顶级联赛（原四类枚举未覆盖，保留源联赛不误标次级）", ah_tier_and_refund: "浅盘/主让平半 ; half_refund", ou_tier: "标准(2.5)" }
+    market_vector:
+      ah_line_water: "47：11-20 08:45主-0.25@0.93/0.89 -> 11-23 18:28 0.91/0.98 -> 同盘谷19:38 0.91 -> 20:25 0.96/0.93 -> 20:31 0.99/0.91；3：11-20 10:45主-0.25@0.95/0.93 -> 11-23 15:12 0.88/1.01 -> 最后同谷19:32 0.88 -> 20:38 0.97/0.92 -> 20:39 0.99/0.90；1：0.92/0.86 -> 11-21 04:26 0.93/0.85 -> 11-23 14:38 0.87/0.91 -> 20:36 0.91/0.87；8：11-19平手0.78/1.10 -> 11-20平半0.93/0.93 -> 11-23 00:04平手 -> 07:33平半 -> 20:41平半0.98/0.88。"
+      euro_1x2: "177 t0=11-20 08:45 2.23/3.38/3.20 -> 本日首点11-23 07:04 2.28/3.45/3.26 -> ext1=18:28 2.22/3.43/3.40 -> ext2=19:03客极高3.43 -> latest=20:31 2.31/3.42/3.28；545 t0=11-20 10:45 2.23/3.45/2.92 -> ext1=11-23 19:32 2.17/3.40/3.05 -> ext2=20:05客极高3.10 -> latest=20:48 2.26/3.30/2.97；115 2.30/3.25/2.80 -> 11-23 18:33主2.15 -> 20:24 2.20/3.20/3.10。"
+      ou_line_water: "47：11-20 08:45 2.5大0.93/小0.88 -> 11-23 07:04大0.95同盘前谷 -> 19:03 0.97/0.92 -> 20:20 0.98/0.91；3：11-20 10:45 2.5大0.95/小0.92 -> 11-23 18:01 0.97/0.90 -> 20:39 0.99/0.88（仅3个实有点，不造第四点）；8：2.25 -> 2.5 -> 11-23 00:04 2.25 -> 07:33 2.5大0.95/小0.90 -> 20:40 0.98/0.88；1与48全周期各1行2.5不变。"
+      tier_divergence: "177主42.3541%、545主41.6858%、281主43.8396%、115主42.6858%、82主42.2717%、80主42.6613%、2主41.9847%、432主42.5483%；177/545长周期主胜略降，281/2/115上升；最新聚集，日内转弱。1129平2.71、返还87.77%对177平3.42/返还97.07%，仅独立雷达。"
+      tension_scalars: { delta_p_pin: "全周期主胜-0.74pp；日内18:28至20:31主胜-1.59pp（两次sports-math回执分开）", revert_ratio: "177主赔2.23->2.22->2.31：Δ_surge=-0.01、Δ_revert=+0.09，900%；delta_w_late: +0.08（谷距0.9h）；delta_over_late: +0.03（谷距13.3h）", ah_euro_gap: "平半不能用双边倒数冒充主胜概率；用净水残差-0.038206对照，公允1.028206，实水0.99" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2 }
+    wiki_hits:
+      - { page: "playbooks/multi-book-consensus-collapse.md#1.3及落槌/反证", status: "stable", not_check: "非体彩20/20主低客高；主盘未退0且177主42.35%不低于39.5%；公平残差为负，不达到+0.08；未以日内回水独立定弃守", trigger: "47平半0.99对公允1.028206；8本日平手回平半；177主仍第一", effect: "采用公允对照分支保留主胜首选；7家主高客低与日内回水降低信心，不能反锁客胜" }
+      - { page: "features/asian-handicap-euro-mapping.md#2.2及2.5", status: "stable", not_check: "半退本与无退本分开；己方概率在分母；未把0.99高于客0.91等同于高于公允", trigger: "q7_scope主平半公允1.028206、客受让公允0.972568", effect: "按主胜全赢/平输半/负全输结算，水位顺序先考虑退款差异，再检验是否定价转松" }
+      - { page: "features/lineup-bayesian-dynamics.md#1.2", status: "stable", not_check: "主3客5非一队8人；首发未发且消息时间未知；不套逐球员固定减分或半季精度权重", trigger: "q1客队4名后卫加1中场伤停、主队3中场伤停，盘赔仅守平半且小球较紧", effect: "不因客后防减员直接推主队大胜或大球；伤停仅列并行解释，等待实有新首发再复核" }
+      - { page: "features/de-vigging-oo-epc.md#1.3", status: "stable", not_check: "8家核心不含1129；补算2家日内段不混成10家投票；浅盘掩护出货组合缺超公允残差及明显零售-标杆剪刀分化", trigger: "177日内主-1.59pp、545日内主-1.86pp，但177与281最新差1.49pp且平半残差为负", effect: "把末段恶化列强反证，不把它自动变成受让独赢主权；保留42.35/28.19/29.45原概率" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_af0f6ee65c194f39a3ee4312e59b44ec"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 9
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 terms；3批skipped=[]；20项唯一block；browse1次无task不计入semantic_calls"
+      euro_coverage: "FULL 21/21；核心4齐；缺项0"
+      db_path: "data/2026-11-23/2910980.db"
+      db_sha256: "8fa8a9a51977ec3807f4c251a4d9da985ab77335413ee3e3a63c53534dd18416"
+      odds_cutoff: "2026-11-23T21:05:40+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL 21/21；AH7/7；OU7/7；阵容0行随M1端点凭证；部分机构旧报价单列"
+      coverage_manifest:
+        - { dimension: "比赛信息", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false" }
+        - { dimension: "双边伤停", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 主3客5" }
+        - { dimension: "阵容", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; M1工单20端点/七表0违规/快照21:05:33，非按漏采推断" }
+        - { dimension: "欧指21机构", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 三项均正数" }
+        - { dimension: "欧指全周期", table: "欧指变盘", expected_rows: 403, observed_rows: 403, state: "present", event_id: "q2_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 403源行压缩至21机构摘要；1x2d.js/截止内/开球前；q8_turn补2家日内3锚点共6行" }
+        - { dimension: "亚盘静态切片", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 不以静态代主盘" }
+        - { dimension: "亚盘七机构时序", table: "亚盘变盘", expected_rows: 125, observed_rows: 125, state: "present", event_id: "q5_2910980", summary_event_id: "q3_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 源行4/26/15/17/46/16/1，关键帧全周期；非滚/截止内" }
+        - { dimension: "大小静态切片", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false" }
+        - { dimension: "大小七机构时序", table: "大小球变盘", expected_rows: 59, observed_rows: 59, state: "present", event_id: "q6_2910980", summary_event_id: "q4_2910980", count_event_id: "q7_scope_2910980", result: "ok; truncated=false; 源行1/3/5/9/32/8/1，关键帧全周期；非滚/截止内" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(task_af0f6ee65c194f39a3ee4312e59b44ec)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2910980+2026-11-23T21:29+08:00", odds_companies_time: "analysis_phase=prematch；snapshot_captured_at=2026-11-23T21:05:33+08:00；evidence_cutoff_at=2026-11-23T21:05:40+08:00；M1独占ev_m1_probe由工单签发；固定ontology_v10及原Task；events_count=工单M1探针1+本Worker8；semantic_calls=本Task实际3批，browse无task不加；q7为真实源范围+公允水，q8为177/545日内锚点；OO-EPC八核一次及日内二核一次，二核不是新增机构；SQL公允核算无attested声明；源哈希沿M1未重造；Graphify单次显式project_path，336候选仅32可见节点，未用隐藏部分；未参考其他场结果", injury_source: "q1_2910980；主3：14 J·巴雷拉前腰内踝韧带、75胡吉尼奥后腰黄牌停赛、8达尼洛中前卫肌肉；客5：20布塔右后卫膝、22杜阿尔特中卫韧带、35萨比诺中卫膝手术、56博斯哈特左后卫半月板、8安东尼奥中前卫踝韧带；阵容0行" }
+    decision:
+      context: { injury_verification: "主3客5已同屏；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；【定价已消化】仅指本批公开缺阵与报价共存的工作假说，消息首次时间未知，无法证明充分消化", motivation: "未采集积分、争冠保级、轮换和赛程，不能从队名推断", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "负"
+      three_dimensions: { winner: "首选胜；次选负", margin: "博塔弗戈-0.25", total_goals: "首选小2.5; 次选大2.5" }
+      probabilities: { home: 0.423541, draw: 0.281943, away: 0.294516, source: "平博177最新OO-EPC；三盘与日内反证对质后原值冻结，不虚构主观校准" }
+      confidence: "低"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 骨架均势偏主的浅盘平半，不是深盘；taxonomy§3.1平半属于浅盘，8初平手为机构差异。47四点t0=11-20 08:45主平半0.93/0.89、t_ext1=11-23 18:28 0.91/0.98、t_ext2=20:25 0.96/0.93、t_latest=20:31 0.99/0.91；固定主水Δ_surge=-0.02、Δ_revert=+0.08，400%回吐，不能称单向护主。3四点0.95->11-23 15:12的0.88->20:38的0.97->20:39的0.99；delta_w_late=+0.11，47为+0.08，谷距各1.1h/0.9h。七家主低客高0/7；47公允1.028206、实0.99残差-0.038206，折合平半吻合，主高客低不等于超公允出货。"
+        evidence: "q3_2910980、q5_2910980、q7_scope_2910980；1/3/8/12/42/47为same_line_trough_found，48=no_movement且全周期1行；8平手回平半，未补造无中盘机构。"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21家三项正数全部实到。非体彩20/20主低客高；六分类主降10(2/81/82/90/104/115/255/281/482/800)、主升8(16/80/177/386/432/474/545/649)、主平2(110/826)；客降3(80/386/649)、客升15(2/16/81/82/90/104/115/177/255/281/432/474/482/545/800)、客平2(110/826)；体彩独立主平客升。177 t0主2.23->ext1=11-23 18:28主2.22->ext2=19:03客极高3.43->latest20:31主2.31，主赔Δ_surge=-0.01、Δ_revert=+0.09，900%绝对回吐只描述起段极小基数，非资金强度。补查两家日内主概率回落1.59/1.86pp，最新主仍均第一，不能仅冻结全周期口径。"
+        evidence: "q2_2910980及q8_turn_2910980六锚点；sports-math八核errors=[]、补算177/545日内二核errors=[]；177最新42.3541/28.1943/29.4516。"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 主盘7/7为2.5、小水均低于大水。47 t0=11-20 08:45大0.93、ext1=11-23 07:04同盘谷0.95、ext2=19:03大0.97、latest20:20大0.98；固定大水Δ_surge=+0.02、Δ_revert=+0.03，150%是同向追加不叫折返；delta_over_late=+0.03、谷距13.3h。3实有3点0.95->18:01的0.97->20:39的0.99，delta_over_late=+0.02，谷距2.6h，不凑第四实点。8初2.25、升2.5、回2.25后本日07:33恢复2.5，是小球倾向的反证；当前0.98/0.88仍偏小水。1/48各1行无中盘变动，其余5家均有同盘前谷。"
+        evidence: "q4_2910980、q6_2910980；47大0.98小0.91、3大0.99小0.88、8大0.98小0.88；不计算泊松或把2.5当硬上限。"
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "只确认巴西甲、博塔弗戈主场、圣保罗客场及开球07:00，源表没有积分排名、近况和战意。Tversky/Gilovich视角限制近期叙事与名气联想，不补造连胜、赛程压力或杯赛轮换。", evidence: "q1_2910980共9行，比赛1/伤停8/阵容0。" }
+      - { step: 6, name: "伤停", answer: "[W4] 主队3：14 J·巴雷拉前腰内踝韧带撕裂；75胡吉尼奥后腰黄牌累计停赛；8达尼洛中前卫肌肉问题。客队5：20布塔右后卫膝问题；22杜阿尔特中卫膝韧带撕裂；35萨比诺中卫膝手术；56博斯哈特左后卫半月板；8安东尼奥中前卫踝韧带。[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。标签【定价已消化】仅作报价同批可见假说，不能证明消息已充分消化；两队合计8不触发单队8人全灭叙事。客后防伤停不自动推大球，当前小水更低是反证。", evidence: "q1_2910980完整9行及q7_scope维度计数；M1工单20端点0违规；lineup-bayesian-dynamics§1.2。" }
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6] 欧-亚：档位平半与主42.35%吻合，但欧主低20/20对亚主低0/7为表面方向矛盾；用Constantinou四分盘退款和公允1.028206说明高主水不必是松价，仍保留五家末段水位逆转的恶化。亚-大：浅平半与2.5小水没有净胜球/总球必然冲突，可含一球小胜、平局、客小胜。欧-大：主胜第一且小球并非矛盾，但小球不能推出平必比客胜高。锁平not#1命中：主42.3541%>=40.5%、残差绝对0.038206<=0.05、177客本日最高3.43到3.28降0.15且全周期3.20到3.28未暴砸0.25；按指针转公允共识对质。not#2不命中，主盘未升半球；五巨头平赔3.20/3.30/3.50/3.42/3.41亦非全线<=3.35。Levitt约束：无注额不得把体彩平2.71定性为真实最大赔付。"
+        evidence: "q2/q3/q4/q7_scope/q8_turn_2910980；draw-compression-lock frontmatter not与正文已读，但被否定不作为采纳wiki_hit；multi-book-consensus-collapse为转查采纳项。"
+      - { step: 8, name: "变动", answer: "主胜初至今10降8升2平反映开价分歧，八核最新仍约42%聚集；本日18:28/19:32后177/545独赢主赔上扬、平半主水上扬是同场同向削弱，不能被早盘商业降赔掩盖。大小球主流线2.5不退、大水升，支持小球倾向但不锁平；Bet36507:33亚盘与大小球同时回升是早段反证。香港马会主盘83.4h未更新，其低客水不能当本日跟随信号。无成交与消息时间，不断言资金先动。", evidence: "q2至q6_2910980，q8_turn双核日内及第二次sports-math。" }
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W7] 三端：胜有20家主低客高、八核主胜第一、平半未退且主水0.99不高于1.028206；风险是日内177/545主概率同步降、亚盘无主低水票，故信心低。负有7家受让水更低、日内177客概率28.1596%升29.4516%、皇冠客29.9512%升30.8756%；风险是主让平半没退、受让独赢未暴砸、八核主胜领先，故仅次选。平有小球较紧与体彩平赔压缩，但外围五巨头不同步、177平28.1943%低于客29.4516%，不能因小球擅抬平首选或次选。首选胜、次选负；AH博塔弗戈-0.25，OU首选小2.5、次选大2.5；拒称强防穿盘或稳胜。"
+        evidence: "最新点概率归一1.000000；客对平差1.2573pp；浅盘骨架/半退本，未满足>=5/7己方低水护主强制条件，保留主胜是多端判断而非套强制条款。"
+      - step: 10
+        name: "风险"
+        answer: "落槌六问：看到主胜仍第一但水位末段逆转；可能错在尚未可见首发与后续共识继续变弱；当前负弱于胜、平略弱于负，绝非可删除；矛盾是7家客低水对欧主低及体彩独压平；身份、截止、源、约束不符就停，当前未见硬阻断；>=15%压力测试：负29.45%由次选覆盖，平28.19%仍漏，信心低且不能作串关核心。F1后续同源主平半报价高于公允且47/3退平手则撤销主让倾向；F2平博/皇冠总球升2.75且大水低于小水则撤销小2.5。触发只作下一次重签复核，不伪称监控已运行。"
+        evidence: "falsifiers F1/F2；信息截止21:05:40，开球07:00；未提前使用临盘、终盘或赛果。"
+    mechanism:
+      graph_genes: "[浅盘平半真防锁平型（抽水最大化与双态概率主权）, 公允恢复门槛护上盘, 亚盘与大小球水位标尺, 三端 (胜/平/负)] | 单次Graphify显式project_path/depth2/1200预算；336候选仅32可见，未用裁剪部分或图中历史错题代替本场证据；演绎链：平半与小水 -> 锁平候选 -> 计算公平与not#1反证 -> 转multi-book公允对照 -> 日内退水削弱信心而不机械反客。"
+      contract_card:
+        selection_and_exclusion: "首选胜、次选负；平局并未排除，只因与客胜差1.26pp且外围平赔不齐压，按冻结概率暂第三。后台主-0.25只需主赢球全赢，平输半、负全输，和首选胜自洽。没有全推下盘，也未以客伤停单点证明上盘。"
+        key_decision: "0/7主低水与日内回水是真实反证，但平半公允1.028206大于0.99，且未新退平手、主概率仍42.35%居首；当前只能削弱主胜，不能直接宣布已弃守。"
+        bookmaker_hypothesis: "假设：主胜约42%的平半盘借打平输半结构和双侧水位分流，日内升主赔/升主水反映对主队优势的回撤；体彩独压平可能管理本地平局敞口。无真实注额，不能证明合谋诱买或平局通杀利润最大。"
+        competing_explanation: "受让方已夺权解释由多家日内主水反抽与双核主胜回落支撑；反证是未超同场公允且主胜仍显著第一。锁平解释有小球与体彩压平，但not#1命中、五巨头非齐压、客概率略高平，故不采纳锁平。客后卫减员支持主胜的叙事亦无法核验消息时点，不给额外概率加成。"
+        net_payout_logic: "三项池净赔付_i/V=O_i*w_i-1，w未知；平半平局时主注净亏半、客注净赢0.5*r_dog，做市收益按两侧真实份额决定。低客水包含退款结算差异，不能由0.91客水独断大额客胜筹码；AH和1X2不同池按各池规模加权，未得规模不算总利润。"
+        evo_block: "【无违背·全量通过】3批resolve实际20项唯一block全部逐项核对；21欧/7亚/7大有真实正数，跨市场CID分离、非滚和时序截止、来源去重、同盘24h谷、8核去水、伤停阵容和三市场均有事件凭证。1129主2.10/平2.71/客3.40、返还87.77%；177为2.31/3.42/3.28、返还97.07%；体彩比例口径平雷达较177 OO-EPC+4.1940pp、主-0.5578pp，只作异方法零售警报，不混OO-EPC池。"
+        derivation_chain: "原工单M1身份/版本/阶段/快照/截止绑定 -> browse/3批resolve10term/skipped空 -> 六查询七表全周期 -> q7源范围和公允 -> 八核OO-EPC -> Graphify与Wiki九路由 -> q8补双核日内锚点及OO-EPC -> not#1转公允共识、三端对质 -> 最终概率和选择冻结 -> 本场全字段ready_to_seal，finish与共享索引留主会话。"
+    falsifiers:
+      - { id: "F1", statement: "主让平半的公允支撑失效", metric: "47及3盘口/主水与同轮177去水公允贴水", trigger: "47与3均新退至平手或更浅，且同轮原平半实水已高于同源公允水；用新Task证据重算，不能沿用本轮概率拼接", deadline: "2026-11-24T07:00:00+08:00", source: "后续M1重签Evo亚盘/欧指及sports-math；本轮仅设检验" }
+      - { id: "F2", statement: "总球空间上调推翻小2.5", metric: "47及3大小球主盘/大水小水", trigger: "两家均由2.5升至2.75或更高且大水低于小水；须同轮新快照核对", deadline: "2026-11-24T07:00:00+08:00", source: "后续M1重签Evo大小球时序；本轮未观测未来" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我们低估了双核主胜与主流水位日内转弱的持续性，把尚未超公允误作主胜足够稳固；若败在平局，则胜/负双选明知漏掉28.19%平局仍未覆盖。此为事前失败预演，不是实际赛果。"
+final_answer:
+  identity: { matchId: "2910980", homeTeam: "博塔弗戈", awayTeam: "圣保罗", kickoffTime: "2026-11-24 07:00" }
+  probabilities: { home: 0.423541, draw: 0.281943, away: 0.294516, devig_method: "devig_oo_epc_batch" }
+  verdict: { primary: "胜", secondary: "负", AH: "博塔弗戈-0.25", OU: "首选小2.5; 次选大2.5", confidence: "低" }
+  evidence: ["q1_2910980", "q2_2910980", "q3_2910980", "q4_2910980", "q5_2910980", "q6_2910980", "q7_scope_2910980", "q8_turn_2910980"]
+  coverage: { constraints_checked: 20, total: 20, failed: 0, source: "resolve", resolve_truncated: false, events_count: 9, truncated_events: [], semantic_calls_count: 3 }
+  source: { db_path: "data/2026-11-23/2910980.db", db_sha256: "8fa8a9a51977ec3807f4c251a4d9da985ab77335413ee3e3a63c53534dd18416", ontology_version: "ontology_v10", task_id: "task_af0f6ee65c194f39a3ee4312e59b44ec" }
+journal_index_row: "| 周一007 | 2910980 | 博塔弗戈 vs 圣保罗 | 胜 / 负 | 博塔弗戈-0.25 | 低 | [cards/2910980.yaml](cards/2910980.yaml) |"
+seven_col_draft: { column3: "博塔弗戈 vs 圣保罗", column4: "胜 / 负", column5: "博塔弗戈-0.25；首选小2.5; 次选大2.5", column6: "日内升主赔降平赔；低信心，防平漏端28.19%" }

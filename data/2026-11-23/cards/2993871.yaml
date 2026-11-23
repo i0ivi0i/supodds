@@ -1,0 +1,127 @@
+worker_receipt: { state: "completed", matchId: "2993871", evo_task_id: "task_05bb4ac9ff0d4d14b48aa8ec603b57b2", ontology_version: "ontology_v10", db_path: "data/2026-11-23/2993871.db", db_sha256: "cc854adef2e8f1e45166f573ad136a7e265884839ef49d1a00069db10bcf4a2b" }
+announce:
+  comprehensive_assessment:
+    match_header: "周一003 | 2993871 | 蒙扎 vs 佛罗伦萨 | 开球 2026-11-24 03:45 | 分析 2026-11-23 21:20"
+    picks: { 1x2_primary: "负", 1x2_secondary: "胜", ah: "佛罗伦萨-0.5", ou: "首选大3.0; 次选小3.0" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜25.0819% / 平24.6787% / 负50.2394%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "非体彩20家全部客赔低于主赔，客赔初至今16降/3升/1平；平博客胜去水47.9737%至50.2394%，皇冠46.4131%至50.5230%，必发48.6437%至49.3701%。"
+      - "六家主流主盘客让半球，香港马会独立主盘客让半一；平博客半球0.97低于同场公允0.990470，皇冠0.93，未见24h内新退档。"
+      - "大小球六家主盘3，平博大0.93/小0.97、皇冠大0.93/小0.95，平博与Bet365初盘2.75升3；支持进球空间偏开放，不支持小球锁平。"
+      - "首选负；次选胜只比平高0.4032个百分点，保留市场原始排序，不虚构独立概率优势；信心低，不作串关核心。"
+    doubts:
+      - "首发0行；本批没有排名、近况、战意、伤停消息发布时间及注额账本，不能判断谁带动价格或真实筹码集中。"
+      - "平博客水0.97仍高于主水0.95；澳彩与香港马会也给主队更低水，客胜防守未获亚盘一致确认。"
+      - "必发仅有报价，没有成交量、买卖深度和实际下注份额，不能把报价变化称作资金流。"
+    contradictions:
+      - "欧-亚有方向张力：非体彩主低客高0/20，而亚盘主低客高3/7；平博和澳彩主低、皇冠客低、三家等水，不能把六家半球算成六票压客。"
+      - "Bet365客赔1.85至1.95与平博2.01至1.96不同向，初始定价与起始时间不同；最新去水客胜49.7343%与50.2394%接近，不能用长周期不同向冒充临盘全面反客。"
+      - "体彩客胜1.60显著低于平博1.96，返还87.72%对97.37%；比例口径客胜雷达差+4.5878pp仅是异方法警示，不入8家OO-EPC均值。"
+    confidence: "低"
+    risks:
+      - "主胜25.0819%、平24.6787%均大于15%；负/胜双选漏掉约四分之一平局，次选不是无风险对冲。不能伪称本双选覆盖平。"
+      - "最后已知平博亚盘距开球7.2h、皇冠7.0h；尚未观测的临盘与终盘不能推断，首发更新可改变排序。"
+      - "大3.0恰3球走水，低于3球全输；盘口是结算门槛，不能据此证明4球以上概率，未算进球分布。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "2993871", league: "意甲", homeTeam: "蒙扎", awayTeam: "佛罗伦萨", kickoffTime: "2026-11-24 03:45", analysisTime: "2026-11-23 21:20" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "中盘/客让半球 ; no_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "47客方视角：11-04 21:48 -0.5@1.01 -> 11-05 01:11 -0.25@0.82 -> 11-06 03:46 -0.5@1.00 -> 11-16 02:00 -0.5@0.93 -> 11-23 12:12 -0.5@1.01 -> 18:30 -0.5@0.95 -> 20:35 -0.5@0.97；3：11-05 09:18 -0.25@0.85 -> 11-06 15:53 -0.5@1.01 -> 11-23 13:10 1.02 -> 18:31 0.92 -> 20:44 0.93；1：11-16 22:10 -0.5@0.96 -> 11-23 11:13 0.95。"
+      euro_1x2: "177：11-04 21:48 3.49/3.62/2.01 -> 客极高11-05 01:11 2.09 -> 客极低11-16 02:00 1.93 -> 11-23 20:35 3.84/3.90/1.96；545：11-05 09:18 3.25/3.90/2.10 -> 11-23 18:31客1.92 -> 20:44 3.70/3.90/1.93；115：3.25/3.60/2.05 -> 11-18 20:36客1.85 -> 11-23 19:02 3.50/3.70/1.91。"
+      ou_line_water: "47：11-04 21:48 2.75@0.86/0.94 -> 22:18 2.75@0.81/1.00 -> 11-05 04:36 3@0.99/0.83 -> 11-23 18:24 3@1.00 -> 20:05 3@0.95/0.95 -> 20:26 3@0.93/0.97；3：11-05 09:18 3@1.01/0.85 -> 11-18 00:46 3@1.04/0.84 -> 11-23 20:18 3@0.92/0.96 -> 20:39 3@0.93/0.95；8：2.75 -> 3 -> 11-22 23:34 3.25 -> 11-23 05:42 3 -> 20:31 3@0.90/0.95。"
+      tier_divergence: "尖锐177客50.2394%、商业545客50.5230%/281客49.7343%、哨兵115客50.0584%/82客48.3550%/80客47.9726%、交易所2客49.3701%/马会432客54.4360%；全21家主胜升/降/平=18/2/1、客胜降/升/平=17/3/1；市场偏客但水位不一致。"
+      tension_scalars: { delta_p_pin: "+2.27pp（客胜，工具回执）", revert_ratio: "客赔率Δ_surge=+0.08、Δ_revert=-0.13，162.5%；非概率回吐；delta_w_late: +0.02（47，谷距2.1h）；delta_over_late: -0.02（47，谷距0.4h）", ah_euro_gap: "-0.4945pp（47半球双边等收益与177 OO-EPC；方法不同，仅核对）；公允水0.990470，残差-0.020470" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 0 }
+    wiki_hits:
+      - { page: "features/asian-handicap-euro-mapping.md#2.2及2.5", status: "stable", not_check: "核对客让视角与半球无退本；未对香港马会半一以1X2反推净胜球公允水；未以单独升水断弃守", trigger: "47客半球0.97对177客概率0.502394，q7_scope实算公允0.990470", effect: "实盘半球与50.24%粗档吻合，0.02回水不足以证明弃守；不据此宣称投注正期望" }
+      - { page: "features/de-vigging-oo-epc.md#1.3", status: "stable", not_check: "实际传8家非体彩；1129只作独立雷达；本场不是深盘且平博客概率上升，未满足掩护出货组合", trigger: "177、545、2客胜去水均提高，281长周期回落但最新趋同", effect: "保留客胜第一，同时将亚盘水位分歧列风险，禁止零售杀水推翻全部外围证据" }
+      - { page: "features/odds-timeseries-dynamics.md#1.1及1.2", status: "stable", not_check: "客赔率序列不混水位或跨盘；谷点只用<=24h同盘口；未观测临终盘不补造", trigger: "177客2.01->2.09->1.93->1.96；47半球谷0.95距最新2.1h", effect: "分离长期波动与本日回抽，不把多日前0.93误作本日谷点" }
+      - { page: "features/handicap-tier-taxonomy.md#3.1", status: "stable", not_check: "半球属中盘，不将名气当作应深让证据；未把3球盘口当进球上限", trigger: "六家客让0.5与香港马会客让0.75主盘", effect: "按半球无退本执行，不挪用深盘强制派发与净胜两球结论" }
+      - { page: "features/bookmaker-io-and-biases.md#1.2", status: "stable", not_check: "无真实注额，未由低赔推断最小赔付或真实资金；NFL样本不作为本场因果证据", trigger: "1129客1.60与177客1.96但两方筹码占比未知", effect: "操盘动机保留假设，只列条件净赔付不填虚构筹码" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_05bb4ac9ff0d4d14b48aa8ec603b57b2"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 8
+      semantic_calls_count: 3
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 terms；3批skipped=[]；20项唯一block约束；browse1次不计入Task semantic_calls"
+      euro_coverage: "FULL 21/21；核心4家齐；缺项0"
+      db_path: "data/2026-11-23/2993871.db"
+      db_sha256: "cc854adef2e8f1e45166f573ad136a7e265884839ef49d1a00069db10bcf4a2b"
+      odds_cutoff: "2026-11-23T21:05:40+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL 21/21；AH7/7；OU7/7；阵容0行有M1全端点凭证"
+      coverage_manifest:
+        - { dimension: "比赛信息", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false" }
+        - { dimension: "双边伤停", table: "球队基本情况", expected_rows: 4, observed_rows: 4, state: "present", event_id: "q1_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 主2客2" }
+        - { dimension: "阵容", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; M1工单20端点/七表0违规，快照21:02:10；非采集失败推断" }
+        - { dimension: "欧指21机构", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 每行三项正数" }
+        - { dimension: "欧指全周期", table: "欧指变盘", expected_rows: 813, observed_rows: 813, state: "present", event_id: "q2_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 813源行压缩至21机构完整时序摘要；1x2d.js/截止内/开球前" }
+        - { dimension: "亚盘静态切片", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 静态不代替主盘" }
+        - { dimension: "亚盘七机构时序", table: "亚盘变盘", expected_rows: 224, observed_rows: 224, state: "present", event_id: "q5_2993871", summary_event_id: "q3_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 2/26/14/27/112/40/3源行，七机构关键帧完整；仅非滚/截止内" }
+        - { dimension: "大小静态切片", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false" }
+        - { dimension: "大小七机构时序", table: "大小球变盘", expected_rows: 189, observed_rows: 189, state: "present", event_id: "q6_2993871", summary_event_id: "q4_2993871", count_event_id: "q7_scope_2993871", result: "ok; truncated=false; 3/18/17/18/94/37/2源行，七机构关键帧完整；仅非滚/截止内" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(task_05bb4ac9ff0d4d14b48aa8ec603b57b2)" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "2993871+2026-11-23T21:20+08:00", odds_companies_time: "analysis_phase=prematch；snapshot_captured_at=2026-11-23T21:02:10+08:00；evidence_cutoff_at=2026-11-23T21:05:40+08:00；M1独占探针ev_m1_probe由工单签发；六查询绑定原Task/版本，q7补齐源范围及公允折算；events_count=工单M1探针1+本Worker7，主会话按官方回执验签；源哈希沿用签发凭证未重造；Graphify1200预算结果部分裁剪，仅用可见节点导航并读本地正文；公允折算为SQL核算非attested运行；未用记忆代替当场取数", injury_source: "q1_2993871；主队梅耶中卫受伤、弗洛伦索中前卫受伤；客队庞格拉契奇中卫腘绳肌、帕里西左后卫十字韧带；首发0行；消息时间未知" }
+    decision:
+      context: { injury_verification: "双边2/2真实表行；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；【定价已消化】仅指当前报价已可见该批伤停，不能证明消息逐人充分消化", motivation: "未采集战意与赛程背景，不凭队名推断", not_collected: "按设计不采集" }
+      primary: "负"
+      secondary: "胜"
+      three_dimensions: { winner: "首选负；次选胜", margin: "佛罗伦萨-0.5", total_goals: "首选大3.0; 次选小3.0" }
+      probabilities: { home: 0.250819, draw: 0.246787, away: 0.502394, source: "平博177最新OO-EPC；完成三盘对质后原值冻结，无另行主观概率加成" }
+      confidence: "低"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初盘骨架中盘，以47客让半球为锚，3从客平半起、1客半球起，依据taxonomy§3.1半球至半一中盘。47四点t0=11-04 21:48客半球1.01、t_ext1=11-05 01:11客平半0.82、t_ext2=11-16 02:00客半球0.93、t_latest=11-23 20:35客半球0.97；跨盘不相减。最新同盘24h峰1.01、谷0.95距2.1h，delta_w_late=+0.02；3峰1.02、谷0.92距2.2h、最新0.93，delta=+0.01。47/3/8/12/42均same_line_trough_found，1/48=no_movement指本窗口无合格前谷，不代表全周期绝无变动。实盘六家半球符合177客50.24%粗档；0.97低于公允0.990470，但高于对手0.95，方向不齐。"
+        evidence: "q3_2993871、q5_2993871、q7_scope_2993871；亚盘主低客高3/7；1主低、3客低、8等水、12等水、42等水、47主低、48主低；无合法空槽。"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21家全部实到，非体彩0/20主低客高，主胜2降17升1平、客胜16降3升1平。177 t0客2.01、ext1=11-05 01:11客2.09、ext2=11-16 02:00客1.93、latest客1.96；固定客赔率口径Δ_surge=+0.08、Δ_revert=-0.13，绝对回吐162.5%，末段自ext2+0.03，不能混称单调降赔。八核OO-EPC客胜区间47.97%至54.44%，177/545/2升、281降，最新方向仍客第一。20家六分类：主降2(16/281)、主升17(2/81/82/90/104/110/115/177/255/386/432/474/482/545/649/800/826)、主平1(80)；客降16(80/81/90/104/110/115/177/255/386/432/474/482/545/649/800/826)、客升3(2/16/281)、客平1(82)。体彩另主升/客降。"
+        evidence: "q2_2993871；sports-math devig_oo_epc_batch count=8/errors=[]，不含1129；平博返还94.31%至97.37%。"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 47 t0=11-04 21:48 2.75大0.86、ext1=22:18同盘0.81、ext2=11-05 04:36升3大0.99、latest=11-23 20:26 3大0.93；不跨盘计算位移。3固定3球t0大1.01、ext1=11-18 00:46 1.04、ext2=11-23 20:18 0.92、latest20:39 0.93，Δ_surge=+0.03、Δ_revert=-0.11、末段+0.01。47本日峰1.00、谷0.95距0.4h、delta_over_late=-0.02；3谷0.92距0.4h、delta=+0.01。3/8/12/42/47有同盘谷；1/48无本窗口前谷。主流3球偏大，与中盘客胜可相容，无法证明净胜两球；Bet3653.25退3是相反证据。"
+        evidence: "q4_2993871、q6_2993871；七家实到：1/3/8/12/42/47为3、48为3.25；无中盘变化的1/48不补造四个不同时间点。"
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "仅确认意甲身份、主客和开球；没有积分近况、战意、轮换资料。用Tversky小数定律与Gilovich热手视角约束队名联想，不能把名气强等于应让一球，也不凭单场旧案例反客。", evidence: "q1_2993871仅5行，不含积分字段；基本面缺口如实保留。" }
+      - { step: 6, name: "伤停", answer: "[W4] 同屏：主队梅耶5号中卫受伤、弗洛伦索90号中前卫受伤；客队庞格拉契奇5号中卫腘绳肌、帕里西65号左后卫十字韧带。[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。标签【定价已消化】为工作假说，含义是当前盘赔与该批伤停同在快照中；无消息时间，不能证明精确已消化，更不能将客后卫伤停单独变成弃守。", evidence: "q1_2993871；M1工单20端点0违规；q7_scope球队维度=伤停4/比赛1/阵容0。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚：档位吻合但同侧水位方向矛盾，177客第一而47主低水、3客低水；亚-大：半球与3球偏开放没有必然冲突，不能从总球推出净胜球；欧-大：客胜第一、平赔3.90与偏大相容但不证明平局不可能。Constantinou与Hegarty的结算对齐先于意图识别；Levitt纠偏：无筹码账本不能把体彩低赔说成庄家最怕客胜。当前并非浅盘平半，不调用锁平战法not阈值，亦不是深盘派发。", evidence: "q2/q3/q4_2993871；177与47时间同为20:35；q7_scope残差-0.020470、亚欧概率差-0.4945pp；不同去水假设不称严格同值。" }
+      - { step: 8, name: "变动", answer: "早期平博/皇冠由客平半回半球，当前日内客方降水再微回；欧指177/545/2最新偏客，Bet365相对极早低客赔去泡沫后回到近50%定价。大小球47早期升3后偏大，8短暂3.25退3；更新时差很大，澳彩11:13、马会18:56不能当20:35同步跟单。没有注额和消息时标，谁先动只记录报价时间，不推断内幕。", evidence: "q2_2993871至q6_2993871；状态均非滚且截止内；未来临盘/终盘窗口未观测。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端：负有20家客赔较低、八核客胜第一、六家半球未新退档及公允水不松；风险是平博未给客低水、客仅约50%。胜有47/1/48主低水和澳彩主概率28.90%，但主赔多数上升、六家不放平手，故弱于客胜。平有半球打平全输与首发未知的风险，但177去水平24.68%略低主25.08%，主流平赔偏高且总球3未锁小，不能机械抬成第二。首选负、次选胜，胜只领先平0.40pp，二者极易交换；不将第三端写成必败。亚盘选佛罗伦萨-0.5，大小首选大3.0、次选小3.0；不声称两球大胜。", evidence: "decision点概率归一1.000000；sports-math八核与q3_2993871水位对质；中盘骨架不触发深盘反锁。" }
+      - { step: 10, name: "风险", answer: "落槌六问：看到的是客胜约50%与半球主盘，亚盘水位分流；可能错在首发与未见的临盘改价；胜弱于负但只略强于平；矛盾为欧指偏客与47主低水、Bet365早盘方向；若身份/源/时点或七表缺口即停，当前无该阻断；>=15%压力测试：胜25.08%、平24.68%均不能忽略，次选胜对冲主胜但漏平，漏端24.68%明确暴露，信心低且不作串关核心。F1为多家新退客平半并且177客概率降至主平以下；F2为两家大小退至2.75且小水低于大水，撤销大3偏向。两者仅后续重签复核触发，不偷看未来。", evidence: "falsifiers F1/F2；当前截止2026-11-23T21:05:40+08:00；未来信号未发生或未观测，不能宣称已核验。" }
+    mechanism:
+      graph_genes: "[欧亚双盘理论折算标尺与去泡沫/弃守双态辨析, 水位是否穿阈的证据, 亚盘半球盘结算 (-0.5, -1.5, +0.5; 无走水)] | Graphify单次BFS depth2/project_path显式，1832节点图中返回297节点候选，仅可见30节点，未引用裁剪部分；演绎链：客胜去水约50% -> 同时点客半球公允核对 -> 日内微回水与跨流派分歧 -> 保留客胜但降信心。图谱索引含旧标签，仅以当轮正文为准，不造历史错题命中。"
+      contract_card:
+        selection_and_exclusion: "负首选，胜次选；胜的受让低水支持不及负的跨流派独赢与半球档位支持；平只比胜低0.40pp，不作硬排除。未全推下盘，不用客队伤停替代盘口证据；AH客-0.5和负首选同向。"
+        key_decision: "公允半球水0.990470对实际0.97，比欧指略紧；但实际高于对手0.95且主低3/7，故只保留客胜第一，不包装成一致强防。"
+        bookmaker_hypothesis: "假设：商业与尖锐报价围绕客胜约一半概率定价，通过半球门槛和双边水位分流；体彩额外压客赔可能是零售敞口管理。没有真实注额，不能证明诱买、阻热或实际最小赔付赛果。"
+        competing_explanation: "客队受捧诱上亦可解释体彩低客赔与47主低水；反证是177/545/2客概率上移且主流半球未退，实际客水不高于公允。小球锁平解释因主盘3和大球相对低水缺支持；胜和平近乎并列不能装作明确区分。"
+        net_payout_logic: "三项单池净赔付_i/V=O_i*w_i-1；本场w_i未知，只能比较3.84*w_H、3.90*w_D、1.96*w_A的条件支出，不能按高赔端等于真空端认定最小赔付，也不能把不同机构与AH/OU池直接相加。"
+        evo_block: "【无违背·全量通过】3批resolve实际返回20项唯一block而非模板示例21项；逐项覆盖七表、身份、名册/CID分离、伤停与阵容、OO-EPC、主盘水位、三市场、时序与源去重、24h同盘谷、全链、跨流派与体彩雷达。1129客1.60/返还87.72%对177客1.96/返还97.37%，原始隐含差11.4796pp、体彩比例口径雷达较OO-EPC+4.5878pp，异方法不得作为纯概率误定价证据。"
+        derivation_chain: "M1原task/版本/快照/截止核对 -> browse及3批10term resolve无skipped -> 六查询七表无截断 -> q7真实源范围及折算 -> 八核OO-EPC -> Graphify导航/九路由无完整战法命中，采用特征正文 -> W1-W7与三端 -> 冻结原概率 -> 全字段分卡ready_to_seal，官方finish留主会话。"
+    falsifiers:
+      - { id: "F1", statement: "客胜公允半球支持被多家同向新退档推翻", metric: "47与3主盘/177客胜OO-EPC相对主平排序", trigger: "47及3均由客-0.5新退至客-0.25或更浅，且177客胜OO-EPC不再为三端最大；需新快照任务确认", deadline: "2026-11-24T03:45:00+08:00", source: "后续M1重签Evo查询+同轮sports-math；本轮仅设检验，不宣称已观测" }
+      - { id: "F2", statement: "总进球空间回撤推翻大3.0首选", metric: "47及3大小球主盘和双边净水", trigger: "两家主盘均由3退至2.75或更低，且小球水低于大球水；需同步新快照复核", deadline: "2026-11-24T03:45:00+08:00", source: "后续M1重签Evo大小球时序；本轮未观测未来" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我们把约50%的客胜报价优势转为首选时，低估了主队受让低水或首发变化；若败在平局，负/胜双选明知漏掉24.68%的平端仍未覆盖。此为事前失败预演，不是实际赛果。"
+final_answer:
+  identity: { matchId: "2993871", homeTeam: "蒙扎", awayTeam: "佛罗伦萨", kickoffTime: "2026-11-24 03:45" }
+  probabilities: { home: 0.250819, draw: 0.246787, away: 0.502394, devig_method: "devig_oo_epc_batch" }
+  verdict: { primary: "负", secondary: "胜", AH: "佛罗伦萨-0.5", OU: "首选大3.0; 次选小3.0", confidence: "低" }
+  evidence: ["q1_2993871", "q2_2993871", "q3_2993871", "q4_2993871", "q5_2993871", "q6_2993871", "q7_scope_2993871"]
+  coverage: { constraints_checked: 20, total: 20, failed: 0, source: "resolve", resolve_truncated: false, events_count: 8, truncated_events: [], semantic_calls_count: 3 }
+  source: { db_path: "data/2026-11-23/2993871.db", db_sha256: "cc854adef2e8f1e45166f573ad136a7e265884839ef49d1a00069db10bcf4a2b", ontology_version: "ontology_v10", task_id: "task_05bb4ac9ff0d4d14b48aa8ec603b57b2" }
+journal_index_row: "| 周一003 | 2993871 | 蒙扎 vs 佛罗伦萨 | 负 / 胜 | 佛罗伦萨-0.5 | 低 | [cards/2993871.yaml](cards/2993871.yaml) |"
+seven_col_draft: { column3: "蒙扎 vs 佛罗伦萨", column4: "负 / 胜", column5: "佛罗伦萨-0.5；首选大3.0; 次选小3.0", column6: "全周期升主赔升平赔、降客赔；低信心，防主胜与平局近似并列" }

@@ -1,0 +1,151 @@
+worker_receipt: { state: "completed", matchId: "3003951", evo_task_id: "task_c7f2684c5e71474097504a85f2fc54f0", ontology_version: "ontology_v10", db_path: "data/2026-11-23/3003951.db", db_sha256: "331d669d021e4ce216edef6447e4c77e1d6b05a94a56229a1ded472602702254" }
+announce:
+  comprehensive_assessment:
+    match_header: "周一005 | 3003951 | 布伦特福德 vs 埃弗顿 | 开球 2026-11-24 04:00 | 分析 2026-11-23 21:17"
+    picks: { 1x2_primary: "负", 1x2_secondary: "平", ah: "埃弗顿+0.25", ou: "首选大2.5; 次选小2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜42.5356% / 平27.2403% / 负30.2241%（平博177；市场基准，非最终综合概率）"
+    coverage: "FULL(21/21)；亚盘7/7、大小球7/7正数报价；香港马会大小球陈旧单列"
+    key_points:
+      - "平博初主让0.5@0.90/0.92，11-11降平半；11-23 19:44主水0.94，20:44反抽1.00/0.93，日内+0.06。皇冠0.95至1.02/0.87，+0.07；7家当前均主高客低。"
+      - "20家非体彩主胜初末0降20升、客胜19降0升。平博OO-EPC主胜51.1385%至42.5356%，客胜23.8906%至30.2241%；当前8核主胜仍全部居首，不冒称客胜已夺概率第一。"
+      - "平半主方公允水1.030766，平博实水1.00低于公允，是强反证；但日内同盘回弹+0.06且1.00>=客水0.93，命中当前手册N型破防强锁，后台守客受让、前台负/平，低信心。"
+      - "6家大小球当前2.5，大水0.82至0.87、小水0.98至1.05；降档后大球较紧，首选大2.5仅弱倾向。香港马会2.75@0.93/0.77为11-19旧价，不作同步反向新票。"
+    doubts:
+      - "主队8条伤停含2条疑似，客队1条；不能称8名确认缺阵或核心全灭。首发0行，消息首次公开时刻与替补能力无存证。"
+      - "截止21:05:40距开球约7小时；最后3小时和最后1小时未观测。N型仅为当前24h同盘信号，不称终盘确认。"
+      - "无真实注额、成交量、排名、近期战绩或战意信息，不能由报价唯一反推资金与庄家意图。"
+    contradictions:
+      - "欧-亚：主胜42.5356%第一且平半实水低于公允，支持去泡沫；7/7客低水及多家主水反抽支持受让端。公允反证未被消除，结论受本地N型强锁约束。"
+      - "亚-大：让球退半球至平半与总盘2.75降2.5同向收缩，但降档后6家大球低水，不推出小球锁死或平局最高。"
+      - "欧-大：客胜概率高于平局、大2.5较紧与胜负分流相容；平赔普遍3.4以上，平只作防守次选，不硬套锁平树。"
+    confidence: "低"
+    risks:
+      - "最终31%/33%/36%为本地规则约束下的主观综合点概率，未做样本外校准；与市场42.5356%/27.2403%/30.2241%分源冻结，非OO-EPC输出或客观真概率。"
+      - "主胜是最强反证：8核均列第一；平博近期主赔2.40回落2.31、客赔2.98回升3.22。负/平不覆盖主胜，不称全风险对冲。"
+      - "抽水可使双边均低于各自零期望公允水；客水更低不等于客受让有正期望。没有真实注额不证明RLM、筹码真空或内部收割。"
+      - "Graphify合并查询显示55/438节点并明确截断；只取已显示节点定位正文，未读部分不当已核验反例，未引用特定历史赛果。"
+      - "伤停没有行级采集时点；只沿用M1快照证明本批可见性，不推断伤停与每次变盘的因果。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3003951", league: "英超", homeTeam: "布伦特福德", awayTeam: "埃弗顿", kickoffTime: "2026-11-24 04:00", analysisTime: "2026-11-23 21:17" }
+    regime: { league_tier: "五大联赛", ah_tier_and_refund: "初主让半球/no_refund -> 当前浅盘主让平半/half_refund", ou_tier: "2.75开放大球 -> 2.5标准" }
+    market_vector:
+      ah_line_water: "CID47：11-04 21:42 半球0.90/0.92 -> 11-07 05:16半球0.81/1.05 -> 11-08 23:53半球1.06/0.81 -> 11-11 02:33平半0.82/1.07 -> 11-22 07:49平半1.08/0.84 -> 11-23 12:57同盘高点1.04 -> 19:44谷点0.94 -> 20:44最新1.00/0.93；谷点距最新1.0h、最新距开球7.3h。CID3：初半球0.93/0.95 -> 11-18平半0.83/1.05 -> 11-23 00:01高点1.05 -> 19:44谷点0.95 -> 21:00最新1.02/0.87，谷点距最新1.3h。"
+      euro_1x2: "CID177：11-04 21:42 1.89/3.68/3.83 -> 11-07 05:16主最低1.81、客最高4.22 -> 11-22 07:49主最高2.40、客最低2.98 -> 11-23 15:23平最低3.50 -> 20:44最新2.31/3.56/3.22；CID545：1.93/4.00/3.70 -> 11-22主最高2.38、客最低2.96 -> 11-23 21:00最新2.31/3.50/3.10；CID115：2.00/3.50/3.50 -> 11-22主最高2.25、客最低2.90 -> 11-23 19:52最新2.20/3.40/3.10。"
+      ou_line_water: "CID47：11-04 21:42 2.75@0.94/0.86 -> 11-21 02:58 2.5@0.85/1.03 -> 11-23 12:41 2.75@1.04/0.85 -> 12:43 2.5@0.83/1.05 -> 15:23同盘高点0.88 -> 15:26谷点0.87 -> 18:28最新2.5@0.87/1.04，delta=0；CID3：2.75@0.96/0.90 -> 11-21 2.5@0.84/1.04 -> 11-23 20:31谷点0.84 -> 20:42最新2.5@0.85/1.04，delta=+0.01。"
+      tier_divergence: "尖锐177主42.5356%；商业545主42.0088%、281主42.8157%；哨兵115主43.2638%、82主42.5523%、80主42.3839%；交易所2主42.6225%，8核主均第一。AH7家客低水。体彩1129最新2.25/2.92/2.84、返还87.79%，标称返还近似剪刀差胜-3.518pp/平+2.825pp/客+0.688pp，独立于OO-EPC池。"
+      tension_scalars: { delta_p_pin: "主-8.60pp/平+2.27pp/客+6.33pp", revert_ratio: "未到最后3小时且跨盘起点不可混算，全周期回吐率不填；24h delta_w_late：47=+0.06、3=+0.07、8=+0.05、12=+0.05、42=+0.06、48=+0.07、1=-0.02；47 OU delta=0.00", ah_euro_gap: "平半与42.5356%粗档相配；非概率差：平博贴水残差-0.030766、皇冠-0.010766，未把贴水差伪写为胜率差" }
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 2
+      routes: { "1": "不匹配：热门欧指未下调", "2": "匹配：退档升水后日内回踩再反抽，核查假摔反证", "3": "匹配：停平半且平赔初末收紧，核查而非直接采纳锁平", "4": "不匹配：非深盘、大小未走高", "5": "不匹配：非深让", "6": "不匹配：无跳深盘高平组合", "7": "不匹配：普通胜平负已开；只附带隔离零售报价", "8": "不匹配：伤停8条但未反升深盘低水", "9": "不匹配：商业主赔初末上调、标杆非平稳" }
+    wiki_hits:
+      - { page: "features/handicap-tier-taxonomy.md#1.2、2.1", status: "stable", not_check: "核对主让方向、半退结算；当前非平手或深盘，不套盘浅必上；大小盘不作进球上限", trigger: "q3/q5：CID47半球退平半，7家当前0/0.5", effect: "客+0.25客胜全赢、平赢半、主胜全输，后台方向只依实际结算" }
+      - { page: "features/asian-handicap-euro-mapping.md#2.2、2.5、4.1", status: "stable", not_check: "同源同点平博三端，己方胜率作分母；四分盘不用双边倒数作真实概率，不误用整球欠识别", trigger: "q7：主公允1.030766、客公允0.970152，平博实1.00/0.93", effect: "保留平半公允护主反证；双边均低于零期望水，客低水不足以证明正期望或弃守" }
+      - { page: "playbooks/head-fake.md#四", status: "stable", not_check: "没有把跨日1.08当日内谷点；未到最后3h，不称终盘收网；英超非低流动性友谊赛", trigger: "q3平博19:44的0.94至20:44的1.00、皇冠+0.07、必发初末1.97至2.34", effect: "排除已完成假摔复位；按当前手册N型破防守受让，近期欧指回补和公允水保留为竞争解释" }
+      - { page: "features/de-vigging-oo-epc.md#1.2、1.3", status: "stable", not_check: "8家非体彩真实初末报价交sports-math且errors=[]；未用比例近似替代OO-EPC，未把单家概率当最终预测", trigger: "177主51.1385%至42.5356%、8核主均第一", effect: "市场基准独立冻结；综合主观概率另列并降信心，不谎称去水显示客胜第一" }
+      - { page: "features/lineup-bayesian-dynamics.md#1.2、4.1、五", status: "stable", not_check: "q1无首发及消息时点，不按伤停人数机械扣分；2疑似不改写为确认缺阵", trigger: "q1主8条客1条，亚盘退档非伤停逆势升深盘", effect: "【定价已消化】仅作待核解释，不凭人数确认弃守，不把伤停当第二份独立盘口证据" }
+      - { page: "features/bookmaker-io-and-biases.md#1.2、2.1、4.1、五", status: "stable", not_check: "无注额账本，不用NFL样本冒充本场足球证据；资金与意图均标假设", trigger: "公开21机构三盘但无资金份额", effect: "三端净赔付按条件解释，不宣称已识别真实最小赔付端或内幕" }
+      - { page: "features/odds-timeseries-dynamics.md#1.1、1.2", status: "stable", not_check: "物理ASC、截止、非滚球一致；开球前7h非最后3h；跨盘位不算同量纲回吐", trigger: "q2-q6主流最新距开球7-12h，HK OU107.9h", effect: "只确认截至当前日内反抽，临终盘未观测；旧OU不与6家最新同步计票" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_c7f2684c5e71474097504a85f2fc54f0"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 8
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 mentions；3批skipped=[]；实际20个不同block约束，不抄模板21"
+      euro_coverage: "FULL 21/21三项正数；核心177/281/545/80齐；非体彩20/20"
+      db_path: "data/2026-11-23/3003951.db"
+      db_sha256: "331d669d021e4ce216edef6447e4c77e1d6b05a94a56229a1ded472602702254"
+      odds_cutoff: "2026-11-23T21:05:40+08:00"
+      analysis_phase: "prematch"
+      snapshot_captured_at: "2026-11-23T21:03:04+08:00"
+      binding_verification: "M1工单声明20端点七表0违规及ev_m1_probe一行独占，沿用签发SHA、快照与截止；Worker未重读源DB或任务JSON。resolve均回ontology_v10，q1为3003951/英超/布伦特福德/埃弗顿/周一005/11-24 04:00，身份与签发一致；六查询固定prematch及截止。"
+      devig: "OO-EPC"
+      coverage: "FULL21/21 + AH7/7 + OU7/7，无报价空槽；阵容0行未发布"
+      coverage_manifest:
+        - { dimension: "比赛信息", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3003951", count_event_id: "q1_3003951", result: "ok; truncated=false; 独占3003951" }
+        - { dimension: "伤停", table: "球队基本情况", expected_rows: 9, observed_rows: 9, unit: "injury_rows", raw_range_rows: 9, state: "present", event_id: "q1_3003951", count_event_id: "q8_3003951_coverage_counts", count_scope: "本场球队基本情况 WHERE 数据类型='伤停'，与q1同一伤停范围", result: "取数与真实范围计数均ok; truncated=false; 9/9条，主8客1，主含2疑似" }
+        - { dimension: "阵容", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3003951", count_event_id: "q1_3003951", result: "0行未发布；M1工单20端点通过；当前批次缺口，非已确认22人" }
+        - { dimension: "欧指21CID静态动态合一", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003951", count_event_id: "q2_3003951", result: "ok; truncated=false; 21/21三项正数；静态返还一致核对" }
+        - { dimension: "欧指变盘21CID压缩时序", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003951", count_event_id: "q2_3003951", result: "ok; truncated=false; 1x2d.js；行数为机构聚合非物理流水总数" }
+        - { dimension: "亚盘7CID静态与同盘谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003951", count_event_id: "q3_3003951", result: "ok; truncated=false; 静态切片及7家动态正水齐全" }
+        - { dimension: "大小球7CID静态与谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003951", count_event_id: "q4_3003951", result: "ok; truncated=false; CID48陈旧报价单列" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 52, observed_rows: 52, unit: "keyframe_rows", raw_range_rows: 271, observed_cids: 7, state: "present", event_id: "q5_3003951", count_event_id: "q8_3003951_coverage_counts", count_scope: "同q5的7CID、截止21:05:40+08:00、开球前非滚范围及去重/转盘/极值选择条件", result: "取数与计数均ok; truncated=false; 52/52帧，各7/9/6/7/12/7/4帧；源范围271条物理流水，单位分列不混比" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 39, observed_rows: 39, unit: "keyframe_rows", raw_range_rows: 145, observed_cids: 7, state: "present", event_id: "q6_3003951", count_event_id: "q8_3003951_coverage_counts", count_scope: "同q6的7CID、截止21:05:40+08:00、开球前非滚范围及去重/转盘/极值选择条件", result: "取数与计数均ok; truncated=false; 39/39帧，各4/4/7/7/7/8/2帧；源范围145条物理流水，单位分列不混比" }
+        - { dimension: "公允水及标称返还剪刀差补查", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q7_3003951_fair_crosscheck", count_event_id: "q7_3003951_fair_crosscheck", result: "ok; truncated=false; 已验证OO-EPC数值作代数输入；非attested" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task(task_c7f2684c5e71474097504a85f2fc54f0)", event_count: 12, native_tool_call_count: 9, semantic_call_count: 3, error_count: 0 }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3003951+2026-11-23T21:17+08:00", odds_companies_time: "官方task七表六查询+2补查均不截断；q8真实范围计数：伤停9条、AH271流水对应52关键帧、OU145流水对应39关键帧；非体彩20、AH7、OU7；全在截止内且开球前；主流最新距开球7-12h、HK OU107.9h，未来临终盘未观测", injury_source: "q1_3003951；M1快照21:03:04；9伤停0阵容；无消息公开时刻" }
+    decision:
+      context: { injury_verification: "【定价已消化】仅待核解释，未证明首次入价；主8条中6条确定描述、2疑似，客1条暂停；22人首发未发布", motivation: "无可靠排名、战绩、积分形势与轮换信息，不推定", not_collected: "按设计不采集真实注额、资金流、战意采访；本批未发布首发" }
+      primary: "负"
+      secondary: "平"
+      three_dimensions: { winner: "负/平，客不败；主胜为强竞争解释", margin: "埃弗顿+0.25", total_goals: "首选大2.5; 次选小2.5" }
+      probabilities: { home: 0.31, draw: 0.33, away: 0.36, source: "主观综合、未校准；平博最新OO-EPC为独立市场锚，非此三值" }
+      confidence: "低"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初主让半球、现平半半退本，非深盘。7家主高客低，平博19:44至20:44主水0.94至1.00、+0.06；皇冠+0.07。平博1.00低于同场公允1.030766，不能仅据退档称弃守；但满足当前手册日内N型反抽且己方水>=对手水的强锁，后台守埃弗顿+0.25。"
+        evidence: "q3/q5/q7；平博四点：初0.5@0.90、11-23同盘高1.04、谷0.94、最新1.00；谷距最新1.0h；皇冠对应0.5@0.93、同盘高1.05、谷0.95、最新1.02。跨半球和平半不算回吐率。"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21家实到、20家非体彩主胜全初末上调，客胜19家下降、必发持平；8家OO-EPC都仍主胜第一。尖锐、商业、哨兵、交易所方向虽初末看弱主，近期平博主2.40至2.31又回补。全周期位移不替代当前水平，体彩只作偏见雷达。"
+        evidence: "q2及sports-math8核；177最新42.5356/27.2403/30.2241%，初51.1385/24.9709/23.8906%；必发最新42.6225/27.6514/29.7262%；澳门最新42.3839/24.4813/33.1348%。"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 平博2.75至2.5后大球0.87、小球1.04；6家2.5均大低小高，首选大2.5但仅弱倾向，次选小2.5。没有深盘，不采纳大小球深盘卡口树；没有总进球分布，不由盘口给出比分或精确OU概率。"
+        evidence: "q4/q6：平博11-23 12:41 2.75@1.04/0.85 ->12:43 2.5@0.83/1.05 ->15:23同盘高0.88 ->15:26谷0.87 ->18:28最新0.87/1.04，delta0；HK2.75为11-19旧记录；大2.5需总进球>=3全赢、<=2全输。"
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - step: 5
+        name: "基本面"
+        answer: "只确认英超和身份，不脑补排名、近况或战意。Tversky小样本与Gilovich热手审计仅作防叙事边界，不把主场、名气或单场胜负当实力证明，不引用缺失战绩。"
+        evidence: "q1仅比赛/人员；无可读积分与战绩字段。未用外部球队近况替代当前task证据。"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] 主队：席尔瓦中前卫受伤、F.卡瓦略前腰受伤、安东尼米兰博前腰疑似、A.希基右后卫受伤、柯林斯中卫受伤、亨利左后卫疑似、弗罗中锋脚部手术、蒂亚戈中锋红牌禁赛；客队：格拉利什左边锋暂停。标签【定价已消化】仅作待核解释；没有名单首次公开时点，不作确定因果，也不拿8条名单一票否决主队。"
+        evidence: "q1共10行=比赛1+伤停9；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；未确认22人首发、未把疑似2条当确认缺阵。"
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6][W7] 欧-亚在概率水平、公允水与相对低水方向上存在张力；亚-大初末收缩一致但当前大球较紧；欧-大客胜高于平局与大球低水偏胜负分流。按Constantinou先核结算与市场可比性，按Levitt没有注额不能认定赔付最优；后台先守客受让，前台负/平自洽，绝不把盘面一致等于机构真实合谋。"
+        evidence: "q2-q7；平博主让公允1.030766、实际1.00，差-0.030766；客受公允0.970152、实0.93。两侧均有抽水压价，不能把负残差直接当独立护主或护客胜率。"
+      - step: 8
+        name: "变动"
+        answer: "退让球早于本批最新大球降档；皇冠OU11-21 03:02、平博11-21 02:58已有2.5，澳彩11-23 11:09及Bet36515:25最新落2.5。无法精确确证统一领盘者或资金先动，采样异步保留。19:44附近平博/皇冠主水谷点后反抽，在3/8/12/42/47/48有同向日内回弹、澳彩-0.02例外。"
+        evidence: "q3-q6；体彩独立封闭池，不能当第五玩法等于五家机构；HK OU陈旧不作最新同步。"
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W7] 胜端：8核第一、公允平半及近期主赔回落，风险是7/7相对客低水与日内反抽；平端：半退缓冲和初末平赔收紧，风险是27.2403%低于客30.2241%、五巨头未齐压3.35及大2.5较紧；负端：客端初末降价及客受让低水支持，风险是当前市场主胜仍高出客12.3115pp且并未退平手。N型强锁后定负36%、平33%、胜31%的主观点排序，非将市场概率改名。客胜比平更有支持，主胜又比两者各自具有更强市场支持，故低信心且不能作串关核心。"
+        evidence: "全量21家及8核OO-EPC；本地强锁条件非统计定律，缺注额筹码真空不定量。draw-compression-lock体制A/B均不全满足：不采纳其强结论；multi-book共识崩塌所需平手与低于39.5%均缺，明确排除。"
+      - step: 10
+        name: "风险"
+        answer: "六问：①看到什么：7/7客低水、平博日内+0.06但主仍第一且水低于公允；②可能错哪：正常公允去泡沫被误读为派发；③哪端更弱：平相对客缺独赢压价支持，主虽市场强却受日内反抽与N锁约束；④矛盾项：主公允护主与相对客低水并存，未解决而降信心；⑤敢停否：若身份/七表/截止失效即停止，证据当前齐但低信心；⑥>=15%压力测试：主胜保留31%且市场42.5356%，负/平无法覆盖，已显式保留失败情景，平33%只对冲客胜选错为平，非对冲主胜。F1/F2作为未来新快照复核约定，不声称已观测。"
+        evidence: "F1看主防线恢复，F2看大小球改档；截至21:05:40均不满足已触发条件，不把待核未来当事实。两项都是本场可推翻条件，非新增全局规则。"
+    mechanism:
+      graph_genes: "已返回节点标题：浅盘；公允恢复门槛护上盘；降盘+升水；伤停>=8人交叉核查阵容动态；后台亚盘净胜球底线优位于前台胜平负；未返回稳定数字ID，使用标题及源页定位，不伪造ID。演绎链：平半结算 -> OO-EPC市场锚 -> 公允护主反证 -> 24h同盘反抽与客低水 -> 本地N型强锁客不败 -> 低信心负/平。Graphify当前project_path正确，检索截断已披露，不把未显示历史当证据。"
+      contract_card:
+        selection_and_exclusion: "首选负、次选平，AH埃弗顿+0.25；主胜强竞争解释不隐藏。锁平树的五巨头同步低平与完整A/B体制缺项，未采纳；深盘卡口/深盘出货不适用；共识崩塌缺平手与低概率条件，不贴崩塌标签。"
+        key_decision: "当前手册N型强锁：24h同盘delta>=+0.05且己方水>=对手水；平博+0.06、1.00>=0.93，皇冠+0.07、1.02>=0.87。它约束前后台方向，不提供可校准概率。公允水反证未消除，最终概率主观、信心低。"
+        bookmaker_hypothesis: "假设早期主场半球吸引主队筹码，后续退平半保留打平只输半的吸引力；日内回踩再反抽可能是让球方供给或风险迁移。反向假设是主队伤停早被报价消化，高水只是公允均衡，并无派发。无注额账本两者都未被因果确认。"
+        competing_explanation: "主胜42.5356%为8核共同第一，实水低于公允，平博近期主赔2.40回落2.31，支持去泡沫后主胜回补；与负/平相抵。没有临终盘、正式首发和注额，不能排除该解释，故低信心。"
+        net_payout_logic: "若主胜筹码集中是假设，平半打平主方输半、客方赢半；主胜主方全赢、客方全输；客胜相反全结。1X2每个赛果的庄家净收入为总注额减该端赔率乘该端注额，筹码少且高赔端未必净赔付高。缺注额不能排序真实利润；不填虚构资金比例或收益。"
+        evo_block: "【无违背·全量通过】仅指resolve返回20项block约束及本次七表访问口径，不代表预测验证、30条进化评估或主会话finish已通过。体彩1129隔离，标称返还近似剪刀差-3.518/+2.825/+0.688pp仅作偏见雷达，未一票否决正路。"
+        derivation_chain: "身份与M1时点一致 -> 官方六查询完整 -> 8核OO-EPC -> 7家平半及同盘日内反抽 -> 确定性公允水补查保留护主反证 -> Graphify节点引导正文、九路由核对 -> 三端对质及N型强锁 -> 主观31/33/36、负/平、客+0.25、大2.5弱倾向 -> 全字段分片ready_to_seal。"
+    falsifiers:
+      - { id: "F1", statement: "如果新赛前快照显示平博与皇冠共同恢复主让半球低水，且平博主胜重新占过半，撤回当前客不败防线并重审", metric: "CID47和3主盘、双边水；CID177 OO-EPC主胜", trigger: "两家均主让0.5且主水<=0.90并低于客水；平博主胜>=0.50；以新快照绑定task重审，非现有事实", deadline: "2026-11-24T03:59:59+08:00", source: "新M1签发task的亚盘变盘及177欧指，当前证据截至21:05:40" }
+      - { id: "F2", statement: "如果新赛前快照中平博和皇冠同降2.25且小球转低水，撤回大2.5弱倾向", metric: "CID47及3大小球主盘和双边水", trigger: "两家最新均<=2.25且小水<=0.90并低于大水；重核三端，不能自动改判平局", deadline: "2026-11-24T03:59:59+08:00", source: "新M1签发task大小球变盘；当前2.5且小水1.04，不称已触发" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我把开球前7小时的日内主水反抽赋予过高解释权，虽然8家核心市场仍把主胜列第一、平半水位仍低于公允，却在N型规则约束下压低主胜主观概率；实际主防线在后续消息中恢复，负/平未覆盖主胜。此为赛前失败预演，不是已知赛果。"
+final_answer: { identity: { matchId: "3003951", homeTeam: "布伦特福德", awayTeam: "埃弗顿", kickoffTime: "2026-11-24 04:00" }, probabilities: { home: 0.31, draw: 0.33, away: 0.36, devig_method: "devig_oo_epc_batch", basis: "主观综合非OO输出" }, verdict: { primary: "负", secondary: "平", AH: "埃弗顿+0.25", OU: "首选大2.5; 次选小2.5", confidence: "低" }, evidence: ["q1_3003951", "q2_3003951", "q3_3003951", "q4_3003951", "q5_3003951", "q6_3003951", "q7_3003951_fair_crosscheck", "q8_3003951_coverage_counts"], coverage: { constraints_checked: 20, total: 20, failed: 0, source: "resolve", resolve_truncated: false, events_count: 8, truncated_events: [], semantic_calls_count: 4 }, source: { db_path: "data/2026-11-23/3003951.db", db_sha256: "331d669d021e4ce216edef6447e4c77e1d6b05a94a56229a1ded472602702254", ontology_version: "ontology_v10", task_id: "task_c7f2684c5e71474097504a85f2fc54f0" } }
+journal_index_row: "| 周一005 | 3003951 | 布伦特福德 vs 埃弗顿 | 负 / 平 | 埃弗顿+0.25 | 低 | [cards/3003951.yaml](cards/3003951.yaml) |"
+seven_col_draft: { column_3: "负 / 平", column_4: "埃弗顿+0.25", column_5: "首选大2.5; 次选小2.5", column_6: "升主赔降平赔；信心低" }
