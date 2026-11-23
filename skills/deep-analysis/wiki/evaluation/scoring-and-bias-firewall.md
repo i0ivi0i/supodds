@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+generated: {by: "codex/gpt-6", at: "2026-11-22T16:55:26Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -127,9 +127,10 @@ sources:
     x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Identifying Abnormal Odds Movements\
-  \ and Market Dynamics (arXiv:2605.30209v1, pp. 1–27, Tables 1–4)"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Integrity at Stake: Statistical\
+  \ Detection of Anomalous In-Play Betting in Football (arXiv:2605.30209v2, pp. 1–39, Tables\
+  \ 1–5)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
 usage_window:
@@ -275,4 +276,4 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 [^macri_2025_dynamic]: Macri Demartino, Egidi & Torelli (2025), *arXiv:2508.05891*; 详见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher (2025), *arXiv:2505.21275v1*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
 [^goto_2026_oo_epc]: Goto (2026), *arXiv:2604.17194*; 详见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)。
-[^winkelmann_2026_anomaly]: Winkelmann et al. (2026), *arXiv:2605.30209v1*; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。
+[^winkelmann_2026_anomaly]: Winkelmann et al. (2026), *Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football*, arXiv:2605.30209v2, pp. 1–39, Tables 1–5; 详见 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)。

@@ -11,16 +11,16 @@ tags:
   - kalman-filter
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "codex/gpt-6"
+  at: "2026-11-22T16:55:26Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics (arXiv:2605.30209v1)"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football (arXiv:2605.30209v2)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
     usage_count: 268
@@ -107,7 +107,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 德甲 2018/19 赛季剔除 17 场无进球后余 289 场；首球在第 6 分钟或之后的 256 场进入首球前样本。原始投注记录为 1 Hz，聚合成分钟观测。PDF 第 5 页正文称该 0:0 样本含 9,245 分钟；赔率回归 Tables 2–3（PDF pp. 11–12）列 9,425 条观测。论文未解释此处 180 条差异，故保留两种原文口径，不推定其中一个是勘误。相对注额 Tables 4、7、8 为 9,185 条（PDF pp. 16、25–26）。[^bundesliga_2025_odds_info]
 
-意乙 2018/19–2020/21 数据库覆盖 1,097 场。论文另记 4 场缺数与 1 场中断被剔除，主客镜像后有 235,882 条球队视角分钟观测（PDF 第 8–9 页）。这组观测用于球队注额的状态空间模型。[^winkelmann_2026_anomaly]
+意乙 2018/19–2020/21 数据库覆盖 1,097 场、32 支球队。论文另记 4 场缺数与 1 场雾中断被剔除，主客镜像后有 235,882 条球队视角分钟观测（PDF pp. 8–9）；`stake_team` 均值为 1.19、中位数为 0.37（Table 1，p. 11）。这组观测用于球队注额的状态空间模型。[^winkelmann_2026_anomaly]
 
 ---
 
@@ -115,13 +115,17 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 ### 2.1 【本地策略】多机构同步位移与单庄残差
 
-在相同盘口、时点、赛果方向和赔率口径下，比较多机构共同位移，单列与该方向不一致的单庄报价。区分共同变动和局部变动，分别核对报价持续性、采样时差及缺失。此处是描述性对照。Winkelmann 等（2026）估计单场球队的注额隐状态，Figures 1–3 分别是球队平均注额、按分钟的均值和状态空间结构（PDF 第 9–10、13 页）。[^winkelmann_2026_anomaly]
+在相同盘口、时点、赛果方向和赔率口径下，比较多机构共同位移，单列与该方向不一致的单庄报价。区分共同变动和局部变动，分别核对报价持续性、采样时差及缺失。此处是描述性对照。Winkelmann 等（2026）的 Figure B1 展示各队平均注额（PDF p. 37）；Figure 1 为逐分钟平均注额（p. 10）；Figure 2 为状态空间结构（p. 13）。[^winkelmann_2026_anomaly]
 
-### 2.2 两部跨栏对数正态 ARX(1) 状态空间模型与 HMM 网格似然逼近（Winkelmann et al. 2026）
+### 2.2 两部跨栏 Location-Scale Student-t ARX(1) 状态空间模型与 HMM 网格似然逼近（Winkelmann et al. 2026）
 
-**原文模型并非**通用因子式 $y_{it}=\mu_i+\beta_i f_t+e_{it}$。意乙研究按球队-比赛分钟序列建模绝对注额：市场开放时使用零点门槛与正值对数正态观测，$\log(y_t)\mid y_t>0\sim N(\eta_t,\sigma^2)$，其中 $\eta_t=x_t^{(1)\top}\beta+s_t$；关闭市场时零注额概率固定为 1，开放市场的零点概率由当时 Gini、标准化分钟及交互项解释。状态方程为 $s_t=\rho s_{t-1}+x_t^{(2)\top}\gamma+\sigma_s\epsilon_t$，$|\rho|<1$、$\sigma_s>0$、$\epsilon_t\sim N(0,1)$，平稳初态 $s_1\sim N(0,\sigma_s^2/(1-\rho^2))$。$x_t^{(1)}$ 与 $x_t^{(2)}$ 分别进入观测位置和状态转移（PDF 第 12–14、16–18 页）。[^winkelmann_2026_anomaly]
+**原文模型并非**通用因子式 $y_{it}=\mu_i+\beta_i f_t+e_{it}$。意乙研究按球队-比赛分钟序列建模绝对注额。跨栏部分为 $\Pr(y_t=0)=\tau_t$、$\Pr(y_t>0)=1-\tau_t$；关盘时 $\tau_t=1$，开盘时零注额概率由 Gini、标准化分钟及交互项建模。正注额的对数服从自由度 $\nu>2$ 的位置-尺度 Student-t 分布：
 
-全模型的状态转移含进球后的衰减项、xG 差和中场休息。连续状态积分按网格离散，并用隐马尔可夫前向递推近似似然（PDF 第 13–14、18–19 页，式（1）–（2））。这是意乙球队视角绝对注额模型；不能将其隐状态误称为赔率因子或赔率置信带。[^winkelmann_2026_anomaly]
+$$\log(y_t)\mid y_t>0=\mu_t+\sigma\sqrt{\frac{\nu-2}{\nu}}\,\xi_t,\qquad \xi_t\sim t_\nu,\qquad \operatorname{Var}(\log(y_t)\mid y_t>0)=\sigma^2.$$
+
+其中 $\mu_t=\eta_t+s_t$、$\eta_t=x_t^{(1)\top}\beta$；状态方程为 $s_t=\phi s_{t-1}+x_t^{(2)\top}\gamma+\sigma_s\epsilon_t$，$|\phi|<1$、$\sigma_s>0$、$\epsilon_t\sim N(0,1)$，平稳初态 $s_1\sim N(0,\sigma_s^2/(1-\phi^2))$。$x_t^{(1)}$ 与 $x_t^{(2)}$ 分别进入观测位置和状态转移。Gini 越低表示赛果不确定性越高（PDF pp. 9–14、16–18）。[^winkelmann_2026_anomaly]
+
+全模型的状态转移含进球后的衰减项、xG 差和中场休息。连续状态积分按网格离散，并以隐马尔可夫前向递推近似似然（PDF pp. 13–14，式（1）–（2））。模型诊断使用一步向前预测分布与 PIT 分位数伪残差 $r_t=\Phi^{-1}(u_t)$；零注额部分 Brier 分数为 0.074（较常率基准改善约 12.5%），log loss 为 0.260（改善约 16.4%；PDF pp. 19–23）。这是意乙球队视角绝对注额模型；不能将其隐状态误称为赔率因子或赔率置信带。[^winkelmann_2026_anomaly]
 
 ### 2.3 德甲首球倒计时回归与零一膨胀 Beta 状态空间模型
 
@@ -133,7 +137,7 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
-> 意乙 Tables 1–4（PDF 第 11、15、17、19 页）报告描述统计、基线和协变量模型。德甲 Tables 1–8 报告样本统计及回归。参见 [Winkelmann 证据表](../evaluation/winkelmann-2025-2026-tables.md)。[^winkelmann_2026_anomaly][^bundesliga_2025_odds_info]
+> 意乙 Tables 1–5（PDF pp. 11, 15, 17, 19, 27）报告描述统计、Student-t 基线和协变量模型及异常注额案例。Figures 1–9 与附录 Figures A1、B1、C1、D1、E1 的图表索引见 [Winkelmann 证据表](../evaluation/winkelmann-2025-2026-tables.md)。德甲 Tables 1–8 报告样本统计及回归。[^winkelmann_2026_anomaly][^bundesliga_2025_odds_info]
 
 ---
 
@@ -147,14 +151,14 @@ $$\text{Revert Ratio} = \frac{|\Delta_{\text{revert}}|}{|\Delta_{\text{surge}}|}
 
 1. **【本地策略】** 只有初盘与最新盘时只报告首末差，回吐率不可判定。
 2. **【本地策略】** 多机构同步折返时复核原来的解释，记录缺报、停盘与换档。
-3. **论文边界** 德甲结论限于指定首球前样本与规格。意乙的异常注额是调查线索，不能仅凭模型残差判定操纵。[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]
+3. **论文边界** 德甲结论限于指定首球前样本与规格。意乙样本以一步预测分布 99.8% 分位数标记 195 条注额观测，等额跟投 ROI 为 -40%；这些异常不构成单向赢盘或操纵凭证。论文在 2018/19–2020/21 意乙样本内未发现标记高注额对应赛果操纵或知情优势；模型仅在样本内建立、只检测单分钟尖峰且排除平局（超过 80% 注额位于主胜或客胜方向）。[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]
 4. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[goal-processes-skellam](goal-processes-skellam.md)、[lineup-bayesian-dynamics](lineup-bayesian-dynamics.md)。
 
 ---
 
 ## 六、学术原典脚注与物理页码原句锚点
 
-[^winkelmann_2026_anomaly]: Winkelmann、Vienken、Deutscher 与 Langrock，arXiv:2605.30209v1，PDF 第 8–19 页。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
+[^winkelmann_2026_anomaly]: Winkelmann、Vienken、Deutscher 与 Langrock，*Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football*，arXiv:2605.30209v2，PDF pp. 8–30、37–39；包含 Student-t 跨栏状态空间模型及 195 条异常观测（等额跟投 ROI -40%）。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
 [^bundesliga_2025_odds_info]: Winkelmann 与 Deutscher，arXiv:2505.21275v1，PDF 第 4–5、9–16、25–26 页。[原典证据表](../evaluation/winkelmann-2025-2026-tables.md)
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 7–9 页。[原典证据表](../evaluation/macri-2025-tables.md)
 [^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 12–14、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)

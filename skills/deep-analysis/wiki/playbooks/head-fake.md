@@ -17,8 +17,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
     title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
@@ -54,7 +54,7 @@ not:
 
 ## 一、做市商精算机理与状态空间滤波分解
 
-【论文实证】Winkelmann 等（2026）用意乙滚球注额构建零点质量与对数正态混合的状态空间模型，比较观测注额与条件预期以筛查异常。Tables 2–4 的参数对应注额模型。[^winkelmann_2026_anomaly]
+【论文实证】Winkelmann 等（2026）用意乙滚球注额构建零点质量与位置-尺度 Student's t 分布混合观测模型（对数尺度，ν > 2），比较观测注额与条件预期以筛查异常。Tables 2–4 报告模型参数。新增第 23–28 页 Outlier analysis 以一步预测 99.8% 分位数标记 195 条极端高注额观测（175 条球队-比赛序列）；被重注支持方仅赢 30/175（17.1%），等额跟投 ROI 为 −40%。该样本内结果不支持将高注额异常本身视为必胜信号或假球证据。[^winkelmann_2026_anomaly]
 
 【论文实证】Winkelmann 与 Deutscher（2025）在德甲滚球首球前的样本中，未发现博彩公司赔率或彩民相对注额对首球有显著提前反应。该检验的时间轴从开球后开始。[^bundesliga_2025_odds_info]
 
@@ -137,6 +137,6 @@ $$\Delta_{\text{surge}} = w_{\text{fav}}(t_{\text{ext1}}) - w_{\text{fav}}(t_0),
 
 ## 五、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football。arXiv:2605.30209v2。PDF 第 11、15、17、19、27 页 Tables 1–5 为意乙滚球注额统计、Student-t 状态空间模型参数与极端异常注单。
 [^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga。arXiv:2505.21275v1。PDF 第 11–12 页 Tables 2–3 为赔率模型，第 16 页 Table 4 为相对注额模型与结论。

@@ -15,8 +15,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
     title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
@@ -60,7 +60,7 @@ not:
 
 ### 1.1 【本地策略】升盘高水与高平赔并存
 
-【论文方法】Winkelmann 等（2026）按滚球注额与条件预期的偏离筛查异常。Levitt 使用 NFL 竞猜选择及让分分析定价与持仓，毛利推算使用其论文给定的样本代表性及赔率等假设。[^winkelmann_2026_anomaly][^levitt_2004_bookmaker]
+【论文方法】Winkelmann 等（2026）对滚球注额使用零点质量与位置-尺度 Student's t 分布混合观测模型（对数尺度，ν > 2），并按观测值与条件预期的偏离筛查异常；Tables 2–4 报告模型参数。新增第 23–28 页 Outlier analysis 以一步预测 99.8% 分位数标记 195 条极端高注额观测（175 条球队-比赛序列）；被重注支持方仅赢 30/175（17.1%），等额跟投 ROI 为 −40%。该样本内结果不支持将高注额异常本身视为必胜信号或假球证据。[^winkelmann_2026_anomaly] Levitt 使用 NFL 竞猜选择及让分分析定价与持仓，毛利推算使用其论文给定的样本代表性及赔率等假设。[^levitt_2004_bookmaker]
 
 【本地策略】受异常筛查与敞口机制启发，核对从 `-0.5/-0.75` 跳到 `-1.0` 或更深后是否持续挂 `1.05–1.12` 高水，以及平赔是否由约 `3.50` 抬到 `3.90–4.30` 并与大小球、受让方防守形成可解释的分歧。筹码迁移是待核假设。
 
@@ -131,7 +131,7 @@ not:
 
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football。arXiv:2605.30209v2。PDF 第 11、15、17、19、27 页 Tables 1–5 为意乙滚球注额统计、Student-t 状态空间模型参数与极端异常注单。
 [^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^dimitriadis_2021_corp]: Dimitriadis, Gneiting & Jordan — Stable reliability diagrams for probabilistic classifiers。PNAS 118(8), e2016191118。PDF 第 1–3 页为可靠性图、降水应用与评分分解，第 7 页 Table 2 为 Brier 分解。
 [^hegarty_whelan_2023]: Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets。MPRA 116925。PDF 第 15、28 页 Tables 3、7 为期望与实际亏损率，第 18–19 页为亚盘识别与拆分，第 27 页 Table 6 为盘型分组。

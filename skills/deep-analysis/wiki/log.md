@@ -1,5 +1,10 @@
 # OKF Log
 
+## 2026-11-23
+
+- **Winkelmann et al. (2026) 升级至 arXiv:2605.30209v2 并同步 8 张卡**：涉及 `evaluation/winkelmann-2025-2026-tables.md`、`evaluation/nineteen-papers-execution-matrix.md`、`evaluation/scoring-and-bias-firewall.md`、`features/odds-timeseries-dynamics.md`，以及 `playbooks/` 下的 `deep-water-resistance.md`、`head-fake.md`、`late-whipsaw-wash.md`、`tiered-defense-mismatch.md`。按 v2 将模型口径改为零点质量与位置-尺度 Student-t 混合状态空间，重录 Tables 1–5 的参数与 95% 区间、99.8% 分位数阈值下的 195 条异常标记、等额跟投 ROI -40% 的回测结果，以及 Figures 1–9 和附录的页码；同时写明异常标记只用于描述和筛查，不能证明知情优势或赛果操纵。矩阵中 PDF 第 1 页的原文摘录保持不变。
+  - **验收**：全库已无 v1 残留；`validate.py --strict` 实测 **41 files: 0 errors, 0 warnings**；`git diff --check` 通过；文件为 UTF-8 无 BOM、LF 换行。未改 `index.md`、`data/`、`.evoontology/` 和生产代码，未运行预测，未提交 Git；图谱未同步。
+
 ## 2026-11-22
 
 - 二轮平手护主。Dalton首盲3003953负/平，因Eq.(3)漏分早定0.0低水、N型二次派发误判盘内回水。修multi-book-consensus-collapse.md、asian-handicap-euro-mapping.md（§2.5 #L262）、draw-compression-lock.md、SKILL.md（45,925 B<46,080 B）、02/03附录。据回执，kedaya/gpt-6.1-sol隔离盲测未写卡、已归档。3003953去泡沫护主，胜/负（0.90<公允0.931）。3003952保留利兹联+0.5及+9.13%剪刀差，1X2胜/平，切尔西市场先验仍居首47.4%。图谱未重跑。docs/plans/2026-11-22-1955-fix-push-line-consensus-suppression-plan.md

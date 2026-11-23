@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+generated: {by: "codex/gpt-6", at: "2026-11-22T16:55:26Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -109,8 +109,8 @@ sources:
     x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics（arXiv:2605.30209v1，PDF 27 页）"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football (arXiv:2605.30209v2, PDF 39 页)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
 usage_window:
@@ -164,7 +164,7 @@ not:
 | 16 | `bundesliga_2025_odds_info` | Winkelmann & Deutscher (2025) [arXiv:2505.21275v1](https://arxiv.org/abs/2505.21275v1) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/08](../playbooks/late-whipsaw-wash.md) | 推演第 8 步（仅作赛中异动的研究边界参考） | PDF p. 1 · *"Our results indicate that neither side of the market anticipates goals by significantly adjusting their behaviour."*[^bundesliga_2025_odds_info] |
 | 17 | `goto_2026_oo_epc` | Goto, Takeishi & Yairi (2026) [arXiv:2604.17194](https://arxiv.org/abs/2604.17194) | **主宿主：[01](../features/de-vigging-oo-epc.md)**；协同：[pb/05](../playbooks/draw-compression-lock.md), [09](../playbooks/crushing-vig-suppression.md) | 推演第 2, 9 步；复盘步骤 3.6 | PDF p. 1 · *"Firstly, we propose an odds-only method to convert betting odds to probabilities without using historical data for model fitting."*[^goto_2026_oo_epc] |
 | 18 | `wilkens_2026_rolling` | Wilkens (2026) [doi:10.1177/22150218261416681](https://doi.org/10.1177/22150218261416681) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[05](scoring-and-bias-firewall.md) | 复盘步骤 4.6（滚动验证参考） | PDF p. 1 · *"The results show some robustness to modelling choices, though profitability varies considerably by season and bet type."*[^wilkens_2026_rolling] |
-| 19 | `winkelmann_2026_anomaly` | Winkelmann et al. (2026) [arXiv:2605.30209v1](https://arxiv.org/abs/2605.30209v1) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/01](../playbooks/head-fake.md), [08](../playbooks/late-whipsaw-wash.md), [11](../playbooks/deep-water-resistance.md) | 复盘 4b-②、4c-②（异常检测背景） | PDF p. 1 · *"A state-space modelling framework is employed to describe standard betting market dynamics and to predict expected betting volumes conditional on match characteristics."*[^winkelmann_2026_anomaly] |
+| 19 | `winkelmann_2026_anomaly` | Winkelmann et al. (2026) [arXiv:2605.30209v2](https://arxiv.org/abs/2605.30209v2) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/01](../playbooks/head-fake.md), [08](../playbooks/late-whipsaw-wash.md), [11](../playbooks/deep-water-resistance.md) | 复盘 4b-②、4c-②（异常检测背景） | PDF p. 1 · *"A state-space modelling framework is employed to describe standard betting market dynamics and to predict expected betting volumes conditional on match characteristics."*[^winkelmann_2026_anomaly] |
 
 ---
 ## 六、学术原典脚注与物理页码原句锚点
@@ -211,4 +211,4 @@ not:
 
 [^goto_2026_oo_epc]: Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models（arXiv:2604.17194，PDF 13 页）。PDF pp. 1–2、5–6。OO-EPC 用赔率推回使各结果达到相同盈利置信程度的概率，另提出用历史数据估参的 FL-GLM。足球样本为 2012–2024 年五家机构的 90,014 场。
 
-[^winkelmann_2026_anomaly]: Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics（arXiv:2605.30209v1，PDF 27 页）。PDF pp. 1–3、12。用 2018/19–2020/21 意乙高频滚球数据拟合条件预期投注量，比较实际投注量、标记异常时段。异常旗标用于完整性筛查。
+[^winkelmann_2026_anomaly]: *Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football*（arXiv:2605.30209v2，PDF 39 页）。PDF pp. 1–3、12、19–29。论文采用 Student-t 混合状态空间模型与一步预测伪残差标记异常；99.8% 分位数阈值标记 195 条注额观测，等额跟投 ROI 为 -40%。这些异常标记用于描述和筛查，不能证明知情优势或赛果操纵。

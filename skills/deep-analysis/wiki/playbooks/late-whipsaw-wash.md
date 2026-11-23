@@ -15,8 +15,8 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
 sources:
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
   - id: wilkens_2026_bundesliga
     resource: https://doi.org/10.1177/22150218261416681
     title: "Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga"
@@ -60,7 +60,7 @@ not:
 
 ### 1.1 论文中的注额异常筛查与本地报价时序
 
-【论文实证】Winkelmann 等（2026）研究意乙滚球注额。模型分别处理零注额与正注额，后者用对数正态观测分布和潜在状态描述。研究根据偏离条件注额预期的程度筛查异常，Tables 2–4 是该模型的参数估计。[^winkelmann_2026_anomaly]
+【论文实证】Winkelmann 等（2026）研究意乙滚球注额。模型分别处理零注额与正注额，正注额使用位置-尺度 Student's t 观测分布（对数尺度，ν > 2）并结合潜在状态；研究根据观测值与条件预期的偏离筛查异常，Tables 2–4 报告模型参数。新增第 23–28 页 Outlier analysis 以一步预测 99.8% 分位数标记 195 条极端高注额观测（175 条球队-比赛序列）；被重注支持方仅赢 30/175（17.1%），等额跟投 ROI 为 −40%。该样本内结果不支持将高注额异常本身视为必胜信号或假球证据。[^winkelmann_2026_anomaly]
 
 【本地策略】受异常筛查启发，同步各机构报价时间、盘型和方向。区分持续的跨机构共振、孤立的来回跳动和主副盘切换。$RR=|\Delta_{\text{revert}}|/|\Delta_{\text{surge}}|$ 只比较同一机构、同一盘口与同一方向的水位变动，且 $|\Delta_{\text{surge}}|>0$；分母为零或盘口、方向、报价不匹配时，标为不可计算。表中 $N_{\text{flip}}$、RR 和水位区间为本地观察示例，不作分类硬门槛。
 ### 1.2 论文场景与本卡适用边界
@@ -119,7 +119,7 @@ not:
 
 ## 六、学术原典脚注与物理页码锚点（Per-Claim Attribution）
 
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football。arXiv:2605.30209v2。PDF 第 11、15、17、19、27 页 Tables 1–5 为意乙滚球注额统计、Student-t 状态空间模型参数与极端异常注单。
 [^wilkens_2026_bundesliga]: Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga。DOI 10.1177/22150218261416681。PDF 第 5–8 页为 xG 模型与校准，第 10 页为 Table 2，第 11–12 页为滚动验证与 Table 3。
 [^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
 [^bundesliga_2025_odds_info]: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga。arXiv:2505.21275v1。PDF 第 11–12 页 Tables 2–3 为赔率模型，第 16 页 Table 4 为相对注额模型与结论。

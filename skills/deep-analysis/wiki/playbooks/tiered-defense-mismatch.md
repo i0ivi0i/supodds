@@ -23,8 +23,8 @@ sources:
     resource: https://www.nber.org/papers/w9422
     title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
   - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v1
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics"
+    resource: https://arxiv.org/abs/2605.30209v2
+    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -75,7 +75,7 @@ $$\text{BookmakerPnL}_{\text{fav wins}} = V(1-1.80\times0.42)=+0.244V, \qquad \t
 $$Z_{\text{lineup}} = \frac{\Delta \ell_{\text{actual}}(W_4 \to W_5) - \mathbb{E}[\Delta \ell \mid \Delta \text{Lineup}_{\text{public}}]}{\sigma_{\text{res}}} \tag{4}$$
 
 - 【假设数值算例】若预期对数胜率位移为 `−0.20`、实际为 `+0.08`、残差尺度为 `0.112`，则 $Z_{\text{lineup}}=2.50$。
-- 【假设数值算例】在上述账本中，按庄家利润符号，优势方打出时庄家盈利 `+24.4%`，受让方打出时庄家亏损 `−20.64%`。本场若无实测注额，无法判定实际敞口。Winkelmann 等研究的是意乙滚球注额异常。[^winkelmann_2026_anomaly]
+- 【假设数值算例】在上述账本中，按庄家利润符号，优势方打出时庄家盈利 `+24.4%`，受让方打出时庄家亏损 `−20.64%`。本场若无实测注额，无法判定实际敞口。Winkelmann 等研究意乙滚球注额，v2 使用对数尺度的位置-尺度 Student's t 观测分布（ν > 2）；其 195 条极端高注额观测（175 条球队-比赛序列）中，被重注支持方仅赢 30/175（17.1%），等额跟投 ROI 为 −40%，不支持以高注额异常直接断言必胜或假球。[^winkelmann_2026_anomaly]
 
 ---
 
@@ -138,4 +138,4 @@ $$Z_{\text{lineup}} = \frac{\Delta \ell_{\text{actual}}(W_4 \to W_5) - \mathbb{E
 
 [^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
 [^levitt_2004_bookmaker]: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League。NBER w9422，2002 年 12 月稿。PDF 第 21 页为条件毛利推算，第 38 页 Table II 为 NFL 竞猜选择份额与赢盘率。
-[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Betting Against Integrity: Identifying Match-Fixing Through In-Play Market Dynamics。arXiv:2605.30209v1。PDF 第 11、15、17、19 页 Tables 1–4 为意乙滚球注额统计和模型参数。
+[^winkelmann_2026_anomaly]: Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football。arXiv:2605.30209v2。PDF 第 11、15、17、19、27 页 Tables 1–5 为意乙滚球注额统计、Student-t 状态空间模型参数与极端异常注单。
