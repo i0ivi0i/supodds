@@ -10,6 +10,7 @@ tags:
   - behavioral-bias
   - corp-reliability
 status: stable
+stale_after: "2026-12-15T00:00:00Z"
 generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:01:37Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit

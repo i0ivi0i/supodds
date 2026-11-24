@@ -8,6 +8,7 @@ tags:
   - hkjc
   - pinnacle-scissors
 status: stable
+stale_after: "2026-12-15T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit

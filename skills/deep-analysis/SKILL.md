@@ -368,8 +368,8 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
          ou_line_water: "t0 -> t_ext -> t_latest (CID=47/3)"
          tier_divergence: "尖锐(177/47) vs 商业(3/1/8) vs 交易所(2) vs 体彩(1129)"
          tension_scalars: { delta_p_pin: "+/-X.X%", revert_ratio: "XX% | delta_w_late: +/-0.XX | delta_over_late: +/-0.XX", ah_euro_gap: "+/-X.X%" }
-       wiki_scan: { table: "index.md#三", rows: 9, matched: 0 }
-       wiki_hits: [] # [{page, status, not_check, trigger, effect}]；仅采纳项，填写口径见工位 3
+       wiki_scan: { table: "index.md#三", rows: 9, matched: 0, conflict_winner: "primary|residual|none", conflict_reason: "..." }
+       wiki_hits: [] # [{role: "primary|residual|feature", page, status, trust_tier: "human-reviewed|machine-confirmed|unverified", direction: "主胜|平|客胜|受让不败|让球方|仅降信心", not_check, trigger, effect}]；仅采纳项，口径见工位 3
        data_ref:
          ontology_version: "ontology_v10"
          evo_task_id: "task_..."

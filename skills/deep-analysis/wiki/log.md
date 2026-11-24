@@ -2,6 +2,7 @@
 
 ## 2026-11-24
 
+- **OKF 生命周期 × 复盘进化闭环上线（`docs/plans/2026-11-24-1646-okf-lifecycle-evolution-loop-plan.md`）**：在 `cards/{matchId}.yaml` 增量新增 `wiki_scan.conflict_winner` 与 `wiki_hits[]` 的 `role/direction/trust_tier`（100% 向后兼容）；在 `post-review/references/03-巡检与Evo环境.md` 落地步骤 8.5.1 四步自动反哺并修复旧锚点；为 11 篇活跃战法卡统一补齐 21 天初始复核时钟 `stale_after: "2026-12-15T00:00:00Z"`（静态评估表保持不动）。
 - **收紧浅盘平半 N 型强锁与次选防平对质（`docs/plans/2026-11-24-1326-fix-shallow-handicap-nlock-and-draw-backup-plan.md`）**：
   - 收紧 `skills/deep-analysis/SKILL.md` 第 9 步与前后台绝对自洽条目：非深盘（平手/浅盘）同盘回弹 `delta_w_late >= +0.05` 默认仅作反证降信心与复核信号，须同时满足临盘 `最新距开球h <= 3` 且实盘击穿同场公允水 `w_actual > w_fair`（或深盘高水/触发【掩护出货算子】）才触发强锁受让赢盘与受让不败；严禁在 `w_actual <= w_fair` 的平半盘凭早中盘回弹或 `>= 0.98` 推翻 8 核 OO-EPC 第一概率项。
   - 在 `skills/deep-analysis/SKILL.md` 与 `skills/deep-analysis/references/03-裁决与交接.md` `W3` 检查行同步澄清：`draw-compression-lock.md` `not: #1` 仅禁机械抬平为锁平首选（仍保留平局纳入次选对质）；浅盘平半配主流小 `2.5` 低水且客胜与平局去水概率差 `<= 2.0pp` 时须将【平】纳入次选三端对质。
