@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_e8e975c9bfb52fed",
-      "question": "读取比赛 2910980 七表本批阶段数据与信息截止内变盘时序",
+      "id": "q_f0b0311fb16d845b",
+      "question": "读取比赛 2981468 七表本批阶段数据与信息截止内变盘时序",
       "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-23/2910980.db",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-15/2981468.db",
       "provenance": [
         {
           "origin": "user",
@@ -21,9 +21,25 @@
         "阵容",
         "伤停"
       ],
-      "recorded_at": "2026-11-23T13:48:18.178739+00:00",
+      "recorded_at": "2026-11-24T06:17:35.186452+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_49a58eb9f6de249a",
+      "question": "对 2981468 进行赛前盘赔与做市分析（2026-11-16T03:44:59+08:00 截断）",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-15/2981468.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-11-24T07:50:11.956024+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-23T13:48:18.178768+00:00"
+  "updated_at": "2026-11-24T07:50:11.956069+00:00"
 }

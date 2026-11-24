@@ -1,5 +1,13 @@
 # OKF Log
 
+## 2026-11-24
+
+- **收紧浅盘平半 N 型强锁与次选防平对质（`docs/plans/2026-11-24-1326-fix-shallow-handicap-nlock-and-draw-backup-plan.md`）**：
+  - 收紧 `skills/deep-analysis/SKILL.md` 第 9 步与前后台绝对自洽条目：非深盘（平手/浅盘）同盘回弹 `delta_w_late >= +0.05` 默认仅作反证降信心与复核信号，须同时满足临盘 `最新距开球h <= 3` 且实盘击穿同场公允水 `w_actual > w_fair`（或深盘高水/触发【掩护出货算子】）才触发强锁受让赢盘与受让不败；严禁在 `w_actual <= w_fair` 的平半盘凭早中盘回弹或 `>= 0.98` 推翻 8 核 OO-EPC 第一概率项。
+  - 在 `skills/deep-analysis/SKILL.md` 与 `skills/deep-analysis/references/03-裁决与交接.md` `W3` 检查行同步澄清：`draw-compression-lock.md` `not: #1` 仅禁机械抬平为锁平首选（仍保留平局纳入次选对质）；浅盘平半配主流小 `2.5` 低水且客胜与平局去水概率差 `<= 2.0pp` 时须将【平】纳入次选三端对质。
+  - **自愈收口**：增补例外对齐——若全周期跨盘连退 `>= 0.5` 且欧指全升、亚盘己方低 `0/7` 且受让不败 `> 50%`，前台同步站受让端（首/次选覆受让胜与平，禁推让球方居首，消除前后台分裂）；满锁平共振（五巨头平 `<= 3.35` 且 `π_fav < 40.5%` 且小 `<= 2.25`）放行平局居首。
+  - 全程恪守量化防劣化三铁律（0 队名、0 场次 ID、0 历史赛果）。
+
 ## 2026-11-23
 
 - **Winkelmann et al. (2026) 升级至 arXiv:2605.30209v2 并同步 8 张卡**：涉及 `evaluation/winkelmann-2025-2026-tables.md`、`evaluation/nineteen-papers-execution-matrix.md`、`evaluation/scoring-and-bias-firewall.md`、`features/odds-timeseries-dynamics.md`，以及 `playbooks/` 下的 `deep-water-resistance.md`、`head-fake.md`、`late-whipsaw-wash.md`、`tiered-defense-mismatch.md`。按 v2 将模型口径改为零点质量与位置-尺度 Student-t 混合状态空间，重录 Tables 1–5 的参数与 95% 区间、99.8% 分位数阈值下的 195 条异常标记、等额跟投 ROI -40% 的回测结果，以及 Figures 1–9 和附录的页码；同时写明异常标记只用于描述和筛查，不能证明知情优势或赛果操纵。矩阵中 PDF 第 1 页的原文摘录保持不变。
