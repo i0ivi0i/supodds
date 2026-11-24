@@ -1,0 +1,102 @@
+worker_receipt: { state: "completed", matchId: "3073154", evo_task_id: "task_427914256c3741dea45f4066582be74e", ontology_version: "ontology_v10", db_path: "data/2026-11-24/3073154.db", db_sha256: "D6B495873AAFACB70E87622A47920BDBCFAA059323532CF25C43B10E4793D4CD", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周二011 | 3073154 | 费耶诺德 vs 波尔图 | 开球 2026-11-25 04:00 | 分析 2026-11-24 20:30"
+    picks: { 1x2_primary: "负", 1x2_secondary: "平", ah: "波尔图 -0.25", ou: "首选2.75大球; 次选2.75小球" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 28.7% / 平 25.9% / 负 45.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指20家非体彩全员客低主高(0/20)，17家临盘升主赔降客赔，平博OO-EPC客胜45.33%居首(初盘43.47%->最新45.33%，+1.87pp)"
+      - "亚盘7/7先从初盘-0.25(-0.5)中盘退至0平手震仓，11-23晚起齐升回客让-0.25挂1.01-1.09高水，11-24临盘断崖压至0.83-0.89低水(低于平博公允水0.920)"
+      - "主队费耶诺德伤停9人(后防6人+双边锋+中前卫)已由亚盘回升与欧指降客胜充分定价；大小球由3/3.25温和收敛至2.75大球低水(0.77-0.89)，指向客1球小胜或0:2路径"
+    doubts:
+      - "【阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核】距开球尚余约7.7h，尚未拿到官方22人首发名单"
+      - "波尔图自身也有4人伤停(前锋W·戈梅斯、右边锋梅克、后卫斯莫林、中前卫瓦斯科·索萨)，若客队进攻效率受限，-0.25未能站稳-0.5存在1:1打平隐患"
+      - "体彩(1129)客胜从2.06狂杀至1.77(较平博2.17低0.40)，平赔3.75反高于平博3.73，零售端客胜筹码过热可能引发平局赔付对冲"
+    contradictions:
+      - "体彩客胜1.77极端低水与外围亚盘仅卡-0.25(未强升-0.5)及大小球从3.25降至2.75之间存在局部力度差，按本地策略以平博公允水与外围亚盘7/7实际水位为准"
+      - "平博去水主胜(28.73%)高于平局(25.94%)，但全市场欧指17升主胜且亚盘0/7护主，次选按主队防线重伤与大小球退档选平局对冲，保留残阵主场偷胜尾部风险"
+    confidence: "中"
+    risks:
+      - "假设散户受主队9人伤停与体彩1.77低赔刺激单边重注波尔图独赢，一旦客场攻坚哑火打出0:0/1:1，庄家通吃独赢与-0.25上盘"
+      - "若赛前1小时首发揭晓后主队后防替补稳健或客队新增关键缺阵，导致平博亚盘退回0平手或-0.25客水反弹>=1.00，则客胜根基动摇"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073154", league: "欧冠", homeTeam: "费耶诺德", awayTeam: "波尔图", kickoffTime: "2026-11-25 04:00", analysisTime: "2026-11-24 20:30" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "浅盘/-0.25客让 ; half_refund", ou_tier: "标准(2.75大球低水)" }
+    market_vector:
+      ah_line_water: "11-05 -0.25@0.93(188曾-0.5@1.00) -> 11-15~23退0@0.82 -> 11-23 15:20回升-0.25@1.09 -> 11-24 20:05 -0.25@0.89 (平博47/皇冠3/365-8均0.85-0.89)"
+      euro_1x2: "11-05 2.97/3.72/2.21 -> 11-15主低2.65/客高2.50 -> 11-24 20:05 3.38/3.73/2.17 (177/545/115全员升主降客)"
+      ou_line_water: "11-05 3/3.5@1.00 -> 11-24 18:42 3@1.03 -> 11-24 19:38 2.5/3@0.85/1.02 (平博47/皇冠3/365-8均2.75大球0.83-0.89)"
+      tier_divergence: "尖锐(177=3.38/3.73/2.17, 47=-0.25@0.89) vs 商业(3=-0.25@0.87, 1=-0.25@0.89, 8=-0.25@0.85) vs 交易所(2=3.40/3.85/2.22, margin 0.43%) vs 体彩(1129=3.25/3.75/1.77, 87.77%)"
+      tension_scalars: { delta_p_pin: "+1.87% (客胜43.47%->45.33%)", revert_ratio: "125% | delta_w_late: +0.02 | delta_over_late: +0.03", ah_euro_gap: "-3.0% (w_actual 0.89 vs w_fair 0.920)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "primary", conflict_reason: "head-fake.md与tiered-defense-mismatch.md均为stable且human-reviewed未过期；按本场实证，7/7亚盘自0回升-0.25且全员压至0.83-0.89(低于w_fair=0.920)、Revert Ratio=1.25、平博客胜+1.87pp且未触发>=1.00空心高水或小球<=2.25锁死，故Primary震仓后真实设防胜出，Residual限制穿盘空间并锁定次选防平与信心「中」。" }
+    wiki_hits:
+      - { role: "primary", page: "playbooks/head-fake.md", status: "stable", trust_tier: "human-reviewed", direction: "客胜", not_check: "未见Revert Ratio<0.30或终盘客水>=1.02；平博同盘回吐1.25且delta_w_late仅+0.02(0.89<=0.90)，未触发Bull Trap二次反抽", trigger: "平博47/皇冠3/365中盘11-15~23退0平手，11-23晚回升-0.25挂1.08-1.09后于11-24 20:05压至0.85-0.89低水", effect: "确立中盘退平手震仓+临盘回踩低水设防主线，保留波尔图客胜首选" }
+      - { role: "residual", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "human-reviewed", direction: "仅降信心", not_check: "主队9人伤停为受让方且7/7亚盘-0.25低水0.83-0.89(delta_AH-1X2=-0.03至-0.09)、平博欧指同步降客胜，排除反例Hollow-Pump(>=1.00高水)与真实走弱退档；但首发0行且大小球退至2.75未达-0.5穿盘深盘", trigger: "Query #1主队9人伤停(后防6人)+客队4人伤停+0行未发首发+体彩客胜1.77过热", effect: "禁用9人伤停单向臆断穿盘，将信心限制在「中」并强制次选补「平」对冲1:1小冷" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "human-reviewed", direction: "客胜", not_check: "已按-0.25半退本公式(pi_H+0.5*pi_D)/pi_A以平博去水计算，未误用二元倒数和或混淆整球全退本", trigger: "平博最新OO-EPC(0.2873/0.2594/0.4533)代入-0.25得w_fair=0.920，对比实盘0.83-0.89", effect: "证实亚盘7/7实际客水均低于欧亚公允水0.920，定量否决浅盘出货背离假说" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_427914256c3741dea45f4066582be74e"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only","constraint_no_fabrication","constraint_euro_cids","constraint_cross_market_cid_mapping","constraint_team_info_shape","constraint_team_info_completeness","constraint_anti_injury_falsification","constraint_odds_devig_before_compare","constraint_ah_ou_mainline_disambiguation","constraint_handicap_water_grounding","con_three_market_mandatory_join","constraint_timestamp_order","constraint_static_vs_movement_scope","constraint_movement_no_limit_and_source_dedup","con_seven_tables_zero_limit","constraint_movement_time_window_split","con_ah_open_to_close_full_chain","constraint_handicap_movement_direction","constraint_commercial_vs_sharp_anchor","con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10 concepts (0 skipped) / 21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-24/3073154.db"
+      db_sha256: "D6B495873AAFACB70E87622A47920BDBCFAA059323532CF25C43B10E4793D4CD"
+      odds_cutoff: "2026-11-24T20:18:16+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 14, observed_rows: 14, state: "present", event_id: "q1_3073154", count_event_id: "q1_3073154", result: "ok; truncated=false; 比赛1+伤停13+阵容0" }
+        - { dimension: "欧指静态与1x2d全周期", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073154", count_event_id: "q2_3073154", result: "ok; truncated=false; 21/21 FULL" }
+        - { dimension: "欧指变盘1x2d.js时序", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073154", count_event_id: "q2_3073154", result: "ok; truncated=false; min-max ASC" }
+        - { dimension: "亚盘7CID外骨架与静态切片", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073154", count_event_id: "q3_3073154", result: "ok; truncated=false; 7/7" }
+        - { dimension: "亚盘变盘关键帧全序列", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3073154", count_event_id: "q5_3073154", result: "ok; truncated=false; 48 keyframes" }
+        - { dimension: "大小球7CID外骨架与静态切片", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073154", count_event_id: "q4_3073154", result: "ok; truncated=false; 7/7" }
+        - { dimension: "大小球变盘关键帧全序列", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3073154", count_event_id: "q6_3073154", result: "ok; truncated=false; 44 keyframes" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_427914256c3741dea45f4066582be74e", recorded_at: "2026-11-24T12:38:19.771015+00:00", trajectory_persisted: true, trace_events: 10, trace_semantic_calls: 3, trace_errors: 0 }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073154+2026-11-24 20:30", odds_companies_time: "2026-11-24 20:05(平博)/20:11(188)/20:03(皇冠)/20:02(必发)/19:59(365)/19:48(体彩)", injury_source: "Query #1 球队基本情况(主9客4伤停/阵容0行)" }
+    decision:
+      context: { injury_verification: "主队费耶诺德伤停9人(中卫比伦/韦塞尔斯/圣杰斯特、左卫博斯/斯马尔、右卫巴特尼沃库、中前卫莫德尔、双边锋穆萨/津哈格尔)；客队波尔图伤停4人(索萨/梅克/斯莫林/W·戈梅斯)", motivation: "欧冠联赛阶段抢分关键战，截止20:18首发尚未发布", not_collected: "按设计不采集（首发阵容未发布0行、注额账本按设计不采集）" }
+      primary: "负"
+      secondary: "平"
+      three_dimensions: { winner: "客胜波尔图为主，次选防平", margin: "客让-0.25低水设防，重点防1球小胜(0:1/1:2)或0:2，不强求大穿", total_goals: "2.75大球低水为主(2-3球区间)" }
+      probabilities: { home: 0.2873, draw: 0.2594, away: 0.4533, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 客让浅盘-0.25(half_refund)，全周期呈N型回踩：t0(-0.25/-0.5) -> t_ext1(11-15~23退0平手) -> t_ext2(11-23晚升回-0.25@1.08-1.09) -> t_latest(11-24 20:05-20:11齐压0.83-0.89)。7/7实盘客水全部低于平博公允水w_fair(-0.25)=0.920(亚盘主低客高0/7)，delta_w_late仅-0.06至+0.02且距开球>=7.8h。", evidence: "Query #3/#5: 平博47 11-05 -0.25@0.93->11-23 06:20 0@0.82->11-23 15:20 -0.25@1.09->11-24 18:41 0.87->20:05 0.89(delta_w_late=+0.02); 皇冠3 0.87; 365 0.85; 188 0.83; 马会48 0.84; 澳彩1 0.89; 易胜博12 0.88" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21 FULL，0/20非体彩主低客高，17升主降客。平博177客胜去水由初盘43.47%升至45.33%(+1.87pp)，8大核心客胜齐聚44.2%-46.9%且必发2返还率99.57%下客胜2.22(44.91%)、主胜拉至全周期最高3.40。体彩1129客胜杀水至1.77(较平博2.17低0.40)提示零售客胜单边过热。", evidence: "Query #2 & devig_oo_epc_batch: 177(3.38/3.73/2.17 -> 28.73%/25.94%/45.33%), 2(3.40/3.85/2.22), 545(3.25/3.75/2.13), 281(3.20/3.70/2.10), 1129(3.25/3.75/1.77)" }
+      - { step: 3, name: "大小球", answer: "[W2] 除马会留3/3.5(1.13/0.63)外，6/7机构于11-24 13:08-20:01由3/3.25温和降档至2.5/3(2.75)大球低水0.77-0.89(delta_over_late=+0.01至+0.06)，未落入<=2.25小球锁死区，抑制客大穿想象但保留2-3球格局。", evidence: "Query #4/#6: 平博47 11-05 3.25@1.00->11-24 18:42 3@1.03->19:38 2.75@0.85/1.02; 皇冠3 2.75@0.87/1.01; 365 2.75@0.85/1.00; 188 2.75@0.83/0.98" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧冠联赛阶段赛事，未盲从费耶诺德传统荷甲主场名气或历史连胜惯性(Tversky/Gilovich纠偏)，客观聚焦其防线大面积减员与欧亚实时定价迁移。", evidence: "Query #1: 3073154 欧冠 费耶诺德 vs 波尔图 2026-11-25 04:00；主场优势在盘口上已被客让-0.25低水抵消" }
+      - { step: 6, name: "伤停", answer: "[W4] 【定价已消化】[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主队9人重伤(含3中卫+3边卫+2边锋+1中前卫)与客队4人伤停同屏对质，亚盘自0恢复-0.25低水且欧指17升主降客，显示伤停减员已兑现为客让设防而非逆势诱上。", evidence: "Query #1: 主伤停9人(15博斯/2巴特尼沃库/23穆萨/3比伦/32韦塞尔斯/36津哈格尔/5斯马尔/6圣杰斯特/7莫德尔)；客伤停4人(15索萨/37梅克/6斯莫林/7W·戈梅斯)" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】完全吻合：平博w_fair(-0.25)=0.920 vs 7/7实盘0.83-0.89(delta=-0.03至-0.09)；【亚-大】局部收敛：亚盘稳-0.25低水而大小球由3.25退2.75低水，支持1球小胜或0:2；【欧-大】体彩1.77过热 vs 外围谨慎2.75，引Levitt净赔付定律纠偏：高散户集中度迫使体彩杀客胜赔付，外围反以2.75温和盘口与-0.25半退防平局风险。", evidence: "OO-EPC 45.33%对应-0.25公允水0.920与7/7实盘0.83-0.89一致；体彩1.77 vs 平博2.17剪刀差0.40" }
+      - { step: 8, name: "变动", answer: "三市场跨日协同清晰：11-15~23中盘借平手盘完成退档震仓，11-23 15:20起由平博/188率先回升-0.25，11-24 18:33-20:11欧洲(177/2/281/115)与亚洲(47/3/8/42)同步压低客胜与-0.25客水并收敛大小球至2.75低水。", evidence: "Query #2/#5/#6时间戳序列：11-23 15:20平博升-0.25->11-24 18:33-20:11全市场客胜低点与-0.25低水共振" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端支撑与风险：客胜(45.33%，亚盘7/7低水<=0.920且17家降客胜，支撑最强，风险在波尔图4伤停导致攻坚乏力被逼平)；平局(25.94%，受2.75降档及体彩1.77诱客防平支撑，风险在平赔3.73偏高且主队后防6人缺阵难零封)；主胜(28.73%，仅余主场题材，全市场0/20护主且遭17家拉升至3.20-3.40)。定首选「负」、次选「平」、让球「波尔图 -0.25」。", evidence: "devig_oo_epc_batch 8核客胜44.2%-46.9%居首且亚盘7/7低于公允水0.920" }
+      - { step: 10, name: "风险", answer: "落槌六问：①看到：7/7退0后N型回升-0.25压至0.83-0.89低水(<=0.920)与欧指17升主降客；②可能错哪：波尔图4人伤停致破密集乏力被逼平1:1，或主队残阵反击打穿；③哪端更弱：主胜最弱(0/20护主且后防6人重伤)；④矛盾项：体彩1.77过热 vs 外围卡-0.25未升-0.5；⑤敢停否：当前21/21 FULL证据完备不停线，若赛前平博退0且客水>=1.00则停；⑥>=15%压力测试：以「负+平」双选对冲客场失分，覆盖71.27%概率。", evidence: "F1/F2已设为赛前45分钟平博亚盘与欧指客胜去水硬触发阈值" }
+    mechanism:
+      graph_genes: "[H5, 路由2, 低水深盘超额设防型, 伤停>=8人交叉核查] | 演绎链：中盘退0平手震仓 -> 11-23回升-0.25挂满水 -> 11-24临盘7/7齐压0.83-0.89(低于w_fair=0.920) -> 叠加主队9人伤停与2.75大球低水 -> 客让-0.25与首选负、次选平防冷"
+      contract_card:
+        selection_and_exclusion: "【必选】胜平负首选「负」、次选「平」，让球「波尔图 -0.25」；【排除】排除单挑主胜及主让方向(0/20欧指主低客高、0/7亚盘主低客高、主后防6人伤停)；大小球暂看2.75大球低水。"
+        key_decision: "外围7/7亚盘N型回升-0.25并全线压低至0.83-0.89(严守于平博w_fair=0.920下方)，欧指平博45.33%居首且17/20非体彩同步升主降客，确立波尔图客胜为主、补平防体彩1.77过热。"
+        bookmaker_hypothesis: "假设中盘(11-15~23)退至0平手盘是庄家借费耶诺德主场名气与波尔图4人伤停制造浅盘疑虑清洗上盘筹码；临盘7/7同步升回-0.25低水并将2.75大小球压稳，实为控制客胜赔付并借主队9人重伤引导体彩散户重注客独赢，从而在-0.25浅卡线留出1:1半赢通杀窗口。"
+        competing_explanation: "竞争假说(Residual)：费耶诺德9人重伤全网皆知导致体彩(1129)将客胜杀至1.77吸纳大量客胜注码，若波尔图4名中前场/后卫伤停削弱终结能力，外围亚盘未能站稳-0.5且大小球从3.25退至2.75正暗示1:1冷平或客不穿盘风险。"
+        net_payout_logic: "【假设注额分布】若体彩与商业盘散户重注集中于波尔图独赢(1.77~2.10)，则客胜净赔付敞口偏高，但外围-0.25低水(0.83-0.89)表明尖锐机构仍主动封堵客胜；唯有1:1平局能使独赢与-0.25上盘同时受损，故以「负/平」覆盖71.27%不败面。"
+        evo_block: "【无违背·全量通过】20项resolve约束全部通过(0 failed, skipped=[])，21/21 FULL；1129中国体彩(3.25/3.75/1.77, 87.77%)仅作剪刀差雷达(客胜较平博2.17低0.40)，未混入8核去水池。"
+        derivation_chain: "Query#1(主9客4伤停/0行阵容) + Query#2/#3/#5(欧17升主降客+亚0->-0.25@0.83-0.89<=0.920) + Query#4/#6(大球3.25->2.75@0.85) + head-fake与tiered-defense-mismatch裁决 -> 负/平 + 波尔图-0.25"
+    falsifiers:
+      - { id: "F1", statement: "若临盘首发公布后亚盘主流(平博47/皇冠3)退回0平手盘，或-0.25客水反弹至>=1.00高水(delta_w_late>=+0.11)", metric: "平博47主盘口及客水", trigger: "line == '0' OR w_away >= 1.00", deadline: "2026-11-25T03:30:00+08:00", source: "亚盘变盘 Query#3/#5" }
+      - { id: "F2", statement: "若平博177欧指客胜去水概率跌破42.0%或平局赔率骤降至<=3.35，同时大小球进一步跌至<=2.25", metric: "平博OO-EPC客胜概率与平赔/大小球盘口", trigger: "pi_A < 0.420 OR odds_D <= 3.35 OR ou_line <= 2.25", deadline: "2026-11-25T03:45:00+08:00", source: "欧指177/大小球47" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我们低估了波尔图自身4名伤停对客场攻坚的削弱，或高估了费耶诺德9人伤停的真实战力折损，且在体彩1.77客胜过热、首发尚未公布时未能等到临盘阵容核验，最终主队利用残阵反击打穿或双方闷平令-0.25与客胜失利。"

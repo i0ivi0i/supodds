@@ -1,0 +1,122 @@
+worker_receipt: { state: "completed", matchId: "3073088", evo_task_id: "task_87a8f4098e5b41cd98e2edc7a805cf3a", ontology_version: "ontology_v10", db_path: "data/2026-11-24/3073088.db", db_sha256: "897D4B69D8E79BAE9EBC8B06E84F5CCBD9CEF6D6B67BEEA73C4C6AE13CEF4FA5", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周二009 | 3073088 | 曼彻斯特城 vs 那不勒斯 | 开球 2026-11-25 04:00 | 分析 2026-11-24 20:30"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "主让1.5/2（主-1.75，防仅胜1球）", ou: "首选大3.5/4（3.75大球）; 次选防3球收口" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 76.1% / 平 14.4% / 负 9.5%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "21/21欧指与7/7亚盘/大小球全量到齐；非体彩20/20主低客高，平博177最新1.30/6.30/9.03（OO-EPC 76.13%/14.36%/9.51%，较初盘+0.63%），21家深度收敛于1.28~1.32区间。"
+      - "亚盘7/7全员死卡1.5/2（-1.75）未退档，188Bet(1.25->1.75)、Bet365(1.5->1.75)、平博(1.5->1.75)均从早盘升档；11-24午间上摸0.96~1.00后，皇冠/Bet365/易胜博/188Bet/马会晚间回压至0.83~0.95中低水。"
+      - "大小球7/7自3.0~3.5同步升至3.5/4（3.75超大球），与客队9人中轴重伤（门将梅雷特+3中卫+迪洛伦佐+洛博特卡）高度匹配；仅体彩1129把主胜从1.19杀至1.14（87.72%低返还抽水）。"
+    doubts:
+      - "首发阵容尚未发布（Query #1 阵容0行），距开球仍有约7.7h，尚待赛前1小时首发与临盘最后窗口复核。"
+      - "依据Hegarty & Whelan (2023) 欠识别定理，-1.75复合四分盘存在净胜2球赢半与3+球全赢状态，仅凭1X2去水概率不能唯一闭合-1.75公允水。"
+      - "非体彩欧指主胜4降/13升且必发主胜概率从78.15%回调至75.62%（-2.54%），亚盘未跌破0.85全面锁死（平博/易胜博0.95）。"
+    contradictions:
+      - "尖锐稳定vs交易所回吐：平博去水主胜+0.63%且Bet365大涨+4.42%，但必发（-2.54%）、皇冠（-1.87%）、立博（-2.09%）从早盘极低位回吐至1.28~1.32。"
+      - "体彩剪刀差：1129中国体彩主胜1.14（返还率87.72%）较平博1.30（96.27%）激进压低0.16，属商业零售防单边过热抽水隔离项。"
+      - "深让配超大球张力：-1.75配3.75超大球同时放大主队大胜穿盘与客队偷球致2:1/3:2失盘方差。"
+    confidence: "中"
+    risks:
+      - "首发未知及临盘最后6小时（22:00后）平博若反抽>1.35或亚盘破1.00满水，将触发高水派发反证。"
+      - "那不勒斯残阵摆铁桶或曼城门前效率欠佳时，1:0/2:1一球小胜即导致-1.75全输；3.75高总进球下亦存在2:2对攻平局尾端。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073088", league: "欧冠", homeTeam: "曼彻斯特城", awayTeam: "那不勒斯", kickoffTime: "2026-11-25 04:00", analysisTime: "2026-11-24 20:30" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "深盘 ; half_refund|full_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "11-05 1.5@0.86/0.96(平博) & 1.5/2@0.84(皇冠) -> 11-09 2@1.03(平博) / 11-24 14:08 1.5/2@1.00(易胜博) -> 11-24 19:05~20:11 1.5/2@0.95/0.95(平博)·0.93/0.96(皇冠)·0.93/0.93(Bet365)·0.95/0.98(易胜博)·0.90/0.91(188Bet)·0.83/0.97(马会)"
+      euro_1x2: "11-05 1.30/5.70/8.05(177) & 1.27/6.80/10.5(2) -> 11-05 1.20(177低) / 11-24 00:37 1.34(2高) -> 11-24 19:06~20:12 1.30/6.30/9.03(177)·1.32/6.80/9.80(2)·1.29/6.50/8.80(545)"
+      ou_line_water: "11-05~10 3/3.5@0.89(平博) & 3.5@0.94(皇冠) -> 11-24 00:43~13:35 跳升3.5/4@1.00~1.05 -> 11-24 19:05~20:10 3.5/4@0.94/0.91(平博)·0.94/0.94(皇冠)·0.95/0.90(Bet365)"
+      tier_divergence: "尖锐(177/47: 1.30稳守/1.5/2@0.95) vs 商业(3/1/8: 1.29/1.5/2@0.93) vs 交易所(2: 1.32/6.80/9.80, -2.54%去泡沫) vs 体彩(1129: 1.14/6.35/9.50, 87.72%剪刀差-0.16)"
+      tension_scalars: { delta_p_pin: "+0.63%", revert_ratio: "20% | delta_w_late: +0.04(47)/-0.02(3) | delta_over_late: +0.01(47)/-0.01(3)", ah_euro_gap: "欠识别(1.5/2复合四分盘无净胜球分布不强算残差; 76.13%高于-1.5基准72%)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "primary", conflict_reason: "同时命中路由4(false-favorite-trap)与路由8(tiered-defense-mismatch)及特征asian-handicap-euro-mapping；依据OKF§5同为stable/2026-11-15审校，裁决主树false-favorite-trap§1.3 De-bubbling与not:#3胜出——实盘亚盘稳守1.5/2且w_latest=0.90~0.95<1.00、平博主胜76.13%(+0.63%)未崩盘，排除Liquidation高水出货；同时残差树tiered-defense-mismatch表2明确0.85<w<1.00不单凭低水断定穿盘，故保留胜首选/平次选及中信心。" }
+    wiki_hits:
+      - { role: "primary", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "unverified", direction: "主胜", not_check: "核对not:#3与§1.3 Liquidation门槛：7/7亚盘稳守1.5/2未退档、上盘水0.83~0.95未达>=1.00满水且平博OO-EPC主胜+0.63%，Liquidation不成立，落入De-bubbling挤泡沫保留主胜分支；仅保留3.75大球防对攻难穿预警", trigger: "欧指13升/必发-2.54%且大小球跳升3.5/4，需辨别挤泡沫vs高位派发", effect: "排除高位弃守冷负，确立胜首选并提示-1.75穿盘受阻时防平" }
+      - { role: "residual", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "unverified", direction: "仅降信心", not_check: "核对not:#3与表2：客队9人重伤后主流亚盘虽守1.5/2但水位0.90~0.95未达<=0.85超低水门槛，依表2规则0.85<w<1.00不孤立定性必穿", trigger: "客队9人中轴伤停(>=8人)且亚盘由1.25/1.5升至1.5/2、大小球升至3.75", effect: "确认伤停已充分定价为【定价已消化】，并将整体信心收敛至中" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "unverified", direction: "主胜", not_check: "核对not:#2/#3：-1.75属复合四分盘存在走水/半赢欠识别，未用1X2直接反解w_fair(-1.75)，仅核验平博76.13%高于§2.5深盘>=72%基准", trigger: "1.5/2深盘欧亚折算核对", effect: "杜绝伪造公允贴水与残差，锁定76.13%主胜与1.5/2结构自洽" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_87a8f4098e5b41cd98e2edc7a805cf3a"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 mentions (0 skipped); 21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-24/3073088.db"
+      db_sha256: "897D4B69D8E79BAE9EBC8B06E84F5CCBD9CEF6D6B67BEEA73C4C6AE13CEF4FA5"
+      odds_cutoff: "2026-11-24T20:18:16+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present", event_id: "q1_3073088", count_event_id: "q1_3073088", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与变盘合一(21CID)", table: "欧指/欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073088", count_event_id: "q2_3073088", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态与7CID外骨架(24h谷点)", table: "亚盘/亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073088", count_event_id: "q3_3073088", result: "ok; truncated=false" }
+        - { dimension: "大小球静态与7CID外骨架(24h谷点)", table: "大小球/大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073088", count_event_id: "q4_3073088", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧全序列(ASC)", table: "亚盘变盘", expected_rows: 38, observed_rows: 38, state: "present", event_id: "q5_3073088", count_event_id: "q5_3073088", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧全序列(ASC)", table: "大小球变盘", expected_rows: 48, observed_rows: 48, state: "present", event_id: "q6_3073088", count_event_id: "q6_3073088", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_87a8f4098e5b41cd98e2edc7a805cf3a", recorded_at: "2026-11-24T12:38:10.593948+00:00", trajectory_persisted: true, trace_events: 10, trace_semantic_calls: 3, trace_errors: 0 }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073088+2026-11-24 20:30", odds_companies_time: "2026-11-24T20:16:07+08:00 (cutoff 2026-11-24T20:18:16+08:00, prematch)", injury_source: "SQLite 球队基本情况 (Query #1: 主3/客9伤停, 阵容0行)" }
+    decision:
+      context: { injury_verification: "主队3人(努内斯疑似/塞梅尼奥/格伊) vs 客队9人(梅雷特/R.马林/迪洛伦佐/布翁吉奥诺/巴迪亚希勒/洛博特卡/内雷斯等中轴重创)，阵容0行待补充", motivation: "欧冠正赛主场深让1.5/2强弱分明，不脱离盘面臆测战意", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "曼彻斯特城胜（76.13%基准）防平（14.36%）", margin: "主让1.5/2（-1.75）中低水稳守，但需防仅胜1球打穿失败", total_goals: "3.5/4（3.75）超大球开放格局，倾向大球" }
+      probabilities: { home: 0.7613, draw: 0.1436, away: 0.0951, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘1.5/2（-1.75复合半退/全退盘）7/7全员死卡未退档；t0早盘188Bet(1/1.5)与Bet365/平博(1.5)均升档至1.5/2，11-24午间上摸0.96~1.00高水后晚间回压至0.83~0.95（4/7主低客高，delta_w_late平博+0.04/皇冠-0.02），无弃守迹象。", evidence: "Query #3/#5：47平博 11-05 1.5@0.86->11-09 2@1.03->11-24 13:30 1.5/2@0.96->15:42 0.91->19:05 0.95/0.95；3皇冠 11-24 12:18 0.97->19:04 0.93/0.96；12易胜博 14:08 1.00->20:11 0.95/0.98；48马会 19:19 0.83/0.97。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全量到齐，非体彩主低客高20/20、主胜4降/13升系早盘1.20~1.26泡沫回吐至1.28~1.32均衡区；平博177最新1.30/6.30/9.03去水76.13%（较初盘+0.63%），1129体彩1.14属低返还抽水剪刀差。", evidence: "Query #2 & devig_oo_epc_batch：177(75.50%->76.13%)、2必发(78.15%->75.62%, margin 0.67%)、545皇冠(78.53%->76.65%)、281Bet365(72.02%->76.44%)、1129体彩(1.19->1.14, 87.72%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7从初盘3.0~3.5同步大幅升至3.5/4（3.75超大球），11-24晚间大球水收紧于0.89~0.95（delta_over_late -0.04~+0.02），对应高进球预期。", evidence: "Query #4/#6：47平博 3/3.5@0.89->11-24 12:09 3.5/4@1.00->19:05 0.94/0.91；3皇冠 3.5@0.94->19:31 3.5/4@0.94/0.94；8Bet365 3/3.5->3.5/4@0.95/0.90。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "仅以Query #1欧冠客观对阵作Tversky/Gilovich纠偏，不凭豪门名气与客队残阵直觉默认必穿两球以上。", evidence: "Query #1：3073088 欧冠 曼彻斯特城 vs 那不勒斯 2026-11-25 04:00；未引入外部主观战绩叙事。" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主队3人 vs 客队9人（门将+3中卫+边卫+后腰中轴重创），贴签【定价已消化】。", evidence: "Query #1：主27努内斯/42塞梅尼奥/6格伊；客1梅雷特(骨折)/16R.马林(红牌)/22迪洛伦佐/4布翁吉奥诺/5巴迪亚希勒/68洛博特卡/7内雷斯/26维加拉/27桑托斯。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚一致（76.13%匹配-1.75稳守）、亚-大一致（-1.75配3.75高节奏）、欧-大微张力（必发-2.54%防2:2/2:1）；引Levitt/Hegarty&Whelan/Macri纠偏，后台亚盘底线稳守。", evidence: "Hegarty&Whelan(2023)示-1.75欠识别不强算公允水；Levitt(2004)示1.14体彩防单边净赔付；Macri(2025)示9人伤停已计入3.75与1.5/2。" }
+      - { step: 8, name: "变动", answer: "早盘升档至1.5/2与欧指触底1.20->11-24午间大小球爆升3.75伴亚盘上摸0.97~1.00->晚间亚盘回压0.83~0.95、平博稳守1.30，体彩1129独立杀主胜至1.14。", evidence: "三表ASC时间线：11-05早盘升档 -> 11-24 00:43~14:08 大小升3.75+亚摸高水 -> 17:04~20:12 亚盘回稳与欧指收敛1.28~1.32。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 胜端(76.13%)获20/20欧指+7/7亚盘1.5/2+客9伤撑腰；平端(14.36%)因必发微退与3.75高进球方差居次选对冲；负端(9.51%)残阵真空最弱。定首选胜、次选平。", evidence: "OO-EPC 76.13%/14.36%/9.51% (177)；亚盘4/7主低客高但0/7低至<=0.82全面锁死，仅马会0.83。" }
+      - { step: 10, name: "风险", answer: "落槌六问：1看到1.30+1.5/2@0.95+3.75+客9伤；2可能错在3.75对攻仅胜1球或2:2冷平；3客胜9.51%最弱；4矛盾在13家欧升与必发-2.54% vs 3.75飙升；5缺阵容且尚早可待临盘，当前证据足以出单；6压力测试若主胜降15%至61%则对应-1.0盘仍占优但须双选胜/平对冲。", evidence: "F1(177主胜>1.38/去水<72%)/F2(7/7亚盘退至1.25或1.5@>=1.02)均于2026-11-25T03:30:00+08:00复核。" }
+    mechanism:
+      graph_genes: "[H4_名气强队升深盘/重伤+平博反抽/超大球, 路由8_伤停逆势死卡, 路由4_深盘派发, 伤停不背锅律, 1129体彩隔离规则] | 演绎链：客队9人防线重伤->亚盘升守1.5/2且大小球升3.75->欧指13升实为早盘1.20泡沫回吐(De-bubbling)->平博1.30(+0.63%)稳守胜端主权，次防3.75对攻平局"
+      contract_card:
+        selection_and_exclusion: "首选胜(76.13%)，次选平(14.36%)；排除客胜(9.51%)因客队门将与3中卫及核心后腰全缺且20/20非体彩客胜高挂7.75~9.80；让球站主-1.5/2但标示仅胜1球走输风险。"
+        key_decision: "2026-11-24 17:04~20:12 亚盘在午间高水(0.96~1.00)试探后回压至0.83~0.95，同时平博1.30未反抽跌破75%基准，定性为去泡沫而非弃守。"
+        bookmaker_hypothesis: "假设散户受曼城主场名气与那不勒斯9人伤停刺激单边涌入主胜（体彩1129被迫将1.19压至1.14防穿），外围做市商通过1.5/2中水0.93~0.95与3.75超大球分流筹码至下盘与大球，以平衡净赔付。"
+        competing_explanation: "若必发主胜概率继续自78.15%下探至<73%且平博1.5/2升水>=1.00，则存在3.75开放对攻下曼城防线失球（如2:1险胜或2:2冷平）导致深盘输盘的高水派发解释。"
+        net_payout_logic: "假设体彩87.72%高抽水下1.14单边承接过多主胜注码，外围通过欧指1.28~1.32与亚盘1.5/2@0.95提高上盘门槛至净胜2~3球，控制大热单边净赔付敞口。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "Query#1(客9伤/阵容0) + Query#2(21/21全量,177去水76.13%) + Query#3/#5(7/7守1.5/2,晚间回压0.83~0.95) + Query#4/#6(7/7升3.75) -> OKF双树仲裁(De-bubbling胜出) -> 胜/平 & 主-1.5/2(防1球小胜)"
+    falsifiers:
+      - { id: "F1", statement: "临盘平博177主胜反抽突破1.38（OO-EPC主胜跌破72%且不达-1.5基准）", metric: "177_latest_home_odds / oo_epc_home", trigger: "odds_h >= 1.38 or oo_epc_home < 0.72", deadline: "2026-11-25T03:30:00+08:00", source: "欧指变盘(1x2d.js) + devig_oo_epc_batch" }
+      - { id: "F2", statement: "临盘主流亚盘由1.5/2退档至1.25或退至1.5仍挂>=1.02满水，或首发曼城核心锋线大面积轮休", metric: "ah_main_line / ah_upper_water / lineup", trigger: "line <= 1.25 or (line == 1.5 and water >= 1.02)", deadline: "2026-11-25T03:30:00+08:00", source: "亚盘变盘(7 CID) + 球队基本情况(阵容)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为临盘首发揭晓后曼城大幅轮换而那不勒斯残阵摆出极端低位反击并在3.75对攻预期下打出1:1/2:2或0:1冷门，或者曼城仅2:1一球小胜致使-1.75亚盘全输。"

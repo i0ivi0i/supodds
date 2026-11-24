@@ -1,0 +1,123 @@
+worker_receipt: { state: "completed", matchId: "3073195", evo_task_id: "task_7fc10ab84cee434087459ac6e2e8e4e9", ontology_version: "ontology_v10", db_path: "data/2026-11-24/3073195.db", db_sha256: "0BC4EE19066C8491435A7E855CFDE7E4CB1171ADFB925C11C5FC9B25D350527A", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周二007 | 3073195 | RB莱比锡 vs 朗斯 | 开球 2026-11-25 04:00 | 分析 2026-11-24 20:25"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "RB莱比锡 -1.5", ou: "首选大3.5/4; 次选小3.5/4" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 73.2% / 平 15.5% / 负 11.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "非体彩20/20主低客高且20降/0升、19家升客胜；平博(177)由1.43/5.36/5.51连续下探至1.35/5.89/7.78，主胜去水升+4.87pp至73.23%无临盘回弹。"
+      - "亚盘6/7家自-1.25升至-1.5且末段由1.01回压至0.84~0.91低中水（6/7主低客高，平博delta_w_late=-0.02），香港马会(48)更推至-1.75@1.03/0.78。"
+      - "大小球7/7家统一升至3.5/4开放大球（0.92~0.98），提示对攻高比分可能；若朗斯破门，存在2:1/3:2赢球输盘或2:2冷平方差。"
+      - "体彩(1129)主胜由1.28压至1.18（返还率87.76%，与平博1.35形成剪刀差），属封闭池防串关削水，不作反向猎巫依据。"
+    doubts:
+      - "球队基本情况表阵容为0行（[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]），距开球约7.5h尚未确认临场首发。"
+      - "必发(2)最新1.39/6.00/8.20（返还率99.2%），主胜概率71.76%较平博低1.47pp，交易所对1.35以下低赔存在轻微承压分歧。"
+      - "RB莱比锡伤停6人含中卫卢科巴(23)与中前卫奥德拉奥戈(8)，叠加3.75超大球，防线净胜1球风险高于普通深盘。"
+    contradictions:
+      - "体彩(1129)主胜1.18远低于平博1.35且平赔顶高至6.30，形成名义剪刀差；经OO-EPC与外围亚盘-1.5低水校验，系体彩87.76%低返还率防串关削水，未触发外围弃守。"
+      - "大小球3.5/4高球期望与深盘-1.5并存，提示受让方破门侵蚀穿盘概率，需对比战法07派发假说与战法10/欧亚折算一致设防。"
+    confidence: "中"
+    risks:
+      - "主力阵容尚未发布（0行），若赛前1h莱比锡前场或后防再现临场减员，主队净胜>=2球难度将陡增。"
+      - "在3.5/4超大球预期下，主队虽有73.23%胜率，但2:1、3:2一球小胜（-1.5全输）或2:2平局方差显著高于标准2.5球深盘。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073195", league: "欧冠", homeTeam: "RB莱比锡", awayTeam: "朗斯", kickoffTime: "2026-11-25 04:00", analysisTime: "2026-11-24 20:25" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "深盘 ; no_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "t0 11-05 13:08 1/1.5@0.85/0.96 -> t_ext1 11-21 23:50 1.5@1.01/0.82 -> t_ext2 11-24 19:13 1.5@0.91/1.01 -> t_latest 11-24 20:02 1.5@0.89/1.03 (CID=47平博); 皇冠3: 1.5@1.03->1/1.5@0.83->1.5@0.88; 澳彩1: 1/1.5@0.87->1.5@0.89"
+      euro_1x2: "t0 11-05 13:08 1.43/5.36/5.51 -> t_min 11-24 18:31 1.35 -> t_latest 11-24 20:02 1.35/5.89/7.78 (CID=177平博); 威廉115: 1.36/5.0/7.0->1.35/5.0/6.5; 皇冠545: 1.43/5.6/6.1->1.36/5.9/7.2"
+      ou_line_water: "t0 11-05 13:08 3.5@0.88/0.93 -> t_ext1 11-05 20:28 3.5/4@0.95/0.85 -> t_ext2 11-23 23:45 3.5/4@1.02/0.88 -> t_latest 11-24 19:13 3.5/4@0.98/0.93 (CID=47平博); 皇冠3: 3.5/4@0.99->0.95"
+      tier_divergence: "尖锐(177平博73.23%/47让-1.5@0.89) vs 商业(3皇冠0.88/1澳彩0.89/8Bet365@0.85) vs 交易所(2必发1.39/71.76%略保守-1.47pp) vs 体彩(1129@1.18/6.3/7.5, 返还率87.76%)"
+      tension_scalars: { delta_p_pin: "+4.87%", revert_ratio: "0% | delta_w_late: -0.02 | delta_over_late: 0.00", ah_euro_gap: "+1.23% (Pin73.23%对照-1.5门槛>=72%; 必发vs平博-1.47%)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "primary", conflict_reason: "战法10(2026-11-22T12:39:40Z)较战法07(09:24:30Z)更新，且实盘主盘贴水由1.01压至0.84~0.91、平博1.35零反抽直接证伪战法07高位满水派发核心前提，故由战法10与欧亚折算一致设防胜出，仅保留战法07对3.75超大球净胜1球方差的风险提示。" }
+    wiki_hits:
+      - { role: "feature", page: "wiki/features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", not_check: "已核对-1.5为no_refund生死盘、平博73.23%落在<= -1.5的>=72%区间且非体彩20/20降主，非单靠欧降误判", trigger: "Query #2平博1.35(73.23%)与Query #3/-1.5@0.84~0.91对照§2.5七级折算", effect: "确认-1.5中低水与73.23%主胜处于欧亚公允同向设防区间，支撑首选胜" }
+      - { role: "primary", page: "wiki/playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", not_check: "体彩1129杀至1.18未获外围反向弃守佐证：非体彩20/20主低客高、20降/0升，亚盘6/7主低客高且无24h退档", trigger: "1129(1.18/87.76%) vs 177(1.35/96.24%)剪刀差及外围亚盘-1.5@0.84~0.91共振", effect: "隔离体彩零售削水噪音，禁止反向猎巫主队，保留主胜首选并定次选防平" }
+      - { role: "residual", page: "wiki/playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", not_check: "实际w_S已从1.01压降至0.84~0.91(非>=1.00满水派发)，且Pin=1.35处周期最低位(Delta_revert_Pin=0)，触发该树§五临盘杀水封口反证", trigger: "Query #3/-1.5升盘初期挂1.01 + Query #4大小球升至3.5/4(>=3.25)触发残差复核", effect: "驳回受让方独赢翻盘结论，但保留3.75超大球下净胜1球/平局方差风险，将信心由高降至中" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_7fc10ab84cee434087459ac6e2e8e4e9"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 9
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-24/3073195.db"
+      db_sha256: "0BC4EE19066C8491435A7E855CFDE7E4CB1171ADFB925C11C5FC9B25D350527A"
+      odds_cutoff: "2026-11-24T20:18:16+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3073195", count_event_id: "q1_3073195", result: "ok; truncated=false; 1信息+10伤停+0阵容" }
+        - { dimension: "欧指静态表", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073195", count_event_id: "q2_3073195", result: "ok; truncated=false; 21/21" }
+        - { dimension: "欧指变盘流水(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073195", count_event_id: "q2_3073195", result: "ok; truncated=false; 21机构全有轨迹" }
+        - { dimension: "亚盘静态表", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073195", count_event_id: "q3_3073195", result: "ok; truncated=false; 7/7" }
+        - { dimension: "亚盘变盘流水(非滚)", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3073195", count_event_id: "q3_3073195", result: "ok; truncated=false; 46关键帧" }
+        - { dimension: "大小球静态表", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073195", count_event_id: "q4_3073195", result: "ok; truncated=false; 7/7" }
+        - { dimension: "大小球变盘流水(非滚)", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3073195", count_event_id: "q4_3073195", result: "ok; truncated=false; 40关键帧" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_7fc10ab84cee434087459ac6e2e8e4e9", recorded_at: "2026-11-24T12:32:24.878613+00:00", trajectory_persisted: true, trace_events: 10, trace_semantic_calls: 3, trace_errors: 0 }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073195+2026-11-24 20:25", odds_companies_time: "欧21全到(Pin177@20:02, Betfair2@18:50, 体彩1129@18:49); 亚7全到(47平博@20:02, 8/42@20:03); 大7全到(12易胜博@20:11, 47平博@19:13)", injury_source: "data/2026-11-24/3073195.db 球队基本情况 (主6伤停+客4伤停, 0阵容行)" }
+    decision:
+      context: { injury_verification: "主队6人缺阵(卢科巴/钦格勒/卡尔特弗莱特/S科纳特/奥德拉奥戈/吉乌)，客队4人缺阵(爱德华/伊万诺维奇/纳沃里/布拉托维奇)；首发未出", motivation: "欧冠联赛阶段抢分卡位，主队主场战意与实力占优", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "RB莱比锡主胜(Pin73.23%)", margin: "RB莱比锡 -1.5(主让1.5低中水设防，防2:1/3:2赢球输盘)", total_goals: "大3.5/4(全网一致升至3.75开放盘)" }
+      probabilities: { home: 0.7323, draw: 0.1547, away: 0.1130, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘由-1.25升稳-1.5且末段全网压水至0.84~0.91(6/7主低客高)，支持RB莱比锡 -1.5", evidence: "t0(11-05 13:08)平博1/1.5@0.85/0.96 -> t_ext1(11-21 23:50)1.5@1.01/0.82 -> t_latest(11-24 20:02)1.5@0.89/1.03(delta_w_late=-0.02)；皇冠3(-0.01至0.88)、Bet365(-0.03至0.85)、澳彩(-0.01至0.89)、188Bet(0.00在0.84)、马会升至1.5/2@1.03/0.78。" }
+      - { step: 2, name: "欧指", answer: "[W2] 20/20非体彩同步降主升客、平博1.35居周期最低无反抽，主胜定价稳固", evidence: "非体彩20/20主低客高(20降/0升，客1降/19升)；平博177由1.43/5.36/5.51(68.36%)升概率至1.35/5.89/7.78(73.23%/15.47%/11.30%)；必发2为1.39/6.0/8.2(71.76%)；威廉115平赔锁5.0较保守；体彩1129压至1.18/6.3/7.5(87.76%)隔离不混入。" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7家汇合至3.5/4开放大球，警惕对攻中客队破门侵蚀穿盘", evidence: "188Bet初盘3/3.5@0.98、平博/Bet365初盘3.5升至3.5/4；最新7/7全站3.5/4且大球水0.92~0.98(平博0.98/0.93，delta_over_late=0.0；皇冠0.95/-0.02；澳彩0.94/-0.01)。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧冠主场强队让深盘，禁用表观连胜或热门名气替代价格审计", evidence: "依Tversky小数定律与Gilovich热手审计，仅认Query #1欧冠身份与价格消化结果，不凭名气外推穿盘。" }
+      - { step: 6, name: "伤停", answer: "[W4] 主6伤停含卢科巴、客4伤停折损双中锋，盘口不退反升贴水回压，定性【定价已消化】", evidence: "阵容0行[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主队伤停：23卢科巴(中卫)、25钦格勒(门将)、37卡尔特弗莱特(后腰)、45S科纳特(中锋)、8奥德拉奥戈(中前卫)、9吉乌(中锋)；客队伤停：11爱德华(中锋)、29伊万诺维奇(中锋)、3纳沃里(中卫)、5布拉托维奇(中前卫)。朗斯两名中锋缺阵对冲主队中卫减员，亚盘升-1.5压水证伪借伤弃守。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】一致、【欧-大】与【亚-大】存在开放进球对净胜球穿盘的结构性张力", evidence: "欧-亚：平博73.23%精确匹配-1.5生死盘(>=72%)且亚盘0.84~0.91低中水护上盘；欧-大/亚-大：3.5/4大球意味着客队有破门预期(Levitt 2004净赔付控制下，主队3:2/2:1仍赢球但-1.5全输)，故后台守-1.5主盘同时前台严禁裸奔。" }
+      - { step: 8, name: "变动", answer: "欧亚大三市同向由早盘-1.25/3.5推进至-1.5/3.5-4并末段同步降水控赔，无逆向背离", evidence: "11-21~11-22完成-1.25->-1.5台阶确立，11-24 18:31~20:11平博欧指锁定1.35、皇冠/365/平博/澳彩亚盘末段同步由1.01压水至0.84~0.91、大小球稳守3.5/4中水，体彩1.18仅属低返还率常规削水。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：胜(73.23%主导) > 平(15.47%高球冷平防线) > 负(11.30%19/20升客最弱)，定首选胜、次选平", evidence: "胜端：20/20降主+6/7亚盘-1.5低中水；平端：15.47%>11.30%且威廉平赔压5.0、3.75大球存在2:2对攻打平路径；负端：19/20升客至6.5~8.2，筹码与定价均弱于平局，客胜最弱，故首选胜、次选平。" }
+      - { step: 10, name: "风险", answer: "六问闭环：未发布首发与3.75高球穿盘摩擦构成核心不确定性，不孤注单穿", evidence: "1看到什么：欧亚同步下压-1.5低水与3.75大球；2可能错哪：主队卢科巴缺阵下防线丢球致2:1/2:2；3哪端更弱：客胜最弱(11.30%且19/20升赔)；4矛盾项：3.75大球与-1.5穿盘及必发1.39(-1.47pp)的轻微保留；5敢停否：阵容未出且7/7/21数据齐备，按中信心推进不盲上高信心；6压力测试：15%以上筹码集中2:2/1:1时以次选平对冲。" }
+    mechanism:
+      graph_genes: "[战法10, 战法07, 路由4, 1129体彩隔离规则] | 演绎链：20/20非体彩降主+平博1.35(73.23%) ➔ 亚盘-1.25升-1.5并由1.01杀水至0.84~0.91 ➔ 隔离体彩1.18剪刀差 ➔ 3.75大球触发穿盘方差校准为中信心胜/平"
+      contract_card:
+        selection_and_exclusion: "首选胜(平博73.23%，欧亚-1.5低水同向)，次选平(15.47%且威廉平赔压5.0对冲开放对攻)；排除负首选(11.30%最弱且19/20机构拉升客胜至6.5~8.2)。"
+        key_decision: "以平博73.23%与6/7亚盘-1.5(0.84~0.91)低中水协同设防作主轴，同时以3.75开放大小球限制信心上限为中并保留次选平。"
+        bookmaker_hypothesis: "假设市场散户因体彩1.18低赔与莱比锡名气集中主胜及大胜筹码，但朗斯双中锋缺阵下做市商并未在亚盘挂>=1.00满水派发，而是将-1.5贴水由1.01主动压至0.84~0.91控赔，假设主力意图为真实控制主胜与穿盘净赔付敞口。"
+        competing_explanation: "若必发(1.39/-1.47pp)代表聪明钱对莱比锡中卫卢科巴缺阵的真实担忧，则3.75大球下比赛可能演化为2:1/3:2(赢球输盘)甚至2:2(平局穿盘反杀)。"
+        net_payout_logic: "主胜赔率1.35虽低但若筹码极度集中且无防护易穿仓，做市商通过亚盘压低上盘贴水(0.84~0.91)并抬高客胜至7.78锁定净赔付边界，同时利用3.75总进球线分化单边零封预期。"
+        evo_block: "【无违背·全量通过】20项block约束全核销(skipped=[])，6条SQL全部ok且truncated=false，8核OO-EPC已跑，1129隔离未混入。"
+        derivation_chain: "Query#1(6主4客伤停/0阵容) + Query#2(21/21FULL, 20降/0升, Pin1.35=73.23%) + Query#3/#5(6/7升-1.5压水至0.84~0.91, delta_w_late=-0.02) + Query#4/#6(7/7升3.5/4大球0.92~0.98) -> 战法10胜出战法07 -> 胜/平(中)"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘主力退回-1.25或-1.5上盘贴水反弹>=1.00满水且平博欧指主胜回升>=1.42", metric: "平博/皇冠亚盘水位与平博1X2主胜", trigger: "w_S(1.5)>=1.00 或 退回-1.25 且 O_home(177)>=1.42", deadline: "2026-11-25T03:55:00+08:00", source: "欧指变盘(177)/亚盘变盘(47,3)" }
+      - { id: "F2", statement: "赛前1小时官方首发显示莱比锡核心攻击群再增缺阵且必发主胜升破1.45同时平赔压低<=5.20", metric: "官方首发名单与必发(2)1X2报价", trigger: "首发缺核心前锋且 O_home(2)>=1.45 且 O_draw(2)<=5.20", deadline: "2026-11-25T03:55:00+08:00", source: "球队基本情况(阵容)/欧指变盘(2)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为莱比锡缺少卢科巴与奥德拉奥戈的后防在3.75高球节奏下被朗斯两次反击打穿，最终2:2握手言和或1:2爆冷，仅凭早盘6/7家亚盘-1.5低水低估了必发1.39(-1.47pp)对主胜低赔的阻力。"

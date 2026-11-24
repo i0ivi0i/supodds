@@ -1,0 +1,122 @@
+worker_receipt: { state: "completed", matchId: "3073213", evo_task_id: "task_0a00bc887afd47eebfc1ca7e033caf16", ontology_version: "ontology_v10", db_path: "data/2026-11-24/3073213.db", db_sha256: "E649868BED30AC9EAAAA195FEBF9D403EF110CA565587B89F27B0360AF7E71DF", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周二006 | 3073213 | 科莫 vs AEK雅典 | 开球 2026-11-25 04:00 | 分析 2026-11-24 20:25"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "科莫 -1.5/2（首选上盘，防净胜1球）", ou: "首选大3.5; 次选小3.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 77.3% / 平 13.8% / 负 8.9%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指21家FULL覆盖，非体彩20/20主低客高且18降/2升主胜，平博去水胜77.35%/平13.76%/负8.90%居首，必发76.69%/14.25%/9.06%同步压制客胜。"
+      - "亚盘7家全部收敛在主让1.5/2中水（马会0.85、澳彩/188Bet 0.90、Bet365 0.93、皇冠0.94、平博0.95、易胜博1.00），较皇冠/188Bet/易胜博初盘1.5整体升档，4/7主低客高。"
+      - "大小球7家统一3.5开放大球（马会0.77、澳彩0.86、Bet365/188Bet 0.90、皇冠/平博0.94），未见2.25/2.5小球卡口信号。"
+      - "AEK雅典共10人因伤病/资格限制/禁赛缺阵（中锋派洛特与齐尼、边锋祖巴科夫/科伊塔/库泰萨、后腰阿里亚加/萨哈博、中卫乔治耶夫/阿列克西奥等）；科莫亦有6名中前场伤停（基恩、迪奥、罗德里格斯等），22人首发尚未公布。"
+    doubts:
+      - "22人首发阵容尚未发布（0行缺口），科莫前场6人缺阵对破密防与穿盘效率的影响待首发确认。"
+      - "Bet365与马会盘中曾脉冲试探2球超高水（1.05~1.10）后回退1.5/2，且平博欧指较早间最低1.25微回弹至1.28，亚盘未能压至全市场<=0.85超低水。"
+    contradictions:
+      - "18家商业欧指一致下调主胜（Bet365 1.36->1.25、体彩1.18->1.13），而平博1.26->1.28较早间低点1.25微升，呈轻度商业造势与尖锐去泡沫张力。"
+      - "客队10人减员叠加亚盘升档至1.5/2，但最新上盘贴水多集中在0.90~1.00中高水区间，未出现典型的<=0.85锁死低水。"
+    confidence: "中"
+    risks:
+      - "主队前场多人伤缺叠加3.5开放大球对攻环境，存在赢球1球小胜（2:1/3:2，亚盘-1.5/2全输）或遭顽强逼平（1:1/2:2）风险。"
+      - "体彩1129单固主胜压至1.13抽水极重（返还率87.73%），单挑胜性价比低且易受临盘首发冷门冲击。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073213", league: "欧冠", homeTeam: "科莫", awayTeam: "AEK雅典", kickoffTime: "2026-11-25 04:00", analysisTime: "2026-11-24 20:25" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "深盘 ; half_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "1.5@0.87 / 1.5/2@0.93 -> 2@1.05~1.10(pulse) / 1/1.5@0.75(11-17) -> 1.5/2@0.95/0.95(47) 0.94/0.95(3) 0.90/0.94(1)"
+      euro_1x2: "1.26/6.12/8.71 -> 1.41/4.26/5.51(11-17) & 1.25/7.08/10.87(11-24) -> 1.28/6.54/9.55(177); 1.25/5.8/8.5(115); 1.29/6.4/8.9(545)"
+      ou_line_water: "3/3.5@0.85 / 3.5@1.00 -> 3.5@0.94/0.94(47) 3.5@0.94/0.94(3) 3.5@0.86/0.94(1)"
+      tier_divergence: "尖锐(177 1.28/6.54/9.55, 77.35%) vs 商业(281/115/82 1.25, 78.2%~79.0%) vs 交易所(2 1.30/6.8/10.5, 76.69%) vs 体彩(1129 1.13/6.5/9.9, 87.73%返还)"
+      tension_scalars: { delta_p_pin: "-0.61%", revert_ratio: "100%(1.25->1.28未回初盘下) | delta_w_late: -0.02(47)/-0.03(3)/+0.06(1) | delta_over_late: -0.01(47)/+0.02(3)", ah_euro_gap: "77.35%落入<=-1.5公允门槛(>=72%)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "primary", conflict_reason: "两树同属stable且未过期；residual树(false-favorite-trap)所需全市场满水>=1.00、平博暴涨>=+0.15及亚盘跌破初盘均未成立，仅作压低穿盘信心与防平边界；primary树(tiered-defense-mismatch)对应客队10人缺阵及亚盘升1.5/2、平博77.35%稳守，胜出并限制让球激进程度。" }
+    wiki_hits:
+      - { role: "primary", page: "skills/deep-analysis/wiki/playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "unverified", direction: "主胜", not_check: "亚盘最新贴水0.90~1.00未全面压至<=0.85超低水，且平博1.28微高于早间1.25，故不单独依伤停人数断定稳穿-1.75。", trigger: "Query #1客队10人缺阵(>=8人) vs Query #3/#5亚盘由1.5升至1.5/2且18家降主胜。", effect: "锁定1X2主胜方向根基，同时提示贴水在0.90~1.00灰色带，控制穿盘信心为中。" }
+      - { role: "residual", page: "skills/deep-analysis/wiki/playbooks/false-favorite-trap.md", status: "stable", trust_tier: "unverified", direction: "仅降信心", not_check: "主让非客场热门；主流亚盘未退破初盘1.5且多<=0.95中水（仅易胜博1.00）；平博delta_p_pin=-0.61%未见>=+0.15反抽暴涨。", trigger: "Query #3 Bet365/马会脉冲2球退回1.5/2、Query #4 3.5超大球开放、平博1.25->1.28微回升。", effect: "驳回弃守反选客胜假说，转化为1X2次选强制配平对冲及提示-1.5/2一球小胜输盘风险。" }
+      - { role: "feature", page: "skills/deep-analysis/wiki/features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "unverified", direction: "主胜", not_check: "缺少净胜球精确分布时，-1.5/2半退本结构存在走盘/赢半欠识别（Hegarty & Whelan Eq.27-32），不倒算强行定穿盘概率。", trigger: "§2.5七级折算标尺（<=-1.5要求>=72%）对照平博77.35%及8核76.6%~84.1%。", effect: "验证主胜去水概率与1.5/2深盘档位自洽，排除浅开拒赔。" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_0a00bc887afd47eebfc1ca7e033caf16"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10/10 terms (covering 21 Euro + 7 AH + 7 OU)"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-24/3073213.db"
+      db_sha256: "E649868BED30AC9EAAAA195FEBF9D403EF110CA565587B89F27B0360AF7E71DF"
+      odds_cutoff: "2026-11-24T20:18:16+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 17, observed_rows: 17, state: "present", event_id: "q1_3073213", count_event_id: "q1_3073213", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家静态全槽)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073213", count_event_id: "q2_3073213", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js全周期)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073213", count_event_id: "q2_3073213", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7家外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073213", count_event_id: "q3_3073213", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7家关键帧)", table: "亚盘变盘", expected_rows: 64, observed_rows: 64, state: "present", event_id: "q5_3073213", count_event_id: "q5_3073213", result: "ok; truncated=false" }
+        - { dimension: "大小球(7家外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073213", count_event_id: "q4_3073213", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7家关键帧)", table: "大小球变盘", expected_rows: 39, observed_rows: 39, state: "present", event_id: "q6_3073213", count_event_id: "q6_3073213", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task", task_id: "task_0a00bc887afd47eebfc1ca7e033caf16", recorded_at: "2026-11-24T12:31:08.654421+00:00", trajectory_persisted: true, trace_events: 10, trace_semantic_calls: 3, trace_errors: 0 }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073213+2026-11-24 20:25", odds_companies_time: "2026-11-24 20:10 (cutoff 20:18:16+08:00)", injury_source: "Query #1 球队基本情况 (主6伤停/客10伤停; 阵容0行)" }
+    decision:
+      context: { injury_verification: "主6人缺阵(基恩/迪奥/罗德里格斯/阿达伊/卡格雷/卡萨诺)；客10人缺阵含资格限制与伤停(派洛特/祖巴科夫/科伊塔/齐尼/阿里亚加/萨哈博/乔治耶夫/阿列克西奥等)。", motivation: "欧冠正赛阶段积分与净胜球抢分。", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "主胜(科莫)", margin: "科莫 -1.5/2（净胜2球赢半/3球全赢，防1球小胜）", total_goals: "大3.5（开放对攻，次选小3.5防3:0卡口）" }
+      probabilities: { home: 0.7735, draw: 0.1376, away: 0.0890, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘半退本骨架（1.5->1.5/2）；11-17平博曾退1/1.5震仓后拉回，11-24盘中365/马会试探2球退回1.5/2，最新7家全守1.5/2（马会0.85、澳彩/188Bet 0.90、365 0.93、皇冠0.94、平博0.95、易胜博1.00），4/7主低客高，delta_w_late微负回压(-0.02~-0.03)护上盘但未压至全市场<=0.85超低水。", evidence: "Query #3 & #5: 11-05初盘皇冠/188Bet 1.5、平博1.5/2；11-24 19:27峰0.99->19:59 0.95(47) / 0.94(3) / 0.93(8) / 0.90(1,42) / 0.85(48) / 1.00(12)。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21家FULL；20/20非体彩主低客高，18降/2升主胜、3降/16升客胜。平博(177)由1.26/6.12/8.71经11-17极值1.41与11-24早低1.25后定格1.28/6.54/9.55（OO-EPC 77.35%/13.76%/8.90%，delta_p_pin -0.61%）；商业281/115/82压主至1.25；必发拉平至6.8/客至10.5；体彩1129杀主至1.13（返还率87.73%）属零售压水雷达。", evidence: "Query #2 & devig_oo_epc_batch: 177(77.35/13.76/8.90), 2(76.69/14.25/9.06), 545(76.63/13.90/9.47), 281(78.96/13.25/7.79), 80(82.84/11.14/6.02), 432(84.07/10.85/5.08), 115(78.25/13.67/8.08), 82(78.36/13.32/8.32)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 7家全面收敛至3.5开放大球（皇冠/188Bet自3/3.5升至3.5，马会自3.5/4调至3.5），大球贴水0.77~0.94（马会0.77、澳彩0.86、365/188Bet 0.90、皇冠/平博0.94），delta_over_late极窄（-0.03~+0.02），无小球卡口窒息信号。", evidence: "Query #4 & #6: 19:28~20:05最新盘全数3.5，大球水0.86(1)/0.94(3)/0.90(8)/0.93(12)/0.90(42)/0.94(47)/0.77(48)。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧冠主场深让1.5/2，市场对强弱阶层差已有充分价格预期；依Tversky小数定律与Gilovich热手审计，不凭名气或历史连胜外推穿盘必然性，回归欧亚大小三盘实际定价检验。", evidence: "Query #1 比赛信息 + 市场历史定格深盘结构。" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核] | 主队科莫6人伤停(0卡萨诺/11迪奥/17罗德里格斯/42阿达伊/8卡格雷/90基恩)；客队AEK雅典10人缺阵(0派洛特/10祖巴科夫/11科伊塔/15乔治耶夫/16阿里亚加/5阿列克西奥/6卡楠/7库泰萨/80萨哈博/90齐尼) | 标签：【定价已消化】兼【真弃守出货】(客队残阵已消化入1.5/2升盘定价，主队前场6人缺阵致贴水停留在中水而未杀至<=0.85)。", evidence: "Query #1 伤停16行与Query #3/#5 1.5->1.5/2时序对照。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚一致：平博77.35%与8核76.6%~84.1%匹配<=-1.5门槛(>=72%)；亚-大一致：1.5/2深盘配3.5开放大球支持多球大胜情景；欧-大存在轻度张力：平博早间1.25微回至1.28且亚盘0.90~1.00中水，商业1.25过热。引Constantinou(2022)/Hegarty&Whelan(2023)四分盘欠识别及Levitt(2004)净赔付理论：在-1.75半退本下净胜2球仅赢半，高热商业主胜1.25下保留平局防线。", evidence: "features/asian-handicap-euro-mapping.md §2.2/§2.5 + devig_oo_epc_batch。" }
+      - { step: 8, name: "变动", answer: "跨三市场先动与同步：11-22主流亚盘由1.5集体升1.5/2，商业欧指18家跟降主胜，体彩1129杀主至1.13；11-24盘中365/马会试探2球后回稳1.5/2，临近截止平博/皇冠/365/188Bet同步从19:27~19:30的0.95~0.99高点回压-0.01~-0.03。", evidence: "Query #2/#5/#6 升序时间戳关键帧。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 胜端(77.35%)得18家降主、必发压平负、亚盘升1.5/2及客队10人缺阵强力支撑；平端(13.76%)为3.5对攻大球下主队锋线伤停未能穿盘的冷平对冲；负端(8.90%)16家升客胜属筹码真空。定首选胜、次选平，让球科莫-1.5/2（防1球小胜）。", evidence: "三端概率及4/7亚盘主低客高、平博77.35%居首验证。" }
+      - { step: 10, name: "风险", answer: "专项风险：主队前场伤缺+首发未明+亚盘0.93~1.00中水未锁死，需防2:1赢球输盘或2:2冷平。通用风险：欧冠战意轮换方差。落槌六问：(1)看到全市场升1.5/2与3.5开放球配77.35%主胜；(2)可能错在主队伤停影响终结致小胜或冷平；(3)客胜8.90%最弱，平局13.76%次弱；(4)矛盾在于商业降主至1.25而平博微回1.28且亚盘未<=0.85；(5)数据FULL不必停线；(6)>=15%压力下用次选平对冲裸奔并限让球信心为中。", evidence: "Query #1-#6全量证据闭环。" }
+    mechanism:
+      graph_genes: "[H4 · 名气强队升深盘/重伤+平博反抽/超大球, 路由 9：商业降赔造势] | 演绎链：客队10人减员+主场深让引发商业18家降主(体彩1.13)->平博1.28微去泡沫但拉高平负(6.54/9.55)->亚盘稳守1.5/2中水配3.5开放大球->1X2主胜极稳而亚盘需防1球小胜。"
+      contract_card:
+        selection_and_exclusion: "首选胜、次选平；排除客胜（平博8.90%、16家升客胜、必发10.5、客队10人缺阵）。"
+        key_decision: "以平博77.35%主胜去水+7家亚盘全升稳守1.5/2为锚，不因平博微幅回调1.25->1.28否定主胜，但受中水(0.90~1.00)与主队6伤停制约将信心定为中并配平对冲。"
+        bookmaker_hypothesis: "假设商业与体彩(1.13)承接了大量主胜单边正路注码，做市商通过拉高平赔(6.54~6.8)与维持1.5/2中水(0.93~0.95)诱导下盘及调节净胜2球赢半敞口。"
+        competing_explanation: "主队前场基恩/迪奥等6人伤缺导致实际进攻转化率不及市场预期，若1.5/2高水诱上则存在2:1小胜输盘或1:1/2:2高比分爆冷平局。"
+        net_payout_logic: "主胜8.9%客胜真空端与13.76%平局端被拉高赔率疏导；让球-1.5/2通过净胜2球仅赢半结构天然缓冲2:0/3:1情景下的上盘全额赔付冲击。"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "Q1客10伤停+主6伤停 -> Q2全市场21家FULL(18降主/177去水77.35%) -> Q3/Q5 1.5升1.5/2中水(4/7主低) -> Q4/Q6 3.5大球稳守 -> 胜首选+平次选，科莫-1.5/2(中)。"
+    falsifiers:
+      - { id: "F1", statement: "临盘平博亚盘上盘贴水反弹升破1.02且皇冠/365同步退盘回1.5或1.25。", metric: "CID47/3/8 latest AH line & water", trigger: "line <= 1.5 OR w_home(CID47) >= 1.02", deadline: "2026-11-25T04:00:00+08:00", source: "欧指/亚盘变盘截止前新抓样本" }
+      - { id: "F2", statement: "赛前首发确认科莫前场主力大面积轮换休战且平博欧指主胜升破1.35（去水<72%）。", metric: "CID177 latest decimal odds & OO-EPC home prob", trigger: "odds_home(CID177) >= 1.35 OR p_home(177) < 0.72", deadline: "2026-11-25T04:00:00+08:00", source: "赛前1小时首发表及1x2d.js" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为科莫前场多名主力伤缺叠加首发轮换导致破门效率低下，虽然场面上占优并创造大球对攻机会，但被AEK雅典反击偷得进球最终2:2战平或仅2:1一球小胜未能打穿-1.5/2，临盘未及时将0.95中水滞涨与商业1.25过热视为穿盘警报。"

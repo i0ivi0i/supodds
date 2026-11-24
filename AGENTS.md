@@ -37,7 +37,7 @@
 | 3 | 零临时脚本 | 不写 `.py/.ps1/.js/.bat/.sh`、`python -c`、`tmp_*`、`.txt` 中转 | 4.3 |
 | 4 | 不向主人抛终端命令 | 工具是 Agent 机械臂；主人只下指令、验收战报 | 4.3 |
 | 5 | Git 不擅自提交 | 未获明确“提交git”，不 `commit`/`push`、不建临时分支、不改历史 | 4.4 |
-| 6 | 阶段硬锁 | 无 `.db` 不读 `deep-analysis`、不定胜负；阶段 0/1 不空转 | 4.6 |
+| 6 | 阶段硬锁 | **先**等全批 N 场经 `match-scraper` 抓数并由 `ETLX` 装配过 `GATE_FINAL` 落盘 `.db`，**再**启动 `evo-semantic`（含预检与绑定）、读 `deep-analysis` 并推演；阶段 0/1 只进货不空转 | 4.6 |
 | 7 | 双态权限 | 推演业务态自动执行；规划、架构、核心代码改动先交权 | 4.5 |
 | 8 | 单写者与分片直写 | 共享文件（`journal.md`/`meta.md`）仅主会话单写；单场独立卡 `cards/{matchId}.yaml` 由对应场次 Worker 分片直写（`ready_to_seal`）再由主会话验签翻转为 `completed` | 4.5 |
 | 9 | 全量 1:1 | `work_order` 内 N 场全部进表；少一场停线，不缩表 | 5.1 |

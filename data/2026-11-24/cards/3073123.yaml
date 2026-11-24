@@ -1,0 +1,180 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3073123"
+  evo_task_id: "task_914a69283f0746cdba19835a8ccd56f2"
+  ontology_version: "ontology_v10"
+  db_path: "data/2026-11-24/3073123.db"
+  db_sha256: "47BC6800D6FD78264121D23B7C3279D57619BE6EFFBB13BA38AE3C04E62AAA7E"
+
+announce:
+  comprehensive_assessment:
+    match_header: "周二008 | 3073123 | 阿森纳 vs 多特蒙德 | 开球 2026-11-25 04:00 | 分析 2026-11-24 20:25"
+    picks:
+      1x2_primary: "胜"
+      1x2_secondary: "平"
+      ah: "客+1/1.5（受让一球/球半）"
+      ou: "首选小2.5/3; 次选大2.5/3"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 67.0% / 平 20.0% / 负 13.0%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "21/21全量覆盖；非体彩欧指1降/18升主胜赔、14降/3升客胜赔，平博177主胜由1.42(68.88%)回吐至1.47(67.01%，-1.88pp)但仍踩-1.25公允下沿(67%-71%)"
+      - "亚盘7/7于11-24 14:00后由0.77-0.88统一拉升至1/1.5高水/超高水(平博1.09/易胜博1.06/皇冠1.04/Bet365 1.03)，亚盘主低客高0/7，全市场拒退1.0球"
+      - "大小球7/7在11-24 12:56-12:58集体从3退2.5/3且大球升水至0.90-0.98，压缩净胜>=2球穿盘预期"
+      - "伤停对冲：阿森纳缺拉亚/萨卡/祖比门迪/科普利(4人，阵容未发布0行)；多特缺吉拉西(疑)/詹/楚克乌梅卡(疑)等8人，客队攻坚同步折损"
+    doubts:
+      - "距开球约7.5h首发阵容尚未公布(0行)，阿森纳门将拉亚与右路核心萨卡、及多特中锋吉拉西临场是否最终缺席仍待确认"
+      - "高水1/1.5未退1.0究竟系伤停消息挤出泡沫后借高水阻上、抑或做市商在穿盘维度高位出货，在临盘最后3h前仍存博弈空间"
+    contradictions:
+      - "【欧亚与基本面】欧指18家升主胜赔且亚盘0/7主低客高(平博1.09超高水)，与平博去水仍高达67.01%且多特8人伤停客胜仅12.99%形成张力"
+      - "【亚盘与大小球】亚盘强守-1.25深盘与大小球12:56集体从3退2.5/3升水背离，指向主胜一球小胜(赢球输半)或1:1冷平"
+      - "【欧指分歧】威廉希尔115将平赔从4.75压低至4.20(去水平率升至20.59%，+2.53pp)与立博82逆势降主胜(1.44->1.40)分歧"
+    confidence: "中"
+    risks:
+      - "阿森纳若在萨卡/祖比门迪缺阵且1球领先后踢法保守，1:0/2:1仅赢1球致上盘输半、或因门将拉亚缺阵失球被逼平(1:1)"
+      - "若临盘公布首发多特吉拉西继续缺席而阿森纳主力复出，导致平博重回1.40以下且亚盘压回0.85低水，则穿盘(2:0/3:0)风险上升"
+
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3073123"
+      league: "欧冠"
+      homeTeam: "阿森纳"
+      awayTeam: "多特蒙德"
+      kickoffTime: "2026-11-25 04:00"
+      analysisTime: "2026-11-24 20:25"
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘 ; half_refund"
+      ou_tier: "开放大球(>=2.75)"
+    market_vector:
+      ah_line_water: "1/1.5@0.96/0.85(t0 11-05) -> 1/1.5@0.85/1.01(11-09) -> 1/1.5@1.10/0.84(t_ext 11-24 19:49) -> 1/1.5@1.09/0.85(t_latest 19:56, CID=47); 皇冠3: 0.95->0.82->1.07->1.04"
+      euro_1x2: "1.42/4.63/6.83(t0 11-05) -> 1.37/5.12/8.30(t_ext) -> 1.47/4.63/6.82(t_latest 19:56, CID=177); 威廉115: 1.40/4.75/6.50 -> 1.44/4.20/6.50; 皇冠545: 1.44/4.95/6.90 -> 1.45/4.70/7.20"
+      ou_line_water: "2.5/3@0.83/0.97(t0 11-05) -> 3@0.99/0.89(11-24 03:17) -> 2.5/3@0.83/1.03(12:56) -> 2.5/3@0.98/0.93(t_latest 19:49, CID=47); 皇冠3: 2.5/3->3@1.08->2.5/3@0.96/0.92"
+      tier_divergence: "尖锐(177=1.47/47=1/1.5@1.09) 与 商业(545=1.45/3=1.04, 281=1.45/8=1.03, 1=1.01) 同步高位挂水; 威廉115平赔独压4.20; 交易所(2=1.48/5.0/7.8) 高返99.61%; 体彩(1129=1.27/4.70/7.20, 87.79%) 对主胜压低0.20剪刀差"
+      tension_scalars:
+        delta_p_pin: "-1.88%"
+        revert_ratio: "100% | delta_w_late: -0.01 | delta_over_late: +0.03"
+        ah_euro_gap: "0.0%"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 2
+      conflict_winner: "residual"
+      conflict_reason: "主战法树 false-favorite-trap 提示深盘高水(1.01-1.09)与18家欧指升主胜防穿盘/冷门，但本场触发其自身 not:#2 反证(大小球已退至2.5/3未见>=3.25/3.5对攻解构)且平博去水67.01%仍守-1.25区间下沿；按 OKF §5 对质后采纳残差树 ou-handicap-divergence 对一球小胜与冷平的收窄空间解构，形成前台胜/平与后台客+1/1.5自洽防线。"
+    wiki_hits:
+      - role: "feature"
+        page: "wiki/features/asian-handicap-euro-mapping.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "仅降信心"
+        not_check: "已核对 not:#1/#2/#3：本场-1.25为half_refund四分盘，平博67.01%恰好踩在§2.5表67%-71%下沿未击穿进入-1.0区间，缺净胜球概率不强算单盘公允水"
+        trigger: "平博177最新去水67.01% vs 亚盘1/1.5高水1.01-1.09"
+        effect: "界定主胜欧赔1.42->1.47属于去泡沫下沿与亚盘高水自洽，避免误判为彻底弃守主胜"
+      - role: "primary"
+        page: "wiki/playbooks/false-favorite-trap.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "受让不败"
+        not_check: "已核对 not:#1/#2/#3：临盘未回压至<=0.85低水(not:#1未触发)；但大小球从3退2.5/3未开>=3.25/3.5超大球(触发not:#2部分限制，客队多特亦缺8人缺乏对攻大胜支撑)"
+        trigger: "CID=47/12/3/8 亚盘1/1.5贴水1.03-1.09 + 18/20家欧指升主胜 + 客队8人/主队4人核心伤停"
+        effect: "否决主队大胜穿盘信心，将后台让球立场锁定至受让端客+1/1.5并强化平局对冲"
+      - role: "residual"
+        page: "wiki/playbooks/ou-handicap-divergence.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "主胜"
+        not_check: "已核对 not:#1/#2/#3：大小球于12:56集体从3退2.5/3升水而非升档低水(not:#1未触发)；同时纳入威廉115平赔4.20与1:0/2:1/1:1三端比分相容对质"
+        trigger: "7家大小球12:56集体3退2.5/3(最新0.90-0.98) + 亚盘1/1.5高水1.01-1.09 + 威廉115平赔压至4.20"
+        effect: "将赛果重心锚定于主队一球经济小胜(1:0/2:1)与冷平(1:1)，确定胜平负首选胜、次选平"
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_914a69283f0746cdba19835a8ccd56f2"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10 terms (3 batches, skipped=[]) / 21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-24/3073123.db"
+      db_sha256: "47BC6800D6FD78264121D23B7C3279D57619BE6EFFBB13BA38AE3C04E62AAA7E"
+      odds_cutoff: "2026-11-24T20:18:16+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present", event_id: "q1_3073123", count_event_id: "q1_3073123", result: "ok; truncated=false" }
+        - { dimension: "欧指静态终盘(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073123", count_event_id: "q2_3073123", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘1x2d.js(21 CID)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073123", count_event_id: "q2_3073123", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态(7 CID)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073123", count_event_id: "q3_3073123", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧(7 CID)", table: "亚盘变盘", expected_rows: 31, observed_rows: 31, state: "present", event_id: "q5_3073123", count_event_id: "q5_3073123", result: "ok; truncated=false" }
+        - { dimension: "大小球静态(7 CID)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073123", count_event_id: "q4_3073123", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧(7 CID)", table: "大小球变盘", expected_rows: 54, observed_rows: 54, state: "present", event_id: "q6_3073123", count_event_id: "q6_3073123", result: "ok; truncated=false" }
+      task_completion:
+        status: "completed"
+        verified_by: "finish_ontology_task"
+        task_id: "task_914a69283f0746cdba19835a8ccd56f2"
+        recorded_at: "2026-11-24T12:31:29.925095+00:00"
+        trajectory_persisted: true
+        trace_events: 10
+        trace_semantic_calls: 3
+        trace_errors: 0
+      worker_receipt: "completed"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3073123+2026-11-24 20:25"
+        odds_companies_time: "21 Euro + 7 AH + 7 OU (cutoff 2026-11-24T20:18:16+08:00, snapshot 2026-11-24T20:15:16+08:00)"
+        injury_source: "球队基本情况(Query #1): 主4伤停/客8伤停, 阵容0行未发布"
+
+    decision:
+      context:
+        injury_verification: "Query #1实测主队4人(拉亚/萨卡/祖比门迪/科普利)伤停，客队8人(吉拉西疑/楚克乌梅卡疑/詹/索利兹/K·普拉特/伊纳西奥/基安尼斯/穆萨卡巴)伤停；阵容0行未发布"
+        motivation: "欧冠小组/联赛阶段关键抢分战，阿森纳主场让1/1.5但核心门将与右路进攻受损，多特客场同样锋线中卫残缺"
+        not_collected: "22人临场首发(0行未发布)与真实注额账本按设计不采集"
+      primary: "胜"
+      secondary: "平"
+      three_dimensions:
+        winner: "阿森纳胜(首选)防平(次选)"
+        margin: "一球小胜或平局(多特蒙德+1/1.5)"
+        total_goals: "小2.5/3为主(1:0/2:1/1:1)"
+      probabilities:
+        home: 0.67
+        draw: 0.2
+        away: 0.13
+        source: "平博(177)最新OO-EPC"
+      confidence: "中"
+
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 1/1.5四分盘(half_refund)全程死守未退，11-24 14:00后由0.77-0.88统一拉升至1.01-1.09高水(0/7主低)，平博67.01%踩-1.25下沿未击穿，后台看客+1/1.5。", evidence: "Query #3/#5：平博47 11-05 0.96->11-09 0.85->11-24 19:49 1.10->19:56 1.09(delta_w_late=-0.01)；皇冠3 0.95->0.82->1.07->1.04；澳彩1 0.88->0.82->1.01；188Bet 11-05短暂1.5后稳1/1.5至1.01。" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21全量覆盖，非体彩1降/18升主胜、14降/3升客胜；平博去水主胜68.88%->67.01%(-1.88pp)仍具压倒性第一概率，威廉平赔压低至4.20设防。", evidence: "Query #2+devig：平博177 1.42/4.63/6.83->1.47/4.63/6.82(67.01%/20.00%/12.99%)；必发2 1.48/5.00/7.80；Bet365 1.36->1.45/4.75/6.25；威廉115 4.75->4.20(20.59%)；体彩1129 1.27/4.70/7.20压主0.20。" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7机构于11-24 12:56-12:58集体由3球退回2.5/3，且退盘后大球由0.78-0.89升水至0.90-0.98，压缩主队大胜穿盘空间。", evidence: "Query #4/#6：平博47 11-24 03:17 3@0.99->12:56 2.5/3@0.83->19:49 0.98/0.93(delta_over_late=+0.03)；皇冠3 12:56 3@1.08->18:07 2.5/3@0.96/0.92；Bet365 2.5/3@0.95/0.90。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "阿森纳欧冠主场名气溢价高，但近况热手与豪门光环易被散户线性外推(Tversky小数定律)，开球前市场已通过降主胜概率至67.0%修正过度乐观。", evidence: "Query #1与市场初终盘对比：早盘1.27-1.36过热，11-24统一向1.45-1.48中位回归。" }
+      - { step: 6, name: "伤停", answer: "[W4] 阵容未发布(0行；当前批次标记缺口，收到新阵容数据后可随时复核)；主4伤停含门将拉亚/萨卡/祖比门迪，客8伤停含吉拉西(疑)/詹；贴【定价已消化】标签。", evidence: "Query #1：主队1拉亚/7萨卡/36祖比门迪/0科普利；客队9吉拉西/17楚克乌梅卡/23詹/28索利兹/36K·普拉特/40伊纳西奥/45基安尼斯/48穆萨卡巴。14:00全盘跳水已同步兑现伤停定价。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】下沿吻合(67.01%踩-1.25边界67%-71%)但【亚-大】存在-1.25高水与3退2.5/3矛盾；引Constantinou跨市场与Levitt赔付逻辑，守后台客+1/1.5防一球小胜/冷平。", evidence: "平博177 67.01%仅触及-1.25下沿，亚盘却以1.01-1.09高水护下盘，且大小球退2.5/3大球升水至0.90-0.98，三盘合力指向净胜<=1球。" }
+      - { step: 8, name: "变动", answer: "两段清晰共振：11-24 12:56-12:58大小球率先统一退回2.5/3；14:00-14:45亚盘与欧指同步跳升上盘水位(1.00-1.11)；18:00-20:05皇冠/易胜博/平博稳定在1.04-1.09未再退1.0。", evidence: "Query #2/#5/#6：12:56大小球退档先行，14:02-14:22澳彩/皇冠/Bet365/马会集体跨过1.00整数水，19:49平博冲顶1.10后微回1.09。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：胜端(67.0%且多特8伤停+吉拉西疑，首选)；平端(威廉4.20/平博20.0%远高于客胜13.0%，作次选对冲)；客端(13.0%筹码真空)。前台胜/平，后台客+1/1.5。", evidence: "8核去水均以主胜第一(67.0%-72.9%)、平局第二(17.7%-20.6%)、客胜垫底(9.4%-13.7%)；客+1/1.5兼顾1:0/2:1赢半与1:1/0:0全赢。" }
+      - { step: 10, name: "风险", answer: "专项/通用风险见上与F1/F2；落槌六问：(1)看到欧升亚高水与大球退2.5/3共振；(2)可能错在阿森纳主力复出穿盘或拉亚缺阵门线崩盘；(3)客胜13.0%显著弱于平局20.0%；(4)矛盾在亚盘1/1.5未退1.0却高水+大球退盘；(5)证据达FULL(21/21)故不停线；(6)已按>=15%波动率作胜/平双选+客+1/1.5对冲。", evidence: "F1/F2已按临盘最后窗口(2026-11-25T03:55:00+08:00)设定量化反证开关。" }
+
+    mechanism:
+      graph_genes: "[H4 · 名气强队升深盘/重伤+平博反抽/超大球, 大小球卡口诱空型, 伤停 ≥ 8 人或核心减员时交叉核查阵容贝叶斯动态与分层防守错配] | 演绎链：早盘低水泡沫->12:56大小球3退2.5/3->14:00伤停发酵亚盘1/1.5升至1.01-1.09高水且欧指18家升主胜->多特8人伤停客胜仅13.0%->收窄为一球小胜(赢半)与冷平。"
+      contract_card:
+        selection_and_exclusion: "首选胜(平博67.01%居首且多特8伤停客胜仅12.99%)；次选平(威廉115压低至4.20且拉亚/萨卡缺阵+大球退盘增闷平概率)；排除客胜(皇冠升至7.20、平博仅12.99%属弱势长尾)；让球取客+1/1.5(0/7主低客高防穿盘)。"
+        key_decision: "11-24 12:56大小球全市场3退2.5/3 + 14:00起亚盘1/1.5拉升至1.01-1.09高水但拒绝退回1.0球 + 平博去水67.01%仍踩-1.25公允下沿，确定『去泡沫+压低穿盘率』而非『彻底崩盘客胜』。"
+        bookmaker_hypothesis: "假设散户受阿森纳主场名气与早盘1.33-1.36诱导已积累较多主胜与穿盘筹码，做市商通过14:00起全盘抬高上盘贴水至1.01-1.09高水且同步将大小球退至2.5/3，假设借拉亚/萨卡伤停实现两头平衡并重点防范多特+1.25赢半/全赢(无注额账本，仅作精算假设)。"
+        competing_explanation: "竞争解释A(完全借伤阻上穿盘)：做市商故意利用拉亚/萨卡消息挂1.09超高水吓退散户，利用多特8人伤停实际大胜打穿1.25；竞争解释B(真弃守爆冷不胜)：拉亚+祖比门迪+萨卡中轴核心缺阵令阿森纳攻守失衡，威廉4.20平赔预示1:1甚至主负。"
+        net_payout_logic: "在1.47主胜与1/1.5@1.09高水下，若阿森纳2:0以上大胜，庄家在欧亚两池均承受高赔付；而在1:0/2:1(主胜但亚盘输半)或1:1(双杀上盘穿盘单与主胜单)情景下，做市商在亚盘高水主单与体彩让胜单上实现净赔付极小化。"
+        evo_block: "【无违背·全量通过】20条block约束全过，7表zero-truncation，21/21 Euro + 7/7 AH + 7/7 OU全实到；体彩1129(1.27 vs 平博1.47，剪刀差-0.20)已隔离不混入去水均值，仅作零售压赔风险提示。"
+        derivation_chain: "11-05初盘(1.42 & 1/1.5@0.96)->早盘压低(1.37 & 0.85)->11-24 12:56大小球集体3退2.5/3->14:00起7家亚盘集体升至1.01-1.11高水且18/20家欧指升主胜->19:56平博稳在1.47(67.01%)/1/1.5@1.09->前台胜/平+后台客+1/1.5。"
+
+    falsifiers:
+      - { id: "F1", statement: "若临盘阿森纳确认拉亚/萨卡复出首发且资金回流，平博去水重回上穿区并打压亚盘回中低水，则原『客+1/1.5防穿盘』结论失效，须重评主让穿盘。", metric: "平博(177)主胜赔率与平博(47)1/1.5上盘贴水", trigger: "平博177主胜<=1.39(去水>=70.5%) 且 平博47 1/1.5上盘水<=0.86 或升至1.5球", deadline: "2026-11-25T03:55:00+08:00", source: "欧指变盘(177) & 亚盘变盘(47)" }
+      - { id: "F2", statement: "若临盘亚盘扛不住1.09高水集体退档至1.0球甚至0.75球且平博欧指主胜升破1.54、客胜跌破5.50，则『去泡沫保留主胜』失效，主队存在弃守不胜风险须将次选升级防冷。", metric: "平博(47)/皇冠(3)盘口线与平博(177)主/客欧赔", trigger: "主流>=4/7家亚盘退至-1.0高水或-0.75 且 平博177主胜>=1.54(去水<=63.5%)", deadline: "2026-11-25T03:55:00+08:00", source: "亚盘变盘(7 CID) & 欧指变盘(177)" }
+
+    premortem:
+      failed_because: "这场比赛最后输了，是因为高估了阿森纳缺少拉亚和萨卡后的残阵终结效率（或低估了多特8人伤停下的防守崩溃），导致要么拉亚缺席被多特反击1:1/1:2爆冷拖垮主胜，要么多特防线残缺反而在上半场早早崩盘让阿森纳3:0穿盘击穿客+1/1.5。"
