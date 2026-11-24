@@ -313,15 +313,14 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
 
 ---
 
-## 工位 3：Wiki 渐进路由与判断核对
+## 工位 3：Wiki 稀疏激活门与 OKF v0.3 消费核对
 
-> **渐进阅读（[OKF v0.3 §8](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)；张数为本地预算）**：先读 `wiki/index.md` §三 9 路由，对照初盘、拐点、`delta_w_late`；默认起读 2–3 张，不为凑数、非上限。先读元数据，再读所用定义、公式、条件、反证，并沿链接补齐正反证；疑点未解时按需读章节并在 `ten_steps` 记处理问题；无战法命中仍可查特征。评估卡仅用于评分、校准、比较；无需每场读全库，同源重复不加票，优先合并复用。
+> **三层稀疏激活门（融合 [OKF v0.3 §8](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) 渐进披露与 [okf-consume §2/§5](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/skills/okf-consume/SKILL.md) 冲突检索）**：
+> 1. **Layer 1 特征层（`features/`，按需 `<=1` 篇）**：仅当折算/盘型有歧义时读对应正文（首推 [欧亚折算正文](wiki/features/asian-handicap-euro-mapping.md) §2.2/§2.5；仅有胜/平/负概率不足以定一球盘公允水，缺净胜球概率时不填公允水与残差，**也不据此证明设防；缺口只限制该项推断，不自动反选或否决整场**，其余仍按三端对质）；其余静默。
+> 2. **Layer 2 战法树（`playbooks/`，XGBoost 双树残差对质，硬激活 `2` 篇、合读 `<=3` 篇）**：读 `wiki/index.md` §三 9 路由后，**禁只看索引交卷、也禁全库乱翻**；须精准打开 **`1` 棵主战法树**（定基准）+ **`1` 棵对立/残差树**（依 `okf-consume §2` 主动查同题冲突与 `not:/instead` 反证）。两树冲突按 `okf-consume §5` 排序裁决（`stable > draft` $\to$ `human-reviewed > machine-confirmed > unverified` $\to$ 未过期 $\to$ 更新 `generated.at`）并写明取舍；仅全扫无适用或全被反证排除时写 `wiki_hits: []` 并记缺口（Gap），**禁造命中/历史记录**。
+> 3. **Layer 3 评估层（`evaluation/`，离线训练层，赛前 `0` 读）**：推演态默认静默（0 Token）；仅归赛后 `post-review` 校准权重与规则审计。
 >
-> **适用性与使用核对**：`status` 缺省为 stable；缺少可选信任元数据不拒读，本地策略不以 `draft/deprecated` 作当前依据。stable 不代表公式验证或预测增益；`verified` 依事件时间/范围判断，陈旧另记，疑点入 `risks`。核对适用范围与 `not:`，命中按 `instead` 转查；`not:/instead` 及下列字段属本地扩展，非 OKF 标准。`wiki_scan.matched` 只计九路由匹配；`wiki_hits` 仅列采纳项：`page` 指相对路径/章节，`trigger` 记机构/时点/证据，`not_check` 记通过及实际核对的否定条件/证据（不可只写 `passed`），`effect` 记对推断的改变/限制/确认（不可只写“确认护主”）。相反解释/排除理由入 `competing_explanation`，缺证入 `doubts/risks`；仅全扫且无适用项或候选均被反证排除时可写 `wiki_hits: []` 并说明，禁造命中/历史记录。
->
-> **计算适用性**：从 [欧亚折算正文](wiki/features/asian-handicap-euro-mapping.md) §2.2 核对本场让球方向、盘口、退本结构与所需概率，再使用对应公式并交数学工具计算；仅有胜／平／负概率不足以确定一球盘公允水，缺净胜球概率时不填公允水与残差，也不据此证明设防。缺口只限制该项推断，不自动反选或否决整场；其余证据仍按三端对质处理。对声明了 `runtime/parameters/executor/attester` 的受证计算，按 [官方消费技能第 6 步](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/skills/okf-consume/SKILL.md) 只绑定参数、运行指定 executor 与 attester；未实际通过 attester 的工具计算不得称 `attested`，定义验证与本次运行验证分开。
->
-> **主会话封存前引用抽核**：Worker 已在推演当场读取命中正文并落盘 `wiki_hits`；主会话仅抽核卡内 `wiki_scan` 与 `wiki_hits`（`page`、`not_check`、`trigger`、`effect`）字段完整且与结论及反证无自相矛盾即可，**免重读 Wiki 全文**。仅当缺字段、无依据、路径不存在或逻辑冲突时，按需补读对应章节或补算；仍不足则撤回该依据并修订原卡。知识使用明细只留原卡，不扩充 `final_answer` 或指针回执。
+> **信任、受证计算与封存抽核**：`status` 缺省 `stable`（`stable` 不代表公式验证或预测增益），**缺少可选信任元数据不拒读**；`draft/deprecated` 不作当前主据，`stale_after` 过期仅标复核不判假；同源证据不重复加票。受证计算仅绑参数、不改算式，未过 `attester` 不称 `attested`。`wiki_scan.matched` 记九路由命中；`wiki_hits` 仅列采纳项，须含 `role(primary|residual)`、`page`、`trigger`（机构/时点/证据）、`not_check`（实际否定证据，禁只写 `passed`）、`effect`（对推断的改变/限制）与信任状态，相反解释入 `competing_explanation`，**缺证入 `doubts/risks`**。主会话封存前仅抽核字段完整与无自相矛盾，**免重读 Wiki 全文**；**仅当缺字段、无依据、路径不存在或逻辑冲突时按需补读补算，仍不足则撤回该依据并修订原卡；知识明细只留原卡，不扩充 `final_answer` 或指针回执**。
 
 ### 3.1 `W1–W7` 智慧检查与 10 步逐项口径（`[W#]` 写在 `answer` 开头）
 
