@@ -20,3 +20,5 @@ scripts/sporttery-sniper/testdata/
 .evoontology/visualizations/
 .evoontology/reports/
 .evoontology/versions/
+.evoontology/project.json
+.evoontology/workload/
