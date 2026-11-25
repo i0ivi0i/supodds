@@ -1,12 +1,12 @@
 ---
 name: recommendation
-description: "战报交付与串关总装：把 deep-analysis 的 announce 结果装成法定 7 列表、按联赛批量核验 Polymarket 真实链接、生成 2 串 1，并在交付前执行 Count(契约卡)≡N 与零 Shell 轨迹验签。用于「给推荐」「今天买什么」「推荐」或深度分析之后。"
+description: "战报交付与串关总装：把 deep-analysis 的 announce 结果装成法定 7 列表、优先复用 meta.md 第 9 列 Polymarket 真实链接（缺项按 §1.2 补查）、生成 2 串 1，并在交付前执行 Count(契约卡)≡N 与零 Shell 轨迹验签。用于「给推荐」「今天买什么」「推荐」或深度分析之后。"
 metadata: { "emoji": "🎯" }
 ---
 
 # 推荐输出（recommendation）
 
-> **唯一职责**：终场零 Shell 验签与总装交付，不改判。阶段 2 已按 1 场 = 1 卡将全部 N 场契约卡落盘至 `data/{销售日}/cards/{matchId}.yaml`（并在 `meta.md` 的 `## 深度分析索引` 写 1 行索引，`<=2026-11-24` 历史旧日只读兼容旧 `journal.md` 内联卡）；本技能**只负责零 Shell 核验 `Count(cards) ≡ N`、按联赛批量核验 Polymarket 链接，并将 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）追加写入 `data/{销售日}/meta.md` 的 `<!-- SCRAPER:SCHEDULE:END -->` 下方业务区**，绝不改判、不补塞契约卡、不裸读 `.evoontology/trajectories/*.json`。
+> **唯一职责**：终场零 Shell 验签与总装交付，不改判。阶段 2 已按 1 场 = 1 卡将全部 N 场契约卡落盘至 `data/{销售日}/cards/{matchId}.yaml`（并在 `meta.md` 的 `## 深度分析索引` 写 1 行索引，`<=2026-11-24` 历史旧日只读兼容旧 `journal.md` 内联卡）；本技能**只负责零 Shell 核验 `Count(cards) ≡ N`、优先复用 meta.md 第 9 列 Polymarket 真实链接（缺项按 §1.2 补查），并将 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）追加写入 `data/{销售日}/meta.md` 的 `<!-- SCRAPER:SCHEDULE:END -->` 下方业务区**，绝不改判、不补塞契约卡、不裸读 `.evoontology/trajectories/*.json`。
 
 **默认玩法**：主人主玩 Polymarket 1X2，默认只推胜负平；亚盘、大小球、比分仅作依据，只有主人明确要求且赛前发布的玩法才单独统计。首选命中、双选覆盖、独立泊松（暂停）分别记录。
 
@@ -18,7 +18,7 @@ metadata: { "emoji": "🎯" }
 |---|---|---|---|---|
 | 1 | 接单 | 收齐本批 `announce` 与 Worker 终态，确认 N、场次、首选/次选、契约卡 | N 场均为 `completed`；资料验收通过 | `blocked`/`not_started`/缺场停线，只交中文阻断报告 |
 | 2 | 热封存核验 | 凭阶段 2 主会话已封签的 `< 2 KB` 指针回执与 `finish_ontology_task` 完结凭证核验 N 场契约卡已落盘 `cards/{matchId}.yaml`（常规免全量重读 `cards/*.yaml` 全文，仅跨会话恢复时按顶部 `1..35` 行读取 `worker_receipt + comprehensive_assessment`） | `Count(契约卡) ≡ N`；缺卡停线 | 缺卡退回阶段 2 补写 `cards/{matchId}.yaml`，禁阶段 3 合并补塞 |
-| 3 | 批量链接与组装 | 按 §1.2 官方 Gamma API 查询、分页与匹配主赛事，复用真实链接映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
+| 3 | 链接复用与组装 | 优先零请求直读 meta.md 第 9 列已核验链接；仅 `[待核验]`/`[链接未核验]` 缺项按 §1.2 官方 Gamma 补查并映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
 | 4 | 零 Shell 验签 | 核验真实工具轨迹、无降级卡、无假链接、双盘自洽、Wiki 路由 | 全通过 | 报警并阻断 |
 | 5 | 交付 | 在 `data/{销售日}/meta.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；串关资格与组数按 §3.1 | 只补投递，不重算 |
 
@@ -33,14 +33,21 @@ metadata: { "emoji": "🎯" }
 - **全量与首/次选硬门**：`Count(进货) ≡ Count(工单) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ N`；第 3 列**首选与次选必为两个不同结果**（全低信心仍全量出表；串关资格见 §3.1）。
 - **零场与单场**：筛选后 0 场写空 `## 推荐`（早盘零场不短路晚盘；抓取失败禁走零场分支）；单场进 7 列表，2 串 1 写“今日仅 1 场，无法组串，建议单买”。
 
-### 1.2 Polymarket 按联赛批量链接核验（Per-League Batched Event Link Lookup）
+### 1.2 Polymarket 按日期/联赛批量链接核验（Fast Official Two-Tier Lookup）
 
-依据：[官方赛事发现与足球主客队说明](https://docs.polymarket.com/market-data/discover-markets#sports)、[赛事列表](https://docs.polymarket.com/api-reference/events/list-events)、[游标分页](https://docs.polymarket.com/api-reference/events/list-events-keyset-pagination)。公开赛事数据无需认证；官方支持 REST API 与 Python／TypeScript SDK，未要求特定 Shell 或 JSON 解析组件。
+依据：[官方赛事发现与足球主客队说明](https://docs.polymarket.com/market-data/discover-markets#sports)、[公开搜索接口](https://docs.polymarket.com/api-reference/search/search-markets-events-and-profiles)、[赛事列表接口](https://docs.polymarket.com/api-reference/events/list-events)。公开数据无需认证；严禁沿用旧版 `events/keyset` 全系列拉取（会混入海量历史球员/角球附属盘致 10+ MB 断流与超慢）。
 
-1. **定位赛事**：已有官方返回的 `slug` 时，单场查 `GET https://gamma-api.polymarket.com/events/slug/{slug}`，多场可用 `GET /events` 的 `slug` 数组参数（重复 `slug=`）批量复核。未知链接按去重联赛查 `GET /events/keyset?series_id={id}&closed=false&limit=50`（若需 `limit > 50` 时 Gamma API 强制要求 `Accept-Encoding: gzip` 如 `curl --compressed`，且需调高 JSON 解析上限）；集齐本批主赛事即停，否则将返回的 `next_cursor` 作为 `after_cursor` 续页。第一页未命中不等于未开盘。
-2. **联赛缓存（项目加速约定，非官方固定名单）**：`欧国联(unl)=11446`、`英超(epl)=10188`、`西甲(lal)=10193`、`德甲(bun)=10194`、`意甲(sea)=10203`、`法甲(fl1)=10195`、`欧冠(ucl)=10204`、`欧联(uel)=10209`、`欧协联(conl)=10673`、`荷甲(ere)=10286`、`荷乙(ned2)=12353`、`葡超(por)=10330`、`英冠(elc)=10231`、`德乙(bun2)=10240`、`西乙(es2)=10243`、`意乙(itb)=10242`、`法乙(fl2)=10241`、`日职联(jap)=10360`、`日职乙(ja2)=10443`、`韩K联(kor)=10362`、`美职足(mls)=10189`、`世预赛(wcq)=10365`、`巴西甲(bra)=10359`。未收录或查询不匹配时，整批复用一次 `GET https://gamma-api.polymarket.com/sports` 核对联赛与 `series`；不凭缓存缺项断言杯赛未开盘。
-3. **执行与输出边界**：仅调官方 Gamma API；HTTP 响应在内存过滤，仅回传 `slug/title/startTime/active/closed/teams.ordering`，严禁把原始大包或 CLOB/子盘口塞进上下文，集齐本批主赛事即止。
-4. **真实配对**：用主客队、`teams[].ordering`（有值时）、真实开球 `startTime` 对齐工单，核对 `active/closed`；不以 `startDate/endDate` 代替开球时间。排除 `-more-markets`、`-exact-score`、`-halftime-result`、`-second-half-result`、`-total-corners`、`-first-to-score`、`-player-props`、`-both-teams-to-score` 等附属事件，保留已核验主赛事。
+0. **零成本快车道（Stage 0 已预埋至 `meta.md` 第 9 列 `Polymarket`）**：
+   先读 `data/{销售日}/meta.md` 赛程索引表的第 9 列 `Polymarket`。若该场已缓存真实 `https://polymarket.com/event/{slug}` 或 `[官方未开盘]`/`[已关闭/不可交易]`，**直接复用，0 网络请求 / 0 秒 / 0 额外 Token**；仅当存在 `[待核验]` 或 `[链接未核验]` 缺项时，才执行下方步骤 1～2 补查并回写 `--sync-polymarket`。
+1. **主路一键批量查（官方 `/public-search`，实测 ~2 秒全齐）**：
+   直接运行生产脚本：
+   `py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2]`
+   脚本依据 `meta.md` 真实开球时间自动换算 UTC 日期（北京时间减 8h），调用官方 `GET https://gamma-api.polymarket.com/public-search?q={UTC日期}&events_tag=soccer&events_status=active&limit_per_type=50`（按 `pagination.hasMore` 续页），在内存过滤全部附属后缀并返回精简主赛事列表（仅含 `slug/url/title/startTime/active/closed/teams/tags`，零大包/CLOB 污染）。
+2. **定向补查与兜底（实时 `/sports` + `tag_id=100639` + `event_date`）**：
+   - 个别冷门或未匹配场次，用 `--query "{英文队名}"` 单场补搜；若已有官方 `slug` 可直调 `GET https://gamma-api.polymarket.com/events/slug/{slug}` 复核。
+   - 仍未命中且需按联赛穷举确认未开盘时，**整批先复用一次 `GET https://gamma-api.polymarket.com/sports` 获取最新官方 `series`**（严禁手抄或硬编码易过期的静态 `series_id` 死表），再传 `--series-id {series} --utc-dates {UTC日期}` 走官方 `GET /events?series_id={id}&tag_id=100639&event_date={UTC日期}&closed=false&limit=50`。
+3. **执行与输出边界**：仅调官方 Gamma API；仅保留 `slug/title/startTime/active/closed/teams.ordering`，严禁把原始大包或 CLOB/子盘口塞进上下文，集齐本批主赛事即止。
+4. **真实配对**：用主客队、`teams[].ordering`（有值时）、真实开球 `startTime` 对齐工单，核对 `active/closed`；不以 `startDate/endDate` 代替开球时间。排除 `-more-markets`、`-exact-score`、`-halftime-result`、`-second-half-result`、`-total-corners`、`-first-to-score`、`-player-props`、`-both-teams-to-score`、`-total-goals`、`-spread`、`-btts`、`-draw-no-bet` 等附属事件，保留已核验主赛事。
 5. **链接与状态**：只用官方实际返回的 `slug` 生成 `https://polymarket.com/event/{slug}`；第 2、7 列复用同一链接，第 7 列格式为 `[{主队 vs 客队}](https://polymarket.com/event/{slug})`。官方查询覆盖本批范围且确认未收录才写 `[官方未开盘]`；超时、截断、匹配不明或尚未查完写 `[链接未核验]`；已关闭写 `[已关闭/不可交易]`。失败按 §5 重试一次仍败记 `[链接未核验]` 并保留报错，不猜 slug、不重算预测，失败不得冒充 `[官方未开盘]`。
 
 ## 2. 法定 7 列
@@ -131,7 +138,7 @@ announce:
 delivery:
   table: "唯一单张法定 7 列，N 行"
   parlay: "表底 2 串 1：按 §3.1 的资格与组数规则；不影响 N 场单场交付"
-  links: "Polymarket 单场直达链接（按联赛批量 Gamma 匹配 slug）及状态"
+  links: "Polymarket 单场直达链接（优先复用 meta.md 第 9 列，缺项走 §1.2 官方 Gamma 补查）及状态"
   gate: "Count(进货) == Count(工单) == Count(推演) == Count(cards/{matchId}.yaml) == Count(交付行) == N"
   memory: "cards/{matchId}.yaml + meta.md(赛程 + 深度分析索引 + ## 推荐 + paper-application)"
   counts: {ingested: N, work_orders: N, analyzed: N, cards: N, delivered: N}

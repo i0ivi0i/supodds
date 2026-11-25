@@ -45,10 +45,10 @@
 
 ### 2.3 推演态四阶段
 
-- **阶段 0：赛程索引**。调 `match-scraper` 模式一拉赛程落 `data/{销售日}/meta.md`；主会话只读 `meta.md`，按用户范围、编号/URL 或指定比赛做最小筛选并拼 `work_order`（不判实力或盘口）；开球时间只用于阶段判定，不构成接单窗口。
+- **阶段 0：赛程索引**。调 `match-scraper` 模式一拉赛程落 `data/{销售日}/meta.md`（同步预拉 Polymarket 主赛事候选，主会话经 `--sync-polymarket` 单写落第 9 列，供阶段 3 零请求复用）；主会话只读 `meta.md`，按用户范围、编号/URL 或指定比赛做最小筛选并拼 `work_order`（不判实力或盘口）；开球时间只用于阶段判定，不构成接单窗口。
 - **阶段 1：物理进货**。只搬数据，不定胜负。`work_order` 场次一次抓完，逐场落 `.db` 并过七表 `GATE_FINAL`；不合格场次标跳过计入停线清单，不缩表。
 - **阶段 2：纯逻辑推演与逐场分卡热封存**。确认 `.db` 过验；由 `post-review` 完成赛前 EvoOntology 单批 `validate_semantics`、单写者查重绑定与身份探针后，进入 `deep-analysis` 看数推演。**1 场 = 1 卡分片直写与原子热封存硬锁**：每场定稿后直接写入本场专属分片 `data/{销售日}/cards/{matchId}.yaml`（Worker 写 `state: "ready_to_seal"` 并在对话仅回传 `< 2 KB` 指针回执，严禁在对话重复刷出 26 KB 全量 YAML；主会话完成 `finish_ontology_task` 验签后将 `state` 翻转为 `"completed"` 并在 `data/{销售日}/meta.md` 的 `## 深度分析索引` 追加 1 行索引，控制 `meta.md < 40 KB`）；禁止等全批结束攒卡或留到阶段 3 补写。
-- **阶段 3：终场总装与交付**。确认 N 张 `cards/{matchId}.yaml` 已齐备（`<=2026-11-24` 历史旧日期只读兼容旧 `journal.md` 内联卡）；按 `recommendation` 凭 `data_ref` 零 Shell 验签后，按联赛批量拉 Polymarket 链接，仅追加写入 `data/{销售日}/meta.md` 的 `## 推荐` 段并直出 7 列表与 2 串 1。
+- **阶段 3：终场总装与交付**。确认 N 张 `cards/{matchId}.yaml` 已齐备（`<=2026-11-24` 历史旧日期只读兼容旧 `journal.md` 内联卡）；按 `recommendation` 凭 `data_ref` 零 Shell 验签后，优先零请求复用 `meta.md` 第 9 列 Polymarket 链接（仅缺项按 `recommendation` 补查），仅追加写入 `data/{销售日}/meta.md` 的 `## 推荐` 段并直出 7 列表与 2 串 1。
 
 **停线例**：问“今天买什么” → 阶段 0→1 → 本场 `.db` 缺或未过验 → 闸门 6 触发 → 不读 `deep-analysis`、不定胜负 → 输出缺数据清单。
 

@@ -17,9 +17,10 @@ import random
 import re
 import time
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import urlencode
 
 EURO_CIDS = (
     80, 545, 281, 90, 177, 432, 115, 82, 81, 104, 255,
@@ -1055,6 +1056,10 @@ def _fetch_text_via_scrapling(
     http1: bool = False,
     proxy: str | None = None,
     referer: str = "https://jc.titan007.com/index.aspx",
+    impersonate: str = "safari184_ios",
+    stealthy_headers: bool = True,
+    headers: dict[str, str] | None = None,
+    timeout: int = 15,
 ) -> tuple[int, str, str]:
     """Fetch a lightweight text/stream URL using official Scrapling FetcherSession."""
     from scrapling.fetchers import FetcherSession
@@ -1066,21 +1071,26 @@ def _fetch_text_via_scrapling(
         or os.environ.get("HTTP_PROXY")
     )
     session_kwargs: dict[str, Any] = {
-        "impersonate": "safari184_ios",
-        "stealthy_headers": True,
-        "timeout": 15,
+        "impersonate": impersonate,
+        "stealthy_headers": stealthy_headers,
+        "timeout": timeout,
         "retries": 1,
         "retry_delay": 1,
     }
     if resolved_proxy:
         session_kwargs["proxy"] = resolved_proxy
 
-    req_kwargs: dict[str, Any] = {
-        "headers": {
+    req_headers = (
+        dict(headers)
+        if headers is not None
+        else {
             "Referer": referer,
             "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.4 Mobile/15E148 Safari/604.1",
-        },
-        "timeout": 15,
+        }
+    )
+    req_kwargs: dict[str, Any] = {
+        "headers": req_headers,
+        "timeout": timeout,
     }
     if http1:
         from curl_cffi import CurlHttpVersion
@@ -1230,6 +1240,26 @@ def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
     return status_map
 
 
+def _existing_polymarket_map(meta_path: Path) -> dict[str, str]:
+    """Read previously verified Polymarket cells from meta.md primary schedule table."""
+    pm_map: dict[str, str] = {}
+    if not meta_path.exists():
+        return pm_map
+    try:
+        col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+    except OSError:
+        return pm_map
+    pm_col_idx = col_map.get("Polymarket")
+    if pm_col_idx is None:
+        return pm_map
+    for _, cells in rows:
+        if pm_col_idx < len(cells):
+            val = cells[pm_col_idx].strip()
+            if val:
+                pm_map[cells[id_idx]] = val
+    return pm_map
+
+
 def _write_schedule_files(
     root: Path,
     sales_date: str,
@@ -1242,6 +1272,7 @@ def _write_schedule_files(
     existing_text = meta_path.read_text(encoding="utf-8") if meta_path.exists() else ""
     preserved_tail = _extract_preserved_tail(existing_text) if existing_text else ""
     existing_status = _existing_data_status_map(meta_path, day_dir)
+    existing_pm = _existing_polymarket_map(meta_path)
 
     dt_obj = datetime.strptime(sales_date, "%Y-%m-%d").date()
     wk_cn = WEEKDAY_CN[dt_obj.weekday()]
@@ -1268,23 +1299,24 @@ def _write_schedule_files(
         "",
         "## 今日全量赛程与【推演源数据】索引表",
         "",
-        "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     if today_matches:
         for m in today_matches:
             mid = m["matchId"]
             d_state = existing_status.get(mid, "[待进货]")
+            pm_val = existing_pm.get(mid, "[待核验]")
             st_display = (
                 f"{m['status_cn']} ({m['score']['home']}:{m['score']['away']})"
                 if m["status"] == "completed" and m["score"]["home"] is not None
                 else m["status_cn"]
             )
             meta_lines.append(
-                f"| {m['code']} | {mid} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {st_display} | {d_state} |"
+                f"| {m['code']} | {mid} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {st_display} | {d_state} | {pm_val} |"
             )
     else:
-        meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` |")
+        meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` | - |")
     meta_lines.append(SCRAPER_SCHEDULE_END)
 
     schedule_block = "\n".join(meta_lines) + "\n"
@@ -1565,6 +1597,20 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
             root, args.sales_date, today_matches, url
         )
 
+    pm_path = root / "data" / args.sales_date / "meta.md"
+    current_pm = _existing_polymarket_map(pm_path)
+    unresolved = [
+        m
+        for m in today_matches
+        if current_pm.get(m["matchId"], "[待核验]") in {"", "[待核验]", "[链接未核验]"}
+    ]
+    pm_candidates: list[dict[str, Any]] = []
+    pm_warnings: list[str] = []
+    if unresolved and not args.no_polymarket:
+        pm_candidates, pm_warnings = _fetch_polymarket_candidates_for_matches(
+            unresolved, http1=args.http1, proxy=args.proxy
+        )
+
     print(
         json.dumps(
             {
@@ -1575,6 +1621,9 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
                 "meta_path": meta_written,
                 "journal_path": journal_written,
                 "matches": today_matches,
+                "polymarket_unresolved_ids": [m["matchId"] for m in unresolved],
+                "polymarket_candidates": pm_candidates,
+                "polymarket_warnings": pm_warnings,
             },
             ensure_ascii=False,
         )
@@ -1693,16 +1742,455 @@ def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) ->
     return 0
 
 
+POLYMARKET_GAMMA_BASE = "https://gamma-api.polymarket.com"
+POLYMARKET_GAMES_TAG_ID = "100639"
+POLYMARKET_EVENT_URL_PREFIX = "https://polymarket.com/event/"
+POLYMARKET_STATUS_TAGS = frozenset({"[官方未开盘]", "[已关闭/不可交易]", "[链接未核验]", "[待核验]"})
+POLYMARKET_AUX_SUFFIX_RE = re.compile(
+    r"(?:-more-markets|-exact-score|-halftime-result|-second-half-result"
+    r"|-total-corners|-first-to-score|-player-props|-both-teams-to-score"
+    r"|-total-goals|-spread|-btts|-draw-no-bet)$",
+    re.IGNORECASE,
+)
+
+
+def _fetch_polymarket_json(
+    url: str, *, http1: bool = False, proxy: str | None = None
+) -> tuple[int, Any, str]:
+    """Fetch JSON from Polymarket Gamma API via Scrapling FetcherSession."""
+    status, text, err = _fetch_text_via_scrapling(
+        url,
+        http1=http1,
+        proxy=proxy,
+        impersonate="chrome",
+        stealthy_headers=False,
+        headers={"Accept": "application/json"},
+        timeout=25,
+    )
+    if err or status != 200 or not text.strip():
+        return status, None, err or f"HTTP {status}"
+    try:
+        return status, json.loads(text), ""
+    except json.JSONDecodeError as exc:
+        return status, None, f"JSONDecodeError:{exc}"
+
+
+def _derive_polymarket_utc_dates(args: argparse.Namespace, root: Path) -> list[str]:
+    """Resolve UTC YYYY-MM-DD dates from --utc-dates or meta.md kickoffs (UTC+8 -> UTC)."""
+    raw_dates = str(getattr(args, "utc_dates", "") or "").strip()
+    if raw_dates:
+        out: list[str] = []
+        for token in raw_dates.split(","):
+            val = token.strip()
+            if val:
+                datetime.strptime(val, "%Y-%m-%d")
+                if val not in out:
+                    out.append(val)
+        return sorted(out) or [args.sales_date]
+
+    target_ids = {
+        mid.strip()
+        for mid in str(getattr(args, "match_ids", "") or "").split(",")
+        if mid.strip()
+    }
+    meta_path = root / "data" / args.sales_date / "meta.md"
+    utc_dates: set[str] = set()
+    if meta_path.exists():
+        try:
+            col_map, id_idx, rows = _parse_primary_meta_rows(
+                meta_path.read_text(encoding="utf-8").splitlines()
+            )
+            ko_idx = next(
+                (col_map[k] for k in ("开球时间", "开球时间（北京时间）") if k in col_map),
+                None,
+            )
+            if ko_idx is not None:
+                for _, cells in rows:
+                    if target_ids and cells[id_idx] not in target_ids:
+                        continue
+                    if ko_idx < len(cells):
+                        raw_ko = cells[ko_idx].strip()
+                        try:
+                            dt_bj = datetime.strptime(raw_ko, "%Y-%m-%d %H:%M")
+                            utc_dates.add((dt_bj - timedelta(hours=8)).strftime("%Y-%m-%d"))
+                        except ValueError:
+                            continue
+        except OSError:
+            pass
+    return sorted(utc_dates) if utc_dates else [args.sales_date]
+
+
+def _normalize_polymarket_event(ev: dict[str, Any]) -> dict[str, Any] | None:
+    """Project one Gamma event to compact main-market metadata, dropping sub-market suffixes."""
+    slug = str(ev.get("slug") or "").strip()
+    if not slug or POLYMARKET_AUX_SUFFIX_RE.search(slug):
+        return None
+    teams: list[dict[str, str]] = []
+    for t in ev.get("teams") or []:
+        if isinstance(t, dict):
+            teams.append(
+                {
+                    "name": str(t.get("name") or ""),
+                    "ordering": str(t.get("ordering") or ""),
+                }
+            )
+    tags = [
+        str(t.get("slug") or "")
+        for t in (ev.get("tags") or [])
+        if isinstance(t, dict) and t.get("slug")
+    ]
+    return {
+        "slug": slug,
+        "url": f"{POLYMARKET_EVENT_URL_PREFIX}{slug}",
+        "title": str(ev.get("title") or ""),
+        "startTime": str(ev.get("startTime") or ""),
+        "active": bool(ev.get("active")),
+        "closed": bool(ev.get("closed")),
+        "teams": teams,
+        "tags": tags,
+    }
+
+
+def _search_polymarket_by_query(
+    seen: dict[str, dict[str, Any]],
+    query: str,
+    events_tag: str,
+    *,
+    http1: bool = False,
+    proxy: str | None = None,
+) -> tuple[int, list[str]]:
+    """Query Gamma /public-search across pages and populate seen[slug]."""
+    pages_fetched = 0
+    errors: list[str] = []
+    for page in range(1, 7):
+        q_params: dict[str, Any] = {
+            "q": query,
+            "events_status": "active",
+            "limit_per_type": 50,
+            "page": page,
+        }
+        if events_tag:
+            q_params["events_tag"] = events_tag
+        _, payload, err = _fetch_polymarket_json(
+            f"{POLYMARKET_GAMMA_BASE}/public-search?{urlencode(q_params)}",
+            http1=http1,
+            proxy=proxy,
+        )
+        pages_fetched += 1
+        if err or not isinstance(payload, dict):
+            errors.append(f"q={query} page={page}: {err or 'invalid payload'}")
+            break
+        for ev in payload.get("events") or []:
+            if isinstance(ev, dict):
+                norm = _normalize_polymarket_event(ev)
+                if norm:
+                    seen[norm["slug"]] = norm
+        if not (payload.get("pagination") or {}).get("hasMore"):
+            break
+    return pages_fetched, errors
+
+
+def _parse_polymarket_utc_start(raw: Any) -> datetime | None:
+    """Parse Polymarket startTime ISO string into naive UTC datetime."""
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is not None:
+        return dt.astimezone(timezone.utc).replace(tzinfo=None)
+    return dt
+
+
+def _fetch_polymarket_candidates_for_matches(
+    matches: list[dict[str, Any]],
+    *,
+    http1: bool = False,
+    proxy: str | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Pre-fetch kickoff-aligned (±30 min) Polymarket main-event candidates during Stage 0."""
+    utc_dates: set[str] = set()
+    target_dts: list[datetime] = []
+    for m in matches:
+        raw_ko = str(m.get("kickoff") or "").strip()
+        try:
+            dt_utc = datetime.strptime(raw_ko, "%Y-%m-%d %H:%M") - timedelta(hours=8)
+        except ValueError:
+            continue
+        utc_dates.add(dt_utc.strftime("%Y-%m-%d"))
+        target_dts.append(dt_utc)
+
+    if not utc_dates:
+        return [], []
+
+    seen: dict[str, dict[str, Any]] = {}
+    warnings: list[str] = []
+    for d in sorted(utc_dates):
+        _, errs = _search_polymarket_by_query(
+            seen, d, "soccer", http1=http1, proxy=proxy
+        )
+        warnings.extend(errs)
+
+    filtered: list[dict[str, Any]] = []
+    for ev in seen.values():
+        ev_dt = _parse_polymarket_utc_start(ev.get("startTime"))
+        if ev_dt is not None:
+            if any(abs((ev_dt - t_dt).total_seconds()) <= 1800 for t_dt in target_dts):
+                filtered.append(ev)
+        elif str(ev.get("startTime") or "")[:10] in utc_dates:
+            filtered.append(ev)
+    return sorted(filtered, key=lambda e: (e["startTime"], e["slug"])), warnings
+
+
+def _format_polymarket_cell(raw_val: str, home: str, away: str) -> str:
+    """Validate and format a Polymarket URL, markdown link, or status tag for meta.md."""
+    val = str(raw_val).strip()
+    if val in POLYMARKET_STATUS_TAGS:
+        return val
+    if val.startswith(POLYMARKET_EVENT_URL_PREFIX) and len(val) > len(POLYMARKET_EVENT_URL_PREFIX) and "|" not in val:
+        label = f"{home} vs {away}".strip() if (home or away) else val
+        return f"[{label}]({val})"
+    if re.fullmatch(r"\[[^\]|]+\]\(https://polymarket\.com/event/[^\s)|]+\)", val):
+        return val
+    raise ValueError(f"Unsupported Polymarket cell value: {val!r}")
+
+
+def _parse_sync_polymarket_arg(raw_arg: str) -> dict[str, str]:
+    """Parse --sync-polymarket from JSON object or shell-safe 'matchId=value,...' pairs."""
+    text = str(raw_arg or "").strip()
+    if text.startswith("{"):
+        parsed = json.loads(text)
+        if not isinstance(parsed, dict):
+            raise ValueError("--sync-polymarket JSON must be an object")
+        return {str(k).strip(): str(v).strip() for k, v in parsed.items()}
+    mapping: dict[str, str] = {}
+    for token in re.split(r"[,;]+", text):
+        part = token.strip()
+        if not part:
+            continue
+        if "=" not in part:
+            raise ValueError(f"Expected matchId=value pair, got {part!r}")
+        k, v = part.split("=", 1)
+        mapping[k.strip()] = v.strip()
+    if not mapping:
+        raise ValueError("Empty --sync-polymarket mapping")
+    return mapping
+
+
+def run_sync_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
+    """Persist verified Polymarket links/status tags into meta.md Column 9 cleanly."""
+    try:
+        mapping = _parse_sync_polymarket_arg(args.sync_polymarket)
+    except (json.JSONDecodeError, ValueError) as exc:
+        return _structured_error(
+            "sync-polymarket",
+            "ERR_INVALID_JSON",
+            f"Invalid --sync-polymarket mapping (use JSON object or 'id=url_or_status,...'): {exc}",
+            retryable=False,
+        )
+
+    day_dir = root / "data" / args.sales_date
+    meta_path = day_dir / "meta.md"
+    if not meta_path.exists():
+        return _structured_error(
+            "sync-polymarket",
+            "ERR_META_NOT_FOUND",
+            f"meta.md not found for sales date '{args.sales_date}' at {meta_path}",
+            retryable=False,
+            suggested_action=f"Run --mode schedule --sales-date {args.sales_date} first",
+        )
+
+    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    col_map, id_idx, rows = _parse_primary_meta_rows(lines)
+    if not col_map:
+        return _structured_error(
+            "sync-polymarket",
+            "ERR_NO_SCHEDULE_TABLE",
+            f"Primary schedule table not found in {meta_path}",
+            retryable=False,
+        )
+
+    # Upgrade legacy 8-column header if needed.
+    if "Polymarket" not in col_map and rows:
+        hdr_idx = rows[0][0] - 2
+        sep_idx = rows[0][0] - 1
+        if hdr_idx >= 0 and lines[hdr_idx].strip().startswith("|") and lines[sep_idx].strip().startswith("|"):
+            lines[hdr_idx] = lines[hdr_idx].rstrip(" |") + " | Polymarket |"
+            lines[sep_idx] = lines[sep_idx].rstrip(" |") + " | :--- |"
+            col_map, id_idx, rows = _parse_primary_meta_rows(lines)
+
+    pm_idx = col_map.get("Polymarket")
+    home_idx = col_map.get("主队")
+    away_idx = col_map.get("客队")
+    if pm_idx is None:
+        return _structured_error(
+            "sync-polymarket",
+            "ERR_MISSING_POLYMARKET_COLUMN",
+            "Unable to locate or create Polymarket column in meta.md",
+            retryable=False,
+        )
+
+    changed = False
+    updated: dict[str, dict[str, str]] = {}
+    for line_idx, cells in rows:
+        mid = cells[id_idx]
+        if mid not in mapping:
+            if len(cells) <= pm_idx:
+                while len(cells) <= pm_idx:
+                    cells.append("[待核验]")
+                lines[line_idx] = "| " + " | ".join(cells) + " |"
+                changed = True
+            continue
+        home = cells[home_idx] if home_idx is not None and home_idx < len(cells) else ""
+        away = cells[away_idx] if away_idx is not None and away_idx < len(cells) else ""
+        try:
+            new_cell = _format_polymarket_cell(str(mapping[mid]), home, away)
+        except ValueError as exc:
+            return _structured_error(
+                "sync-polymarket",
+                "ERR_INVALID_POLYMARKET_VALUE",
+                f"matchId={mid}: {exc}",
+                retryable=False,
+            )
+        while len(cells) <= pm_idx:
+            cells.append("[待核验]")
+        old_cell = cells[pm_idx]
+        if old_cell != new_cell:
+            cells[pm_idx] = new_cell
+            lines[line_idx] = "| " + " | ".join(cells) + " |"
+            updated[mid] = {"from": old_cell, "to": new_cell}
+            changed = True
+
+    if changed and not args.no_write:
+        _atomic_write_text(meta_path, "\n".join(lines) + "\n")
+
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "sync-polymarket",
+                "sales_date": args.sales_date,
+                "meta_path": str(meta_path),
+                "changed": changed,
+                "updated_count": len(updated),
+                "updated": updated,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def run_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
+    """Fast 2-tier Polymarket Gamma event lookup (/public-search primary, /events fallback)."""
+    try:
+        utc_dates = _derive_polymarket_utc_dates(args, root)
+    except ValueError as exc:
+        return _structured_error(
+            "polymarket",
+            "ERR_INVALID_UTC_DATE",
+            f"Invalid --utc-dates value: {exc}",
+            retryable=False,
+            suggested_action="Pass --utc-dates as comma-separated YYYY-MM-DD",
+        )
+
+    seen: dict[str, dict[str, Any]] = {}
+    pages_fetched = 0
+    errors: list[str] = []
+    series_arg = str(getattr(args, "series_id", "") or "").strip()
+    query_arg = str(getattr(args, "query", "") or "").strip()
+    events_tag = str(getattr(args, "events_tag", "soccer") or "").strip()
+
+    if series_arg:
+        series_ids = [s.strip() for s in series_arg.split(",") if s.strip()]
+        for sid in series_ids:
+            for d in utc_dates:
+                for offset in (0, 50, 100, 150):
+                    params = urlencode(
+                        {
+                            "series_id": sid,
+                            "tag_id": POLYMARKET_GAMES_TAG_ID,
+                            "event_date": d,
+                            "closed": "false",
+                            "limit": 50,
+                            "offset": offset,
+                        }
+                    )
+                    _, payload, err = _fetch_polymarket_json(
+                        f"{POLYMARKET_GAMMA_BASE}/events?{params}",
+                        http1=args.http1,
+                        proxy=args.proxy,
+                    )
+                    pages_fetched += 1
+                    if err:
+                        errors.append(f"series={sid} date={d} offset={offset}: {err}")
+                        break
+                    items = payload if isinstance(payload, list) else []
+                    for ev in items:
+                        if isinstance(ev, dict):
+                            norm = _normalize_polymarket_event(ev)
+                            if norm:
+                                seen[norm["slug"]] = norm
+                    if len(items) < 50:
+                        break
+    else:
+        queries = [query_arg] if query_arg else utc_dates
+        for q in queries:
+            pf, errs = _search_polymarket_by_query(
+                seen, q, events_tag, http1=args.http1, proxy=args.proxy
+            )
+            pages_fetched += pf
+            errors.extend(errs)
+
+    if errors and not seen:
+        return _structured_error(
+            "polymarket",
+            "POLYMARKET_FETCH_FAILED",
+            "; ".join(errors),
+            retryable=True,
+            suggested_action="Retry with --http1, check /sports for series_id, or use --series-id",
+        )
+
+    events = sorted(seen.values(), key=lambda e: (e["startTime"], e["slug"]))
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "polymarket",
+                "sales_date": args.sales_date,
+                "events_tag": events_tag,
+                "series_id": series_arg,
+                "query": query_arg,
+                "utc_dates": utc_dates,
+                "pages_fetched": pages_fetched,
+                "count": len(events),
+                "warnings": errors,
+                "events": events,
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Scrapling adapter for schedule (Mode 1), ingest (Mode 2), and scores (Mode 3)")
+    p = argparse.ArgumentParser(description="Scrapling adapter for schedule (Mode 1), ingest (Mode 2), scores (Mode 3), and Polymarket (Mode 4)")
     p.add_argument(
         "--mode",
-        choices=("ingest", "schedule", "scores"),
+        choices=("ingest", "schedule", "scores", "polymarket"),
         default="ingest",
-        help="运行模式：schedule(模式一赛程) | ingest(模式二单场20端点) | scores(模式三完场比分)",
+        help="运行模式：schedule(模式一赛程) | ingest(模式二单场20端点) | scores(模式三完场比分) | polymarket(模式四Polymarket赛事检索)",
     )
     p.add_argument("--match-id", default="", help="球探 matchId，例如 3073801（ingest 模式必填）")
-    p.add_argument("--match-ids", default="", help="逗号分隔的 matchId 列表（scores 模式可选）")
+    p.add_argument("--match-ids", default="", help="逗号分隔的 matchId 列表（scores/polymarket 模式可选）")
+    p.add_argument("--utc-dates", default="", help="polymarket 模式可选：逗号分隔 UTC YYYY-MM-DD（默认按 meta.md 开球时间推算）")
+    p.add_argument("--events-tag", default="soccer", help="polymarket 主路 /public-search 标签，默认 soccer")
+    p.add_argument("--series-id", default="", help="polymarket 兜底：逗号分隔 series_id，走 /events?tag_id=100639&event_date=")
+    p.add_argument("--query", default="", help="polymarket 单场补搜关键词（如英文队名）")
     p.add_argument("--sales-date", default=date.today().isoformat(), help="销售日 YYYY-MM-DD")
     p.add_argument("--home", default="", help="主队名；提供时做实体核对")
     p.add_argument("--away", default="", help="客队名；提供时做实体核对")
@@ -1712,7 +2200,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--proxy", default=None, help="代理通道 URL，例如 http://127.0.0.1:10808")
     p.add_argument("--output", default=None, help="临时 JSONL 路径；默认在系统临时目录生成")
     p.add_argument("--force", action="store_true", help="跳过同一输出文件 10 分钟冷却；仅在主人明确要求重新分析时使用")
+    p.add_argument("--no-polymarket", action="store_true", help="schedule 模式跳过顺带预拉 Polymarket 赛事候选")
     p.add_argument("--sync-status", action="store_true", help="离线单写者同步 data/{销售日}/meta.md 数据状态列（[待进货]/[已进货]/[已推演]）")
+    p.add_argument("--sync-polymarket", default="", help="离线单写者写入 meta.md 第9列 Polymarket 链接或状态（支持 'id=url_or_status,...' 或 JSON 对象）")
     p.add_argument("--verify-db", default="", help="确定性 SQLite 七表/行底线/DELETE模式强验路径；违规退出码 1")
     p.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     return p
@@ -1754,6 +2244,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.sync_status:
         return run_sync_status_mode(args, root)
+
+    if args.sync_polymarket:
+        return run_sync_polymarket_mode(args, root)
+
+    if args.mode == "polymarket":
+        return run_polymarket_mode(args, root)
 
     if args.mode in {"schedule", "scores"}:
         contract = load_contract(root)

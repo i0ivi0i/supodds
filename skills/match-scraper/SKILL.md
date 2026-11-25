@@ -20,6 +20,7 @@ metadata:
 | 1 | 接单 | 给出日期/赛程/ID | 字段齐；模式已选 | 缺字段就问，不猜 | 自包含工单 |
 | 2 | 模式一·赛程 | `--mode schedule` | Feed 解析完；原子更新 `meta.md` 赛程区（保留下方 AI 业务段） | 置顶报警保现场 | 赛程索引 |
 | 2.5 | 模式三·赛果 | `--mode scores` | 单次流返回状态与比分并更新 `meta.md` | 手机端单场兜底 | `ScoreRecord` |
+| 2.6 | 模式四·Polymarket | `--mode polymarket` | 官方 `/public-search` 主路或 `/events?tag_id=100639` 兜底返回精简主赛事 | 结构化重试 | 精简赛事 JSON |
 | 3 | 模式二·20 端点 | `--match-id ...` | 20 请求；20 行 JSONL；22 家核销 | 停线不晋升 | 仓库外 JSONL |
 | 4 | ETLX 七表 | JSONL 过门后 | 7 表、0 视图、`GATE_FINAL` 0 违规 | 保 `build.db` 护旧库 | 工作库 |
 | 5 | 过验交接 | ETLX 成功 | 行数、哈希、`integrity_check=ok` | 停线报故障 | 最终 `.db` |
@@ -38,7 +39,7 @@ metadata:
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
 ```
-- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。离线仅同步 `数据状态` 列时由主会话唯一单写者调用 `--sync-status --sales-date {YYYY-MM-DD}`（`[待进货]/[已进货]/[已推演]`）。
+- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`；跳过顺带预拉 Polymarket 候选加 `--no-polymarket`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。`meta.md` 赛程区保留第 9 列 `Polymarket`（二次刷新保留已核验链接）：Stage 0 顺带返回未核验场次的 `polymarket_candidates`，由主会话匹配后立即调 `--sync-polymarket "<id>=https://polymarket.com/event/<slug>,..." --sales-date {YYYY-MM-DD}` 落盘；离线仅同步 `数据状态` 列时由主会话唯一单写者调用 `--sync-status --sales-date {YYYY-MM-DD}`（`[待进货]/[已进货]/[已推演]`）。
 - `index.aspx` 非数据源；禁落盘 `bf_jc.txt` 或 `.txt` 中转。仅 CLI 异常需诊断时用 `scrapling` `make_request`（`url: "https://jc.titan007.com/xml/bf_jc.txt?{ts}"`, `extraction_type: "text"`, `impersonate: "safari184_ios"`, `stealthy_headers: true`）；仍失败置顶报警「🚨 球探赛程 Feed 无法打开，数据通道受阻！」并保错误 JSON。
 
 ### 1.2 模式三：`--mode scores`
@@ -47,6 +48,13 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-d
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-date {YYYY-MM-DD} [--match-ids id1,id2]
 ```
 三级确定性状态机：① 实时 `bf_jc.txt` → ② 历史批量流 `JcResult.aspx?d={YYYY-MM-DD}` → ③ 缺失 `matchId` 自动降级手机端 `m.titan007.com/analy/Analysis/{matchId}.htm`（~1.1KB），并顺手更新 `meta.md` 为 `已完场 (X:Y)`。**严禁抓桌面分析页或超 5KB**，仅向上下游交付 `ScoreRecord`（`matchId`, `status`, `score`, `half_score`, `jc_result`）。
+
+### 1.3 模式四：`--mode polymarket`
+
+```bash
+py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2] [--utc-dates YYYY-MM-DD] [--query 队名] [--series-id id]
+```
+默认按 `meta.md` 开球时间自动换算 UTC 日期并走官方 `/public-search?events_tag=soccer`；传入 `--series-id` 时切入 `/events?tag_id=100639&event_date=` 兜底（匹配与状态口径归 [recommendation/SKILL.md §1.2](../recommendation/SKILL.md#12-polymarket-按日期联赛批量链接核验fast-official-two-tier-lookup)）。
 
 ## 2. 模式二·20 端点采集
 
