@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-11-25
+
+- **解除平博一言堂与保胜率榨高赔 EV 升级**：在 [deep-analysis/SKILL.md](../../SKILL.md#L330-L344)、[false-favorite-trap](playbooks/false-favorite-trap.md) 与 [recommendation/SKILL.md](../../../recommendation/SKILL.md#L66) 建立**平博(177)+必发(2)+商业主流(20家)三方制衡**（平博单边挺热而必发净回吐 `>=2.0pp` + 商业 `>=60%` 升热时强制标 `[尖锐-交易所背离]`，禁草率判无害去泡沫；深盘超满水门槛放宽至核心 `平博/易胜博/皇冠/Bet365` 任一破 `>=1.05` + `>=5/7` 满水）；表底「博高赔 2 串 1」优先吸收 `[尖锐-交易所背离]` + `[临盘搏冷警戒]` 场次高赔冷平/受让端，实现首选胜率与盈亏比 EV 双赢。
+- **首次实盘运行步骤 8.5.1 · OKF v0.3 生命周期四步反哺**：基于 6 场洲际杯赛赛前契约卡 `wiki_hits[]` 完成赛后树归因与机器核验刷新——[tiered-defense-mismatch](playbooks/tiered-defense-mismatch.md)（`4/4`）、[false-favorite-trap](playbooks/false-favorite-trap.md)（`4/5`）、[multi-book-consensus-collapse](playbooks/multi-book-consensus-collapse.md)（`1/1`）、[head-fake](playbooks/head-fake.md)（`1/1`）、[ou-handicap-divergence](playbooks/ou-handicap-divergence.md)（`0/1`，单次未触发改规门槛）；同步保留既有 `verified[]` 历史、追加 `process:post-review-okf-audit` 验证并续期 `stale_after: "2026-12-16T00:00:00Z"`。
+- **深盘满水弃守解绑、早盘暗冷警戒与胜平负首选独立最优修复（`docs/plans/2026-11-25-1102-deep-handicap-aggressive-upset-repair-plan.md`）**：在 [false-favorite-trap](playbooks/false-favorite-trap.md) 与 `skills/deep-analysis/SKILL.md` 补回深盘（`|h|>=1.0`）盘不动但尖锐做市商破 `>=1.05` 超满水且主流亚盘 `>=5/7` 站上 `>=1.00` 满水 + `0/7` 热门低水 + 欧指大面积升热 + 大小球退盘/平赔下压时的 `argmax P` 弃守解绑与**胜平负首选独立最优**原则（同步修正 `false-favorite-trap.md` `not:#2` 与退盘压缩弃守的自相矛盾；按 90 分钟 1X2 真实赛果准度排序，不受 `-1.25` 赢 1 球输半反向压制）；为早盘（`>3h` 缺首发）亚盘未满水但商业欧微升 + 交易所回吐 + 超大球 `>=3.25` 共振补齐 `[临盘搏冷警戒]` 分流并锁定**未获主人发话严禁自动补抓**；全程严守 H2 零队名/零场次 ID 泄漏。
+
 ## 2026-11-24
 
 - **OKF 生命周期 × 复盘进化闭环上线（`docs/plans/2026-11-24-1646-okf-lifecycle-evolution-loop-plan.md`）**：在 `cards/{matchId}.yaml` 增量新增 `wiki_scan.conflict_winner` 与 `wiki_hits[]` 的 `role/direction/trust_tier`（100% 向后兼容）；在 `post-review/references/03-巡检与Evo环境.md` 落地步骤 8.5.1 四步自动反哺并修复旧锚点；为 11 篇活跃战法卡统一补齐 21 天初始复核时钟 `stale_after: "2026-12-15T00:00:00Z"`（静态评估表保持不动）。

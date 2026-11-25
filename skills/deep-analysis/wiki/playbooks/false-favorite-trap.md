@@ -8,12 +8,15 @@ tags:
   - over-goals-shootout
   - late-rebound
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
+stale_after: "2026-12-16T00:00:00Z"
+generated: {by: "codex/gpt-6.1-sol", at: "2026-11-25T03:47:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+  - by: process:post-review-okf-audit
+    at: "2026-11-25T02:38:00Z"
+    method: "洲际杯赛实盘赛后归因核对（5场树命中4/5、失手1/5，machine-confirmed，非人工审核）"
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
@@ -37,9 +40,9 @@ not:
   - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
     why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
     instead: 【本地策略】将假摔回踩与深盘真防列为竞争解释，经三端对质后再作判断（参见 [head-fake](head-fake.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
-  - term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低
-    why: 【本地策略】未出现 >=3.25/3.5 超大球开放对攻，受让方缺乏破门解构深盘的进攻期望。
-    instead: 【本地策略】核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
+  - term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低（未触发高水退盘压缩弃守共振时）
+    why: 【本地策略】未出现 >=3.25/3.5 超大球开放对攻，仅限制“对攻穿盘”子支路；若同步出现深盘盘不动但核心尖锐/主流（平博/易胜博/皇冠/Bet365 任一）破 >=1.05 超满水且主流亚盘（>=5/7）站上 >=1.00 满水 + 0/7 热门低水 + 非体彩欧指大面积升热 + 大小球集体退盘，则不否决主树高位弃守。
+    instead: 【本地策略】一般场景核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）；若满足上述核心破 >=1.05 且主流 >=5/7 满水 + 欧升大退共振，仍按 §四「胜平负首选独立最优」放行冷平（0:0/1:1）或受让端居首选。
   - term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水
     why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间，并非做市商高位满水派发弃守。
     instead: 【本地策略】比较全周期方向与同场动态公允贴水，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md)。
@@ -81,7 +84,7 @@ not:
 
 Macrì-Demartino 等的动态先验按时期对球队能力借历史信息。[^macri_2025_dynamic] 本卡受跨期比较思路启发，取赛前约 6 小时为本地复核窗口，同时核对实际首发发布时间。以下条件作为分流线索。
 
-$$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名气泡沫，正路保留）}, & \text{若 } h_{t_{\text{latest}}} = h_{t_0},\; w_S \le 0.94,\; O_{\text{fav}}^{\text{Pin}} \in \mathcal{I}_{\text{fair}}(h_{t_0}) \\ \text{Liquidation（高位满水派发，穿盘解构）}, & \text{若 } w_S(t_{\text{latest}}) \ge 1.00,\; \Delta_{\text{revert}}^{\text{Pin}} > 0,\; \text{且 } M_{\text{OU}} \ge 3.25 \text{ 或退盘} \end{cases} \tag{4}$$
+$$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名气泡沫，正路保留）}, & \text{若 } h_{t_{\text{latest}}} = h_{t_0},\; w_S \le 0.94,\; O_{\text{fav}}^{\text{Pin}} \in \mathcal{I}_{\text{fair}}(h_{t_0}) \\ \text{Liquidation（高位满水派发，穿盘解构）}, & \text{若 } \big(w_S(t_{\text{latest}}) \ge 1.00,\; \Delta_{\text{revert}}^{\text{Pin}} > 0,\; \text{且 } M_{\text{OU}} \ge 3.25 \text{ 或退盘}\big) \\ & \text{或深盘盘不动但核心尖锐/主流（平博/易胜博/皇冠/Bet365 任一）破 } \ge 1.05 \text{ 超满水且主流亚盘（} \ge 5/7 \text{）站上 } \ge 1.00 \text{ 满水、} 0/7 \text{ 热门低水、非体彩欧指大面积升热且大小球退盘或平赔下压} \end{cases} \tag{4}$$
 
 ---
 
@@ -89,10 +92,13 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 
 1. 【本地策略】**深盘满水派发**：
    - 【本地策略】名气强队深让（$\le -1.0$），或中盘跳档升至 `-1.25 / -1.5`，但皇冠与平博上盘贴水长期挂在 $\ge 1.00$ 满水，拒绝杀水控赔。
+   - 【本地策略】**盘不动但水位打穿 >=1.05 强弃守**：深盘（$|h| \ge 1.0$）虽未跨盘退档，但**核心尖锐/主流（平博/易胜博/皇冠/Bet365 任一）破 $\ge 1.05$ 超满水且主流亚盘（$\ge 5/7$）站上 $\ge 1.00$ 满水**（低返还零售庄随返还率差异自然落于 `1.00~1.04`，不将平博视为唯一裁决老大）、亚盘热门低水 $0/7$、非体彩欧指大面积升热且大小球退盘或平赔下压时，视同高位弃守解绑 $\arg\max P$，无需等待退档且不被 `not: #2` 非超大球条件否决。
 2. 【本地策略】**临盘 6 小时平博欧指反抽（$\Delta_{\text{revert}} > 0$）**：
    - 【本地策略】平博热门独赢赔率在早盘压低后，于临盘最后 6 小时出现明显滞涨甚至逆势反弹回升（如从 `1.44` 反抽至 `1.51+`），受让方独赢赔率同步暴跌（触发 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 的 `【掩护出货算子】` 与 `Underdog Upset Hedge`）。
 3. 【本地策略】**超大球对攻解构**：
    - 【本地策略】大小球高开 `3.25 / 3.5` 球，指向高比分对攻而非单边零封屠杀。
+4. 【本地策略】**三方制衡与早盘暗冷 `[⚡尖锐-交易所背离]` + `[🚨临盘搏冷警戒]`**：
+   - 【本地策略】解除平博（`177`）单一老大制，强制由**平博（`177`）+ 必发交易所（`2`）+ 商业主流（20 家非体彩）三方制衡**：当平博单边稳守或微挺热门，但必发净回吐 $\ge 2.0\text{pp}$ 且商业欧指 $\ge 60\%$ 逆势升热时，严禁草率判为无害去泡沫，须标记 **`[⚡尖锐-交易所背离]`**；若处于距开球 `>3h` 缺首发早盘、亚盘仍守中低水（$\le 0.95$）且叠加超大球 $\ge 3.25$ 时，优先保首选稳健命中率不盲反，输出 **`[⚡尖锐-交易所背离]` + `[🚨临盘搏冷警戒]`**，将冷平/受让端纳入次选与表底高赔 EV 混投备选，并提示主人按需于赛前 1~2 小时手动下令复核（严禁未获发话自动补抓）。
 
 ---
 
@@ -113,6 +119,7 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 
 - 【本地策略】**让球防线**：对照胜平负三端与大小球，比较深盘让胜/让负穿盘、**受让方 `+1 / +2` 让球胜出**或净胜 1 球（让平）的结算情景，再按证据排序；
 - 【本地策略】**胜平负落槌**：警惕开放对攻下的高比分冷门（如 `2:2`、`3:2`）以及**“亚盘从 `1.5/1.25` 深盘连退至 `1.0` 整球盘降低走水门槛吸筹 + 平博欧指主胜暴涨 $\ge +0.15$（去水暴跌 $\ge 5.0\%$）+ 大小球逆势升盘至 `3.0` 球 + 必发平赔大幅拉高 $\ge +0.50$ 走两头”的强队防线承压情景**。核对公开伤停能否解释退盘，并与受让方爆冷独赢、冷平和优势方胜出完成三端对质。证据占优时，可将**受让方爆冷独赢**或冷平列为首选或次选候选（参见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md) 与 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)）。
+- 【本地策略】**胜平负首选独立最优**：当深盘盘不动但核心尖锐/主流（平博/易胜博/皇冠/Bet365 任一）破 `>=1.05` 超满水且主流亚盘（`>=5/7`）站上 `>=1.00` 满水（含 `0/7` 热门低水、欧指大面积升热与大小球退盘或平赔下压）或连退弃守共振成立，且三端对质中冷平/受让端净赔付逻辑占优时，前台 `1x2_primary` 按 90 分钟 1X2 真实赛果准度独立最优（可直接将【平】或【受让胜】推上首选，热门退居次选对冲），不受 `not: #2` 非超大球限制与亚盘 `-1.25` 赢 1 球输半边界反向压制；早盘暗冷未满水场次仅标 `[⚡尖锐-交易所背离]` + `[🚨临盘搏冷警戒]` 供高赔混投榨 EV，未获主人指令绝不自动补抓。
 
 ---
 

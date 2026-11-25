@@ -10,12 +10,15 @@ tags:
   - spike-and-slab
   - time-weighted-bayes
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
+stale_after: "2026-12-16T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+  - by: process:post-review-okf-audit
+    at: "2026-11-25T02:38:00Z"
+    method: "洲际杯赛实盘赛后归因核对（4场树命中4/4，machine-confirmed，非人工审核）"
 sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891
