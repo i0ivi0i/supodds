@@ -1,11 +1,11 @@
 ---
 name: deep-analysis
-description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，分片直写 cards/{matchId}.yaml 并回传紧凑指针回执。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写共享卷宗 journal.md、不排版交付表。"
+description: "深度分析技能：通过 EvoOntology 只读看数，按 10 步完成胜平负、让球与大小球推演，写【图谱认知基因】与【四维认知契约卡】，分片直写 cards/{matchId}.yaml 并回传紧凑指针回执。用于「深度分析」「分析这场比赛」「详细看看」或赛程索引与进货之后。不抓取、不落库、不写共享总卷宗 meta.md、不排版交付表。"
 metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis · Stage 2 Worker 单次直读总手册）
 
-> **分析入口**：阶段 2 Worker（`N<=2` 直推、`N>=3` 子代理）入口，含压缩 SQL 与 `card_version: 3` Schema；公式、条件、战法按工位 3 读 Wiki 正文，入口摘要不替代。`references/01..03` 按题查，不全读；禁读 `mcp/*/*.json`、`recommendation/SKILL.md`。**禁触碰 `journal.md`/`meta.md` 或提前 `finish_ontology_task`；无条件禁用 `send_message` 联络主会话/其他代理。Worker 第10步定稿后直接全量写完整卡至专属 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，免双抄，目标 `~14 KB`），最终仅回传 `< 2 KB` 指针，禁刷整卡；单场预算 $\le 22$（常规 `16~20`），证据不足须补齐并说明超预算**。
+> **分析入口**：阶段 2 Worker（`N<=2` 直推、`N>=3` 子代理）入口，含压缩 SQL 与 `card_version: 3` Schema；公式、条件、战法按工位 3 读 Wiki 正文，入口摘要不替代。`references/01..03` 按题查，不全读；禁读 `mcp/*/*.json`、`recommendation/SKILL.md`。**禁触碰共享总卷宗 `meta.md`（或历史旧日 `journal.md`）或提前 `finish_ontology_task`；无条件禁用 `send_message` 联络主会话/其他代理。Worker 第10步定稿后直接全量写完整卡至专属 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，免双抄，目标 `~14 KB`），最终仅回传 `< 2 KB` 指针，禁刷整卡；单场预算 $\le 22$（常规 `16~20`），证据不足须补齐并说明超预算**。
 
 ## 运行指挥台
 
@@ -15,7 +15,7 @@ metadata: { "emoji": "📊" }
 | **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#6` (`truncated=false`) + `devig_oo_epc_batch`(8核) + Graphify 3触点 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三` → 按工位 3 的渐进阅读与使用核对完成 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | **独立定稿后直接全量覆盖落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，允许覆盖同场旧卡，仅当宿主拒写提示“需先读”时才按需补读解锁）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `journal.md` 索引 |
+| **5. 交接** | **独立定稿后直接全量覆盖落盘 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，允许覆盖同场旧卡，仅当宿主拒写提示“需先读”时才按需补读解锁）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `meta.md` 的 `## 深度分析索引` |
 
 **严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**无条件严禁 Stage 2 子代理调用 `send_message` 联系主会话或其他代理（终态结论仅通过最终文本输出回传）**、不得向用户刷屏播报“SQL 打卡口号”。
 
@@ -420,4 +420,4 @@ ORDER BY 机构编号 ASC, 变盘时间 ASC, rid ASC;
        premortem:
          failed_because: "用过去时写：这场比赛最后输了，是因为……"
    ```
-   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `journal_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `journal.md` 索引**。
+   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `meta_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `meta.md` 的 `## 深度分析索引`**。

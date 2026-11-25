@@ -6,7 +6,7 @@ metadata: { "emoji": "🎯" }
 
 # 推荐输出（recommendation）
 
-> **唯一职责**：终场零 Shell 验签与总装交付，不改判。阶段 2 已按 1 场 = 1 卡将全部 N 场契约卡落盘至 `data/{销售日}/cards/{matchId}.yaml`（并在 `journal.md` 写 1 行索引，兼容旧日内联卡）；本技能**只负责零 Shell 核验 `Count(cards) ≡ N`、按联赛批量核验 Polymarket 链接，并将 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）追加写入 `journal.md`**，绝不改判、不补塞契约卡、不裸读 `.evoontology/trajectories/*.json`。
+> **唯一职责**：终场零 Shell 验签与总装交付，不改判。阶段 2 已按 1 场 = 1 卡将全部 N 场契约卡落盘至 `data/{销售日}/cards/{matchId}.yaml`（并在 `meta.md` 的 `## 深度分析索引` 写 1 行索引，`<=2026-11-24` 历史旧日只读兼容旧 `journal.md` 内联卡）；本技能**只负责零 Shell 核验 `Count(cards) ≡ N`、按联赛批量核验 Polymarket 链接，并将 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）追加写入 `data/{销售日}/meta.md` 的 `<!-- SCRAPER:SCHEDULE:END -->` 下方业务区**，绝不改判、不补塞契约卡、不裸读 `.evoontology/trajectories/*.json`。
 
 **默认玩法**：主人主玩 Polymarket 1X2，默认只推胜负平；亚盘、大小球、比分仅作依据，只有主人明确要求且赛前发布的玩法才单独统计。首选命中、双选覆盖、独立泊松（暂停）分别记录。
 
@@ -20,7 +20,7 @@ metadata: { "emoji": "🎯" }
 | 2 | 热封存核验 | 凭阶段 2 主会话已封签的 `< 2 KB` 指针回执与 `finish_ontology_task` 完结凭证核验 N 场契约卡已落盘 `cards/{matchId}.yaml`（常规免全量重读 `cards/*.yaml` 全文，仅跨会话恢复时按顶部 `1..35` 行读取 `worker_receipt + comprehensive_assessment`） | `Count(契约卡) ≡ N`；缺卡停线 | 缺卡退回阶段 2 补写 `cards/{matchId}.yaml`，禁阶段 3 合并补塞 |
 | 3 | 批量链接与组装 | 按 §1.2 官方 Gamma API 查询、分页与匹配主赛事，复用真实链接映射 7 列表 | 列数、字段、链接全对，第 6 列单行零换行 | 回退对应卡片重拼或标链接态 |
 | 4 | 零 Shell 验签 | 核验真实工具轨迹、无降级卡、无假链接、双盘自洽、Wiki 路由 | 全通过 | 报警并阻断 |
-| 5 | 交付 | 在 `journal.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；串关资格与组数按 §3.1 | 只补投递，不重算 |
+| 5 | 交付 | 在 `data/{销售日}/meta.md` 追加 `## 推荐` 与 2 串 1；直出唯一 7 列表 + 表底 2 串 1 | `cards/` 与 `## 推荐` 闭环；串关资格与组数按 §3.1 | 只补投递，不重算 |
 
 **Worker 终态硬门**：仅 `cards/{matchId}.yaml` 内 `worker_receipt.state=completed`、官方回执有效且契约卡完整封存的场次计入分子（`ready_to_seal` 不计；旧卡缺回执标「历史回执未留存」）。任一场为 `blocked`/`not_started`/缺卡时，只输出“场次 / 阶段 / 最后动作 / 最后工具 / 错误类型 / 重试次数 / 处置”中文阻断报告，禁发 7 列表或 2 串 1。
 
@@ -28,7 +28,7 @@ metadata: { "emoji": "🎯" }
 
 ### 1.1 输入与场次口径
 
-- **唯一输入**：`data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md ## 深度分析`）及本批 `announce` 摘要；**不重写**推导正文。每场必含：发布时间、首选/次选、三端点概率、三端反证、主流机构初终盘、去水口径、伤停核实、泊松状态（暂停）。
+- **唯一输入**：`data/{销售日}/cards/{matchId}.yaml`（`<=2026-11-24` 历史旧日只读兼容 `journal.md ## 深度分析`）及本批 `announce` 摘要；**不重写**推导正文。每场必含：发布时间、首选/次选、三端点概率、三端反证、主流机构初终盘、去水口径、伤停核实、泊松状态（暂停）。
 - **资料闸门**：亚盘/欧指时序为空、缺三盘主流机构、或只有体彩静态无国际机构 → **停线**。伤停未核实可贴原句继续，禁写“全主力”。
 - **全量与首/次选硬门**：`Count(进货) ≡ Count(工单) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ N`；第 3 列**首选与次选必为两个不同结果**（全低信心仍全量出表；串关资格见 §3.1）。
 - **零场与单场**：筛选后 0 场写空 `## 推荐`（早盘零场不短路晚盘；抓取失败禁走零场分支）；单场进 7 列表，2 串 1 写“今日仅 1 场，无法组串，建议单买”。
@@ -67,7 +67,7 @@ metadata: { "emoji": "🎯" }
 
 ### 3.2 零 Shell 验签与追加落盘（Pre-Render Validation Gate）
 
-1. **阶段 2 单卡落盘校验**：进入阶段 3 时，全部 N 场须已写入 `data/{销售日}/cards/{matchId}.yaml`（兼容旧日 `journal.md ## 深度分析`）；`ready_to_seal`/`retry_pending` 或仅含阻断诊断的不计卡。通过下方验签后，**仅在 `journal.md` 末尾追加 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**，严禁阶段 3 把长卡再写进 `journal.md`。
+1. **阶段 2 单卡落盘校验**：进入阶段 3 时，全部 N 场须已写入 `data/{销售日}/cards/{matchId}.yaml`（`<=2026-11-24` 历史旧日只读兼容 `journal.md ## 深度分析`）；`ready_to_seal`/`retry_pending` 或仅含阻断诊断的不计卡。通过下方验签后，**仅在 `data/{销售日}/meta.md` 的 `<!-- SCRAPER:SCHEDULE:END -->` 下方业务区末尾追加 `## 推荐`（7 列表 + 2 串 1 + `paper-application`）**，严禁阶段 3 把长卡再写进 `meta.md`。
 2. **零 Shell 轨迹验签与防空洞门禁**：
    - 汇总 Worker 终态：仅 `completed` 计入 `Count(cards)`；含 `blocked` / `not_started` 立即停线交阻断报告；
    - 核验每卡 `data_ref` 本体身份、版本、覆盖清单与硬约束通过标记完整封存，复用卡内回执；仅回执缺失时用 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task`，禁按场轮询或裸读轨迹 JSON；
@@ -133,6 +133,6 @@ delivery:
   parlay: "表底 2 串 1：按 §3.1 的资格与组数规则；不影响 N 场单场交付"
   links: "Polymarket 单场直达链接（按联赛批量 Gamma 匹配 slug）及状态"
   gate: "Count(进货) == Count(工单) == Count(推演) == Count(cards/{matchId}.yaml) == Count(交付行) == N"
-  memory: "cards/{matchId}.yaml + journal.md(索引 + ## 推荐 + paper-application)"
+  memory: "cards/{matchId}.yaml + meta.md(赛程 + 深度分析索引 + ## 推荐 + paper-application)"
   counts: {ingested: N, work_orders: N, analyzed: N, cards: N, delivered: N}
 ```

@@ -8,27 +8,27 @@ metadata: { "emoji": "📋" }
 
 > **工位定位**：独揽 **M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件负责模式分流、闭环门禁与九步路由；算子与模板按需单次读取 `references/01`、`02`、`03`、`04`（无人工确认口令门禁）。
 
-**术语**：`OO-EPC` = Goto (2026) 欧指等利润去水概率；`CORP` = Dimitriadis 校准/可靠性分解（`Brier = MCB - DSC + UNC`）；`认知契约卡` = 赛前冻结的 `data/{销售日}/cards/{matchId}.yaml`（历史日期兼容 `journal.md ## 深度分析`）；`三端` = 胜/平/负；`探针` = EvoOntology 只读身份查询。
+**术语**：`OO-EPC` = Goto (2026) 欧指等利润去水概率；`CORP` = Dimitriadis 校准/可靠性分解（`Brier = MCB - DSC + UNC`）；`认知契约卡` = 赛前冻结的 `data/{销售日}/cards/{matchId}.yaml`（`<=2026-11-24` 历史旧日只读兼容 `journal.md ## 深度分析`）；`三端` = 胜/平/负；`探针` = EvoOntology 只读身份查询。
 
 ## 0. 运行控制台（按阶段按需单次加载，禁止前置刷读）
 
 | 模式 / 阶段 | 做什么 | 按需参考册 | 失败 / 禁令动作 |
 |---|---|---|---|
-| **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `journal.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
+| **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `meta.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
 | **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、待验证 5 场 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
-| **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 7 列表报告、单写者更新 `journal.md` 与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
+| **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 7 列表报告、单写者更新 `meta.md` 业务区与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
 | **M2：步骤 8.5 & 巡检** | Wiki OKF v0.3 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
 
 ## 1. 闭环验收清单（处理状态与方法证据分开）
 
 逐项标已核、缺失或待办，分别保存「处理状态 / 方法证据 / 统计写入 / 投递状态」：
 
-- [ ] **先审过程，再揭比分，且比分必经一手物理存证硬门禁（Aiyer 2023 & Score Provenance Gate）**：取比分前先读取全部 N 场契约卡（优先 `data/{销售日}/cards/{matchId}.yaml`，历史兼容 `data/{销售日}/journal.md ## 深度分析`）完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；反证已触发却未降级判【过程违规 / 执拗死扛】；已知答案标事后审计。**揭晓或对账完场比分时，当前回合必须先调用 `read_file("data/{销售日}/meta.md")`（或 `match-scraper` 模式三）核实一手存证并打印 `[SCORE-PROVENANCE-GATE] source=data/{销售日}/meta.md:<line> match_id=<ID> full_time=<H:A> half_time=<h:a>`，严禁采信压缩摘要或记忆比分！**
+- [ ] **先审过程，再揭比分，且比分必经一手物理存证硬门禁（Aiyer 2023 & Score Provenance Gate）**：取比分前先读取全部 N 场契约卡（优先 `data/{销售日}/cards/{matchId}.yaml`，`<=2026-11-24` 历史旧日只读兼容 `data/{销售日}/journal.md ## 深度分析`）完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；反证已触发却未降级判【过程违规 / 执拗死扛】；已知答案标事后审计。**揭晓或对账完场比分时，当前回合必须先调用 `read_file("data/{销售日}/meta.md")`（或 `match-scraper` 模式三）核实一手存证并打印 `[SCORE-PROVENANCE-GATE] source=data/{销售日}/meta.md:<line> match_id=<ID> full_time=<H:A> half_time=<h:a>`，严禁采信压缩摘要或记忆比分！**
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张盘赔表非空）；人类简报 `.md` 不作物理基准。
 - [ ] **严禁轻浮免责**：禁止以“绝杀/红牌/折射/天气”免责；未命中必查三张 `*变盘` 表 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`。
 - [ ] **三端与 10 步过程对账**：核查 `ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
 - [ ] **EvoOntology 视网膜零 Shell 轨迹核验**：结合契约卡 `data_ref`（`task_id`、`db_sha256`、`ontology_version`、`task_completion` 幂等重放回执）与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`，按 `skills/deep-analysis/references/03-裁决与交接.md` **4 条黑盒守恒定律** 零 Shell 核验闭环（**严禁读取或打印 `.evoontology/trajectories/*.json` 全文**，禁止轮询）；不手抄验签算式、不刺探推演内部查询名；触发 `block` 约束时卡内须有反向对质。
-- [ ] **阶段 2 Worker 阻断诊断**：若 `journal.md` 存在 `【Worker阻断诊断】`，按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 核对场次、错误与处置，该场标 `[赛前未推演/不可评分]`，严禁补造预测。
+- [ ] **阶段 2 Worker 阻断诊断**：若 `meta.md`（或历史旧日 `journal.md`）存在 `【Worker阻断诊断】`，按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 核对场次、错误与处置，该场标 `[赛前未推演/不可评分]`，严禁补造预测。
 - [ ] **论文原句与 CORP 分解**：每场至少 1 句带 `source_location` 原文；有概率时算 `Brier = MCB - DSC + UNC`（无概率写「无概率，只记命中」）。
 - [ ] **待验证同源归并与生命周期维护**：按 `references/01-论文与庄家复盘.md` 的本地样本外状态机作业务判定，按 `references/03-巡检与Evo环境.md` §8.5 单点维护来源、时效、验证与退役追溯；不复制门槛或自动追加人工签名。
 
@@ -38,8 +38,8 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1：读取推荐记录与全量 1:1 漏场红线拦截
 
-1. 读取 `data/{销售日}/journal.md` 的 `## 推荐` / `## 推荐（*）` 与 `data/{销售日}/cards/{matchId}.yaml`（历史日期无 `cards/` 时退回 `journal.md ## 深度分析`），并纳入前 3 天 `### 待复盘` 场次（补复盘计入原推荐日并替换旧贡献，严禁重复入账）。
-2. **当日及前 3 天均无推荐**：告知主人无需复盘，在 `journal.md` 写入 `## 赛后复盘\n{日期} 无推荐记录，无需复盘。` 后结束。
+1. 读取 `data/{销售日}/meta.md` 的 `## 推荐` / `## 推荐（*）`（`<=2026-11-24` 历史旧日若 `meta.md` 无业务段则只读回退 `journal.md`）与 `data/{销售日}/cards/{matchId}.yaml`（历史旧日无 `cards/` 时退回 `journal.md ## 深度分析`），并纳入前 3 天 `### 待复盘` 场次（补复盘计入原推荐日并替换旧贡献，严禁重复入账）。
+2. **当日及前 3 天均无推荐**：告知主人无需复盘，在 `data/{销售日}/meta.md` 末尾（`<!-- SCRAPER:SCHEDULE:END -->` 下方）写入 `## 赛后复盘\n{日期} 无推荐记录，无需复盘。` 后结束。
 3. **全量 N 场 1:1 对账与红线报警（无免责候补池）**：
    - 当期开售全部 N 场 100% 纳入【胜负平】+【让球】双列对账及累计分母。
    - 若 `meta.md` 存在但缺失赛前契约卡或缺少官方 Evo/Graphify 工具轨迹，**置顶红色高危警报**：
@@ -52,7 +52,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 5～8：差量统计、7 列表报告与单写者落盘（归属 `references/02` & `04`）
 
-- 读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`：① 计算当日与 `04` 总表差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘（提案只入 `wiki/`，不写进 `04`）；② 最顶部置顶唯一标准 7 列表格（表头引用 `recommendation/SKILL.md §2`，第 2 列带比分，第 3/4 列双标 `✅/❌/走水/赢半/输半`，禁设表二）；③ 单写者更新 `journal.md`（替换同名 `## 赛后复盘`）与 `04` 总表。
+- 读取 `references/02-报告与记忆.md` 与 `references/04-累计战绩与复盘总表.md`：① 计算当日与 `04` 总表差量（`matchId + 发布版本 + 指标` 去重），满 20 场做策略复盘（提案只入 `wiki/`，不写进 `04`）；② 最顶部置顶唯一标准 7 列表格（表头引用 `recommendation/SKILL.md §2`，第 2 列带比分，第 3/4 列双标 `✅/❌/走水/赢半/输半`，禁设表二）；③ 单写者更新 `data/{销售日}/meta.md`（原位替换下方 `## 赛后复盘`，绝不触碰顶部 `<!-- SCRAPER:SCHEDULE:START/END -->` 赛程区）与 `04` 总表。
 
 ### 步骤 8.5：Wiki OKF v0.3 沉淀与 Evo 自进化闭环（归属 `references/03`）
 

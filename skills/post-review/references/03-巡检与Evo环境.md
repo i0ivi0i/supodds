@@ -41,7 +41,7 @@ RETURN_TO: 执行步骤 8.5
 
 #### ① 赛前分析补漏清单
 - **触发**：收到用户指定、发现未完成场次或检测到新数据；不按固定时刻、销售截止或距开球剩余时长筛选。
-- **状态机**：有 `## 跳过分析` → 跳过；有 `## 推荐` → 按 [M1 状态分流](#3-m1-原生绑定与探针步骤零终端零轮询) 核对缺项、迟到交付或赛后审计，不自动新开赛中分析；仅有 `## 赛程抓取` → 非零场续阶段 1/2（零场需核实零场凭证后跳过）；已有全部 `cards/{matchId}.yaml`（或 `## 深度分析`）但无 `## 推荐` → 续阶段 3；什么都没有 → 全流程。涉及取数均先过 M1 状态分流。
+- **状态机**（单读 `data/{销售日}/meta.md`，`<=2026-11-24` 历史旧日若 `meta.md` 无业务段则只读兼容旧 `journal.md`）：有 `## 跳过分析` → 跳过；有 `## 推荐` → 按 [M1 状态分流](#3-m1-原生绑定与探针步骤零终端零轮询) 核对缺项、迟到交付或赛后审计，不自动新开赛中分析；仅有赛程表 → 非零场续阶段 1/2（零场需核实零场凭证后跳过）；已有全部 `cards/{matchId}.yaml`（或 `## 深度分析索引`）但无 `## 推荐` → 续阶段 3；什么都没有 → 全流程。涉及取数均先过 M1 状态分流。
 
 #### ② 数据更新后的动态复核补漏清单（随时可触发）
 - **触发**：用户要求、收到新赔率/首发/伤停，或检测到物理 `.db` 更新；不要求距开球特定分钟数。
@@ -62,7 +62,7 @@ RETURN_TO: 执行步骤 8.5
 - **严禁 `data/.evo/current.db` 等可变硬链接/软链接**：同 inode 写入会污染历史原件并绕过 `source_key` 防串门校验。
 
 ### 2. 赛前 M1 单写者查重、批量单次验身与并发边界
-- **单写者批前必检与批内标记**：M1 改写 `.evoontology` 全局指针与 `project.json` 仅由唯一主会话顺序执行。**每次新批开始（调用 `configure_ontology_project` 前）必须无条件单次调用** `ontology_workflow_status(workspace)`（仅 1 次，禁轮询）核查是否存在其他并发会话或心跳残留的 `running` Task，同时在 `data/{销售日}/journal.md` 写入本批 `[进行中]` 占位行（写完批即清除或替换为索引）；若发现活跃未知 `running` Task 或归属冲突，立即停线汇报 `host_failure`，严禁强抢。
+- **单写者批前必检与批内标记**：M1 改写 `.evoontology` 全局指针与 `project.json` 仅由唯一主会话顺序执行。**每次新批开始（调用 `configure_ontology_project` 前）必须无条件单次调用** `ontology_workflow_status(workspace)`（仅 1 次，禁轮询）核查是否存在其他并发会话或心跳残留的 `running` Task，同时在 `data/{销售日}/meta.md`（`<!-- SCRAPER:SCHEDULE:END -->` 下方）写入本批 `[进行中]` 占位行（写完批即清除或替换为索引）；若发现活跃未知 `running` Task 或归属冲突，立即停线汇报 `host_failure`，严禁强抢。
 - **批前单次 `validate_semantics` + 流水线交叠预建（为什么 `configure` 交叠安全）**：每个批次/销售日只需在首轮**同轮并发调用** `ontology_workflow_status` + `validate_semantics(workspace="D:/100-工作/200-交易/倍率分析推演/.evoontology")` + 第 1 场 `configure_ontology_project`（无需按 N 场重复调用 `validate_semantics`）；由于官方 `start_ontology_task` 会在启动瞬间把当前 `project.json` 的 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故第 $k$ 场 `start_ontology_task` 返回后，**下一轮即可同轮并发执行第 $k$ 场 `ev_m1_probe` 与第 $k+1$ 场 `configure_ontology_project(replace=true)`**（不会覆盖已启动旧 `task_id` 的绑定源，节省 $N+1$ 轮串行等待）；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 
 ### 3. M1 原生绑定与探针步骤（零终端、零轮询）
@@ -93,7 +93,7 @@ RETURN_TO: 执行步骤 8.5
 复盘按 `skills/deep-analysis/references/03-裁决与交接.md` 核验契约卡内的 Task 身份、`data_ref` 覆盖凭证与完成回执；历史完成回执丢失时用卡内 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task` 取回，严禁裸读轨迹 JSON、禁止补造工具结果或拿汇总计数字段充当单场证据；缺原参数或覆盖凭证标 `[赛前证据不足]`。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per `workspace-integrity.md`）
-仅当 `journal.md` 记录与现场疑似冲突或需清理遗留挂起任务时，才调用官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把其他并发批次的活跃任务当遗留任务。核对 `journal.md` 与归属确认确为已中止旧任务后，仅闭合对应 `task_id`（`finish_ontology_task(status="interrupted")`）；归属不明先阻断环境切换或演进。**`finish_ontology_task` 的 `final_answer` 严格限制 `<= 3 KB`**，防止后续 `ontology_workflow_status` 溢出 `46 KB`；若发生溢出截断，最多允许 **1 次** 有界尾读/状态核查。
+仅当 `meta.md`（或历史旧日 `journal.md`）记录与现场疑似冲突或需清理遗留挂起任务时，才调用官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把其他并发批次的活跃任务当遗留任务。核对 `meta.md` 与归属确认确为已中止旧任务后，仅闭合对应 `task_id`（`finish_ontology_task(status="interrupted")`）；归属不明先阻断环境切换或演进。**`finish_ontology_task` 的 `final_answer` 严格限制 `<= 3 KB`**，防止后续 `ontology_workflow_status` 溢出 `46 KB`；若发生溢出截断，最多允许 **1 次** 有界尾读/状态核查。
 
 ### 2. 进化门禁唤醒与全自动自进化闭环（`evolve-ontology`）
 复盘末尾必须调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：

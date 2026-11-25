@@ -18,7 +18,7 @@ metadata:
 | # | 检查点 | 触发 / 模式 | 通过门 | 失败动作 | 交付 |
 |---:|---|---|---|---|---|
 | 1 | 接单 | 给出日期/赛程/ID | 字段齐；模式已选 | 缺字段就问，不猜 | 自包含工单 |
-| 2 | 模式一·赛程 | `--mode schedule` | Feed 解析完；`meta.md` 与 `journal.md` 落盘 | 置顶报警保现场 | 赛程索引 |
+| 2 | 模式一·赛程 | `--mode schedule` | Feed 解析完；原子更新 `meta.md` 赛程区（保留下方 AI 业务段） | 置顶报警保现场 | 赛程索引 |
 | 2.5 | 模式三·赛果 | `--mode scores` | 单次流返回状态与比分并更新 `meta.md` | 手机端单场兜底 | `ScoreRecord` |
 | 3 | 模式二·20 端点 | `--match-id ...` | 20 请求；20 行 JSONL；22 家核销 | 停线不晋升 | 仓库外 JSONL |
 | 4 | ETLX 七表 | JSONL 过门后 | 7 表、0 视图、`GATE_FINAL` 0 违规 | 保 `build.db` 护旧库 | 工作库 |
@@ -34,7 +34,7 @@ metadata:
 
 ### 1.1 模式一：`--mode schedule`
 
-运行生产脚本（内部用 Scrapling `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 纯 HTTP 请求 `bf_jc.txt`，确定性解析 `$`/`!`/`^`、0 基月份 `M0+1`、按 `rangeDate` 过滤当日并丢弃跨日预售，默认原子写入 `data/{YYYY-MM-DD}/meta.md` 并更新 `journal.md` 的 `## 赛程抓取（{HH:MM}）`）：
+运行生产脚本（内部用 Scrapling `FetcherSession(impersonate="safari184_ios", stealthy_headers=True)` 纯 HTTP 请求 `bf_jc.txt`，确定性解析 `$`/`!`/`^`、0 基月份 `M0+1`、按 `rangeDate` 过滤当日并丢弃跨日预售，默认仅原子更新 `data/{YYYY-MM-DD}/meta.md` 的 `<!-- SCRAPER:SCHEDULE:START/END -->` 赛程区并 100% 保留下方 AI 业务段，不再新建或改写 `journal.md`）：
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
 ```
@@ -68,7 +68,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-dat
    `{etlx} -config {project_root}/data/pipeline.md -date {销售日} -file {jsonl}`
    建 7 张 STRICT 最终表（`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘`）并用 DuckDB `TEMP TABLE` 装载（禁 `py -3.13 -c`）。
 2. **`GATE_FINAL` 日志审计、确定性强验与原子晋升**：上游 `etlx` CLI 即使报错/违规也可能 exit `0`，晋升前必须：① 设置 `ETLX_DEBUG_LOG_LEVEL=info` 核验 `etlx` 输出包含 **0 条** `Before error`/`ERR:`/`Validation Error`/`success:false`/`violations:[1-9]`，且 `FinalSevenTables`、`FinalSingleFileJournal`、`FinalSingleFileRows` 三项返回 `[map[violations:0]]`；② 执行确定性强验 `py -3.13 skills/match-scraper/scripts/ingest_spider.py --verify-db data/.build/build.db --match-id {matchId}` 并断言 exit `0`（`"ok":true, "violations":0`）。确认无活跃读者、保留回滚副本后原子替换，过验哈希后再清工作库与副本。
-3. **纪律与交付**：单域名单并发（1.0–3.0s 抖动，`safari184_ios`，403/429 指数退避）；禁临时脚本与 `.txt` 中转；按 `match-scraper` 模式交付 `meta.md` + `journal.md` 赛程、`{matchId}.db` 或 `ScoreRecord`。
+3. **纪律与交付**：单域名单并发（1.0–3.0s 抖动，`safari184_ios`，403/429 指数退避）；禁临时脚本与 `.txt` 中转；按 `match-scraper` 模式交付 `meta.md` 赛程、`{matchId}.db` 或 `ScoreRecord`。
 
 ## 4. 参考文件（仅一级指针）
 

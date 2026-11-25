@@ -1149,6 +1149,22 @@ def _atomic_write_text(path: Path, text: str) -> None:
         raise
 
 
+SCRAPER_SCHEDULE_START = "<!-- SCRAPER:SCHEDULE:START -->"
+SCRAPER_SCHEDULE_END = "<!-- SCRAPER:SCHEDULE:END -->"
+_AI_SECTION_RE = re.compile(r"^## (?:深度分析索引|深度分析|推荐|赛后复盘|跳过分析)\b", re.MULTILINE)
+
+
+def _extract_preserved_tail(existing_text: str) -> str:
+    """Preserve all AI-written sections below the scraper schedule zone."""
+    if SCRAPER_SCHEDULE_END in existing_text:
+        _, tail = existing_text.split(SCRAPER_SCHEDULE_END, 1)
+        return tail.lstrip("\r\n")
+    m = _AI_SECTION_RE.search(existing_text)
+    if m:
+        return existing_text[m.start():].lstrip("\r\n")
+    return ""
+
+
 def _parse_primary_meta_rows(lines: list[str]) -> tuple[dict[str, int], int, list[tuple[int, list[str]]]]:
     """Locate the primary schedule table in meta.md and return (col_map, id_idx, [(line_idx, cells)])."""
     col_map: dict[str, int] = {}
@@ -1157,6 +1173,8 @@ def _parse_primary_meta_rows(lines: list[str]) -> tuple[dict[str, int], int, lis
     in_table = False
     for line_idx, line in enumerate(lines):
         stripped = line.strip()
+        if stripped == SCRAPER_SCHEDULE_END:
+            break
         if not stripped.startswith("|"):
             if in_table:
                 break
@@ -1217,18 +1235,18 @@ def _write_schedule_files(
     sales_date: str,
     today_matches: list[dict[str, Any]],
     source_url: str,
-) -> tuple[str, str]:
+) -> tuple[str, None]:
     day_dir = root / "data" / sales_date
     day_dir.mkdir(parents=True, exist_ok=True)
     meta_path = day_dir / "meta.md"
-    journal_path = day_dir / "journal.md"
+    existing_text = meta_path.read_text(encoding="utf-8") if meta_path.exists() else ""
+    preserved_tail = _extract_preserved_tail(existing_text) if existing_text else ""
     existing_status = _existing_data_status_map(meta_path, day_dir)
 
     dt_obj = datetime.strptime(sales_date, "%Y-%m-%d").date()
     wk_cn = WEEKDAY_CN[dt_obj.weekday()]
     cutoff = "23:00 截止 (周末窗口)" if dt_obj.weekday() in {4, 5, 6} else "22:00 截止 (工作日窗口)"
     now_hm = datetime.now().strftime("%Y-%m-%d %H:%M")
-    hm_only = datetime.now().strftime("%H:%M")
 
     if today_matches:
         seq_str = f"{today_matches[0]['code']} ～ {today_matches[-1]['code']}（共 {len(today_matches)} 场）"
@@ -1236,6 +1254,7 @@ def _write_schedule_files(
         seq_str = "无"
 
     meta_lines = [
+        SCRAPER_SCHEDULE_START,
         f"# {sales_date} 竞彩足球赛程与【推演源数据】总览 (meta.md)",
         "",
         f"- **销售日期**：{sales_date} ({wk_cn})",
@@ -1266,29 +1285,14 @@ def _write_schedule_files(
             )
     else:
         meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` |")
+    meta_lines.append(SCRAPER_SCHEDULE_END)
 
-    _atomic_write_text(meta_path, "\n".join(meta_lines) + "\n")
-
-    journal_block_lines = [
-        f"## 赛程抓取（{hm_only}）",
-        "",
-        f"- **销售日**：{sales_date}（{wk_cn}），当日开售 **{len(today_matches)} 场**（{seq_str}）。",
-        f"- **抓取方式**：`ingest_spider.py --mode schedule`，目标 `{source_url}`，`impersonate: \"safari184_ios\"`，状态 `200`。",
-        f"- **落盘**：`data/{sales_date}/meta.md` 已同步更新。",
-    ]
-    journal_block = "\n".join(journal_block_lines)
-    if journal_path.exists():
-        content = journal_path.read_text(encoding="utf-8")
-        pattern = re.compile(r"^## 赛程抓取（[^）]*）.*?(?=^## |\Z)", re.MULTILINE | re.DOTALL)
-        if pattern.search(content):
-            updated = pattern.sub(journal_block + "\n\n", content, count=1).rstrip() + "\n"
-        else:
-            updated = content.rstrip() + "\n\n" + journal_block + "\n"
-        journal_path.write_text(updated, encoding="utf-8")
-    else:
-        journal_path.write_text(f"# {sales_date} 记忆日志\n\n{journal_block}\n", encoding="utf-8")
-
-    return str(meta_path), str(journal_path)
+    schedule_block = "\n".join(meta_lines) + "\n"
+    full_meta = (
+        f"{schedule_block}\n{preserved_tail.rstrip()}\n" if preserved_tail.strip() else schedule_block
+    )
+    _atomic_write_text(meta_path, full_meta)
+    return str(meta_path), None
 
 
 def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[str, Any]]) -> bool:
@@ -1702,7 +1706,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--sales-date", default=date.today().isoformat(), help="销售日 YYYY-MM-DD")
     p.add_argument("--home", default="", help="主队名；提供时做实体核对")
     p.add_argument("--away", default="", help="客队名；提供时做实体核对")
-    p.add_argument("--no-write", action="store_true", help="纯只读输出 JSON，不顺手更新 data/{销售日}/meta.md 与 journal.md")
+    p.add_argument("--no-write", action="store_true", help="纯只读输出 JSON，不顺手更新 data/{销售日}/meta.md")
     p.add_argument("--browser-fallback", action="store_true", help="HTTP 请求失败时用 StealthyFetcher 逐端点降级（慢）")
     p.add_argument("--http1", action="store_true", help="备用：强制 HTTP/1.1；默认走 HTTP/2")
     p.add_argument("--proxy", default=None, help="代理通道 URL，例如 http://127.0.0.1:10808")

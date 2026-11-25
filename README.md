@@ -74,7 +74,7 @@ flowchart LR
 | **第二工段** | **中央总控台调度系统与节拍器** | 会话启动三部曲、推演态四阶段硬死锁（阶段 0 ➔ 1 ➔ 2 ➔ 3）、蜂群 Central Scheduler 礼貌排队与单并发限流。 |
 | **第三工段** | **四大专业化生产车间工位矩阵** | 四大原生车间工位标准化契约、主会话阶段 0 赛程索引、输入输出报文规范与十六大实操推演心法。 |
 | **第四工段** | **流水线品控防错与工业安全断路器** | EvoOntology 官方只读语义、20 个分析采集端点与法定做市商机位核销、全语种零临时脚本铁律、源头无损保真铁律、最终七表严格品控门禁。 |
-| **第五工段** | **巡检自愈、成品仓储与系统演化中枢** | 赛前/临盘/赛后三大主动巡检、每日 `data/{销售日}/journal.md` 唯一单写原子封存、Graphify 图谱演进。 |
+| **第五工段** | **巡检自愈、成品仓储与系统演化中枢** | 赛前/临盘/赛后三大主动巡检、每日唯一总卷宗 `data/{销售日}/meta.md`（上下分区防覆写，兼容旧日 `journal.md`）、Graphify 图谱演进。 |
 
 ---
 
@@ -143,7 +143,7 @@ skills/
 flowchart TD
     Z["【阶段 0：赛程索引自检】<br/>检查 data/{销售日}/meta.md 是否存在且新鲜 (< 2小时)"]
     Z_NO{"是否存在且新鲜?"}
-    Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并落盘 meta.md 与 journal.md (< 2秒)"]
+    Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并原子更新 meta.md 赛程区 (< 2秒)"]
     P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 20 个分析采集端点并导出 JSONL<br/>20 个分析端点经 ETLX 无损入库<br/>落盘 {id}.db（简报可选）"]
     P1_GATE{"双重质检门禁核销<br/>最终七表 + 20端点分析Schema"}
     P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference + wiki/index.md<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>sports-math 算法去水 + 10 步深度推演"]
@@ -279,10 +279,10 @@ Git hooks 与 `graphify update` 维护代码结构；[官方 Watch](https://gith
 ├── config/                  # 22家机构名册与20端点唯一机器契约 (datasources.json)
 ├── data/                    # 销售日推演原始报文与人类简报
 │   └── {销售日}/
-│       ├── meta.md          # 当日赛程全景索引
+│       ├── meta.md          # 当日唯一总卷宗：顶部赛程全景 + 下方深度分析索引/推荐/复盘
+│       ├── cards/           # 单场完整契约卡分片（{matchId}.yaml）
 │       ├── {matchId}.md     # 可选人类可视化推演快照
-│       ├── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
-│       └── journal.md       # 当日卷宗：抓取/推演/赛果/复盘全生命周期
+│       └── {matchId}.db     # SQLite 唯一持久化业务真相（比赛信息/阵容/伤停 + 六张赔率表）
 ├── docs/
 │   ├── assets/              # 品牌视觉资产：Supodd$ 镂空透明深浅色 Banner (cover_dark.svg / cover_light.svg) 与独立图标 (logo_icon.svg)
 │   └── plans/               # 架构演进与工程重构计划书
