@@ -1,124 +1,113 @@
-worker_receipt: { state: "completed", matchId: "3073095", evo_task_id: "task_efb67be5cf884defaaf4ef9a56d98a9d", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073095.db", db_sha256: "58d4a1c514513fa70921fe00f62c4ee2876a5d958622c510869415a8f4cbbb84" }
+worker_receipt: { state: "completed", matchId: "3073095", evo_task_id: "task_4ba926d4a11243beabbcd00abfb7e108", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073095.db", db_sha256: "3762081A69AE3A05E6A10E3E58E67FD7B73EEE6175E11981B19713C67F17CDBC" }
 announce:
   comprehensive_assessment:
-    match_header: "周三006 | 3073095 | 国际米兰 vs 斯图加特 | 开球 2026-11-26 04:00 | 分析 2026-11-25 20:59"
-    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "斯图加特 +1.5（受让下盘；体彩让球参考让平/让负，防赢球输盘与冷平）", ou: "首选大3.5/4（3.75开放对攻）; 次选防3球小胜（2:1）" }
+    match_header: "周三006 | 3073095 | 国际米兰 vs 斯图加特 | 开球 2026-11-26 04:00 | 分析 2026-11-26 00:52"
+    picks:
+      1x2_primary: "胜"
+      1x2_secondary: "平"
+      ah: "斯图加特 +1.5（防主1球小胜/冷平；若退至-1.25仍须防赢球输半）"
+      ou: "首选 小 3.75 (3.5/4); 次选 大 3.75"
     poisson_status: "暂停（未算）"
-    oo_epc_probabilities: "胜 69.9% / 平 16.1% / 负 14.0%（来源平博177最新）"
-    coverage: "FULL(21/21 欧指, 7/7 亚盘, 7/7 大小球)"
+    oo_epc_probabilities: "胜 69.5% / 平 16.5% / 负 14.1%（来源平博177）"
+    coverage: "FULL(21/21)"
     key_points:
-      - "实际进度与快照边界：赛前快照截至 2026-11-25T20:59:54+08:00，欧指 21/21、亚盘 7/7、大小球 7/7 全覆盖，距开球约 7h，首发阵容尚未发布（0行）。"
-      - "欧指强力压主与体彩剪刀差：非体彩 20/20 主低客高，全周期 18 降/2 升、客胜 1 降/19 升；平博(177) 1.48/5.07/5.15->1.41/5.61/6.38（69.9%/16.1%/14.0%），皇冠 69.9%，必发 68.9%；中国体彩(1129)由 1.30 杀至 1.23（87.78%）制造强迫引导。"
-      - "亚盘升球半全员满水阻穿：初盘 188Bet/Bet365 开 1.0、皇冠/平博开 1.25（低水 0.84~0.88），全市场升至 1.5 深盘后 7/7 全部站上 >=1.00 满水（易胜博 1.06 破 1.05、皇冠 1.04 曾触 1.05、平博 1.03、Bet365 1.03、澳彩 1.01、188Bet 1.00、马会 1.5/2@1.10），热门低水 0/7。"
-      - "欧亚跨档半档张力：平博去水主胜 69.91% 恰好落在 -1.25（67%–71%）区间，未达 -1.5（>=72%）理论门槛；升至 -1.5 满水直接反映穿盘门槛过高而非否定 90 分钟主胜。"
-      - "大小球退盘仍居超大球：初盘 4 球于 11-25 14:13~14:34 集体退至 3.5/4（3.75），平博最新 0.92/0.99（delta_over_late -0.02），仍属 >=3.25 开放对攻预期，存在主队失球导致 2:1/3:2 赢球输盘或 2:2 冷平空间。"
-      - "伤停定价边界：主队缺恰尔汗奥卢、泽林斯基、博尼 3 人；客队缺雅克、斯蒂勒、扎加杜等 7 人。欧亚升盘已充分消化客队残阵题材，当前 -1.5 满水警示勿追深盘穿盘。"
+      - "非体彩20/20机构主低客高，18降/1升主胜、1降/19升客胜；平博(177)去水主胜69.45%与必发(2)69.22%(margin 0.97%)几乎零偏差(gap -0.23pp)，主胜基本盘高度稳固。"
+      - "客队斯图加特7人缺阵（含后腰A·斯蒂勒、中卫雅克与4名无欧冠资格人员），主队国际米兰缺恰尔汗奥卢、泽林斯基、博尼；欧指1.53->1.41/1.42已充分消化伤停差。"
+      - "亚盘呈现跨档张力：69.5%主胜率按欧亚折算仅对应-1.25上沿(67%-71%)，机构挂-1.5被迫给1.02-1.08满水(平博1.06/易胜博1.08/马会-1.75@1.12)，188Bet于00:21退回-1.25@0.81，穿2球难度大于表面赔率。"
+      - "大小球7/7集体从4.0退盘至3.5/4(3.75)，平博大球由0.88回弹至1.00满水(delta_over_late=+0.12)，总进球预期收敛支持防1球小胜或冷平。"
     doubts:
-      - "首发未发布（0行），主队中场核心缺阵后的实际阵型轮换与客队 7 人缺阵后的替补防守强度需赛前 1h 关注。"
-      - "亚盘 7/7 全部 >=1.00 满水且易胜博破 1.06，同时 11-25 日内欧指普遍从低点（1.37~1.40）微幅回抽 0.01~0.04，若临盘继续升主胜需防冷平。"
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]（距开球约3.4h）。"
+      - "平博177自17:43最低1.40回吐至00:20的1.42，Bet365于00:27压低平赔5.50->5.00，威廉希尔平赔压在4.80，需防范国米缺中场双核下破密防不顺的平局方差。"
+      - "体彩1129主胜1.23较平博1.42低0.19，属封闭池防串关削水，不代表外围必穿2球。"
     contradictions:
-      - "【欧-亚矛盾】欧指非体彩 20/20 压主且平博/皇冠均达 69.9% 主胜，但按 Constantinou 折算仅对应 -1.25，而亚盘强挺 -1.5 挂 7/7 满水（>=1.00），显示净胜 >=2 球穿盘支撑不足。"
-      - "【亚-大矛盾】大小球由 4 球退至 3.5/4 仍处 3.75 超大球，但亚盘 -1.5 拒绝给低水护穿盘，指向互有进球（2:1/3:2 赢球输盘或 2:2 对攻平）而非单边零封屠杀。"
+      - "欧指强挺主胜(20/20主低、18降/1升) vs 亚盘-1.5挂1.02-1.08超满水且188Bet临近退-1.25(亚盘主低客高1/7)：实为69.5%胜率处于-1.25与-1.5跨档边界引发的折算溢价，而非欧指看衰主胜。"
+      - "大小球仍居3.75高位 vs 全场7/7同步从4.0降档且平博大球升满水1.00：高位预期在临盘降温，削弱单边大胜穿盘概率。"
     confidence: "中"
     risks:
-      - "净胜 1 球风险：国米 2:1 或 3:2 赢球但 -1.5 上盘全输，故让球端坚决守斯图加特 +1.5。"
-      - "高比分冷平风险：国米缺恰尔汗奥卢/泽林斯基削弱中场控场，3.75 大球预期下存在 2:2/1:1 平局击穿 1X2 首选的可能，须以次选【平】对冲。"
-      - "临盘异动风险：距开球尚有 ~7h，若临盘平博继续升至 >=1.50 或必发净回吐 >=2.0pp，需触发 F1 降级。"
+      - "若赛前1小时公布首发显示国米中前场强攻组全员健康且亚盘-1.5水位断崖压回<=0.88，国米可能以2:0/3:1打穿-1.5。"
+      - "若国米因恰尔汗奥卢缺阵导致中场失控并被斯图加特反击破门，高平4.80-5.53甚至客胜6.36冷门窗口将被打开。"
   memory_summary:
     card_version: 3
-    identity: { matchId: "3073095", league: "欧冠杯", homeTeam: "国际米兰", awayTeam: "斯图加特", kickoffTime: "2026-11-26 04:00", analysisTime: "2026-11-25 20:59" }
-    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "深盘 ; no_refund(-1.5)", ou_tier: "开放大球(>=2.75)" }
+    identity: { matchId: "3073095", league: "欧冠杯", homeTeam: "国际米兰", awayTeam: "斯图加特", kickoffTime: "2026-11-26 04:00", analysisTime: "2026-11-26 00:52" }
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘(-1.25/-1.5) ; no_refund(-1.5) / half_refund(-1.25)"
+      ou_tier: "开放大球(>=2.75)"
     market_vector:
-      ah_line_water: "11-05 t0 1.0@0.88/0.88(42) & 1.25@0.95/0.86(47) -> 11-09~16 t_ext 升至 1.5@0.98~1.03 -> 11-25 15:00~20:42 高水峰(易胜博1.07/皇冠1.05/平博1.04) -> 20:15~20:50 t_latest 1.5@1.03/0.86(47), 1.04/0.85(3), 1.01/0.83(1), 1.06/0.87(12), 1.03/0.83(8), 1.00/0.81(42), 1.5/2@1.10/0.72(48)"
-      euro_1x2: "11-05 t0 1.48/5.07/5.15(177) 1.53/5.30/4.95(545) -> 11-25 17:43 t_ext 主最低1.40/客最高6.73(177) -> 20:44 t_latest 1.41/5.61/6.38(177), 1.41/5.70/6.30(545), 1.45/5.80/7.00(2), 1.42/5.25/6.25(281), 1.40/5.00/6.00(115), 1.40/5.50/5.75(82), 1.23/5.65/6.70(1129)"
-      ou_line_water: "11-05 t0 4@0.97/0.81(47) 4@1.04/0.84(3) -> 11-25 14:13~14:34 t_ext 集体退至 3.5/4(3.75)@0.89/1.00(47) -> 20:30~20:52 t_latest 3.5/4@0.92/0.99(47), 0.92/0.96(3), 0.90/0.95(8), 0.98/0.92(12), 0.89/0.91(1)"
-      tier_divergence: "尖锐(177: 69.9% & -1.5@1.03) 与商业主流(545: 69.9%, 281: 69.2%, 115: 69.6%)及交易所(2: 68.9%)高度收敛(gap仅-1.06pp)；零售体彩(1129: 1.23)与马会(432: 1.25)显著压低主胜扩大剪刀差"
-      tension_scalars: { delta_p_pin: "+3.96% (home 65.95%->69.91%)", revert_ratio: "12.5% (1.48->1.40->1.41) | delta_w_late: -0.01(47/3)~+0.03(8/48) | delta_over_late: -0.02(47/1)~+0.05(12)", ah_euro_gap: "+0.25档(-1.25理论 vs -1.5实盘满水, 差约2.1pp)" }
-    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "primary", conflict_reason: "命中路由4(false-favorite-trap)、路由6(deep-water-resistance)与路由1/7/9(multi-book-consensus-collapse)。路由6因初盘非半球/半一且大小球3.75非闷平被排除；采纳false-favorite-trap为主战法(machine-confirmed)定性-1.5满水防穿，同时以multi-book-consensus-collapse(machine-confirmed)隔离体彩1.23剪刀差并确认欧指69.9%三方一致未崩塌，按胜平负首选独立最优保留1X2【胜】并配【平】防高比分冷平。" }
+      ah_line_water: "t0 1.25@0.95/0.86 -> t_ext 1.25@0.86/1.07 (22:43) -> t_latest 1.5@1.06/0.84 (CID=47平博); 188Bet 00:21退1.25@0.81; 皇冠1.5@1.04; 澳彩1.5@1.02"
+      euro_1x2: "t0 1.48/5.07/5.15 -> t_ext 1.40/5.74/6.73 (17:43) -> t_latest 1.42/5.53/6.36 (CID=177平博); 威廉1.40/4.80/6.00; 365 1.42/5.00/6.50"
+      ou_line_water: "t0 4.0@0.97/0.81 -> t_ext 3.5/4@0.88/1.00 (14:16) -> t_latest 3.5/4@1.00/0.91 (CID=47平博); 7/7同步退3.5/4"
+      tier_divergence: "尖锐(177: 69.45%)与交易所(2: 69.22%)零背离; 商业主流(545/281/115/82: 69.1%-69.9%)高度共识; 零售哨兵(80: 73.4% / 432: 76.8%)与体彩(1129: 1.23)显著压低主胜防串关"
+      tension_scalars: { delta_p_pin: "+3.5%", revert_ratio: "25% (1.48->1.40->1.42) | delta_w_late: +0.09 (CID=47) | delta_over_late: +0.12 (CID=47)", ah_euro_gap: "+0.25档(-1.5实盘深于69.5%公允-1.25)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "residual", conflict_reason: "false-favorite-trap 提示-1.5破1.05穿盘受阻，但欧指18降/1升、必发69.22%无回吐且asian-handicap-euro-mapping §2.5证明69.5%公允对应-1.25，故主胜保留首选、受让+1.5防一球小胜" }
     wiki_hits:
-      - { role: "primary", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", not_check: "not:#1临盘杀水<=0.85未触发(当前1.00~1.06); not:#2常规小球未触发(当前3.75超大球退盘且易胜博1.06破1.05、7/7满水); not:#3<=0.94去泡沫未触发。同时经核对欧指全周期18降/2升且必发仅-1.06pp未现大面积升热弃守，故仅在亚盘-1.5端落受让防穿，1X2前台按独立最优留【胜】次选【平】。", trigger: "亚盘1.0/1.25升-1.5且7/7全>=1.00满水(易胜博1.06/皇冠触1.05/平博1.03)+大小球4退3.5/4超大球+平博日内1.40微抽1.41", effect: "否定-1.5上盘穿盘低赔付假设，后台让球坚定站斯图加特+1.5，前台强制以次选【平】对冲高比分冷平" }
-      - { role: "residual", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", not_check: "not:#1平半/平手阈值不直套本场深盘; not:#2体彩杀水隔离成立(1129 1.23 87.78%被动削水，不反向猎巫否决外围69.9%主胜共识)。", trigger: "1129体彩1.23 vs 177平博1.41(8pp返还率剪刀差) + 尖锐/商业/必发三方主胜68.9%~69.9%高一致性", effect: "隔离体彩噪音，避免因-1.5满水误将1X2首选反转给客胜/冷平，锁定【胜】为1X2首选" }
-      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "unverified", direction: "受让不败", not_check: "not:#2未混淆-1.5无退本(.5)与-1.25半退本(.25)结算; not:#3未跳过1X2去水基准直接套二元倒数和。", trigger: "§2.5七级折算：-1.25对应67%-71%，-1.5需>=72%；平博69.91%恰好落-1.25而实盘开-1.5", effect: "量化解释-1.5满水1.00~1.06系跨半档赔付溢价，严密分流1X2主胜(69.9%)与AH-1.5赢球输盘风险" }
+      - { role: "primary", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", not_check: "欧指未出现大面积升热(18降/1升)且必发69.22%与平博69.45%未背离，不触发弃守翻盘解除argmax P，仅采纳-1.5满水1.06/1.08穿盘受阻防1球小胜", trigger: "CID=47(-1.5@1.06)与CID=12(-1.5@1.08)破>=1.05、6/7满水且大小球7/7退3.75", effect: "将让球主倾向调至斯图加特+1.5并强化次选平局对冲" }
+      - { role: "residual", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", not_check: "亚盘-1.5贴水1.02-1.08违背<=0.85低水设防条件且188Bet退-1.25，否决无脑穿盘，仅保留伤停已定价下的主胜正路", trigger: "客队斯图加特7人伤停下欧指18家降主胜至1.40-1.42", effect: "支持胜平负主胜首选，但限制穿盘信心至中" }
+      - { role: "residual", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", not_check: "体彩1129杀低1.23系封闭池防串关而非外围出货信号，按not #2物理隔离不反向否决主胜正路", trigger: "1129(1.23) vs 177(1.42)剪刀差达0.19且必发margin 0.97%稳守69.22%", effect: "隔离体彩噪音，维持1X2主胜首选" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", not_check: "69.5%处于-1.25(67%-71%)区间上沿而非-1.5(>=72%)，-1.5高水属公允跨档溢价非纯做市弃守", trigger: "平博/皇冠/威廉/立博去水主胜率69.1%-69.9%对照§2.5七级折算表", effect: "解释-1.5高水与-1.25低水并存结构，支撑主胜+防1球小胜" }
     data_ref:
       ontology_version: "ontology_v10"
-      evo_task_id: "task_efb67be5cf884defaaf4ef9a56d98a9d"
+      evo_task_id: "task_4ba926d4a11243beabbcd00abfb7e108"
       seven_tables_zero_truncation: true
-      constraints_checked:
-        - "constraint_seven_tables_only"
-        - "constraint_no_fabrication"
-        - "constraint_euro_cids"
-        - "constraint_cross_market_cid_mapping"
-        - "constraint_team_info_shape"
-        - "constraint_team_info_completeness"
-        - "constraint_anti_injury_falsification"
-        - "constraint_odds_devig_before_compare"
-        - "constraint_ah_ou_mainline_disambiguation"
-        - "constraint_handicap_water_grounding"
-        - "con_three_market_mandatory_join"
-        - "constraint_timestamp_order"
-        - "constraint_static_vs_movement_scope"
-        - "constraint_movement_no_limit_and_source_dedup"
-        - "con_seven_tables_zero_limit"
-        - "constraint_movement_time_window_split"
-        - "con_ah_open_to_close_full_chain"
-        - "constraint_handicap_movement_direction"
-        - "constraint_commercial_vs_sharp_anchor"
-        - "con_sporttery_pinnacle_crosscheck"
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
       constraints_total: 20
       constraints_failed: []
       constraints_source: "resolve"
       resolve_truncated: false
       truncated_events: []
-      events_count: 6
+      events_count: 7
       semantic_calls_count: 4
       roster_target: "21 Euro + 7 AH + 7 OU"
-      resolved_count: 10
-      euro_coverage: "FULL(21/21, 无缺项)"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
       db_path: "data/2026-11-25/3073095.db"
-      db_sha256: "58d4a1c514513fa70921fe00f62c4ee2876a5d958622c510869415a8f4cbbb84"
-      odds_cutoff: "2026-11-25T20:59:54+08:00"
+      db_sha256: "3762081A69AE3A05E6A10E3E58E67FD7B73EEE6175E11981B19713C67F17CDBC"
+      odds_cutoff: "2026-11-26T00:35:28+08:00"
       devig: "OO-EPC"
-      coverage: "FULL(21/21 欧指, 7/7 亚盘, 7/7 大小球)"
+      coverage: "FULL(21/21)"
       coverage_manifest:
-        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3073095", count_event_id: "q1_3073095", result: "ok; truncated=false" }
-        - { dimension: "欧指(21家静态)+欧指变盘(1x2d.js)", table: "欧指+欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073095", count_event_id: "q2_3073095", result: "ok; truncated=false" }
-        - { dimension: "亚盘(7家外骨架+24h同盘谷点)", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073095", count_event_id: "q3_3073095", result: "ok; truncated=false" }
-        - { dimension: "大小球(7家外骨架+24h同盘谷点)", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073095", count_event_id: "q4_3073095", result: "ok; truncated=false" }
-        - { dimension: "亚盘变盘(7家关键帧)", table: "亚盘变盘", expected_rows: 44, observed_rows: 44, state: "present", event_id: "q5_3073095", count_event_id: "q5_3073095", result: "ok; truncated=false" }
-        - { dimension: "大小球变盘(7家关键帧)", table: "大小球变盘", expected_rows: 53, observed_rows: 53, state: "present", event_id: "q6_3073095", count_event_id: "q6_3073095", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(比赛信息)", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3073095", count_event_id: "q1_3073095", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(伤停)", table: "球队基本情况", expected_rows: 10, observed_rows: 10, state: "present", event_id: "q1_3073095", count_event_id: "q1_3073095", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(阵容)", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3073095", count_event_id: "q1_3073095", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期(21家)", table: "欧指+欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073095", count_event_id: "q2_3073095", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态外骨架(7CID)", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073095", count_event_id: "q3_3073095", result: "ok; truncated=false" }
+        - { dimension: "大小球静态外骨架(7CID)", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073095", count_event_id: "q4_3073095", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧(7CID)", table: "亚盘变盘", expected_rows: 44, observed_rows: 44, state: "present", event_id: "q5_3073095", count_event_id: "q5_3073095", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧(7CID)", table: "大小球变盘", expected_rows: 53, observed_rows: 53, state: "present", event_id: "q6_3073095", count_event_id: "q6_3073095", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘五窗M4(核心5家)", table: "欧指变盘", expected_rows: 59, observed_rows: 59, state: "present", event_id: "q7_3073095", count_event_id: "q7_3073095", result: "ok; truncated=false" }
       task_completion: { status: "completed", verified_by: "finish_ontology_task" }
       worker_receipt: "completed"
-      research: { paper_application: "paper-application-v2", analysis_version: "3073095+2026-11-25 20:59", odds_companies_time: "2026-11-25 20:53 (snapshot 20:55:52, cutoff 20:59:54)", injury_source: "球队基本情况(伤停10行/阵容0行)" }
+      research: { paper_application: "paper-application-v2", analysis_version: "3073095+2026-11-26T00:52:00+08:00", odds_companies_time: "prematch_cutoff=2026-11-26T00:35:28+08:00; Euro21+AH7+OU7", injury_source: "球队基本情况(伤停10行,阵容0行valid_empty)" }
     decision:
-      context: { injury_verification: "已核验Query#1伤停10行(主3客7)；阵容0行未发布", motivation: "欧冠联赛阶段积分争夺，国米主场战意足且体彩低开引流", not_collected: "按设计不采集" }
+      context: { injury_verification: "主3(恰尔汗奥卢/泽林斯基/博尼) vs 客7(斯蒂勒/雅克等,含4人资格限制); 22人首发未发布(0行)", motivation: "欧冠杯积分卡位战，国际米兰主场争胜抢净胜球", not_collected: "按设计不采集实际注额账本与赛后字段" }
       primary: "胜"
       secondary: "平"
-      three_dimensions: { winner: "国际米兰90分钟胜(69.9%概率主权)", margin: "难净胜>=2球穿-1.5深盘，重点防净胜1球(2:1/3:2)赢球输盘", total_goals: "3.5/4超大球开放对攻(互有进球)" }
-      probabilities: { home: 0.6991, draw: 0.1613, away: 0.1396, source: "平博(177)最新OO-EPC" }
+      three_dimensions: { winner: "国际米兰主场全取三分(69.5%胜率绝对领先)，平局作次选防线", margin: "亚盘-1.5满水1.02-1.08穿盘压力大，防净胜1球(2:1/1:0)或冷平，看好斯图加特+1.5", total_goals: "7/7从4.0退盘至3.75且大球升满水1.00，倾向小3.75" }
+      probabilities: { home: 0.6945, draw: 0.1647, away: 0.1408, source: "平博177 OO-EPC(1.42/5.53/6.36)" }
       confidence: "中"
     ten_steps:
-      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘无退本(-1.5)全员挂满水阻穿，折合相对欧指偏深半档，让球站斯图加特+1.5", evidence: "Query#3/#5：初盘42/8开1.0@0.88/0.90、3/47开1.25@1.01/0.95、12/1开1.5、48开1.5/2；11-09~16集体升至1.5；11-25 15:00~20:42水位走高(12易胜博1.07/3皇冠1.05/47平博1.04)；最新7/7全满水(1.00~1.10)，亚盘主低客高0/7，delta_w_late=-0.01~+0.03，与69.9%(-1.25)存在+0.25档张力" }
-      - { step: 2, name: "欧指", answer: "[W2] 非体彩20/20主低客高且三方去水高度收敛于68.9%~69.9%，平博日内微抽+0.01未现弃守", evidence: "Query#2+OO-EPC：非体彩18降/2升、客1降/19升；177平博1.48->1.40->1.41(69.9%/16.1%/14.0%, delta_p_pin +3.96%)；545皇冠69.9%、281Bet365 69.2%、2必发68.9%(gap -1.06pp)；1129体彩1.23(87.78%)形成显著零售剪刀差" }
-      - { step: 3, name: "大小球", answer: "[W2] 全市场从4球退至3.5/4仍属3.75超大球，支持互有进球开放剧本，削弱国米零封穿盘把握", evidence: "Query#4/#6：1/3/12/47初盘4球，42从3/3.5升至4，11-25 14:13~14:34全线退盘至3.5/4；最新平博0.92/0.99(delta_over_late -0.02)、皇冠0.92/0.96(+0.02)、易胜博0.98/0.92(+0.05)，3.75仍高企指向对攻" }
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘中盘偏深(-1.0至-1.5)，最新6/7挂1.5高水1.02-1.08(马会1.5/2@1.12)，188Bet 00:21退1/1.5@0.81；69.5%折合-1.25，实盘深半档致上盘高水", evidence: "t0 47平博11-05 1/1.5@0.95->t_ext1 11-25 22:43 1/1.5@0.86->t_latest 11-26 00:20 1.5@1.06(delta_w_late=+0.09,谷点距最新20.3h,rebound_status=same_line_trough_found); 1澳彩1.5@1.02(+0.05); 3皇冠1.5@1.04(-0.02); 8 Bet365 1.5@1.03(+0.03); 12易胜博1.5@1.08(+0.02); 42 188Bet 1/1.5@0.81(+0.01); 48马会1.5/2@1.12(+0.05); 亚盘主低客高=1/7" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21 FULL覆盖，非体彩20/20主低客高且18降/1升；平博69.45%与必发69.22%零背离，但威廉4.80与365 00:27压平至5.00提示防平", evidence: "t0 177平博11-05 1.48/5.07/5.15(66.0%/17.2%/16.9%)->t_ext1 11-25 17:43 1.40/5.74/6.73->t_latest 11-26 00:20 1.42/5.53/6.36(69.45%/16.47%/14.08%,Δ_surge=+0.08->Δ_revert=+0.02); 2必发1.44/5.80/7.00(69.22%/16.87%/13.91%,margin 0.97%,gap_vs_pin=-0.23pp); 545皇冠1.41/5.70/6.30; 281 365 00:27 1.42/5.00/6.50; 115威廉1.40/4.80/6.00; 1129体彩1.23/5.65/6.70" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7全场从4.0球集体退盘至3.5/4(3.75)，平博大球晚盘弹至1.00满水，进球天花板收敛利好小3.75与防1球小胜", evidence: "t0 47平博4@0.97/0.81->14:16退3.5/4@0.88/1.00->t_latest 21:30 3.5/4@1.00/0.91(delta_over_late=+0.12,谷点距最新4.1h,same_line_trough_found); 12易胜博3.5/4@0.98/0.94(+0.05); 3皇冠3.5/4@0.95/0.93(+0.02); 1澳彩3.5/4@0.94/0.86(-0.01); 8 365 3.5/4@0.93/0.93(-0.02); 42 188Bet 3.5/4@0.93/0.90(0.0)" }
       - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
-      - { step: 5, name: "基本面", answer: "洲际欧冠强弱对话须防Tversky小数定律与热手谬误，Mandadapu提示平局召回偏弱但强弱分明", evidence: "Query#1比赛信息确认欧冠杯周三006国际米兰主场对阵斯图加特，积分名气题材已在1.41与1.5定价中充分体现" }
-      - { step: 6, name: "伤停", answer: "[W4] 首发未发布[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；贴标签【定价已消化】", evidence: "主伤3人(14博尼/20恰尔汗奥卢/7泽林斯基)；客伤停7人(14雅克/6A·斯蒂勒伤+20斯特吉奥/23扎加杜/31迪尔/46索伦天奴资格限制+44绍尔伤)。客队减员已计入欧指1.41与亚盘1.5，主缺中场恰20增丢球风险" }
-      - { step: 7, name: "合理性", answer: "[W3][W6] 欧亚存在+0.25档深度折合差、亚大存在满水与3.75超大球张力；引Constantinou与Levitt纠偏", evidence: "平博69.9%依Constantinou/Hegarty&Whelan折算仅支-1.25，强升-1.5即无退本边界导致7/7满水；按Levitt净赔付极小化，上盘追穿赔付敞口大，大概率呈2:1/3:2赢球输盘或2:2冷平" }
-      - { step: 8, name: "变动", answer: "早中盘欧降亚升定调主胜基本盘，11-25午后大小球退盘至3.75且亚盘全面站稳>=1.00满水，体彩1.23被动杀水", evidence: "时间轴：11-05~16 42/8/3/47先后升至1.5；11-25 14:13大小球集体从4退3.5/4；15:00~20:53亚盘7/7稳守>=1.00，欧指低点回抽0.01~0.04，体彩1.30->1.23仅封闭池降赔" }
-      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：主胜(69.9%概率主权+客7伤)>冷平(16.1%+3.75大球对攻+主缺中场)>客胜(14.0%且欧指19家升客)，定胜/平与斯图加特+1.5", evidence: "胜端获20/20非体彩主低客高与三方69%共识支撑，但-1.5满水(0/7低水)剥夺穿盘安全垫；平端受3.75互攻与-1.5高水支撑作次选防冷；客胜缺欧指降赔与交易所资金支持(必发7.0)仅列最末" }
-      - { step: 10, name: "风险", answer: "综合风险中；F1/F2已定量锁死；过落槌六问，支持胜/平+斯图加特+1.5组合", evidence: "六问：1.看到欧指69.9%(-1.25)但亚盘强挂-1.5全满水+3.75退盘大球；2.可能错在主队残阵碾压3:0穿盘或2:2平直接断主胜；3.客胜最弱(14%且19家升赔)；4.欧指-1.25实力vs亚盘-1.5满水及主缺中场；5.未触BLOCKED(21/21)不停线；6.平局16.1%>15%且-1.5高水已用次选【平】与下盘【+1.5】双重对冲" }
+      - { step: 5, name: "基本面", answer: "欧冠杯强弱对话，国米主场占实力与声望优势，但Tversky小数定律与Gilovich热手审计警示忌把豪门主场自动等同穿2球大胜", evidence: "Query #1比赛信息：欧冠杯 周三006 国际米兰 vs 斯图加特(2026-11-26 04:00)，客队缺后腰斯蒂勒及多员防线球员，但主队同样缺恰尔汗奥卢与泽林斯基两名核心中场" }
+      - { step: 6, name: "伤停", answer: "[W4] 22人首发[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主3伤 vs 客7伤(含4资格限制)，贴标【定价已消化】", evidence: "主队：14博尼(中锋/腿筋受伤)、20恰尔汗奥卢(后腰/受伤)、7泽林斯基(中前卫/足弓问题)；客队：14雅克(中卫/肋骨骨折)、6 A·斯蒂勒(后腰/内收肌损伤)、44利奥·绍尔(左边锋/受伤)、20斯特吉奥/23扎加杜/31 J·迪尔/46索伦天奴(均资格限制)；欧指1.53->1.42已完成对客残缺的消化" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】存在0.25档折合差(欧69.5%值-1.25而亚盘开-1.5满水1.02-1.08)；【亚-大】-1.5满水配大小球4->3.75退盘自洽指向穿盘遇阻；引Constantinou(2022)与Levitt(2004)纠偏", evidence: "按Constantinou(2022)及asian-handicap-euro-mapping §2.5，69.5%去水主胜率折合-1.25(67%-71%)而非-1.5(>=72%)；按Levitt(2004)净赔付极小化，-1.5挂1.06+188Bet退1.25@0.81实为吸收上盘穿盘资金并守卫净胜1球下盘防线" }
+      - { step: 8, name: "变动", answer: "早盘欧指18家齐降主胜推升亚盘至-1.5；晚盘欧指微弹0.01-0.02、威廉/365压平4.80/5.00，亚盘188退1.25、皇冠/平博在1.25与1.5反复震荡，大小球全线退3.75", evidence: "21家欧指18降/1升主胜(177 1.48->1.40->1.42; 545 1.53->1.40->1.41; 281 1.55->1.40->1.42); 亚盘42 188Bet 00:21由1.5@1.02退1/1.5@0.81, 47平博22:43退1/1.5->00:20回1.5@1.06; 大小球7/7退3.5/4" }
+      - { step: 9, name: "关键点", answer: "[W1][W4][W7] 三端对质：主胜69.45%(筹码集中度高但必发同步未背离)->平局16.47%(筹码真空且威廉4.80/365 5.00压平防冷)->客胜14.08%(7人缺阵且19家升赔最弱)；首选胜/次选平，让球守斯图加特+1.5", evidence: "177平博69.45%/16.47%/14.08%；2必发69.22%/16.87%/13.91%；亚盘-1.5去水(平博1.06/0.84)隐含主穿盘仅47.2%<50%，斯图加特+1.5赢盘率约52.8%占优" }
+      - { step: 10, name: "风险", answer: "定量F1/F2已锚定，过落槌六问：1.看到欧指69.5%挺胜但-1.5满水1.06且大球退3.75；2.可能错在国米伤停下破密防效率高于预期打穿2球，或中场失控直接平/负；3.客胜最弱(14.1%/19升)；4.矛盾在欧胜vs亚-1.5高水，用-1.25折合解释并让球站+1.5；5.缺首发故信心降为中，临盘若-1.5砸低<=0.88则认错；6.压力测试：平+16.5%与+1.5对冲净胜1球已全覆盖", evidence: "对照F1(临盘-1.5水位跌破<=0.88且平博<=1.37)与F2(平博>=1.50且必发净回吐>=2.5pp)触发复核" }
     mechanism:
-      graph_genes: "[H4·名气强队升深盘/重伤+平博反抽/超大球, 欧亚双盘理论折算标尺与去泡沫/弃守双态辨析, 1129中国体彩隔离规则] | 演绎链：欧指1.41(69.9%)支-1.25 -> 亚盘跨档升-1.5无退本致7/7>=1.00满水 -> 大小球4退3.5/4仍3.75互攻 -> 1X2保主胜+防平、AH站斯图加特+1.5"
+      graph_genes: "[路由4:深盘高水派发, H4:名气强队深盘+平博反抽, 欧亚7级折算标尺, 1129隔离规则] | 演绎链：欧指18降主胜至1.42(69.5%)->折算仅值-1.25->实盘强推-1.5挂1.02-1.08超满水->叠加大小球7/7退3.75->前台保主胜首选+4.80/5.00压平次选，后台守+1.5防1球小胜"
       contract_card:
-        selection_and_exclusion: "1X2首选【胜】排除单挑【负】、次选【平】防对攻冷平；让球首选【斯图加特+1.5】排除强追【国米-1.5】满水上盘。"
-        key_decision: "严密剥离1X2(90分钟主胜69.9%)与AH(-1.5全胜需净胜>=2球)的结算边界：欧指支持赢球，亚盘满水否定穿盘。"
-        bookmaker_hypothesis: "假设做市商利用斯图加特7人伤停与国米名气(体彩杀至1.23)将亚盘推至-1.5球半高门槛，借此吸引散户重注国米大胜穿盘，同时以3.75大球预期暗示客队仍具进球破零封能力，从而在2:1/3:2赢球输盘或2:2冷平时实现净赔付极小化。"
-        competing_explanation: "竞争解释A(正路穿盘)：客队7人缺阵防线崩溃，-1.5满水仅系半档溢价，若临盘压回<=0.88则国米大胜穿盘；竞争解释B(冷平出货)：国米缺恰尔汗奥卢/泽林斯基致中场失控，2:2/1:1冷平通杀体彩1.23。"
-        net_payout_logic: "若筹码高度集中于国米1.23独赢与-1.5上盘，则国米净胜1球(2:1/3:2)可通吃全部-1.5上盘注码并保住做市商亚盘盈利；若打出2:2冷平则1X2+亚盘双吃。"
-        evo_block: "【无违背·全量通过】已严格核销20条block约束(0违背)；1129体彩(1.23/87.78%)已隔离仅作剪刀差雷达，未混入8核去水池；已揭示-1.25欧指基准与-1.5实盘+0.25档折合差。"
-        derivation_chain: "11-05开1.0/1.25低水->11-16升1.5满水->11-25 14:13大小球4退3.5/4->11-25 20:50 7/7亚盘>=1.00(易胜博1.06/皇冠1.04/平博1.03)+欧指177稳守1.41(69.9%)->1X2主胜配平、AH斯图加特+1.5"
+        selection_and_exclusion: "首选主胜（20/20非体彩主低客高、平博69.45%与必发69.22%零背离）；次选平局（16.47%>客胜14.08%，且威廉4.80/365 5.00/平博5.53临盘压平）；排除客胜为首选因客7人缺阵且19家升客赔。让球守斯图加特+1.5基于两条盘赔实证：1. 平博1.06/易胜博1.08超满水且69.5%仅对应-1.25；2. 188Bet 00:21退-1.25且大小球7/7从4.0退3.75（非伤停单因）。"
+        key_decision: "1X2 首选胜/次选平（保主胜大概率底线并用平局对冲中场双核缺阵），让球端拒绝追-1.5超满水而守斯图加特+1.5对冲净胜1球，大小球取小3.75。"
+        bookmaker_hypothesis: "假设散户受国米名气与斯图加特7人伤停题材刺激重注上盘及体彩1.23低赔，做市商因69.5%实际胜率不足以稳穿-1.5(需>=72%)，假设在-1.5挂1.02-1.08超满水吸纳上盘筹码、同时将大小球退至3.75并压低威廉/365平赔以极小化净赔付敞口。"
+        competing_explanation: "若斯图加特资格限制与伤停导致替补中后卫/后腰在梅阿查客场完全崩盘，且国米前场效率极高，主队仍存在2:0/3:0穿盘可能（对应平博-1.5@1.06约47.2%概率）。"
+        net_payout_logic: "无实际注额账本下，按69.45%胜率若-1.5真能稳穿55%+则1.06水位将致做市商暴亏；挂1.06-1.08超满水并将4.0大球退至3.75，符合做市商测算穿盘概率<50%、利用1球小胜通杀-1.5上盘筹码的净赔付控制结构。"
+        evo_block: "全部20条severity:block约束(含constraint_timestamp_order, constraint_odds_devig_before_compare, constraint_commercial_vs_sharp_anchor等)全量核对通过；1129中国体彩1.23 vs 177平博1.42剪刀差达0.19已隔离雷达记录，未混入8核去水池。【无违背·全量通过】"
+        derivation_chain: "18/20欧降主胜(69.5%) -> 欧亚折算仅值-1.25 -> -1.5实盘被迫挂1.02-1.08超满水+188退-1.25 -> 7/7大小球退3.75+平博大球1.00 -> 1X2主胜/平 + 让球斯图加特+1.5"
     falsifiers:
-      - { id: "F1", statement: "若临盘平博欧指主胜反抽>=1.50(去水胜率<65.5%)或必发净回吐>=2.0pp且亚盘退档至-1.25仍挂>=1.00满水，推翻1X2首选【胜】改站冷平/客不败。", metric: "177平博最新主胜与OO-EPC胜率; 2必发gap_vs_pin_latest_pct; 7家亚盘盘口与主水", trigger: "pin_home_odds >= 1.50 OR pin_home_prob < 0.655 OR (betfair_gap_home <= -0.02 AND ah_line_retreat_to <= -1.25 AND ah_home_water >= 1.00)", deadline: "2026-11-26T03:45:00+08:00", source: "欧指1x2d.js + 亚盘变盘" }
-      - { id: "F2", statement: "若临盘平博与皇冠在-1.5上盘水由>=1.03骤压至<=0.88超低水，且平博欧指主胜下砸<=1.35(去水>=73.5%)，推翻让球端【斯图加特+1.5】防穿判断。", metric: "47平博与3皇冠-1.5最新主水及delta_w_late; 177平博最新主胜与OO-EPC胜率", trigger: "pin_ah_home_water <= 0.88 AND crown_ah_home_water <= 0.88 AND pin_home_odds <= 1.35", deadline: "2026-11-26T03:45:00+08:00", source: "亚盘变盘 + 欧指1x2d.js" }
+      - { id: "F1", statement: "临盘真穿盘封口认错", metric: "47平博/3皇冠-1.5水位与177平博胜赔", trigger: "临盘-1.5主水压回<=0.88且平博胜赔<=1.37(去水>=72%)", deadline: "2026-11-26T03:55:00+08:00", source: "欧指变盘/亚盘变盘" }
+      - { id: "F2", statement: "真冷门弃守认错", metric: "177平博胜赔与2必发去水差", trigger: "临盘平博胜赔反抽>=1.50且必发主胜净回吐>=2.5pp", deadline: "2026-11-26T03:55:00+08:00", source: "欧指变盘" }
     premortem:
-      failed_because: "这场比赛最后输了，是因为未发布的首发阵容中斯图加特残阵防线彻底崩盘或国际米兰利用主胜69.9%的绝对火力打出3:0/3:1单边穿盘（导致亚盘斯图加特+1.5失手），或者因为国际米兰缺少恰尔汗奥卢与泽林斯基导致中场失控在3.75超大球对攻中2:2或2:3爆冷失手（导致1X2首选胜失手）。"
+      failed_because: "这场比赛最后输了，是因为低估了恰尔汗奥卢与泽林斯基缺阵对国际米兰中场出球与压迫的实质伤害，或者斯图加特虽有7人缺阵但客场反击效率极高打出1:1/1:2冷门；若指让球+1.5失手，则是因为斯图加特替补防线崩盘导致国米早早破门并净胜2球以上。"

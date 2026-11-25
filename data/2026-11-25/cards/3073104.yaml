@@ -1,103 +1,128 @@
-worker_receipt: { state: "completed", matchId: "3073104", evo_task_id: "task_84ce162a3120448fbd384d8a00774b55", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073104.db", db_sha256: "870b0953c6e7f713cd1c4669302d6bb4b9b0a9a31bbc092748ba828c4f0a16e7" }
+worker_receipt: { state: "completed", matchId: "3073104", evo_task_id: "task_d7cfcc50a32f4b4090ca0d14f77f5964", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073104.db", db_sha256: "208B86E36C8F0694F20B4C631460EEAC6B65607B83DBBA3776F4AD091CEA175F" }
 announce:
   comprehensive_assessment:
-    match_header: "周三003 | 3073104 | 萨巴赫 vs 巴塞罗那 | 开球 2026-11-26 01:45 | 分析 2026-11-25 21:13"
-    picks: { 1x2_primary: "负", 1x2_secondary: "平", ah: "萨巴赫 +3.25", ou: "首选小 4.5/5; 次选大 4.5" }
+    match_header: "周三003 | 3073104 | 萨巴赫 vs 巴塞罗那 | 开球 2026-11-26 01:45 | 分析 2026-11-26 00:46"
+    picks: { 1x2_primary: "负", 1x2_secondary: "平", ah: "萨巴赫 +3.25", ou: "首选小球 4.75; 次选大球 4.75" }
     poisson_status: "暂停（未算）"
-    oo_epc_probabilities: "胜 1.8% / 平 5.3% / 负 93.0%（来源平博177）"
-    coverage: "PARTIAL(20/21, 缺1129中国体彩)"
+    oo_epc_probabilities: "胜 1.5% / 平 5.5% / 负 93.0%（来源平博177）"
+    coverage: "PARTIAL(20/21 + 缺1129中国体彩)"
     key_points:
-      - "欧指20/20非体彩一致性压客胜（0/20主低客高，主胜2降/18升，客胜9降/3升）；平博(177)客胜去水由90.03%升至92.97%（+2.94%），必发(2)由88.14%升至91.65%（+3.51%），皇冠(545)92.94%，立博(82)93.47%，90分钟胜负基本盘高度稳固。"
-      - "亚盘7/7全员从-3/-2.75升至-3.25后上盘全面高水（7/7主低客高，即0/7热门低水）：皇冠1.06、易胜博1.07破>=1.05，平博1.03、Bet365 1.03、澳彩1.02、188Bet 1.01、马会0.97；虽-3@0.85升-3.25@1.02含四分半退本折算补偿，但皇冠续涨至1.06显示穿4球门槛承压。"
-      - "大小球与亚盘逆向背离：澳彩/皇冠/易胜博/188Bet（4/7）从5或4.75退档至4.5（大球0.82~0.87），平博与Bet365守4.75但大球挂1.00满水（小球0.84~0.85），限制净胜4+球屠杀期望，支持受让萨巴赫+3.25（赢球不穿盘即全赢或赢半）。"
+      - "20家非体彩欧指0/20主低客高，14降/1升客胜、18升主胜，平博177(93.0%)与必发2(92.6%)共锁90分钟巴萨独赢"
+      - "亚盘全线自-3/-2.75升至-3.25但主低客高6/7，00:14-00:27临盘集体回弹delta_w_late +0.03~+0.05，平博47与易胜博12重返0.99"
+      - "客队8人伤停(含亚马尔/罗德里/库巴西/克里斯滕森)且首发未发(0行)，叠加大小球自5.0/5.25退至4.5/4.75高大水(0.94~1.07)，压制4+净胜穿盘空间"
+      - "1X2客胜与受让萨巴赫+3.25(覆盖0:1/0:2/1:2/1:3及0:3赢半)+小球4.75在(T,D)奇偶锁下高度自洽"
     doubts:
-      - "阵容未发布（0行），巴萨名单列明8人伤停/集训（亚马尔、库巴西、克里斯滕森、罗德里、埃斯帕特、鲁尼·巴德吉等），临盘实际首发强度未知。"
-      - "1129中国体彩普通胜平负未开售（PARTIAL 20/21），缺少零售体彩端剪刀差对照，依规信心最高锁「中」。"
-      - "平博(47)在-3.25虽挂1.03但delta_w_late=-0.01，若临盘杀水至<=0.85则反证穿盘风险。"
+      - "巴萨虽有8人伤停但首发22人尚未公布(0行缺口)，无法确认中前场替补深度与轮换力度"
+      - "缺1129中国体彩欧指，零售剪刀差雷达暂缺参照；欧指PARTIAL(20/21)限制信心最高为「中」"
+      - "主队中卫麦卡锡红牌停赛，若比赛早早失球崩盘仍存在0:4/0:5打穿-3.25的尾部风险"
     contradictions:
-      - "亚-大轻度背离：亚盘由-3升档-3.25（要求净胜4球全赢），而4/7大小球由5/4.75退至4.5且平博/365在4.75大球满水1.00。"
-      - "欧-亚门槛张力：1X2客胜去水达92.97%极强单边，但-3.25亚盘6/7非马会机构全部>=1.01满水（0/7热门低水）。"
+      - "【亚-大矛盾】7家亚盘强升至客让-3.25(需净胜4球才全赢)，但大小球自5.0/5.25下移至4.5/4.75且4.75大球挂0.94~1.07高水，不支持超高比分穿盘"
+      - "【欧-亚张力】欧指20家压低客胜至1.01~1.10(93.0%)，但6/7亚盘主队受让水更低(0.90~0.95)且平博/易胜博上盘临盘反弹至0.99，未见<=0.85低水防穿"
     confidence: "中"
     risks:
-      - "若萨巴赫红牌停赛中卫麦卡锡后防崩盘且巴萨轮换锋线早早破门（0:4/0:5），萨巴赫+3.25将失守。"
-      - "若巴萨8人缺阵下大轮换进攻哑火拖入0:0/1:1冷平，1X2首选负将失手（已由次选平对冲）。"
-      - "当前批次为PARTIAL(20/21)且缺首发阵容，禁作串关核心。"
+      - "通用风险：无实际投注账本，庄家敞口属精算假设；欧指PARTIAL(20/21)禁作串关核心；当前批次阵容0行"
+      - "专项风险：若官方首发公布后巴萨强力首发尽出且萨巴赫防线因麦卡锡停赛溃败，0:4以上比分将击穿萨巴赫+3.25"
   memory_summary:
     card_version: 3
-    identity: { matchId: "3073104", league: "欧冠杯", homeTeam: "萨巴赫", awayTeam: "巴塞罗那", kickoffTime: "2026-11-26 01:45", analysisTime: "2026-11-25 21:13" }
-    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "客让深盘(-3.25) ; half_refund", ou_tier: "开放大球(>=2.75，当前4.5/4.75)" }
+    identity: { matchId: "3073104", league: "欧冠杯", homeTeam: "萨巴赫", awayTeam: "巴塞罗那", kickoffTime: "2026-11-26 01:45", analysisTime: "2026-11-26 00:46" }
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘 ; half_refund"
+      ou_tier: "开放大球(>=2.75)"
     market_vector:
-      ah_line_water: "11-05 -2.75@0.95/0.84 -> 11-23 18:59 -2.75@1.03/0.82 -> 11-25 19:14 -3.25@0.83/1.03 -> 20:27 -3.25@0.83/1.03 (CID=47); 皇冠(3) -3@1.02/0.86 -> -3.25@0.83/1.06 (20:43); 易胜博(12) -3@0.99/0.83 -> -3.25@0.86/1.07"
-      euro_1x2: "11-05 14.01/11.87/1.10 -> 11-23 16:38 1.06 -> 11-25 20:27 27.41/14.10/1.07 (CID=177); 必发(2) 18.0/12.0/1.13 -> 34.0/16.5/1.09; 皇冠(545) 21.0/13.0/1.09 -> 26.0/14.0/1.07"
-      ou_line_water: "11-05 4.75@0.87/0.90 -> 11-25 19:14 4.75@1.01/0.83 -> 20:28 4.75@1.00/0.84 (CID=47); 皇冠(3) 5@1.03/0.85 -> 4.5@0.87/1.01; 易胜博(12) 5@0.97/0.81 -> 4.5@0.84/1.06"
-      tier_divergence: "尖锐(177=92.97%/47=-3.25@1.03)与商业(545=92.94%/3=-3.25@1.06/12=-3.25@1.07)及交易所(2=91.65%)方向一致；仅Bet365(281)主胜29->23/客胜1.06->1.07微回；体彩1129未开盘[官方未开盘]"
-      tension_scalars: { delta_p_pin: "+2.94%", revert_ratio: "25% | delta_w_late: -0.01(47)/+0.03(3) | delta_over_late: -0.01(47)/+0.05(3)", ah_euro_gap: "+0.04(半退折算补偿后皇冠1.06仍显穿盘偏松)" }
-    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "residual", conflict_reason: "扫全9路由命中路由4(false-favorite-trap)、路由7(crushing-vig-suppression/1129未开售)与路由8(tiered-defense-mismatch)；路由8触发not:#2（8人伤停+升深盘与>=1.00高水同现），路由4触发not:#2未满足欧指反抽故不推冷平居首，前后台分流由92.97%欧指锁1X2负/平、由残差树解构-3.25满水与大小球退档定让球萨巴赫+3.25" }
+      ah_line_water: "-2.75@0.84/-3@0.83~0.88 -> -3.25@1.01~1.08(t_ext1)/0.84~0.96(t_ext2) -> -3.25@0.88~0.99 (CID=47/3/1 主盘)"
+      euro_1x2: "14.01/11.87/1.10 -> 33.06/14.63/1.06 -> 31.04/13.89/1.07 (CID=177/115/545)"
+      ou_line_water: "4.75@0.87/5.0@1.03 -> 4.5@0.85/4.75@1.00 -> 4.75@0.94/4.5@0.84 (CID=47/3)"
+      tier_divergence: "尖锐(177=1.07/47=-3.25@0.99) vs 商业(3=-3.25@0.96/1=0.94/8=0.95) vs 交易所(2=1.08/92.6%) vs 体彩(1129=缺口未开)"
+      tension_scalars: { delta_p_pin: "+3.0%", revert_ratio: "10% | delta_w_late: +0.05 | delta_over_late: -0.06", ah_euro_gap: "+3.2%" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "residual", conflict_reason: "路由8(伤停逆势升盘)仅停在0.88-0.99未达<=0.85设防线且亚盘主低客高6/7+大小球退盘4.5/4.75高大水；主树定1X2客胜基准，残差树限缩-3.25穿盘预期" }
     wiki_hits:
-      - { role: "primary", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", trigger: "Query #1客队巴萨8人伤停(亚马尔/库巴西/克里斯滕森/罗德里等)，但Query #3/-3->-3.25升档且Query #2平博/皇冠客胜压至1.07", not_check: "触发not:#2：7家亚盘最新上盘水1.01~1.07（6/7>=1.00，皇冠1.06/易胜博1.07破>=1.05，0/7热门低水），不满足<=0.85低水设防且0行首发未发布，不能单独证明-3.25穿盘受保护", effect: "保留1X2端92.97%客胜主权（利空已被胜平负价格消化），但剥夺对-3.25深盘穿盘的支持，让球交残差树对质" }
-      - { role: "residual", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", trigger: "客让-3.25深盘、巴萨8人伤停、6/7主流亚盘站上1.01~1.07满水（0/7热门低水）且4/7机构大小球自5/4.75退档至4.5", not_check: "触发not:#2边界且平博客胜去水由90.03%续升至92.97%（非体彩客胜9降/3升，未出现欧指大面积升热），不解除1X2 argmax P锚定推冷平居首", effect: "实现前后台分离裁决：前台1X2坚持负/平，后台让球采纳高位满水防赢球输盘解构，推萨巴赫+3.25及大小球首选小4.5/5" }
-      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", trigger: "Query #3亚盘由-3@0.81~0.85升至-3.25@1.01~1.07，按§2.2/§2.5核验四分半退本折算与水压真实性", not_check: "符合not:#2/#3：-3.25属四分半退本结构（净胜3球上盘输半/下盘赢半），仅凭1X2概率不足以唯一闭合净胜3球概率P_S1", effect: "确认-3@0.85升-3.25@1.02含约+0.17半退水补偿，但皇冠续涨至1.06叠加5->4.5退档及0行首发，锁中信心并站受让+3.25防线" }
+      - { role: "primary", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", not_check: "触发not:#2(8人伤停且平博47/易胜博12临盘0.99未达<=0.85低水)，不据此支持-3.25穿盘，仅保留90分钟客胜", trigger: "客队8人伤停下7/7亚盘升至-3.25，平博177与必发2去水客胜升至93.0%/92.6%", effect: "锁定1X2客胜首选(93.0%)，让球不追穿盘" }
+      - { role: "residual", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", not_check: "未破>=1.05超满水且必发2净升+4.43%未回吐、14/20欧指降客胜，不触发1X2冷门颠覆", trigger: "深盘-3.25+8人伤停+临盘delta_w_late +0.03~+0.05(平博/易胜博0.99)+主低客高6/7+大小球退至4.5/4.75高大水", effect: "将让球裁决落于受让端萨巴赫+3.25，避开4球净胜穿盘陷阱" }
+      - { role: "feature", page: "features/handicap-tier-taxonomy.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", not_check: "按§2.2/§3.5(T,D)联合奇偶锁核对净胜球D与总进球T边界，未把-3.25等同于必大胜", trigger: "深盘-3.25半退本与4.5/4.75大小球联动核验", effect: "锁定T<=4且D<=3的交集比分(0:1/0:2/0:3/1:3)，保障1X2负+萨巴赫+3.25+小球4.75三端自洽" }
     data_ref:
       ontology_version: "ontology_v10"
-      evo_task_id: "task_84ce162a3120448fbd384d8a00774b55"
+      evo_task_id: "task_d7cfcc50a32f4b4090ca0d14f77f5964"
       seven_tables_zero_truncation: true
-      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
       constraints_total: 20
       constraints_failed: []
       constraints_source: "resolve"
       resolve_truncated: false
       truncated_events: []
-      events_count: 6
+      events_count: 7
       semantic_calls_count: 4
       roster_target: "21 Euro + 7 AH + 7 OU"
-      resolved_count: "20/21 Euro (缺1129中国体彩) + 7/7 AH + 7/7 OU"
-      euro_coverage: "PARTIAL(20/21, 缺1129中国体彩)"
+      resolved_count: "10/10 terms (3 batches, skipped=[]) | 20/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "PARTIAL(20/21, 缺1129中国体彩, 核心4家177/281/545/80齐备)"
       db_path: "data/2026-11-25/3073104.db"
-      db_sha256: "870b0953c6e7f713cd1c4669302d6bb4b9b0a9a31bbc092748ba828c4f0a16e7"
-      odds_cutoff: "2026-11-25T20:59:54+08:00"
-      devig: "OO-EPC"
-      coverage: "PARTIAL(20/21, 缺1129中国体彩)"
+      db_sha256: "208B86E36C8F0694F20B4C631460EEAC6B65607B83DBBA3776F4AD091CEA175F"
+      odds_cutoff: "2026-11-26T00:35:28+08:00"
+      devig: "OO-EPC (devig_oo_epc_batch 8核心非体彩)"
+      coverage: "PARTIAL(20/21 + 缺1129中国体彩)"
       coverage_manifest:
-        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 1, observed_rows: 10, state: "present", event_id: "q1_3073104", count_event_id: "q1_3073104", result: "ok; truncated=false" }
-        - { dimension: "欧指(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_3073104", count_event_id: "q2_3073104", result: "ok; truncated=false; missing=1129中国体彩" }
-        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_3073104", count_event_id: "q2_3073104", result: "ok; truncated=false; join_books=20" }
-        - { dimension: "亚盘(7 CID)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073104", count_event_id: "q3_3073104", result: "ok; truncated=false" }
-        - { dimension: "亚盘变盘(7 CID)", table: "亚盘变盘", expected_rows: 7, observed_rows: 67, state: "present", event_id: "q5_3073104", count_event_id: "q5_3073104", result: "ok; truncated=false; spine_books=7" }
-        - { dimension: "大小球(7 CID)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073104", count_event_id: "q4_3073104", result: "ok; truncated=false" }
-        - { dimension: "大小球变盘(7 CID)", table: "大小球变盘", expected_rows: 7, observed_rows: 77, state: "present", event_id: "q6_3073104", count_event_id: "q6_3073104", result: "ok; truncated=false; spine_books=7" }
+        - { dimension: "球队基本情况(比赛信息)", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3073104", count_event_id: "q1_3073104", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(伤停)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_3073104", count_event_id: "q1_3073104", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(阵容)", table: "球队基本情况", expected_rows: 22, observed_rows: 0, state: "valid_empty", event_id: "q1_3073104", count_event_id: "q1_3073104", result: "ok; truncated=false" }
+        - { dimension: "欧指(21CID静态+1x2d.js聚合)", table: "欧指+欧指变盘", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_3073104", count_event_id: "q2_3073104", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心5家M4关键帧)", table: "欧指变盘", expected_rows: 81, observed_rows: 81, state: "present", event_id: "q7_3073104", count_event_id: "q2_3073104", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7CID静态+外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073104", count_event_id: "q3_3073104", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7CID关键帧)", table: "亚盘变盘", expected_rows: 72, observed_rows: 72, state: "present", event_id: "q5_3073104", count_event_id: "q3_3073104", result: "ok; truncated=false" }
+        - { dimension: "大小球(7CID静态+外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073104", count_event_id: "q4_3073104", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: 85, observed_rows: 85, state: "present", event_id: "q6_3073104", count_event_id: "q4_3073104", result: "ok; truncated=false" }
       task_completion: { status: "completed", verified_by: "finish_ontology_task" }
       worker_receipt: "completed"
-      research: { paper_application: "paper-application-v2", analysis_version: "3073104+2026-11-25 21:13", odds_companies_time: "2026-11-25T20:59:54+08:00 (20/21欧指+7/7亚盘+7/7大小球; snapshot_captured_at=2026-11-25T20:45:39+08:00)", injury_source: "球队基本情况(Query #1: 主1伤停/客8伤停; 阵容0行未发布)" }
+      research: { paper_application: "paper-application-v2", analysis_version: "3073104+2026-11-26 00:46", odds_companies_time: "2026-11-26T00:35:28+08:00 (prematch, 缺1129中国体彩)", injury_source: "球队基本情况伤停9行/阵容0行" }
     decision:
-      context: { injury_verification: "Query #1：主队萨巴赫1人(4麦卡锡中卫红牌禁赛)；客队巴塞罗那8人(10亚马尔/5库巴西/15克里斯滕森/16罗德里/12埃斯帕特/19鲁尼·巴德吉/0胡安·埃尔南德斯/0佩斯克尔)；阵容0行未发布", motivation: "欧冠杯阶段赛强弱对话，客队体能与伤停制约全主力轮换上限", not_collected: "按设计不采集" }
+      context: { injury_verification: "主队1人(麦卡锡红牌)；客队8人(亚马尔/罗德里/库巴西/克里斯滕森等)，阵容0行未发", motivation: "欧冠杯常规正赛", not_collected: "按设计不采集" }
       primary: "负"
       secondary: "平"
-      three_dimensions: { winner: "巴塞罗那客胜（OO-EPC 93.0%）", margin: "客胜1~3球防线，萨巴赫 +3.25（3球输半/赢半）", total_goals: "小 4.5/5 球防线（次选大 4.5）" }
-      probabilities: { home: 0.0178, draw: 0.0525, away: 0.9297, source: "平博(177)最新OO-EPC" }
+      three_dimensions: { winner: "巴塞罗那胜(平居次)", margin: "萨巴赫 +3.25(防巴萨赢1-3球不穿盘)", total_goals: "小球 4.75" }
+      probabilities: { home: 0.015, draw: 0.055, away: 0.930, source: "平博177 OO-EPC (devig_oo_epc_batch)" }
       confidence: "中"
     ten_steps:
-      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 客让深盘(-3.25, half_refund)，7/7全员从-3/-2.75升至-3.25后挂1.01~1.07高水（亚盘主低客高7/7，0/7热门低水）；-3@0.85升-3.25@1.02含四分半退水补偿，但皇冠续升至1.06（易胜博1.07）显示净胜4+球门槛承压", evidence: "Query #3/#5：平博(47) 11-05 -2.75@0.95/0.84 -> 11-25 19:14 -3.25@0.83/1.03 -> 20:27 1.03(delta_w_late=-0.01)；皇冠(3) 20:43 -3.25@0.83/1.06(+0.03)；易胜博(12) 1.07；澳彩(1) 1.02；365(8) 1.03；188Bet(42) 1.01；马会(48) 0.97" }
-      - { step: 2, name: "欧指", answer: "[W2] 20/21 PARTIAL（缺1129中国体彩，核心4家全齐），0/20主低客高，主胜2降/18升、客胜9降/3升；平博92.97%与必发91.65%、皇冠92.94%、立博93.47%形成极强单边客胜共识，无尖锐-交易所背离", evidence: "Query #2 + devig_oo_epc_batch：平博(177) 14.01/11.87/1.10 -> 27.41/14.10/1.07(+2.94%)；必发(2) 18.0/12.0/1.13 -> 34.0/16.5/1.09(+3.51%)；Bet365(281) 29/12/1.06 -> 23/11/1.07(-1.02%)" }
-      - { step: 3, name: "大小球", answer: "[W2] 4/7机构由5/4.75实质退档至4.5（大球0.82~0.87），平博与Bet365守4.75但大球挂1.00满水（小球0.84~0.85），与亚盘升至-3.25形成“让球升深、总球退降”剪刀差", evidence: "Query #4/#6：澳彩 4.75@0.81/0.99 -> 4.5@0.82/0.98(-0.01)；皇冠 5@1.03/0.85 -> 4.5@0.87/1.01(+0.05)；易胜博 5->4.5@0.84/1.06；188Bet 5->4.5@0.83/1.00；平博 4.75@1.00/0.84(-0.01)" }
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘客让-3.25(half_refund)。7/7机构自-3/-2.75升至-3.25，但临盘集体自00:03谷点回弹+0.03~+0.05，平博47与易胜博12停在0.99高位且主低客高6/7", evidence: "t0 11-05 13:22 平博-2.75@0.84/皇冠-3@0.86; t_ext1 11-23 18:59 平博回-2.75; t_ext2 11-25 19:14 7/7升-3.25@1.01~1.08 -> 11-26 00:03谷点0.84~0.96; t_latest 00:14-00:27 平博47 0.99/易胜博12 0.99/皇冠3 0.96/Bet365 8 0.95/澳彩1 0.94/188Bet 42 0.93/马会48 0.88，rebound_status=same_line_trough_found，delta_w_late +0.03~+0.05" }
+      - { step: 2, name: "欧指", answer: "[W2] 20/21 PARTIAL(缺1129)。非体彩主低客高0/20，主胜2降/18升，客胜14降/1升；平博177去水客胜90.0%->93.0%，必发2去水88.1%->92.6%，未触发尖锐-交易所背离", evidence: "t0 11-05 13:22 平博14.01/11.87/1.10 -> t_ext1 11-23 16:38 25.59/17.7/1.06 -> t_ext2 11-25 23:40 33.06/14.63/1.06 -> t_latest 11-26 00:25 31.04/13.89/1.07(Δ_revert=+0.01)；必发18/12/1.13->40/19.5/1.08；皇冠29/15/1.06(93.9%)；365 26/12/1.06(93.6%)；威廉93.7%；立博93.6%" }
+      - { step: 3, name: "大小球", answer: "[W2] 开放大球盘但整体自5.0/5.25降档至4.5/4.75，且4.75大球挂0.94~1.07偏高水位(小球0.82~0.89)，限制5球以上大胜", evidence: "t0 11-05~23 皇冠/易胜博5.0(大0.97~1.03)、马会5.25(大0.94)、余4家4.75 -> t_ext1 11-25 12:45 降4.5 -> t_ext2 21:33 升4.75@1.00~1.09 -> 00:14 闪退4.5 -> t_latest 00:15~00:27 6家4.75(大0.87~1.07/小0.82~0.89)，皇冠独留4.5(0.84/1.04)，delta_over_late 澳+0.01/皇+0.02/365 0.00/易+0.05/188+0.01/马+0.06/平博-0.06" }
       - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
-      - { step: 5, name: "基本面", answer: "Tversky小数定律与Gilovich热手审计：欧冠强弱对话中豪门名气极易放大公众对穿盘幅度的线性外推，不以球队历史名气替代三盘价格边界", evidence: "Query #1：欧冠杯 萨巴赫(主) vs 巴塞罗那(客)，开球 2026-11-26 01:45" }
-      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；贴标签【定价已消化】（90分钟胜负端），同时8人缺阵压缩4+球穿盘上限", evidence: "Query #1：主队1人(4麦卡锡中卫红牌禁赛)；客队8人(10亚马尔/5库巴西/15克里斯滕森/16罗德里/12埃斯帕特/19鲁尼·巴德吉/0胡安·埃尔南德斯/0佩斯克尔)" }
-      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚方向一致但-3.25 6/7满水>=1.01存门槛张力；亚-大轻度背离（升-3.25 vs 4/7退4.5）；欧-大指向客队控制零封节奏。引Levitt(2004)热门集中与Hegarty-Whelan(2023)四分盘半退本及Constantinou(2022)净胜球分离纠偏", evidence: "平博92.97% vs -3.25@1.03(皇冠1.06/易胜博1.07) vs OU 4/7退4.5" }
-      - { step: 8, name: "变动", answer: "11-25 19:14~19:55全市场将亚盘由-3@0.81~0.85推至-3.25@1.01~1.08；12:45~20:33大小球则自5/4.75退至4.5；欧指平博/必发/皇冠同期压客胜至1.07~1.09；体彩1129未开售隔离", evidence: "Query #2/#5/#6：19:14平博、19:27 365、19:41澳彩、19:54易胜博、19:55皇冠同步升-3.25；20:14~20:33 188Bet/易胜博/皇冠定格4.5" }
-      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：负(92.97%，20/20一致压客，筹码真空度极低；风险为8伤停轮换)>>平(5.25%，365微降至11.0，筹码真空带作唯一冷门对冲)>>胜(1.78%，主中卫停赛且18/20抬升主赔)；前后台分离定负/平+萨巴赫+3.25", evidence: "OO-EPC(177): 1.8%/5.3%/93.0%；亚盘0/7热门低水；OU 4.5/4.75" }
-      - { step: 10, name: "风险", answer: "缺首发0行+PARTIAL(20/21)+-3.25半退边界；落槌六问：①20/20挺客胜93%，但-3.25全员满水+OU退4.5+8伤停；②可能错在0:4崩盘或0:0爆冷；③主胜最弱(1.8%且中卫停赛)；④亚升大退与满水已用四分半退及Levitt拆解；⑤命中F1/F2且缺口未补敢停；⑥净胜球偏移15%时负/平+萨巴赫+3.25可对冲0:2/0:3/1:3与冷平", evidence: "F1(177>=1.20) & F2(47/3<=0.85且OU>=5.0@0.85)定量监控至2026-11-26T01:45:00+08:00" }
+      - { step: 5, name: "基本面", answer: "欧冠杯萨巴赫vs巴塞罗那，未采集积分榜。按Tversky小数定律与Gilovich热手审计，巴萨名气与1.07客胜易诱使散户无脑追-3.25穿盘，但深让4球门槛容错极低", evidence: "Query#1比赛信息确认欧冠杯正赛周三003，开球2026-11-26 01:45，无联赛积分外推依据" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主1伤停vs客8伤停，贴【定价已消化】+【借伤恐吓阻上】双标签，>=8人触发下盘让球复核", evidence: "主队4麦卡锡(中卫红牌)；客队8人：0胡安·埃尔南德斯(前锋)、0佩斯克尔(中场国家队)、10亚马尔(右边锋脚踝)、12埃斯帕特(右后卫)、15克里斯滕森(中卫)、16罗德里(后腰腿筋)、19鲁尼·巴德吉(右边锋)、5库巴西(中卫拉伤)" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】有轻度水盘张力(欧指93%客胜但6/7亚盘主低客高且平博0.99)；【亚-大】明显矛盾(-3.25需净胜4球但大小球自5.0/5.25退至4.5/4.75高大水)。引Levitt/Constantinou/Feng纠偏：后台亚盘净胜球底线限缩穿盘，让球守萨巴赫+3.25", evidence: "亚盘-3.25@0.88~0.99(平博/易胜博0.99) vs 大小球4.75大水0.94~1.07(皇冠4.5)及8人客队伤停；1X2(客胜)与AH(+3.25)在0:1/0:2/0:3/1:3完全兼容" }
+      - { step: 8, name: "变动", answer: "全周期欧指14/20降客胜与亚盘升-3.25一致，但00:14-00:27临盘出现亚盘7/7同步回弹+0.03~+0.05、平博欧指1.06->1.07及大小球退至4.5/4.75的分化信号", evidence: "Query#2/#5/#6/#7时序对齐：11-25 19:14升-3.25 -> 00:03压水谷点 -> 00:14-00:27全线回弹；大小球11-25 12:45降档4.5后未稳守5.0" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：客胜端(93.0%)绝对占优，平局(5.5%)为胜端3.7倍居次选，主胜(1.5%,必发40.0)筹码真空最弱；让球端-3.25客水0.99高位且大小球降档，萨巴赫+3.25含0:3赢半优势更佳", evidence: "devig_oo_epc_batch平博1.5%/5.5%/93.0%、必发2.4%/5.0%/92.6%、皇冠1.4%/4.7%/93.9%；亚盘主低客高6/7；(T,D)锁下T<=4且D<=3支持负++3.25+小球4.75" }
+      - { step: 10, name: "风险", answer: "通用风险：无注额账本、缺1129体彩(PARTIAL)、阵容0行。专项风险：萨巴赫中卫红牌若被替补打崩(0:4/0:5)将失守+3.25。六问：93%客胜但-3.25不封低水且大小球退；错在巴萨狂屠；主胜与-3.25全赢最弱；矛盾在亚-大；不需停线仅降中信心；降15%胜率仍稳居客胜首选", evidence: "F1/F2触发阈值见falsifiers；严格遵守PARTIAL 20/21信心封顶「中」且禁作串关核心" }
     mechanism:
-      graph_genes: "[路由7_体彩未开售, 伤停8人分层错配, 深盘高水派发_false-favorite-trap] | 演绎链：Query#1客队8人伤停(0行首发) -> Query#2平博1.10->1.07(93.0%)/必发1.13->1.09(91.6%)强挺客胜 -> Query#3/-3->-3.25全员满水1.01~1.07(0/7低水)且Query#4 4/7大小球5->4.5退档 -> 1X2负/平配让球萨巴赫+3.25"
+      graph_genes: "[H4名气强队升深盘/重伤+超大球, 客让满水>=1.00警戒, 伤停>=8人复核, 四分之一复合盘退本公式, (T,D)奇偶锁] | 演绎链：8人伤停+0行首发下强升-3.25未挂<=0.85低水防穿(平博0.99/主低客高6/7)且大小球由5.0退4.5/4.75 -> 1X2保93.0%客胜，让球转守萨巴赫+3.25"
       contract_card:
-        selection_and_exclusion: "胜平负选负/平，排除主胜(平博1.78%且27.41，18/20机构抬升主胜，主中卫麦卡锡红牌停赛)；让球选萨巴赫+3.25，排除巴塞罗那-3.25(0/7热门低水，皇冠1.06/易胜博1.07超满水，大小球4/7退至4.5且客队8人伤停)。"
-        key_decision: "遵循Constantinou净胜球与1X2分离原则：不因-3.25高水逆反93.0%欧指客胜基本盘，也不因1.07超低客胜盲信-3.25穿4球，采用「负/平 + 萨巴赫+3.25 + 小4.5/5」跨市场协同组合。"
-        bookmaker_hypothesis: "假设散户受巴塞罗那豪门名气与1.07稳胜预期吸引将大比例资金集中于客胜穿盘(-3.25)，做市商一方面在1X2端压低客胜至1.07控制赔付，另一方面假设利用-3.25满水(1.01~1.07)与退档后的4.5大小球结构在四分深盘高位派发筹码，博取客队在8人伤停轮换下仅以2:0/3:0/3:1小中胜收官。"
-        competing_explanation: "若巴萨虽有8人缺阵但替补攻击群战意拉满、萨巴赫缺主力中卫麦卡锡后防线彻底崩溃（如0:4/0:5），则-3@0.85升-3.25@1.02仅属四分盘公允水差，客队穿盘仍可能打出。"
-        net_payout_logic: "1X2端巴萨赢球概率93.0%，庄家以1.07超低赔锁定微薄单边赔付空间并借14.1~16.5高平赔及27.4~34.0主赔平衡账本；让球端-3.25挂1.03~1.07正赔率对上盘极富吸引力，只要实际净胜<=3球（0:2/0:3/1:3），庄家即可全吃或半吃上盘主筹。"
-        evo_block: "【无违背·全量通过】已核销20/20全量块级约束，欧指20/21(PARTIAL缺1129)、亚盘7/7、大小球7/7均由EvoOntology Query#1..#6 zero_truncation返回，未混入1129做去水，严格按变盘时间ASC对齐。"
-        derivation_chain: "1.Query#1确认8客伤停+1主停赛+0行首发 -> 2.Query#2+OO-EPC确认平博92.97%/必发91.65%/皇冠92.94%一致压客(0/20主低客高) -> 3.Query#3/#5发现-3@0.83升-3.25后6/7非马会挂1.01~1.07(0/7低水) -> 4.Query#4/#6发现4/7大小球5/4.75退4.5且4.75大球满水1.00 -> 5.前后台分离定负/平+萨巴赫+3.25。"
+        selection_and_exclusion: "1X2首选「负」(93.0%平博/92.6%必发，14/20降客胜)；次选「平」(5.5%远高于主胜1.5%)；主胜(1.5%, 必发40.0)筹码真空极弱。让球排除巴萨-3.25(需净胜4球而8人伤停+平博0.99+主低客高6/7+大小球退4.5/4.75)，推萨巴赫+3.25"
+        key_decision: "将90分钟胜负权(93.0%客胜)与-3.25深盘穿盘权拆离：借(T,D)联合锁锁定0:1/0:2/1:2/1:3及0:3半赢区间，达成负+萨巴赫+3.25+小球4.75三端协同"
+        bookmaker_hypothesis: "假设散户受巴萨名气与1.07超低客胜吸引集中涌入巴萨-3.25穿盘，庄家顺势将盘口由-3抬至-3.25抬高全赢门槛至净胜4球，却在临盘保留0.94~0.99中高上盘水(主低客高6/7)并下压大小球至4.5/4.75，假设以1-3球小胜收割-3.25上盘筹码"
+        competing_explanation: "若巴萨8人伤停早已被市场完全定价，00:03的压水谷点(0.84~0.96)代表真实穿盘资金，而00:14-00:27的+0.03~+0.05回弹仅是临盘小幅平衡账本，巴萨仍可打出4:0以上穿盘大胜"
+        net_payout_logic: "若假设70%穿盘筹码押注巴萨-3.25@1.99，打出4+球净胜庄家净赔付显著为负；而若控制在0:2/0:3/1:3，庄家同时通吃/半吃-3.25与大球4.75筹码，净赔付最优"
+        evo_block: "已核销20项resolve_semantics block约束(skipped=[])，无违背；1129中国体彩未开盘缺口，1129 vs 177剪刀差不适用(标PARTIAL降中信心)"
+        derivation_chain: "11-05开-3/-2.75(欧1.10) -> 11-23客8人伤停震荡 -> 11-25 19:14全升-3.25@1.01~1.08 -> 11-26 00:03谷点0.84~0.96 -> 00:14-00:27回弹至0.88~0.99(平博/易胜博0.99)+大小球退4.5/4.75高大水 -> 客胜不稳穿盘，定负/平+萨巴赫+3.25+小球4.75"
     falsifiers:
-      - { id: "F1", statement: "1X2客胜稳态破裂反证", metric: "平博(177)客胜赔率与必发(2)去水概率位移", trigger: "开球前平博(177)客胜升至>=1.20（OO-EPC<82.0%）或必发客胜净回吐>=5.0pp且亚盘退回-2.5及以下", deadline: "2026-11-26T01:45:00+08:00", source: "欧指变盘(1x2d.js) + 亚盘变盘" }
-      - { id: "F2", statement: "让球萨巴赫+3.25受让防线失效反证", metric: "平博(47)/皇冠(3)亚盘上盘水与大小球线", trigger: "临盘平博(47)与皇冠(3)在-3.25上盘断崖杀水至<=0.85（或升-3.5<=0.90），且大小球重返>=5.0低水<=0.85并确认客队全主力首发", deadline: "2026-11-26T01:45:00+08:00", source: "亚盘变盘 + 大小球变盘 + 球队基本情况" }
+      - { id: "F1", statement: "若临盘最后1小时平博47与主流7/7亚盘再次从0.99断崖杀水至<=0.84且大小球重返5.0低水，则+3.25受让判断失效", metric: "平博47及>=5/7机构-3.25客水 & 大小球盘口", trigger: "w_away(-3.25) <= 0.84 且 OU >= 5.0 大球 <= 0.90", deadline: "2026-11-26 01:45", source: "亚盘变盘/大小球变盘" }
+      - { id: "F2", statement: "若首发公布后巴萨核心全数登场且平博177客胜跌破1.04、必发客胜压至1.05以下，穿盘风险显著放大", metric: "首发名单 & 平博177/必发2客胜赔率", trigger: "阵容确认全主力且 O_away(177) <= 1.04", deadline: "2026-11-26 01:45", source: "球队基本情况/欧指变盘" }
     premortem:
-      failed_because: "这场比赛最后输了，是因为临盘首发确认巴萨替补锋线效率极高且萨巴赫缺少红牌停赛中卫麦卡锡后防早早崩溃导致0:4或0:5惨败击穿-3.25（让球端错），或巴萨8人伤停叠加客场轮换踢出0:0/1:1冷平（1X2首选负错）。"
+      failed_because: "这场比赛最后输了，是因为萨巴赫中卫麦卡锡红牌停赛后防线彻底崩盘，且巴萨替补锋线在开放对攻中把握机会极高打出0:5或1:5，不仅击穿了萨巴赫+3.25也直接打穿了小球4.75（若冷平或主胜爆冷则是低估了巴萨8人伤停对客场攻坚的实质破坏力）。"
