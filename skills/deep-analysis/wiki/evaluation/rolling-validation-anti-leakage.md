@@ -10,7 +10,7 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -130,7 +130,7 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 3. **关联概念与战法路由**：
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)
-   - 结果信息隔离、Wheatcroft 局部评分规则与 19 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
+   - 结果信息隔离、Wheatcroft 局部评分规则与 21 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
    - 多庄家群体智慧共识与离群错价套利：[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)
    - CORP 保序回归可靠性图与 `MCB - DSC + UNC` 分解：[corp-calibration-decomposition](corp-calibration-decomposition.md)
    - 条件预测能力检验（CPA）与随时有效序贯 e-进程：[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)

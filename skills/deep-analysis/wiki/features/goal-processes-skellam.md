@@ -11,8 +11,8 @@ tags:
   - goal-difference
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-25T11:45:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -37,6 +37,11 @@ sources:
     title: "Constantinou (2022) — Asian handicap settlement rules (arXiv:2003.09384, pp. 4–5)"
     x-authors: "Anthony C. Constantinou"
     year: 2022
+  - id: zou_2020_bayesian_inplay
+    resource: https://doi.org/10.3390/app10082904
+    title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, pp. 1–18, Tables 1–2, Figures 1–6)"
+    x-authors: "Qingrong Zou, Kai Song & Jian Shi"
+    year: 2020
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -103,6 +108,11 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 
 例如 $T=2$ 时，$D$ 仅可为 $-2,0,+2$。当 $D=+1$ 时，$T$ 只能取正奇数。这是比分恒等式，概率权重需要另有模型与数据。
 
+### 2.4 滚球动态强度反证与离散 Copula 边界（Zou et al. 2020；社区工程线索）
+
+1. **赛前与亚盘净胜球失效反证（Zou, Song & Shi 2020）**：该研究以 Dixon–Robinson 纯生过程先验加半程期望形状参数 $r_1=E_H(45), r_2=E_A(45)$ 的共轭 Gamma 后验按分钟更新强度，并统计补时进球集中度因子（$\rho_1=4.6335, \rho_2=7.7464$，Table 1）。但在 570 场英超测试集中，赛前开球时点（$T=0$）RPS 为 `0.2210`，显著劣于赛前基准（`0.2020`），直到滚球 $T\ge 10$ 分钟吸收场内进球后才反超；且在 950 场 SBOBet 滚球回测中，尽管大小球（$\tau>0$）与 1X2（$\tau>0.06$）实现正回报，**亚盘让球仍持续跑输 `-2.47%` 抽水（Figure 5）**，作者结论坦承该模型未能改善净胜球差预测（全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)）。[^zou_2020_bayesian_inplay]
+2. **【本地策略 / 非同行评审社区工程线索】离散 Copula 欠识别与解析网格优势**：依据实战社区反馈，足球进球属离散计数，Sklar 定理仅保证连续边缘分布下 Copula 的唯一性；当强行在离散 `0-0 / 1-0 / 0-1 / 1-1` 低分格上叠加复杂 Copula 时，相关性参数易吸收边缘强度误差且不如按联赛（梯队）校验基础校正稳健。凡联合分布明确时，应优先使用解析计算得分网格而非蒙特卡洛随机抽样（避免尾部抽样噪音），且始终服从 2026-10-29 独立泊松暂停边界。
+
 ---
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
@@ -131,7 +141,7 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
 1. **【本地策略】** 执行 2026-10-29 独立泊松暂停规则。
-2. **模型边界**：条件独立和由赔率估计参数均有样本边界。Feng 单场滚球演示不可外推为跨比赛的固定分钟规律。[^egidi_2018_bayesian_odds][^feng_2017_goals]
+2. **模型边界**：条件独立和由赔率估计参数均有样本边界。Feng 单场滚球演示不可外推为跨比赛的固定分钟规律；Zou 等实证亦表明纯进球计数强度在赛前（$T=0$）与亚盘净胜球维度不具备超越市场的能力，不可移植至赛前让球裁决。[^egidi_2018_bayesian_odds][^feng_2017_goals][^zou_2020_bayesian_inplay]
 3. **【本地策略】** 波胆报价稀疏时只用于辅助核对，记录时点与缺失项。
 
 ---
@@ -141,3 +151,4 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 [^feng_2017_goals]: Feng、Polson 与 Xu，arXiv:1604.03614v5，PDF 第 4–12、15–19 页。见 [原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^egidi_2018_bayesian_odds]: Egidi、Pauli 与 Torelli，arXiv:1802.08848，PDF 第 7–14、22、27 页。见 [原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^constantinou_2022_ah_1x2]: Constantinou (2022), arXiv:2003.09384, PDF pp. 4–5, quarter-goal settlement examples.
+[^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *Applied Sciences* 10(8), 2904, DOI: `10.3390/app10082904`, PDF pp. 1, 8–16; 实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)。

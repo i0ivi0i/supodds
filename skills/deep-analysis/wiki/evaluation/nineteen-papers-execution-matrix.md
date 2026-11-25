@@ -1,7 +1,7 @@
 ---
 type: Concept
-title: 19 篇学术原典执行落点与英文原句总矩阵
-description: 汇总 19 篇论文的逐字原句与 PDF 物理页码，并索引 Aiyer 医疗情景复现、Wheatcroft 足球概率评分模拟及各论文在推演和复盘中的项目用法。
+title: 21 篇学术原典执行落点与英文原句总矩阵（兼容文件标识 nineteen-papers）
+description: 汇总 21 篇论文的逐字原句与 PDF 物理页码，并索引 Aiyer 医疗情景复现、Wheatcroft 足球概率评分模拟及各论文在推演和复盘中的项目用法（保留原 slug 防断链）。
 tags:
   - forecast-evaluation
   - outcome-bias
@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "codex/gpt-6", at: "2026-11-22T16:55:26Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -113,6 +113,16 @@ sources:
     title: "Winkelmann, Vienken, Deutscher & Langrock (2026) — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football (arXiv:2605.30209v2, PDF 39 页)"
     x-authors: "David Winkelmann, Maya Vienken, Christian Deutscher & Roland Langrock"
     year: 2026
+  - id: kaplun_2025_multimarket_devig
+    resource: https://doi.org/10.3390/math13243976
+    title: "Karimov, Koshkin, Kaplun & Butusov (2025) — Domain-Driven Identification of Football Probabilities (Mathematics 13, 3976, PDF 22 页)"
+    x-authors: "Artur Karimov, Aleksandr Koshkin, Dmitrii Kaplun & Denis Butusov"
+    year: 2025
+  - id: zou_2020_bayesian_inplay
+    resource: https://doi.org/10.3390/app10082904
+    title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, PDF 18 页)"
+    x-authors: "Qingrong Zou, Kai Song & Jian Shi"
+    year: 2020
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -132,15 +142,15 @@ not:
   \ 的滚动验证规范。"
 ---
 
-# 概率预测评估、结果偏见隔离、严格局部评分规则与 19 篇学术原典总矩阵
+# 概率预测评估、结果偏见隔离、严格局部评分规则与 21 篇学术原典总矩阵
 
-> 本卡汇总 19 篇论文的原件页码、逐字原句和执行入口。Aiyer 等的医疗结果偏见研究用于理解先审过程的本地复盘安排。Wheatcroft 的模拟比较用于理解概率评分的选择。[^aiyer_2023_outcome_bias][^wheatcroft_2019_scoring]
+> 本卡汇总 21 篇论文的原件页码、逐字原句和执行入口（保留历史文件名 `nineteen-papers-execution-matrix.md` 以维持跨文档与历史日志零断链）。Aiyer 等的医疗结果偏见研究用于理解先审过程的本地复盘安排。Wheatcroft 的模拟比较用于理解概率评分的选择。[^aiyer_2023_outcome_bias][^wheatcroft_2019_scoring]
 
-## 19 篇学术原典全量执行落点与物理页码原句总矩阵
+## 21 篇学术原典全量执行落点与物理页码原句总矩阵
 
 > **上位主概念卡**：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
 
-### 4.2 19 篇学术原典全量执行落点、物理页码与英文原句总矩阵
+### 4.2 21 篇学术原典全量执行落点、物理页码与英文原句总矩阵
 
 > 页码以本地 PDF 文件第一张为第 1 页，含封面。外部 URI 沿用来源登记。执行列是【本地策略】导航，对应[十步推演 §3.1](../../SKILL.md)与[赛后复盘步骤 1.5–4.6](../../../post-review/references/01-%E8%AE%BA%E6%96%87%E4%B8%8E%E5%BA%84%E5%AE%B6%E5%A4%8D%E7%9B%98.md)。
 
@@ -165,6 +175,8 @@ not:
 | 17 | `goto_2026_oo_epc` | Goto, Takeishi & Yairi (2026) [arXiv:2604.17194](https://arxiv.org/abs/2604.17194) | **主宿主：[01](../features/de-vigging-oo-epc.md)**；协同：[pb/05](../playbooks/draw-compression-lock.md), [09](../playbooks/crushing-vig-suppression.md) | 推演第 2, 9 步；复盘步骤 3.6 | PDF p. 1 · *"Firstly, we propose an odds-only method to convert betting odds to probabilities without using historical data for model fitting."*[^goto_2026_oo_epc] |
 | 18 | `wilkens_2026_rolling` | Wilkens (2026) [doi:10.1177/22150218261416681](https://doi.org/10.1177/22150218261416681) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[05](scoring-and-bias-firewall.md) | 复盘步骤 4.6（滚动验证参考） | PDF p. 1 · *"The results show some robustness to modelling choices, though profitability varies considerably by season and bet type."*[^wilkens_2026_rolling] |
 | 19 | `winkelmann_2026_anomaly` | Winkelmann et al. (2026) [arXiv:2605.30209v2](https://arxiv.org/abs/2605.30209v2) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/01](../playbooks/head-fake.md), [08](../playbooks/late-whipsaw-wash.md), [11](../playbooks/deep-water-resistance.md) | 复盘 4b-②、4c-②（异常检测背景） | PDF p. 1 · *"A state-space modelling framework is employed to describe standard betting market dynamics and to predict expected betting volumes conditional on match characteristics."*[^winkelmann_2026_anomaly] |
+| 20 | `kaplun_2025_multimarket_devig` | Karimov, Koshkin, Kaplun & Butusov (2025) [doi:10.3390/math13243976](https://doi.org/10.3390/math13243976) | **主宿主：[01](../features/de-vigging-oo-epc.md)**；协同：[10](corp-calibration-decomposition.md), [pb/03](../playbooks/price-over-handicap.md), [表卡](kaplun-2025-zou-2020-tables.md) | 推演第 2 步跨市场一致性对照（不猜比分）；复盘步骤 3.6（ECE 分箱佐证） | PDF p. 1 · *"In this study, we present a novel approach that integrates estimates across multiple groups of betting markets to obtain more robust estimates of true probability."*[^kaplun_2025_multimarket_devig] |
+| 21 | `zou_2020_bayesian_inplay` | Zou, Song & Shi (2020) [doi:10.3390/app10082904](https://doi.org/10.3390/app10082904) | **主宿主：[08](../features/goal-processes-skellam.md)**；协同：[09](../features/lineup-bayesian-dynamics.md), [表卡](kaplun-2025-zou-2020-tables.md) | 推演第 5、8 步（反证边界：纯计数模型赛前/亚盘让球失效）；先验防过缩背景 | PDF p. 1 · *"Drawing upon a Bayesian method, this paper proposes a dynamic strength model which relaxes assumption of the constant teams’ strengths and permits applying in-match performance information to calibrate them."*[^zou_2020_bayesian_inplay] |
 
 ---
 ## 六、学术原典脚注与物理页码原句锚点
@@ -212,3 +224,5 @@ not:
 [^goto_2026_oo_epc]: Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models（arXiv:2604.17194，PDF 13 页）。PDF pp. 1–2、5–6。OO-EPC 用赔率推回使各结果达到相同盈利置信程度的概率，另提出用历史数据估参的 FL-GLM。足球样本为 2012–2024 年五家机构的 90,014 场。
 
 [^winkelmann_2026_anomaly]: *Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football*（arXiv:2605.30209v2，PDF 39 页）。PDF pp. 1–3、12、19–29。论文采用 Student-t 混合状态空间模型与一步预测伪残差标记异常；99.8% 分位数阈值标记 195 条注额观测，等额跟投 ROI 为 -40%。这些异常标记用于描述和筛查，不能证明知情优势或赛果操纵。
+[^kaplun_2025_multimarket_devig]: Karimov, Koshkin, Kaplun & Butusov (2025), *Domain-Driven Identification of Football Probabilities*（*Mathematics* 13, 3976，DOI `10.3390/math13243976`，PDF 22 页）。PDF pp. 1–6（359,035 场样本、Table 2 排除走水与四分盘）、pp. 12–19（Figures 1–5 校准与蒙特卡洛收敛、`sysID` 还原估值不直接单跑产生正 ROI）。见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)。
+[^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *A Bayesian In-Play Prediction Model for Association Football Outcomes*（*Applied Sciences* 10(8), 2904，DOI `10.3390/app10082904`，PDF 18 页）。PDF pp. 1、7–16（8 季英超与 950 场 SBOBet、$r=E(45)$ 先验防过缩、Table 2 赛前 `T=0` RPS `0.2210` 劣于赛前 `0.2020`、Figure 5 亚盘让球持续跑输 `-2.47%` 抽水）。见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)。

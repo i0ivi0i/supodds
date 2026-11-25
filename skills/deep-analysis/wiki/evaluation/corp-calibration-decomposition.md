@@ -10,7 +10,7 @@ tags:
   - chernoff-distribution
   - mincer-zarnowitz
 status: stable
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
 
 
 verified:
@@ -38,6 +38,11 @@ sources:
 
     x-authors: "Kaito Goto, Naoya Takeishi & Takehisa Yairi"
     year: 2026
+  - id: kaplun_2025_multimarket_devig
+    resource: https://doi.org/10.3390/math13243976
+    title: "Domain-Driven Identification of Football Probabilities (Mathematics 2025, 13, 3976, pp. 1–22, Figure 1)"
+    x-authors: "Artur Karimov, Aleksandr Koshkin, Dmitrii Kaplun & Denis Butusov"
+    year: 2025
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -70,7 +75,7 @@ not:
 
 论文讨论了人工分箱带来的估计问题。固定箱数与边界会影响图形；该文没有给出对所有预测分布都统一最优的固定箱数规则。[^dimitriadis_2021_corp]
 1. **分箱敏感性**。
-   同一尼亚美 EMOS 样本的 9、10、11 个等宽箱产生不同图形（图 2A–C，PDF 第 3–4 页）。10 箱图中的尖峰说明稀疏箱容易造成波动。
+   同一尼亚美 EMOS 样本的 9、10、11 个等宽箱产生不同图形（图 2A–C，PDF 第 3–4 页）。10 箱图中的尖峰说明稀疏箱容易造成波动。在 359,035 场、318.2 万注足球大样本上，Kaplun & Butusov (2025, Section 3.1, Figure 1) 同样证实：当分位箱数量在 20 至 120 间变动时，传统 ECE 数值与各去水方法排名出现明显交叉震荡，必须改以严格局部恰当评分与自适应分箱核验（实证图见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)）。[^kaplun_2025_multimarket_devig]
 2. **分解的适用边界**。
    论文第 5 页指出，经典 Murphy Brier 分解在离散口径下精确，不能径直套用到连续预测的任意分箱。原表 1（第 7 页）是二元评分规则表。
 3. **抽样不确定性**。
@@ -175,7 +180,7 @@ $$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC} \tag{9}$$
 
 ### 2.5 【本地策略】Mincer-Zarnowitz (1969) 残差诊断与四分类归因映射（`Noise / Gap-1 / Gap-2 / Gap-3`）
 
-赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。此处为本地策略；1969 年原典不在本地 19 篇 PDF 库中，本节不声称已据原典核验其细节。以下映射表是本系统归因口径。
+赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。此处为本地策略；1969 年原典不在本地 21 篇 PDF 库中，本节不声称已据原典核验其细节。以下映射表是本系统归因口径。
 
 $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k}, \qquad \text{或等价残差形式} \quad e_{i,k} = y_{i,k} - p_{i,k} = \alpha_k + (\beta_k - 1) p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k} \tag{13}$$
 其中 $\mathbf{z}_i$ 只用赛前可见特征。对给定回归设定检验 $H_0: \alpha_k=0,\beta_k=1,\boldsymbol{\gamma}_k=\mathbf{0}$。分解与回归结果是诊断线索。归因仍需核对样本、盘口和赛前证据。
@@ -215,6 +220,7 @@ $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i
    单场未打出平局不足以判定误校准或确定具体错因。先按当时证据核对反证。
 3. **Step 3（滚动样本池 PAV 保序重校准与 `MCB - DSC + UNC` 分解）**：
    在累计样本池（按主胜、平局、客胜三端分别排序）上运行第 2.1 节的 PAV 算法，得出保序校准序列 $\hat{\mathbf{c}}$，按公式（10）与（11）精确计算 $\text{MCB}$、$\text{DSC}$ 与 $\text{UNC}$，并对比 `最终判断概率` 相对于 `市场去水概率` 是否实现了**净评分改善（$\Delta \bar{S} = \bar{S}(\mathbf{p}^{\text{final}}) - \bar{S}(\boldsymbol{\pi}^{\text{mkt}}) < 0$）**。
+   - **【本地策略】平局分桶与分联赛独立审计（Draw one-vs-rest MCB Check；源自非同行评审社区工程最佳实践线索）**：累计样本充足时，必须将**平局一对其余（Draw one-vs-rest）**及不同进球率联赛分层单列核对 $\text{MCB}$ 与可靠性偏差，防止整体 1X2 看似校准良好却掩盖平局或低分盘口上的系统性低估（单场未平仍绝不降权）。
 4. **Step 4（Mincer-Zarnowitz 正交性与四分类归因落盘）**：
    结合第 2.5 节诊断线索、样本外核验和当时的赛前证据记录复盘归因。
 
@@ -231,7 +237,7 @@ $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)
    - 五大盘口层级与总进球/净胜球几何互锁：[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)
-   - 结果偏见双盲隔离、Wheatcroft 局部评分规则与 19 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
+   - 结果偏见双盲隔离、Wheatcroft 局部评分规则与 21 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
    - 条件预测能力检验（CPA）与随时有效序贯 e-进程：[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)
    - 预测评估反模式防线与德甲多赛季滚动样本外验证：[rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)
    - 逆向诱导与平局压缩锁死战法：[reverse-inducement](../playbooks/reverse-inducement.md)、[draw-compression-lock](../playbooks/draw-compression-lock.md)
@@ -243,3 +249,4 @@ $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i
 [^dimitriadis_2021_corp]: Dimitriadis、Gneiting 与 Jordan（2021），*Stable reliability diagrams for probabilistic classifiers*，PNAS 118(8)，e2016191118。PDF 共 10 页，计算见第 5–6 页，附录 C 的定理 1–2 在第 9 页。实证见 [dimitriadis-2021-tables](dimitriadis-2021-tables.md)。
 [^wheatcroft_2019_scoring]: Wheatcroft（2019），*Evaluating probabilistic forecasts of football matches: the case against the ranked probability score*，doi:10.1515/jqas-2019-0089。
 [^goto_2026_oo_epc]: Goto、Takeishi 与 Yairi（2026），*Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models*，arXiv:2604.17194v1。PDF 第 8–9 页，见 [goto-2026-tables](goto-2026-tables.md)。
+[^kaplun_2025_multimarket_devig]: Karimov, Koshkin, Kaplun & Butusov (2025), *Domain-Driven Identification of Football Probabilities*, *Mathematics* 13, 3976, DOI: `10.3390/math13243976`, Section 3.1, Figure 1；见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)。

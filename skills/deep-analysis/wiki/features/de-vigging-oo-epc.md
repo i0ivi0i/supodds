@@ -11,8 +11,8 @@ tags:
   - collusion-operators
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:28:44Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-25T11:45:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -56,6 +56,11 @@ sources:
   \ pp. 1–10, Table I–X)"
     x-authors: "Purnachandra Mandadapu"
     year: 2024
+  - id: kaplun_2025_multimarket_devig
+    resource: https://doi.org/10.3390/math13243976
+    title: "Karimov, Koshkin, Kaplun & Butusov (2025) — Domain-Driven Identification of Football Probabilities (Mathematics 13, 3976, pp. 1–22, Tables 1–2, Figures 1–5)"
+    x-authors: "Artur Karimov, Aleksandr Koshkin, Dmitrii Kaplun & Denis Butusov"
+    year: 2025
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-15T07:40:00Z"
@@ -164,6 +169,15 @@ Egidi 研究的是基础归一化或 Shin 后的赔率信息先验。Mandadapu �
 - **Property 6**：*当移除归一化分母（即假定 $\sum_{j=1}^{k} \hat{Y}_{ij} = 1$）并将 $\beta$ 替换为逐场参数向量时，FL-GLM 退化为幂律去水法（Algorithm 4）：$\bar{\hat{Y}}_i = x^{-\beta}$。*
 - **Proposition 7（对数损失与赔率比）** 对同一赛果，若 $L_B-L_A=\ln(O_B/O_A)$，则 $O_B/O_A=\exp(L_B-L_A)$。均值差对应几何平均比率。该式不包含实际投注份额，不能直接给出庄家现金毛利。原文第 7 页的比值方向与所写指数符号有出入，此处按定义推导。[^goto_2026_oo_epc]
 - **双幂平局扩展（PDF 第 11 页）** 属于未来工作。作者假设若平局冷热偏差更弱，拟合出的平局幂小于决胜幂。该稿未报告双幂扩展的实证结果。[^goto_2026_oo_epc]
+
+### 2.5 跨市场联合去水一致性探针（Kaplun & Butusov 2025）与使用边界
+
+Karimov、Koshkin、Kaplun 与 Butusov（2025）在 359,035 场比赛上将单个互斥组的去水外推升级为跨市场联合反演（`sysID`）：将胜平负、双选、双方进球、大小球与半数让球等所有已知玩法联立为对未知比分分布的约束方程，并以 Dixon–Coles 参数向量 $(\lambda_1, \lambda_2, \rho)$ 在 $G_{\max}=50$ 网格上通过 `L-BFGS-B` 最小化加权平方残差和。其在 Bootstrap BS/Log-Loss、全分箱 BSS 与蒙特卡洛累积利润收敛上均优于 11 种单市场去水方法（实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)）。[^kaplun_2025_multimarket_devig]
+
+**三道项目隔离防线（严禁越界）**：
+1. **玩法范围限制**：原文 Table 2 与 §2.2 明确**排除**含走水退本（push/void）的整数盘及亚洲四分之一盘（仅保留 $P = n + 0.5$ 半数线）；跨市场核对四分之一亚盘时仍须结合 [欧亚双盘理论折算标尺](asian-handicap-euro-mapping.md)。[^kaplun_2025_multimarket_devig]
+2. **仅作庄家估值复原，不可单跑盈利**：原文 §3.3 明言该方法旨在贴近单一做市商内部真值估计，受 5–15% 抽水压制，不能仅靠还原概率单独产生正 ROI；实操中异常大残差（原文 `<1%` 极值场）只作“**单边市场与其余盘口内禀矛盾探针**”。
+3. **【本地策略】守死 2026-10-29 暂停独立泊松边界**：跨市场一致性概念仅用于反审 `1X2 + 亚盘 + 大小球` 之间是否矛盾与是否充分吸收流动性；**严禁**借反演所得 $(\lambda_1, \lambda_2, \rho)$ 绕开三端对质、直接预测单场比分或裁决胜平负（见 [goal-processes-skellam](goal-processes-skellam.md)）。
 ---
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
@@ -208,3 +222,4 @@ Table 1（第 8 页）中 OO-EPC 在 Bet&Win、Interwetten、Pinnacle 的对数�
 [^kaunitz_2017_mispricing]: Kaunitz 等，arXiv:1710.02824v2，PDF 第 6–9 页。[原典证据表](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)
 [^egidi_2018_bayesian_odds]: Egidi 等，arXiv:1802.08848，PDF 第 7–14 页。[原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting* (`arXiv:2403.16282`), pp. 1–10；见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。
+[^kaplun_2025_multimarket_devig]: Karimov, Koshkin, Kaplun & Butusov (2025), *Domain-Driven Identification of Football Probabilities* (`Mathematics` 13, 3976, DOI: `10.3390/math13243976`), pp. 1–22；实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)。

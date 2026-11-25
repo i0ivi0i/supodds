@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: 庄家做市知识库
-description: 足球庄家做市精算、欧亚大小球跨市场定价、11张因果战法树与19篇学术原典评估校准知识包；用于赛前推演按需路由与赛后复盘归因审计。
+description: 足球庄家做市精算、欧亚大小球跨市场定价、11张因果战法树与21篇学术原典评估校准知识包；用于赛前推演按需路由与赛后复盘归因审计。
 ---
 
 # 庄家做市知识库
@@ -72,8 +72,8 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 ## 五、评估校准层与原典证据
 
 * [评估与原典证据](evaluation/index.md)
-* [概率预测评估、结果偏见隔离、严格局部评分规则与 19 篇学术原典总矩阵](evaluation/scoring-and-bias-firewall.md)
+* [概率预测评估、结果偏见隔离、严格局部评分规则与 21 篇学术原典总矩阵](evaluation/scoring-and-bias-firewall.md)
 * [CORP 保序回归可靠性图、PAV 相邻违背者合并算法与 MCB-DSC-UNC 精确分解](evaluation/corp-calibration-decomposition.md)
 * [条件预测能力检验（CPA）、博弈论置信序列与随时有效序贯 e-进程](evaluation/regime-drift-cpa-eprocess.md)
 * [预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证](evaluation/rolling-validation-anti-leakage.md)
-* [19 篇学术原典执行落点与英文原句总矩阵](evaluation/nineteen-papers-execution-matrix.md)
+* [21 篇学术原典执行落点与英文原句总矩阵](evaluation/nineteen-papers-execution-matrix.md)

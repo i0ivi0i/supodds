@@ -11,8 +11,8 @@ tags:
   - negative-binomial
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-25T11:45:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -24,13 +24,18 @@ sources:
     x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
     usage_count: 196
+  - id: zou_2020_bayesian_inplay
+    resource: https://doi.org/10.3390/app10082904
+    title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, pp. 1–18, Tables 1–2, Figures 1–6)"
+    x-authors: "Qingrong Zou, Kai Song & Jian Shi"
+    year: 2020
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
 not:
-  - term: 单凭公开伤停名单做散户式实力扣减或在临盘逆势设防时拿伤停给爆冷背锅
-    why: 公开伤停可能已进入报价，跨流派的后续变化可以提供反证。
-    instead: "【本地策略】记录消息首次可见时间、官方首发和对应盘赔快照，参考 [分层设防](../playbooks/tiered-defense-mismatch.md)。"
+  - term: 单凭公开伤停名单做散户式实力扣减或在临盘逆势设防时拿伤停给爆冷背锅，或在市场赔率上重复叠加已定价基本面（Double Counting）
+    why: 公开伤停、旅途、天气与近期体能大概率已被收盘赔率定价吸收，在倍率基准上再叠加主观扣分属于重复计价，会把估计拉离公允终盘；跨流派的后续变化可以提供反证。
+    instead: "【本地策略】执行零重复计价防线：记录消息首次可见时间、官方首发和对应盘赔快照，确认该基本面是否已在盘赔位移中提前消化，参考 [分层设防](../playbooks/tiered-defense-mismatch.md)。"
   - term: 对跨阶段攻防状态采用固定权重
     why: Macrì 等用随时期且随攻防类型变化的精度控制向前期状态收缩的程度。
     instead: "按所处阶段核对数据与市场信息，参考 [盘赔时序](odds-timeseries-dynamics.md)。"
@@ -45,11 +50,11 @@ not:
 
 ### 1.1 分期攻防状态与自适应历史借力（Time-Weighted Dynamic Evolution）
 
-Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力以上一期为中心，估计分时期、分攻防的演化精度。精度高时更多借用上期信息，精度低时让本期数据有更大影响（PDF 第 6–9 页）。[^macri_2025_dynamic]
+Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力以上一期为中心，估计分时期、分攻防的演化精度。精度高时更多借用上期信息，精度低时让本期数据有更大影响（PDF 第 6–9 页）。[^macri_2025_dynamic] 对照 Zou 等（2020，Section 3.3）在滚球共轭 Gamma 模型中的实证发现：按经验方差拟合形状参数会落入 $r\in(30,150)$ 导致严重过度收缩（几乎不吸收实时新信息），经验贝叶斯（$r_h\approx 3, r_a\approx 5$）亦会压低客队更新，改用半程预期量级 $r_1=E_H(45), r_2=E_A(45)$ 方可平衡历史先验与增量证据（注：该设置仅作跨阶段信息衰减背景参考，不直接套用赛前或亚盘让球）。[^zou_2020_bayesian_inplay]
 
-### 1.2 伤停不背锅律（Anti-Injury-Bait）的证据边界
+### 1.2 伤停不背锅律与零重复计价防线（Anti-Injury-Bait & No Double Counting）
 
-**【本地策略】** 先登记消息首次公开时刻、实际首发、替补角色及各机构报价的物理时间。区分早已公开的伤停与公布首发后新增的信息。若市场与伤停叙事相反，继续核对亚盘、欧指与大小球，并记录支持、反证和筹码假设。Macrì 等的研究粒度是半季，未估计赛前小时窗口或球员伤停的因果效应。[^macri_2025_dynamic]
+**【本地策略】** 先登记消息首次公开时刻、实际首发、替补角色及各机构报价的物理时间。区分早已公开的伤停与公布首发后新增的信息。遵循实务【非同行评审社区工程线索】中的**零重复计价（Double Counting）边界**：旅途疲劳、天气与早先已知伤停/裁判倾向等赛前可公开要素，大概率已充分反映于尖锐市场初终盘报价之中；在去水赔率基座之上再次叠加人工主观加减分，往往只会把均值推离公允终盘而不带来真实信息增量。若市场与伤停叙事相反，继续核对亚盘、欧指与大小球，并记录支持、反证和筹码假设。Macrì 等的研究粒度是半季，未估计赛前小时窗口或球员伤停的因果效应。[^macri_2025_dynamic]
 ---
 
 ## 二、数学模型、定理与核心公式推导
@@ -110,3 +115,4 @@ Tables 1–2 报告 Brier／ACP（PDF 第 12–13 页），Tables 3–4 报告 R
 ## 六、学术原典脚注与物理页码原句锚点
 
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 2–9、12–13、18、21–22 页。见 [原典证据表](../evaluation/macri-2025-tables.md)。
+[^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *Applied Sciences* 10(8), 2904, DOI: `10.3390/app10082904`, PDF Section 3.3, pp. 7–8; 实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)。
