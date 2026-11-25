@@ -1,0 +1,122 @@
+worker_receipt: { state: "completed", matchId: "3073111", evo_task_id: "task_632d4af3cff54ed9918fa64b118e4cb6", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073111.db", db_sha256: "8b4f31a6fd006a89c0cc9cb6d84add48a6e6bef9f1e9600dfe8a9250dc7052b9" }
+announce:
+  comprehensive_assessment:
+    match_header: "周三009 | 3073111 | 巴黎圣日耳曼 vs 罗马 | 开球 2026-11-26 04:00 | 分析 2026-11-25 21:22"
+    picks: { 1x2_primary: "胜", 1x2_secondary: "平", ah: "罗马 +1.25（竞彩让平/让负）", ou: "首选大 3.5; 次选小 3.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 65.3% / 平 19.0% / 负 15.7%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指全市场同步去泡沫：20/20非体彩欧指主胜升水、客胜降赔，平博177从1.26/6.09/8.6(77.9%)调整至1.51/4.88/5.81(65.3%)，必发2同步为1.52/5.1/6.6(65.7%)，尖锐与交易所差<0.8pp无背离。"
+      - "亚盘退档且0/7主低水：由初盘1.5/2(1.75)与1.5退至1/1.5(1.25)，最新易胜博1.05、平博1.04、皇冠1.03、Bet365 1.00、澳彩/188Bet 0.99、马会0.90，客+1.25低水0.82~0.90。"
+      - "欧亚档位差与大球定位：平博65.3%按七级标尺对应-1.0档(61%-66%)，实盘卡-1.25满水；大小球稳守3.5(6/7大球0.75~0.93)，预示开放对攻而非净胜2球以上零封。"
+      - "双边伤停对冲：巴黎缺两名主力边锋(14杜埃、7克瓦拉茨赫利亚，均ACL撕裂)；罗马缺4名中前及后防球员(0巴、2伦希、26巴勒迪、7佩莱格里尼)。"
+    doubts:
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]，距开球约7小时尚未见临盘首发后最后一轮资金压向。"
+      - "亚盘退至-1.25后上盘仍处0.99~1.05满水区(皇冠delta_w_late=+0.13)，若临盘进一步退至-1.0或平博升破1.60则存在真弃守平/负风险。"
+    contradictions:
+      - "【欧-亚错位】：欧指1.51(65.3%)对应一球(-1.0)区间，但亚盘仍停-1.25挂满水，借1球小胜输半结构收割上盘筹码。"
+      - "【外围-体彩剪刀差】：平博177主胜1.51(96.22%返还率) vs 体彩1129主胜1.30(87.81%返还率)，体彩低开0.21属封闭池防串关穿仓。"
+    confidence: "中"
+    risks:
+      - "伤停缺阵边锋削弱巴黎攻坚破密集能力，若罗马收缩或反击率先破门，1X2主胜首推可能被1:1/2:2冷平或0:1爆冷击穿。"
+      - "大球3.5门槛偏高，若罗马因中前场缺巴与佩莱格里尼导致进攻哑火，比赛可能收敛为2:0或1:0小胜。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073111", league: "欧冠杯", homeTeam: "巴黎圣日耳曼", awayTeam: "罗马", kickoffTime: "2026-11-26 04:00", analysisTime: "2026-11-25 21:22" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "深盘 ; half_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "t0 11-05 13:15 1.5/2@0.94/0.85 -> t_mid 11-23 20:34 1/1.5@0.93/0.97 -> t_latest 11-25 18:45 1/1.5@1.04/0.89 (平博47); 皇冠3: 1.5@1.04->1/1.5@1.03/0.86; 易胜博12: 1.5@0.93->1/1.5@1.05/0.88"
+      euro_1x2: "t0 11-05 13:15 1.26/6.09/8.6 -> t_ext 11-25 17:05 1.52/4.83/5.81 -> t_latest 11-25 20:28 1.51/4.88/5.81 (平博177); Bet365: 1.25/5.5/12.0->1.48/4.5/6.25; 必发2: 1.38/6.0/7.4->1.52/5.1/6.6"
+      ou_line_water: "t0 11-05 13:15 3.5@0.81/0.98 -> t_ext 11-25 02:45 3.5/4@1.04/0.83 -> t_latest 11-25 20:28 3.5@0.93/0.97 (平博47); 皇冠3: 3.5@0.86->3.5/4@1.03->3.5@0.92/0.96; 马会48: 3.5/4@0.89->3.5@0.75/0.95"
+      tier_divergence: "尖锐(177/47: 1.51胜/65.3%, -1.25@1.04) vs 商业(545: 1.50胜/-1.25@1.03; 281: 1.48胜/-1.25@1.00; 12: -1.25@1.05) vs 交易所(2: 1.52/5.10/6.60, 65.7%/19.4%/14.9%, 差<0.8pp无背离) vs 体彩(1129: 1.30/5.15/5.70, 较177主胜低0.21)"
+      tension_scalars: { delta_p_pin: "-12.64%", revert_ratio: "20/20升主胜 / 0/7亚盘主低客高 | delta_w_late: +0.01~+0.13 (皇冠+0.13, 马会+0.09, 188Bet+0.04, 平博+0.01) | delta_over_late: -0.04~0.00 (马会-0.04, 易胜博-0.02, 平博-0.01)", ah_euro_gap: "欧指1.51(65.3%)对应-1.0档，实盘维持-1.25高水1.04，深0.25档且以满水补偿" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 2, conflict_winner: "residual", conflict_reason: "路由4(false-favorite-trap)与路由7/10(multi-book-consensus-collapse+asian-handicap-euro-mapping)同时激活：虽然AH退至-1.25且挂0.99~1.05满水、OU=3.5预示对攻穿盘难，但平博(65.3%)与必发(65.7%)零背离且受让不败仅34.7%<50%，按三端对质裁决1X2首选主胜/次选平局对冲，AH/让球防线按路由4取罗马+1.25(让平/让负)" }
+    wiki_hits:
+      - { role: "primary", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", trigger: "2026-11-23~11-25 亚盘由-1.75/-1.5退至-1.25且0/7主低水(易胜博1.05/平博1.04/皇冠1.03/Bet365 1.00)、欧指20/20升主胜、OU稳守3.5", not_check: "未触发not:#1(未临盘回压至<=0.85低水)与not:#2(OU=3.5>=3.25); 但平博/必发65.3%-65.7%高主胜率及零背离限制其仅作用于AH+1.25防线而不反推1X2主负居首", effect: "锁定后台让球防线为罗马+1.25（竞彩让平/让负），防范赢1球输半及2:2高比分平局，1X2次选锁平且信心降为中" }
+      - { role: "residual", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "主胜", trigger: "2026-11-25 20:26~20:28 平博177(65.3%)与必发2(65.7%)差仅0.39pp，20/20非体彩仍主低客高，体彩1129(1.30)孤立杀水较177低0.21", not_check: "排除not:#1(非0.0/-0.25浅盘，不直接套用浅盘参数)与not:#2(体彩低赔不否决外围共识); 0/7主低水限制主胜仅保90分钟独赢而不敢深穿", effect: "将1.26->1.51定性为双主力边锋ACL缺阵后的去泡沫重定价而非崩盘弃守，保留主胜为1X2独立最优首选" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", trigger: "§2.5七级折算: 平博65.27%(1.51)属一球(-1.0, 61%-66%)区间，实盘维持-1.25满水(1.04)", not_check: "依§2.2走盘欠识别定理(缺净胜球P_S1独立分布)，未填精确w_fair(-1.25)与数值残差，仅作档位尺度对齐", effect: "解释-1.25高水与-1.0档差来自净胜1球输半边界，支撑1X2选胜/平而让球选罗马+1.25的分离决策" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_632d4af3cff54ed9918fa64b118e4cb6"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-25/3073111.db"
+      db_sha256: "8b4f31a6fd006a89c0cc9cb6d84add48a6e6bef9f1e9600dfe8a9250dc7052b9"
+      odds_cutoff: "2026-11-25T20:59:54+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q1_3073111", count_event_id: "q1_3073111", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家汇总)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073111", count_event_id: "q2_3073111", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073111", count_event_id: "q2_3073111", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7CID外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073111", count_event_id: "q3_3073111", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7CID关键帧)", table: "亚盘变盘", expected_rows: 59, observed_rows: 59, state: "present", event_id: "q5_3073111", count_event_id: "q5_3073111", result: "ok; truncated=false" }
+        - { dimension: "大小球(7CID外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073111", count_event_id: "q4_3073111", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: 58, observed_rows: 58, state: "present", event_id: "q6_3073111", count_event_id: "q6_3073111", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073111+2026-11-25T21:22+08:00", odds_companies_time: "21 Euro + 7 AH + 7 OU @ cutoff 2026-11-25T20:59:54+08:00 (snapshot 2026-11-25T20:58:54+08:00)", injury_source: "球队基本情况(伤停6条, 阵容未发布0行)" }
+    decision:
+      context: { injury_verification: "主队巴黎圣日耳曼伤停2名主力边锋(14杜埃、7克瓦拉茨赫利亚，均十字韧带撕裂)；客队罗马伤停4名中后场及前腰(0巴后腰受伤、2伦希右后卫内收肌损伤、26巴勒迪中卫受伤、7佩莱格里尼前腰腘绳肌拉伤)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]", motivation: "欧冠关键战，巴黎主场需三分抢排位，罗马残阵客战依托对攻反击或守一球底线", not_collected: "按设计不采集" }
+      primary: "胜"
+      secondary: "平"
+      three_dimensions: { winner: "主胜优先(平博65.3%/必发65.7%)，平局(19.0%/20.1%Bet365)次选对冲", margin: "亚盘-1.25(1/1.5)高水1.04且0/7主低水，退盘防赢1球输半或打平，取罗马+1.25（竞彩让平/让负）", total_goals: "3.5高位稳守且6/7大球中低水(0.75~0.93)，首选大3.5，次选小3.5" }
+      probabilities: { home: 0.653, draw: 0.190, away: 0.157, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 深盘退档满水阻上/防一球小胜：初盘平博47/Bet365/188Bet开1.5/2(0.88~0.94)，11-23全线退至1/1.5(-1.25)，最新易胜博1.05、平博1.04、皇冠1.03、Bet365 1.00、澳彩/188Bet 0.99，亚盘主低客高0/7，皇冠delta_w_late=+0.13(谷点距最新8.4h)。", evidence: "Query #3/#5: 7/7实到。平博47: 11-05 13:15 1.5/2@0.94/0.85 -> 11-23 02:05 1.5@1.07 -> 11-23 20:34 1/1.5@0.93 -> 11-25 18:45 1/1.5@1.04/0.89(delta_w_late=+0.01); 皇冠3: 11-25 12:03 1/1.5@0.90 -> 20:27 1.03/0.86(+0.13); 易胜博12: 20:30 1/1.5@1.05/0.88。" }
+      - { step: 2, name: "欧指", answer: "[W2] 非体彩20/20同步升主胜降客胜、压平赔，尖锐与交易所零背离：平博177由1.26/6.09/8.6(77.9%)去泡沫至1.51/4.88/5.81(65.3%/19.0%/15.7%)，必发2同步为1.52/5.1/6.6(65.7%/19.4%/14.9%)，体彩1129压在1.30/5.15/5.70。", evidence: "Query #2 & devig_oo_epc_batch: FULL(21/21), 非体彩主低客高20/20, 主胜0降/20升, 客胜20降/0升。Bet365(281): 1.25/5.5/12.0->1.48/4.5/6.25(66.2%/20.1%/13.8%); 皇冠(545): 1.43/5.5/6.2->1.50/5.1/5.6(65.7%/18.1%/16.3%); 马会(432): 1.27->1.33(72.3%)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 3.5超大球定调开放对攻：全市场11-05~11-21开3.5，11-25早间曾冲3.5/4高水(1.02~1.04)，14:57回落至3.5后大球贴水企稳中低水(0.75~0.93)，delta_over_late为-0.04~0.00，预示罗马大概率有进球贡献。", evidence: "Query #4/#6: 7/7实到。平博47: 11-05 3.5@0.81 -> 11-25 02:45 3.5/4@1.04 -> 14:57 3.5@0.94 -> 20:28 3.5@0.93/0.97; 188Bet: 3.5@0.88/0.92; Bet365: 3.5@0.90/0.95; 马会48: 3.5@0.75/0.95。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "洲际欧冠杯主场名气深盘对阵意甲劲旅：巴黎主场受散户高看(体彩压至1.30)，需做Tversky小数定律与Gilovich热手审计，谨防将名气与早盘1.26自动等同于净胜两球穿盘。", evidence: "Query #1: 3073111 欧冠杯 巴黎圣日耳曼 vs 罗马 (2026-11-26 04:00); 无主场全胜穿盘背书，赛前欧指主胜下调12.64pp。" }
+      - { step: 6, name: "伤停", answer: "[W4] 伤停贴标【定价已消化】+【真弃守出货边界（仅限穿盘端）】：巴黎失双主力边锋(14杜埃ACL、7克瓦拉茨赫利亚ACL)，罗马失4名中后及前腰(0巴、2伦希、26巴勒迪、7佩莱格里尼)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。", evidence: "Query #1: 主队伤停2人(边路爆破锐减解释为何退至-1.25且欧赔升至1.51)，客队伤停4人含中卫右卫后腰解释为何OU仍坚挺在3.5大球。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 三组交叉核对：【欧-亚】存在0.25档浅深差(欧1.51对应-1.0而亚盘卡-1.25高水1.04)；【亚-大】-1.25高水配3.5大球说明即使主胜也易呈2:1/3:2对攻赢1球或2:2冷平；【欧-大】欧赔升主压平与3.5大球共振放大高比分平局可能。引Constantinou(2022)跨市场效率差与Levitt(2004)净赔付定律：恒定坚守后台亚盘净胜球底线，让球取罗马+1.25。", evidence: "平博65.3%对应asian-handicap-euro-mapping§2.5之-1.0档(61%-66%)，实盘-1.25满水(1.04)且亚盘主低客高0/7，1X2与AH结算边界分离。" }
+      - { step: 8, name: "变动", answer: "三市场时序高度共振：t0(11-05)深让-1.75/1.26 -> t_mid(11-23)因主力伤停及资金修正统一退-1.25 -> t_latest(11-25 17:05~20:54)亚盘上盘水位推至0.99~1.05满水、欧指20/20齐升主胜(1.51)压平(4.88)、大小球冲3.5/4回落稳守3.5低水，呈现主胜保底但穿盘乏力的全市场共识。", evidence: "Query #2/#3/#4时间序列均以2026-11-23及2026-11-25 14:55~20:54为两段拐点；体彩1129仅1.30不动属于隔离池行为，不作反向加权。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端支撑与风险：【胜】支撑=平博65.3%/必发65.7%高主胜共识+罗马后防伤3主力(伦希/巴勒迪/巴)，风险=巴黎失双边锋且欧赔升12.64pp、高水筹码拥挤；【平】支撑=平赔全线下压(平博6.09->4.88, Bet365 5.5->4.5 20.1%)+3.5大球高比分方差(2:2/1:1)，筹码相对真空，风险=罗马残阵难撑90分钟；【负】支撑=客赔20/20全降(8.6->5.81)属筹码真空甜点，风险=15.7%低绝对概率与必发14.9%未跟进。定1X2胜/平、AH罗马+1.25（让平/让负）。", evidence: "devig_oo_epc_batch 8核最新去水一致指向主胜65.3%-72.3%居首、平局14.8%-20.1%居次；AH 0/7主低水支持受让+1.25不败或输半。" }
+      - { step: 10, name: "风险", answer: "专项风险为缺首发(0行)与巴黎双边锋缺阵导致破密集效率下降；定量触发F1/F2即时降级或切平。落槌六问：1)看到欧指20/20升至1.51去泡沫+亚盘退-1.25挂满水0/7低水+OU 3.5对攻；2)可能错在把去泡沫当成安全主胜而低估巴黎缺双边锋被罗马2:2/0:1爆冷；3)1X2最弱端是客胜(15.7%且必发仅14.9%)，AH最弱端是巴黎-1.25(0/7低水且赢1球输半)；4)矛盾在欧指1.51对应-1.0而亚盘卡-1.25高水以及体彩1.30低开；5)信息齐备FULL(21/21)故不停线，因缺首发与满水降信心至中；6)若主场边路概率再降>=15%，用1X2次选平+AH罗马+1.25完全覆盖1球小胜与平局。", evidence: "F1(1.62/-1.0)与F2(新增伤停或平赔<=4.50)可量化复核；当前65.3%主胜与+1.25受让组合已完成>=15%波动对冲。" }
+    mechanism:
+      graph_genes: "[路由4:false-favorite-trap, 路由7:crushing-vig-suppression, 欧亚折算:asian-handicap-euro-mapping] | 演绎链：初盘-1.75/1.26 -> 巴黎双边锋ACL缺阵致欧指20/20升至1.51(65.3%对应-1.0) -> 亚盘退-1.25仍挂0.99~1.05满水且0/7主低水+OU3.5 -> 1X2主胜/平对冲，AH取罗马+1.25(让平/让负)"
+      contract_card:
+        selection_and_exclusion: "1X2选胜(65.3%)为首选、平(19.0%, Bet365压至4.50/20.1%)为次选对冲，排除客胜首选(仅15.7%且必发14.9%无交易所背离)；让球盘取罗马+1.25（竞彩让平/让负），排除巴黎-1.25(0/7主低水且赢1球输半)。"
+        key_decision: "利用1X2(胜/平)与亚盘(-1.25让平/让负)的结算结构分离：承认巴黎90分钟赢球概率仍居主导(65.3%)，同时用罗马+1.25吃掉最核心的净胜1球(2:1/3:2赢半)与平局(2:2/1:1全赢)区间。"
+        bookmaker_hypothesis: "假设国内及大众散户受巴黎主场名气吸引大量集中主胜与让球穿盘筹码，体彩1129被迫压低主胜至1.30防串关穿仓；外围庄家假设失去双边锋的巴黎净胜>=2球概率下降，通过将亚盘退至-1.25并挂1.00~1.05满水派发上盘筹码，使净胜1球或平局时庄家实现净赔付极小化。"
+        competing_explanation: "竞争解释为巴黎失去杜埃与克瓦拉茨赫利亚后并非单纯去泡沫，而是真弃守出货（若临盘平博继续升破1.62或退至-1.0高水则平/负爆冷概率急升）；反之若临盘压低至-1.25低水<=0.88则属于强行洗盘后大胜。"
+        net_payout_logic: "若筹码集中在巴黎-1.25与主胜：1)巴黎2:1/3:2赢1球时，外围庄家在-1.25上全收半注上盘筹码且3.5大球兑付合理；2)若打成2:2/1:1，1X2高关注主胜与让球上盘双杀，达到跨市场净赔付最优。"
+        evo_block: "【无违背·全量通过】20项resolve约束全部通过(skipped=[])；1129体彩1.30 vs 平博1.51剪刀差(-0.21)已物理隔离，不因体彩杀水抹杀65.3%主胜，同时借亚盘0/7低水落实罗马+1.25防线。"
+        derivation_chain: "Query#1双边伤停(主失双边锋/客失4中后场) -> Query#2 20/20欧升主胜(1.26->1.51, 65.3%/19.0%/15.7%)与必发65.7%零背离 -> Query#3/#5 -1.75退-1.25挂0.99~1.05满水(0/7主低水) -> Query#4/#6 OU稳守3.5低水 -> 落槌胜/平 + 罗马+1.25（让平/让负）。"
+    falsifiers:
+      - { id: "F1", statement: "若临盘平博欧指主胜升破1.62（去水主胜<60%）或亚盘继续退至-1.0高水>=1.02，撤回主胜首选改由平局居首", metric: "平博177最新主胜赔率 / 平博47最新让球盘口与主水", trigger: "odds_home >= 1.62 OR (ah_line == '1' AND water_home >= 1.02)", deadline: "2026-11-26T03:55:00+08:00", source: "欧指(177) / 亚盘变盘(47)" }
+      - { id: "F2", statement: "若首发确认巴黎中前场再添核心缺阵且必发平赔下破4.50同时OU退至3.0，主胜降级并强化冷平/受让不败", metric: "球队基本情况(阵容) / 必发2平赔 / 平博47大小球盘口", trigger: "missing_core_lineup >= 3 AND betfair_draw <= 4.50 AND ou_line <= 3.0", deadline: "2026-11-26T03:55:00+08:00", source: "球队基本情况(阵容) / 欧指(2) / 大小球变盘(47)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为巴黎失去杜埃与克瓦拉茨赫利亚后边路撕裂力严重受损，而罗马虽残阵仍借助3.5大球预示的开放节奏打穿防线逼出2:2甚至客胜爆冷，欧指1.26升至1.51实为做市商对巴黎统治力滑坡的真弃守而非去泡沫。"

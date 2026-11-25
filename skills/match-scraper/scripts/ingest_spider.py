@@ -975,7 +975,7 @@ def _map_match_state(state_code: str) -> tuple[str, str]:
 
 def parse_jc_feed(text: str) -> tuple[list[dict[str, Any]], dict[str, dict[str, str]]]:
     """Deterministically parse bf_jc.txt or JcResult.aspx ($ / ! / ^ delimited)."""
-    cleaned = text.strip()
+    cleaned = text.lstrip("\ufeff").strip()
     if not cleaned or "$" not in cleaned:
         return [], {}
     domains = cleaned.split("$")
@@ -1091,7 +1091,7 @@ def _fetch_text_via_scrapling(
         with FetcherSession(**session_kwargs) as session:
             resp = session.get(url, **req_kwargs)
             raw = resp.body if isinstance(resp.body, bytes) else str(resp.body).encode("utf-8")
-            text = raw.decode("utf-8", errors="replace")
+            text = raw.decode("utf-8-sig", errors="replace")
             return int(resp.status), text, ""
     except Exception as exc:
         if not http1:
@@ -1102,7 +1102,7 @@ def _fetch_text_via_scrapling(
                 with FetcherSession(**session_kwargs) as session:
                     resp = session.get(url, **req_kwargs)
                     raw = resp.body if isinstance(resp.body, bytes) else str(resp.body).encode("utf-8")
-                    text = raw.decode("utf-8", errors="replace")
+                    text = raw.decode("utf-8-sig", errors="replace")
                     return int(resp.status), text, ""
             except Exception as exc2:
                 return 0, "", f"{type(exc2).__name__}:{exc2}"

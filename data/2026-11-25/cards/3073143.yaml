@@ -1,0 +1,121 @@
+worker_receipt: { state: "completed", matchId: "3073143", evo_task_id: "task_a07726437850438dbaa607a94db509c0", ontology_version: "ontology_v10", db_path: "data/2026-11-25/3073143.db", db_sha256: "4b2738c1ebd4f975a5b9ff0168a4473ffabc4b38ffdea876b564b14613b34fc2" }
+announce:
+  comprehensive_assessment:
+    match_header: "周三005 | 3073143 | 葡萄牙体育 vs 曼彻斯特联 | 开球 2026-11-26 04:00 | 分析 2026-11-25 21:12"
+    picks: { 1x2_primary: "负", 1x2_secondary: "胜", ah: "曼彻斯特联 0", ou: "首选大3.0; 次选小3.0" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 36.19% / 平 25.26% / 负 38.54%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "欧指21/21满覆盖且核心4家齐备，平博(177)去水客胜38.54%>主胜36.19%>平局25.26%，必发(2)38.33%高度共振"
+      - "曼联虽列7人伤停（库尼亚停赛、乌加特/舍什科/拉什福德伤缺、肖/达尔洛疑伤），但11-25 17:07起全市场逆向挺客，7/7亚盘0.0客低水(0.84~0.90 < w_fair 0.939)、0/20非体彩主低客高"
+      - "6/7大小球定格3.0大球低水(0.79~0.84)配高平赔(3.60~3.85)，开放对攻环境压低平局粘性，胜负两端分流清晰"
+      - "中国体彩(1129)降主赔(2.48->2.37)升客赔(2.20->2.26)，属封闭池87.84%低返还防热剪刀差，物理隔离不否定外围客胜共识"
+    doubts:
+      - "距开球约7小时，22人首发尚未发布（阵容0行），肖与达尔洛疑似伤病及曼联实际攻击线排阵待T-1h确认"
+      - "全周期(11-05至今)平博客胜从2.24升至2.54(delta_p -4.30%)且平手盘客胜仅领先主胜2.35pp，绝对优势有限"
+    contradictions:
+      - "时间跨度表面矛盾：早盘11-23~24市场曾压低主水至0.80~0.84(平博2.45/0.83)，但11-25 17:07起全网同步翻转客低水；体彩1129逆向降主赔升客赔，与外围16/20降客赔升主赔背离"
+    confidence: "中"
+    risks:
+      - "首发揭晓后若曼联前场减员超预期导致亚盘0.0客水回升突破0.95且平博欧指客胜退回>=2.70，则客胜动摇"
+      - "3.0大球低水开放对攻格局下，若葡萄牙体育主场率先破门且曼联缺锋线终结力，存在主场赢球风险"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073143", league: "欧冠杯", homeTeam: "葡萄牙体育", awayTeam: "曼彻斯特联", kickoffTime: "2026-11-26 04:00", analysisTime: "2026-11-25 21:12" }
+    regime: { league_tier: "洲际杯赛", ah_tier_and_refund: "平手 ; full_refund", ou_tier: "开放大球(>=2.75)" }
+    market_vector:
+      ah_line_water: "t0 11-05 13:22 -0/0.5@0.86/0.96 -> t_ext1 11-24 09:08 0@0.83/1.09 -> t_ext2 11-25 17:07 0@1.07/0.85 -> t_latest 11-25 20:29 0@1.02/0.90 (CID=47平博); 皇冠3: 0@0.88/1.0->1.03/0.86->1.02/0.87; 澳彩1: 0@0.9/0.94->0.83/1.01->1.01/0.83->0.98/0.86"
+      euro_1x2: "t0 11-05 13:22 2.98/3.62/2.24 -> t_ext 11-23 23:58 2.45主低 / 11-24 09:08 2.78客高 -> t_latest 11-25 20:44 2.70/3.82/2.54 (CID=177平博); 281 Bet365: 2.25/3.50/3.00->2.70/3.60/2.45; 545 皇冠: 2.49/3.85/2.63->2.67/3.80/2.47; 115 威廉: 2.50/3.50/2.63->2.63/3.50/2.40"
+      ou_line_water: "t0 11-05 13:22 3@0.93/0.87 -> t_ext 11-25 15:15 3/3.5@1.05/0.81 -> t_latest 11-25 20:30 3@0.84/1.08 (CID=47平博); 皇冠3: 3@0.98/0.90->0.81/1.07->0.84/1.04"
+      tier_divergence: "尖锐平博(177: 36.19%/25.26%/38.54%, 0@1.02/0.90)与必发(2: 35.84%/25.83%/38.33%, 返还99.59%)及商业皇冠/365(545: 36.06%/24.81%/39.13%; 281: 35.19%/25.79%/39.02%)同向挺客(0/7主低客高, 0/20非体彩主低客高); 中国体彩(1129: 2.48/3.55/2.20->2.37/3.65/2.26, 87.84%)逆向降主赔升客赔形成防热剪刀差"
+      tension_scalars: { delta_p_pin: "+4.61%主/-0.30%平/-4.30%客(全周期); 11-24后客赔2.78->2.54回拉", revert_ratio: "44.4%(客)/47.2%(主) | delta_w_late: 0.00(47)/+0.01(3)/-0.03(1) | delta_over_late: -0.02(47)/+0.03(3)", ah_euro_gap: "+0.04% (平博AH客51.53% vs 1X2无平条件客51.57%)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "primary", conflict_reason: "主树multi-book-consensus-collapse确立7/7客低水与外围19/20客赔优势并隔离体彩1129降主赔；残差树tiered-defense-mismatch核验客队7伤停反获挺水非真弃守，同时以0行首发缺口与2.35pp窄差将信心压在「中」并保留主胜次选" }
+    wiki_hits:
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", not_check: "核对not:#1/#2/#3：本场为0.0整球全退本盘，不套用二元倒数和，以平博1X2去水(36.19%/25.26%/38.54%)按§2.5算得w_fair(0.0,客)=0.939、w_fair(0.0,主)=1.065；实盘客水0.84-0.90全低于0.939且主水0.92-1.03高于客水", trigger: "Query #2/#3 2026-11-25 20:52 平博0.0@1.02/0.90与非体彩1X2折算", effect: "锁定客队(曼联)0.0实盘贴水紧于公允值0.939，确认主队失低水优势" }
+      - { role: "primary", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", not_check: "核对not:#1/#2/#3：非单凭11-05->11-25平博delta_p_pin(+4.61%主/-4.30%客)判主强，实盘20/20非体彩主低客高为0/20且7/7亚盘主低客高为0/7，主队在0.0失低水(177/3/12主水>=1.02)；体彩1129降主赔(2.48->2.37)依not:#2物理隔离", trigger: "Query #2/#3 11-25 17:07-20:52 7/7客低水(0.84-0.90)+16/20非体彩降客赔+1129剪刀差", effect: "采纳客胜(38.54%)为首选，隔离1129噪音，仅将平博早盘去泡沫位移作主胜次选保留依据" }
+      - { role: "residual", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", not_check: "核对not:#1/#2/#3：客队虽有7人伤停但11-25 17:07起7/7亚盘转客低水0.84-0.90，未见退盘>=1.00弃守；然首发0行未出(距开球7h)且客胜领先仅2.35pp，依not:#3不因低水单向断定客必胜", trigger: "Query #1 客队7人伤停(库尼亚/乌加特/舍什科/拉什福德等) vs Query #3/#5 11-25 17:07客水降至0.83-0.88", effect: "验证反伤停诱盘(客队利空已定价)，同时以0行首发缺口与窄差约束信心为「中」并留主胜双选" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_a07726437850438dbaa607a94db509c0"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-25/3073143.db"
+      db_sha256: "4b2738c1ebd4f975a5b9ff0168a4473ffabc4b38ffdea876b564b14613b34fc2"
+      odds_cutoff: "2026-11-25T20:59:54+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3073143", count_event_id: "q1_3073143", result: "ok; truncated=false (比赛1+伤停10+阵容0)" }
+        - { dimension: "欧指静态表", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073143", count_event_id: "q2_3073143", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘时序(1x2d.js)", table: "欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073143", count_event_id: "q2_3073143", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态表", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073143", count_event_id: "q3_3073143", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q5_3073143", count_event_id: "q5_3073143", result: "ok; truncated=false (37 keyframes)" }
+        - { dimension: "大小球静态表", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073143", count_event_id: "q4_3073143", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q6_3073143", count_event_id: "q6_3073143", result: "ok; truncated=false (33 keyframes)" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "completed"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073143+2026-11-25T21:12:00+08:00", odds_companies_time: "21 Euro + 7 AH + 7 OU; cutoff 2026-11-25T20:59:54+08:00; snapshot 2026-11-25T20:54:08+08:00", injury_source: "球队基本情况(Query #1: 主3伤停/客7伤停/首发0行未出)" }
+    decision:
+      context: { injury_verification: "Query #1 主队3伤停(亚历山德罗普洛斯/N·桑托斯/德巴斯特) vs 客队7伤停(库尼亚停赛/达尔洛疑/巴莱巴/肖疑/乌加特/舍什科/拉什福德); 首发0行未出", motivation: "欧冠杯强强对话，平手盘主场未能让球，客队虽伤停众多但盘赔反向站客", not_collected: "按设计不采集" }
+      primary: "负"
+      secondary: "胜"
+      three_dimensions: { winner: "负 (曼彻斯特联 38.54% > 主 36.19% > 平 25.26%)", margin: "曼彻斯特联 0 (平手盘客低水 0.84~0.90 < 公允 0.939)", total_goals: "大3.0 (6/7机构 3.0 大球低水 0.79~0.84, 小球 1.01~1.08)" }
+      probabilities: { home: 0.3619, draw: 0.2526, away: 0.3854, source: "平博(177)最新OO-EPC" }
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 骨架为平手盘0.0（整球全退本）；11-05平博早开-0/0.5@0.86/0.96，11-24 09:08一度压至0@0.83主/1.09客，11-25 17:07全网翻转为0@1.07主/0.85客，最新20:29~20:52定格0@1.02主/0.90客(平博)，7/7机构全呈客低水(0.84~0.90 vs 主0.92~1.03)，亚盘主低客高=0/7；按平博1X2去水折合w_fair(0.0,客)=0.939，实盘客水0.84~0.90紧于公允值且无24h退档", evidence: "Query #3/#5 7/7机构全齐，平博delta_w_late=0.00(距开球7.5h)，皇冠1.02/0.87，易胜博1.03/0.90，Bet365 0.98/0.88，澳彩0.98/0.86，188Bet 0.97/0.84，马会0.92/0.88" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21满覆盖。平博(177)自11-05 2.98/3.62/2.24于11-23~24走低主至2.45/2.78，11-25拉回至2.70/3.82/2.54(OO-EPC 36.19%/25.26%/38.54%)；必发(2)2.78/3.85/2.60(35.84%/25.83%/38.33%，gap仅-0.21pp无背离)；商业皇冠(36.06%/24.81%/39.13%)、Bet365(35.19%/25.79%/39.02%)、威廉(35.31%/25.66%/39.03%)、澳彩(38.09%/22.15%/39.76%)、马会(38.80%/21.63%/39.57%)全面站客，非体彩主低客高=0/20、16降/2升客胜；体彩1129逆向2.48->2.37降主赔、2.20->2.26升客赔", evidence: "Query #2 + devig_oo_epc_batch 8家全正数，平博最新返还率97.48%，必发99.59%，体彩87.84%" }
+      - { step: 3, name: "大小球", answer: "[W2] 6/7主流机构稳守3.0大球低水(0.79~0.84)配小球超高水(1.01~1.08)，Bet365与平博11-25日内两次脉冲冲至3/3.5后回落3.0@0.83~0.84仍属开放大球体制，马会直接开3/3.5@0.93大/0.77小；高进球预期配合3.60~3.85高平赔不利于闷平", evidence: "Query #4/#6：澳彩3@0.79/1.01，188Bet 3@0.79/1.02，Bet365 3@0.83/1.03，易胜博3@0.83/1.07，皇冠3@0.84/1.04，平博3@0.84/1.08(delta_over_late=-0.02)" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "按Tversky小数定律与Gilovich热手审计：葡萄牙体育主场战绩口碑易被散户高估，而曼联近况起伏配大量伤停易触发负面热手偏误；Mandadapu亦提示平局召回天然偏弱，盘面平手+3.0大球低水已明确拒绝将主场声望折算为让球优势", evidence: "Query #1 欧冠杯 葡萄牙体育(主) vs 曼彻斯特联(客)，2026-11-26 04:00" }
+      - { step: 6, name: "伤停", answer: "[W4] 首发[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。伤停同屏：主队3人(亚历山德罗普洛斯中前卫资格限制、N·桑托斯后卫恢复、Z.德巴斯特后卫伤)；客队7人(库尼亚中锋间接红牌停赛、达尔洛门将疑伤、巴莱巴后腰腿筋、肖左后卫疑伤、乌加特后腰十字韧带、舍什科中锋胫骨、拉什福德左边锋伤)。贴标：【定价已消化/做市借伤恐吓阻上】——客队7伤停下11-25 17:07全网反而集体压客水至0.84~0.90", evidence: "Query #1 10条伤停行+Query #3/#5 11-25 17:07同步转客低水" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 三组核验：【欧-亚】吻合，平博1X2无平条件客胜51.57%与亚盘0.0客水0.90(去水51.53%)仅差+0.04%；【亚-大】吻合，0.0平手配3.0超低水大球呈开放分胜负格局；【欧-大】吻合，平赔3.60~3.85偏高(25.26%)与3.0低水大球相容。唯早盘(11-23~24压主)与11-25日盘(压客)及体彩1129剪刀差构成表观时间/流派背离，引Levitt(2004)净赔付极小化与Constantinou(2022)跨市场纠偏：体彩封闭池压主赔防本地串关，外围真金盘已按净胜球底线站在客队0.0低水侧", evidence: "平博177 vs 47 ah_euro_gap=+0.04%；体彩1129 2.37/3.65/2.26 vs 非体彩0/20主低客高" }
+      - { step: 8, name: "变动", answer: "三市场跨期同步：11-23~24为阶段一(全网试探主队低水0.80~0.84)，11-25 17:07为拐点，平博/皇冠/Bet365/易胜博/澳彩/马会在1小时内同步把亚盘主水拉上0.95~1.07、客水压至0.83~0.88，商业欧指16/20跟降客赔；19:00~20:52进入窄幅盘整，客低水未回吐，大小球维持3.0@0.79~0.84", evidence: "Query #5/#6 关键帧时间戳升序序列(11-05 -> 11-24 -> 11-25 17:07 -> 20:52)" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端对质：客胜端(38.54%)获7/7亚盘0.0低水(0.84~0.90 < w_fair 0.939)、19/20非体彩客低、必发38.33%共振及反伤停诱盘支撑，但距开球7h缺首发且仅领先主胜2.35pp；主胜端(36.19%)获客队7伤停基本面、体彩1129降主赔及平博全周期+4.61%残留，且3.0大球低水下若主队先破门仍有胜面；平局端(25.26%)概率最低(低于主胜10.9pp)，3.0大球开放格局下走水概率虽存但非1X2首选/次选最优覆盖。故定1X2首选「负」、次选「胜」，让球「曼彻斯特联 0」", evidence: "三端概率36.19% / 25.26% / 38.54%，负+胜联合覆盖74.73%概率质量" }
+      - { step: 10, name: "风险", answer: "风险：7小时后首发未出且曼联中锋(库尼亚/舍什科)与边锋(拉什福德)缺阵名单庞大，若替补锋线临盘不被资金认可可能导致客水反弹；执行F1/F2开关并过落槌六问：(1)看到7/7亚盘与19/20外围欧指在客队7伤停下反压客低水；(2)可能错在11-25 17:07只是T-12h前商业/信息错觉或临盘首发缺锋导致曼联反遭主胜穿盘；(3)平局端(25.26%)在3.0低水下相对更弱；(4)矛盾项为11-24压主与11-25压客的日间反转及体彩1129降主赔；(5)敢停且已按规则严控信心为「中」绝不单挑；(6)>=15%压力测试下负/胜双选+0.0客盘可对冲单一方向失手", evidence: "F1/F2及落槌六问全过" }
+    mechanism:
+      graph_genes: "[H4_AntiInjuryBait, MultiBookConsensusCollapse, EuroAH_00_FairWater] | 演绎链：客队7伤停公开利空 -> 11-24市场试探主低水后于11-25 17:07被7/7亚盘客低水(0.84~0.90<0.939)与16/20欧指降客赔反杀 -> 体彩1129逆向压主赔被物理隔离 -> 3.0大球低水压缩平局，确立负首选+胜次选+客0"
+      contract_card:
+        selection_and_exclusion: "选「负(首选)+胜(次选)」及「曼彻斯特联 0」，排除「平」进入1X2双选：平局去水仅25.26%且遭3.0大球低水(0.79~0.84)稀释，负+胜合计覆盖74.73%概率且契合分胜负开放节奏"
+        key_decision: "以11-25 17:07跨机构同步转客低水(0/7主低客高)及OO-EPC客胜居首(38.54%)压倒客队7人伤停表象，但因首发0行未出且客主差仅2.35pp，定中信心双选对冲主胜"
+        bookmaker_hypothesis: "【显式资金假设·无实测注额账本】假设散户受曼联7人伤停与葡体主场声望影响在11-23~24及体彩端偏买主队，做市商于11-25 17:07在0.0平手盘以0.84~0.90紧水控客胜净赔付敞口，同时用3.0低水引导开放对攻分流平局筹码"
+        competing_explanation: "若11-25 17:07的客队降赔属于赛前7小时缺首发窗口内的商业资金跟风（非知情主力），而曼联库尼亚停赛、舍什科与拉什福德伤缺在场上实际转化为进攻哑火或防线吃紧，则主队凭借体能与主场之利直接取胜（36.19%次选）"
+        net_payout_logic: "平手盘下平局全退本，庄家核心敞口在净胜球分胜负端；外围将客队含本赔率压至1.84~1.90(紧于公允1.939)压缩客胜赔付，而主队给到1.92~2.03高水吸引受伤停题材驱动的主队筹码"
+        evo_block: "【无违背·全量通过】"
+        derivation_chain: "Q1伤停(主3/客7/首发0) + Q2欧指21/21(0/20主低客高, Pin 36.19%/25.26%/38.54%) + Q3/Q5亚盘(7/7客低水0.84~0.90<w_fair 0.939) + Q4/Q6大小球(3.0@0.79~0.84) -> 隔离1129剪刀差 -> 负/胜双选 + 曼彻斯特联 0"
+    falsifiers:
+      - { id: "F1", statement: "首发公布后或临盘前曼联失去亚盘0.0低水优势且欧指客胜重心逆转", metric: "平博(47)亚盘0.0客水 w_away 及平博(177)去水胜率 pi_away", trigger: "w_away >= 0.96 且 w_away >= w_home，或 pi_away 跌破 36.5% 且低于 pi_home", deadline: "2026-11-26T03:00:00+08:00", source: "欧指(177)/亚盘变盘(47)" }
+      - { id: "F2", statement: "大小球在临盘大幅退档缩水至锁平/小球体制且五巨头平赔同步急压", metric: "主流(3/8/47)大小球主盘盘口与大球水及五巨头平赔", trigger: "主流大小球退至 <=2.5 且平博平赔压至 <=3.35", deadline: "2026-11-26T03:00:00+08:00", source: "大小球变盘(3/8/47)/欧指(177/281/545)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为在11-25 21:00距开球尚余7小时、首发尚未发布的窗口，高估了17:07外围同步压客水的持续性，低估了曼联库尼亚停赛与舍什科/拉什福德伤缺对前场终结的实质打击，或者开放3.0对攻节奏下双方打成2:2高比分平局导致胜负双选落空。"

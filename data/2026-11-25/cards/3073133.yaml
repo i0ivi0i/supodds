@@ -1,0 +1,153 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3073133"
+  evo_task_id: "task_367e97947f59453b9c7d89d874c32ccc"
+  ontology_version: "ontology_v10"
+  db_path: "data/2026-11-25/3073133.db"
+  db_sha256: "b7b6cc23123866faf54af6c0f2dfe5f98c25357697e3623d8ada78775141080b"
+announce:
+  comprehensive_assessment:
+    match_header: "周三010 | 3073133 | 里尔 vs 拜仁慕尼黑 | 开球 2026-11-26 04:00 | 分析 2026-11-25 21:23"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "平"
+      ah: "让平/让胜（里尔 +1）"
+      ou: "首选 小 2.75; 次选 大 2.75"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 17.2% / 平 22.5% / 负 60.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "全周期客让深盘从 -1.5/-1.75 连退至 -1.0 且 7/7 挂 1.00~1.12 满水/超满水（平博 1.12、易胜博 1.08、皇冠 1.06、澳彩 1.05），热门低水 0/7，否定拜仁大胜穿盘。"
+      - "非体彩欧指 20/20 客低主高但 19 降主胜、19 升客胜，平博客胜去水由 72.6% 暴跌 12.33pp 至 60.3%（1.35->1.63），必发(2)同步跌 14.70pp 至 60.2%（1.32->1.66）；威廉平赔压至 3.80 防平。"
+      - "体彩(1129) 逆势杀低客胜（1.45->1.38，返还率 87.79%），与外围平博/必发形成剧烈剪刀差，系封闭池防散户名气串关被动削水。"
+      - "拜仁 7 名核心伤停（诺伊尔、凯恩、奥利塞、迪亚兹、格纳布里、塞巴里、戴维斯），叠加大小球从 3.5/3.75 连退至 2.75 高水（马会退 2.5），进攻产出大幅折损。"
+    doubts:
+      - "距开球约 7.0h 首发尚未发布（阵容 0 行），拜仁具体轮换替补质量及凯恩/奥利塞等伤情是否临盘部分复出仍有不确定性。"
+      - "平博去水客胜 60.3% 仍居三项绝对第一（平 22.5% / 主 17.2%），但 -1.0 超满水 1.12 与威廉 3.80 低平赔对净胜 1 球（0:1/1:2）与平局（0:0/1:1）分庭抗礼。"
+    contradictions:
+      - "体彩-外围矛盾：体彩 1129 客胜逆势由 1.45 降至 1.38，而外围 19/20 非体彩全部上调客胜（平博 1.35->1.63、必发 1.32->1.66）。"
+      - "伤停-名气矛盾：拜仁 7 核心伤停推动亚盘连退两档半至 -1.0@1.12、大小球退至 2.75 高水，但传统豪门客胜市场概率仍维持 60.2%~61.2%。"
+    confidence: "中"
+    risks:
+      - "首发缺口风险：赛前 1~2 小时官方 22 人首发若确认拜仁关键攻击手火线复出且亚盘回压 -1.0 低水，可能恢复穿盘动能。"
+      - "豪门韧性与体彩诱买风险：若拜仁替补锋线效率超预期打出 0:2 完胜，后台让球（里尔+1）将失手。"
+      - "冷平与单球博弈风险：若里尔主场死守低位且拜仁破密防乏力，比赛极易落入 0:0/1:1（平）或 0:1（让平），1X2 单挑需严防平局。"
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3073133"
+      league: "欧冠杯"
+      homeTeam: "里尔"
+      awayTeam: "拜仁慕尼黑"
+      kickoffTime: "2026-11-26 04:00"
+      analysisTime: "2026-11-25 21:23"
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘/客让(-1.0) ; full_refund"
+      ou_tier: "标准-大小球退盘压缩(2.75高水)"
+    market_vector:
+      ah_line_water: "11-05 t0 -1.5@0.87/-1.75@1.01 -> 11-24/25 t_ext -0.75@0.76-0.83 -> 11-25 20:08-20:47 t_latest -1.0@1.12(平博47)/1.06(皇冠3)/1.05(澳彩1)/1.03(365/188)/1.08(易胜博12)/1.00(马会48)"
+      euro_1x2: "11-05 t0 6.48/5.81/1.35 -> t_ext 4.70/4.11/1.72 -> 11-25 20:44 t_latest 5.32/4.17/1.63 (CID=177); 5.00/3.80/1.60 (CID=115); 5.40/4.20/1.61 (CID=545)"
+      ou_line_water: "11-05 t0 3.5/4@0.94(平博47)/3.5@0.88(皇冠3) -> 11-25 14:13-17:21 t_ext 2.5@0.80-0.84 -> 11-25 20:30-20:54 t_latest 2.5/3@0.96/0.94(平博47), 1.00/0.88(皇冠3)"
+      tier_divergence: "尖锐(177=1.63/-1.0@1.12)与交易所(2=1.66, 99.84%)及商业(545=1.61, 115=1.60/3.80平)高度同步看弱拜仁且4/7亚盘>=1.05超满水；体彩(1129=5.58/4.25/1.38)逆势杀客胜形成封闭池诱买剪刀差"
+      tension_scalars:
+        delta_p_pin: "-12.33% (客胜72.61%->60.28%)"
+        revert_ratio: "24h谷点回弹 | delta_w_late: +0.07(平博47)/+0.05(188)/+0.03(365/易胜博) | delta_over_late: -0.04(平博47)/+0.05(皇冠3/365)"
+        ah_euro_gap: "缺净胜球分布(-1.0整球走水欠识别)；平博客胜60.28%略低于-1.0参考下限61%，-0.75实盘0.78-0.82与-1.0超满水1.03-1.12对齐1球小胜边缘"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 3
+      conflict_winner: "primary"
+      conflict_reason: "false-favorite-trap(路由4)定调客让深盘退至-1.0且7/7>=1.00/4/7>=1.05限制穿盘与防冷平；tiered-defense-mismatch(路由8)的not:#1排除7核心伤停下低水设防，转入真实走弱；multi-book-consensus-collapse(路由7)隔离体彩1129(1.38)杀水噪音，按外围OO-EPC独立最优定1X2首选负/次选平，后台让球站里尔+1(让平/让胜)。"
+    wiki_hits:
+      - { role: "primary", page: "playbooks/false-favorite-trap.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", trigger: "客让从-1.5/-1.75连退至-1.0且平博1.12/易胜博1.08/皇冠1.06/澳彩1.05全破1.05超满水、7/7>=1.00、非体彩0降19升客胜、平博客胜去水-12.33pp、平赔全线压低至3.80-4.20", not_check: "未满足not:#1(临盘平博未回压<=0.85反而在1.12高位); 触及not:#2前半(大小球退至2.75非>=3.25)但满足核心破>=1.05且7/7满水+欧升大退共振，直接解除对攻限制并放行限制穿盘与冷平对冲", effect: "否定拜仁穿盘叙事，锁定后台里尔+1(让平/让胜)并在前台1X2配平对冲" }
+      - { role: "residual", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "受让不败", trigger: "Query #1拜仁7名核心伤停(诺伊尔/凯恩/奥利塞/迪亚兹/格纳布里/塞巴里/戴维斯)叠加亚盘连退至-1.0超满水", not_check: "触发not:#1(临盘平博47与皇冠3退档降盘且贴水1.12/1.06>=1.00)排除伤停逆势低水设防，依表1第3行转入真实走弱与受让方不败复核", effect: "排除【做市借伤阻上】假说，确认伤停导致真实定价下修并支撑受让+1底线" }
+      - { role: "residual", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", trigger: "中国体彩1129逆势降客胜(1.45->1.38)而平博177/必发2升至1.63/1.66", not_check: "遵循not:#2隔离体彩封闭池被动杀水噪音；核对态B基准(外围8核客胜去水仍60.2%-63.4%居首，非<39.5%)保留客胜90分钟首选", effect: "不因体彩逆向剪刀差盲反独赢，按1X2独立最优保留负居首并降穿盘信心" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", trigger: "最新亚盘-1.0为整数全退本盘，且平博客胜60.28%略低于§2.5一球盘61%-66%下限", not_check: "遵循not:#2/#3(-1.0整球盘存在未知净胜1球走水概率P_S1，缺净胜球分布不强算w_fair(-1.0)且不套用半球公式)", effect: "显式标定-1.0走水欠识别边界，用-0.75实盘0.78-0.82与-1.0实盘1.03-1.12揭示1球小胜边缘定价" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_367e97947f59453b9c7d89d874c32ccc"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 6
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-25/3073133.db"
+      db_sha256: "b7b6cc23123866faf54af6c0f2dfe5f98c25357697e3623d8ada78775141080b"
+      odds_cutoff: "2026-11-25T20:59:54+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present(阵容0行valid_empty)", event_id: "q1_3073133", count_event_id: "q1_3073133", result: "ok; truncated=false" }
+        - { dimension: "欧指全周期(21家CID)", table: "欧指+欧指变盘(1x2d.js)", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073133", count_event_id: "q2_3073133", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架+24h回弹", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073133", count_event_id: "q3_3073133", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架+24h回弹", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073133", count_event_id: "q4_3073133", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧序列", table: "亚盘变盘", expected_rows: 98, observed_rows: 98, state: "present", event_id: "q5_3073133", count_event_id: "q5_3073133", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧序列", table: "大小球变盘", expected_rows: 91, observed_rows: 91, state: "present", event_id: "q6_3073133", count_event_id: "q6_3073133", result: "ok; truncated=false" }
+      task_completion:
+        status: "completed"
+        verified_by: "finish_ontology_task"
+      worker_receipt: "completed"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3073133+2026-11-25 21:23"
+        odds_companies_time: "欧指21家(11-05 05:59~11-25 20:57); 亚盘7家(11-05 07:40~11-25 20:47); 大小球7家(11-05 10:50~11-25 20:54)"
+        injury_source: "Query #1 球队基本情况(伤停10条: 主3客7; 阵容0条)"
+    decision:
+      context:
+        injury_verification: "Query #1确认主3伤(T.卡瓦略/考瓦西/伊加马内) vs 客7核心伤(诺伊尔/凯恩/奥利塞/迪亚兹/格纳布里/塞巴里/戴维斯); 22人首发未发(0行)"
+        motivation: "欧冠杯正赛积分争夺，拜仁客场轮换残阵求稳拿分，里尔主场具备抢分抵抗动机"
+        not_collected: "按设计不采集"
+      primary: "负"
+      secondary: "平"
+      three_dimensions:
+        winner: "1X2 首选负(60.28%去水第一) / 次选平(22.48%重兵压水对冲)"
+        margin: "后台亚盘 -1.0 客上盘全员 1.00~1.12 满水+7/7 主低客高，核心看拜仁难穿两球，让球走里尔 +1（让平/让胜）"
+        total_goals: "大小球由 3.5/3.75 连退 2.75 高水（0.94~1.00），进攻预期大幅压缩，防 0:1 / 1:2 / 0:0 / 1:1"
+      probabilities:
+        home: 0.1724
+        draw: 0.2248
+        away: 0.6028
+        source: "平博(177)最新OO-EPC"
+      confidence: "中"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘客让-1.5/-1.75属深盘骨架，全周期连退2~3档并反复下探-0.75(0.76~0.83)后于20:08~20:47回拉-1.0全退本盘，7/7客上盘全挂1.00~1.12超满水(平博1.12, 易胜博1.08, 皇冠1.06, 澳彩1.05)且亚盘主低客高7/7、delta_w_late平博+0.07/188+0.05，定价指向客难穿盘。", evidence: "Query #3/#5 7/7 CIDs full_refund(-1.0); 24h谷点距最新0.0~2.6h" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21覆盖FULL，非体彩20/20客低主高但19降主胜、0降19升客胜；平博客胜1.35->1.63(-12.33pp)、必发1.32->1.66(-14.70pp)、威廉平赔6.00->3.80(+9.08pp)；体彩1129逆势杀客胜1.45->1.38属封闭池防穿仓剪刀差。", evidence: "Query #2 + devig_oo_epc_batch 8核初最新去水对照" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7由初盘3.5/3.75超大球连续退档至11-25 14:13-17:21低点2.5@0.80~0.84，最新定格2.75大球高水0.94~1.00（马会仍停2.5@0.63/1.13），delta_over_late皇冠/365 +0.05、平博 -0.04，大幅下修客场大比分穿盘空间。", evidence: "Query #4/#6 7/7 CIDs" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧冠杯豪门对阵法甲劲旅，按Tversky小数定律与Gilovich热手审计拒绝盲信拜仁名气与历史大胜惯性，先以盘赔时序检验战力折损定价。", evidence: "Query #1 比赛信息" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核] | 主3伤(T.卡瓦略右后卫/考瓦西中卫/伊加马内中锋) vs 客7核心伤(诺伊尔门将/凯恩中锋/奥利塞右边锋/迪亚兹左边锋/格纳布里影锋/塞巴里前腰/戴维斯左后卫) | 贴标【真弃守出货】：亚盘未低水护盘反而连退至-1.0挂1.12满水，确认市场已定价客队进攻与门线减员。", evidence: "Query #1 伤停10行对照 Query #3/#5 退档满水" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】吻合（平博去水客胜60.28%滑至-1.0下限边缘，与-0.75@0.81/-1.0@1.12对齐）；【亚-大】吻合（退档至-1.0满水与大小球退3.5->2.75高水同步压缩穿盘）；【欧-大】吻合（平赔压至3.80~4.20与2.75高水共防0:0/1:1/0:1）。引Levitt净赔付定律与Hegarty整球走水欠识别：体彩1.38杀水对应散户豪门集中筹码，外围1.12超满水与低平赔护主受让底线（后台让球底线优先）。", evidence: "三盘交叉核对与学术纠偏" }
+      - { step: 8, name: "变动", answer: "11-05初盘深让-1.5/-1.75+超大球3.5/3.75；11-21因伤停累积全市场同步退-1.0与3.0；11-24/25昼间反复破-0.75与2.5低点；20:08-20:54全盘定格-1.0超满水(1.00-1.12)配2.75高水，外围尖锐/交易所/哨兵一致而体彩1129逆势降客水。", evidence: "Query #2/#5/#6 跨三盘时间流" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 胜端(17.2%): 坐镇主场且客队7核缺阵有爆冷可能，但20/20非体彩均处4.80-6.00高位；平端(22.5%): 威廉3.80/立博3.90/马会3.95强力压水+大小球退2.75+亚盘-1.0满水，0:0/1:1威胁极高；负端(60.3%): 必发60.2%与平博60.3%仍大幅居首但穿盘受阻(-1.0@1.12指向仅1球小胜)。遵循1X2独立最优定首选负、次选强配平对冲；后台让球守里尔+1(让平/让胜)。", evidence: "三端支撑风险与筹码真空度对比" }
+      - { step: 10, name: "风险", answer: "未发首发且客队核心伤情集中于前场；F1/F2已设首发回压低水与高水冷平双开关；六问结论完备。", evidence: "F1/F2 与落槌六问核验" }
+    mechanism:
+      graph_genes: "[H4 · 名气强队升深盘/重伤+平博反抽/超大球, 深盘连退吸筹与防线崩盘剪刀差, 1129 中国体彩隔离规则, 战法 07：深盘高水派发出货与对攻穿盘解构型, 战法 04：低水深盘超额设防型] | 演绎链：拜仁7核心伤停 -> -1.5/-1.75连退-1.0@1.12超满水 + 大小球3.5退2.75高水 -> 外围19/20升客胜压平赔(3.80~4.20) vs 体彩1129逆势1.38杀水 -> 1X2独立最优负/平 + 后台让球守里尔+1(让平/让胜)"
+      contract_card:
+        selection_and_exclusion: "1X2首选负(60.3%去水绝对居首，防0:1/1:2小胜)、次选平(22.5%且欧洲哨兵压平至3.80~3.95防0:0/1:1)；排除里尔主胜为首选(17.2%且0/20非体彩主低)；后台让球选里尔+1(让平/让胜)，排除拜仁-1.0穿盘。"
+        key_decision: "外围尖锐与交易所客胜概率虽大跌12~15pp但仍以60.3%遥遥领先，故1X2坚持独立最优取负/平，而将7人伤停+-1.0@1.12满水+2.75退盘的风险全额兑现在让球端的让平/让胜对冲。"
+        bookmaker_hypothesis: "假设国内零售散户（体彩）及亚盘常规玩家仍因拜仁豪门名气集中押注客胜穿盘，体彩1.38被动削水锁死散户串关收益，外围则利用-1.0整数走水门槛与1.06~1.12超高水吸引客胜筹码，并同步压低平赔3.80~4.20及大小球2.75防1球经济小胜或冷平。"
+        competing_explanation: "若赛前22人首发显示拜仁部分伤员替补或战术体系保持高效控场、而里尔中卫伤缺导致防线崩盘，则-1.0@1.12只是早盘伤停恐慌后的去泡沫高位，拜仁仍可0:2完胜穿盘。"
+        net_payout_logic: "客胜穿盘(>=2球)需同时打穿体彩与亚盘-1.0@1.12高水赔付；若赛果落入0:1/1:2(让平)或0:0/1:1(让胜)，外围亚盘分别走水退本或通杀上盘，净赔付风险显著可控。"
+        evo_block: "【无违背·全量通过】(20/20 severity=block 约束全验；21/21欧指+7/7亚盘+7/7大小球齐备；1129已隔离)"
+        derivation_chain: "Q1拜仁7核心伤停 -> Q3/Q5亚盘-1.5/-1.75退-1.0@1.00~1.12(7/7满水) -> Q2平博/必发客胜去水跌12.33/14.70pp至60.2%~60.3%且威廉压平3.80 -> Q4/Q6大小球3.5退2.75高水 -> 体彩1129逆势1.38诱多 -> 落槌1X2负/平 + 让球里尔+1(让平/让胜)"
+    falsifiers:
+      - { id: "F1", statement: "若赛前1小时官方22人首发公布拜仁主力攻击手复出且主流亚盘由-1.0回升-1.25或-1.0客水压回<=0.88低水，说明当前高水系早盘过度恐慌，穿盘风险重燃。", metric: "平博/皇冠亚盘主盘口及客水", trigger: "盘口升至-1.25 或 -1.0客水<=0.88", deadline: "2026-11-26T03:00:00+08:00", source: "赛前1h亚盘变盘与首发公告" }
+      - { id: "F2", statement: "若临盘亚盘再破-1.0退守-0.75高水(>=0.95)或平博去水客胜跌破55%且平局/主胜去水合计>45%，说明做市商进一步弃守客胜，需将平局抬升至首要威胁。", metric: "平博(177)OO-EPC去水客胜概率及亚盘主盘口", trigger: "亚盘退至-0.75且客水>=0.95 或 平博去水客胜<55%", deadline: "2026-11-26T03:30:00+08:00", source: "临盘欧亚同步快照" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为在早盘未发22人首发的情况下低估了拜仁替补锋线破门效率或里尔中卫考瓦西伤缺的防线漏洞，导致拜仁2球以上完胜穿盘(毁掉让球)或里尔主场1:0爆冷(毁掉1X2负/平)。"
+    final_adjudication_six_questions:
+      q1_seen: "看到拜仁7大核心伤停推动亚盘从-1.5/-1.75连退至-1.0挂1.00~1.12超满水，大小球从3.5/3.75暴跌至2.75高水，非体彩19家全升客胜压平赔，唯体彩1129逆势杀客水至1.38。"
+      q2_wrong: "可能错在未出首发前按伤停列表过度看弱拜仁攻击力而忽略里尔中卫伤缺（让球端怕0:2穿盘），或相反过于信赖60.3%名义客胜而忽略0:0/1:1冷平。"
+      q3_weaker: "里尔纯主胜(17.2%)与拜仁穿盘(-1.0>=2球)均偏弱；三端中客胜穿盘被2.75退盘与1.12超满水大幅证伪。"
+      q4_contradiction: "核心矛盾是体彩1129逆势降客胜(1.45->1.38)与外围全线升客胜+退盘满水的剪刀差，以及拜仁60.3%第一去水概率与7人伤停退盘的张力；按体彩隔离与前台独立最优/后台守让球底线化解。"
+      q5_stop: "覆盖FULL(21/21)且三盘7/7齐备无截断，无需停线；仅因缺首发及7核伤停博弈将信心控在「中」。"
+      q6_stress_test: "按>=15%压力测试：客胜概率已从初盘72.6%回吐12.3pp至60.3%，再扣减15%残差压力已接近45%~50%生死线，故1X2禁单挑负而强制配平双选，让球更直接守里尔+1(让平/让胜)全覆1球小胜与冷平。"
