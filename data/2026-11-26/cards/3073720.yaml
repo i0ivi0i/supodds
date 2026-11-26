@@ -1,0 +1,251 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3073720"
+  evo_task_id: "task_34a51a5e516f4125abfba28d317ead19"
+  ontology_version: "ontology_v10"
+  db_path: "data/2026-11-26/3073720.db"
+  db_sha256: "1e0fca75e83ffd829efc1c415a328a4bf7da6a95bda08f643000620726ea9ceb"
+  last_tool: "finish_ontology_task"
+
+announce:
+  comprehensive_assessment:
+    match_header: "周四004 | 3073720 | 比尔森胜利 vs 本菲卡 | 开球 2026-11-27 01:45 | 分析 2026-11-26 20:54"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "平"
+      ah: "比尔森胜利 +1.25"
+      ou: "首选大3.25; 次选小3.25"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 15.6% / 平 18.1% / 负 66.3%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "覆盖完整：欧指21/21(FULL)、亚盘7/7、大小球7/7，全部SQL返回truncated=false，数据截至2026-11-26T20:39:22+08:00（距开球约5.4h）"
+      - "欧指去水主权：8核OO-EPC去水一致指向本菲卡客胜居首（平博177 66.3%、必发2 66.5%、皇冠545 66.5%、Bet365 67.5%），Conformal LAC-Mondrian预测集单点[A](HIGH_CONVICTION, n_cal=62)"
+      - "尖锐挤泡沫vs商业压低：平博177(1.41->1.49, -3.00pp)与必发2(1.42->1.50, -2.21pp)联手给客胜挤出早盘泡沫，且平博客胜66.3%已退至-1.0一球盘上沿而非稳-1.25；但商业庄10/20仍降客胜，仅6/20(30%)升客胜，未达解除argmax P的>=60%硬门槛"
+      - "亚盘满水回弹+开放大球：7家主流亚盘除马会(0.89/0.89)外6/7主低客高，午间冲1.05~1.08回落谷点后，20:39前全线反弹delta_w_late +0.04~+0.07重站0.96~1.03高/满水，配合3.25开放大球给予主队约1球破门期望，客队净胜1球则-1.25输半、+1.25赢半"
+      - "伤停【定价已消化】：主队2伤停(13号门将托顿资格限制、21号中卫V.杰梅尔卡膝关节手术)；客队3伤停(13号前锋卡明斯基肌肉损伤、18号中场L.巴雷萨受伤、25号前锋G·普雷斯蒂亚尼疑伤)；22人首发尚未发布(0行)"
+    doubts:
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]"
+      - "尖锐平博(-3.00pp)与交易所必发(-2.21pp)给客胜降温，与皇冠/威廉/立博/澳彩商业降客胜方向相反，市场尚未出清至最终首发态"
+      - "亚盘-1.25在15:41~18:48回落至0.90~0.98后又全线回弹至1.00~1.03满水(平博1.02/皇冠1.02/易胜博1.03/Bet365 1.00)，穿盘两球及以上阻力加大"
+    contradictions:
+      - "【欧-亚边界背离】商业欧指50%降客胜、体彩压至1.29(vs平博1.49剪刀差0.20)，但亚盘-1.25上盘6/7高水(0.96~1.03)且平博去水66.3%仅够-1.0上沿"
+      - "【流派分化】尖锐/交易所(177/2/281)抬高客胜，与商业/零售(545/115/82/80/1129)压低客胜背离"
+    confidence: "中"
+    conformal_tier: "HIGH_CONVICTION"
+    conformal_set_size: 1
+    risks:
+      - "无首发与临盘最后5小时资金流风险：若临盘本菲卡核心主力确认无恙、亚盘杀水压破<=0.88且平博客胜回落<=1.42，本菲卡可能客场大胜穿盘打穿+1.25"
+      - "高比分冷平方差：3.25开放大球+必发平赔升至5.40，若出现2:2或1:1则客胜首选举手落空，依赖次选平局与+1.25下盘对冲"
+      - "压力测试(>=15%假设)：即使客胜真实概率较平博66.3%下调15%至56.4%，本菲卡独赢仍明显高于平(18.1%)与主胜(15.6%)，但-1.25全赢概率将大幅跌破盈亏平衡，进一步巩固胜平负首负次平+亚盘比尔森胜利+1.25策略"
+
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3073720"
+      league: "欧罗巴杯"
+      homeTeam: "比尔森胜利"
+      awayTeam: "本菲卡"
+      kickoffTime: "2026-11-27 01:45"
+      analysisTime: "2026-11-26 20:54"
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘客让 ; half_refund"
+      ou_tier: "开放大球(>=2.75)"
+    market_vector:
+      ah_line_water: "t0(11-06 20:41 平博-1.25@0.94/0.88, 11-07 皇冠-1@1.02/0.80) -> t_ext1(11-26 12:16~12:28 冲顶1.05~1.08) -> t_ext2(11-26 15:41~18:48 谷点0.90~0.98) -> t_latest(11-26 19:47~20:22 -1.25@0.89/1.02平博, 0.87/1.02皇冠, 0.89/1.03易胜博, 0.85/1.00Bet365, 0.82/0.96澳彩)"
+      euro_1x2: "177平博 11-06 20:41 6.19/5.04/1.41 -> 11-26 12:26 5.50/5.07/1.51 -> 20:19 5.95/5.18/1.49 | 2必发 11-14 6.0/4.9/1.42 -> 20:15 6.4/5.4/1.5 | 545皇冠 11-07 5.0/4.7/1.5 -> 20:17 5.3/4.75/1.46"
+      ou_line_water: "47平博 11-06 20:41 3.25@0.85/0.95 -> 11-26 17:28 0.90/0.98 -> 20:19 3.25@0.90/0.98 | 3皇冠 11-07 3.25@0.85/0.95 -> 12:38 0.97/0.90 -> 18:31 0.91/0.96 -> 19:41 3.25@0.93/0.94"
+      tier_divergence: "尖锐(177平博1.41->1.49, 47亚盘-1.25@1.02)与交易所(2必发1.42->1.50, 平4.9->5.4)同向挤泡沫降温客胜，与商业(10/20降客胜, 皇冠1.5->1.46/威廉1.5->1.44/澳彩1.4->1.38)及体彩(1129客胜1.29, 剪刀差0.20)分化"
+      tension_scalars:
+        delta_p_pin: "-3.0%"
+        revert_ratio: "78% | delta_w_late: +0.06 | delta_over_late: +0.02"
+        ah_euro_gap: "平博客胜66.3%落-1.0上沿, 对比-1.25偏深约0.25档边界"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 3
+      conflict_winner: "residual"
+      conflict_reason: "命中路由1/4/6；false-favorite-trap解除argmax P所需的非体彩全周期升热>=60%前提未达标（实到6/20=30%升客胜），且4核心亚盘latest均<=1.03未破1.05、大小球稳守3.25未退盘，故采纳asian-handicap-euro-mapping去泡沫主线保胜平负首选负，同时采纳false-favorite-trap净胜1球赢半/输半几何解析与deep-water-resistance高平赔驱赶做让球+1.25及次选平对冲"
+    wiki_hits:
+      - role: "feature"
+        page: "features/asian-handicap-euro-mapping.md"
+        status: "stable"
+        trust_tier: "human-reviewed"
+        direction: "主胜/平/客胜均校准(保胜平负首选负+让球比尔森胜利+1.25)"
+        not_check: "已核not:#1与not:#3，177客胜去水66.3%处于-1.0上沿(61%-66%)，-1.25四分半退本盘挂1.00~1.03高水属去泡沫回归边界而非整球全弃守，不混用二元公式倒算"
+        trigger: "177平博t0(69.3%)->t_latest(66.3%, O=1.49)对比7家亚盘-1.25@0.96~1.03"
+        effect: "锁定欧亚边界差0.25档，区分1X2客胜主权与AH -1.25穿盘吃力，促成胜平负首选负+让球+1.25组合"
+      - role: "primary"
+        page: "playbooks/false-favorite-trap.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "受让不败/仅降信心(转让球+1.25防净胜1球)"
+        not_check: "已核not:#1(临盘未杀水<=0.85)、not:#2(3.25非常规小球)、not:#3(未满足非体彩欧指全周期升热>=60%，实仅6/20=30%，且4核心latest水1.00~1.03未破1.05，触发§二/§四全周期硬前提拦截不可推翻1X2 argmax P)"
+        trigger: "客让-1.25高水1.00~1.03 + 177平博1.41->1.49(delta_p_pin -3.0%) + 大小球3.25开放大球"
+        effect: "禁止越界推翻1X2首选负，但激活矩阵行3(-1.25高水+3.25大球)受让方破门(M-d)/2≈1.0球解构，锁定比尔森胜利+1.25防客仅净胜1球"
+      - role: "residual"
+        page: "playbooks/deep-water-resistance.md"
+        status: "stable"
+        trust_tier: "unverified"
+        direction: "平(纳入次选对冲)"
+        not_check: "已核not:#1(未杀水<=0.85)与not:#2(不因2必发平5.40/177平5.18机械排除平局)"
+        trigger: "2必发平赔4.90->5.40(+0.50)、177平博5.04->5.18，叠加-1.25午间脉冲1.06~1.08高水"
+        effect: "否定主胜低赔率端外，将冷平确立为胜平负次选对冲(高于主胜15.6%)，防范1:1/2:2高比分闷平/逼平"
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_34a51a5e516f4125abfba28d317ead19"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10 terms (3 batches, skipped=[]) | 21/21 Euro + 7/7 AH + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-26/3073720.db"
+      db_sha256: "1e0fca75e83ffd829efc1c415a328a4bf7da6a95bda08f643000620726ea9ceb"
+      odds_cutoff: "2026-11-26T20:39:22+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛信息)", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3073720", count_event_id: "q1_3073720", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(伤停)", table: "球队基本情况", expected_rows: 5, observed_rows: 5, state: "present", event_id: "q1_3073720", count_event_id: "q1_3073720", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(阵容)", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3073720", count_event_id: "q1_3073720", result: "ok; truncated=false; source_note=prematch_lineup_unreleased_at_20:31:25" }
+        - { dimension: "欧指静态与变盘全周期", table: "欧指+欧指变盘(1x2d.js)", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073720", count_event_id: "q2_3073720", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态与7CID外骨架", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073720", count_event_id: "q3_3073720", result: "ok; truncated=false" }
+        - { dimension: "大小球静态与7CID外骨架", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073720", count_event_id: "q4_3073720", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧序列", table: "亚盘变盘", expected_rows: 7, observed_rows: 47, state: "present", event_id: "q5_3073720", count_event_id: "q3_3073720", result: "ok; truncated=false; 7/7 CIDs" }
+        - { dimension: "大小球变盘关键帧序列", table: "大小球变盘", expected_rows: 7, observed_rows: 30, state: "present", event_id: "q6_3073720", count_event_id: "q4_3073720", result: "ok; truncated=false; 7/7 CIDs" }
+        - { dimension: "欧指核心5家五窗M4关键帧", table: "欧指变盘(1x2d.js)", expected_rows: 5, observed_rows: 53, state: "present", event_id: "q7_3073720", count_event_id: "q2_3073720", result: "ok; truncated=false; 5/5 core CIDs" }
+      task_completion:
+        status: "completed"
+        verified_by: "finish_ontology_task"
+      worker_receipt: "sealed completed via finish_ontology_task"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3073720+2026-11-26T20:54+08:00"
+        odds_companies_time: "21 Euro (1x2d.js) + 7 AH + 7 OU <= 2026-11-26T20:39:22+08:00 (snapshot 20:31:25)"
+        injury_source: "球队基本情况(伤停5行; 阵容0行未发布)"
+    decision:
+      context:
+        injury_verification: "主队比尔森胜利2人伤停(13号门将托顿资格限制、21号中卫V.杰梅尔卡膝关节手术)；客队本菲卡3人伤停(13号前锋卡明斯基肌肉损伤、18号中场L.巴雷萨受伤、25号前锋G·普雷斯蒂亚尼疑伤)；22人首发未发布(0行)"
+        motivation: "欧罗巴杯积分争夺战，本菲卡实力名气显著占优但客战需防一球小胜即止或被主队对攻逼平"
+        not_collected: "按设计不采集"
+      primary: "负"
+      secondary: "平"
+      three_dimensions:
+        winner: "首选负(本菲卡客胜，平博去水66.3%且Conformal单集A)，次选平(18.1%+必发高平5.40对冲)"
+        margin: "比尔森胜利 +1.25（客净胜<=1球或主不败；-1.25上盘满水1.00~1.03与欧亚边界偏紧，防1球小胜赢半或平局全赢）"
+        total_goals: "首选大3.25，次选小3.25（3.25开放大球全线稳守，防1:2/2:2及0:1/1:1）"
+      probabilities:
+        home: 0.1557
+        draw: 0.1809
+        away: 0.6634
+        source: "平博177 OO-EPC去水 (sports-math devig_oo_epc_batch)"
+      confidence: "中"
+      conformal:
+        status: "ok"
+        method: "LAC-Mondrian-ACI-VA"
+        alpha_target: 0.20
+        alpha_t: 0.12
+        n_cal: 62
+        prediction_set: ["A"]
+        set_size: 1
+        tier: "HIGH_CONVICTION"
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: "ok"
+        venn_abers_p_range: "H[0.3333,0.3636]/D[0.2500,0.3000]/A[0.5000,0.6667]"
+
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初盘骨架为【深盘客让】(-1.25，half_refund)，7家实到无空槽，亚盘主低客高6/7。t0(11-06~11-24)主流开-1.25(皇冠11-07初-1@1.02/0.80后升-1.25)；11-26 12:16~12:28 t_ext1上盘冲高水1.05~1.08；15:41~18:48 t_ext2压出24h同盘谷点(澳彩0.90/188Bet0.93/平博0.96/易胜博0.96/Bet365 0.95/皇冠0.98/马会0.85)；19:47~20:22 t_latest全部回弹(rebound_status=same_line_trough_found，谷点距最新0.0~4.7h，delta_w_late +0.04~+0.07)站回0.96~1.03(马会0.89均水)。欧亚折算上，平博最新客胜去水66.3%落-1.0一球上沿(61%-66%)，-1.25(对应67%-71%)偏深约0.25档边界，令上盘不得不高悬满水。"
+        evidence: "Query #3 & #5: 7/7 CIDs；平博11-06 -1.25@0.94/0.88->11-26 12:26 1.06->15:41 0.96->20:19 0.89/1.02；皇冠19:54 0.87/1.02；易胜博19:52 0.89/1.03；Bet365 18:50 0.85/1.00；澳彩20:00 0.82/0.96"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21/21全覆盖(FULL)，非体彩20家0/20全客低主高，主胜5降/14升、客胜10降/6升(仅30%升客胜)。五窗时序呈典型【尖锐/交易所挤泡沫 vs 商业压水】：平博177从t0 6.19/5.04/1.41(69.3%)先跳1.52~1.53、11-25压1.45、11-26 12:26反抽1.51、20:19定格5.95/5.18/1.49(66.3%，客胜-3.00pp)；必发2同向从6.0/4.9/1.42(68.7%)演进至20:15 6.4/5.4/1.50(66.5%，客胜-2.21pp，平局+0.50至5.40)。商业庄皇冠5.0/4.7/1.5->5.3/4.75/1.46、威廉5.0/4.5/1.5->5.5/4.6/1.44、立博5.5/4.6/1.5->5.75/5.0/1.44反向压低客胜；体彩1129客胜压至1.29(87.78%)，与平博1.49剪刀差0.20。"
+        evidence: "Query #2 & #7 & devig_oo_epc_batch: 177(69.3%->66.3%, margin 3.23%), 2(68.7%->66.5%, margin 0.81%), 281(69.3%->67.5%), 545(64.7%->66.5%), 115(64.5%->67.2%), 82(65.1%->67.8%), 80(68.5%->69.7%), 432(73.5%->72.2%)"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 7/7 CIDs最新一致稳守3/3.5(3.25)开放大球（仅188Bet在11-06早期由2.5->3->3.25后全程锁定3.25）。11-26日内四时点显示大球水从早盘低谷温和抬升(delta_over_late 0.00~+0.05，rebound_status=same_line_trough_found 6家+马会no_movement)：平博17:28 0.90->20:19 0.90/0.98(delta 0.0)，皇冠18:31 0.91->19:41 0.93/0.94(+0.02)，Bet365 18:42 0.88->19:19 0.93/0.93(+0.05)，澳彩03:20 0.80->18:57 0.84/0.88(+0.04)。3.25高线位未退盘，按(M-d)/2估算主队隐含破门期望接近1球，支持对攻打穿或1:2小胜格局。"
+        evidence: "Query #4 & #6: 7/7 3/3.5；澳彩0.84/0.88, 皇冠0.93/0.94, Bet365 0.93/0.93, 易胜博0.93/0.96, 188Bet 0.90/0.93, 平博0.90/0.98, 马会0.83/0.87"
+      - step: 4
+        name: "泊松"
+        answer: "不做泊松"
+        evidence: "用户决策：暂停泊松，容易被庄家反向利用"
+      - step: 5
+        name: "基本面"
+        answer: "欧罗巴杯正赛，本菲卡联赛声望与整体阵容厚度高于捷甲比尔森胜利，故初盘得以客让-1.25。按Tversky小数定律与Ren & Susnjak(2022)审计，禁止凭豪门客场连胜或名气直觉盲目预设穿盘大胜，须以庄家全周期三盘主权接管。"
+        evidence: "Query #1: 3073720 欧罗巴杯 比尔森胜利 vs 本菲卡 2026-11-27 01:45"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] 22人首发：0行 [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。伤停同屏并列：主队比尔森胜利2人（13号托顿/GK/资格限制、21号V.杰梅尔卡/中卫/膝关节手术）；客队本菲卡3人（13号卡明斯基/FW/肌肉损伤、18号L.巴雷萨/MF/受伤、25号G·普雷斯蒂亚尼/FW/疑似伤病）。贴标：【定价已消化】——双方伤停在距开球>5h前已公开且完全被初终盘-1.25高水与平博挤泡沫定价吸收，严禁再主观二次扣分。"
+        evidence: "Query #1: 伤停共5行（主2客3），阵容0行(valid_empty)"
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6] 三组对照：①【欧-亚】存在轻度边界矛盾：商业10/20降客胜、体彩压1.29，但平博去水66.3%(1.49)落-1.0上沿而亚盘维持-1.25挂0.96~1.03高/满水，偏紧约0.25档；②【亚-大】一致指向客胜但难稳穿：-1.25高水+3.25开放大球给出主队破门空间(1:2客小胜即输半)；③【欧-大】必发平赔升至5.40配3.25大球，隐含防高比分平局(1:1/2:2)或客胜但大球穿盘。学术纠偏：依Levitt(2004)净赔付极小化与Hegarty & Whelan(2023)四分盘半退本分解，客让-1.25满水在散户重注本菲卡假设下对净胜2球穿盘赔付极重，而净胜1球仅赔半甚至下盘赢半；同时依Dmochowski(2026)利润-偏误恒等式，非体彩欧指仅30%升客胜，不具备系统性调水弃守前提，故不翻转1X2首选负，而是把防守落实于让球+1.25。"
+        evidence: "devig_oo_epc_batch 8核 + Query #2/#3/#4 交叉核验"
+      - step: 8
+        name: "变动"
+        answer: "三市场时序节奏高度同步但方向分化：11-26 12:16~12:28亚盘4家核心冲高1.05~1.08时，平博欧指12:26同步反抽1.51；15:41~18:48亚盘全线压回0.90~0.98谷点时，平博欧指17:46曾回探1.47；18:50~20:22临晚盘亚盘再全线反弹+0.04~+0.07回1.00~1.03，平博20:19同步抬回1.49、必发20:15稳在1.50/平5.40。体彩1129仅2次变盘将客胜压低至1.29，非独立多票权。"
+        evidence: "Query #5/#6/#7 同步时间窗(12:16-12:28 -> 15:41-18:48 -> 19:41-20:22)"
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W7] 三端支撑与风险对质：①【负(66.3%)】支撑最强：21/21全覆盖、8核去水均>=66.3%、Conformal LAC单集[A](HIGH_CONVICTION, q_hat=0.79, 仅A落集合)、非体彩70%机构未升客胜；风险在于平博/必发全周期降低客胜概率(-3.00pp/-2.21pp)且本菲卡3名中前场伤停、客让-1.25全线高水。②【平(18.1%)】支撑在于-1.25满水回弹+3.25大球给予主队进攻空间+必发高平5.40筹码真空(若1:1/2:2通杀胜负单挑)；风险在于8核平局概率仅16.0%~18.2%。③【胜(15.6%)】支撑最弱：欧指0/20主低客高，必发主胜反升至6.4，主队门将+中卫伤停难零封本菲卡。故定【首选：负｜次选：平】，后台让球【比尔森胜利 +1.25】。"
+        evidence: "conformal_predict_1x2(set=['A'], tier=HIGH_CONVICTION) + 8核去水 + Query #3"
+      - step: 10
+        name: "风险"
+        answer: "完成专项/通用风险、定量F1/F2认错开关与落槌六问：1.看到尖锐/交易所挤泡沫降客胜概率但商业稳守、亚盘-1.25全线回弹满水1.00~1.03且大小球3.25开放；2.可能错在低估本菲卡首发完整度与主队门卫伤停，遭客场3:0/2:0穿盘；3.客胜最硬但-1.25穿2球端最弱，主胜更弱于冷平；4.矛盾在商业压客胜vs亚盘-1.25满水及尖锐抬水，已用1X2首选负+次选平+AH+1.25收口；5.证据齐备无需停线，信心控为中；6.>=15%压力测试下客胜概率56.4%仍主导1X2但-1.25穿盘失效，故坚持AH走下盘。"
+        evidence: "F1/F2 认错开关见 falsifiers 字段"
+
+    mechanism:
+      graph_genes: "[战法07:深盘高水派发出货与对攻穿盘解构型(false-favorite-trap.md#L119矩阵行3), 战法11:深盘假摔驱赶冷平通杀型(deep-water-resistance.md#L47), 欧亚双盘理论折算标尺(asian-handicap-euro-mapping.md#L58), 客让满水>=1.00警戒(02-三盘定价.md), 欧罗巴杯24场15中62.5%] | 演绎链：欧罗巴杯客让-1.25高水>=1.00叠加3.25大球触发矩阵行3净胜1球输半/赢半复核，同时校验Dmochowski调水硬前提(非体彩仅30%升客胜)否决盲目推翻1X2首选负，收口于1X2负/平+AH+1.25"
+      contract_card:
+        selection_and_exclusion: "【1X2首选负、次选平；AH比尔森胜利+1.25】选负不单挑穿盘：因平博66.3%与Conformal单集[A]确认客胜第一概率主权，且非体彩仅6/20(30%)升客胜不触发弃守翻转；选平排除主胜：因平局去水18.1%>主胜15.6%，必发拉高平赔至5.40(+0.50)且主胜反升至6.4，主队缺门将中卫而客队3.25大球进攻火力足，主胜极难打出但1:1/2:2冷平具备筹码真空杀伤；选比尔森胜利+1.25：因7家亚盘6/7主低客高、最新全线回弹至0.96~1.03满水(平博1.02/皇冠1.02/易胜博1.03)且平博去水仅达-1.0上沿，客胜1球(1:2/0:1)即实现+1.25赢半。"
+        key_decision: "严守全周期欧指硬前提(Dmochowski 2026)，拒绝被亚盘-1.25满水诱导盲反推翻66.3%客胜首选；同时利用Hegarty & Whelan四分半退本几何与3.25大球受让方破门空间，在让球盘站队比尔森胜利+1.25、胜平负以平局对冲。"
+        bookmaker_hypothesis: "【假设】假设散户受本菲卡豪门名气与欧罗巴杯强弱印象驱动大量涌入客胜与-1.25上盘，尖锐平博与必发通过1.41->1.49与1.42->1.50释放早盘名气溢价并将平赔推高至5.18~5.40驱赶平局注码，同时亚盘维持-1.25高水1.00~1.03控制本菲卡净胜2球以上穿盘时的净赔付敞口，形成客队1球小胜(上盘输半/体彩压1.29低赔付)或高比分冷平的庄家最优赔付甜点。"
+        competing_explanation: "【竞争假说】商业庄皇冠/威廉/立博/澳彩压低客胜且香港马会-1.25仅开0.89/0.89均水、澳彩守0.96未破满水，若本菲卡首发齐整且比尔森胜利门将中卫替补崩盘，本菲卡仍可能2:0/3:0轻松穿盘打穿+1.25。"
+        net_payout_logic: "【假设】在客胜筹码高度集中情境下，本菲卡仅净胜1球(如1:2)时，1X2客胜仅按1.45~1.49(体彩1.29)低赔付清算，而亚盘-1.25上盘输半退本、大3.25(若2:1则走/小全赢)，庄家在-1.25线比-1.0线少赔付半注本金；若打出1:1/2:2冷平，1X2(80%+客胜筹码)与亚盘-1.25同时通杀，实现最大净收益。"
+        evo_block: "已逐项核对resolve_ontology_task返回的20条severity:block约束(七表只读、禁造假、21欧指/7亚盘CID区分、1x2d.js去重、时间ASC排序、24h同盘谷点、8核OO-EPC去水与伤停因果对齐)【无违背·全量通过】。1129体彩剪刀差雷达：体彩1.29(87.78%) vs 平博1.49(96.87%)，体彩客胜剪刀差0.20，系低返还抽水压低热门客胜赔付，已隔离未混入共识均值。"
+        derivation_chain: "t0(-1.25中低水+平博69.3%) -> t_ext1(12:26亚盘冲顶1.06~1.08+平博1.51) -> t_ext2(15:41-18:48亚盘压回0.90~0.98谷点) -> t_latest(20:19平博1.49/66.3%落-1.0上沿, 亚盘delta_w_late +0.04~+0.07回弹1.00~1.03满水, 3.25大球稳守, Conformal=[A]) -> 1X2负/平 + AH比尔森胜利+1.25。"
+    falsifiers:
+      - id: "F1"
+        statement: "临盘真穿盘杀水认错开关"
+        metric: "平博(177)客胜赔率与4核心亚盘-1.25客水"
+        trigger: "赛前<=1h官方首发公布本菲卡全主力出战，且平博客胜跌破<=1.40同时>=3家核心亚盘-1.25客水断崖杀至<=0.85"
+        deadline: "2026-11-27 01:15 (+08:00)"
+        source: "1x2d.js & 亚盘变盘"
+      - id: "F2"
+        statement: "强弃守跨盘退档认错开关"
+        metric: "亚盘主盘盘口与非体彩欧指客胜方向"
+        trigger: "赛前>=5/7家亚盘全线退档至-1.0且平博客胜飙升>=1.62(非体彩>=60%升客胜)，触发连退弃守共振"
+        deadline: "2026-11-27 01:15 (+08:00)"
+        source: "亚盘变盘 & 欧指变盘"
+    premortem:
+      failed_because: "这场比赛最后输了，是因为我们仅凭20:39缺首发时段的平博挤泡沫与亚盘回弹满水就看低本菲卡净胜能力，忽视了比尔森胜利门将与中卫伤停及商业庄集体压低客胜的信号，结果本菲卡临盘主力齐出大胜穿盘；或者相反地，本菲卡前场3名伤停影响远超预期且在开放对攻中后防失守，比尔森胜利主场爆冷净胜直接击穿客胜与平局双选。"

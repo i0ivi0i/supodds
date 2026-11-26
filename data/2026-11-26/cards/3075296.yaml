@@ -1,0 +1,165 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3075296"
+  evo_task_id: "task_ea7eaf2faf6b4f1a8ff9cf45774e1a8c"
+  ontology_version: "ontology_v10"
+  db_path: "data/2026-11-26/3075296.db"
+  db_sha256: "fddc8dc87f0f048c855a28fda1ae3e0257b242348afb03bc90825ca34a1d770d"
+  last_tool: "finish_ontology_task"
+announce:
+  comprehensive_assessment:
+    match_header: "周四010 | 3075296 | 奈梅亨 vs 雷恩 | 开球 2026-11-27 04:00 | 分析 2026-11-26 20:39"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "胜"
+      ah: "雷恩 -0.25"
+      ou: "首选小球 3.25; 次选大球 3.25"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 30.3% / 平 23.9% / 负 45.8%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "21家欧指FULL覆盖且8家非体彩核心OO-EPC客胜去水概率一致收拢在44.4%-47.1%区间并稳居首位，非体彩20家主胜0降20升、客胜18降2升。"
+      - "7/7亚盘全守客让-0.25，最新客水0.82-0.91全部低于平博177去水算得的公允水w_fair(-0.25,客)=0.9227，未现破1.00或24h内退档弃守。"
+      - "主队奈梅亨9人伤停含4名中卫(纽丁克/桑德勒/舒尔斯/莫斯利赫)，但未引发亚盘升深，反印证市场早已通过全周期客胜+6.84pp定价消化。"
+      - "大小球全网从3.0升至3.25(3/3.5)，但升盘后大球高悬0.97-1.06超满水(delta_over_late=+0.02~+0.15)而小球压至0.71-0.85低水，指向总进球<=3的防线。"
+    doubts:
+      - "中盘20:16-20:35时段5/7亚盘(47平博/3皇冠/8Bet365/12易胜博/42 188Bet)自24h同盘谷点出现delta_w_late=+0.05~+0.07回水，且平博客胜从2.08回弹至2.14、必发客胜升至2.24、皇冠/平博同步微降主胜。"
+      - "共形预测conformal_predict_1x2返回prediction_set=['H','D','A'](|C|=3, tier=HIGH_ENTROPY_NO_PARLAY, n_cal=62, alpha_t=0.12)，信心上限强制封顶「中」且禁作串关核心。"
+      - "距离开球约7.3小时，官方首发阵容尚未发布(0行缺口)，奈梅亨4中卫缺阵对阵雷恩3中前场缺阵的实际首发配置需临盘确认。"
+    contradictions:
+      - "亚盘欧指全周期一致性护客让-0.25低水 vs 中盘W3窗口(20:16-20:35)5家亚盘+0.05~+0.07同盘回水及必发客胜2.24走高。"
+      - "大小球名义盘口升至3.25开放大球 vs 升盘后大球满水1.02-1.06回弹与小球0.71-0.85低水防线。"
+    confidence: "中"
+    conformal_tier: "HIGH_ENTROPY_NO_PARLAY"
+    conformal_set_size: 3
+    risks:
+      - "若临盘距开球<=3小时后亚盘继续升水突破w_fair(0.92)且站上>=0.98高水或退档0.0，主胜反杀或高比分平局(1:1/2:2)风险将显著放大。"
+      - "双方合计13人伤停且首发未出(0行)，若雷恩前场梅恩达/隆吉尔缺阵削弱客场终结效率，客让平半易打不穿。"
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3075296"
+      league: "欧罗巴杯"
+      homeTeam: "奈梅亨"
+      awayTeam: "雷恩"
+      kickoffTime: "2026-11-27 04:00"
+      analysisTime: "2026-11-26 20:39"
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "浅盘 ; half_refund"
+      ou_tier: "开放大球(>=2.75)"
+    market_vector:
+      ah_line_water: "t0 0.0@0.97/0.85(47) & -0.25@0.84/0.98(3) -> t_ext1 -0.25@1.06/0.84(47,15:21) -> t_latest -0.25@1.02/0.89(47) / 0.99/0.90(3) / 0.96/0.82(1)"
+      euro_1x2: "t0 2.60/3.76/2.45(177) -> t_ext1 3.27/4.01/2.10(177,19:43) & 2.62/3.90/1.99(2,11-17) -> t_latest 3.19/3.99/2.14(177) / 3.20/4.00/2.24(2) / 2.87/3.80/2.13(545)"
+      ou_line_water: "t0 3.0@0.90/0.90(47) & 3.0@0.86/0.94(3) -> t_ext1 3.0@0.83/1.01(47) -> t_latest 3.25@1.06/0.83(47) / 3.25@1.05/0.82(3)"
+      tier_divergence: "尖锐(177=3.19/3.99/2.14; 47=-0.25@0.89) vs 商业(3=-0.25@0.90; 1=-0.25@0.82) vs 交易所(2=3.20/4.00/2.24) vs 体彩(1129=3.00/3.65/1.88)"
+      tension_scalars:
+        delta_p_pin: "+6.84%"
+        revert_ratio: "22.7% | delta_w_late: +0.05(47)/+0.07(3) | delta_over_late: +0.03(47)/+0.15(8)"
+        ah_euro_gap: "-3.27%"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 4
+      conflict_winner: "primary"
+      conflict_reason: "7/7亚盘-0.25客水0.82-0.91全低于平博公允水0.92且24h无退档，multi-book-consensus-collapse与tiered-defense-mismatch共同否决仅凭中盘+0.05~+0.07回弹即弃守推翻首选的head-fake反例，保留负首选并将信心降为中"
+    wiki_hits:
+      - { role: "primary", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", trigger: "7/7亚盘-0.25客水0.82-0.91<=平博公允水0.92，8核客胜去水44.4%-47.1%稳居首位", not_check: "已核对not:#1/#2/#3：无24h退档且未失低水优势，体彩1129(1.88)已物理隔离", effect: "锁定负(雷恩)为1X2首选及雷恩-0.25为让球首选" }
+      - { role: "residual", page: "playbooks/head-fake.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", trigger: "20:16-20:35中盘5/7亚盘delta_w_late=+0.05~+0.07回水，平博客2.08->2.14、必发2.24、皇冠/平博拉低主胜", not_check: "已核对not:#1/#3：平博Revert Ratio=22.7%<30%且终盘0.89<0.92公允未破1.02，未触发真弃守", effect: "信心封顶中并确立胜为次选防线，保留冷平方差提醒" }
+      - { role: "primary", page: "playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", trigger: "奈梅亨9人伤停含4中卫，亚盘拒退0.0且7/7维持客低水0.82-0.91", not_check: "已核对not:#1/#3/#4(Anti-Injury-Bait & Liang 2026)：未对已定价伤停重复扣分，仅作全局复核", effect: "确认主队伤停题材已大部分计入全周期+6.84pp客胜位移，禁重复主观扣分" }
+      - { role: "feature", page: "features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", trigger: "平博去水算得w_fair(-0.25,客)=0.9227，实盘0.82-0.91全<=w_fair", not_check: "已核对not:#1/#2/#3：严格按四分盘半退本以让球方概率为分母核算，未倒算分母", effect: "定量验证让球端-0.01~-0.10负残差紧盘优势" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_ea7eaf2faf6b4f1a8ff9cf45774e1a8c"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21 Euro + 7 AH + 7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-26/3075296.db"
+      db_sha256: "fddc8dc87f0f048c855a28fda1ae3e0257b242348afb03bc90825ca34a1d770d"
+      odds_cutoff: "2026-11-26T20:39:22+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "比赛信息(球队基本情况)", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3075296", count_event_id: "q1_3075296", result: "ok; truncated=false" }
+        - { dimension: "伤停(球队基本情况)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present", event_id: "q1_3075296", count_event_id: "q1_3075296", result: "ok; truncated=false" }
+        - { dimension: "阵容(球队基本情况)", table: "球队基本情况", expected_rows: 22, observed_rows: 0, state: "valid_empty", event_id: "q1_3075296", count_event_id: "q1_3075296", result: "ok; truncated=false; 未发布首发" }
+        - { dimension: "欧指(静态+1x2d全周期)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3075296", count_event_id: "q2_3075296", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7 CID骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3075296", count_event_id: "q3_3075296", result: "ok; truncated=false" }
+        - { dimension: "大小球(7 CID骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3075296", count_event_id: "q4_3075296", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7 CID关键帧)", table: "亚盘变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "q5_3075296", count_event_id: "q5_3075296", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7 CID关键帧)", table: "大小球变盘", expected_rows: 42, observed_rows: 42, state: "present", event_id: "q6_3075296", count_event_id: "q6_3075296", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心5家五窗M4)", table: "欧指变盘", expected_rows: 59, observed_rows: 59, state: "present", event_id: "q7_3075296", count_event_id: "q7_3075296", result: "ok; truncated=false" }
+      task_completion:
+        status: "completed"
+        verified_by: "finish_ontology_task"
+      worker_receipt: "sealed completed via finish_ontology_task"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3075296+2026-11-26T20:39:22+08:00"
+        odds_companies_time: "cutoff 2026-11-26T20:39:22+08:00 | snapshot 2026-11-26T20:39:02+08:00 | prematch"
+        injury_source: "球队基本情况(q1_3075296): 主9人伤停/客4人伤停/首发0行"
+    decision:
+      context:
+        injury_verification: "奈梅亨9人(4中卫纽丁克/桑德勒/舒尔斯/莫斯利赫, 3中场盖格尔/巴克/阿伦, 2右边锋塔豪伊/莫尔); 雷恩4人(前腰阿彦达施舒巴, 中锋梅恩达, 中场隆吉尔, 右后卫弗兰科夫斯基); 首发未发布(0行)"
+        motivation: "欧罗巴杯联赛阶段抢分战，客队雷恩实力与欧战抢分诉求明显，主队残阵防线承压"
+        not_collected: "按设计不采集"
+      primary: "负"
+      secondary: "胜"
+      three_dimensions:
+        winner: "首选客胜雷恩(45.8%)，次选防主胜对攻爆冷(30.3%)"
+        margin: "雷恩让平半(-0.25)全赢或主队受让反杀，需防一球胜负及平局半退风险"
+        total_goals: "3.25球盘下大球高水1.02-1.06回弹、小球0.71-0.85低水卡防，看总进球<=3(首选小球3.25)"
+      probabilities:
+        home: 0.303
+        draw: 0.239
+        away: 0.458
+        source: "OO-EPC(平博177最新 3.19/3.99/2.14 去水归一行情: 30.27%/23.94%/45.78%)"
+      confidence: "中"
+      conformal:
+        status: "ok"
+        method: "LAC-Mondrian-ACI-VA"
+        alpha_target: 0.20
+        alpha_t: 0.12
+        n_cal: 62
+        prediction_set: ["H", "D", "A"]
+        set_size: 3
+        tier: "HIGH_ENTROPY_NO_PARLAY"
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: "ok"
+        venn_abers_p_range: "H[0.3333,0.3810]/D[0.3235,0.3529]/A[0.4118,0.4706]"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 浅盘客让-0.25(half_refund)，7/7全守客低水0.82-0.91且全低于平博公允水w_fair(-0.25,客)=0.9227，中盘5/7机构出现delta_w_late=+0.05~+0.07同盘回水但未退档未破公允。", evidence: "q3/q5: 平博(47) t0 11-06 20:43 0.0@0.97/0.85 -> 23:51升-0.25@0.81/1.06 -> t_ext1 11-26 15:21 -0.25@1.06/0.84 -> t_latest 20:32 -0.25@1.02/0.89(delta_w_late=+0.05, 谷点距最新5.2h, 距开球7.5h, Revert Ratio=22.7%); 皇冠(3) 0.84/0.98->0.83(12:32)->0.90(20:18, +0.07); Bet365(8) 1.10->0.83(19:44)->0.88(20:20, +0.05); 易胜博(12) 1.02->0.85(08:57)->0.91(20:17, +0.06); 188Bet(42) 0.96->0.80(05:01)->0.85(20:18, +0.05); 澳彩(1) 03:22 0.82(-0.01); 马会(48) 19:25 0.84(-0.03); 亚盘主低客高0/7, 全部rebound_status=same_line_trough_found。" }
+      - { step: 2, name: "欧指", answer: "[W2][W7] 21/21 FULL覆盖，非体彩20家主低客高0/20、主胜0降20升、客胜18降2升，8核OO-EPC客胜44.4%-47.1%一致性极高；中盘W3窗口核心机构小幅拉低主胜回弹客胜。", evidence: "q2/q7/devig_oo_epc_batch: 平博(177) t0 11-06 20:43 2.60/3.76/2.45(36.55%/24.51%/38.94%) -> t_ext1 11-26 15:21客最低2.08 / 19:43主最高3.27/4.01/2.10 -> t_latest 20:32 3.19/3.99/2.14(30.27%/23.94%/45.78%, 全周期客+6.84pp); 必发(2) t0 2.94/3.90/2.18 -> 11-17 18:28 2.62/3.90/1.99 -> t_latest 20:23 3.20/4.00/2.24(30.95%/24.68%/44.37%, gap_vs_pin=-1.41pp未达2.0pp但客赔创高); 皇冠(545) 04:58 3.00/3.75/2.07 -> 20:18 2.87/3.80/2.13(44.48%); Bet365 45.96%; 马会 47.09%; 体彩(1129) 2.84/3.65/1.95->3.00/3.65/1.88(返还87.78%被动压低客胜)。" }
+      - { step: 3, name: "大小球", answer: "[W2] 全网初盘3.0早盘齐升至3.25(3/3.5)开放大球，但升盘后大球高悬0.97-1.06超满水回弹(delta_over_late=+0.02~+0.15)而小球压至0.71-0.85低水。", evidence: "q4/q6: 平博(47) t0 3.0@0.90/0.90 -> t_ext1 11-07 3.0@0.83/1.01 -> 11-26 01:48升3.25 -> 谷点07:05 1.03 -> t_latest 20:32 3.25@1.06/0.83(delta_over_late=+0.03); 皇冠(3) 3.0@0.86/0.94 -> 3.25@1.05/0.82(+0.02); Bet365(8) 3.0@0.90/0.95 -> 3.25@1.03/0.83(+0.15); 易胜博(12)一度升3.5后回3.25@1.05/0.85(+0.04); 188Bet(42) 2.75->3.25@1.02/0.79(+0.05); 澳彩0.97/0.75; 马会1.01/0.71。" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧罗巴杯交锋，全周期基本面与实力预期已高度体现在欧指客胜+6.84pp与大小球3.0->3.25位移中；属中高不确定性开放局，禁拿主观名气替代盘赔定价主权。", evidence: "q1(比赛信息): 3075296 欧罗巴杯 奈梅亨(主) vs 雷恩(客) 2026-11-27 04:00; 结合Ren & Susnjak(2022)与Tversky/Gilovich纠偏，按现价盘赔与Graphify欧罗巴杯历史基准(24场15中62.5%)作为锚点。" }
+      - { step: 6, name: "伤停", answer: "[W4] 主9人伤停(含4中卫) vs 客4人伤停；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；贴标签：【定价已消化】。", evidence: "q1: 主队奈梅亨9人(17纽丁克中卫脚踝手术, 3桑德勒中卫损伤, 4舒尔斯中卫腿筋, 42莫斯利赫中卫损伤, 18盖格尔/8阿伦中前卫, 5巴克左中场, 19塔豪伊/7莫尔右边锋); 客队雷恩4人(阿彦达施舒巴前腰, 12梅恩达中锋, 21隆吉尔中前卫, 95弗兰科夫斯基右后卫); 按Anti-Injury-Bait与Liang(2026)因果唯一归属，主队防线缺阵已计入初至早盘+6.84pp位移，未单向扣分。" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 【欧-亚】基本一致(7/7 -0.25客水0.82-0.91<=平博公允0.9227)，仅中盘出现轻度同盘回水与必发2.24微弱分歧；【亚-大】【欧-大】存在张力：大小球升3.25却大球高水1.02-1.06回弹、小球0.71-0.85低水防线，引用Levitt(2004)与Constantinou(2022)纠偏。", evidence: "欧亚残差-0.01~-0.10属去泡沫紧盘范围；Levitt(2004)净赔付视角下，主队4中卫伤停导致散户易热追客胜与3.25大球，庄家挂1.02-1.06大球高水配0.82-0.91客水护盘控制净赔付，未触发not:#1/#2或假深盘陷阱。" }
+      - { step: 8, name: "变动", answer: "W1-W2全周期20家非体彩一致升主降客(+6.84pp)、大小球3.0齐升3.25；W3(20:16-20:35)尖锐平博与商业皇冠/365/188/易胜博同步出现客水+0.05~+0.07回水及主胜微降，节奏协同但幅度温和未破公允水。", evidence: "q5/q6/q7时间戳ASC：11-06~11-26 15:21为客胜单边降赔降水期(47平博1.06->0.84, 177 2.45->2.08)，20:16-20:35为5家同步微幅回弹期(47 0.84->0.89, 177 2.10->2.14, 545 2.07->2.13, 2 2.18->2.24)，体彩1129封闭池停在13:42 3.00/3.65/1.88。" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端支撑与风险：客胜(45.8%)居8核第一且获7/7亚盘-0.25低于0.92公允低水支撑；主胜(30.3%)概率高于平局6.33pp(VA区间[33.3%,38.1%]>[32.4%,35.3%])且W3获平博/皇冠/必发同步微降主胜补防；平局(23.9%)受3.60-4.00高平赔与3.25大球盘压制居筹码真空边缘。定首选负、次选胜、让球雷恩-0.25。", evidence: "依据SKILL.md §3.1第9步：OO-EPC第一项获亚盘7/7己方低水且w_actual<=w_fair(-0.25)无24h退档，不得踢出首选；未满锁平共振(平<=3.35/π<40.5%/小<=2.25)故不强锁平；conformal返回|C|=3(HIGH_ENTROPY_NO_PARLAY)封顶信心为中。" }
+      - { step: 10, name: "风险", answer: "六问过检：1看到全周期挺客+W3温和回弹与大球满水卡防；2可能错在雷恩前场缺阵兼缺首发致客胜打不穿或被2:2高比分逼平；3平局(23.9%)筹码真空且主胜30.3%高于平局；4矛盾为3.25大球升盘后大球满水1.06与必发客胜2.24回升；5证据完整不需停线，因|C|=3信心降中禁串关；6次选胜已对冲30.3%反杀，若临盘回弹破0.98则按F1认错。", evidence: "F1(w_actual>0.98或退0.0)/F2(必发客>=2.35且平博客去水跌破42%)已量化落盘。" }
+    mechanism:
+      graph_genes: "[亚盘 24h 同盘谷点与 delta_w_late 指标, 战法 01：假摔震仓做阻型, Liang (2026) 因果归属账本, 欧罗巴杯：24 场 / 15 中 / 62.5%] | 演绎链：主队4中卫伤停已计入全周期客胜+6.84pp定价 -> 7/7亚盘-0.25客水0.82-0.91全紧于0.92公允水 -> W3回水+0.05~+0.07伴皇冠/平博拉低主胜而非压平赔 -> 负首选/胜次选对冲/小球3.25卡位"
+      contract_card:
+        selection_and_exclusion: "首选负(45.8%)依据8核OO-EPC首位+7/7亚盘-0.25低于0.9227公允水；次选胜(30.3%)依据概率高出平局6.33pp、Venn-Abers区间占优及W3平博/皇冠/必发同步拉低主胜(3.27->3.19/3.00->2.87/3.30->3.20)，同时受平赔高挂3.60-4.00筹码真空影响暂不推平居次选(保留高比分平局风险警示)；让球推雷恩-0.25；大小球推小球3.25(大球满水1.02-1.06与小球低水0.71-0.85)。"
+        key_decision: "严守OO-EPC第一项+7/7己方低水且w_actual<=w_fair(-0.25)无退档铁律保住负(雷恩)首选，同时尊重|C|=3(HIGH_ENTROPY_NO_PARLAY)与W3回水信号将信心压至「中」并禁串关，次选以胜(30.3%)对冲主队主场抢攻冷门。"
+        bookmaker_hypothesis: "假设市场散户在奈梅亨9人伤停(4中卫缺阵)新闻刺激下集中流入客胜与3.25大球池；做市商全周期借-0.25低水(0.82-0.91<=0.92公允)顺势控赔护客，同时将3.25大球推高至1.02-1.06超满水、W3微幅回抬客水+0.05~+0.07并微压主胜以分散单边穿仓风险并卡防总进球<=3(0:2/1:2/2:1)，在无真实注额账本下此资金分布保留为假设。"
+        competing_explanation: "若中盘20:16-20:35的5家同盘回水(+0.05~+0.07)叠加必发客胜冲高2.24是临盘真走弱前兆，且雷恩中锋梅恩达与中场隆吉尔缺阵在首发公布后削弱客队攻坚力，则主队奈梅亨有望靠主场对攻抢胜(胜)或打出1:1/2:2高比分平局(平)，导致雷恩-0.25全输或输半。"
+        net_payout_logic: "假设客胜与大球为热门敞口池，庄家将客胜亚盘压在0.82-0.91低于0.92公允且大小球大水挂1.05-1.06，一旦客胜1:2/0:2或2:1打出(总球<=3或主胜)，可有效避免客胜穿盘+大球双杀赔付；若1:1打出，-0.25客胜输半且3.25大球全输，庄家在两池均实现正向或可控净赔付。"
+        evo_block: "已核销20条block约束(skipped=[]): constraint_seven_tables_only/no_fabrication/euro_cids/cross_market_cid_mapping/team_info_shape/completeness/anti_injury_falsification/devig_before_compare/ah_ou_mainline/water_grounding/three_market_join/timestamp_order/static_vs_movement/no_limit/zero_limit/window_split/ah_full_chain/ah_direction/commercial_vs_sharp/sporttery_pinnacle全量通过；1129体彩(3.00/3.65/1.88, 返还87.78%)较平博177(3.19/3.99/2.14, 返还96.96%)客胜压低约0.91pp去水差(标称差+7.41pp)，属封闭池被动降赔已物理隔离【无违背·全量通过】。"
+        derivation_chain: "Q1伤停9vs4(4中卫缺阵)+0行首发 -> Q2/Q7 21家FULL、20/20客胜最低、177全周期客+6.84pp(45.8%) -> Q3/Q5 7/7守-0.25客水0.82-0.91<=0.9227公允水、W3 5/7回弹+0.05~+0.07 -> Q4/Q6 3.0升3.25后大球满水1.06/小球低水0.83 -> conformal |C|=3封顶信心「中」 -> 落槌负/胜 + 雷恩-0.25 + 小球3.25。"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘防线失守认错开关：若临盘距开球<=3h主流亚盘(平博47/皇冠3/Bet365 8)客水突破0.98或退档至0.0", metric: "Query #3 最新-0.25客水 / 盘口", trigger: "w_actual(-0.25,客) >= 0.98 且 delta_w_late >= +0.10，或退盘至 0.0", deadline: "2026-11-27 04:00 赛前", source: "亚盘变盘(47/3/8)" }
+      - { id: "F2", statement: "交易所与尖锐欧指背离认错开关：若必发客胜继续走高且平博客胜去水跌破平半门槛", metric: "177客胜去水概率与2必发客赔", trigger: "平博177客胜去水概率 < 42.0% 且必发(2)客胜 >= 2.35", deadline: "2026-11-27 04:00 赛前", source: "欧指变盘(177/2)" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为在首发阵容未出(0行)的早期窗口过于信任全周期-0.25低水护客，低估了雷恩中锋梅恩达与中场隆吉尔缺阵以及W3时段5/7家亚盘+0.05~+0.07回水与必发客胜冲高2.24所反映的客队攻坚衰减，最终被残阵奈梅亨逼平(1:1/2:2)或打穿。"

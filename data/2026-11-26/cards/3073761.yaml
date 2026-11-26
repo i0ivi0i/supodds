@@ -1,0 +1,121 @@
+worker_receipt: { state: "completed", matchId: "3073761", evo_task_id: "task_5aa981cedec24fb39e07cd162bb8409b", ontology_version: "ontology_v10", db_path: "data/2026-11-26/3073761.db", db_sha256: "f8ae2b41c767feb00e537fd9b0682e9328057dd6b3dff7b06db14fb9994da82e", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周四005 | 3073761 | 塞尔塔 vs 伯恩茅斯 | 开球 2026-11-27 01:45 | 分析 2026-11-26 21:00"
+    picks: { 1x2_primary: "负", 1x2_secondary: "平", ah: "伯恩茅斯 -0.5", ou: "首选 小2.5; 次选 大2.5" }
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 23.5% / 平 25.6% / 负 50.8%（来源平博177）"
+    coverage: "FULL(21/21)"
+    key_points:
+      - "20/20非体彩欧指全数客胜低于主胜，平博177最新去水 23.5%/25.6%/50.8%（客胜唯一过半）。"
+      - "亚盘中盘（11-25 15:02~11-26 12:36）全网退-0/0.5并伴平博客胜冲高2.15（必发2.24），20:17~20:30 6/7主流全部复原-0.5且5/7机构客水压至0.90~0.94（低于平博-0.5公允水0.967），马会升至-0.75。"
+      - "大小球早盘由2.75退稳至2.5且6/7机构压低小球水（0.84~0.94），兼容0:1/0:2/1:1低比分路径。"
+    doubts:
+      - "客队伯恩茅斯7人伤停/资格限制（含中前卫克里斯蒂、中锋克鲁皮），且22人官方首发尚未发布（0行缺口）。"
+      - "共形预测返回 HIGH_ENTROPY_NO_PARLAY（|C|=3），Venn-Abers客胜校准区间 [41.2%, 47.1%] 低于平博去水50.8%，平局区间上浮至 [32.4%, 35.3%]。"
+      - "商业欧指仍有12/20家最新客胜高于初盘，必发客胜去水49.3%略低平博1.50pp。"
+    contradictions:
+      - "中国体彩1129客胜削至1.58（较平博1.93剪刀差+4.7pp）vs 外围亚盘复原-0.5中低水：属体彩封闭池防客热被动降赔，已按共识隔离。"
+      - "客队7人伤停题材 vs 亚盘临前复原-0.5且低于公允水：已消化老伤与资格限制，中盘退盘系借伤震仓。"
+    confidence: "中"
+    conformal_tier: "HIGH_ENTROPY_NO_PARLAY"
+    conformal_set_size: 3
+    risks:
+      - "首发未发布缺口风险：开球前~5.1h尚无22人名单，若客队临场继续大面积轮换攻击线，存在1:1或0:0平局平穿-0.5风险。"
+      - "共形高熵约束（|C|=3）：严禁作为2串1稳胆核心，信心封顶「中」，必须保留「平」作次选防线。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073761", league: "欧罗巴杯", homeTeam: "塞尔塔", awayTeam: "伯恩茅斯", kickoffTime: "2026-11-27 01:45", analysisTime: "2026-11-26 21:00" }
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "中盘客让-0.5 ; no_refund"
+      ou_tier: "标准(2.5)"
+    market_vector:
+      ah_line_water: "t0(-0.5@0.85~0.97) -> t_ext1(-0/0.5@0.77~0.86 & -0.5@1.05~1.12) -> t_ext2(-0.5@0.89~0.96) -> t_latest(-0.5@0.90~0.98, 48:-0.75@1.13)"
+      euro_1x2: "177: 4.05/3.68/1.84 -> 3.52/3.54/2.15 -> 4.04/3.73/1.93 | 2: 3.85/3.45/1.81 -> 3.60/3.55/2.24 -> 4.10/3.75/2.02 | 545: 3.75/3.65/1.86 -> 3.20/3.55/2.06 -> 3.70/3.50/1.91"
+      ou_line_water: "47: 2.75@1.00/0.81 -> 2.5@0.97/0.92 -> 2.5@0.95/0.93 | 3: 2.5@0.90/0.90 -> 2.5@0.95/0.92"
+      tier_divergence: "尖锐177(50.8%)与亚盘-0.5(0.90~0.94<w_fair0.967)同向护客，商业12/20客胜尚高于初盘，必发2(49.3%,-1.50pp)温和收敛，体彩1129(1.58,+4.7pp)孤立防穿"
+      tension_scalars: { delta_p_pin: "-1.75%", revert_ratio: "皇冠84.6%/平博64.0% | delta_w_late: -0.02~+0.03 | delta_over_late: -0.02~+0.03", ah_euro_gap: "-0.07~-0.03(客水低于公允水0.967)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "none", conflict_reason: "路由2(假摔回吐)与路由7(共识复原隔离体彩)同指向客胜且均通过not反证核验，路由8(贝叶斯伤停防线)约束不重复扣分并提示首发缺口降信心，三树互补无方向冲突。" }
+    wiki_hits:
+      - { role: "primary", page: "playbooks/head-fake.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", not_check: "已核not:#1(皇冠RevertRatio=0.846>=0.65且主流-0.5客水0.90~0.94<1.02，平博0.64近临界及商业欧指未全回故保留平防线)、not:#2(欧罗巴杯非低流动性次级赛)、not:#3(跨6/7机构同步复原非单庄脉冲)", trigger: "11-26中盘全网退-0/0.5与177拉至2.15后，20:17~20:30 6/7主流复原-0.5且delta_w_late -0.02~+0.03", effect: "支持客胜为首选，保留平局次选对冲" }
+      - { role: "residual", page: "playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", not_check: "已核not:#1(非体彩0/20主低客高且-0.5实水<w_fair0.967，未失低水或崩塌)、not:#2(隔离1129体彩1.58被动杀水不反向否决外围)、not:#3(采用<=0.7h日内谷点)", trigger: "1129体彩1.58(+4.7pp剪刀差)对比外围-0.5公允回归与177去水50.8%居首", effect: "隔离体彩噪音，维持伯恩茅斯客胜主导" }
+      - { role: "feature", page: "features/lineup-bayesian-dynamics.md", status: "stable", trust_tier: "unverified", direction: "仅降信心", not_check: "已核not:#1(不凭客7人/主3人伤停名单在盘赔外二次扣分，Liang因果唯一归属各记一次，且标明0行首发缺口)", trigger: "客队7人伤停/资格限制、主队3人伤停及22人首发0行未发布", effect: "锁定【做市借伤恐吓阻上】标签并将信心限制在「中」" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_5aa981cedec24fb39e07cd162bb8409b"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21 Euro + 7 AH + 7 OU (100%)"
+      euro_coverage: "FULL(21/21, 无缺项)"
+      db_path: "data/2026-11-26/3073761.db"
+      db_sha256: "f8ae2b41c767feb00e537fd9b0682e9328057dd6b3dff7b06db14fb9994da82e"
+      odds_cutoff: "2026-11-26T20:39:22+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL(21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛信息/伤停)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3073761", count_event_id: "q1_3073761", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(首发阵容)", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3073761", count_event_id: "q1_3073761", result: "ok; truncated=false; [阵容未发布: 0行]" }
+        - { dimension: "欧指静态与全周期视图", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073761", count_event_id: "q2_3073761", result: "ok; truncated=false" }
+        - { dimension: "亚盘7机构外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073761", count_event_id: "q3_3073761", result: "ok; truncated=false" }
+        - { dimension: "大小球7机构外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073761", count_event_id: "q4_3073761", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 57, observed_rows: 57, state: "present", event_id: "q5_3073761", count_event_id: "q5_3073761", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 35, observed_rows: 35, state: "present", event_id: "q6_3073761", count_event_id: "q6_3073761", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗关键帧", table: "欧指变盘", expected_rows: 81, observed_rows: 81, state: "present", event_id: "q7_3073761", count_event_id: "q7_3073761", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "sealed completed via finish_ontology_task"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073761+2026-11-26T20:39:22+08:00", odds_companies_time: "2026-11-26T20:32:56+08:00", injury_source: "Query#1_球队基本情况" }
+    decision:
+      context: { injury_verification: "主3伤停(斯塔费尔特疑/伊格莱西亚斯/M·罗曼) vs 客7伤停(克里斯蒂/福斯特限/朱利安阿劳霍/克鲁皮限/桑切斯/T阿莱克斯/米洛萨夫列维奇限); 首发0行未发布", motivation: "欧罗巴杯分组赛积分争夺，客队英超强硬打法与市场定位显著占优", not_collected: "按设计不采集" }
+      primary: "负"
+      secondary: "平"
+      three_dimensions: { winner: "客胜伯恩茅斯(50.8%)首选，防平局(25.6%)", margin: "伯恩茅斯 -0.5（若1球小胜穿盘；无退本防1:1平局）", total_goals: "小2.5首选，大2.5次选" }
+      probabilities: { home: 0.2354, draw: 0.2561, away: 0.5084, source: "OO-EPC(177平博最新4.04/3.73/1.93)" }
+      confidence: "中"
+      conformal:
+        status: "ok"
+        method: "LAC-Mondrian-ACI-VA"
+        alpha_target: 0.20
+        alpha_t: 0.12
+        n_cal: 62
+        prediction_set: ["H", "D", "A"]
+        set_size: 3
+        tier: "HIGH_ENTROPY_NO_PARLAY"
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: "ok"
+        venn_abers_p_range: "H[0.2857,0.3600]/D[0.3235,0.3529]/A[0.4118,0.4706]"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7]中盘客让-0.5实盘骨架（no_refund）；中盘退-0/0.5挂1.05~1.12高水后，W3中盘6/7主流复原-0.5且5/7压至0.90~0.94（低于平博公允水0.967），48马会升-0.75。", evidence: "t0(11-06~22):-0.5@0.85~0.97(42/48:-0/0.5) -> t_ext1(11-26 04:16~12:09):-0/0.5@0.77~0.88/-0.5@1.05~1.12 -> t_ext2(20:16~24):0.89~0.96 -> t_latest(20:17~30):-0.5@0.90~0.98(48:-0.75@1.13); 皇冠Revert=0.846/平博0.640; delta_w_late=-0.02~+0.03; rebound_status=same_line_trough_found(谷点0.0~0.7h); 亚盘主低客高3/7" }
+      - { step: 2, name: "欧指", answer: "[W2]21/21全覆盖且0/20非体彩主低客高，平博177早盘冲高2.15后W3回压1.93（去水50.8%居首），必发49.3%未触发尖锐-交易所背离，体彩1.58属封闭池防热削水。", evidence: "177: 4.05/3.68/1.84(t0)->3.52/3.54/2.15(04:34)->4.04/3.73/1.93(20:23, OO-EPC 23.5%/25.6%/50.8%, margin 3.38%); 2: 3.85/3.45/1.81->3.60/3.55/2.24->4.10/3.75/2.02(49.3%, gap -1.50pp); 545: 3.75/3.65/1.86->3.70/3.50/1.91(50.1%); 80: 3.11/3.35/1.97->3.32/3.35/1.91; 432: 3.40/3.40/1.83->3.65/3.45/1.76; 1129: 3.49/3.40/1.79->4.20/3.72/1.58" }
+      - { step: 3, name: "大小球", answer: "[W2]早盘2.75退稳2.5标准盘后全程锁定2.5，6/7机构压低小球水（0.84~0.94），不支持高比分对攻穿盘。", evidence: "8/42/47 t0=2.75@0.98~1.03 -> 11-06~07退2.5; 1/3/12/48全程2.5; t_latest(20:05~22): 1:0.88/0.84, 3:0.95/0.92, 8:0.95/0.90, 12:0.96/0.94, 42:0.93/0.90, 47:0.95/0.93, 48:0.76/0.94; delta_over_late=-0.02~+0.03" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧罗巴杯对决伯恩茅斯客场市场定位显著高于塞尔塔，20/20机构一致客低赔，按盘赔价格主权接管不主观加减。", evidence: "Query#1比赛信息(周四005 欧罗巴杯 2026-11-27 01:45); 非体彩主低客高0/20" }
+      - { step: 6, name: "伤停", answer: "[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主队3人伤停 vs 客队7人伤停/资格限制，但亚盘复原-0.5且低于公允水，定性【做市借伤恐吓阻上】。", evidence: "主(塞尔塔): 2斯塔费尔特(中卫/疑), 7伊格莱西亚斯(中锋/伤), 8M·罗曼(中前卫/伤); 客(伯恩茅斯): 10克里斯蒂(中前卫), 17福斯特(门将/限), 2朱利安阿劳霍(右后卫), 22克鲁皮(中锋/限), 24桑切斯(右后卫), 27T阿莱克斯(中前卫), 44米洛萨夫列维奇(中卫/限); 阵容0行" }
+      - { step: 7, name: "合理性", answer: "[W3][W6]欧-亚、亚-大、欧-大三组整体自洽（5/7亚盘-0.5客水<=0.967公允水），仅存在1129体彩剪刀差+4.7pp与商业欧指12/20回补滞后；引Levitt/Macri-Demartino/Constantinou纠偏并保留共形高熵警示。", evidence: "w_fair(-0.5)=(1-0.50844)/0.50844=0.967 vs 1/3/8/42/47实盘0.90~0.94(差-0.07~-0.03<0.5档); 1129(1.58) vs 177(1.93)剪刀差+4.7pp; conformal set_size=3(HIGH_ENTROPY_NO_PARLAY)" }
+      - { step: 8, name: "变动", answer: "三市场呈早中盘退-0/0.5同步2.75->2.5震仓、W3中盘6/7同步复原-0.5压水与平博/澳彩/马会齐步回压客胜之共振节奏。", evidence: "11-06~07大小球先稳2.5; 11-25 15:02~11-26 12:36亚盘退-0/0.5且177升2.15/2升2.24; 12:01~20:30亚盘复原-0.5压至0.90~0.94, 177回落1.93, 80回落1.91, 432降1.76" }
+      - { step: 9, name: "关键点", answer: "[W1][W7]客胜50.8%占优且获-0.5低水护盘为首选「负」；受让端7人缺阵但1:1/0:0平局符合2.5小球低水且Venn-Abers平局区间上浮至32.4%~35.3%，次选「平」；主胜0/20最低最弱。共形|C|=3封顶信心「中」。", evidence: "三端对质: 客胜50.8%(VA 41.2%~47.1%, -0.5@0.90~0.94<0.967) > 平局25.6%(VA 32.4%~35.3%, 五巨头4/5>=3.50未锁平) > 主胜23.5%(0/20低赔, 4.04/4.10/4.20高挂); conformal_tier=HIGH_ENTROPY_NO_PARLAY" }
+      - { step: 10, name: "风险", answer: "主要风险在首发未发布及共形高熵|C|=3导致-0.5生死盘容错极低；已设F1/F2定量认错开关并完成落槌六问压力测试，绝不作串关胆材。", evidence: "六问: 1.见早中盘退-0/0.5洗盘后复原-0.5压水; 2.可能错在客队7人缺阵引发临场轮换致平; 3.主胜最弱(0/20); 4.矛盾在体彩1.58剪刀差与商业欧指滞后; 5.若F1/F2触发果断止损; 6.平局>=15%压力测试下已用次选「平」+小2.5对冲" }
+    mechanism:
+      graph_genes: "[中盘退档/临盘回踩与末段反抽时序信号, 假摔震仓做阻型, 体彩单固逼平通杀与本土哨兵共振辨析型, 4.1赛前首发确认窗口 vs 伤停诱盘的四象限精算裁决矩阵] | 演绎链：客队7人伤停题材触发中盘-0/0.5退档震仓与177升2.15，随后W3 6/7复原-0.5压至0.90~0.94(<公允0.967)且隔离体彩1.58剪刀差，叠加首发0行与conformal |C|=3封顶信心「中」并配「平」次选。"
+      contract_card:
+        selection_and_exclusion: "时序抓包(47/3/1): 47(-0.5@0.85->-0/0.5@0.80->-0.5@1.10->20:17 -0.5@0.94)、3(-0.5@0.86->-0/0.5@0.77->-0.5@1.12->20:30 -0.5@0.90)、1(-0.5@0.97->-0/0.5@0.78->-0.5@0.99->20:22 -0.5@0.90)。三端否定质询: 客胜50.8%且-0.5实水<0.967首选「负」；平局VA区间[32.4%,35.3%]且-0.5无退本，次选「平」防0:0/1:1；主胜0/20低赔且主缺中锋伊格莱西亚斯与中卫斯塔费尔特(疑)且欧指4.04~4.20高挂，三端最弱。拒用二元死词排除。"
+        key_decision: "首选「负」(伯恩茅斯客胜)，次选「平」对冲，让球「伯恩茅斯 -0.5」，大小球「首选 小2.5; 次选 大2.5」，信心「中」(HIGH_ENTROPY_NO_PARLAY禁作串关胆材)。"
+        bookmaker_hypothesis: "假设庄家在中盘利用客队7人伤停/资格限制题材，通过退档-0/0.5与早盘抬升平博客胜至2.15（必发2.24）制造客队不稳假象阻上分流，随后在W3中盘全网6/7复原-0.5并回压客水至0.90~0.94（低于公允水0.967）完成净赔付锁定；体彩1.58系封闭池防客热被动削水（无实际注额账本，以上均属假设）。"
+        competing_explanation: "若客队7人缺阵（尤其中前卫克里斯蒂与中锋克鲁皮缺阵）造成阵地战破门能力实质下滑，且首发公布后客队进一步轮换主力，则商业欧指12/20客胜高于初盘与Venn-Abers平局区间[32.4%,35.3%]将兑现为1:1/0:0平局，击穿无退本的-0.5上盘。"
+        net_payout_logic: "若按假设散户中盘受7人伤停与退盘-0/0.5影响分流下盘、晚间又受体彩1.58吸引追客热，庄家将客胜-0.5定价在0.90~0.94(略低于公允0.967)可控制客胜净赔付；一旦1:1平局打出则同时通杀-0.5客让与部分大球筹码（注额流向属假设）。"
+        evo_block: "已逐项核对resolve_ontology_task全部20条severity:block约束（七表只读/禁造假/21欧7亚7大映射/去水8核/时序升序/24h谷点/主盘消歧/三端联合/1129隔离）；1129(4.20/3.72/1.58, 87.73%) vs 177(4.04/3.73/1.93, 96.73%)剪刀差+4.7pp已隔离核验，【无违背·全量通过】。"
+        derivation_chain: "Query#1(客7伤/主3伤/首发0行) + Query#2(21/21全覆盖, 0/20主低) + Query#3/#5(中盘退-0/0.5->W3 6/7复原-0.5@0.90~0.94, 皇冠Revert 0.846) + Query#4/#6(2.75->2.5稳守, 6/7小球低水) + OO-EPC(177: 23.5/25.6/50.8, w_fair 0.967) + Conformal(|C|=3 HIGH_ENTROPY_NO_PARLAY) -> 负(主) / 平(次), -0.5, 小2.5, 信心「中」"
+    falsifiers:
+      - { id: "F1", statement: "临盘亚盘再次退回-0/0.5或-0.5客水大幅反抽至满水，推翻假摔复原假说", metric: "主流亚盘(1/3/8/42/47) -0.5 客水与盘口", trigger: "距开球<=2h出现>=3家退回-0/0.5，或-0.5客水上破>=1.02（较20:30回升>=+0.08）", deadline: "2026-11-27 01:15", source: "Query#3/#5亚盘变盘" }
+      - { id: "F2", statement: "首发公布确认客队核心大面积轮换且交易所与尖锐盘同步抛售客胜", metric: "平博(177)/必发(2)客胜去水与首发阵容", trigger: "首发公布客队主力进攻线大幅轮换，且177客胜拉升>=2.05伴随必发客胜去水跌破47.0%", deadline: "2026-11-27 01:15", source: "Query#1/#2/#7" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为客队伯恩茅斯7人伤停及欧战轮换导致阵地进攻乏力，最终被塞尔塔主场1:1逼平甚至0:1小负，而20:30的-0.5复原低水忽视了商业欧指12/20高于初盘与Conformal |C|=3的高熵预警。"

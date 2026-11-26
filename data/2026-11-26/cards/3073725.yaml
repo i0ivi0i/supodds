@@ -1,0 +1,126 @@
+worker_receipt: { state: "completed", matchId: "3073725", evo_task_id: "task_d081c5799bd14749899839f576648a3e", ontology_version: "ontology_v10", db_path: "data/2026-11-26/3073725.db", db_sha256: "e3b1cb69292eb68d4764eb7e01b5261a65e6b9f3ebfd788f7ebafa5ad94ed30f", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: "周四003 | 3073725 | 奥林匹亚科斯 vs AC米兰 | 开球 2026-11-27 01:45 | 分析 2026-11-26 20:54"
+    picks:
+      1x2_primary: "负"
+      1x2_secondary: "胜"
+      ah: "AC米兰 0（客平手）"
+      ou: "首选大2.5; 次选小2.5"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 35.0% / 平 27.5% / 负 37.5%（来源平博177）"
+    coverage: "FULL (21/21)"
+    key_points:
+      - "21/21欧指全覆盖且20/20非体彩客赔低于主赔(0/20主低客高)、0降/20升主胜，8核OO-EPC一致将负(36.8%-39.6%)排第一、胜(33.3%-35.7%)排第二、平(25.1%-28.0%)排第三。"
+      - "亚盘7/7由早中盘-0/0.5(挂1.02-1.20高水站不住，平博1X2折合客让平半公允水高达1.3002)退回0.0平手客低水(0.78-0.88 vs 主0.98-1.03)，实盘客水显著低于0.0公允水w_fair=0.9331，定价紧护客不败。"
+      - "W2午后(15:46-16:28)平博客胜探底2.33/必发2.36后，W3(17:18-20:23)全网回吐拉高客胜至2.60/2.70、同步压低主胜(3.14->2.78)，且主客仅差2.5pp(35.0% vs 37.5%)，次选必须以胜覆盖主胜反弹而非硬追平。"
+    doubts:
+      - "共形校准返回 tier=HIGH_ENTROPY_NO_PARLAY(|C|=3, prediction_set=[H,D,A])，主客去水差仅2.5pp且Venn-Abers平局区间[32.4%,35.3%]高于平博27.5%，信心上限封顶「中」且禁作串关核心。"
+      - "Query #1 阵容0行（距开球>5小时未发布首发），主队11人伤停(含卡埃比/捷基尼奥)与客队10人伤停(含托莫里/帕夫洛维奇/加比亚三中卫全缺)，临盘首发确认后可能触发二次重定价。"
+      - "7/7亚盘0.0客水从日内谷点(0.72-0.87)小幅回弹delta_w_late +0.01~+0.10，叠加1129体彩把客胜压至2.10(+4.33pp剪刀差)，需防散户名气追客导致平局走水或客队三中卫残缺输球。"
+    contradictions:
+      - "体彩1129客胜2.10(归一化41.8%)与平博2.60(37.5%)形成+4.33pp剪刀差，且W2->W3欧指客胜从2.33反抽至2.60(+0.27)、亚盘从-0/0.5退回0.0。"
+      - "8核一致性将负排首、胜排次(差5.2-10.6pp于平)，但威廉3.20/体彩3.25及Venn-Abers平局下界32.4%提示0.0平手盘固有平局尾巴。"
+    confidence: "中"
+    conformal_tier: "HIGH_ENTROPY_NO_PARLAY"
+    conformal_set_size: 3
+    risks:
+      - "高熵三解局(|C|=3, 禁入串关)：若AC米兰三中卫残缺导致防线失守且奥林匹亚科斯主场抓反击，主胜(35.0%)直接打出；若两队锋线减员互相消耗，0:0/1:1平局使1X2负/胜双选双失(亚盘0走水退本)。"
+      - "尚未发布22人首发(0行)，若临盘客队中卫或前场替补结构恶化导致0.0客水升破0.95或主水反超低水，需按F1/F2触发重估。"
+  memory_summary:
+    card_version: 3
+    identity: { matchId: "3073725", league: "欧罗巴杯", homeTeam: "奥林匹亚科斯", awayTeam: "AC米兰", kickoffTime: "2026-11-27 01:45", analysisTime: "2026-11-26 20:54" }
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "均势平手(0.0) ; full_refund"
+      ou_tier: "标准(2.5)"
+    market_vector:
+      ah_line_water: "t0 0@0.79/1.04 -> t_ext1 -0/0.5@0.89/1.02~1.20 -> t_ext2 0@1.12/0.79 -> t_latest 0@1.02/0.88 (CID=47/3/1 主盘客低)"
+      euro_1x2: "t0 2.51/3.25/2.85 -> t_ext1(15:46) 3.14/3.53/2.33 -> t_latest 2.78/3.50/2.60 (CID=177; 115 2.75/3.20/2.40; 545 2.62/3.40/2.47)"
+      ou_line_water: "t0 2.5@0.88/0.92 -> t_ext1 2.5@0.93/0.96 -> t_latest 2.5@0.92/0.97 (CID=47; 3 2.5@0.91/0.96)"
+      tier_divergence: "尖锐(177: 2.78/3.50/2.60, 47: 0@1.02/0.88) vs 商业(3: 0@1.01/0.88, 1: 0@0.98/0.80, 545: 2.62/3.40/2.47) vs 交易所(2: 2.82/3.55/2.70) vs 体彩(1129: 2.82/3.25/2.10)"
+      tension_scalars: { delta_p_pin: "主-3.03% / 客+4.31%", revert_ratio: "欧指客胜W2->W3回吐+52%(2.85->2.33->2.60) | delta_w_late: +0.01~+0.10(0.78-0.88仍<0.9331) | delta_over_late: -0.01~+0.08", ah_euro_gap: "-0.053 (0.88 vs w_fair 0.9331)" }
+    wiki_scan: { table: "index.md#三", rows: 9, matched: 3, conflict_winner: "primary", conflict_reason: "命中路由2(退档回吐)/路由7(1129剪刀差)/路由8(11vs10伤停)。主树multi-book-consensus-collapse保0.0客低水(<w_fair)与第一概率负；残差树head-fake与tiered-defense-mismatch标定W3回吐及三中卫缺阵方差，压信心至中并定次选为胜。" }
+    wiki_hits:
+      - { role: "feature", page: "skills/deep-analysis/wiki/features/asian-handicap-euro-mapping.md", status: "stable", trust_tier: "unverified", direction: "受让不败", not_check: "核查not:#1/#2/#3：严格按0.0全退本公式w_fair(0.0,客)=π_H/π_A=0.9331与-0.25半退本公式1.3002计算，未混用二元公式", trigger: "7/7亚盘-0/0.5挂1.02-1.20退回0.0且客水0.78-0.88", effect: "定量解释-0/0.5站不住原因并证实0.0客低水仍较1X2更紧" }
+      - { role: "primary", page: "skills/deep-analysis/wiki/playbooks/multi-book-consensus-collapse.md", status: "stable", trust_tier: "machine-confirmed", direction: "客胜", not_check: "核查not:#1/#2：0.0客水0.78-0.88(<w_opp且<w_fair 0.9331)未失低水，非体彩20/20客赔低于主赔，不因1129压水2.10否决客胜", trigger: "8核OO-EPC全员负居首(36.8%-39.6%)、7/7亚盘0.0客低水、1129体彩2.10剪刀差+4.33pp", effect: "锁定首选负与后台AC米兰0平手，禁止因体彩杀水逆向排除第一概率项" }
+      - { role: "residual", page: "skills/deep-analysis/wiki/playbooks/head-fake.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", not_check: "核查not:#1与§4反证：0.0客水终盘0.78-0.88未>=1.02弃守，故仅作W3客胜回吐提示而不推翻首选负", trigger: "W2(15:46)平博客胜2.33/必发2.36极值后W3回吐至2.60/2.70，亚盘由-0/0.5退0.0且客水自谷点+0.01~+0.10", effect: "提示客胜W3动能衰减与主胜反弹(3.14->2.78)，强化次选胜覆盖并压低信心至中" }
+      - { role: "residual", page: "skills/deep-analysis/wiki/playbooks/tiered-defense-mismatch.md", status: "stable", trust_tier: "machine-confirmed", direction: "仅降信心", not_check: "核查not:#3/#4：全周期退0.0与W3拉锯已消化11vs10伤停，依Liang 2026不按伤停人数主观重复扣分", trigger: "主队11人伤停(卡埃比/捷基尼奥)与客队10人伤停(托莫里/帕夫洛维奇/加比亚三中卫)且首发0行", effect: "贴标【定价已消化】，保留客队残阵防线对主胜次选的风险提示" }
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_d081c5799bd14749899839f576648a3e"
+      seven_tables_zero_truncation: true
+      constraints_checked: ["constraint_seven_tables_only", "constraint_no_fabrication", "constraint_euro_cids", "constraint_cross_market_cid_mapping", "constraint_team_info_shape", "constraint_team_info_completeness", "constraint_anti_injury_falsification", "constraint_odds_devig_before_compare", "constraint_ah_ou_mainline_disambiguation", "constraint_handicap_water_grounding", "con_three_market_mandatory_join", "constraint_timestamp_order", "constraint_static_vs_movement_scope", "constraint_movement_no_limit_and_source_dedup", "con_seven_tables_zero_limit", "constraint_movement_time_window_split", "con_ah_open_to_close_full_chain", "constraint_handicap_movement_direction", "constraint_commercial_vs_sharp_anchor", "con_sporttery_pinnacle_crosscheck"]
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "10 terms (3 batches, skipped=[])"
+      euro_coverage: "FULL (21/21, 含核心4家 177/281/545/80)"
+      db_path: "data/2026-11-26/3073725.db"
+      db_sha256: "e3b1cb69292eb68d4764eb7e01b5261a65e6b9f3ebfd788f7ebafa5ad94ed30f"
+      odds_cutoff: "2026-11-26T20:39:22+08:00"
+      devig: "OO-EPC"
+      coverage: "FULL (21/21)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛信息/伤停)", table: "球队基本情况", expected_rows: "1+伤停", observed_rows: 22, state: "present", event_id: "q1_3073725", count_event_id: "q1_3073725", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(首发阵容)", table: "球队基本情况", expected_rows: "0或22+", observed_rows: 0, state: "valid_empty", event_id: "q1_3073725", count_event_id: "q1_3073725", result: "ok; truncated=false; 赛前>5h未发布首发" }
+        - { dimension: "欧指+欧指变盘(21家全周期)", table: "欧指+欧指变盘", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073725", count_event_id: "q2_3073725", result: "ok; truncated=false" }
+        - { dimension: "亚盘+亚盘变盘(7CID外骨架)", table: "亚盘+亚盘变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073725", count_event_id: "q3_3073725", result: "ok; truncated=false" }
+        - { dimension: "大小球+大小球变盘(7CID外骨架)", table: "大小球+大小球变盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073725", count_event_id: "q4_3073725", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7CID关键帧)", table: "亚盘变盘", expected_rows: "<=110", observed_rows: 77, state: "present", event_id: "q5_3073725", count_event_id: "q5_3073725", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: "<=95", observed_rows: 31, state: "present", event_id: "q6_3073725", count_event_id: "q6_3073725", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心5家五窗M4)", table: "欧指变盘", expected_rows: "<=85", observed_rows: 65, state: "present", event_id: "q7_3073725", count_event_id: "q7_3073725", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "sealed completed via finish_ontology_task"
+      research: { paper_application: "paper-application-v2", analysis_version: "3073725+2026-11-26T20:54:00+08:00", odds_companies_time: "snapshot=2026-11-26T20:30:04+08:00; cutoff=2026-11-26T20:39:22+08:00; latest_euro=2026-11-26 20:22; latest_ah=2026-11-26 20:23; latest_ou=2026-11-26 20:24", injury_source: "Query #1 球队基本情况 (主11伤停/客10伤停/首发0行)" }
+    decision:
+      context: { injury_verification: "已核Query#1(主11伤停含卡埃比/捷基尼奥;客10伤停含托莫里/帕夫洛维奇/加比亚三中卫;首发0行)", motivation: "欧罗巴杯小组赛关键战意均等，受伤停与主客场均值拉锯影响呈现0.0均势定价", not_collected: "按设计不采集真实注额账本" }
+      primary: "负"
+      secondary: "胜"
+      three_dimensions: { winner: "负（次选胜）", margin: "净胜0或1球（AC米兰 0 平手低水护盘，走水防平）", total_goals: "首选大2.5; 次选小2.5" }
+      probabilities: { home: 0.3498, draw: 0.2753, away: 0.3749, source: "平博177最新(2.78/3.50/2.60) OO-EPC去水" }
+      confidence: "中"
+      conformal:
+        status: "ok"
+        method: "LAC-Mondrian-ACI-VA"
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 62
+        prediction_set: ["H", "D", "A"]
+        set_size: 3
+        tier: "HIGH_ENTROPY_NO_PARLAY"
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: "ok"
+        venn_abers_p_range: "H[0.3333,0.3810]/D[0.3235,0.3529]/A[0.3077,0.4286]"
+    ten_steps:
+      - { step: 1, name: "亚盘", answer: "[W1][W2][W7] 初盘均势平手(0.0，皇冠0/0.5主让，6/7主低水0.76-0.91)，早中盘7/7升至客让-0/0.5但挂1.02-1.20高水站不住(1X2客让平半公允水高达1.3002)，16:53-20:23全网退回0.0平手(full_refund)且7/7客低水(0.78-0.88 vs 主0.98-1.03，亚盘主低客高0/7)。以平博1X2算得w_fair(0.0,客)=0.9331，7家实盘客水全低于公允水(残差-0.053至-0.153)；虽自日内谷点(15:43-19:51 0.72-0.87)微弹delta_w_late +0.01~+0.10，仍低于0.90与w_fair，属0.0盘内均衡护客。", evidence: "Query #3/#5: 47平博 11-06 0@0.79/1.04 -> 11-26 11:53 -0/0.5@0.81/1.10 -> 15:43 0@0.79(trough) -> 20:19 0@1.02/0.88(delta_w_late=+0.09); 1澳彩 0@0.98/0.80(+0.08); 3皇冠 0@1.01/0.88(+0.06); 8 Bet365 0@0.98/0.88(+0.10); 48马会 0@1.01/0.78" }
+      - { step: 2, name: "欧指", answer: "[W2] 21/21 FULL覆盖，非体彩20家主低客高0/20、主胜0降/20升、客胜17降/1升。平博177由初盘2.51/3.25/2.85(38.0%/28.8%/33.2%)W2午后15:46探底客胜至3.14/3.53/2.33，W3(17:18-20:19)大幅回吐客胜+0.27至2.78/3.50/2.60(35.0%/27.5%/37.5%，主-3.03pp/平-1.28pp/客+4.31pp)；必发2(2.82/3.55/2.70, 99.34%)与平博差距<0.7pp无尖锐-交易所背离；1129体彩2.82/3.25/2.10(87.84%)与平博形成+4.33pp杀客剪刀差。", evidence: "Query #2/#7 & devig_oo_epc_batch: 177(35.0/27.5/37.5%), 2(35.2/27.9/36.8%), 545(35.5/26.6/37.9%), 281(34.0/26.8/39.2%), 80(35.7/25.1/39.1%), 432(34.3/26.1/39.6%), 115(33.3/28.0/38.7%), 82(33.7/27.3/38.9%)" }
+      - { step: 3, name: "大小球", answer: "[W2] 7/7全网稳守2.5球标准盘(仅365初开2.5/3即退2.5)，最新大球0.75-0.94略低于小球0.87-0.97，平博2.5@0.92/0.97(t0 0.88/0.92)、皇冠2.5@0.91/0.96，delta_over_late仅-0.01~+0.08，既未升>=3.0对攻大球也未锁<=2.25极小球。", evidence: "Query #4/#6: 47平博 2.5@0.88/0.92 -> 16:25 0.91 -> 16:53 0.92/0.97(delta_over_late=+0.01); 1澳彩 0.85/0.87(+0.08); 3皇冠 0.91/0.96(+0.01); 48马会 0.75/0.95" }
+      - { step: 4, name: "泊松", answer: "不做泊松", evidence: "用户决策：暂停泊松，容易被庄家反向利用" }
+      - { step: 5, name: "基本面", answer: "欧罗巴杯杯赛均势对决，奥林匹亚科斯主场龙属性使其初盘占0低水甚至平半，AC米兰具备意甲豪门名气与客战底蕴；按Tversky/Gilovich与Ren & Susnjak(2022)高熵均势局以庄家盘赔主权接管，不凭豪门名气或主场印象盲断。", evidence: "Query #1 比赛信息: 3073725 欧罗巴杯 奥林匹亚科斯 vs AC米兰 2026-11-27 01:45；conformal HIGH_ENTROPY_NO_PARLAY" }
+      - { step: 6, name: "伤停", answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。伤停同屏：主队奥林匹亚科斯11人(伤病：9卡埃比中锋/22捷基尼奥前腰/97亚兹奇前腰/32赫泽后腰/15普埃尔塔中前卫/17贝利疑似；资格限制：16西皮奥尼/31波波维奇/73乔尔·罗卡/90克莱顿/99穆罕默德马吉)；客队AC米兰10人(伤病：23托莫里中卫/31帕夫洛维奇中卫/46加比亚中卫/56萨勒马克斯右中场/8奇克中前卫/9拉莫斯中锋疑似/73卡马尔达/21查克胡斯/1特拉西亚诺；资格限制：0邦多)。双方>=8人减员已由早中盘升-0/0.5高水退回0.0平手与W3回吐充分定价，贴标【定价已消化】，严禁重复扣分。", evidence: "Query #1 21条伤停记录 + Query #3/#5 退盘回0.0及Query #7 W3欧指拉锯" }
+      - { step: 7, name: "合理性", answer: "[W3][W6] 欧-亚一致（平博0.0公允客水0.9331，实盘客水0.78-0.88更紧，与8核负第一36.8%-39.6%一致；-0/0.5公允水1.3002解释了为何退0）；亚-大一致（0.0配2.5标准球，大球中水微低支持1:1/1:2/2:1，未呈锁平<=2.25也非>=3.0大球方差）；欧-大微张力(8核胜33.3%-35.7%显著高于平25.1%-28.0%，但1129压低客胜2.10/平3.25及威廉平3.20拉高散户对客/平注意力)。引Levitt(2004)与Constantinou(2022)纠偏：退0后0.78-0.88客低水属于真实净赔付压紧，同时用Tversky代表性启发隔离1129对AC米兰名气的过度削水。", evidence: "w_fair(0.0,客)=0.349819/0.374916=0.9331 > w_actual=0.78-0.88; conformal Venn-Abers H[0.333,0.381]/D[0.324,0.353]/A[0.308,0.429]" }
+      - { step: 8, name: "变动", answer: "11-25至11-26 15:46-16:28欧亚共振砸向客队(欧指20/20抬主17/20降客，亚盘7/7升-0/0.5)，但受限于-0/0.5满水(1.02-1.20)及客队三中卫缺阵计价，16:53-20:23全网同步回吐退回0.0平手(客低0.78-0.88)且平博客胜从2.33回升至2.60(必发2.36->2.70)，大小球全天死卡2.5波动极小。", evidence: "Query #5 16:53-20:23全网退0 + Query #7 177(15:46 2.33->20:19 2.60)、2(16:28 2.36->20:16 2.70)" }
+      - { step: 9, name: "关键点", answer: "[W1][W7] 三端支撑与风险：(1)负(37.5%): 8核一致第一概率+20/20客赔低于主+7/7亚盘0.0客低水<w_fair 0.9331；风险为W3客胜回吐(2.33->2.60)及三中卫全缺。(2)胜(35.0%): 8核稳居第二概率(高出平5.2-10.6pp)+初盘占0低水优势+W3主胜急跌回补(3.14->2.78)，可收割散户重注AC米兰+抓客队残阵防线；风险为卡埃比缺阵。(3)平(27.5%): 筹码真空相对偏高(平博平3.25升至3.50)，0.0走水与威廉3.20/Venn-Abers[32.4%-35.3%]留有平局尾部风险。双选负/胜(合计72.5%显著优于负/平65.0%)，后台推AC米兰0平手以走水兜底平局，因HIGH_ENTROPY_NO_PARLAY(|C|=3)信心封顶中。", evidence: "8核OO-EPC: 负36.8%-39.6% > 胜33.3%-35.7% > 平25.1%-28.0%；conformal set_size=3 HIGH_ENTROPY_NO_PARLAY" }
+      - { step: 10, name: "风险", answer: "六问过门：(1)看到：全周期客降主升+退0.0客低水(<0.9331)+W3回吐高熵局。(2)可能错哪：21人双边重伤缺首发下的临盘阵型剧变，或0.0盘面走入1:1低赔付平局。(3)哪端更弱：平局(27.5%居末且平博升平赔3.25->3.50，故次选弃平取胜35.0%并用亚盘0走水护平)。(4)矛盾项：1129客胜2.10剪刀差与W2->W3欧指退档回吐。(5)敢停否：当前21/21 FULL且7表无截断，证据完备无需停线，但高熵封顶中且禁串关。(6)>=15%压测：若赛前1h客胜升破2.85或主水反超低水，立即由负/胜切换为胜/平并退出客0。", evidence: "F1/F2触发线与conformal_predict_1x2 alpha_t=0.12" }
+    mechanism:
+      graph_genes: "[R4高比分平局方差, 0.0平手动态低水侧, 1129剪刀差雷达, 1.2伤停不背锅律] | 演绎链：21人双边伤停定价消化 -> 早中盘-0/0.5满水(1.02-1.20)虚高退回0.0客低水(0.78-0.88<0.9331) -> 1129杀水2.10隔离 -> HIGH_ENTROPY_NO_PARLAY下8核负/胜双覆(72.5%)+后台客0走水防平"
+      contract_card:
+        selection_and_exclusion: "首选负(37.5%)因8核第一概率+20/20客赔低于主+7/7亚盘0.0客低水0.78-0.88严守w_fair(0.9331)下方；次选胜(35.0%)因8核稳居第二(高出平7.45pp)+W3主胜急跌回补(3.14->2.78)+客队三中卫缺阵尾部敞口，合覆72.5%优于负/平65.0%；后台AC米兰0平手兼容走水护平。"
+        key_decision: "在均势0.0低水且-0/0.5满水退回的拉锯局中，不被1129压客2.10与W3回吐误导而放弃第一概率负，也不强行抬27.5%平局替代35.0%主胜，用负/胜双覆+后台客0走水实现全结构最优。"
+        bookmaker_hypothesis: "假设散户因AC米兰意甲豪门名气在体彩(2.10)与外围中盘重注客胜及-0/0.5，做市商借三中卫伤停与主队主场抵抗力在16:53后主动退回0.0平手，既拒绝对客胜让平半给出高赔付(公允水1.30)，又在0.0以0.78-0.88低水锁定客不败底线并用2.78-2.82主胜防线对冲冷门，净赔付上界受控于客0走水与主胜全收下盘注额。"
+        competing_explanation: "竞争假说为1:1平局通杀1X2负/胜双选：若双方合计21名伤停削弱攻防锐度，且威廉3.20/体彩3.25及Venn-Abers平局下界32.4%提示的平局风险兑现，比赛在0.0平手走水下以平局收场。"
+        net_payout_logic: "无真实注额账本，假设客胜受名气吸引占筹码60%以上时，0.0客低水(0.78-0.88)可压缩客胜单注赔付，平局退本零损，一旦主胜(35.0%)打出则通吃0.0与体彩客胜重注实现净收益最大化。"
+        evo_block: "已核销全部20项resolve severity:block约束，严格遵守devig8核隔离1129、0.0动态低水侧与24h谷点边界，1129(2.10)vs平博(2.60)剪刀差+4.33pp已单列隔离【无违背·全量通过】"
+        derivation_chain: "Query#1(11vs10伤停/0首发) -> Query#2/#7(20/20客赔低但W3回吐2.33->2.60) -> Query#3/#5(7/7由-0/0.5退0.0客低0.78-0.88<0.9331) -> Query#4/#6(2.5标准盘) -> sports-math(负37.5%/胜35.0%/平27.5%, HIGH_ENTROPY_NO_PARLAY) -> 首选负/次选胜+客0(信心封顶中)"
+    falsifiers:
+      - { id: "F1", statement: "临盘首发揭晓后AC米兰丧失0.0平手低水优势，主队转为主低客高或平博客胜跌破主胜优势", metric: "亚盘0.0客水 w_actual(客) 与 主低客高家数", trigger: "距开球<=1h内>=5/7家亚盘0.0客水升至>=0.98(高于w_fair 0.9331)且主水<=0.88，或平博客胜升破>=2.85反超主胜", deadline: "开球前2026-11-27 01:45", source: "亚盘Query#3/#5 & 平博177" }
+      - { id: "F2", statement: "临盘五巨头平赔同步压低锁死且大小球跌穿2.25，平局概率超越主胜夺权", metric: "五巨头平赔与大小球盘口", trigger: "平博/皇冠/365/威廉/立博平赔均<=3.30且大小球退至2.25小球<=0.85，导致平局权重压过主胜", deadline: "开球前2026-11-27 01:45", source: "欧指Query#2 & 大小球Query#4" }
+    premortem:
+      failed_because: "这场比赛最后输了，是因为在缺正式首发且共形预测提示HIGH_ENTROPY_NO_PARLAY(|C|=3)的高熵平手局中，双方合计21名伤停大幅降低了比赛效率，最终打出1:1或0:0平局，导致1X2首选负/次选胜双选失手（仅亚盘AC米兰0走水退本）。"

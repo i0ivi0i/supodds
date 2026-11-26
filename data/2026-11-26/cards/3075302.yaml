@@ -1,0 +1,250 @@
+worker_receipt:
+  state: "completed"
+  matchId: "3075302"
+  evo_task_id: "task_8341d040aa234787a179f50614115266"
+  ontology_version: "ontology_v10"
+  db_path: "data/2026-11-26/3075302.db"
+  db_sha256: "49265df1388cd87b8247e404404e6d3191b5f76b6101900fc1aac367a775aa8d"
+  last_tool: "finish_ontology_task"
+
+announce:
+  comprehensive_assessment:
+    match_header: "周四009 | 3075302 | 霍芬海姆 vs 格拉茨风暴 | 开球 2026-11-27 04:00 | 分析 2026-11-26 20:39"
+    picks:
+      1x2_primary: "胜"
+      1x2_secondary: "平"
+      ah: "主 -1.5"
+      ou: "首选大3.5; 次选防3球(2:1/3:0)"
+    poisson_status: "暂停（未算）"
+    oo_epc_probabilities: "胜 74.4% / 平 14.9% / 负 10.7%（来源平博177）"
+    coverage: "FULL(21/21；亚盘缺48香港马会valid_empty，大小球7/7)"
+    key_points:
+      - "[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]"
+      - "欧指21/21全覆盖且20/20非体彩主低客高，15家降主胜仅必发微调(+0.06)，17家升客胜且0家降客胜；平博177由1.42/5.0/6.09压至1.33/6.16/8.28，去水主胜升至74.45%(+5.61pp)"
+      - "亚盘实到6/7(48香港马会valid_empty不投票)，由188Bet初1.0/平博初1.25齐步升至1.5深盘且6/6主流上盘贴水压至0.80~0.86极低水，无任何满水派发迹象"
+      - "大小球7/7齐步升盘至3.5开放超大球，澳彩/皇冠/Bet365/188Bet/平博大球水0.85~0.90支撑高进球期望"
+      - "共形预测(n_cal=62)给出单点预测集[H]、HIGH_CONVICTION且draw_under_coverage_alert=false"
+    doubts:
+      - "距开球尚余约7.3小时，22人首发阵容尚未发布(0行)，存在主队欧联轮换或临时伤情变数"
+      - "霍芬海姆后场4人伤停(中卫2人+右后卫1人+中前卫1人)叠加3.5球开放格局，防线存在丢球甚至2:2冷平隐患"
+      - "主让1.5球属full_refund深盘，若主队仅以2:1/1:0一球小胜则亚盘全输，需严格区分胜平负赢球与亚盘穿盘风险"
+    contradictions:
+      - "必发2初盘1.28/5.0/7.0(返还率88.96%)升至1.34/6.4/9.6(返还率99.34%)看似主赔上扬，实为高抽水初盘向低抽水均衡回归(去水主胜75.59%->74.48%，仅-1.10pp，与平博74.45%几乎零差)"
+      - "平博47亚盘在11-26 19:43触及0.83谷点后于20:05微回至0.86(delta_w_late=+0.03)，皇冠/Bet365零回弹且澳彩/易胜博续降至0.80/0.84，属正常筹码微调而非弃守"
+    confidence: "高"
+    conformal_tier: "HIGH_CONVICTION"
+    conformal_set_size: 1
+    risks:
+      - "霍芬海姆防线4伤停导致失球后未能拉开2球优势(如2:1赢球输-1.5盘)或被拖入2:2冷平"
+      - "临盘3小时内公布首发若出现主队锋线核心大规模轮换，可能引发亚盘1.5低水回升至高水或退盘"
+
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: "3075302"
+      league: "欧罗巴杯"
+      homeTeam: "霍芬海姆"
+      awayTeam: "格拉茨风暴"
+      kickoffTime: "2026-11-27 04:00"
+      analysisTime: "2026-11-26 20:39"
+    regime:
+      league_tier: "洲际杯赛"
+      ah_tier_and_refund: "深盘 ; full_refund"
+      ou_tier: "开放大球(>=2.75)"
+    market_vector:
+      ah_line_water: "t0(1/1.25@0.88~0.98) -> t_ext(1.5@0.81~0.86) -> t_latest(1.5@0.80~0.86) (CID=47/3/1 主盘)"
+      euro_1x2: "t0(1.42/5.0/6.09) -> t_ext(1.32/6.21/8.41) -> t_latest(1.33/6.16/8.28) (CID=177/115/545)"
+      ou_line_water: "t0(3/3.25@0.77~0.95) -> t_ext(3.5@0.92~1.01) -> t_latest(3.5@0.85~0.94) (CID=47/3/1)"
+      tier_divergence: "尖锐(177=1.33/47=1.5@0.86)与商业(3/1/8=1.5@0.80~0.86)高度共振挺主；交易所(2=1.34/6.4/9.6,去水74.48%)与平博(74.45%)零背离；体彩(1129=1.17/6.1/8.25,简单去水75.0%)与平博剪刀差仅+0.54pp"
+      tension_scalars:
+        delta_p_pin: "+5.61%"
+        revert_ratio: "2.3% | delta_w_late: +0.03 (47) / -0.03 (1) | delta_over_late: 0.00 (47) / -0.07 (1)"
+        ah_euro_gap: "-0.02"
+    wiki_scan:
+      table: "index.md#三"
+      rows: 9
+      matched: 2
+      conflict_winner: "primary"
+      conflict_reason: "主树tiered-defense-mismatch(客队8伤停且主队4伤停下，亚盘升至1.5并全网守0.80~0.86低水、欧指75%降主胜且平博74.45%居首)全面成立；对立树false-favorite-trap因亚盘全网0.80~0.86远低于>=1.00满水门槛、无退档且平博去水升热(+5.61pp)被not:#1与not:#3否决"
+    wiki_hits:
+      - role: "primary"
+        page: "playbooks/tiered-defense-mismatch.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "主胜"
+        not_check: "已核验not:#1(平博47=1.5@0.86、皇冠3=1.5@0.86未退盘且远低于1.00)、not:#2(非高水派发)、not:#3(未单凭伤停推断，由三盘共振确认)及not:#4(Liang 2026主客伤停各归一方一次记账)，反证均未触发"
+        trigger: "Query #1主队4伤停+客队8伤停，Query #3/#5亚盘由1/1.25升1.5并全网守0.80~0.86低水，Query #2平博177去水主胜升至74.45%"
+        effect: "支持主胜首选与主让1.5穿盘方向，但因阵容0行未发与主队防线4伤保留冷平次选对冲"
+      - role: "residual"
+        page: "playbooks/false-favorite-trap.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "仅降信心"
+        not_check: "已核验not:#1(亚盘贴水0.80~0.86<=0.85且平博delta_p_pin=+5.61pp>0)与not:#3(未退档且贴水<=0.94无高位派发)，故不触发翻冷"
+        trigger: "深盘1.5配3.5开放超大球及必发2初终主胜1.28->1.34微升"
+        effect: "排除伪强满水派发主支路，仅提示3.5高比分对攻方差下防2:2冷平次选"
+      - role: "feature"
+        page: "features/lineup-bayesian-dynamics.md"
+        status: "stable"
+        trust_tier: "machine-confirmed"
+        direction: "主胜"
+        not_check: "已核验not:#1(零重复计价与Anti-Injury-Bait：主4客8公开伤停已在初至中盘持续升盘压水充分定价，且未发布22人首发标为缺口与假设)"
+        trigger: "Query #1阵容0行且伤停主4客8(触发>=8人下盘复核)"
+        effect: "防止对已定价伤停进行主观二次扣分，确认以三盘报价主权为准"
+    data_ref:
+      ontology_version: "ontology_v10"
+      evo_task_id: "task_8341d040aa234787a179f50614115266"
+      seven_tables_zero_truncation: true
+      constraints_checked:
+        - "constraint_seven_tables_only"
+        - "constraint_no_fabrication"
+        - "constraint_euro_cids"
+        - "constraint_cross_market_cid_mapping"
+        - "constraint_team_info_shape"
+        - "constraint_team_info_completeness"
+        - "constraint_anti_injury_falsification"
+        - "constraint_odds_devig_before_compare"
+        - "constraint_ah_ou_mainline_disambiguation"
+        - "constraint_handicap_water_grounding"
+        - "con_three_market_mandatory_join"
+        - "constraint_timestamp_order"
+        - "constraint_static_vs_movement_scope"
+        - "constraint_movement_no_limit_and_source_dedup"
+        - "con_seven_tables_zero_limit"
+        - "constraint_movement_time_window_split"
+        - "con_ah_open_to_close_full_chain"
+        - "constraint_handicap_movement_direction"
+        - "constraint_commercial_vs_sharp_anchor"
+        - "con_sporttery_pinnacle_crosscheck"
+      constraints_total: 20
+      constraints_failed: []
+      constraints_source: "resolve"
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 7
+      semantic_calls_count: 4
+      roster_target: "21 Euro + 7 AH + 7 OU"
+      resolved_count: "21/21 Euro + 6/7 AH(缺48 valid_empty) + 7/7 OU"
+      euro_coverage: "FULL(21/21)"
+      db_path: "data/2026-11-26/3075302.db"
+      db_sha256: "49265df1388cd87b8247e404404e6d3191b5f76b6101900fc1aac367a775aa8d"
+      odds_cutoff: "2026-11-26T20:39:22+08:00"
+      devig: "OO-EPC (Goto-OO-EPC-Batch, 8核非体彩)"
+      coverage: "FULL(21/21；亚盘缺48 valid_empty，大小球7/7)"
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛信息)", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "q1_3075302", count_event_id: "q1_3075302", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(伤停)", table: "球队基本情况", expected_rows: 12, observed_rows: 12, state: "present", event_id: "q1_3075302", count_event_id: "q1_3075302", result: "ok; truncated=false" }
+        - { dimension: "球队基本情况(阵容)", table: "球队基本情况", expected_rows: 0, observed_rows: 0, state: "valid_empty", event_id: "q1_3075302", count_event_id: "q1_3075302", result: "ok; truncated=false" }
+        - { dimension: "欧指(静态21CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3075302", count_event_id: "q2_3075302", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d.js+5核M4)", table: "欧指变盘", expected_rows: 53, observed_rows: 53, state: "present", event_id: "q7_3075302", count_event_id: "q7_3075302", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7CID骨架,缺48)", table: "亚盘", expected_rows: 7, observed_rows: 6, state: "valid_empty", event_id: "q3_3075302", count_event_id: "q3_3075302", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(6CID关键帧)", table: "亚盘变盘", expected_rows: 29, observed_rows: 29, state: "present", event_id: "q5_3075302", count_event_id: "q5_3075302", result: "ok; truncated=false" }
+        - { dimension: "大小球(7CID骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3075302", count_event_id: "q4_3075302", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: 44, observed_rows: 44, state: "present", event_id: "q6_3075302", count_event_id: "q6_3075302", result: "ok; truncated=false" }
+      task_completion:
+        status: "completed"
+        verified_by: "finish_ontology_task"
+      worker_receipt: "sealed completed via finish_ontology_task"
+      research:
+        paper_application: "paper-application-v2"
+        analysis_version: "3075302+2026-11-26 20:39"
+        odds_companies_time: "2026-11-26T20:38:03+08:00 (cutoff 2026-11-26T20:39:22+08:00)"
+        injury_source: "球队基本情况(主4伤/客8伤停, 阵容0行valid_empty)"
+    decision:
+      context:
+        injury_verification: "已核验：主队4伤(冈德里/卡特/赫拉纳克/哈达里均中后场)，客队8伤停(O.杰迪舒利/斯兹蒙/X·贾塔/保罗·科勒/盖尔霍夫/丹尼尔库迪亚科夫/罗兹加/莱昂·格里奇)；22人首发未发(0行)"
+        motivation: "欧罗巴杯正赛关键战，霍芬海姆主场强攻取分意愿明确，格拉茨风暴受锋线与防线多人停赛/资格限制承压"
+        not_collected: "按设计不采集"
+      primary: "胜"
+      secondary: "平"
+      three_dimensions:
+        winner: "胜（次选平防3.5大球格局下高比分冷平）"
+        margin: "主让1.5穿盘（需净胜>=2球；净胜1球赢球输盘）"
+        total_goals: "大3.5（次防3球止步）"
+      probabilities:
+        home: 0.7445
+        draw: 0.1487
+        away: 0.1068
+        source: "平博177最新OO-EPC去水(2026-11-26 20:06)"
+      confidence: "高"
+      conformal:
+        status: "ok"
+        method: "LAC-Mondrian-ACI-VA"
+        alpha_target: 0.20
+        alpha_t: 0.12
+        n_cal: 62
+        prediction_set: ["H"]
+        set_size: 1
+        tier: "HIGH_CONVICTION"
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: "ok"
+        venn_abers_p_range: "H[0.6552,0.6667]/D[0.2500,0.3000]/A[0.0968,0.3333]"
+    ten_steps:
+      - step: 1
+        name: "亚盘"
+        answer: "[W1][W2][W7] 初盘骨架为【深盘】（澳彩/皇冠/Bet365/易胜博初开1.5，188Bet初1.0/平博初1/1.25并于11-06 23:00前齐升1.5），全盘属full_refund净胜>=2球方全赢门槛。按变盘时间升序(t0->t_ext1->t_ext2->t_latest)：平博47由11-06 20:35 1/1.5@0.88/0.93升至11-06 23:46 1.5@0.93/0.92，11-26 19:43探谷点0.83(谷点距最新0.4h)，20:05定格1.5@0.86/1.05(delta_w_late=+0.03，same_line_trough_found)；澳彩1由11-22 16:53 1.5@0.88/0.90压至19:41 0.80/0.98(delta_w_late=-0.03)；皇冠3由0.91/0.91压至0.86/1.03(delta_w_late=0.00)；Bet365由1.00/0.85压至0.83/1.03(0.00)；易胜博由0.96/0.89压至0.84/1.07(-0.02)；188Bet由1@0.98/0.79升至1.5@0.82/0.99(+0.01)。48香港马会无静态及变盘数据(valid_empty不投票)，实到亚盘主低客高6/6，欧指平博74.45%折合-1.25/-1.5公允，实盘1.5@0.80~0.86更紧更硬。"
+        evidence: "Query #3(6/6主低客高, 48 valid_empty) & Query #5(29关键帧, 11-06至11-26升序)"
+      - step: 2
+        name: "欧指"
+        answer: "[W2] 21/21 FULL覆盖，非体彩主低客高20/20，非体彩主胜方向15降/1升、客胜方向0降/17升。五窗M4核心5家时序：177平博1_初盘11-06 20:35 1.42/5.0/6.09(去水68.84%/17.40%/13.76%)->11-25 13:35 1.33/5.86/7.52->2_早盘11-26 19:43达主低谷1.32/6.21/8.41->3_中盘20:06定格1.33/6.16/8.28(去水74.45%/14.87%/10.68%，delta_p_pin=+5.61pp，Δ_revert极微仅+0.01)。2必发1_初盘11-13 19:58 1.28/5.0/7.0(88.96%高抽水，去水75.59%)->2_早盘11-26 19:29 1.34/6.2/10.0->3_中盘20:21 1.34/6.4/9.6(99.34%极低抽水，去水74.48%)，与平博仅差+0.04pp未触发背离。281 Bet365 1.44->1.30(+8.34pp)，545皇冠1.33->1.31(+1.17pp)，80澳彩1.23->1.22(+0.83pp)，115威廉1.33->1.30(+1.66pp)，82立博1.36->1.33(+1.91pp)。1129体彩1.21/5.6/7.5->1.17/6.1/8.25(87.73%，简单去水75.0%)与平博剪刀差仅+0.54pp。4_临盘/5_终盘尚未到时未观测。"
+        evidence: "Query #2(21行) & Query #7(53行) & devig_oo_epc_batch(8核)"
+      - step: 3
+        name: "大小球"
+        answer: "[W2] 7/7全覆盖并齐步升至3.5开放超大球。四时点升序：42 188Bet 11-06 07:47 2.5/3@0.79/0.98->11-09 07:21 3.5@0.98/0.79->11-26 20:13 3.5@0.87/0.94(delta_over_late=+0.01)；47平博11-06 20:35 3@0.80/1.01->11-09 05:09 3.5@0.99/0.85->11-26 20:08 3.5@0.90/0.98(0.00)；8 Bet365 3@0.95->3.5@0.88/0.98(-0.03)；3皇冠3/3.5@0.90->3.5@0.88/0.99(-0.02)；1澳彩3/3.5@0.77->3.5@0.85/0.87(-0.07)；12易胜博3/3.5@0.82->3.5@0.94/0.96(-0.02)；48马会3.5@0.84/0.86(无位移)。大球全网稳定低中水，支持>=3球乃至>=4球对攻空间。"
+        evidence: "Query #4(7行) & Query #6(44关键帧)"
+      - step: 4
+        name: "泊松"
+        answer: "不做泊松"
+        evidence: "用户决策：暂停泊松，容易被庄家反向利用"
+      - step: 5
+        name: "基本面"
+        answer: "欧罗巴杯霍芬海姆主场迎战奥甲格拉茨风暴。按Tversky小数定律与Gilovich热手审计，仅作主场实力与战意客观定位，不因德甲名气主观放大胜率；均势以外由庄家盘赔主权接管。"
+        evidence: "Query #1 比赛信息(3075302, 2026-11-27 04:00)"
+      - step: 6
+        name: "伤停"
+        answer: "[W4] [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。主客伤停同屏：霍芬海姆(4人)：15冈德里(右后卫,腓骨骨折)、17卡特(中前卫,半月板损伤)、2赫拉纳克(中卫,膝关节损伤)、21哈达里(中卫,半月板损伤)；格拉茨风暴(8人)：10 O.杰迪舒利(前腰,小腿受伤)、17斯兹蒙.沃达尔茨克(中锋,资格限制)、20 X·贾塔(中锋,资格限制)、30保罗·科勒(中卫,受伤)、35盖尔霍夫(中卫,资格限制)、53丹尼尔库迪亚科夫(守门员,无资格及小腿骨折)、8罗兹加(前腰,肌肉损伤)、9莱昂·格里奇(中锋,十字韧带撕裂)。客队>=8人伤停触发下盘与Anti-Injury-Bait复核；主队亦有2中卫1右后卫缺阵，但亚盘非但未退反由1/1.25升至1.5低水0.80~0.86，贴【定价已消化】标签，依Liang(2026)严格单方记账不重复扣分。"
+        evidence: "Query #1 伤停12行 & 阵容0行"
+      - step: 7
+        name: "合理性"
+        answer: "[W3][W6] 【欧-亚】：平博177主胜1.33(去水74.45%)与亚盘6/6主让1.5@0.80~0.86方向一致，且亚盘更紧；【亚-大】：主让1.5@0.80~0.86配大小球3.5@0.85~0.94，指向主队大胜(3:0/3:1/4:1)与对攻高分一致；【欧-大】：主胜压低至1.22~1.33、平赔抬至5.5~6.4与3.5超大球相容(防2:2)。唯一表象张力在于必发2初1.28->1.34，依Levitt(2004)与Dmochowski(2026)纠偏：必发初盘88.96%高抽水向99.34%回归后去水仅-1.10pp，且无任何>=1.00调水偏移θ，属无冲突去抽水均衡。"
+        evidence: "三盘交叉比对 + Levitt(2004)/Dmochowski(2026)/Liang(2026)"
+      - step: 8
+        name: "变动"
+        answer: "跨三市场自11-06起由尖锐(平博47/188Bet 42)率先从1/1.25升入1.5、大小球从2.75/3升入3.5，随后商业(Bet365/皇冠/澳彩/易胜博)于11-26中早盘集体压水至亚盘0.80~0.86、大球0.85~0.94及欧指1.22~1.33，形成尖锐领涨、商业跟随压水、交易所74.48%托底的高度同向共振。"
+        evidence: "Query #2/#5/#6/#7 11-06至11-26 20:23全周期时序"
+      - step: 9
+        name: "关键点"
+        answer: "[W1][W7] 三端支撑与风险：主胜端(74.45%)获亚盘6/6主让1.5@0.80~0.86低水设防、75%非体彩欧指降赔、7/7大小球3.5支撑及共形HIGH_CONVICTION[H]共振；平局端(14.87%)占6.16~6.40高赔筹码真空，且主队2中卫1右后卫伤缺叠加3.5球开放格局存在2:2对攻冷平风险，列次选对冲；客胜端(10.68%)遭17家非体彩全线升赔(0家降)且格拉茨风暴3中锋2前腰缺阵，最弱排除。定首选「胜」≠次选「平」，让球「主 -1.5」，大小球「首选大3.5; 次选防3球」。"
+        evidence: "8核OO-EPC + Query #3 6/6低水 + conformal_predict_1x2([H])"
+      - step: 10
+        name: "风险"
+        answer: "【落槌六问】1.看到什么：平博74.45%+6/6亚盘1.5@0.80~0.86极低水+7/7大小球3.5+客8伤停下全网同向挺主。2.可能错哪：主队3名防线伤员导致3.5开放局丢2球(2:2平)或2:1小胜输-1.5盘。3.哪端更弱：客胜端(10.68%，0家降赔+3中锋缺阵)远弱于平局端(14.87%)。4.矛盾项：必发1.28->1.34仅系返还率88.96%->99.34%回归，平博0.83->0.86仅+0.03平衡。5.敢停否：当前21/21欧指与6/7亚盘完备、共形单点[H]，可正常出票；若临盘1.5破1.00且平博>1.42则立即停手。6.>=15%压力测试：即使主胜去水下压15%至63.3%，仍显著高于平/负且受让未获低水支撑，次选平局已覆冷平。"
+        evidence: "F1/F2定量止损开关 + 共形HIGH_CONVICTION"
+
+    mechanism:
+      graph_genes: "[低水深盘超额设防型, 伤停不背锅律, 深盘高水派发出货与对攻穿盘解构型, 超低水<=0.82偏向真防穿盘] | 演绎链：客8伤主4伤已消化 -> 188/平博升1.5 -> 全网守0.80~0.86低水 -> 大小3.5共振 -> 主胜首选+平防2:2"
+      contract_card:
+        selection_and_exclusion: "首选胜、次选平；排除客胜作为主推荐方向，因Query #2非体彩客胜方向0降/17升、平博去水客胜仅10.68%(低于平局14.87%达4.19pp)、亚盘6/6客水高挂0.98~1.07且客队3中锋2前腰伤停/受限；次选留平防主队防线4伤与3.5球对攻方差"
+        key_decision: "全网亚盘6/6守主让1.5极低水0.80~0.86与平博74.45%/必发74.48%双锚共振，锁定胜平负首选「胜」、次选「平」、让球「主 -1.5」"
+        bookmaker_hypothesis: "假设散户受主队4名后卫伤停与1.5深盘高门槛心理顾虑牵制、且因平赔拉高至6.16~6.40不敢搏冷平，做市商（假设账本下）将亚盘稳压在0.80~0.86超低水锁定主胜及大胜赔付上限，并把风险分散至3.5球高进球波动区间"
+        competing_explanation: "若格拉茨风暴虽8人缺阵仍靠反击利用霍芬海姆2名中卫伤缺破门，在3.5球开放格局中可能形成2:1(主赢球输-1.5盘)或2:2高比分冷平"
+        net_payout_logic: "假设主让1.5全网0.80~0.86极低水为做市商严控主队大胜穿盘净赔付(Levitt 2004视角下若真放任散户买上盘不会全网集体自砍贴水至0.80~0.86)，而高赔6.16平局与8.28客胜承担筹码稀疏端利润缓冲"
+        evo_block: "已核对全部20项severity=block约束(constraint_seven_tables_only/constraint_no_fabrication/constraint_euro_cids/constraint_cross_market_cid_mapping/constraint_team_info_shape/constraint_team_info_completeness/constraint_anti_injury_falsification/constraint_odds_devig_before_compare/constraint_ah_ou_mainline_disambiguation/constraint_handicap_water_grounding/con_three_market_mandatory_join/constraint_timestamp_order/constraint_static_vs_movement_scope/constraint_movement_no_limit_and_source_dedup/con_seven_tables_zero_limit/constraint_movement_time_window_split/con_ah_open_to_close_full_chain/constraint_handicap_movement_direction/constraint_commercial_vs_sharp_anchor/con_sporttery_pinnacle_crosscheck)；1129体彩(1.17/6.1/8.25,87.73%)简单去水75.0%对比177平博(74.45%)剪刀差仅+0.54pp；结论【无违背·全量通过】"
+        derivation_chain: "Query #1主4客8伤停+0行首发 -> Query #3/#5 188/平博升1.5且6/6守0.80~0.86低水 -> Query #2/#7 15/20非体彩降主赔且平博74.45%/必发74.48%对齐 -> Query #4/#6 7/7齐升3.5大球 -> conformal[H]单点 -> 落槌胜/平 + 主-1.5"
+
+    falsifiers:
+      - id: "F1"
+        statement: "若临盘首发公布后霍芬海姆轮换多名攻击核心，且平博177主胜赔率反抽突破1.42(去水跌破69.0%)同时必发2主胜突破1.42"
+        metric: "177_latest_home_odds >= 1.42 且 必发2主胜 >= 1.42"
+        trigger: "临盘3h内欧指尖锐+交易所双端突破1.42"
+        deadline: "2026-11-27 03:55"
+        source: "Query #2/#7 欧指变盘(1x2d.js)"
+      - id: "F2"
+        statement: "若临盘平博47与皇冠3亚盘退盘至1/1.25或1.5上盘贴水集体拉升至>=1.00满水且伴随大小球退回3.0以下"
+        metric: "CID 47/3 主水 >= 1.00 或退盘至1.25及以下"
+        trigger: "临盘亚盘低水设防瓦解"
+        deadline: "2026-11-27 03:55"
+        source: "Query #3/#5 亚盘变盘"
+    premortem:
+      failed_because: "这场比赛最后输了，是因为霍芬海姆虽有盘赔全面挺主，但因中卫赫拉纳克、哈达里与右后卫冈德里伤缺导致防线在3.5球开放格局中被格拉茨风暴两次打穿最终2:2冷平，或虽以2:1小胜却未能打穿主让1.5深盘。"
