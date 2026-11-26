@@ -41,7 +41,7 @@ metadata: { "emoji": "🎯" }
    先读 `data/{销售日}/meta.md` 赛程索引表的第 9 列 `Polymarket`。若该场已缓存真实 `https://polymarket.com/event/{slug}` 或 `[官方未开盘]`/`[已关闭/不可交易]`，**直接复用，0 网络请求 / 0 秒 / 0 额外 Token**；仅当存在 `[待核验]` 或 `[链接未核验]` 缺项时，才执行下方步骤 1～2 补查并回写 `--sync-polymarket`。
 1. **主路一键批量查（官方 `/public-search`，实测 ~2 秒全齐）**：
    直接运行生产脚本：
-   `py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2]`
+   `py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2]`（可附加 `--meta-path <PATH>` 覆盖默认 `meta.md` 路径，或 `--events-status active|closed|all` 查已结算事件，默认 `active`）
    脚本依据 `meta.md` 真实开球时间自动换算 UTC 日期（北京时间减 8h），调用官方 `GET https://gamma-api.polymarket.com/public-search?q={UTC日期}&events_tag=soccer&events_status=active&limit_per_type=50`（按 `pagination.hasMore` 续页），在内存过滤全部附属后缀并返回精简主赛事列表（仅含 `slug/url/title/startTime/active/closed/teams/tags`，零大包/CLOB 污染）。
 2. **定向补查与兜底（实时 `/sports` + `tag_id=100639` + `event_date`）**：
    - 个别冷门或未匹配场次，用 `--query "{英文队名}"` 单场补搜；若已有官方 `slug` 可直调 `GET https://gamma-api.polymarket.com/events/slug/{slug}` 复核。
@@ -88,7 +88,7 @@ metadata: { "emoji": "🎯" }
 ### 4.1 输入契约卡节选（`data/{销售日}/cards/100001.yaml`）
 
 ```yaml
-worker_receipt: { state: "completed", matchId: "100001", task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v10", last_tool: "finish_ontology_task" }
+worker_receipt: { state: "completed", matchId: "100001", evo_task_id: "task_demo_01", db_sha256: "DEMO_SHA256", ontology_version: "ontology_v10" }
 announce:
   comprehensive_assessment:
     match_header: "周日001 | 100001 | 主队A vs 客队B | 开球 MM-DD HH:MM"
@@ -102,7 +102,7 @@ announce:
     market_vector: { delta_w_late: "+0.14", delta_over_late: "+0.03" }
     wiki_scan: { table: "index.md#三", rows: 9, matched: 1 }
     wiki_hits: [] # 泛化结构示例未提供真实阅读与适用性证据；实际填写见分析工位 3
-    data_ref: { constraints_failed: 0, seven_tables_zero_truncation: true, task_completion: { status: "completed" } }
+    data_ref: { constraints_failed: [], seven_tables_zero_truncation: true, task_completion: { status: "completed" } }
     ten_steps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     falsifiers: [{ id: "F1", trigger: "平博47客让-0.5水跌破<=0.82", deadline: "按本次反证约定填写实际核验截止时间（ISO-8601，带时区）" }]
 ```

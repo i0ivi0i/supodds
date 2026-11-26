@@ -52,7 +52,7 @@ py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode scores --sales-dat
 ### 1.3 模式四：`--mode polymarket`
 
 ```bash
-py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2] [--utc-dates YYYY-MM-DD] [--query 队名] [--series-id id]
+py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode polymarket --sales-date {YYYY-MM-DD} [--match-ids id1,id2] [--utc-dates YYYY-MM-DD] [--query 队名] [--series-id id] [--meta-path PATH] [--events-status active|closed|all]
 ```
 默认按 `meta.md` 开球时间自动换算 UTC 日期并走官方 `/public-search?events_tag=soccer`；传入 `--series-id` 时切入 `/events?tag_id=100639&event_date=` 兜底（匹配与状态口径归 [recommendation/SKILL.md §1.2](../recommendation/SKILL.md#12-polymarket-按日期联赛批量链接核验fast-official-two-tier-lookup)）。
 

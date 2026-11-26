@@ -1212,7 +1212,7 @@ def _existing_data_status_map(meta_path: Path, day_dir: Path) -> dict[str, str]:
     # Legacy dates without cards/ retain [已推演] from meta.md; never retain stale [已进货] without a .db.
     if not cards_dir.is_dir() and meta_path.exists():
         try:
-            col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+            col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8-sig").splitlines())
             status_col_idx = col_map.get("数据状态")
             if status_col_idx is not None:
                 for _, cells in rows:
@@ -1246,7 +1246,7 @@ def _existing_polymarket_map(meta_path: Path) -> dict[str, str]:
     if not meta_path.exists():
         return pm_map
     try:
-        col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+        col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8-sig").splitlines())
     except OSError:
         return pm_map
     pm_col_idx = col_map.get("Polymarket")
@@ -1269,7 +1269,7 @@ def _write_schedule_files(
     day_dir = root / "data" / sales_date
     day_dir.mkdir(parents=True, exist_ok=True)
     meta_path = day_dir / "meta.md"
-    existing_text = meta_path.read_text(encoding="utf-8") if meta_path.exists() else ""
+    existing_text = meta_path.read_text(encoding="utf-8-sig") if meta_path.exists() else ""
     preserved_tail = _extract_preserved_tail(existing_text) if existing_text else ""
     existing_status = _existing_data_status_map(meta_path, day_dir)
     existing_pm = _existing_polymarket_map(meta_path)
@@ -1327,11 +1327,17 @@ def _write_schedule_files(
     return str(meta_path), None
 
 
-def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[str, Any]]) -> bool:
-    meta_path = root / "data" / sales_date / "meta.md"
-    if not meta_path.exists() or not score_map:
+def _update_meta_scores(
+    root: Path,
+    sales_date: str,
+    score_map: dict[str, dict[str, Any]],
+    *,
+    meta_path: Path | None = None,
+) -> bool:
+    target_meta = meta_path or (root / "data" / sales_date / "meta.md")
+    if not target_meta.exists() or not score_map:
         return False
-    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    lines = target_meta.read_text(encoding="utf-8-sig").splitlines()
     col_map, id_idx, rows = _parse_primary_meta_rows(lines)
     status_idx = col_map.get("状态")
     if status_idx is None:
@@ -1351,7 +1357,7 @@ def _update_meta_scores(root: Path, sales_date: str, score_map: dict[str, dict[s
                 lines[line_idx] = "| " + " | ".join(cells) + " |"
                 changed = True
     if changed:
-        _atomic_write_text(meta_path, "\n".join(lines) + "\n")
+        _atomic_write_text(target_meta, "\n".join(lines) + "\n")
     return changed
 
 
@@ -1506,8 +1512,8 @@ def run_verify_db_mode(db_path_str: str, expected_match_id: str) -> int:
 
 def run_sync_status_mode(args: argparse.Namespace, root: Path) -> int:
     """Offline single-writer sync of data/{sales_date}/meta.md 数据状态 from .db and cards/*.yaml."""
-    day_dir = root / "data" / args.sales_date
-    meta_path = day_dir / "meta.md"
+    meta_path = _resolve_meta_path(args, root)
+    day_dir = meta_path.parent
     if not meta_path.exists():
         return _structured_error(
             "sync-status",
@@ -1517,7 +1523,7 @@ def run_sync_status_mode(args: argparse.Namespace, root: Path) -> int:
             suggested_action=f"Run --mode schedule --sales-date {args.sales_date} first",
         )
     status_map = _existing_data_status_map(meta_path, day_dir)
-    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    lines = meta_path.read_text(encoding="utf-8-sig").splitlines()
     col_map, id_idx, rows = _parse_primary_meta_rows(lines)
     status_col_idx = col_map.get("数据状态")
     changed = False
@@ -1661,9 +1667,16 @@ def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) ->
     if args.match_ids:
         target_ids = [m.strip() for m in args.match_ids.split(",") if m.strip()]
     else:
-        meta_path = root / "data" / args.sales_date / "meta.md"
+        meta_path = _resolve_meta_path(args, root)
+        if getattr(args, "meta_path", "") and str(args.meta_path).strip() and not meta_path.exists():
+            return _structured_error(
+                "scores",
+                "ERR_META_NOT_FOUND",
+                f"--meta-path file not found: {meta_path}",
+                retryable=False,
+            )
         if meta_path.exists():
-            _, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8").splitlines())
+            _, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8-sig").splitlines())
             target_ids = [cells[id_idx] for _, cells in rows]
 
     ts = int(time.time() * 1000)
@@ -1722,7 +1735,9 @@ def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) ->
 
     meta_updated = False
     if not args.no_write:
-        meta_updated = _update_meta_scores(root, args.sales_date, by_id)
+        meta_updated = _update_meta_scores(
+            root, args.sales_date, by_id, meta_path=_resolve_meta_path(args, root)
+        )
 
     print(
         json.dumps(
@@ -1775,6 +1790,12 @@ def _fetch_polymarket_json(
         return status, None, f"JSONDecodeError:{exc}"
 
 
+def _resolve_meta_path(args: argparse.Namespace, root: Path) -> Path:
+    """Resolve explicit --meta-path override when given, else default data/{sales_date}/meta.md."""
+    raw = str(getattr(args, "meta_path", "") or "").strip()
+    return Path(raw) if raw else root / "data" / args.sales_date / "meta.md"
+
+
 def _derive_polymarket_utc_dates(args: argparse.Namespace, root: Path) -> list[str]:
     """Resolve UTC YYYY-MM-DD dates from --utc-dates or meta.md kickoffs (UTC+8 -> UTC)."""
     raw_dates = str(getattr(args, "utc_dates", "") or "").strip()
@@ -1793,12 +1814,12 @@ def _derive_polymarket_utc_dates(args: argparse.Namespace, root: Path) -> list[s
         for mid in str(getattr(args, "match_ids", "") or "").split(",")
         if mid.strip()
     }
-    meta_path = root / "data" / args.sales_date / "meta.md"
+    meta_path = _resolve_meta_path(args, root)
     utc_dates: set[str] = set()
     if meta_path.exists():
         try:
             col_map, id_idx, rows = _parse_primary_meta_rows(
-                meta_path.read_text(encoding="utf-8").splitlines()
+                meta_path.read_text(encoding="utf-8-sig").splitlines()
             )
             ko_idx = next(
                 (col_map[k] for k in ("开球时间", "开球时间（北京时间）") if k in col_map),
@@ -1856,6 +1877,7 @@ def _search_polymarket_by_query(
     query: str,
     events_tag: str,
     *,
+    events_status: str = "active",
     http1: bool = False,
     proxy: str | None = None,
 ) -> tuple[int, list[str]]:
@@ -1865,10 +1887,11 @@ def _search_polymarket_by_query(
     for page in range(1, 7):
         q_params: dict[str, Any] = {
             "q": query,
-            "events_status": "active",
             "limit_per_type": 50,
             "page": page,
         }
+        if events_status and events_status != "all":
+            q_params["events_status"] = events_status
         if events_tag:
             q_params["events_tag"] = events_tag
         _, payload, err = _fetch_polymarket_json(
@@ -1887,6 +1910,8 @@ def _search_polymarket_by_query(
                     seen[norm["slug"]] = norm
         if not (payload.get("pagination") or {}).get("hasMore"):
             break
+        if page == 6:
+            errors.append(f"PAGINATION_TRUNCATED: q={query} reached max page 6 with hasMore=true")
     return pages_fetched, errors
 
 
@@ -1993,8 +2018,7 @@ def run_sync_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
             retryable=False,
         )
 
-    day_dir = root / "data" / args.sales_date
-    meta_path = day_dir / "meta.md"
+    meta_path = _resolve_meta_path(args, root)
     if not meta_path.exists():
         return _structured_error(
             "sync-polymarket",
@@ -2004,7 +2028,7 @@ def run_sync_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
             suggested_action=f"Run --mode schedule --sales-date {args.sales_date} first",
         )
 
-    lines = meta_path.read_text(encoding="utf-8").splitlines()
+    lines = meta_path.read_text(encoding="utf-8-sig").splitlines()
     col_map, id_idx, rows = _parse_primary_meta_rows(lines)
     if not col_map:
         return _structured_error(
@@ -2087,6 +2111,16 @@ def run_sync_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
 
 def run_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
     """Fast 2-tier Polymarket Gamma event lookup (/public-search primary, /events fallback)."""
+    explicit_meta = str(getattr(args, "meta_path", "") or "").strip()
+    if explicit_meta and not str(getattr(args, "utc_dates", "") or "").strip():
+        resolved_meta = _resolve_meta_path(args, root)
+        if not resolved_meta.exists():
+            return _structured_error(
+                "polymarket",
+                "ERR_META_NOT_FOUND",
+                f"--meta-path file not found: {resolved_meta}",
+                retryable=False,
+            )
     try:
         utc_dates = _derive_polymarket_utc_dates(args, root)
     except ValueError as exc:
@@ -2105,21 +2139,25 @@ def run_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
     query_arg = str(getattr(args, "query", "") or "").strip()
     events_tag = str(getattr(args, "events_tag", "soccer") or "").strip()
 
+    events_status = str(getattr(args, "events_status", "active") or "active").strip().lower()
+
     if series_arg:
         series_ids = [s.strip() for s in series_arg.split(",") if s.strip()]
         for sid in series_ids:
             for d in utc_dates:
                 for offset in (0, 50, 100, 150):
-                    params = urlencode(
-                        {
-                            "series_id": sid,
-                            "tag_id": POLYMARKET_GAMES_TAG_ID,
-                            "event_date": d,
-                            "closed": "false",
-                            "limit": 50,
-                            "offset": offset,
-                        }
-                    )
+                    raw_params: dict[str, Any] = {
+                        "series_id": sid,
+                        "tag_id": POLYMARKET_GAMES_TAG_ID,
+                        "event_date": d,
+                        "limit": 50,
+                        "offset": offset,
+                    }
+                    if events_status == "active":
+                        raw_params["closed"] = "false"
+                    elif events_status == "closed":
+                        raw_params["closed"] = "true"
+                    params = urlencode(raw_params)
                     _, payload, err = _fetch_polymarket_json(
                         f"{POLYMARKET_GAMMA_BASE}/events?{params}",
                         http1=args.http1,
@@ -2137,11 +2175,18 @@ def run_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
                                 seen[norm["slug"]] = norm
                     if len(items) < 50:
                         break
+                    if offset == 150:
+                        errors.append(f"PAGINATION_TRUNCATED: series={sid} date={d} reached max offset 150 with 50 items")
     else:
         queries = [query_arg] if query_arg else utc_dates
         for q in queries:
             pf, errs = _search_polymarket_by_query(
-                seen, q, events_tag, http1=args.http1, proxy=args.proxy
+                seen,
+                q,
+                events_tag,
+                events_status=events_status,
+                http1=args.http1,
+                proxy=args.proxy,
             )
             pages_fetched += pf
             errors.extend(errs)
@@ -2163,6 +2208,7 @@ def run_polymarket_mode(args: argparse.Namespace, root: Path) -> int:
                 "mode": "polymarket",
                 "sales_date": args.sales_date,
                 "events_tag": events_tag,
+                "events_status": events_status,
                 "series_id": series_arg,
                 "query": query_arg,
                 "utc_dates": utc_dates,
@@ -2189,9 +2235,16 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--match-ids", default="", help="逗号分隔的 matchId 列表（scores/polymarket 模式可选）")
     p.add_argument("--utc-dates", default="", help="polymarket 模式可选：逗号分隔 UTC YYYY-MM-DD（默认按 meta.md 开球时间推算）")
     p.add_argument("--events-tag", default="soccer", help="polymarket 主路 /public-search 标签，默认 soccer")
+    p.add_argument(
+        "--events-status",
+        choices=("active", "closed", "all"),
+        default="active",
+        help="polymarket 事件状态过滤：active(默认未结算) | closed(已结算) | all(全部)",
+    )
     p.add_argument("--series-id", default="", help="polymarket 兜底：逗号分隔 series_id，走 /events?tag_id=100639&event_date=")
     p.add_argument("--query", default="", help="polymarket 单场补搜关键词（如英文队名）")
     p.add_argument("--sales-date", default=date.today().isoformat(), help="销售日 YYYY-MM-DD")
+    p.add_argument("--meta-path", default="", help="可选：覆盖默认 data/{销售日}/meta.md 路径（用于沙盒验证或 --sync-polymarket）")
     p.add_argument("--home", default="", help="主队名；提供时做实体核对")
     p.add_argument("--away", default="", help="客队名；提供时做实体核对")
     p.add_argument("--no-write", action="store_true", help="纯只读输出 JSON，不顺手更新 data/{销售日}/meta.md")
@@ -2211,7 +2264,7 @@ def parser() -> argparse.ArgumentParser:
 def _cached_capture_is_valid(path: Path, match_id: str) -> bool:
     """A cached JSONL is reusable only when it is a complete, same-match capture."""
     try:
-        lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        lines = [line for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
         if len(lines) != 20:
             return False
         items = [json.loads(line) for line in lines]
