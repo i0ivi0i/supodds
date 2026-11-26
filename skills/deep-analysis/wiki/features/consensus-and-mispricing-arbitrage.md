@@ -11,8 +11,8 @@ tags:
   - draw-recall-bottleneck
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-26T06:15:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -32,6 +32,11 @@ sources:
   \ pp. 1–10, Table I–X, Figure 1)"
     x-authors: "Purnachandra Mandadapu"
     year: 2024
+  - id: ren_2022_kelly_index
+    resource: https://arxiv.org/abs/2211.15734v1
+    title: "Ren & Susnjak (2022) — Predicting Football Match Outcomes with eXplainable Machine Learning and the Kelly Index (arXiv:2211.15734v1, pp. 1–31, Tables 4–10, Figs. 5, 8–9)"
+    x-authors: "Yiming Ren & Teo Susnjak"
+    year: 2022
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -107,6 +112,14 @@ $$p_{\text{cons}}=\left(\frac{1}{|B|}\sum_{b\in B}O_b\right)^{-1},\qquad p_{\tex
 
 PDF 第 2–3 页 Eq. (1) 给出十进制赔率 $O=1/P$，并讨论庄家超额概率；Tables IX–X（第 7–8 页）报告 XGBoost 分类表现。该稿未给出按固定抽水重建真实开盘赔率的逐场对照。模型评估应结合各类别精确率、召回率和 F1。[^mandadapu_2024_ml_odds]
 
+### 2.3 跨机构凯利指数难度分层与 SHAP 赔率主权转移（Ren & Susnjak 2022）
+
+Ren & Susnjak 在 `2019–2021` 三季英超 1,140 场（6 家主流机构含 Pinnacle、Bet365、William Hill）上定义跨机构凯利指数 $K_i=(O_i/\overline{O}_i)\,F_{99}$，其中 $F_{99}=(\sum_j 1/\overline{O}_j)^{-1}$（Eqs. 13–16，PDF pp. 12–14），按存在 $K>1$ 的机构数量把比赛划分为三类难度层级（Tables 4–8, Figs. 5, 8）：[^ren_2022_kelly_index]
+
+- **Type 1（多家 $K>1$，293 场）**：平局率 `16.0–21.1%`，冷门率仅 `4–7%`，最优模型准确 `70.0%`，SHAP 显示历史战绩与 Elo 主导；
+- **Type 2（单家 $K>1$，292 场）**：平局率 `21.8–25.3%`，冷门率 `17–20%`，准确降至 `52.7%`；
+- **Type 3（零家 $K>1$，555 场）**：占样本近半，平局率 `23.6–29.5%`，冷门率飙升至 **`49–54%`**，模型准确跌至 `41.1%`；**Fig. 8（p. 21）SHAP 证明在高难局中历史统计变得无足轻重，由庄家赔率估计全面接管预测权威**（实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)）。[^ren_2022_kelly_index]
+
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
 
 > 原典汇总涵盖 Kaunitz 的 Table 1 与 Figures 1–4，以及 Mandadapu 的 Tables I–X。
@@ -133,7 +146,7 @@ PDF 第 2–3 页 Eq. (1) 给出十进制赔率 $O=1/P$，并讨论庄家超额�
 
 1. **执行边界**：Kaunitz 的回测、模拟和真实下注为不同口径。离群报价可能变化或无法成交，Figure 3 不提供报价收敛检验。[^kaunitz_2017_mispricing]
 2. **【本地策略】体彩物理隔离**：体彩单列用于体彩与平博的价差对照，不计入国际机构去水共识。
-3. **模型评价边界**：平局召回是分类设置下的指标，不能直接用作单场平局概率。[^mandadapu_2024_ml_odds]
+3. **模型评价边界与凯利指数极小样本禁忌**：平局召回是分类设置下的指标，不能直接用作单场平局概率；Ren & Susnjak (2022, Table 10 & Fig. 9) 全量下注在 6 家机构上均亏损（`-4.1%` 至 `-6.7%`），其 `Type 1 + 高置信 >= 70%` 正回报三季合计仅约 **11 场**极小样本，**严禁将 `70%` 或 $K>1$ 写成机械投注硬阈值**，仅作比赛不确定性分层与审慎过滤旁证。[^mandadapu_2024_ml_odds][^ren_2022_kelly_index]
 4. **关联概念与战法路由**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[bookmaker-io-and-biases](bookmaker-io-and-biases.md)、[crushing-vig-suppression](../playbooks/crushing-vig-suppression.md)、[multi-book-consensus-collapse](../playbooks/multi-book-consensus-collapse.md)。
 
 ---
@@ -143,3 +156,4 @@ PDF 第 2–3 页 Eq. (1) 给出十进制赔率 $O=1/P$，并讨论庄家超额�
 
 [^kaunitz_2017_mispricing]: Kaunitz, Zhong & Kreiner (2017), *Beating the Bookies with Their Own Numbers* (`arXiv:1710.02824v2`), pp. 1–30；物理页码原句与四阶段实盘表见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。
 [^mandadapu_2024_ml_odds]: Mandadapu (2024), *The Evolution of Football Betting* (`arXiv:2403.16282v1`), pp. 1–10；物理页码原句与 Tables I–X 见 [kaunitz-2017-mandadapu-2024-tables](../evaluation/kaunitz-2017-mandadapu-2024-tables.md)。
+[^ren_2022_kelly_index]: Ren & Susnjak (2022), *Predicting Football Match Outcomes with eXplainable Machine Learning and the Kelly Index*, `arXiv:2211.15734v1`, PDF pp. 1, 12–24；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。

@@ -10,7 +10,7 @@ tags:
   - wilkens-bundesliga
   - hypothesis-graduation
 status: stable
-generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T06:15:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -32,6 +32,21 @@ sources:
     title: "Wheatcroft (2019) — Evaluating probabilistic forecasts of football matches: The case against the Ranked Probability Score (arXiv:1908.08980v1, PDF pp. 1–29)"
     x-authors: "Edward Wheatcroft"
     year: 2019
+  - id: grady_2026_kellybench
+    resource: https://arxiv.org/abs/2604.27865v1
+    title: "Grady et al. (2026) — KellyBench: A Benchmark for Long-Horizon Sequential Decision Making (arXiv:2604.27865v1, pp. 1–35, Tables 2, 4, 6–7, Figs. 5, 8)"
+    x-authors: "Thomas Grady, Kip Parker, Iliyan Zarov, Henry Course, Chengxi Taylor & Ross Taylor"
+    year: 2026
+  - id: liang_2026_auditable_llm
+    resource: https://arxiv.org/abs/2608.05030v1
+    title: "Liang (2026) — From Score Matrices to Football-Aware Match-State Simulation: An Auditable LLM Harness for Exact-Score Reranking (arXiv:2608.05030v1, pp. 1–9, Tables 1–5)"
+    x-authors: "Shaopeng Liang"
+    year: 2026
+  - id: clegg_2026_market_init
+    resource: https://arxiv.org/abs/2605.16066v2
+    title: "Clegg, Song & Cartlidge (2026) — A market-initialised accelerated failure time model for in-play football forecasting (arXiv:2605.16066v2, pp. 1–27, Tables 1–5, Figs. 1–3)"
+    x-authors: "Lawrence Clegg, Zixing Song & John Cartlidge"
+    year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -46,6 +61,9 @@ not:
   - term: 把统计准确率（Accuracy）微弱领先直接等同于博彩正期望收益（ROI > 0）
     why: Wilkens（2026，PDF pp. 10、12、15，表 2–5）分别报告概率评分和经济回测。赔率和执行方式会改变模拟回报。
     instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB 和样本外触发局；现行 5 场中至少 4 场支持仅作复核信号，不单独自动晋升或否决，并结合适用的 CPA/e-process 与三端对质。参见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。"
+  - term: 把大模型推理过程“可审计”或批量喂入学术文献，直接等同于概率已校准或可稳定跑赢收盘赔率
+    why: Liang (2026, p. 5) 证明显式推理变量创造可审计性却不创造校准（150/150 全选先破门漏杀全部 8 场 0-0）；Grady 等 (2026, pp. 14–17, Fig. 5) 证明向 Agent 倾倒 30+ 篇论文使专业度停留在 29.5% 且资金下跌，且 5 家前沿模型在 2023/24 英超 5 种子平均全亏。
+    instead: "【本地策略】以清晰结构化量规与去水基准约束 Agent 行为（使量规评分由 29.5% 升至 55.0%），严禁脱离原生 1X2 概率底座孤立采信叙事剧本。"
 ---
 
 # 预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证
@@ -70,6 +88,15 @@ not:
 表 2 中，市场各单项二分类评分优于该模型。三分类结果随评分而变：模型和市场的 log-loss 分别为 1.2497 和 1.4075，Brier 分为 0.6254 和 0.5869（PDF p. 10）。[^wilkens_2026_rolling]
 
 按样本内总盈亏优化的平注回测中，同一组样本外选择使用平均收盘赔率和可得最佳赔率时，合计 ROI 分别为 9.5% 与 14.9%。表 5 单独比较注额方法。回报依赖可执行价格，论文也指出限额、佣金和滑点会压低实际收益（PDF pp. 11–12、15）。[^wilkens_2026_rolling]
+
+### 1.3 前沿 LLM Agent 长周期实盘失败谱系与特征退化（Grady 等，2026）
+
+- **全员亏损基准与专家对照（Tables 2, 6–7, pp. 1, 10–20）**：`KellyBench` 在 2023/24 英超全季赔率+伤停/阵容序贯环境中评测 5 大前沿模型各 5 粒种子，平均回报全部为负（`GPT-5.4 -7.9%`、`Claude Opus 4.6 -11.2%`、`GLM-5 -51.6%`、`Gemini 3.1 Pro -66.0%`、`Kimi K2.5 -89.6%`；25 粒种子仅 3 盈 6 爆仓）；人类量化专家凭借极度克制（仅 39 注）与强特征收缩（~260 个特征仅保留 `<10` 个）取得 `+5.1%` ROI 与 `73.1%` 量规评分，远超最强模型 `26.5%`。[^grady_2026_kellybench]
+- **四大结构性失效与三类权重泄漏（Table 4, Figs. 5 & 8, pp. 9–18, 31）**：① 平局/长赔误校准（`22/25` 种子）；② 非平稳**升班马/新升级球队**盲区（`22/25` 种子，硬编码跳过特例无法泛化，须回归庄家赔率基准）；③ 知识-行动割裂（`9/25` 未用凯利、`7/25` 写出未调用）；④ **文献倾倒失效 vs 结构化量规有效**（喂 30+ 论文仅 `29.5%` 且资金下滑，明确结构化量规升至 `55.0%`、ROI `-11.2% → -0.7%`）；⑤ **特征贪婪选择退化**（Fig. 8：验证集贪婪选出的每个增量特征均令 22/23 样本外 LogLoss 从 `0.9655` 恶化至 `>0.970`）。另划定**三类参数记忆泄漏**（p. 9）：赛果记忆、整季汇总统计记忆与联网检索泄漏。[^grady_2026_kellybench]
+
+### 1.4 混合可审计 LLM 推理边界与四项负结论（Liang，2026）
+
+Liang 在 2025–26 英超前 150 场测试 `Dixon-Coles 底座 + 可审计 LLM 仿真`（V1–V4）：① **众数比分 $\neq$ 1X2 最优决策**：V1 原生 1X2 准确 `53.33%`（LogLoss `0.9878`），由波胆众数反推仅 `32.0%`，即便 V4 聚合 1X2（`50.0%`）仍低于 V1 原生基线；② **可审计 $\neq$ 已校准与进球升级偏误**：V4 中 150/150 场全选 `first_goal_more_likely` 漏杀全部 8 场 `0-0`，且 `72/100` 场标 `opens_game` 表现更差；③ **尾部覆盖 $\neq$ 命中增益**（覆盖 `77.3%→84.7%` +11 场中 0/11 入 Top-3）；④ **封闭权重 LLM 时间隔离不除参数记忆**（pp. 4–6），真实验真必用事前冻结前瞻测试（详表见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)）。[^liang_2026_auditable_llm]
 
 ---
 
@@ -124,13 +151,13 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
 1. **禁止将“样本外平注 ROI 短期为正”当作免除概率校准审计的借口**：
-   由于高赔冷门具有较大的单场赔付波动（假设 4 场等额单位注额，其中一场以 $O=4.50$ 命中、其余 3 场未中，则样本 ROI 为 $+12.5\%$），短期正 ROI 可能受单场结果影响。因此，候选规则还应核验概率预测的 IGN 与保序校准项 MCB，并报告执行赔率与样本范围。
+   由于高赔冷门具有较大的单场赔付波动（假设 4 场等额单位注额，其中一场以 $O=4.50$ 命中、其余 3 场未中，则样本 ROI 为 $+12.5\%$），短期正 ROI 可能受单场结果影响；Clegg 等 (2026, Tables 2–5 & Fig. 3B) 在 280 场英超实证中进一步证实校准质量可与模拟 ROI 完全背离——`Zou_{\kappa,\psi}` 校准斜率最差（`0.69`、ECE `0.044`）却获最高模拟 ROI（`+3.2%`），而 `Weibull_{\kappa,\psi}` 的 `+1.0%` 凯利 ROI 剔除前 2 场即转负。因此，候选规则必须并列核验 IGN 与保序校准项 MCB，并报告执行赔率与样本稳健性。[^clegg_2026_market_init]
 2. **跨联赛泛化检验要求（Cross-League Generalization Check）**：
    Wilkens 的实证范围是德甲（PDF p. 4）。**【本地策略】** 候选规则的跨联赛可迁移性须单独评估；如有足够可比触发样本，可覆盖多个联赛，不能把德甲结果直接外推。[^wilkens_2026_rolling]
 3. **关联概念与战法路由**：
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)
-   - 结果信息隔离、Wheatcroft 局部评分规则与 21 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
+   - 结果信息隔离、Wheatcroft 局部评分规则与 26 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
    - 多庄家群体智慧共识与离群错价套利：[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)
    - CORP 保序回归可靠性图与 `MCB - DSC + UNC` 分解：[corp-calibration-decomposition](corp-calibration-decomposition.md)
    - 条件预测能力检验（CPA）与随时有效序贯 e-进程：[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)
@@ -143,3 +170,6 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 [^hewamalage_2023_pitfalls]: Hewamalage、Ackermann 与 Bergmeir（2023），DOI 10.1007/s10618-022-00894-5。PDF pp. 17–19 为泄漏与表 7，pp. 20–25 为切分，pp. 26–39 为误差指标与模型比较。详见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
 [^wilkens_2026_rolling]: Wilkens（2026），DOI 10.1177/22150218261416681。PDF pp. 4–8 为样本与模型，p. 10 为概率评分，pp. 11–12、15–16 为经济回测、稳健性与边界。详见 [hewamalage-2023-wilkens-2026-tables](hewamalage-2023-wilkens-2026-tables.md)。
 [^wheatcroft_2019_scoring]: Wheatcroft（2019），arXiv:1908.08980v1，PDF p. 6 定义 IGN 与 Brier。详见 [aiyer-2023-wheatcroft-2019-tables](aiyer-2023-wheatcroft-2019-tables.md)。
+[^grady_2026_kellybench]: Grady et al. (2026), *KellyBench*, `arXiv:2604.27865v1`, PDF pp. 1–3, 9–20, 31；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^liang_2026_auditable_llm]: Liang (2026), *From Score Matrices to Football-Aware Match-State Simulation*, `arXiv:2608.05030v1`, PDF pp. 1–9；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^clegg_2026_market_init]: Clegg, Song & Cartlidge (2026), `arXiv:2605.16066v2`, PDF pp. 15–20 (Tables 2–5, Fig. 3B)；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。

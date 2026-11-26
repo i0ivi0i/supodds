@@ -11,8 +11,8 @@ tags:
   - draw-longshot-bias
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-26T06:15:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -31,6 +31,11 @@ sources:
   \ Biases in the Sports Betting Market (2011 年 5 月工作稿, pp. 1–33, Tables 1–7)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
+  - id: dmochowski_2026_profit_bias
+    resource: https://arxiv.org/abs/2609.06739v1
+    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5, Figs. 2–5)"
+    x-authors: "Jacek P. Dmochowski"
+    year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -42,6 +47,9 @@ not:
   - term: 将纯赔率去水算法（OO-EPC）混同于散户筹码集中度模型
     why: 去水概率根据报价估算，真实筹码分布须另有注额数据。
     instead: "先通过 [de-vigging-oo-epc](de-vigging-oo-epc.md) 获取去水基准概率，再在本卡框架下评估筹码拥挤度与净赔付敞口。"
+  - term: 仅凭“公众单边热爱热门”就断定庄家必杀热门，或直接拿池化投注份额相关性推断庄家收割
+    why: Dmochowski (2026, pp. 4, 8–9) 证明公众倾向 λ 必须在伴随对应调水 θ 时才能创造超额毛利（θ=0 则超额利润归零）；且 1,139 场混杂热门身份的池化相关性属于辛普森悖论，按庄家看高方分组后完全消失。
+    instead: "必须在同一场内同时核对尖锐与商业报价是否存在一致调水 θ 及方向性位移，按主热/客热分层隔离辛普森混杂后再判断诱杀敞口。"
 ---
 
 # 做市商产业组织与散户行为偏误（Levitt 主动持仓模型与热手/赌徒谬误）
@@ -100,6 +108,14 @@ $$E[\Pi]=(2+v)(f+p-2pf)-1=\frac v2+(2+v)(f-\tfrac12)(1-2p).$$
 
 当 $f=1/2$ 或 $p=1/2$ 时，期望毛利为 $v/2$。若 $f>1/2$ 且 $p<1/2$，在模型条件内毛利高于该基准。模型未给单场足球注额或结算结果。
 
+### 2.4 Dmochowski (2026) 三通道利润-偏误恒等式、辛普森悖论与 Goldilocks Zone
+
+Dmochowski 将 Levitt (2004) 推广至允许注额比例与赛果相关的情形（Eq. 10 对称抽水；Prop. S1 Eq. S5 非对称抽水），精确把庄家预期毛利率拆为三通道（PDF pp. 4, 19–21）：[^dmochowski_2026_profit_bias]
+
+$$\mathbb{E}[\pi(s)] = h + D\,\theta(s)\,\lambda(s) + D\,F_m(s)\bar{F}_m(s)\,\delta(s)$$
+
+其中 $h=(1-\phi_h\phi_v)/D$ 为均衡抽水，$D=2+\phi_h+\phi_v$，调水偏移 $\theta=p^*-\bar{F}_m$，公众倾向 $\lambda=b_h-p^*$，协方差偏误 $\delta=b_{h,L}-b_{h,W}$；当 $\delta=0$ 时退化为 Levitt 原式。**推论 2 与 3** 表明：仅有公众倾向（$\theta=0$）或仅有调水（$\lambda=0$）均产生零超额毛利。实证 1,139 场 MLB 让分盘发现：池化样本 $\hat{\delta}=+5.8\text{ pp}$（$p=0.0004$）属**辛普森悖论**，按庄家看高方分组后完全消失（主热 $-1.5\text{ pp}, p=0.51$；客热 $+0.6\text{ pp}, p=0.79$）；且虽有 `+29.6 pp / -24.5 pp` 强烈热门倾向，因无对应调水（上界 $\le 3.7\text{ pp}$），实得毛利 `5.20%`（95% CI `[0.88%, 9.35%]`）与均衡抽水 `4.39%` 无显著差异（Fig. 2, 5）。**Prop. 5（Goldilocks Zone，pp. 5–7）** 进一步限定仅当盘口处于概率尾部（$F_m<\tau$ 或 $F_m>1-\tau$）时，庄家与理性小额反向方才存在双赢区间（详表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)）。[^dmochowski_2026_profit_bias]
+
 ### 2.2 Levitt (2004) 实证回归与方向
 
 Table I 回归热门选择份额，Table II 报告各类选择份额及赢盘率，Table VI 检验汇总偏好是否改善预测（PDF 第 37–38、42 页）。Eq. (1)–(3) 是做市商期望利润模型。[^levitt_2004_bookmaker]
@@ -126,8 +142,8 @@ Table 6 以赛果指示变量为因变量。Table 7 以赛果指示减去终盘�
 ### 4.2 赛后复盘中的“学术四问”审计落点
 
 - 筹码集中是观察还是假设？实际市场能否检验？
-- 盘赔是否给出与筹码假设一致的反证？
-- 是否误把 NFL 让分选择当成足球独赢投注？
+- 盘赔是否给出与筹码假设一致的调水 $\theta$ 与反证（拒绝仅有公众倾向 $\lambda$ 的单边臆断）？
+- 是否误把 NFL / MLB 二项让分选择当成足球三项胜平负投注（并核验是否受池化辛普森混杂影响）？
 - 是否把近期战绩或单次赛果当成可复现的定价规律？
 
 ---
@@ -137,8 +153,8 @@ Table 6 以赛果指示变量为因变量。Table 7 以赛果指示减去终盘�
 1. **无真实注额账本时的“假设标注铁律”**：
    **【本地策略】** 没有真实注额时，契约卡必须把筹码份额标为假设，记录数据、推断与反证。
 2. **反教条边界：并非所有大热热门都会爆冷（禁止孤立死阈值）**：
-   Table II 的热门赢盘率为 48.5%（PDF 第 38 页），属于 NFL 让分竞赛样本。足球 1X2 独赢需单独评估。[^levitt_2004_bookmaker]
-3. **关联概念与战法路由**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[handicap-tier-taxonomy](handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[reverse-inducement](../playbooks/reverse-inducement.md)、[false-favorite-trap](../playbooks/false-favorite-trap.md)、[deep-water-resistance](../playbooks/deep-water-resistance.md)。
+   Levitt Table II 的热门赢盘率为 48.5%（NFL 竞赛样本）；Dmochowski（PDF p. 13）实证亦来自 MLB $\pm 1.5$ 两项让分而非足球三项 1X2，且证明无对应调水时单纯公众偏向热门并不会自动制造超额杀盘利润，足球 1X2 独赢须结合欧亚调水与去水位移单独评估。[^levitt_2004_bookmaker][^dmochowski_2026_profit_bias]
+3. **关联概念与战法路由**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[handicap-tier-taxonomy](handicap-tier-taxonomy.md)、[odds-timeseries-dynamics](odds-timeseries-dynamics.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[reverse-inducement](../playbooks/reverse-inducement.md)、[false-favorite-trap](../playbooks/false-favorite-trap.md)、[deep-water-resistance](../playbooks/deep-water-resistance.md)。
 
 ---
 
@@ -147,3 +163,4 @@ Table 6 以赛果指示变量为因变量。Table 7 以赛果指示减去终盘�
 
 [^levitt_2004_bookmaker]: Levitt，NBER w9422，2002 年 12 月稿，PDF 第 9–10、12–14、21、37–42 页。见 [原典核对表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
 [^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou（2011 年 5 月工作稿），PDF 第 8、16–20、29、31–33 页。见 [原典核对表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。
+[^dmochowski_2026_profit_bias]: Dmochowski (2026), *The profit-bias identity in sports betting*, `arXiv:2609.06739v1`, PDF pp. 1, 4–13, 19–21；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。

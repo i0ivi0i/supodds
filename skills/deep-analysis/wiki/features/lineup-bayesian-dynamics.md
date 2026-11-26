@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-26T11:50:00Z"
+  at: "2026-11-26T06:15:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -29,6 +29,16 @@ sources:
     title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, pp. 1–18, Tables 1–2, Figures 1–6)"
     x-authors: "Qingrong Zou, Kai Song & Jian Shi"
     year: 2020
+  - id: liang_2026_auditable_llm
+    resource: https://arxiv.org/abs/2608.05030v1
+    title: "Liang (2026) — From Score Matrices to Football-Aware Match-State Simulation: An Auditable LLM Harness for Exact-Score Reranking (arXiv:2608.05030v1, pp. 1–9)"
+    x-authors: "Shaopeng Liang"
+    year: 2026
+  - id: grady_2026_kellybench
+    resource: https://arxiv.org/abs/2604.27865v1
+    title: "Grady et al. (2026) — KellyBench: A Benchmark for Long-Horizon Sequential Decision Making (arXiv:2604.27865v1, pp. 1–35)"
+    x-authors: "Thomas Grady, Kip Parker, Iliyan Zarov, Henry Course, Chengxi Taylor & Ross Taylor"
+    year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -54,7 +64,7 @@ Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力�
 
 ### 1.2 伤停不背锅律与零重复计价防线（Anti-Injury-Bait & No Double Counting）
 
-**【本地策略】** 先登记消息首次公开时刻、实际首发、替补角色及各机构报价的物理时间。区分早已公开的伤停与公布首发后新增的信息。遵循实务【非同行评审社区工程线索】中的**零重复计价（Double Counting）边界**：旅途疲劳、天气与早先已知伤停/裁判倾向等赛前可公开要素，大概率已充分反映于尖锐市场初终盘报价之中；在去水赔率基座之上再次叠加人工主观加减分，往往只会把均值推离公允终盘而不带来真实信息增量。若市场与伤停叙事相反，继续核对亚盘、欧指与大小球，并记录支持、反证和筹码假设。Macrì 等的研究粒度是半季，未估计赛前小时窗口或球员伤停的因果效应。[^macri_2025_dynamic]
+**【本地策略】** 先登记消息首次公开时刻、实际首发、替补角色及各机构报价的物理时间。区分早已公开的伤停与公布首发后新增的信息。遵循实务【非同行评审社区工程线索】中的**零重复计价（Double Counting）边界**：旅途疲劳、天气与早先已知伤停/裁判倾向等赛前可公开要素，大概率已充分反映于尖锐市场初终盘报价之中；在去水赔率基座之上再次叠加人工主观加减分，往往只会把均值推离公允终盘而不带来真实信息增量。结合 Liang (2026, PDF p. 8) 提出的**因果归属账本（Causal-Ownership Ledger）**：同一伤停或战术对位机制只能在主客双方的唯一归属方记账一次，严禁从两队视角各扣一次造成双向重复计因；另据 Grady 等 (2026, Table 4) 实证，跨季历史样本严重缺失的非平稳对象（如**升班马/新升级球队**）在 22/25 个模型种子中反复酿成重损且硬编码跳过特例无法泛化，此类球队更应优先服从市场赔率定价锚点。若市场与伤停叙事相反，继续核对亚盘、欧指与大小球，并记录支持、反证和筹码假设。Macrì 等的研究粒度是半季，未估计赛前小时窗口或球员伤停的因果效应。[^macri_2025_dynamic][^liang_2026_auditable_llm][^grady_2026_kellybench]
 ---
 
 ## 二、数学模型、定理与核心公式推导
@@ -116,3 +126,5 @@ Tables 1–2 报告 Brier／ACP（PDF 第 12–13 页），Tables 3–4 报告 R
 
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 2–9、12–13、18、21–22 页。见 [原典证据表](../evaluation/macri-2025-tables.md)。
 [^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *Applied Sciences* 10(8), 2904, DOI: `10.3390/app10082904`, PDF Section 3.3, pp. 7–8; 实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)。
+[^liang_2026_auditable_llm]: Liang (2026), `arXiv:2608.05030v1`, PDF p. 8 (Causal-Ownership Ledger)；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。
+[^grady_2026_kellybench]: Grady et al. (2026), `arXiv:2604.27865v1`, PDF pp. 11–18, Table 4 (promoted-team non-stationarity)；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。

@@ -1,7 +1,7 @@
 ---
 type: Concept
-title: 概率预测评估、结果偏见隔离、局部与非局部评分及 21 篇学术原典总矩阵
-description: 结合 Aiyer 等（2023）的医疗情景复现与 Wheatcroft（2019）的足球概率评分模拟，说明赛后先审过程再揭赛果的本地流程，并索引 21 篇论文的执行落点与原典证据。
+title: 概率预测评估、结果偏见隔离、局部与非局部评分及 26 篇学术原典总矩阵
+description: 结合 Aiyer 等（2023）的医疗情景复现与 Wheatcroft（2019）的足球概率评分模拟，说明赛后先审过程再揭赛果的本地流程，并索引 26 篇论文的执行落点与原典证据。
 tags:
   - forecast-evaluation
   - outcome-bias
@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T06:15:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -151,9 +151,9 @@ not:
   \ 的滚动验证规范。"
 ---
 
-# 概率预测评估、结果偏见隔离、局部与非局部评分及 21 篇学术原典总矩阵
+# 概率预测评估、结果偏见隔离、局部与非局部评分及 26 篇学术原典总矩阵
 
-> 本卡为推演第 9–10 步的概率冻结、赛后复盘步骤 1.5 的过程盲审，以及步骤 3.6、4b、4.6 的评分、残差与样本外审计提供方法背景。21 篇论文总矩阵入口见 §4.2。
+> 本卡为推演第 9–10 步的概率冻结、赛后复盘步骤 1.5 的过程盲审，以及步骤 3.6、4b、4.6 的评分、残差与样本外审计提供方法背景。26 篇论文总矩阵入口见 §4.2。
 
 ---
 
@@ -178,7 +178,7 @@ Wheatcroft 的 2019 年预印本区分期望评分与一次结果的评分。表
 ### 1.3 评估与审计知识域的四卡模块化拓扑（Unit U5 架构总览）
 
 遵循全系统“超高内聚 / 零耦合 / 唯一真相源（SSOT）”准则，概率预测评估与赛后复盘审计的 7 篇核心顶刊被精确解耦为 4 张原子概念卡：
-- **[scoring-and-bias-firewall](scoring-and-bias-firewall.md)（本卡）**：Aiyer 等的医疗结果偏见证据、本地过程盲审、Wheatcroft 的评分比较与 21 篇论文总矩阵。
+- **[scoring-and-bias-firewall](scoring-and-bias-firewall.md)（本卡）**：Aiyer 等的医疗结果偏见证据、本地过程盲审、Wheatcroft 的评分比较与 26 篇论文总矩阵。
 - **[corp-calibration-decomposition](corp-calibration-decomposition.md)**：执掌 **Dimitriadis, Gneiting & Jordan (2021)** PAV 相邻违背者合并保序回归、CORP 可靠性图、`MCB - DSC + UNC` 精确零残差分解，以及 Mincer-Zarnowitz (1969) 残差正交性四分类映射（`Noise / Gap-1 / Gap-2 / Gap-3`）[^dimitriadis_2021_corp]；
 - **[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)**：执掌 **Giacomini & White (2006)** 有限滚动窗口条件预测能力检验（CPA Test $T_m$）与两步实时预测选择规则，以及 **Choe & Ramdas (2023)** 博弈论经验伯恩斯坦置信序列（EB CS）与随时有效电子过程（Anytime-Valid e-Processes $E_t$）[^giacomini_2006_cpa][^choe_2023_eprocess]；
 - **[rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)**：Hewamalage 等的防泄漏与评估方法、Wilkens 的德甲 11 赛季滚动验证，以及本地候选假设治理。[^hewamalage_2023_pitfalls][^wilkens_2026_rolling]
@@ -229,9 +229,9 @@ IGN 只看实际赛果的预测概率。Brier 和 RPS 一般还取决于未发�
 
 ---
 
-### 4.2 21 篇顶刊学术原典全量执行落点、物理页码与英文原句总矩阵
+### 4.2 26 篇顶刊学术原典全量执行落点、物理页码与英文原句总矩阵
 
-> 21 篇论文的执行落点和来源锚点见 [nineteen-papers-execution-matrix](nineteen-papers-execution-matrix.md)（保留历史文件名防断链），供赛后复盘步骤 8.5 与学术审计查阅。
+> 26 篇论文的执行落点和来源锚点见 [nineteen-papers-execution-matrix](nineteen-papers-execution-matrix.md)（保留历史文件名防断链），供赛后复盘步骤 8.5 与学术审计查阅。
 
 ---
 

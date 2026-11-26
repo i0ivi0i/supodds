@@ -1,7 +1,7 @@
 ---
 type: Concept
-title: 21 篇学术原典执行落点与英文原句总矩阵（兼容文件标识 nineteen-papers）
-description: 汇总 21 篇论文的逐字原句与 PDF 物理页码，并索引 Aiyer 医疗情景复现、Wheatcroft 足球概率评分模拟及各论文在推演和复盘中的项目用法（保留原 slug 防断链）。
+title: 26 篇学术原典执行落点与英文原句总矩阵（兼容文件标识 nineteen-papers）
+description: 汇总 26 篇论文的逐字原句与 PDF 物理页码，并索引 Aiyer 医疗情景复现、Wheatcroft 足球概率评分模拟及各论文在推演和复盘中的项目用法（保留原 slug 防断链）。
 tags:
   - forecast-evaluation
   - outcome-bias
@@ -11,7 +11,7 @@ tags:
   - rps-non-locality
   - master-provenance-matrix
 status: stable
-generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T06:15:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -123,6 +123,31 @@ sources:
     title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, PDF 18 页)"
     x-authors: "Qingrong Zou, Kai Song & Jian Shi"
     year: 2020
+  - id: dmochowski_2026_profit_bias
+    resource: https://arxiv.org/abs/2609.06739v1
+    title: "Dmochowski (2026) — The profit-bias identity in sports betting (arXiv:2609.06739v1, PDF 23 页)"
+    x-authors: "Jacek P. Dmochowski"
+    year: 2026
+  - id: clegg_2026_market_init
+    resource: https://arxiv.org/abs/2605.16066v2
+    title: "Clegg, Song & Cartlidge (2026) — A market-initialised accelerated failure time model for in-play football forecasting (arXiv:2605.16066v2, PDF 27 页)"
+    x-authors: "Lawrence Clegg, Zixing Song & John Cartlidge"
+    year: 2026
+  - id: liang_2026_auditable_llm
+    resource: https://arxiv.org/abs/2608.05030v1
+    title: "Liang (2026) — From Score Matrices to Football-Aware Match-State Simulation (arXiv:2608.05030v1, PDF 9 页)"
+    x-authors: "Shaopeng Liang"
+    year: 2026
+  - id: grady_2026_kellybench
+    resource: https://arxiv.org/abs/2604.27865v1
+    title: "Grady et al. (2026) — KellyBench: A Benchmark for Long-Horizon Sequential Decision Making (arXiv:2604.27865v1, PDF 35 页)"
+    x-authors: "Thomas Grady, Kip Parker, Iliyan Zarov, Henry Course, Chengxi Taylor & Ross Taylor"
+    year: 2026
+  - id: ren_2022_kelly_index
+    resource: https://arxiv.org/abs/2211.15734v1
+    title: "Ren & Susnjak (2022) — Predicting Football Match Outcomes with eXplainable Machine Learning and the Kelly Index (arXiv:2211.15734v1, PDF 31 页)"
+    x-authors: "Yiming Ren & Teo Susnjak"
+    year: 2022
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -142,15 +167,15 @@ not:
   \ 的滚动验证规范。"
 ---
 
-# 概率预测评估、结果偏见隔离、严格局部评分规则与 21 篇学术原典总矩阵
+# 概率预测评估、结果偏见隔离、严格局部评分规则与 26 篇学术原典总矩阵
 
-> 本卡汇总 21 篇论文的原件页码、逐字原句和执行入口（保留历史文件名 `nineteen-papers-execution-matrix.md` 以维持跨文档与历史日志零断链）。Aiyer 等的医疗结果偏见研究用于理解先审过程的本地复盘安排。Wheatcroft 的模拟比较用于理解概率评分的选择。[^aiyer_2023_outcome_bias][^wheatcroft_2019_scoring]
+> 本卡汇总 26 篇论文的原件页码、逐字原句和执行入口（保留历史文件名 `nineteen-papers-execution-matrix.md` 以维持跨文档与历史日志零断链）。Aiyer 等的医疗结果偏见研究用于理解先审过程的本地复盘安排。Wheatcroft 的模拟比较用于理解概率评分的选择。[^aiyer_2023_outcome_bias][^wheatcroft_2019_scoring]
 
-## 21 篇学术原典全量执行落点与物理页码原句总矩阵
+## 26 篇学术原典全量执行落点与物理页码原句总矩阵
 
 > **上位主概念卡**：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
 
-### 4.2 21 篇学术原典全量执行落点、物理页码与英文原句总矩阵
+### 4.2 26 篇学术原典全量执行落点、物理页码与英文原句总矩阵
 
 > 页码以本地 PDF 文件第一张为第 1 页，含封面。外部 URI 沿用来源登记。执行列是【本地策略】导航，对应[十步推演 §3.1](../../SKILL.md)与[赛后复盘步骤 1.5–4.6](../../../post-review/references/01-%E8%AE%BA%E6%96%87%E4%B8%8E%E5%BA%84%E5%AE%B6%E5%A4%8D%E7%9B%98.md)。
 
@@ -177,6 +202,11 @@ not:
 | 19 | `winkelmann_2026_anomaly` | Winkelmann et al. (2026) [arXiv:2605.30209v2](https://arxiv.org/abs/2605.30209v2) | **主宿主：[02](../features/odds-timeseries-dynamics.md)**；协同：[pb/01](../playbooks/head-fake.md), [08](../playbooks/late-whipsaw-wash.md), [11](../playbooks/deep-water-resistance.md) | 复盘 4b-②、4c-②（异常检测背景） | PDF p. 1 · *"A state-space modelling framework is employed to describe standard betting market dynamics and to predict expected betting volumes conditional on match characteristics."*[^winkelmann_2026_anomaly] |
 | 20 | `kaplun_2025_multimarket_devig` | Karimov, Koshkin, Kaplun & Butusov (2025) [doi:10.3390/math13243976](https://doi.org/10.3390/math13243976) | **主宿主：[01](../features/de-vigging-oo-epc.md)**；协同：[10](corp-calibration-decomposition.md), [pb/03](../playbooks/price-over-handicap.md), [表卡](kaplun-2025-zou-2020-tables.md) | 推演第 2 步跨市场一致性对照（不猜比分）；复盘步骤 3.6（ECE 分箱佐证） | PDF p. 1 · *"In this study, we present a novel approach that integrates estimates across multiple groups of betting markets to obtain more robust estimates of true probability."*[^kaplun_2025_multimarket_devig] |
 | 21 | `zou_2020_bayesian_inplay` | Zou, Song & Shi (2020) [doi:10.3390/app10082904](https://doi.org/10.3390/app10082904) | **主宿主：[08](../features/goal-processes-skellam.md)**；协同：[09](../features/lineup-bayesian-dynamics.md), [表卡](kaplun-2025-zou-2020-tables.md) | 推演第 5、8 步（反证边界：纯计数模型赛前/亚盘让球失效）；先验防过缩背景 | PDF p. 1 · *"Drawing upon a Bayesian method, this paper proposes a dynamic strength model which relaxes assumption of the constant teams’ strengths and permits applying in-match performance information to calibrate them."*[^zou_2020_bayesian_inplay] |
+| 22 | `dmochowski_2026_profit_bias` | Dmochowski (2026) [arXiv:2609.06739v1](https://arxiv.org/abs/2609.06739v1) | **主宿主：[06](../features/bookmaker-io-and-biases.md)**；协同：[02](../features/odds-timeseries-dynamics.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md) | 推演第 1, 2, 7 步；复盘 4c-①（调水×倾向乘积、辛普森分层与 `Line → Share`） | PDF p. 1 · *"The identity resolves the book's margin into exactly three channels: its hold, the product of its price shading and the public's lean, and the covariance between bet share and outcome. A lean is thus worthless without shading, and shading is worthless without a lean."*[^dmochowski_2026_profit_bias] |
+| 23 | `clegg_2026_market_init` | Clegg, Song & Cartlidge (2026) [arXiv:2605.16066v2](https://arxiv.org/abs/2605.16066v2) | **主宿主：[08](../features/goal-processes-skellam.md)**；协同：[12](rolling-validation-anti-leakage.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md) | 推演第 3, 7 步；复盘 3.6/4.6（1X2+O/U 消歧与校准-ROI 背离警告） | PDF p. 1 · *"A comparison with a market-implied Poisson model, a Cox process and a Bayesian birth process, all initialised from the same pre-match odds, confirms that market initialisation is the dominant driver of predictive accuracy."*[^clegg_2026_market_init] |
+| 24 | `liang_2026_auditable_llm` | Liang (2026) [arXiv:2608.05030v1](https://arxiv.org/abs/2608.05030v1) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[09](../features/lineup-bayesian-dynamics.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md) | 推演第 8, 9 步；复盘 1.5/4c（可审计≠校准、防进球升级偏误与重复计因） | PDF p. 1 · *"Large language models (LLMs) can reason about such concepts, yet are not calibrated probability engines. We combine both components through an auditable information harness."*[^liang_2026_auditable_llm] |
+| 25 | `grady_2026_kellybench` | Grady et al. (2026) [arXiv:2604.27865v1](https://arxiv.org/abs/2604.27865v1) | **主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[09](../features/lineup-bayesian-dynamics.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md) | 推演第 5, 9 步；复盘 4.6（升班马锚定市场、结构化量规与防贪婪退化） | PDF p. 1 · *"We find that all frontier models evaluated lose money on average over the course of the season for five seeds. The best performing model achieves an average return of -8%, and many models experiencing ruin across seeds."*[^grady_2026_kellybench] |
+| 26 | `ren_2022_kelly_index` | Ren & Susnjak (2022) [arXiv:2211.15734v1](https://arxiv.org/abs/2211.15734v1) | **主宿主：[07](../features/consensus-and-mispricing-arbitrage.md)**；协同：[表卡](dmochowski-clegg-liang-grady-ren-tables.md) | 推演第 2, 9 步（凯利指数难度分级与高难局服从赔率权重，禁死阈值） | PDF p. 1 · *"The novelty of this research lies in the utilisation of the Kelly Index to first classify matches into categories where each one denotes the different levels of predictive difficulty."*[^ren_2022_kelly_index] |
 
 ---
 ## 六、学术原典脚注与物理页码原句锚点
@@ -226,3 +256,8 @@ not:
 [^winkelmann_2026_anomaly]: *Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football*（arXiv:2605.30209v2，PDF 39 页）。PDF pp. 1–3、12、19–29。论文采用 Student-t 混合状态空间模型与一步预测伪残差标记异常；99.8% 分位数阈值标记 195 条注额观测，等额跟投 ROI 为 -40%。这些异常标记用于描述和筛查，不能证明知情优势或赛果操纵。
 [^kaplun_2025_multimarket_devig]: Karimov, Koshkin, Kaplun & Butusov (2025), *Domain-Driven Identification of Football Probabilities*（*Mathematics* 13, 3976，DOI `10.3390/math13243976`，PDF 22 页）。PDF pp. 1–6（359,035 场样本、Table 2 排除走水与四分盘）、pp. 12–19（Figures 1–5 校准与蒙特卡洛收敛、`sysID` 还原估值不直接单跑产生正 ROI）。见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)。
 [^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *A Bayesian In-Play Prediction Model for Association Football Outcomes*（*Applied Sciences* 10(8), 2904，DOI `10.3390/app10082904`，PDF 18 页）。PDF pp. 1、7–16（8 季英超与 950 场 SBOBet、$r=E(45)$ 先验防过缩、Table 2 赛前 `T=0` RPS `0.2210` 劣于赛前 `0.2020`、Figure 5 亚盘让球持续跑输 `-2.47%` 抽水）。见 [kaplun-2025-zou-2020-tables](kaplun-2025-zou-2020-tables.md)。
+[^dmochowski_2026_profit_bias]: Dmochowski (2026), *The profit-bias identity in sports betting*（`arXiv:2609.06739v1`，PDF 23 页）。PDF pp. 1、4–13、19–21（三通道分解、1,139 场 MLB 辛普森悖论、`Line → Share` 与 Goldilocks Zone）。见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^clegg_2026_market_init]: Clegg, Song & Cartlidge (2026), *A market-initialised accelerated failure time model*（`arXiv:2605.16066v2`，PDF 27 页）。PDF pp. 1、7、12、15–20（280 场英超 1X2+O/U 初始化、`Zou` 斜率 `0.69` vs 模拟 ROI `+3.2%`、Leriou 标签泄漏）。见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^liang_2026_auditable_llm]: Liang (2026), *From Score Matrices to Football-Aware Match-State Simulation*（`arXiv:2608.05030v1`，PDF 9 页）。PDF pp. 1–9（150 场 V1–V4、可审计≠校准、进球升级偏误、因果归属账本）。见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^grady_2026_kellybench]: Grady et al. (2026), *KellyBench*（`arXiv:2604.27865v1`，PDF 35 页）。PDF pp. 1–3、9–20、31（5 大模型全亏、人类量化 `+5.1%`、结构化量规 vs 文献倾倒、升班马盲区、特征退化）。见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。
+[^ren_2022_kelly_index]: Ren & Susnjak (2022), *Predicting Football Match Outcomes with eXplainable Machine Learning and the Kelly Index*（`arXiv:2211.15734v1`，PDF 31 页）。PDF pp. 1、12–24（1,140 场 Type 1/2/3 分层、Type 3 赔率接管 SHAP、极小样本禁死阈值）。见 [dmochowski-clegg-liang-grady-ren-tables](dmochowski-clegg-liang-grady-ren-tables.md)。

@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-25T11:45:00Z"
+  at: "2026-11-26T06:15:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -42,6 +42,11 @@ sources:
     title: "Zou, Song & Shi (2020) — A Bayesian In-Play Prediction Model for Association Football Outcomes (Applied Sciences 10, 2904, pp. 1–18, Tables 1–2, Figures 1–6)"
     x-authors: "Qingrong Zou, Kai Song & Jian Shi"
     year: 2020
+  - id: clegg_2026_market_init
+    resource: https://arxiv.org/abs/2605.16066v2
+    title: "Clegg, Song & Cartlidge (2026) — A market-initialised accelerated failure time model for in-play football forecasting (arXiv:2605.16066v2, pp. 1–27, Tables 1–5, Figs. 1–3)"
+    x-authors: "Lawrence Clegg, Zixing Song & John Cartlidge"
+    year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -113,6 +118,12 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 1. **赛前与亚盘净胜球失效反证（Zou, Song & Shi 2020）**：该研究以 Dixon–Robinson 纯生过程先验加半程期望形状参数 $r_1=E_H(45), r_2=E_A(45)$ 的共轭 Gamma 后验按分钟更新强度，并统计补时进球集中度因子（$\rho_1=4.6335, \rho_2=7.7464$，Table 1）。但在 570 场英超测试集中，赛前开球时点（$T=0$）RPS 为 `0.2210`，显著劣于赛前基准（`0.2020`），直到滚球 $T\ge 10$ 分钟吸收场内进球后才反超；且在 950 场 SBOBet 滚球回测中，尽管大小球（$\tau>0$）与 1X2（$\tau>0.06$）实现正回报，**亚盘让球仍持续跑输 `-2.47%` 抽水（Figure 5）**，作者结论坦承该模型未能改善净胜球差预测（全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)）。[^zou_2020_bayesian_inplay]
 2. **【本地策略 / 非同行评审社区工程线索】离散 Copula 欠识别与解析网格优势**：依据实战社区反馈，足球进球属离散计数，Sklar 定理仅保证连续边缘分布下 Copula 的唯一性；当强行在离散 `0-0 / 1-0 / 0-1 / 1-1` 低分格上叠加复杂 Copula 时，相关性参数易吸收边缘强度误差且不如按联赛（梯队）校验基础校正稳健。凡联合分布明确时，应优先使用解析计算得分网格而非蒙特卡洛随机抽样（避免尾部抽样噪音），且始终服从 2026-10-29 独立泊松暂停边界。
 
+### 2.5 市场联合初始化、校准-ROI 背离与事后标签泄漏（Clegg, Song & Cartlidge 2026）
+
+1. **1X2 + 大小球联合消歧与市场初始化主导性（Eq. 12, Tables 1–2, 5）**：Clegg 等（280 场英超、27,710 分钟）指出单凭 1X2 概率与无数对 $(\lambda_H,\lambda_A)$ 相容；在 Betfair 1X2 与大小球 $\mathcal{G}=\{0.5,1.5,2.5,3.5,4.5\}$ 报价上联合最小二乘反演，使 `Weibull_{\kappa,\psi}` 赛前准确率由无初始化 `52.9%` 升至 `55.4%`（全分钟 `68.5%` / RPS `0.1325` vs Betfair `69.5%` / `0.1281`）；场内协变量以累计射门偏差最优（$\Delta\text{BIC}=-51.5, \text{LRT}=19.2$；纳入射门后 xG 无增量 $\text{LRT}=0.5$）。[^clegg_2026_market_init]
+2. **对 Zou (2020) 过度推平与“校准-ROI 背离”外部复验（Tables 2, 3, 5 & Fig. 3B）**：同批 Betfair 初始化对比显示，`Zou_{\kappa,\psi}` 在 `0-0` 比赛第 20 分钟将进球率压降 30%、半场压降 50% 导致过度推平，取得全场**最差概率校准**（斜率 `0.69`、ECE `0.044` vs Betfair `1.01` / `0.013`），**却在同一批回测中录得最高模拟 ROI（`+3.2%` 固定 / `+2.5%` 凯利）**；而 `Weibull_{\kappa,\psi}` 37,467 笔 `+1.0%` ROI（95% CI `[-3.8%, +5.9%]`）剔除前 2 场即转负。[^clegg_2026_market_init]
+3. **事后比分标签前视泄漏（p. 7 Footnote 4）**：揭露 Leriou & Ntzoufras (2025) 将时间区间按**进球发生后的比分**标注引入了前视泄漏与伪比分形态效应；改用**区间内实际比分**后该效应消失（$\Delta\text{BIC}=16.1$）。（全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)，本系统仍严格遵守 2026-10-29 暂停独立泊松边界。）[^clegg_2026_market_init]
+
 ---
 
 ## 三、实证数据表与图表视觉规律转写（证据子卡渐进式路由）
@@ -141,7 +152,7 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 ## 五、方法论适用边界与反证警戒线 (Falsifiers & Limitations)
 
 1. **【本地策略】** 执行 2026-10-29 独立泊松暂停规则。
-2. **模型边界**：条件独立和由赔率估计参数均有样本边界。Feng 单场滚球演示不可外推为跨比赛的固定分钟规律；Zou 等实证亦表明纯进球计数强度在赛前（$T=0$）与亚盘净胜球维度不具备超越市场的能力，不可移植至赛前让球裁决。[^egidi_2018_bayesian_odds][^feng_2017_goals][^zou_2020_bayesian_inplay]
+2. **模型边界**：条件独立和由赔率估计参数均有样本边界。Feng 单场滚球演示不可外推为跨比赛的固定分钟规律；Zou 等实证亦表明纯进球计数强度在赛前（$T=0$）与亚盘净胜球维度不具备超越市场的能力，且 Clegg 等外部复验进一步证实其过度压平致校准斜率低至 `0.69`、与模拟正 ROI 完全背离，不可据此恢复独立泊松或移植至赛前让球裁决。[^egidi_2018_bayesian_odds][^feng_2017_goals][^zou_2020_bayesian_inplay][^clegg_2026_market_init]
 3. **【本地策略】** 波胆报价稀疏时只用于辅助核对，记录时点与缺失项。
 
 ---
@@ -152,3 +163,4 @@ $$T\ge |D|,\qquad T\equiv |D|\pmod 2.$$
 [^egidi_2018_bayesian_odds]: Egidi、Pauli 与 Torelli，arXiv:1802.08848，PDF 第 7–14、22、27 页。见 [原典证据表](../evaluation/feng-2017-egidi-2018-tables.md)。
 [^constantinou_2022_ah_1x2]: Constantinou (2022), arXiv:2003.09384, PDF pp. 4–5, quarter-goal settlement examples.
 [^zou_2020_bayesian_inplay]: Zou, Song & Shi (2020), *Applied Sciences* 10(8), 2904, DOI: `10.3390/app10082904`, PDF pp. 1, 8–16; 实证全表见 [kaplun-2025-zou-2020-tables](../evaluation/kaplun-2025-zou-2020-tables.md)。
+[^clegg_2026_market_init]: Clegg, Song & Cartlidge (2026), *A market-initialised accelerated failure time model for in-play football forecasting*, `arXiv:2605.16066v2`, PDF pp. 1, 7, 12, 15–20；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。

@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-25T11:45:00Z"
+  at: "2026-11-26T06:15:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -45,6 +45,11 @@ sources:
   \ Biases in the Sports Betting Market (2011 working paper, pp. 1–33, Tables 1–7)"
     x-authors: "Angie Andrikogiannopoulou & Filippos Papakonstantinou"
     year: 2011
+  - id: dmochowski_2026_profit_bias
+    resource: https://arxiv.org/abs/2609.06739v1
+    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Figs. 3–4)"
+    x-authors: "Jacek P. Dmochowski"
+    year: 2026
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -153,8 +158,9 @@ $$\log(y_t)\mid y_t>0=\mu_t+\sigma\sqrt{\frac{\nu-2}{\nu}}\,\xi_t,\qquad \xi_t\s
 
 1. **【本地策略】** 只有初盘与最新盘时只报告首末差，回吐率不可判定。
 2. **【本地策略】** 多机构同步折返时复核原来的解释，记录缺报、停盘与换档。
-3. **论文边界** 德甲结论限于指定首球前样本与规格。意乙样本以一步预测分布 99.8% 分位数标记 195 条注额观测，等额跟投 ROI 为 -40%；这些异常不构成单向赢盘或操纵凭证。论文在 2018/19–2020/21 意乙样本内未发现标记高注额对应赛果操纵或知情优势；模型仅在样本内建立、只检测单分钟尖峰且排除平局（超过 80% 注额位于主胜或客胜方向）。[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]
-4. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[goal-processes-skellam](goal-processes-skellam.md)、[lineup-bayesian-dynamics](lineup-bayesian-dynamics.md)。
+3. **价格领先注额与早盘尖锐转钝时序对照（Dmochowski 2026）**：Dmochowski 在 1,090–1,103 场 MLB 让分盘的 Jordà 局部投影检验中证实**价格变化领先投注份额变化**（`Line → Share` 于 $h=4\text{h}$ 达 $\hat{\beta}\approx -0.20, t=-3.11, p=0.002$；反向 `Share → Line` 在全部时间视野均不显著 $|\hat{\beta}|\le 0.010, p>0.27$），且在主场受让方（$n=256$）中观察到早盘 $t=-24\text{ 至 }-18\text{h}$ 显著偏尖锐（$\hat{\delta}=-8.9\text{ pp}$）并在临近开球时转向偏钝（$p=0.038$，Figures 3–4）。该证据支撑本卡以早中盘调盘轨迹检验做市意图而非臆断“散户资金反向推盘”，但引用时须明示其为两项 MLB 让分样本，不可直接照搬至三项足球胜平负。[^dmochowski_2026_profit_bias]
+4. **论文边界** 德甲结论限于指定首球前样本与规格。意乙样本以一步预测分布 99.8% 分位数标记 195 条注额观测，等额跟投 ROI 为 -40%；这些异常不构成单向赢盘或操纵凭证。论文在 2018/19–2020/21 意乙样本内未发现标记高注额对应赛果操纵或知情优势；模型仅在样本内建立、只检测单分钟尖峰且排除平局（超过 80% 注额位于主胜或客胜方向）。[^bundesliga_2025_odds_info][^winkelmann_2026_anomaly]
+5. **关联概念与战法**：[de-vigging-oo-epc](de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](asian-handicap-euro-mapping.md)、[bookmaker-io-and-biases](bookmaker-io-and-biases.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[goal-processes-skellam](goal-processes-skellam.md)、[lineup-bayesian-dynamics](lineup-bayesian-dynamics.md)。
 
 ---
 
@@ -165,3 +171,4 @@ $$\log(y_t)\mid y_t>0=\mu_t+\sigma\sqrt{\frac{\nu-2}{\nu}}\,\xi_t,\qquad \xi_t\s
 [^macri_2025_dynamic]: Macrì Demartino、Egidi 与 Torelli，arXiv:2508.05891，PDF 第 7–9 页。[原典证据表](../evaluation/macri-2025-tables.md)
 [^levitt_2004_bookmaker]: Levitt，NBER w9422，PDF 第 12–14、21 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)
 [^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou（2011），PDF 第 8、29、31–33 页。[原典证据表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)
+[^dmochowski_2026_profit_bias]: Dmochowski (2026), *The profit-bias identity in sports betting*, `arXiv:2609.06739v1`, PDF pp. 8–11 (Figs. 3–4)；实证全表见 [dmochowski-clegg-liang-grady-ren-tables](../evaluation/dmochowski-clegg-liang-grady-ren-tables.md)。

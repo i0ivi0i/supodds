@@ -10,7 +10,7 @@ tags:
   - chernoff-distribution
   - mincer-zarnowitz
 status: stable
-generated: {by: "antigravity/ce-work", at: "2026-11-25T11:45:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T06:15:00Z"}
 
 
 verified:
@@ -180,7 +180,7 @@ $$\bar{S} = \text{MCB} - \text{DSC} + \text{UNC} \tag{9}$$
 
 ### 2.5 【本地策略】Mincer-Zarnowitz (1969) 残差诊断与四分类归因映射（`Noise / Gap-1 / Gap-2 / Gap-3`）
 
-赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。此处为本地策略；1969 年原典不在本地 21 篇 PDF 库中，本节不声称已据原典核验其细节。以下映射表是本系统归因口径。
+赛后审计步骤 4b 使用 Mincer–Zarnowitz (1969) 式回归作为残差诊断，并与 CORP 分解交叉验证。此处为本地策略；1969 年原典不在本地 26 篇 PDF 库中，本节不声称已据原典核验其细节。以下映射表是本系统归因口径。
 
 $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k}, \qquad \text{或等价残差形式} \quad e_{i,k} = y_{i,k} - p_{i,k} = \alpha_k + (\beta_k - 1) p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i + \varepsilon_{i,k} \tag{13}$$
 其中 $\mathbf{z}_i$ 只用赛前可见特征。对给定回归设定检验 $H_0: \alpha_k=0,\beta_k=1,\boldsymbol{\gamma}_k=\mathbf{0}$。分解与回归结果是诊断线索。归因仍需核对样本、盘口和赛前证据。
@@ -237,7 +237,7 @@ $$y_{i,k} = \alpha_k + \beta_k p_{i,k} + \boldsymbol{\gamma}_k^\top \mathbf{z}_i
    - 欧指 OO-EPC 去水与跨流派合谋算子：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)
    - 欧亚 7 级公允折算标尺与去泡沫/弃守辨析：[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)
    - 五大盘口层级与总进球/净胜球几何互锁：[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)
-   - 结果偏见双盲隔离、Wheatcroft 局部评分规则与 21 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
+   - 结果偏见双盲隔离、Wheatcroft 局部评分规则与 26 篇总矩阵：[scoring-and-bias-firewall](scoring-and-bias-firewall.md)
    - 条件预测能力检验（CPA）与随时有效序贯 e-进程：[regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md)
    - 预测评估反模式防线与德甲多赛季滚动样本外验证：[rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)
    - 逆向诱导与平局压缩锁死战法：[reverse-inducement](../playbooks/reverse-inducement.md)、[draw-compression-lock](../playbooks/draw-compression-lock.md)
