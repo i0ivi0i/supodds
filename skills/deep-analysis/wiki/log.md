@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-11-26
+
+- **2026-11-25 欧冠杯 8 场完场赛后复盘 · 步骤 8.5.1 OKF 生命周期自动反哺与样本外审计**：
+  - **树归因结算与机器核验续期**：基于 `2026-11-25` `cards/*.yaml` 凭证核对 [multi-book-consensus-collapse](playbooks/multi-book-consensus-collapse.md)（方向 `3/4`、`1` `Noise`）、[false-favorite-trap](playbooks/false-favorite-trap.md)（方向 `3/5`、`1` `not` 排伪，含 `3073120` 欧指全周期仍降客胜时越界推平）、[tiered-defense-mismatch](playbooks/tiered-defense-mismatch.md)（`2/2` 1X2、`1` 降信心、`1` `Gap-3` 残差压制失手）、[head-fake](playbooks/head-fake.md)（`1/1` 排伪）、[price-over-handicap](playbooks/price-over-handicap.md)（`1/1` 排伪）；5 卡均保留历史 `verified[]` 并追加 `process:post-review-okf-audit` 验证、续期 `stale_after: "2026-12-17T00:00:00Z"`。
+  - **待验证池 `H1–H7` 样本外追踪**：`H5` 于 `3073192` 命中第 4 场（`4/5`，续期至 `2026-12-17T00:00:00Z`）；`H4` 因 `3073095`（2:0）与 `3073120`（0:3）严格触发失手由 `4/4` 降为 `4/6（66.7% < 70%）` 留待 `draft` 并 Fold 并入 `3073120/3073133` `Gap-3` 欧指全周期方向分界线索；`H1, H2, H3, H6, H7` 无新匹配并已过 `2026-11-26T00:00:00Z`，依规只标陈旧待复核、不自动续期。
+
 ## 2026-11-25
 
 - **欧指变盘五窗 M4 关键帧常驻（Query #7）与 `deep-analysis` 高内聚 SSOT 拆分**：

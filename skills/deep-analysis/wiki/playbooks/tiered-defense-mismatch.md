@@ -10,7 +10,7 @@ tags:
   - spike-and-slab
   - time-weighted-bayes
 status: stable
-stale_after: "2026-12-16T00:00:00Z"
+stale_after: "2026-12-17T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
@@ -19,6 +19,9 @@ verified:
   - by: process:post-review-okf-audit
     at: "2026-11-25T02:38:00Z"
     method: "洲际杯赛实盘赛后归因核对（4场树命中4/4，machine-confirmed，非人工审核）"
+  - by: process:post-review-okf-audit
+    at: "2026-11-26T02:05:00Z"
+    method: "2026-11-25欧冠实盘赛后归因核对（2场1X2方向命中2/2，1场降信心，1场残差压制主胜导致Gap-3失手，machine-confirmed，非人工审核）"
 sources:
   - id: macri_2025_dynamic
     resource: https://arxiv.org/abs/2508.05891

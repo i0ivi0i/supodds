@@ -8,7 +8,7 @@ tags:
   - over-goals-shootout
   - late-rebound
 status: stable
-stale_after: "2026-12-16T00:00:00Z"
+stale_after: "2026-12-17T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-25T03:47:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
@@ -17,6 +17,9 @@ verified:
   - by: process:post-review-okf-audit
     at: "2026-11-25T02:38:00Z"
     method: "洲际杯赛实盘赛后归因核对（5场树命中4/5、失手1/5，machine-confirmed，非人工审核）"
+  - by: process:post-review-okf-audit
+    at: "2026-11-26T02:05:00Z"
+    method: "2026-11-25欧冠实盘赛后归因核对（5场方向命中3/5、失手2/5，含1例Gap-3全周期欧指未走弱越界解绑；1场not排伪；machine-confirmed，非人工审核）"
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
