@@ -55,6 +55,10 @@ __pycache__/
 # data/已解除屏蔽，纳入 Git 版本管理；构建工作库是临时文件，不提交
 data/.build/
 data/.staging/
+# SQLite WAL 临时伴生文件与旧 Scrapling 缓存库，不纳入版本管理
+*.db-shm
+*.db-wal
+data/scrapling_storage.db*
 # EvoOntology 稳定只读入口：指向当前分析场次的硬链接，不另存副本
 data/.evo/
 # EvoOntology 每场任务运行记录：本地审计，不进 Git

@@ -11,7 +11,7 @@ tags:
   - corp-reliability
 status: stable
 stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "codex/wiki-provenance-repair", at: "2026-11-21T17:01:37Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T08:05:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -32,6 +32,9 @@ sources:
   - id: tversky_1971_small_numbers
     resource: https://doi.org/10.1037/h0031322
     title: "Tversky & Kahneman (1971) — Belief in the Law of Small Numbers (Psychological Bulletin 76(2), pp. 105–110)"
+  - id: dmochowski_2026_profit_bias
+    resource: https://arxiv.org/abs/2609.06739v1
+    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -45,6 +48,9 @@ not:
   - term: "【假设数值算例】把赔率达到 3.60 的选项直接认定为赔付敞口最大的一端"
     why: 赔付随赔率与注码份额的乘积变化，赔率排序不能代替敞口排序。
     instead: "按三端各自的赔率和注码计算敞口，注码未观测时注明假设。"
+  - term: "【论文边界】仅凭热门名气或假设公众倾向 λ 就断定庄家必杀热门（未见对应调水偏移 θ）"
+    why: "Dmochowski (2026, Eq. 10) 证明庄家超额毛利取决于调水 θ 与公众倾向 λ 的乘积（θ=0 时超额利润归零）；无实质调水或位移证据时单靠热门叙事不可盲反。"
+    instead: "同场核验平博与主流亚盘/欧指是否存在方向性调水位移，并按主热/客热分组核对，参见 [做市商产业组织](../features/bookmaker-io-and-biases.md)。"
 ---
 
 # 战法 02：高赔真空冷门型（足球三端赔付敞口）
@@ -65,6 +71,7 @@ not:
 
 - **Levitt（常引 2004，本卡使用 NBER w9422 工作稿）**：研究线上 NFL 让分选赛竞赛。竞赛等权计分，单场选择无直接现金兑付。Table II 中，客场热门获得同组 68.2% 的选择，按选择计赢盘 47.8%（PDF p. 38）。作者以竞赛代表总体投注及汇总偏好不增加信息为假设，估得期望毛利率从 5.0% 升至 6.16%（PDF p. 21）。[^levitt_2004_bookmaker]
 - **Andrikogiannopoulou 与 Papakonstantinou（2011 年 5 月稿）**：一家欧洲庄家的 100 名随机抽样在线投注者、10,852 场唯一足球比赛（PDF p. 8）。作者发现相对少押热门主胜与客胜、相对多押长赔平局（PDF pp. 13、31）。这也是本战法的竞争解释。长赔率本身不能确认平局端注码稀少。球队近期战绩引发的偏见列为未来研究（PDF p. 20）。原表见[论文实证表](../evaluation/levitt-2004-andrikogiannopoulou-2011-tables.md)。[^andrikogiannopoulou_2011_bias]
+- **Dmochowski（2026）**：在允许注额分布与赛果相关的三通道毛利恒等式（Eq. 10 / Eq. S5）中，明确超额毛利核心项为调水 $\theta$ 与公众倾向 $\lambda$ 的乘积，若 $\theta=0$ 则即便公众极度拥挤热门，做市商超额利润亦归零（实证源自 1,139 场 MLB 二项让分盘，非足球三项 1X2 直接等价，本地仅作反盲反边界）。[^dmochowski_2026_profit_bias]
 
 ### 1.2 【本地策略】三端敞口核算
 
@@ -122,3 +129,4 @@ A 为一组假想胜平负分布。B、C 为各自独立的单端反例。赔率
 [^dimitriadis_2021_corp]: Dimitriadis、Gneiting 与 Jordan，*Stable Reliability Diagrams for Probabilistic Classifiers*。
 [^gilovich_1985_hot_hand]: Gilovich、Vallone 与 Tversky，*The Hot Hand in Basketball: On the Misperception of Random Sequences*。
 [^tversky_1971_small_numbers]: Tversky 与 Kahneman，*Belief in the Law of Small Numbers*。
+[^dmochowski_2026_profit_bias]: Dmochowski (2026)，*The profit-bias identity in sports betting* (`arXiv:2609.06739v1`)，物理页 pp. 4、8–9、19–21（Eq. 10 / Eq. S5）。

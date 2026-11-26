@@ -9,7 +9,7 @@ tags:
   - late-rebound
 status: stable
 stale_after: "2026-12-17T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-26T10:55:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-26T08:05:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -36,6 +36,9 @@ sources:
   - id: hegarty_whelan_2023
     resource: https://mpra.ub.uni-muenchen.de/116925/
     title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
+  - id: dmochowski_2026_profit_bias
+    resource: https://arxiv.org/abs/2609.06739v1
+    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-08T00:00:00Z"
@@ -46,9 +49,9 @@ not:
   - term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低（未触发高水退盘压缩弃守共振时）
     why: 【本地策略】常规小球仅限制“对攻穿盘”子支路；但若同时满足深盘 `|h|>=1.0` + 核心（平博/易胜博/皇冠/Bet365 任一）破 `>=1.05` 超满水 + 主流 `>=5/7` 站 `>=1.00` + 同盘热门低水 `0` 家（已跨档退浅机构计退档走弱、不计原盘低水） + 非体彩欧指全周期升热（`>=60%` 且 `delta_p_pin < 0`） + 大小球退盘或平赔下压，则直接放行主树高位弃守，不受本条否决。
     instead: 【本地策略】常规小球情景核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）；触发上述弃守共振则按 §四放行冷平或受让端居首选。
-  - term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水
-    why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间，并非做市商高位满水派发弃守。
-    instead: 【本地策略】比较全周期方向与同场动态公允贴水，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md)。
+  - term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水，或仅有热门名气倾向 λ 而无实质调水偏移 θ
+    why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间；且 Dmochowski (2026, Eq. 10) 证明仅有公众倾向 λ 而无对应调水 θ 时超额杀盘毛利归零，并非做市商高位满水派发弃守。
+    instead: 【本地策略】比较全周期方向、同场动态公允贴水与跨机构调水位移，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md) 与 [做市商产业组织](../features/bookmaker-io-and-biases.md)。
 ---
 
 # 战法 07：深盘高水派发出货与对攻穿盘解构型
@@ -129,7 +132,7 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 ## 五、反证警戒线 (Falsifiers)
 
 - 【本地策略】**临盘杀水封口反证**：若临盘平博欧指继续单边下砸（如跌破 `1.40`），且亚盘贴水从满水断崖回压至 $\le 0.85$ 低水、大小球控制在 `2.5 / 2.75` 常规盘位，则触发反证复核，将临盘真实设防与派发作为竞争解释。完成三端对质后按整体证据调整排序。
-- 【本地策略】**去泡沫分流**：欧指上浮但让球档位稳定、贴水约 `≤0.94` 且与同场动态公允贴水接近时，保留热门独赢候选。
+- 【本地策略】**去泡沫分流**：欧指上浮但让球档位稳定、贴水约 `≤0.94` 且与同场动态公允贴水接近时，保留热门独赢候选。同时依 Dmochowski (2026) 利润-偏误恒等式，仅有热门公众倾向 $\lambda$ 而无跨机构调水偏移 $\theta$ 时，做市商超额杀盘毛利归零，严禁凭名气倾向盲反热门。[^dmochowski_2026_profit_bias]
 - 【本地策略】**小球卡口分流**：深让高水伴随 `2.25/2.50` 大小球的大球高水时，转 [大小球与让球背离](ou-handicap-divergence.md) 检查小胜和冷平。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[price-over-handicap](price-over-handicap.md)、[ou-handicap-divergence](ou-handicap-divergence.md)。
 
@@ -142,3 +145,4 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
 [^macri_2025_dynamic]: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction。arXiv:2508.05891v1。PDF 第 7–10 页为跨期借力与应用设定。Tables 1–4 见第 12、13、18 页，Tables 5–7 见第 21–22 页。
 [^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market。2011 年 5 月工作稿。PDF 第 8 页为样本，第 29 页 Table 3 为下注描述统计，第 32 页 Table 6 为赛果线性概率回归。
 [^hegarty_whelan_2023]: Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets。MPRA 116925。PDF 第 15、28 页 Tables 3、7 为期望与实际亏损率，第 18–19 页为亚盘识别与拆分，第 27 页 Table 6 为盘型分组。
+[^dmochowski_2026_profit_bias]: Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error。arXiv:2609.06739v1。PDF 第 4、8–9、19–21 页 Eq. 10 & Eq. S5 为调水 $\theta$ 与倾向 $\lambda$ 乘积三通道毛利恒等式及无调水零超额利润证明。
