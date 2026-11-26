@@ -51,7 +51,7 @@ not:
 
 > **上位主概念卡** [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)
 
-> **【本地策略】** 赛后复盘做简约性审计，按时间截断排查泄漏，避免事后挑样本。既有有限样本示例为同类偏差至少 3 次复现后立项、5 场样本外滚动验证至少 70%（按整场通过计数时为至少 4 场）、21 天 `stale_after` 到期后进入复核与淘汰判断。数值属于本地口径，状态转移、复核与记录由维护工位负责，本卡不触发自动晋升、续期或删除。1X2 概率评分沿用 [IGN/Brier 与结果偏见防火墙](scoring-and-bias-firewall.md)，RPS 作外部对照。Wheatcroft 预印本 PDF pp. 6–7 定义及区分这三种评分。[^wheatcroft_2019_scoring]
+> **【本地策略】** 赛后复盘做简约性审计，按时间截断排查泄漏，避免事后挑样本。本项目本地规则规定同类偏差至少 3 次复现后立项，随后使用市场先验 Beta 后验与随时有效 e-进程（[bayesian-updating-and-eprocess-tracker](bayesian-updating-and-eprocess-tracker.md)）配合 21 天 `stale_after` 到期复核判断；状态转移与记录由维护工位按 `01-论文与庄家复盘.md` 步骤 4.6 执行，本卡不触发自动晋升、续期或删除。1X2 概率评分沿用 [IGN/Brier 与结果偏见防火墙](scoring-and-bias-firewall.md)，RPS 作外部对照。Wheatcroft 预印本 PDF pp. 6–7 定义及区分这三种评分。[^wheatcroft_2019_scoring]
 
 ## 三、实证数据表与图表视觉规律转写（Tables & Figures）
 

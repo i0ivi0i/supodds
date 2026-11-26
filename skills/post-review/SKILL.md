@@ -15,7 +15,7 @@ metadata: { "emoji": "📋" }
 | 模式 / 阶段 | 做什么 | 按需参考册 | 失败 / 禁令动作 |
 |---|---|---|---|
 | **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `meta.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
-| **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、待验证 5 场 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
+| **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、贝叶斯/e-进程体检 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
 | **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 7 列表报告、单写者更新 `meta.md` 业务区与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
 | **M2：步骤 8.5 & 巡检** | Wiki OKF v0.3 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
 
@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，依次执行：① **1.5** Aiyer 先审 N 场契约卡并输出 `【反证触发判定】`；② **2** 消费 `match-scraper` Mode 3 凭证与 `[SCORE-PROVENANCE-GATE]` 分流（完场/未完场/取消）；③ **3** 胜平负/亚盘四分之一盘/大小球/串关结算；④ **3.5–3.6** 暂停泊松声明、`Brier = MCB - DSC + UNC` 分解与调用 `conformal_record_outcomes` 追加赛前正式场至账本；⑤ **4a–4d** 命中偷师、MZ 正交三问与 `Noise/Gap-1/2/3`（累计 $\ge 3$ 次才立项）、五维质询与 `data_ref` 零 Shell 验真、OKF 进化闭环；⑥ **4.5–4.6** 反事实分析与 5 场/21 天回检。
+- 读取 `references/01-论文与庄家复盘.md`，依次执行：① **1.5** Aiyer 先审 N 场契约卡并输出 `【反证触发判定】`；② **2** 消费 `match-scraper` Mode 3 凭证与 `[SCORE-PROVENANCE-GATE]` 分流（完场/未完场/取消）；③ **3** 胜平负/亚盘四分之一盘/大小球/串关结算；④ **3.5–3.6** 暂停泊松声明、`Brier = MCB - DSC + UNC` 分解，并批量调用 `conformal_record_outcomes` 与 `bayesian_record_outcomes` 追加赛前正式场至各自账本；⑤ **4a–4d** 命中偷师、MZ 正交三问与 `Noise/Gap-1/2/3`（累计 $\ge 3$ 次才立项）、五维质询与 `data_ref` 零 Shell 验真、OKF 进化闭环；⑥ **4.5–4.6** 反事实分析与 `bayesian_health_report` 待验证/漂移回检（21 天时效）。
 
 ### 步骤 5～8：差量统计、7 列表报告与单写者落盘（归属 `references/02` & `04`）
 

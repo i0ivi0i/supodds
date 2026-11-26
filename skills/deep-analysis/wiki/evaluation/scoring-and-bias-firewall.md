@@ -139,7 +139,7 @@ usage_window:
 not:
   - term: 以单场完场比分倒推赛前推演质量或因单场冷门增设一票否决死尺子
     why: 以事后赛果倒推赛前过程属于结果偏见。Aiyer 等（2023，PDF pp. 5–8）在医疗情景中检验了这一偏见。
-    instead: "【本地策略】揭比分前按赛前信息集和认知契约卡核对反证。新假设须有至少 3 次同类独立复现，并以至少 5 场提出后触发的样本外比赛作初步评估；这些是项目研究流程条件，不是单场比分或单项评分的一票否决，也不自动批准战法（参见 [corp-calibration-decomposition](corp-calibration-decomposition.md) 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)）。"
+    instead: "【本地策略】揭比分前按赛前信息集和认知契约卡核对反证。新假设须有至少 3 次同类独立复现后立项，再以提出后触发的样本外比赛送入市场先验贝叶斯/e-进程体检（[bayesian-updating-and-eprocess-tracker](bayesian-updating-and-eprocess-tracker.md)）；这些是研究流程证据，不是单场比分或单项评分的一票否决，也不自动批准战法（参见 [corp-calibration-decomposition](corp-calibration-decomposition.md) 与 [rolling-validation-anti-leakage](rolling-validation-anti-leakage.md)）。"
   - term: 使用非局部的排序概率评分（RPS）评估足球三分类概率预测并掩盖尾部失准
     why: Wheatcroft（2019，PDF pp. 6–10）区分局部评分和非局部评分。单场 RPS 同时受未发生类别的分配影响，其排序可与 IGN 不同。
     instead: "并用局部的对数无知度评分（IGN）与非局部的多分类 Brier 分数，并送入 [corp-calibration-decomposition](corp-calibration-decomposition.md)\

@@ -60,7 +60,7 @@ not:
     instead: "【本地策略】坚守奥卡姆剃刀与“先减法、再微调、最后加法”演化纪律：以平博 OO-EPC 去水概率（[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）为唯一基座，仅叠加跨盘口可解释博弈算子。"
   - term: 把统计准确率（Accuracy）微弱领先直接等同于博彩正期望收益（ROI > 0）
     why: Wilkens（2026，PDF pp. 10、12、15，表 2–5）分别报告概率评分和经济回测。赔率和执行方式会改变模拟回报。
-    instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB 和样本外触发局；现行 5 场中至少 4 场支持仅作复核信号，不单独自动晋升或否决，并结合适用的 CPA/e-process 与三端对质。参见 [corp-calibration-decomposition](corp-calibration-decomposition.md)。"
+    instead: "【本地策略】复核候选战法时并列报告 IGN、Brier、CORP MCB、市场基准贝叶斯后验及随时有效 e-进程，并结合三端对质，不单独凭固定手数或表面胜率自动晋升/否决。参见 [corp-calibration-decomposition](corp-calibration-decomposition.md) 与 [bayesian-updating-and-eprocess-tracker](bayesian-updating-and-eprocess-tracker.md)。"
   - term: 把大模型推理过程“可审计”或批量喂入学术文献，直接等同于概率已校准或可稳定跑赢收盘赔率
     why: Liang (2026, p. 5) 证明显式推理变量创造可审计性却不创造校准（150/150 全选先破门漏杀全部 8 场 0-0）；Grady 等 (2026, pp. 14–17, Fig. 5) 证明向 Agent 倾倒 30+ 篇论文使专业度停留在 29.5% 且资金下跌，且 5 家前沿模型在 2023/24 英超 5 种子平均全亏。
     instead: "【本地策略】以清晰结构化量规与去水基准约束 Agent 行为（使量规评分由 29.5% 升至 55.0%），严禁脱离原生 1X2 概率底座孤立采信叙事剧本。"
@@ -140,9 +140,9 @@ $$\mathrm{MASE}=\frac{\operatorname{mean}_{t\in E}|y_t-\hat y_t|}{\frac1{n-1}\su
 1. **立项复核条件（$\ge 3$ 次同类 Gap 复现；【本地策略】）**：
    - 单场黑单或单次 `[Gap-2 / Gap-3]` 出现时，**严禁立即修改任何战法卡或立项新假设**；
     - 完全相同的博弈偏差机制在跨场次复盘中独立复现 $\ge 3$ 次，可作为提出通用、可证伪假说的本地复核条件；该数值用于抑制单场应激，不单独决定比赛落槌或自动批准规则。
-2. **样本外滚动验证与候选规则复核（5 场全新触发局；【本地策略】）**：
+2. **样本外滚动验证与候选规则复核（零前视泄漏贝叶斯/e-进程追踪；【本地策略】）**：
    - **零前视泄漏铁律（Anti-Look-Ahead）**：计入待验证表的每一场验证样本，其开球时间必须**严格晚于该假设写入待验证表的时间戳**（$t_{\text{kickoff}} > t_{\text{hypothesis\_created}}$）；严禁拿提出假设当天的已完场比赛充数！
-    - **候选复核信号**：观察提出假设之后的全新触发场次，并报告触发数、支持与反对证据、IGN 和 Brier 损失差；当前项目以至少 5 场、其中至少 4 场支持作为复核信号。该有限样本比例不等同 CPA/e-process 的统计拒绝，也不单独自动晋升或否决；还须结合预先选择的检验水平、适用的 CPA/e-process 结果及三端对质，最后由维护流程裁定。
+    - **候选复核与漂移监控口径**：观察提出假设之后、满足 `cutoff_time < kickoff_at` 的赛前全新触发场次，报告市场基准贝叶斯后验（$P(\theta > p_{\text{mkt}})$）、随时有效混合 e-进程（`e_pos` / `e_neg` / `cusum_drift_e`，详归 [bayesian-updating-and-eprocess-tracker](bayesian-updating-and-eprocess-tracker.md)）及 IGN/Brier 损失差，结合三端对质与因果审计后由维护工位裁定，严禁仅凭固定手数或表面胜率自动晋升/改规。
 3. **候选假设的到期复核提醒**：
    - **【本地策略】** 项目当前以最后一次触发验证后的 21 天作为复核提醒周期，`stale_after` 记录带时区的绝对时点。到期只触发时效复核，不自动判定假设失效或归档。累计样本外支持率低于 50% 是复核信号，不是一票否决；同时记录支持与反对证据，并分别判断时效和业务淘汰。
 

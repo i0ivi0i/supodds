@@ -30,8 +30,8 @@ usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-15T00:00:00Z"
 not:
-  - when: 需要有限滚动窗口 CPA 检验定理、Ville 超鞅 e-进程公式或本地策略的 5 场样本外复核
-    instead: regime-drift-cpa-eprocess.md
+  - when: 需要有限滚动窗口 CPA 检验定理、Ville 超鞅 e-进程公式或本地贝叶斯/e-进程生命周期口径
+    instead: regime-drift-cpa-eprocess.md / bayesian-updating-and-eprocess-tracker.md
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit

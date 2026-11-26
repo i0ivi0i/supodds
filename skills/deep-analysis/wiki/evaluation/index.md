@@ -9,6 +9,7 @@
 * [条件预测能力检验（CPA）、博弈论置信序列与随时有效序贯 e-进程](regime-drift-cpa-eprocess.md) - Giacomini & White 的有限窗口预测能力检验、Choe & Ramdas 的随时有效预测比较，以及本地样本外复核口径。
 * [预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证](rolling-validation-anti-leakage.md) - 结合 Hewamalage 等（2023）的时间序列评估指南和 Wilkens（2026）的德甲 11 赛季研究，说明防泄漏的滚动验证、概率评分与经济回测，并标记候选假设的本地治理口径。
 * [共形预测（LAC / Mondrian / ACI）与 Inductive Venn-Abers 多概率校准边界](conformal-prediction-and-venn-abers.md) - 说明在 `sports-math` MCP 中落地的确定性 LAC 集值不确定性分级、Mondrian 平局欠覆盖预警、ACI 在线步长及 Laplace 平滑 Venn-Abers 边界（公开元数据建立，免改 26 篇既核总矩阵）。
+* [市场先验贝叶斯更新、随时有效混合 e-进程与指数遗忘 CUSUM 漂移体检](bayesian-updating-and-eprocess-tracker.md) - 说明在 `sports-math` MCP (v1.3.0) 中落地的市场基准共轭 Beta 后验、Grünwald/Choe-Ramdas 混合 e-进程与 Page-CUSUM 战法漂移预警（公开元数据建立，替代旧固定门槛）。
 
 ## 原典证据与实证表
 
