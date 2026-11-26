@@ -11,8 +11,8 @@ tags:
   - parity-lock
 status: stable
 generated:
-  by: "codex/gpt-6.1-sol"
-  at: "2026-11-22T09:26:40Z"
+  by: "antigravity/ce-work"
+  at: "2026-11-26T11:50:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -118,7 +118,7 @@ $$P_{S2} - P_W = \frac{(1 - P_{S1})(O_W - O_S) - P_{S1} O_S}{O_S + O_W} \tag{4}$
 
 先区分模型假设与比分恒等式。Feng 第 4–5 页令两队各自的进球过程为 Poisson，并允许公共项为独立的非负整数值过程；公共项不必是 Poisson。把 $X=U_1+U_0$、$Y=U_2+U_0$ 且令三个分量相互独立、各自服从 Poisson，属于更具体的三独立泊松分量假设。Egidi 第 10–11 页讨论给定进球率下的独立双泊松特例（此时 $\lambda_0=0$）；Macrì 第 2–5 页讨论足球动态模型中的 Poisson、双变量 Poisson 与 Skellam 形式。[^feng_2017_goals][^egidi_2018_bayesian_odds][^macri_2025_dynamic]
 
-以下 $(T,D)$ 关系只由整数比分推得，是本卡整理的数学恒等式，并非 Egidi 或 Macrì 原论文定理。额外写出三独立泊松模型仅用于说明某个概率分布假设下的推导；与 `AGENTS.md` 暂停独立泊松推演政策相容之处仅限于数学记录，不构成实际推演许可。
+以下 $(T,D)$ 关系只由整数比分推得，是本卡整理的数学恒等式，并非 Egidi 或 Macrì 原论文定理。额外写出三独立泊松模型仅用于说明某个概率分布假设下的推导；与本系统暂停独立泊松推演边界（详见 [进球过程与停用边界](goal-processes-skellam.md)）相容之处仅限于数学记录，不构成实际推演许可。
 
 在三独立泊松分量这一额外模型设定下，令其均值为 $\mu_1,\mu_2,\lambda_0$。定义 $D=X-Y$ 仅表示主队减客队，用于本节比分恒等式（不同于 §2.1 的让球方视角差值）。
 1. **净胜球差 $D = X - Y$ 的 Skellam 边际分布（公共相关项 $\lambda_0$ 精确抵消）**：

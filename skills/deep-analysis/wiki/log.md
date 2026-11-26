@@ -2,6 +2,12 @@
 
 ## 2026-11-26
 
+- **H2 零泄漏清洗、平手客水 SQL、深盘弃守口径统一与串关风控修复（`docs/plans/2026-11-26-1045-fix-005-010-root-causes-and-wiki-sql-guardrails-plan.md`）**：
+  - **U1 H2 防泄漏净化**：剥离 [wiki/index](index.md) §四（`H4`/`H5`）与 5 张 `playbooks/*.md` 最新 `verified[].method` 中的 7 位场次 ID、具体比分与单日事件提示（全部历史 `verified[]` 完整保留），并在 [03-巡检与Evo环境](../../post-review/references/03-%E5%B7%A1%E6%A3%80%E4%B8%8EEvo%E7%8E%AF%E5%A2%83.md) 步骤 8.5.1 立下永久 H2 防泄漏红线；
+  - **U2 平手客低水 SQL 与行数校准**：升级 [01-看数与物理基准](../../references/01-%E7%9C%8B%E6%95%B0%E4%B8%8E%E7%89%A9%E7%90%86%E5%9F%BA%E5%87%86.md) `Query #3/#5` 对 `盘口 = '0'` 动态绑定最新低水优势侧（`平手(客低)` / `平手(主低)` / `平手(均水)`）与 `raw_prev_aw` 客水去重，`Query #5/#6` 常规行数说明同步调为 `<= 110` / `<= 95`；
+  - **U3–U4 深盘弃守与自适应激活**：简化 [false-favorite-trap](playbooks/false-favorite-trap.md) `not:#2`、确立非体彩欧指全周期升热 `>=60%` 且 $\Delta p_{\text{Pin}}<0$ 硬前提与持久高位弃守视角，[deep-analysis/SKILL.md](../../SKILL.md) 明确 `受让不败>50%` 为 1X2 去水口径、退档计入走弱不计原盘低水、开放 `0.0` 平手大球方差对质及 `wiki_scan.matched >= 4` 复杂局 `<= 4` 篇自适应激活；
+  - **U5 串关风控隔离**：在 [recommendation/SKILL.md](../../../recommendation/SKILL.md) §3.1 禁止单边 `>=5` 核心伤停+缺首发或前后台张力场次进入稳健/次稳 2 串 1 核心胆且禁跨串重复复用。
+
 - **2026-11-25 欧冠杯 8 场完场赛后复盘 · 步骤 8.5.1 OKF 生命周期自动反哺与样本外审计**：
   - **树归因结算与机器核验续期**：基于 `2026-11-25` `cards/*.yaml` 凭证核对 [multi-book-consensus-collapse](playbooks/multi-book-consensus-collapse.md)（方向 `3/4`、`1` `Noise`）、[false-favorite-trap](playbooks/false-favorite-trap.md)（方向 `3/5`、`1` `not` 排伪，含 `3073120` 欧指全周期仍降客胜时越界推平）、[tiered-defense-mismatch](playbooks/tiered-defense-mismatch.md)（`2/2` 1X2、`1` 降信心、`1` `Gap-3` 残差压制失手）、[head-fake](playbooks/head-fake.md)（`1/1` 排伪）、[price-over-handicap](playbooks/price-over-handicap.md)（`1/1` 排伪）；5 卡均保留历史 `verified[]` 并追加 `process:post-review-okf-audit` 验证、续期 `stale_after: "2026-12-17T00:00:00Z"`。
   - **待验证池 `H1–H7` 样本外追踪**：`H5` 于 `3073192` 命中第 4 场（`4/5`，续期至 `2026-12-17T00:00:00Z`）；`H4` 因 `3073095`（2:0）与 `3073120`（0:3）严格触发失手由 `4/4` 降为 `4/6（66.7% < 70%）` 留待 `draft` 并 Fold 并入 `3073120/3073133` `Gap-3` 欧指全周期方向分界线索；`H1, H2, H3, H6, H7` 无新匹配并已过 `2026-11-26T00:00:00Z`，依规只标陈旧待复核、不自动续期。

@@ -18,7 +18,7 @@ verified:
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
   - by: process:post-review-okf-audit
     at: "2026-11-26T02:05:00Z"
-    method: "2026-11-25欧冠实盘赛后归因核对（1场not:#1排伪验证命中1/1，machine-confirmed，非人工审核）"
+    method: "洲际杯赛实盘赛后归因核对（1场not:#1排伪验证命中1/1，machine-confirmed，非人工审核）"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384

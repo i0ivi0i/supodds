@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-25T11:45:00Z"
+  at: "2026-11-26T11:50:00Z"
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -61,7 +61,7 @@ Macrì Demartino、Egidi 与 Torelli 按半季建模。每期球队攻防能力�
 
 ### 2.1 六种进球与净胜球分布（Macrì 等 2025，PDF 第 2–6 页）
 
-论文比较双变量泊松、对角膨胀双变量泊松、双独立泊松、负二项、Skellam、零膨胀 Skellam。对角膨胀增加相同比分状态的质量，零膨胀 Skellam 则增加净胜球为零的质量。球队攻防与主场优势进入进球强度的对数线性式。此处仅列论文比较对象；独立泊松在本系统自 2026-10-29 起暂停用于推演，见 [AGENTS.md](../../../../AGENTS.md)。[^macri_2025_dynamic]
+论文比较双变量泊松、对角膨胀双变量泊松、双独立泊松、负二项、Skellam、零膨胀 Skellam。对角膨胀增加相同比分状态的质量，零膨胀 Skellam 则增加净胜球为零的质量。球队攻防与主场优势进入进球强度的对数线性式。此处仅列论文比较对象；独立泊松在本系统自 2026-10-29 起暂停用于推演，详见 [进球过程与停用边界](goal-processes-skellam.md)。[^macri_2025_dynamic]
 
 ### 2.2 连续尖峰厚板先验（Equations 8–11）
 

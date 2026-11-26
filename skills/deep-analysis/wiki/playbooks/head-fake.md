@@ -21,7 +21,7 @@ verified:
     method: "洲际杯赛实盘赛后归因核对（1场树命中1/1，machine-confirmed，非人工审核）"
   - by: process:post-review-okf-audit
     at: "2026-11-26T02:05:00Z"
-    method: "2026-11-25欧冠实盘赛后归因核对（1场not:#1残差排伪验证命中1/1，machine-confirmed，非人工审核）"
+    method: "洲际杯赛实盘赛后归因核对（1场not:#1残差排伪验证命中1/1，machine-confirmed，非人工审核）"
 sources:
   - id: winkelmann_2026_anomaly
     resource: https://arxiv.org/abs/2605.30209v2
