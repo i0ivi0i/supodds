@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-11-27
+
+- **全链路摩擦根因修复（P0–P2，跨 `sports-math` 与 `supodds`，`docs/plans/2026-11-27-0057-fix-e2e-pipeline-friction-remediation-plan.md`）**：
+  - **`sports-math` 运行时硬化（`U1`）**：`load_ledger` 改用 `encoding="utf-8-sig"` 容错 Windows UTF-8 BOM 并保持 BOM-free 原子写回；`BayesianTrackerEngine` 原生支持 1X2 双选 `主不败` / `客不败`（`受让不败` 保持跳过，`UNSUPPORTED_DIRECTION` 结构化拒入）与 `caller_order` 冷启动同分破平（保留 `seed_input` 顺序无关确定性），`bayesian_health_report` 默认 `include_contexts=False` 输出紧凑 `context_counts` 并支持显式 `context_bucket` 自动下钻。
+  - **Stage 2–3 与 M1/M2 契约对齐（`U2`–`U4`）**：消除 [deep-analysis/SKILL.md](../SKILL.md) 与 [04-Worker可靠性协议](../references/04-Worker%E5%8F%AF%E9%9D%A0%E6%80%A7%E5%8D%8F%E8%AE%AE.md) 跨宿主 `send_message` 终态死锁、统一 Graphify 单次合并探针与 `7` 签名口径、在 `Batch 2` 补齐 `欧亚精确转换对标机位` 使 `ontology_v10` 21 条 `block` 约束零遗漏并将 `data_ref` 计数对齐实测 `11 / 3`；清理 [recommendation/SKILL.md](../../recommendation/SKILL.md) 示例漂移、`04` 过时 `journal.md` 主指向与硬编码工作区路径；分离 [03-巡检与Evo环境](../../post-review/references/03-%E5%B7%A1%E6%A3%80%E4%B8%8EEvo%E7%8E%AF%E5%A2%83.md) M1 首轮纯只读先验（兼容全新检出无 `project.json` 空初始态）；为 `ingest_spider.py` 增加 `--meta-path` 与 `--events-status`；同步刷新本页评估卡与 `log.md`，未执行 Git 提交。
+
 ## 2026-11-26
 
 - **全链路接入 12 桶语境分层贝叶斯探索与 `sports-math` v1.4.0 模块化改造（`docs/plans/2026-11-26-1945-feat-contextual-bayesian-exploration-plan.md`）**：
