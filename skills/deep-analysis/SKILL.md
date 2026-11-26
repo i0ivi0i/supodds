@@ -33,12 +33,13 @@ metadata: { "emoji": "📊" }
 
 ### 2.1 语义接地、内联 MCP 签名与做市商核销（严禁读 `mcp/*/*.json` Schema）
 
-- **5 个 MCP 工具内联精确签名（直接调用 `call_mcp_tool`，严禁调用 `read_file` 查看 `mcp/*/*.json`）**：
+- **6 个 MCP 工具内联精确签名（直接调用 `call_mcp_tool`，严禁调用 `read_file` 查看 `mcp/*/*.json`，严禁裸读 `data/conformal_calibration.jsonl` 全文）**：
   1. `ServerName="evo-semantic"`, `ToolName="browse_semantics"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "query": "比赛 机构 欧指 亚盘 大小球 变盘 伤停 阵容", "version": "{ontology_version}", "limit": 6}`
   2. `ServerName="evo-semantic"`, `ToolName="resolve_ontology_task"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]}`
   3. `ServerName="evo-semantic"`, `ToolName="execute_ontology_query"`, `Arguments={"workspace": "D:/100-工作/200-交易/倍率分析推演/.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_{matchId}", "query": "SELECT ..."}`
   4. `ServerName="sports-math"`, `ToolName="devig_oo_epc_batch"`, `Arguments={"items": [{"cid": 177, "open": [h,d,a], "latest": [h,d,a]}]}`（传 8 家核心非体彩，最多 16 条）
-  5. `ServerName="graphify"`, `ToolName="query_graph"`, `Arguments={"project_path": "{当前项目绝对路径}", "question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200}`
+  5. `ServerName="sports-math"`, `ToolName="conformal_predict_1x2"`, `Arguments={"probs": [p_h, p_d, p_a], "cutoff_time": "{evidence_cutoff_at}", "alpha": 0.20, "ledger_path": "{当前项目绝对路径}/data/conformal_calibration.jsonl"}`
+  6. `ServerName="graphify"`, `ToolName="query_graph"`, `Arguments={"project_path": "{当前项目绝对路径}", "question": "...", "mode": "bfs", "depth": 2, "demote_docs": false, "token_budget": 1200}`
 1. 复用 M1 `evo_task_id` 调用：**1 次 `browse_semantics`** ➔ **同轮并发 3 批 `resolve_ontology_task`（每批 `<= 4` 个 term，单批体积 `< 8 KB` 100% 内存直出，零 `output.txt` 溢出且 `skipped ≡ []`）**：固定用 `Batch 1: ["比赛","机构","阵容","伤停"]`、`Batch 2: ["欧指","亚盘","大小球"]` 与 `Batch 3: ["变盘","Time Window Dynamics","Commercial Divergence"]`。**兜底截断防线**：仅当未来本体扩容偶发超过宿主持内存阈值并转存 `output.txt` 时，才允许执行 1 次有界读取 `StartLine=1, EndLine=160` 提取约束与 `skipped: []`，严禁通读底层样本！
 2. 审视返回的 `mappings` 与全量 `severity: "block"` 约束（记入 `data_ref.constraints_checked`，`constraints_source: "resolve"`）。
 3. **法定做市商名册（核销基准）**：
@@ -71,10 +72,11 @@ metadata: { "emoji": "📊" }
 | **Query #6** | `大小球变盘` 7 CID 变盘关键帧全序列 | 常规 $\le 95$ 行；仅 `truncated=true` 时按 CID 拆读 |
 | **Query #7** | `欧指变盘` 核心 5 家 (`2,80,177,281,545`) 五窗 M4 关键帧全序列 | 单家有效变盘 $\le 34$ 行无损直出、$> 34$ 行触发 M4，常规 $\le 85$ 行；仅 `truncated=true` 或 `interrupted` 时按 `IN (2,177)` 与 `IN (80,281,545)` 拆读 |
 
-### 2.3 核心 8 家 `devig_oo_epc_batch` 与 Graphify 单次合并探针
+### 2.3 核心 8 家 `devig_oo_epc_batch`、共形预测校准与 Graphify 单次合并探针
 
 1. **1 次批量去水（`mcp/sports-math` `devig_oo_epc_batch`）**：**只传入 Query #2 中实到的 8 家非体彩核心做市商（`177 平博, 2 必发, 545 皇冠, 281 Bet365, 80 澳彩, 432 香港马会, 115 威廉希尔, 82 立博`）的初盘与最新盘**（最多 `16` 条记录）；**严禁混入 `1129 中国体彩`**（体彩仅以标称赔率+返还率对比平博算剪刀差，见 [看数与物理基准](references/01-看数与物理基准.md)）。
-2. **1 次 Graphify 合并因果探针（`mcp/graphify` `query_graph`）**：将同盘型错题、当场盘口异动与伤停/洗盘反诱导合并为 **单场 1 次 `query_graph` 调用**（`depth=2, token_budget=1200`），严禁同场分拆 3 次重叠 BFS 查询浪费上下文；不可用时降级记录、不阻断。
+2. **1 次共形不确定性校准（`mcp/sports-math` `conformal_predict_1x2`）**：紧跟 `devig_oo_epc_batch` 后以平博（`177`，缺时用非体彩共识）最新去水概率 `[p_h, p_d, p_a]`、`cutoff_time="{evidence_cutoff_at}"` 与 `ledger_path="{当前项目绝对路径}/data/conformal_calibration.jsonl"` 调用 1 次 `conformal_predict_1x2`（单场预算仍控 `<= 25`；**严禁裸读 `data/conformal_calibration.jsonl` 全文**；`status=="insufficient_calibration"` 诚实留空 `prediction_set` 不补造）。
+3. **1 次 Graphify 合并因果探针（`mcp/graphify` `query_graph`）**：将同盘型错题、当场盘口异动与伤停/洗盘反诱导合并为 **单场 1 次 `query_graph` 调用**（`depth=2, token_budget=1200`），严禁同场分拆 3 次重叠 BFS 查询浪费上下文；不可用时降级记录、不阻断。
 
 ---
 
@@ -99,7 +101,7 @@ metadata: { "emoji": "📊" }
 | **6 伤停** | 核对 22 人首发 + 主客伤停同屏并列（`0` 行写 `[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]`）；必贴四标签之一（【定价已消化】/【做市借伤恐吓阻上】/【虚假题材诱下】/【真弃守出货】）；严守**因果唯一归属**（Liang 2026：同一伤停/对位只归唯一主客方记一次，已反映于盘赔者禁再主观重复扣分；Grady 2026：升班马等跨季稀疏队优先锚定赔率）；`>=8` 人核心全灭只触发下盘复核，**严禁以伤停单向否定盘口设防** | `[W4]` 首发+伤停同屏+标签 |
 | **7 合理性** | 逐组判【欧-亚】【亚-大】【欧-大】一致或矛盾（折合差 $\ge 0.5$ 档或同向水位反向即矛盾）；恒定坚守 **后台亚盘净胜球底线优位于前台胜平负**；有矛盾必引 Levitt/Dmochowski/Tversky/Gilovich/Constantinou 至少一条学术纠偏，盲反热门前须核实存在对应调水/位移 $\theta$（禁仅凭名气倾向 $\lambda$ 断定杀热） | `[W3]` 三组对照/`[W6]` 学术纠偏 |
 | **8 变动** | 跨三市场同步性、先动跟随者与不同已采集时点的共振归纳（体彩五玩法非五家独立加权） | — |
-| **9 关键点** | 先写 **胜/平/负三端支撑与风险（含筹码真空度）** $\to$ 定首选 $\neq$ 次选；深盘必双选对冲禁裸奔；推平必证伪客胜（若受让去水 $>$ 平且被压低禁推平首选）；OO-EPC第一概率项若获亚盘己方低水>=5/7且w_actual<=w_fair且无24h内新退档，不得仅凭早盘位移踢出首选；浅盘平半配主流小2.5低水且|π_客-π_平|<=2.0pp时，触及锁平not:#1仅禁抬平为首选，须将【平】纳入次选三端对质；`0.0` 平手盘配开放大球（`>=3.0`）且主客去水差 `<=3.0pp`、缺正式首发时，须在 `doubts/risks` 显式标出高比分平局方差并完成次选三端对质（不强行推翻更高概率项）；`1129` 剪刀差记于 `evo_block` 不孤立抹杀正路；深盘（\|h\|>=1.0）盘不动但核心(平博/易胜博/皇冠/Bet365任一)破>=1.05超满水且主流>=5/7满水>=1.00+同盘热门低水0家（退档机构计走弱不计原盘低水）+非体彩欧指全周期升热>=60%且delta_p_pin<0+大小球退盘或平赔下压时（见 [伪强陷阱](wiki/playbooks/false-favorite-trap.md)），不因非>=3.25超大球被 `not:#2` 否决，直接解除 argmax P 锚定并按胜平负首选独立最优放行冷平/受让端居首选；早盘（>3h 缺首发）亚盘未满水（<=0.95）但出现平博挺热而必发净回吐>=2.0pp+商业>=60%升热+超大球>=3.25 共振时，保首选命中率不盲反，仅在 doubts 与第 6 列标 `[⚡尖锐-交易所背离]` + `[🚨临盘搏冷警戒]` 供高赔混投榨 EV 及主人按需手动复核，未获主人发话严禁自动补抓 | `[W1]` 补全 + `[W7]` 复核 |
+| **9 关键点** | 先写 **胜/平/负三端支撑与风险（含筹码真空度）** $\to$ 定首选 $\neq$ 次选；深盘必双选对冲禁裸奔；推平必证伪客胜（若受让去水 $>$ 平且被压低禁推平首选）；OO-EPC第一概率项若获亚盘己方低水>=5/7且w_actual<=w_fair且无24h内新退档，不得仅凭早盘位移踢出首选；浅盘平半配主流小2.5低水且|π_客-π_平|<=2.0pp时，触及锁平not:#1仅禁抬平为首选，须将【平】纳入次选三端对质；`0.0` 平手盘配开放大球（`>=3.0`）且主客去水差 `<=3.0pp`、缺正式首发时，须在 `doubts/risks` 显式标出高比分平局方差并完成次选三端对质（不强行推翻更高概率项）；`1129` 剪刀差记于 `evo_block` 不孤立抹杀正路；深盘（\|h\|>=1.0）盘不动但核心(平博/易胜博/皇冠/Bet365任一)破>=1.05超满水且主流>=5/7满水>=1.00+同盘热门低水0家（退档机构计走弱不计原盘低水）+非体彩欧指全周期升热>=60%且delta_p_pin<0+大小球退盘或平赔下压时（见 [伪强陷阱](wiki/playbooks/false-favorite-trap.md)），不因非>=3.25超大球被 `not:#2` 否决，直接解除 argmax P 锚定并按胜平负首选独立最优放行冷平/受让端居首选；早盘（>3h 缺首发）亚盘未满水（<=0.95）但出现平博挺热而必发净回吐>=2.0pp+商业>=60%升热+超大球>=3.25 共振时，保首选命中率不盲反，仅在 doubts 与第 6 列标 `[⚡尖锐-交易所背离]` + `[🚨临盘搏冷警戒]` 供高赔混投榨 EV 及主人按需手动复核，未获主人发话严禁自动补抓；若共形预测返回 `tier == "HIGH_ENTROPY_NO_PARLAY"`（`|C|=3`）须记入 `doubts/risks` 且信心上限封顶「中」，`mondrian.draw_under_coverage_alert == true` 须显式完成一轮冷平三端复核（**共形分级仅作不确定性约束，严禁充当胜负一票否决死阈值**） | `[W1]` 补全 + `[W7]` 复核 |
 | **10 风险** | 专项/通用风险 + 定量 `F1/F2` 认错开关 + 逐条回答 **落槌六问**（看到什么/可能错哪/哪端更弱/矛盾项/敢停否/`>=15%` 压力测试对冲） | — |
 
 ---
@@ -110,4 +112,4 @@ metadata: { "emoji": "📊" }
 2. **分片直写 `cards/{matchId}.yaml`（`card_version: 3`，目标体积 `~14 KB`）**：
    - **第一步（分片直写落盘）**：Worker 须在**独立完成第 10 步与最终定稿后**，使用宿主写入工具（含其原生覆盖参数）**直接全量写入并覆盖 `data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过，默认禁先读旧卡以免污染上下文；**仅当**宿主拒写且明确报错“需先读取/版本冲突”时才按报错补读一次再重写，严禁原样重复失败请求；使用本轮数据、`evo_task_id` 与信息截止，`state` 固定初始为 `"ready_to_seal"`，单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
      > 完整 YAML 根结构（含顶层 `worker_receipt` 与 `announce` 双段）唯一归属 [03-裁决与交接.md §3.2](references/03-裁决与交接.md#32-announce-两段官方-schema唯一字段定义源)；Worker 写入时固定设 `state: "ready_to_seal"`、`events_count: 7`、`semantic_calls_count: 4`、`task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }` 与 `worker_receipt: "ready_to_seal"`。
-   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`、`evidence`、`coverage`、`source`）；④ `meta_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `meta.md` 的 `## 深度分析索引`**。
+   - **第二步（对话仅回传 `< 2 KB` 紧凑指针回执，严禁在对话重复输出整张 YAML 卡）**：Worker 最终回复文本仅输出：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`（含可选 `conformal_tier`/`conformal_set_size`）、`evidence`、`coverage`、`source`）；④ `meta_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `meta.md` 的 `## 深度分析索引`**。

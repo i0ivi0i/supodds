@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，依次执行：① **1.5** Aiyer 先审 N 场契约卡并输出 `【反证触发判定】`；② **2** 消费 `match-scraper` Mode 3 凭证与 `[SCORE-PROVENANCE-GATE]` 分流（完场/未完场/取消）；③ **3** 胜平负/亚盘四分之一盘/大小球/串关结算；④ **3.5–3.6** 暂停泊松声明与 `Brier = MCB - DSC + UNC` 分解；⑤ **4a–4d** 命中偷师、MZ 正交三问与 `Noise/Gap-1/2/3`（累计 $\ge 3$ 次才立项）、五维质询与 `data_ref` 零 Shell 验真、OKF 进化闭环；⑥ **4.5–4.6** 反事实分析与 5 场/21 天回检。
+- 读取 `references/01-论文与庄家复盘.md`，依次执行：① **1.5** Aiyer 先审 N 场契约卡并输出 `【反证触发判定】`；② **2** 消费 `match-scraper` Mode 3 凭证与 `[SCORE-PROVENANCE-GATE]` 分流（完场/未完场/取消）；③ **3** 胜平负/亚盘四分之一盘/大小球/串关结算；④ **3.5–3.6** 暂停泊松声明、`Brier = MCB - DSC + UNC` 分解与调用 `conformal_record_outcomes` 追加赛前正式场至账本；⑤ **4a–4d** 命中偷师、MZ 正交三问与 `Noise/Gap-1/2/3`（累计 $\ge 3$ 次才立项）、五维质询与 `data_ref` 零 Shell 验真、OKF 进化闭环；⑥ **4.5–4.6** 反事实分析与 5 场/21 天回检。
 
 ### 步骤 5～8：差量统计、7 列表报告与单写者落盘（归属 `references/02` & `04`）
 

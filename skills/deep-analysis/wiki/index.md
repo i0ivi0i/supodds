@@ -76,4 +76,5 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 * [CORP 保序回归可靠性图、PAV 相邻违背者合并算法与 MCB-DSC-UNC 精确分解](evaluation/corp-calibration-decomposition.md)
 * [条件预测能力检验（CPA）、博弈论置信序列与随时有效序贯 e-进程](evaluation/regime-drift-cpa-eprocess.md)
 * [预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证](evaluation/rolling-validation-anti-leakage.md)
+* [共形预测（LAC / Mondrian / ACI）与 Inductive Venn-Abers 多概率校准边界](evaluation/conformal-prediction-and-venn-abers.md)
 * [26 篇学术原典执行落点与英文原句总矩阵](evaluation/nineteen-papers-execution-matrix.md)
