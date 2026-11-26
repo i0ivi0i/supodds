@@ -77,5 +77,5 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 * [条件预测能力检验（CPA）、博弈论置信序列与随时有效序贯 e-进程](evaluation/regime-drift-cpa-eprocess.md)
 * [预测评估陷阱分类学、数据泄漏防线与德甲多赛季滚动样本外验证](evaluation/rolling-validation-anti-leakage.md)
 * [共形预测（LAC / Mondrian / ACI）与 Inductive Venn-Abers 多概率校准边界](evaluation/conformal-prediction-and-venn-abers.md)
-* [市场先验贝叶斯更新、随时有效混合 e-进程与指数遗忘 CUSUM 漂移体检](evaluation/bayesian-updating-and-eprocess-tracker.md)
+* [市场先验贝叶斯更新、随时有效混合 e-进程、指数遗忘 CUSUM 与 12 桶语境分层探索](evaluation/bayesian-updating-and-eprocess-tracker.md)
 * [26 篇学术原典执行落点与英文原句总矩阵](evaluation/nineteen-papers-execution-matrix.md)

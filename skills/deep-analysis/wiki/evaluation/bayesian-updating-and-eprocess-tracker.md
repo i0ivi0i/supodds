@@ -1,7 +1,7 @@
 ---
 type: Concept
-title: 市场先验贝叶斯更新、随时有效混合 e-进程与指数遗忘 CUSUM 漂移体检
-description: 说明在 sports-math MCP (v1.3.0) 与 post-review 中落地的确定性市场先验共轭 Beta 后验、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界（依据公开文献与本仓已有精算卡建立，替代固定 5 场/70% 硬门槛）。
+title: 市场先验贝叶斯更新、随时有效混合 e-进程、指数遗忘 CUSUM 与 12 桶语境分层探索
+description: 说明在 sports-math MCP (v1.4.0) 与 deep-analysis / post-review 中落地的市场先验共轭 Beta 后验、12 桶语境 logit 单重收缩分层、多冲突残差探索路由（Bayes-UCB 默认与 SHA-256 确定性种子 CTS）、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界。
 tags:
   - bayesian-updating
   - beta-binomial
@@ -9,10 +9,11 @@ tags:
   - safe-testing
   - page-cusum
   - concept-drift
+  - contextual-bandit
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-26T10:15:00Z"
+  at: "2026-11-26T14:00:00Z"
 sources:
   - id: choe_2023_eprocess
     resource: https://arxiv.org/abs/2110.00115v6
@@ -29,28 +30,43 @@ sources:
     title: "Macrì-Demartino, Egidi & Torelli (2025) — Bayesian weighted discrete-time dynamic models for association football prediction (arXiv:2508.05891)"
     x-authors: "Roberto Macrì-Demartino, Leonardo Egidi & Nicola Torelli"
     year: 2025
+  - id: russo_2018_ts
+    resource: https://arxiv.org/abs/1707.02038
+    title: "Russo, Van Roy, Kazerouni, Osband & Wen (2018) — A Tutorial on Thompson Sampling (Foundations and Trends in Machine Learning)"
+    x-authors: "Daniel J. Russo, Benjamin Van Roy, Abbas Kazerouni, Ian Osband & Zheng Wen"
+    year: 2018
+  - id: kaufmann_2012_bayes_ucb
+    resource: https://proceedings.mlr.press/v22/kaufmann12.html
+    title: "Kaufmann, Cappé & Garivier (2012) — On Bayesian Upper Confidence Bounds for Bandit Problems (AISTATS)"
+    x-authors: "Emilie Kaufmann, Olivier Cappé & Aurélien Garivier"
+    year: 2012
+  - id: hong_2022_hierarchical
+    resource: https://proceedings.mlr.press/v151/hong22c.html
+    title: "Hong, Kveton, Zaheer & Ghavamzadeh (2022) — Hierarchical Bayesian Bandits (AISTATS)"
+    x-authors: "Joey Hong, Branislav Kveton, Manzil Zaheer & Mohammad Ghavamzadeh"
+    year: 2022
 not:
-  - term: 在胜平负赛后评估或单场推演中引入汤普森采样（Thompson Sampling）或随机探索抽签
-    why: 足球赛果在开赛后对所有候选假设与方向均完整公开（全信息反馈），不存在必须靠随机牺牲准确率来换取未知臂奖励的部分反馈困境；随机抽签会破坏契约卡与零 Shell 验签的可复现性。
-    instead: "采用纯确定性市场先验 Beta 后验与随时有效混合 e-进程，按市场赔率难度客观评估真实超额 Alpha。"
+  - term: 在终局 1X2 胜平负裁决、推荐主/次选或赛后 e-进程评分中引入无种子随机抽签
+    why: 终局 1X2 结论若掺入无种子随机性会破坏契约卡可复现性与零 Shell 验签；且足球赛后提供完整公开赛果，不需在主结论上随机牺牲准确率。
+    instead: "终局 1X2 裁决保持 100% 确定性；仅在 wiki_scan.matched >= 3 的多树冲突局允许通过 bayesian_select_playbooks 的 Bayes-UCB（默认确定性上分位数）或带 SHA-256 确定性种子的 contextual_ts 为次/对立挑战席（residual_seat）执行受控探索排座。"
   - term: 在赛前推演阶段直接拿历史战法后验胜率叠加或覆盖平博 OO-EPC 基准概率（Double Counting）
-    why: 公开战绩与常见市场信号大多已被尖锐收盘赔率消化，赛前强行叠加人工或历史胜率修正会引发重复计价与偏差放大。
-    instead: "将自动化贝叶斯更新严格限定在 post-review 赛后体检、待验证晋升筛选与老化预警视图中，赛前推演零入侵。"
+    why: 公开战绩与常见市场信号大多已被尖锐收盘赔率消化，赛前强行叠加历史胜率修正概率会引发重复计价与偏差放大。
+    instead: "绝不拿历史胜率修正 OO-EPC 1X2 概率；仅允许在 post-review 赛后全信息体检与 wiki_scan.matched >= 3 多冲突局中调用 bayesian_select_playbooks 作主/次/影子战法树排座参考。"
   - term: 以 [随机异常 Noise] 借口跳过赛前定向失手入账 bayesian_tracker.jsonl
     why: 仅把命中留账而事后剔除失手会制造严重的幸存者偏差，导致 Beta 后验与 e_pos 虚高、掩盖真实漂移。
-    instead: "Noise 仅阻断单场应激改规，所有满足 cutoff_time < kickoff_at 的赛前正式定向失手必须无偏全量入账。"
+    instead: "Noise 仅阻断单场应激改规，所有满足 cutoff_time < kickoff_at 的赛前正式定向失手与冻结 shadow 候选均须无偏全量入账。"
   - term: 由贝叶斯或 CUSUM 报警自动改写 playbooks/*.md 正文、删除旧规则或增设死阈值
     why: 算法统计检验负责量化证据与亮灯预警，但无法分辨假正例、联赛结构切换或盘口前提边界；未经人类/因果审计的自动改写违背双态权限与 Aiyer 结果偏见防火墙。
     instead: "PROMOTE_RECOMMENDED / DRIFT_ALERT 仅作维护建议信号，必须经因果审计后按 OKF 流程单点修订。"
 ---
 
-# 市场先验贝叶斯更新、随时有效混合 e-进程与指数遗忘 CUSUM 漂移体检
+# 市场先验贝叶斯更新、随时有效混合 e-进程、指数遗忘 CUSUM 与 12 桶语境分层探索
 
-> **诚实证据声明**：本卡引用的 `Choe & Ramdas (2023)` 与 `Macrì 等 (2025)` 已在本仓兄弟卡片核验原文；`Grünwald, de Heide & Koolen (2024)` Safe Testing 及非平稳遗忘 Beta 框架依据公开学术元数据与本仓既有序贯评估脉络整理，**尚未另行下载该篇 PDF 原件作逐页引用核验**；本卡不写入虚假 `verified[]`，亦不修改既有 26 篇逐页核验总矩阵（[nineteen-papers-execution-matrix](nineteen-papers-execution-matrix.md)）。
+> **诚实证据声明**：本卡引用的 `Choe & Ramdas (2023)` 与 `Macrì 等 (2025)` 已在本仓兄弟卡片核验原文；`Grünwald, de Heide & Koolen (2024)` Safe Testing、`Russo 等 (2018)` 汤普森采样、`Kaufmann 等 (2012)` Bayes-UCB 及 `Hong 等 (2022)` 分层贝叶斯 Bandit 均仅依据公开学术元数据与本仓既有序贯评估框架整理，**尚未另行下载上述 PDF 原件作逐页引用核验**；本卡不写入虚假 `verified[]`，亦不修改既有 26 篇逐页核验总矩阵（[nineteen-papers-execution-matrix](nineteen-papers-execution-matrix.md)）。
 
-## 一、核心理念与四层统计机制
+## 一、核心理念与五层统计机制
 
-传统固定硬门槛（“满 5 场且 $\ge 70\%$”）存在三项结构性失真：**忽略赔率基准难度**（1.30 低赔 4/5 并无超额信息）、**逐日偷看膨胀 I 类错误**、以及**转正战法缺少持续老化雷达**。本系统通过 `sports-math` MCP 工具 `bayesian_record_outcomes` 与 `bayesian_health_report` 在零随机、纯标准库下构建四层联动机制：
+传统固定硬门槛（“满 5 场且 $\ge 70\%$”）存在三项结构性失真：**忽略赔率基准难度**（1.30 低赔 4/5 并无超额信息）、**逐日偷看膨胀 I 类错误**、以及**转正战法缺少持续老化雷达**。本系统通过 `sports-math` MCP 工具（`bayesian_record_outcomes`、`bayesian_health_report`、`bayesian_select_playbooks`）在零随机（或确定性 SHA-256 种子）、纯标准库下构建五层联动机制：
 
 1. **市场锚定弱先验共轭 Beta 更新（`M_0 = 4.0`）**：对按时间顺序入账且基准概率 $p_{0,i}\in[0.02, 0.98]$ 的定向样本 $y_i\in\{0,1\}$，令平均市场基准 $\bar{p}_0=\frac{1}{n}\sum p_{0,i}$，构建先验与后验 $\alpha_{\text{full}}=M_0\bar{p}_0+\sum y_i$、$\beta_{\text{full}}=M_0(1-\bar{p}_0)+\sum(1-y_i)$；由 `math.lgamma` + Lentz 连分式精确求值正则化不完全贝塔函数 $I_{\bar{p}_0}(\alpha,\beta)$，直接输出后验均值、90% 可信区间与跑赢市场后验概率 $P(\theta > \bar{p}_0)=1 - I_{\bar{p}_0}(\alpha,\beta)$。
 2. **随时有效异质基准混合博彩 e-进程（Grünwald 等 2024；Choe & Ramdas 2023）**：针对每场不同赔率难度 $p_{0,i}$，在固定凯利网格 $\Lambda=(0.10, 0.20, 0.35, 0.50)$ 上采用均匀 `1/4` 混合权重构造非负超鞅财富过程：
@@ -59,7 +75,8 @@ not:
 3. **指数遗忘 Beta（$\gamma = 0.95$）与重置型 Page-CUSUM 漂移检测**：借鉴动态时变收缩思想（Macrì 等 2025），对既核稳定实体同时维护指数衰减有效样本 $N_{\text{dec}}=\sum \gamma^{n-i}$ 与加权后验，并配对自 `1.0` 重置的反向 Page-CUSUM：
    $$R_t^-(\lambda)=\max\left(1.0,\, R_{t-1}^-(\lambda)\left(1-\lambda\frac{y_t-p_{0,t}}{1-p_{0,t}}\right)\right),\qquad D_t^- = \frac{1}{4}\sum_{\lambda\in\Lambda} R_t^-(\lambda),$$
    使过去累积的高连胜垫层不会掩盖近期庄家反制造成的系统性失灵。[^macri_2025_dynamic]
-4. **纯 1X2 口径边界与诚实冷启动**：`wiki_hits[].direction` 仅对纯 1X2 方向（`主胜`/`平`/`客胜`）自动映射 OO-EPC `p_baseline`；亚盘 `受让不败` / `让球方` 及降信心标记不混用 1X2 双选概率；既有 `H1–H7` 无逐场结构化卡密期的历史计数仅作冷启动信息备注保留，不倒推捏造历史基准。
+4. **纯 1X2 口径边界与诚实冷启动**：`wiki_hits[].direction` 与赛前冻结 `wiki_scan.shadow_candidates[]` 均仅对纯 1X2 方向（`主胜`/`平`/`客胜`）自动映射 OO-EPC `p_baseline`（写入 `observation_role`: `primary | residual | shadow`）；亚盘 `受让不败` / `让球方` 及降信心标记不混用 1X2 双选概率；既有 `H1–H7` 无逐场结构化卡密期的历史计数仅作冷启动信息备注保留，不倒推捏造历史基准。
+5. **12 桶语境 logit 单重收缩分层与多冲突残差探索（v1.4.0）**：将每场规范化至 `4×3 = 12` 个语境桶 `context_bucket = "{league_tier}:{ah_tier}"`（`top5 | continental_cup | national_team | other_domestic` × `even_shallow (<0.75) | mid (0.75–1.0) | deep (>=1.25)`）。为避免小样本重度双收缩与极值压缩，采用**单重收缩 logit 偏移**（Hong 等 2022）：设锚点 $p_{0,c,\text{anchor}}$ 取 $\bar{p}_{0,c}$（$n_c>0$）否则全局 $\bar{p}_{0,\text{global}}$（否则 `0.50`），全局收缩权重 $w_{\text{shrink}} = n_{\text{global}}/(n_{\text{global}}+M_0)$（`M_0=4.0`），$\delta_{\text{logit}} = w_{\text{shrink}}(\text{logit}(\text{clip}(\hat{p}_{\text{global}})) - \text{logit}(\bar{p}_{0,\text{global}}))$，语境先验中心 $\mu_{0,c} = \text{clip}(\sigma(\text{logit}(p_{0,c,\text{anchor}}) + \delta_{\text{logit}}), 0.02, 0.98)$，并更新共轭后验 $\text{Beta}(M_{\text{ctx}}\mu_{0,c}+s_c,\, M_{\text{ctx}}(1-\mu_{0,c})+n_c-s_c)$（`M_ctx=4.0`）。在 `wiki_scan.matched >= 3` 的多冲突局，严格在因果历史（`row.cutoff_time < row.kickoff_at` 且 `row.kickoff_at <= cutoff_time - 3h`）上运行 `bayesian_select_playbooks`：`primary_seat` 按 `posterior_mean_c - p_0c_anchor` 扣减 `DRIFT_WATCH (-0.05)` / `DRIFT_ALERT (-0.15)` 惩罚作稳健利用；`residual_seat` 优先排除 `DRIFT_ALERT`，默认用 **Bayes-UCB 90% 分位超额**（`beta_ppf(0.90, a_c, b_c) - p_0c_anchor`，Kaufmann 等 2012）或可选 **SHA-256 确定性种子 Contextual Thompson Sampling**（`contextual_ts`，Russo 等 2018）实现冷启动优先探索，未采纳的纯 1X2 候选冻结为 `shadow` 并在赛后做全信息反事实更新。[^russo_2018_ts][^kaufmann_2012_bayes_ucb][^hong_2022_hierarchical]
 
 ## 二、生命周期状态流转口径（唯一引用 `01-论文与庄家复盘.md` 步骤 4.6）
 
@@ -80,3 +97,6 @@ not:
 [^choe_2023_eprocess]: Choe, Y. J., & Ramdas, A. (2023). *Comparing Sequential Forecasters*. Operations Research / [arXiv:2110.00115v6](https://arxiv.org/abs/2110.00115v6).
 [^grunwald_2024_safe_testing]: Grünwald, P., de Heide, R., & Koolen, W. M. (2024). *Safe Testing*. Journal of the Royal Statistical Society Series B / [arXiv:1906.07801](https://arxiv.org/abs/1906.07801)（公开元数据）。
 [^macri_2025_dynamic]: Macrì-Demartino, R., Egidi, L., & Torelli, N. (2025). *Bayesian weighted discrete-time dynamic models for association football prediction*. [arXiv:2508.05891](https://arxiv.org/abs/2508.05891).
+[^russo_2018_ts]: Russo, D. J., Van Roy, B., Kazerouni, A., Osband, I., & Wen, Z. (2018). *A Tutorial on Thompson Sampling*. Foundations and Trends in Machine Learning / [arXiv:1707.02038](https://arxiv.org/abs/1707.02038)（公开元数据）。
+[^kaufmann_2012_bayes_ucb]: Kaufmann, E., Cappé, O., & Garivier, A. (2012). *On Bayesian Upper Confidence Bounds for Bandit Problems*. AISTATS / [PMLR v22](https://proceedings.mlr.press/v22/kaufmann12.html)（公开元数据）。
+[^hong_2022_hierarchical]: Hong, J., Kveton, B., Zaheer, M., & Ghavamzadeh, M. (2022). *Hierarchical Bayesian Bandits*. AISTATS / [PMLR v151](https://proceedings.mlr.press/v151/hong22c.html)（公开元数据）。
