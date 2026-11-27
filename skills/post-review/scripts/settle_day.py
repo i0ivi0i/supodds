@@ -40,6 +40,9 @@ except ImportError as exc:  # pragma: no cover
 BJ_TZ = timezone(timedelta(hours=8))
 CLASSES: Tuple[str, str, str] = ("H", "D", "A")
 CN_TO_CLASS = {"胜": "H", "主胜": "H", "平": "D", "平局": "D", "负": "A", "客胜": "A"}
+VALID_1X2_SHADOW_DIRS = frozenset(CN_TO_CLASS) | {"主不败", "客不败"}
+VALID_BANDIT_MODES = frozenset({"bayes_ucb", "contextual_ts"})
+_DRAFT_ID_RE = re.compile(r"^H\d+$")
 VALID_RESIDUAL_CATEGORIES = frozenset({"Noise", "Gap-1", "Gap-2", "Gap-3"})
 REQUIRED_FIVE_DIMS = (
     "levitt_bias",
@@ -75,6 +78,14 @@ _CHINESE_LINES: Tuple[Tuple[str, float], ...] = (
 
 def _clean_str(val: Any) -> str:
     return "" if val is None else str(val).strip()
+
+
+def _normalize_wiki_page(raw: Any) -> str:
+    s = _clean_str(raw).replace("\\", "/")
+    for prefix in ("./", "skills/deep-analysis/wiki/", "deep-analysis/wiki/", "wiki/"):
+        if s.startswith(prefix):
+            s = s[len(prefix):]
+    return s
 
 
 def _is_truthy(val: Any) -> bool:
@@ -491,6 +502,8 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
     dec = ms.get("decision") if isinstance(ms.get("decision"), dict) else {}
     picks = ca.get("picks") if isinstance(ca.get("picks"), dict) else {}
     conf = dec.get("conformal") if isinstance(dec.get("conformal"), dict) else {}
+    wiki_scan = ms.get("wiki_scan") if isinstance(ms.get("wiki_scan"), dict) else {}
+    wiki_hits = ms.get("wiki_hits") if isinstance(ms.get("wiki_hits"), list) else []
     steps = ms.get("ten_steps") if isinstance(ms.get("ten_steps"), list) else []
     falsifiers_raw = ms.get("falsifiers") if isinstance(ms.get("falsifiers"), list) else []
     research = dref.get("research") if isinstance(dref.get("research"), dict) else {}
@@ -534,6 +547,57 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
     if steps_cnt < 10:
         issues.append(f"steps={steps_cnt}")
 
+    raw_matched = wiki_scan.get("matched")
+    if isinstance(raw_matched, bool):
+        ws_matched = 0
+    elif isinstance(raw_matched, int):
+        ws_matched = raw_matched
+    else:
+        m_int = re.match(r"^\s*(\d+)", _clean_str(raw_matched))
+        ws_matched = int(m_int.group(1)) if m_int else 0
+    needs_bandit = ws_matched >= 3
+    if not needs_bandit:
+        pb_hits_cnt = 0
+        for h in wiki_hits:
+            if isinstance(h, dict) and _normalize_wiki_page(h.get("page")).startswith("playbooks/"):
+                pb_hits_cnt += 1
+                if pb_hits_cnt >= 3:
+                    needs_bandit = True
+                    break
+    raw_shadows = wiki_scan.get("shadow_candidates")
+    has_shadow_list = isinstance(raw_shadows, list)
+    shadows_structured = has_shadow_list and all(
+        isinstance(x, dict) and bool(_clean_str(x.get("page"))) and bool(_clean_str(x.get("direction")))
+        for x in raw_shadows
+    )
+    exp_mode = _clean_str(wiki_scan.get("exploration_mode")).lower()
+    bandit_wired = bool(
+        exp_mode in VALID_BANDIT_MODES
+        and _clean_str(wiki_scan.get("context_bucket"))
+        and _clean_str(wiki_scan.get("residual_selected"))
+        and shadows_structured
+    )
+    bandit_status = "na" if not needs_bandit else ("ok" if bandit_wired else "missing")
+    shadow_items = [x for x in raw_shadows if isinstance(x, dict)] if has_shadow_list else []
+    draft_shadow_set: set[str] = set()
+    for sh in shadow_items:
+        pg = _clean_str(sh.get("page"))
+        if _DRAFT_ID_RE.match(pg):
+            sh_dir = re.sub(r"[（(][^）)]*[）)]$", "", _clean_str(sh.get("direction"))).strip()
+            if sh_dir in VALID_1X2_SHADOW_DIRS:
+                draft_shadow_set.add(pg)
+    va_status = _clean_str(conf.get("venn_abers_status")).lower()
+    conf_va = conf.get("venn_abers_overlap")
+    ca_va = ca.get("venn_abers_overlap")
+    conf_va_ok = isinstance(conf_va, bool)
+    ca_va_ok = isinstance(ca_va, bool)
+    if va_status == "ok":
+        missing_va_overlap = not (conf_va_ok and ca_va_ok and conf_va == ca_va)
+        va_overlap: Optional[bool] = conf_va if (conf_va_ok and (not ca_va_ok or conf_va == ca_va)) else (ca_va if ca_va_ok else None)
+    else:
+        missing_va_overlap = False
+        va_overlap = conf_va if conf_va_ok else (ca_va if ca_va_ok else None)
+
     return {
         "match_id": _clean_str(ident.get("matchId") or wr.get("matchId") or card_path.stem),
         "league": _clean_str(ident.get("league")),
@@ -561,6 +625,13 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
             "set_size": conf.get("set_size", ca.get("conformal_set_size")),
             "prediction_set": conf.get("prediction_set"),
             "alpha_t": conf.get("alpha_t"),
+            "venn_abers_overlap": va_overlap,
+            "missing_va_overlap": missing_va_overlap,
+        },
+        "governance": {
+            "bandit_status": bandit_status,
+            "shadow_count": len(shadow_items),
+            "draft_shadow_ids": sorted(draft_shadow_set),
         },
         "falsifiers": falsifiers,
     }
@@ -610,12 +681,29 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     if mask_scores:
         compact_cards = []
         conservation_issues: List[Dict[str, Any]] = []
+        matched_ge3_count = bandit_wired_count = shadow_total = va_overlap_count = missing_va_overlap_count = 0
+        missing_bandit_ids: List[str] = []
+        all_draft_shadows: set[str] = set()
         for mid in ordered_ids:
             c = cards_by_id[mid]
             sr = sched_by_id.get(mid, {})
             if not c["conservation_ok"]:
                 conservation_issues.append({"match_id": mid, "issues": c["conservation_issues"]})
-            compact_cards.append({
+            gov = c["governance"]
+            if gov["bandit_status"] != "na":
+                matched_ge3_count += 1
+                if gov["bandit_status"] == "ok":
+                    bandit_wired_count += 1
+                else:
+                    missing_bandit_ids.append(mid)
+            shadow_total += gov["shadow_count"]
+            all_draft_shadows.update(gov["draft_shadow_ids"])
+            va_ov = c["conformal"]["venn_abers_overlap"]
+            if va_ov is True:
+                va_overlap_count += 1
+            if c["conformal"]["missing_va_overlap"]:
+                missing_va_overlap_count += 1
+            card_row: Dict[str, Any] = {
                 "code": sr.get("code", ""),
                 "id": mid,
                 "lg": c["league"] or sr.get("league", ""),
@@ -623,13 +711,17 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 "ko": (c["kickoff_time"] or sr.get("kickoff", "")).replace("2026-", ""),
                 "cut": c["odds_cutoff"],
                 "ok": c["conservation_ok"],
+                "b": gov["bandit_status"],
                 "st": f"{c['ten_steps_count']}/10,W{c['w_tags_count']}",
                 "picks": [c["picks"]["1x2_primary"], c["picks"]["1x2_secondary"], c["picks"]["ah"]],
                 "p": c["probabilities"],
                 "conf": c["confidence"],
                 "lac": [c["conformal"]["tier"], c["conformal"]["set_size"]],
                 "f": c["falsifiers"],
-            })
+            }
+            if va_ov is not None:
+                card_row["va_ov"] = va_ov
+            compact_cards.append(card_row)
         return {
             "status": "ok",
             "phase": "audit",
@@ -640,6 +732,15 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "card_count": len(compact_cards),
             "conservation_all_ok": len(conservation_issues) == 0,
             "conservation_issues": conservation_issues,
+            "governance_audit": {
+                "matched_ge3_count": matched_ge3_count,
+                "bandit_wired_count": bandit_wired_count,
+                "missing_bandit_ids": missing_bandit_ids,
+                "shadow_total": shadow_total,
+                "draft_shadow_ids": sorted(all_draft_shadows),
+                "va_overlap_count": va_overlap_count,
+                "missing_va_overlap_count": missing_va_overlap_count,
+            },
             "missing_cards": [{"code": m["code"], "id": m["match_id"], "lg": m["league"], "m": f"{m['home']} vs {m['away']}", "tag": m["tag"]} for m in missing_cards],
             "cards": compact_cards,
         }

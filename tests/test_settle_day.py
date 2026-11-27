@@ -377,5 +377,142 @@ class TestRenderAntiSlopGateAndTwoPhaseSandbox(unittest.TestCase):
             )
 
 
+class TestPureOddsGovernanceAudit(unittest.TestCase):
+    @staticmethod
+    def _write_card(
+        cards_dir: pathlib.Path,
+        mid: str,
+        wiki_scan_yaml: str,
+        conformal_yaml: str,
+        wiki_hits_yaml: str = "[]",
+        ca_va_line: str = "",
+    ) -> None:
+        (cards_dir / f"{mid}.yaml").write_text(
+            f"worker_receipt: {{ state: 'completed', matchId: '{mid}', last_tool: 'finish_ontology_task' }}\n"
+            "announce:\n"
+            "  comprehensive_assessment:\n"
+            "    picks: { 1x2_primary: '胜', 1x2_secondary: '平', ah: '主队A -0.5', ou: '首选大2.5; 次选小2.5' }\n"
+            "    oo_epc_probabilities: '胜 55.0% / 平 25.0% / 负 20.0%'\n"
+            "    confidence: '中'\n"
+            + (f"    {ca_va_line}\n" if ca_va_line else "")
+            + "  memory_summary:\n"
+            f"    identity: {{ matchId: '{mid}', league: '英超', homeTeam: '主队A', awayTeam: '客队B', kickoffTime: '2026-11-29 01:45' }}\n"
+            f"    wiki_scan: {wiki_scan_yaml}\n"
+            f"    wiki_hits: {wiki_hits_yaml}\n"
+            "    data_ref: { odds_cutoff: '2026-11-28T20:00:00+08:00', seven_tables_zero_truncation: true, constraints_failed: [], resolve_truncated: false }\n"
+            f"    decision: {{ primary: '胜', secondary: '平', probabilities: {{ home: 0.55, draw: 0.25, away: 0.20 }}, conformal: {conformal_yaml} }}\n"
+            "    ten_steps:\n"
+            + "".join(f"      - {{ step: {i}, answer: '[W1] ok' }}\n" for i in range(1, 11)),
+            encoding="utf-8",
+        )
+
+    def test_audit_flags_missing_bandit_or_missing_shadow_list_and_stale_va(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周六001 | 3092001 | 英超 | 主队A | 客队B | 2026-11-29 01:45 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "| 周六002 | 3092002 | 英超 | 主队C | 客队D | 2026-11-29 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周六003 | 3092003 | 英超 | 主队E | 客队F | 2026-11-29 04:00 | 已完场 (0:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周六004 | 3092004 | 英超 | 主队G | 客队H | 2026-11-29 05:00 | 已完场 (2:1, 半1:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            # Card 1: matched=4, missing exploration_mode + venn_abers_status='ok' missing venn_abers_overlap
+            self._write_card(
+                cards,
+                "3092001",
+                "{ table: 'index.md#三', rows: 9, matched: 4 }",
+                "{ tier: 'HIGH_CONVICTION', set_size: 1, venn_abers_status: 'ok' }",
+            )
+            # Card 2: matched=4, omits shadow_candidates + split-brain VA overlap (conf=false, ca omitted)
+            self._write_card(
+                cards,
+                "3092002",
+                "{ table: 'index.md#三', rows: 9, matched: 4, exploration_mode: 'bayes_ucb', context_bucket: 'top5:even_shallow', residual_selected: 'playbooks/head-fake.md' }",
+                "{ tier: 'DUAL_NEEDED', set_size: 2, venn_abers_status: 'ok', venn_abers_overlap: false }",
+            )
+            # Card 3: bare-string shadow_candidates copied from bayesian_select_playbooks -> rejected!
+            self._write_card(
+                cards,
+                "3092003",
+                "{ table: 'index.md#三', rows: 9, matched: 3, exploration_mode: 'bayes_ucb', context_bucket: 'top5:mid', residual_selected: 'playbooks/head-fake.md', shadow_candidates: ['playbooks/reverse-inducement.md'] }",
+                "{ tier: 'DUAL_NEEDED', set_size: 2, venn_abers_status: 'ok', venn_abers_overlap: false }",
+                ca_va_line="venn_abers_overlap: false",
+            )
+            # Card 4: under-reported matched=2 yet 3 prefixed playbook wiki_hits -> still caught!
+            self._write_card(
+                cards,
+                "3092004",
+                "{ table: 'index.md#三', rows: 9, matched: 2 }",
+                "{ tier: 'DUAL_NEEDED', set_size: 2, venn_abers_status: 'unready' }",
+                wiki_hits_yaml="[{page: 'skills/deep-analysis/wiki/playbooks/a.md'}, {page: 'wiki/playbooks/b.md'}, {page: 'playbooks/c.md'}]",
+            )
+            res = _MOD.run_day(root, "2026-11-28", "audit")
+            self.assertEqual(res["status"], "ok")
+            self.assertTrue(res["scores_masked"])
+            ga = res["governance_audit"]
+            self.assertEqual(ga["matched_ge3_count"], 4)
+            self.assertEqual(ga["bandit_wired_count"], 0)
+            self.assertEqual(ga["missing_bandit_ids"], ["3092001", "3092002", "3092003", "3092004"])
+            # Card 1 missing both + Card 2 split-brain (missing comprehensive_assessment mirror) = 2
+            self.assertEqual(ga["missing_va_overlap_count"], 2)
+            self.assertEqual([c["b"] for c in res["cards"]], ["missing", "missing", "missing", "missing"])
+            dumped = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
+            self.assertNotIn("full_time", dumped)
+            self.assertNotIn("2:0", dumped)
+
+    def test_audit_passes_wired_bandit_valid_draft_shadows_and_va_overlap(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周六001 | 3092011 | 英超 | 主队A | 客队B | 2026-11-29 01:45 | 未开赛 | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            self._write_card(
+                cards,
+                "3092011",
+                "{ table: 'index.md#三', rows: 9, matched: 4, exploration_mode: 'bayes_ucb', context_bucket: 'top5:even_shallow', residual_selected: 'playbooks/head-fake.md', shadow_candidates: [{ page: 'H1', direction: '主不败（受让端）' }, { page: 'H7', direction: '受让不败' }, { page: 'playbooks/reverse-inducement.md', direction: '主不败' }] }",
+                "{ tier: 'DUAL_NEEDED', set_size: 2, venn_abers_status: 'ok', venn_abers_overlap: true }",
+                ca_va_line="venn_abers_overlap: true",
+            )
+            res = _MOD.run_day(root, "2026-11-28", "audit")
+            ga = res["governance_audit"]
+            self.assertEqual(ga["matched_ge3_count"], 1)
+            self.assertEqual(ga["bandit_wired_count"], 1)
+            self.assertEqual(ga["missing_bandit_ids"], [])
+            self.assertEqual(ga["shadow_total"], 3)
+            # H1 (valid 1X2 '主不败') counted; H7 (AH-only '受让不败') excluded matching sync.py!
+            self.assertEqual(ga["draft_shadow_ids"], ["H1"])
+            self.assertEqual(ga["va_overlap_count"], 1)
+            self.assertEqual(ga["missing_va_overlap_count"], 0)
+            self.assertEqual(res["cards"][0]["b"], "ok")
+            self.assertTrue(res["cards"][0]["va_ov"])
+
+    def test_audit_legacy_cards_stay_under_8kb_utf8_and_conservation_ok(self) -> None:
+        res = _MOD.run_day(_REPO_ROOT, "2026-11-26", "audit")
+        self.assertEqual(res["status"], "ok")
+        self.assertTrue(res["scores_masked"])
+        self.assertTrue(res["conservation_all_ok"])
+        self.assertIn("governance_audit", res)
+        ga = res["governance_audit"]
+        self.assertGreaterEqual(ga["matched_ge3_count"], 1)
+        self.assertEqual(ga["bandit_wired_count"], 0)
+        dumped = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
+        self.assertLess(len(dumped.encode("utf-8")), 5500)
+
+
 if __name__ == "__main__":
     unittest.main()

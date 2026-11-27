@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-26T09:15:00Z"
+  at: "2026-11-27T07:15:00Z"
 sources:
   - id: sadinle_2019_lac
     resource: https://doi.org/10.1080/01621459.2017.1395341
@@ -48,7 +48,7 @@ not:
     instead: "在 conformal_predict_1x2 中并行计算 Mondrian 类别覆盖率，当平局样本数达标且平局条件覆盖低于 (1-α_t - 0.15) 时触发 draw_under_coverage_alert，驱动推演第 9 步开展冷平三端复核。"
   - term: 【本地策略】将共形预测集合 C(X) 或 Venn-Abers 区间当作胜负方向预测或一票否决死阈值
     why: 共形预测提供的是基于历史去水概率分布的有限样本覆盖保证与认知不确定性度量，不感知亚盘退水、临盘洗盘或主副盘背离等做市博弈结构；且三端 1-vs-rest Venn-Abers 各自保序求解，区间端不强制加和为 1.0。
-    instead: "仅用 |C|=3 约束赛前信心封顶「中」与稳健 2 串 1 核心胆排除（不缩减 7 列表 N 场全量交付），胜负首选/次选仍由庄家三端对质决定。"
+    instead: "仅用 |C|=3 与无参数 Venn-Abers 全对手区间重叠（top1_lo_vs_other_max_hi_overlap == true）约束赛前信心封顶「中」与稳健/次稳对冲 2 串 1 排除（不缩减 7 列表 N 场全量交付）；高赔深盘早盘变盘盲区由微结构领滞标签 [⚡领先盘背离] 协同守卫，胜负首选/次选仍由庄家三端对质决定。"
 ---
 
 # 共形预测（LAC / Mondrian / ACI）与 Inductive Venn-Abers 多概率校准边界
@@ -71,7 +71,8 @@ not:
 Vovk & Petej (2014) 提出的 Venn-Abers 预测器对二元分类评分运行 **Pool Adjacent Violators（PAV）保序回归**，这与本仓 [corp-calibration-decomposition](corp-calibration-decomposition.md)（Dimitriadis et al., 2021 CORP）使用完全相同的数学底座：[^vovk_2014_venn_abers]
 
 - 对每个类别 $k\in\{H,D,A\}$，在严格早于当前截断时点 `cutoff_time - 3h` 的 $n_{\text{cal}}\ge 50$ 条因果历史点上分别假设测试点标签 $y^*\in\{0,1\}$ 拟合一次 1D PAV，并以 Laplace $m=1$ 平滑（$(\sum y + 1)/(n_{\text{blk}}+2)$）确保校准区间 $[p_{\text{low}}, p_{\text{high}}]$ 严格落在开区间 $(0,1)$。
-- 区间宽度 $p_{\text{high}}-p_{\text{low}}$ 度量当前预测的认知不确定性（Epistemic Uncertainty）；需注意 1-vs-rest 三端各自独立保序求解，三端区间中点不强制加和为 $1.0$。
+- 区间宽度 $p_{\text{high}}-p_{\text{low}}$ 度量当前预测的认知不确定性（Epistemic Uncertainty）；需注意 1-vs-rest 三端各自独立保序求解，三端区间中点不强制加和为 $1.0$，且原始排序第 3 项的校准上界 $p_{\text{high}}(\text{top3})$ 在实盘中可能高于第 2 项。
+- **无参数全对手保序占优检验（`top1_lo_vs_other_max_hi_overlap`）**：不设任何拍脑袋宽度魔数，直接检验领先项校准下界是否严格高于其余两项的最高校准上界：$p_{\text{low}}(\text{top1}) \le \max_{c\ne\text{top1}} p_{\text{high}}(c)$。一旦重叠为 `true`（卡内透出为 `venn_abers_overlap: true`），表明保序校准尚未确立单边优势，赛前信心封顶「中」且禁入「稳健 2 串 1」与「次稳对冲 2 串 1」（但仍绝不充当 1X2 方向一票否决死阈值；深盘早盘价格发现盲区则交由 `[⚡领先盘背离]` 协同守卫）。
 
 ---
 
