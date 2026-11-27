@@ -1,0 +1,237 @@
+worker_receipt: { state: "completed", matchId: "2993884", evo_task_id: "task_425b1578d93e4bb695ba35aecfbbd6a6", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-27/2993884.db", db_sha256: "af83e7a84ef3bdeba366b3125bf10dbd17384499726fb79597a0e3b22e1e845c" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五006 | 2993884 | 威尼斯 vs 博洛尼亚 | 开球 2026-11-28 03:45 | 分析 2026-11-27 22:22
+    picks:
+      1x2_primary: 平
+      1x2_secondary: 负
+      ah: 主 +0.25
+      ou: 首选 小 2.25; 次选 大 2.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 30.7% / 平 30.0% / 负 39.2%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 残差树draw-compression-lock压过未达40%去泡沫线主树，1X2选平/负(覆盖69.27%)配亚盘主+0.25与小2.25，高熵|C|=3定低信心禁串关
+    - q1(主3客5伤/0首发)+q2/q7(20/20升客压平3.10-3.24)+q3/q5(7/7主低客高-0.25@1.13<w_fair1.166)+q4/q6(6/7退2.25)->OO-EPC(30.7/30.0/39.2)+con…
+    doubts:
+    - head-fake(not:#1回吐11.8%<30%已证伪)及multi-book去泡沫正路(7/7恢复-0.25且w_actual<w_fair、19:25后177回压2.58->2.50，若博洛尼亚靠实力0:1小胜则次选负接住)
+    contradictions:
+    - 外围欧亚(-0.036)、亚大、欧大三组一致指向低分胶着；唯体彩1.90逆外围矛盾，依Levitt&Constantinou隔离。
+    confidence: 低
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    risks:
+    - 无首发且|C|=3高熵；见满锁平+低公允冲突，可能错在客0:1硬穿或主1:0；主胜最弱；敢控低信心禁串关；>=15%压测用平+负对冲。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2993884'
+      league: 意甲
+      homeTeam: 威尼斯
+      awayTeam: 博洛尼亚
+      kickoffTime: 2026-11-28 03:45
+      analysisTime: 2026-11-27 22:22
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让浅盘(-0.25) ; half_refund
+      ou_tier: 小球锁死(<=2.25)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: residual
+      conflict_reason: Bandit初排primary=multi-book-consensus-collapse、residual=head-fake；先核head-fake触发not:#1(回吐11.8%<30%且终水1.13>=1.02)证伪舍弃，按工位3顺位启首个HEALTHY影子draw-compression-lock作残差树；π_客39.23%未达40%去泡沫线且满锁平共振(五巨头平3.10-3.24+π_客<40.5%+小2.25)叠体彩1.90剪刀差，残差树胜出放行平局居首、次选负护第一概率
+      context_bucket: top5:even_shallow
+      exploration_mode: bayes_ucb
+      residual_selected: playbooks/draw-compression-lock.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主不败
+      - page: H6
+        direction: 平
+      - page: H5
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 核not:#1/#2：7/7恢复-0.25且w_actual1.13<w_fair1.166，隔离1129不盲否；但π_客39.23%<40%未达去泡沫线
+      trigger: 177客39.23%居首、47实盘低公允且19:25后回弹，vs1129逆砸1.90
+      effect: 锁定客胜为次选对冲，不因体彩剪刀差抹杀第一概率项
+    - role: residual
+      page: playbooks/draw-compression-lock.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 平
+      not_check: 核not:#1-#5全未触及：π_客39.23%<40.5%、五巨头平3.10-3.24、OU2.25、主-平仅+0.69pp<3pp
+      trigger: 客让-0.5退-0.25触0回踩1.13+五巨头平<=3.24+6/7大小球退2.25
+      effect: 满锁平共振压过未达40%去泡沫线主树，放行平居首并守主+0.25
+    market_vector:
+      ah_line_water: t0(11-09)-0.25@0.83(47)/-0.5@1.03(3)->t_ext1(19:25)0@0.80(47)/19:01 -0.25@1.17->t_latest(22:06)-0.25@1.13(47)/1.09(3)/1.06(1)
+      euro_1x2: t0 3.35/3.52/2.10(177)->t_ext1(19:25)3.08/3.20/2.58->t_latest(22:06)3.17/3.24/2.50(177); 2.90/3.10/2.38(115); 3.15/3.20/2.42(545)
+      ou_line_water: t0 2.75@0.99/0.80(47),2.5@0.83/1.03(3)->t_ext1(11-26)2.25@0.82(47)->t_latest(22:06)2.25@0.88/1.04(47),2.25@0.89/0.99(3)
+      tier_divergence: 尖锐177(3.17/3.24/2.50)与必发2(3.25/3.30/2.54)及商业20/20全升客赔；体彩1129逆砸客胜(2.00->1.90,返87.8%)成反向剪刀差
+      tension_scalars:
+        delta_p_pin: -6.62%（客胜45.85%->39.23%，平+3.70%至30.04%，主+2.92%至30.73%）
+        revert_ratio: '11.8%(47同盘-0.25:0.83->1.17->1.13) | delta_w_late: 0.00(47/3/1)/+0.07(8) | delta_over_late: -0.01(47)/-0.02(3)'
+        ah_euro_gap: -3.6%（客-0.25实盘1.13 vs 公允w_fair=1.166，残差-0.036）
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_425b1578d93e4bb695ba35aecfbbd6a6
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-27/2993884.db
+      db_sha256: af83e7a84ef3bdeba366b3125bf10dbd17384499726fb79597a0e3b22e1e845c
+      odds_cutoff: '2026-11-27T22:12:01+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛1/伤停8/阵容0)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_2993884", count_event_id: "q1_2993884", result: "ok; truncated=false; lineup=0 valid_empty" }
+        - { dimension: "欧指21家全周期合一视图", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2993884", count_event_id: "q2_2993884", result: "ok; truncated=false; 21/21 FULL" }
+        - { dimension: "亚盘7CID外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2993884", count_event_id: "q3_2993884", result: "ok; truncated=false; 7/7 FULL" }
+        - { dimension: "大小球7CID外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2993884", count_event_id: "q4_2993884", result: "ok; truncated=false; 7/7 FULL" }
+        - { dimension: "亚盘变盘7CID关键帧全序列", table: "亚盘变盘", expected_rows: 51, observed_rows: 51, state: "present", event_id: "q5_2993884", count_event_id: "q3_2993884", result: "ok; truncated=false; 304 total" }
+        - { dimension: "大小球变盘7CID关键帧全序列", table: "大小球变盘", expected_rows: 50, observed_rows: 50, state: "present", event_id: "q6_2993884", count_event_id: "q4_2993884", result: "ok; truncated=false; 181 total" }
+        - { dimension: "欧指变盘核心5家五窗M4关键帧", table: "欧指变盘", expected_rows: 62, observed_rows: 62, state: "present", event_id: "q7_2993884", count_event_id: "q2_2993884", result: "ok; truncated=false; 1145 total" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2993884+2026-11-27 22:22
+        analysis_phase: prematch
+        odds_companies_time: prematch；采集2026-11-27T22:12:01+08:00；欧指FULL(21/21)最新22:09，亚盘7/7最新22:06，大小球7/7最新22:09
+        injury_source: 球队基本情况Query#1：比赛信息1行、伤停8行（主3客5）、阵容0行（赛前约5.6h未发）
+    decision:
+      context:
+        injury_verification: 主威尼斯3伤(双中卫+右中场)客博洛尼亚5伤(双边卫+后腰+中锋疑似)；首发0行未发，盘赔已提前消化
+        motivation: 意甲常规联赛均势博弈；两队边防与中轴皆有减员，低节奏稳守容错诉求压过对攻
+        not_collected: 按设计不采集
+      primary: 平
+      secondary: 负
+      three_dimensions:
+        winner: 首选平(满锁平共振+VA下界0.400最高)；次选负(177/必发39.23%居首+实盘低公允)；主胜排末
+        margin: 主 +0.25(7/7亚盘主低水0.77-0.82，打平赢半、主胜全赢)
+        total_goals: 首选小 2.25(6/7由2.75/2.5连退2.25，马会2.5小0.75)；次选大 2.25
+      probabilities:
+        home: 0.3073
+        draw: 0.3004
+        away: 0.3923
+        source: 平博177 OO-EPC
+      confidence: 低
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 71
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.333,0.375]/D[0.400,0.500]/A[0.375,0.500]
+        venn_abers_overlap: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让浅盘(-0.25)骨架；-0.5退-0.25触0后7/7守主低客高(1.06-1.14)，实盘1.13低于公允1.166未背离。'
+      evidence: q3/q5：47 t0 11-09 -0.25@0.83->19:01 1.17->19:25 0@0.80->22:06 -0.25@1.13(delta_w=0.00)；7/7主低客高
+    - step: 2
+      name: 欧指
+      answer: '[W2]20/20非体彩全升客赔(0降/20升)且压低平赔至3.10-3.24，19:25后尖锐微回拉客；1129逆砸客1.90成剪刀差。'
+      evidence: q2/q7：177 3.35/3.52/2.10->19:25 3.08/3.20/2.58->22:06 3.17/3.24/2.50；2必发3.25/3.30/2.54；1129 3.35/3.18/1.90
+    - step: 3
+      name: 大小球
+      answer: '[W2]6/7由2.75/2.5连退两档至2.25锁死小球，马会2.5小0.75极低水；末段delta_over_late近零稳定低预期。'
+      evidence: q4/q6：47 2.75@0.99->2.5->2.25@0.88/1.04(delta=-0.01)；3皇冠2.5->2.25@0.89/0.99(delta=-0.02)；48马会2.5@0.95/0.75
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 意甲均势浅盘防Tversky小数与Gilovich热手；依Ren&Susnjak均势局基本面弱化，由庄家盘赔主权接管。
+      evidence: q1：2993884意甲威尼斯vs博洛尼亚03:45；历史冷启动意甲10/19(52.6%)，禁凭客队名气追低赔
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主3客5对称减员贴【定价已消化】。'
+      evidence: q1：主伤科雷亚/斯维科(疑)/巴托尔法；客伤阿祖齐/霍尔姆/恩内姆(疑)/德西尔维斯特里/米兰达；欧亚早盘已计价
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]外围欧亚(-0.036)、亚大、欧大三组一致指向低分胶着；唯体彩1.90逆外围矛盾，依Levitt&Constantinou隔离。'
+      evidence: w_fair(-0.25)=1.166 vs 47实盘1.13；满锁平共振未触draw-compression-lock not:#1/#2，隔离1129高抽水自保
+    - step: 8
+      name: 变动
+      answer: 早中盘三市场同步去客热(客升+平压+OU退2.25)，19:25触平手后尖锐止跌回稳-0.25但无杀水回踩，回吐仅11.8%。
+      evidence: q5/q6/q7：177/2/545/281于19:25-22:06窄幅企稳，47/3/1亚盘delta_w_late=0.00，大小球锁2.25未反升
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜去水39.23%居首但满锁平共振放行平居首；主胜仅超平0.69pp且临盘升赔弱于平负；|C|=3与VA重叠封低信心。'
+      evidence: OO-EPC 30.73%/30.04%/39.23%；VA D[0.400,0.500]下界最高且overlap=true；conformal HIGH_ENTROPY_NO_PARLAY
+    - step: 10
+      name: 风险
+      answer: 无首发且|C|=3高熵；见满锁平+低公允冲突，可能错在客0:1硬穿或主1:0；主胜最弱；敢控低信心禁串关；>=15%压测用平+负对冲。
+      evidence: F1临盘客-0.25压<=0.95或平赔>=3.45；F2首发客双边卫全复出且OU升回2.5大低水；1X2双选平+负覆盖69.27%
+    mechanism:
+      graph_genes: '[draw-compression-lock.md, multi-book-consensus-collapse.md, crushing-vig-suppression.md, H6, H5] | 演绎链：客让-0.5退-0.25高水+五巨头平<=3.24+OU2.25锁死->满锁平共振放行平居首；隔离1129(1.90)剪刀差并凭47低公允保客胜次选'
+      contract_card:
+        selection_and_exclusion: 首选平(满锁平共振+平去水+3.70pp居增幅第一+VA下界0.400最高)；次选负(20/20客低主高、177/必发39.23%第一、47水1.13<公允1.166)；排除主胜因19:25后全线升赔、π_主-π_平仅+0.69pp未达体制B
+        key_decision: 残差树draw-compression-lock压过未达40%去泡沫线主树，1X2选平/负(覆盖69.27%)配亚盘主+0.25与小2.25，高熵|C|=3定低信心禁串关
+        bookmaker_hypothesis: 【假设】国内封闭池1129因散户追客队名气压至1.90，外围将客让由-0.5退-0.25挂1.13高水并锁死2.25小球与3.10-3.24平赔；在假设上盘仍聚筹下，0:0/1:1平局可没收亚盘客半注并通杀1X2客热池
+        competing_explanation: head-fake(not:#1回吐11.8%<30%已证伪)及multi-book去泡沫正路(7/7恢复-0.25且w_actual<w_fair、19:25后177回压2.58->2.50，若博洛尼亚靠实力0:1小胜则次选负接住)
+        net_payout_logic: 依Levitt净赔付极小化与Constantinou四分盘清算，-0.25平局收上盘半注付下盘半注、叠加1X2压平控敞口，对冲客胜穿仓同时避免主胜低概率全赔风险
+        evo_block: 【无违背·全量通过】21/21 block约束全核销；1129(3.35/3.18/1.90返87.8%) vs 177(3.17/3.24/2.50返97.7%)逆向剪刀差C_away=-1仅作雷达隔离，未混入8核去水
+        derivation_chain: q1(主3客5伤/0首发)+q2/q7(20/20升客压平3.10-3.24)+q3/q5(7/7主低客高-0.25@1.13<w_fair1.166)+q4/q6(6/7退2.25)->OO-EPC(30.7/30.0/39.2)+conformal(|C|=3,VA D最高下界)+Bandit->平/负+主+0.25
+    falsifiers:
+    - id: F1
+      statement: 临盘博洛尼亚客胜获资金实质回压并打破锁平格局
+      metric: 平博47 -0.25客水及五巨头平赔
+      trigger: 47客水压至<=0.95或升回-0.5，且五巨头平赔全线反弹>=3.45
+      deadline: 2026-11-28 03:30
+      source: 亚盘变盘/欧指变盘(47/177)
+    - id: F2
+      statement: 正式首发公布博洛尼亚边防与中锋核心全复出且盘口转开放
+      metric: 22人首发名单及大小球主盘
+      trigger: 首发显示霍尔姆/米兰达/恩内姆复出且主流大小球升回2.5大球<=0.88
+      deadline: 2026-11-28 03:15
+      source: 球队基本情况(阵容)/大小球变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为临盘首发证实博洛尼亚伤员影响大于预期且威尼斯主场借双边卫漏洞1:0抢得先手，在2.25小球框架下客队未能扳平，导致主胜打出击穿平+负双选。
