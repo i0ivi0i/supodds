@@ -55,6 +55,25 @@ class TestAsianHandicapAndOverUnderMath(unittest.TestCase):
         self.assertEqual(r["parse_status"], "manual_check_required")
         self.assertIsNone(r["credit"])
 
+    def test_sporttery_hcap_direct_settle_ah_and_raw_json_rejection(self) -> None:
+        # Direct Sporttery [±N]让胜/让平/让负 settlement inside settle_ah (never inverted by team prefix)
+        r_p1 = _MOD.settle_ah("[+1]让胜", "主队A", "客队B", 0, 0)
+        self.assertEqual((r_p1["parse_status"], r_p1["result"], r_p1["credit"], r_p1["denom"]), ("ok", "full_win", 1.0, 1))
+        r_m1 = _MOD.settle_ah("主队A [-1]让负", "主队A", "客队B", 0, 0)
+        self.assertEqual((r_m1["parse_status"], r_m1["result"], r_m1["credit"], r_m1["denom"]), ("ok", "full_win", 1.0, 1))
+        r_eq_hit = _MOD.settle_ah("【-1】让平", "主队A", "客队B", 1, 0)
+        self.assertEqual((r_eq_hit["parse_status"], r_eq_hit["result"], r_eq_hit["credit"]), ("ok", "full_win", 1.0))
+        r_eq_miss = _MOD.settle_ah("【-1】让平", "主队A", "客队B", 2, 0)
+        self.assertEqual((r_eq_miss["parse_status"], r_eq_miss["result"], r_eq_miss["credit"]), ("ok", "full_loss", 0.0))
+
+        # Raw unpacked compact JSON missing announce.memory_summary MUST fail _extract_card explicitly
+        with tempfile.TemporaryDirectory() as td:
+            raw_card = pathlib.Path(td) / "2981563.yaml"
+            raw_card.write_text('{"meta":{"matchId":"2981563"},"picks":{"1x2_primary":"平"}}', encoding="utf-8")
+            ext = _MOD._extract_card(raw_card)
+            self.assertIn("parse_error", ext)
+            self.assertIn("announce.memory_summary", ext["parse_error"])
+
     def test_ou_strict_and_coverage_separation(self) -> None:
         ou = _MOD.settle_ou("首选大3.0; 次选小3.25", 2, 1, published_in_recommend=False)
         self.assertFalse(ou["published_in_recommend"])
@@ -512,6 +531,266 @@ class TestPureOddsGovernanceAudit(unittest.TestCase):
         self.assertEqual(ga["bandit_wired_count"], 0)
         dumped = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
         self.assertLess(len(dumped.encode("utf-8")), 5500)
+
+
+class TestParlaysAndZeroMissNullableRendering(unittest.TestCase):
+    def _write_settled_card(self, cards: pathlib.Path, mid: str, home: str, away: str, primary: str, secondary: str, ah: str) -> None:
+        (cards / f"{mid}.yaml").write_text(
+            f"worker_receipt: {{ state: 'completed', matchId: '{mid}', ontology_version: 'ontology_v10', last_tool: 'finish_ontology_task' }}\n"
+            "announce:\n"
+            "  comprehensive_assessment:\n"
+            f"    picks: {{ 1x2_primary: '{primary}', 1x2_secondary: '{secondary}', ah: '{ah}', ou: '首选小2.5; 次选小2.25' }}\n"
+            "    oo_epc_probabilities: '胜 34.0% / 平 33.0% / 负 33.0%'\n"
+            "    confidence: '中'\n"
+            "  memory_summary:\n"
+            "    card_version: 3\n"
+            f"    identity: {{ matchId: '{mid}', league: '欧国联', homeTeam: '{home}', awayTeam: '{away}', kickoffTime: '2026-11-29 03:00' }}\n"
+            "    wiki_scan: { table: 'index.md#三', rows: 9, matched: 1 }\n"
+            "    wiki_hits: []\n"
+            "    data_ref: { ontology_version: 'ontology_v10', odds_cutoff: '2026-11-29T01:00:00+08:00', seven_tables_zero_truncation: true, constraints_failed: [], resolve_truncated: false, task_completion: { status: 'completed', verified_by: 'finish_ontology_task' }, research: { analysis_phase: 'prematch' } }\n"
+            "    decision:\n"
+            f"      primary: '{primary}'\n"
+            f"      secondary: '{secondary}'\n"
+            "      probabilities: { home: 0.34, draw: 0.33, away: 0.33 }\n"
+            "      conformal: { status: 'insufficient_calibration', prediction_set: null, tier: null, venn_abers_status: 'unready', venn_abers_overlap: null }\n"
+            "    ten_steps:\n"
+            + "".join(f"      - {{ step: {i}, answer: '[W{min(i, 7)}] ok' }}\n" for i in range(1, 11))
+            + "    falsifiers: [{ id: 'F1', trigger: 't1' }]\n",
+            encoding="utf-8",
+        )
+
+    def test_nonbold_sporttery_parlays_1x2_skip_and_manual_check_exclusion(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日001 | 3093001 | 欧国联 | 主队甲 | 客队乙 | 2026-11-29 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周日002 | 3093002 | 欧国联 | 主队丙 | 客队丁 | 2026-11-29 03:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 胜/平/负点概率（OO-EPC去水） | 庄家诱盘破译 | Polymarket 真实链接 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日001 11-29 03:00 | 主队甲 vs 客队乙 | 首选：**平**｜次选：**胜** | 主队甲 +0.5 | 胜 34.0% / 平 33.0% / 负 33.0% | 锁平 | [官方未开盘] |\n"
+                "| 周日002 11-29 03:00 | 主队丙 vs 客队丁 | 首选：**胜**｜次选：**平** | 主队丙 -1.0 | 胜 54.0% / 平 26.0% / 负 20.0% | 阻上 | [官方未开盘] |\n\n"
+                "- 串关资格说明：本轮 1X2 高熵不足两场，稳健 0 组\n"
+                "- 博高赔混投 2 串 1：主队甲 vs 客队乙 [+1]让胜（1.72） × 主队丙 vs 客队丁 [-1]让胜（2.10）｜联合 15.80%\n"
+                "- **稳健 2 串 1**：周日001 主队甲 vs 客队乙 平局（3.10） × 周日002 主队丙 vs 客队丁 胜（1.80）｜联合 18.00%\n"
+                "- 混投 2 串 1：主队甲 vs 客队乙 特殊角球（2.00） × 主队丙 vs 客队丁 胜（1.80）｜联合 9.00%\n",
+                encoding="utf-8",
+            )
+            self._write_settled_card(cards, "3093001", "主队甲", "客队乙", "平", "胜", "主队甲 0.0")
+            self._write_settled_card(cards, "3093002", "主队丙", "客队丁", "胜", "平", "主队丙 -1.0")
+            parsed = _MOD.parse_meta_md(day / "meta.md", mask_scores=False)
+            self.assertEqual(len(parsed["parlays"]), 3)
+            bundle = _MOD._compute_day_bundle(root, "2026-11-28", mask_scores=False)
+            self.assertEqual(bundle["status"], "ok")
+            ds = bundle["daily_summary"]
+            # Parlay 1: both legs are handicap ([+1]让胜 × [-1]让胜) -> actual parlay_type='2 串 1' (NOT fooled by '混投' label!)
+            # Parlay 2: both legs are 1X2 (平局 × 胜) -> '2 串 1'
+            # Parlay 3: 特殊角球 manual_check_required => excluded from automatic loss denominator!
+            self.assertEqual(ds["parlays_count"], 2)
+            self.assertEqual(ds["parlays_hits"], 2)
+            self.assertEqual(ds["parlays_manual_count"], 1)
+            self.assertEqual(bundle["parlays"][0]["parlay_type"], "2 串 1")
+            self.assertEqual(bundle["parlays"][1]["parlay_type"], "2 串 1")
+
+    def test_zero_miss_zero_evaluated_and_nullable_rates_render_no_none_pct(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日001 | 3093011 | 欧国联 | 主队甲 | 客队乙 | 2026-11-29 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            # AH 0.0 on 1:1 -> push (ah_denom=0 -> ah_rate=None); conformal cold-start -> conformal_raw_rate=None
+            self._write_settled_card(cards, "3093011", "主队甲", "客队乙", "平", "胜", "主队甲 0.0")
+            bundle = _MOD._compute_day_bundle(root, "2026-11-28", mask_scores=False)
+            diag = {
+                "blind_audit_summary": "Aiyer 盲审通过。",
+                "aiyer_verdicts": {"3093011": "F1/F2均未触发"},
+                "hits": {"3093011": "临盘锁平逻辑兑现"},
+                "missed_primary": {},
+                "ah_only_misses": {},
+                "lesson": "冷启动日零失手。",
+                "bayesian_summary": "健康",
+                "evo_summary": "新轨迹 1/30",
+                "strategy_note": "维持现行策略",
+            }
+            md_text, _ = _MOD._build_post_review_markdown(bundle, diag, {}, "待写", "已投递")
+            self.assertNotIn("None%", md_text)
+            self.assertIn("冷启动未就绪", md_text)
+            self.assertIn("零失手复核", md_text)
+            self.assertNotIn("❌ **未中（0 场", md_text)
+            self.assertNotIn("🔄 **反事实分析", md_text)
+
+            # 0 evaluated matches with mean_brier=None/mean_ign=None must emit zero 'None' strings
+            bundle_zero = dict(bundle)
+            bundle_zero["matches"] = []
+            bundle_zero["daily_summary"] = {
+                **bundle["daily_summary"],
+                "evaluated_count": 0, "1x2_primary_hits": 0, "1x2_primary_rate": None,
+                "1x2_dual_hits": 0, "1x2_dual_rate": None, "ah_denom": 0, "ah_credit": 0.0, "ah_rate": None,
+                "mean_brier": None, "mean_ign": None,
+            }
+            md_zero, _ = _MOD._build_post_review_markdown(bundle_zero, diag, {}, "待写", "已投递")
+            self.assertNotIn("None", md_zero)
+            self.assertNotIn("零失手复核", md_zero)
+
+    def test_parlay_edge_cases_nullable_missed_brier_and_zero_denom_ledger04(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日001 | 3093021 | 欧国联 | 主队甲 | 客队乙 | 2026-11-29 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周日002 | 3093022 | 欧国联 | 主队丙 | 客队丁 | 2026-11-29 03:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "- 博高赔混投 2 串 1：主队甲 vs 客队乙 [+1]让胜（1.72） × 主队丙 vs 客队丁 **胜**（1.80）｜稳健 0 组\n"
+                "- **稳健 2 串 1：** [主队甲 vs 客队乙](https://example.com) `平`（3.10） × 主队丙 VS 客队丁 主队丙 -0.5（1.90）\n",
+                encoding="utf-8",
+            )
+            self._write_settled_card(cards, "3093021", "主队甲", "客队乙", "平", "胜", "主队甲 0.0")
+            self._write_settled_card(cards, "3093022", "主队丙", "客队丁", "胜", "平", "主队丙 -1.0")
+            parsed = _MOD.parse_meta_md(day / "meta.md", mask_scores=False)
+            self.assertEqual(len(parsed["parlays"]), 2)
+            bundle = _MOD._compute_day_bundle(root, "2026-11-28", mask_scores=False)
+            self.assertEqual(bundle["daily_summary"]["parlays_count"], 2)
+            self.assertEqual(bundle["daily_summary"]["parlays_hits"], 2)
+            self.assertEqual(bundle["daily_summary"]["parlays_manual_count"], 0)
+            # Both parlays genuinely mix handicap + 1X2 legs -> classified as '混合串'
+            self.assertEqual([pr["parlay_type"] for pr in bundle["parlays"]], ["混合串", "混合串"])
+
+            # Verify header '待办：无' (zero duplication of evo_summary) and per-parlay '📈 **串关复盘**：' rendering
+            md_parlay, _ = _MOD._build_post_review_markdown(
+                bundle,
+                {
+                    "blind_audit_summary": "Aiyer 盲审通过。",
+                    "aiyer_verdicts": {"3093021": "未触发", "3093022": "未触发"},
+                    "hits": {"3093021": "锁平命中", "3093022": "主胜命中"},
+                    "ah_only_misses": {},
+                    "missed_primary": {},
+                    "lesson": "串关明细核验。",
+                    "bayesian_summary": "健康",
+                    "evo_summary": "evolution_status=3/30",
+                    "strategy_note": "维持",
+                },
+                {},
+                "已入账",
+                "已投递",
+            )
+            self.assertIn("；待办：无", md_parlay)
+            self.assertNotIn("；待办：evolution_status", md_parlay)
+            self.assertIn("📈 **串关复盘**：", md_parlay)
+            self.assertIn("（混合串）", md_parlay)
+            self.assertIn("→ ✅ 命中", md_parlay)
+
+            # Missed card with brier=None / ign=None renders cleanly with '—' instead of crashing
+            bundle_nb = dict(bundle)
+            m0 = dict(bundle["matches"][0])
+            m0["1x2"] = {**m0["1x2"], "primary_hit": False, "verdict": "❌ 首选未中"}
+            m0["brier"] = None
+            m0["ign"] = None
+            m0["residual_e"] = None
+            bundle_nb["matches"] = [m0]
+            bundle_nb["daily_summary"] = {
+                **bundle["daily_summary"],
+                "evaluated_count": 1,
+                "1x2_primary_hits": 0,
+                "1x2_primary_rate": 0.0,
+                "mean_brier": None,
+                "mean_ign": None,
+            }
+            diag_nb = {
+                "blind_audit_summary": "Aiyer 盲审通过。",
+                "aiyer_verdicts": {"3093021": "未触发"},
+                "hits": {},
+                "ah_only_misses": {},
+                "missed_primary": {
+                    "3093021": {
+                        "residual_category": "Noise",
+                        "key_review": "无概率快照复核。",
+                        "mz_three_questions": "无概率样本仅复核盘口。",
+                        "bookmaker_five_dims": {
+                            "levitt_bias": "大众偏见复核。",
+                            "winkelmann_timing": "时序震仓复核。",
+                            "constantinou_cross_market": "跨市场张力复核。",
+                            "net_payout_vacuum": "净赔付甜点复核。",
+                            "macri_seven_tables": "七表完整复核。",
+                        },
+                        "paper_source_ids": [],
+                        "paper_diagnosis": "随机波动。",
+                        "counterfactual": "平博赔率 3.10 复核。",
+                    }
+                },
+                "lesson": "缺概率卡片安全降级。",
+                "bayesian_summary": "健康",
+                "evo_summary": "0/30",
+                "strategy_note": "维持",
+            }
+            md_nb, _ = _MOD._build_post_review_markdown(bundle_nb, diag_nb, {}, "待写", "已投递")
+            self.assertIn("Brier=—, IGN=—", md_nb)
+            self.assertNotIn("None", md_nb)
+
+            # _update_ledger_04 with zero-denom markets must emit '—', never 'None%'
+            p04 = root / "04.md"
+            p04.write_text(
+                "## 1. 累计战绩汇总（截至 2026-11-27 完场结算）\n\n"
+                "- **总推荐**：0 场\n- **总命中**：0 场\n- **总命中率**：**—**\n\n"
+                "### 1.1 各玩法命中率\n\n"
+                "| 玩法 | 推荐数 | 命中数 | 命中率 | 备注 |\n"
+                "| :--- | ---: | ---: | ---: | :--- |\n"
+                "| 胜平负（1X2） | 0 | 0 | — | 主玩法 |\n"
+                "| 亚盘让球 | 0 | 0 | — | 含赢半 |\n"
+                "| 大小球 | 0 | 0 | — | 仅发布 |\n\n"
+                "### 1.2 串关统计\n\n"
+                "| 串关类型 | 推荐组合数 | 命中组合数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n"
+                "| **总计** | **0** | **0** | **—** |\n"
+                "| 2 串 1 | 0 | 0 | — |\n\n"
+                "### 1.3 各联赛累计分布\n\n"
+                "| 联赛 | 推荐数 | 命中数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n\n"
+                "### 1.4 残差归因汇总\n\n"
+                "| 归因类别 | 定义 | 累计场次 | 治理动作 |\n"
+                "| :--- | :--- | ---: | :--- |\n"
+                "| `Noise`（随机异常） | UNC | 0 | 记卷宗 |\n",
+                encoding="utf-8",
+            )
+            zero_bundle = {
+                "sales_date": "2026-11-28",
+                "matches": [],
+                "ledger_04_projection": {
+                    "projected_after": {
+                        "1x2": {"rec": 0, "hit": 0, "rate": None},
+                        "ah": {"rec": 0, "hit": 0.0, "rate": None},
+                        "ou": {"rec": 0, "hit": 0.0, "rate": None},
+                        "parlays_total": {"rec": 0, "hit": 0, "rate": None},
+                        "parlays_by_type": {"2 串 1": {"after": {"rec": 0, "hit": 0, "rate": None}}},
+                        "leagues": {"欧国联": {"after": {"rec": 0, "hit": 0, "rate": None}}},
+                    }
+                },
+            }
+            _MOD._update_ledger_04(p04, zero_bundle, {"missed_primary": {}})
+            updated_04 = p04.read_text(encoding="utf-8")
+            self.assertNotIn("None", updated_04)
+            self.assertIn("| 胜平负（1X2） | 0 | 0 | — | 主玩法 |", updated_04)
+            self.assertIn("| 欧国联 | 0 | 0 | — |", updated_04)
 
 
 if __name__ == "__main__":

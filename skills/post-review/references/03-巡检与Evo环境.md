@@ -79,7 +79,8 @@ RETURN_TO: 执行步骤 8.5
    - `prepare_ontology_workload(workspace="{CURRENT_WORKSPACE}/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表本批阶段数据与信息截止内变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
 5. **启动 `task_id` 与首条身份暨固定凭证探针（`ev_m1_probe`）**：
    - `start_ontology_task(workspace="{CURRENT_WORKSPACE}/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得 `task_id`；
-   - `execute_ontology_query(workspace="{CURRENT_WORKSPACE}/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息' AND julianday('{evidence_cutoff_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') <= julianday('{evidence_cutoff_at}') AND julianday(开球时间 || '+08:00') IS NOT NULL AND '{analysis_phase}' IN ('prematch','live');")`（同一探针统一验收固定时点、采集不晚于截止、合法开球时间与阶段枚举，仍只查 1 行 `5` 列身份，不新增调用或返回列）；
+   - **标准探针（具备阶段 1 `snapshot_captured_at` 采集回执时）**：`execute_ontology_query(workspace="{CURRENT_WORKSPACE}/.evoontology", task_id=task_id, event_id="ev_m1_probe", query="SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息' AND julianday('{evidence_cutoff_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') IS NOT NULL AND julianday('{snapshot_captured_at}') <= julianday('{evidence_cutoff_at}') AND julianday(开球时间 || '+08:00') IS NOT NULL AND '{analysis_phase}' IN ('prematch','live');")`（同一探针统一验收固定时点、采集不晚于截止、合法开球时间与阶段枚举，仍只查 1 行 `5` 列身份，不新增调用或返回列）；
+   - **历史归档探针（旧归档原件缺独立阶段 1 `fetched_at` 回执、依上文 L72 严禁补造 `snapshot_captured_at` 时）**：省略 `snapshot_captured_at` 两项条件，执行 `SELECT 比赛ID, 主队, 客队, 开球时间, 销售日 FROM 球队基本情况 WHERE 数据类型 = '比赛信息' AND julianday('{evidence_cutoff_at}') IS NOT NULL AND julianday(开球时间 || '+08:00') IS NOT NULL AND '{analysis_phase}' IN ('prematch','live');`（仅用于已标注非盲测的历史归档复演，仍严格核验身份、有效截止与阶段枚举）；
    - 确认 `status == "ok"` 且 `result.truncated == false`（或同 `event_id` 合法 `already_recorded` 且 `result_truncated == false`），返回恰好 1 行（无效凭证／未替换占位符／采集晚于截止返回 0 行）且 `比赛ID/主队/客队/开球时间/销售日` 与工单及 `db_sha256` 吻合方可签发；不符即失败闭合本 Task 并停线。
 6. **签发 M1 凭证**：将 `(销售日, matchId, homeTeam, awayTeam, kickoffTime, db_path, db_sha256, ontology_version, task_id, evidence_cutoff_at)`、上列 `method_notes` 时点与阶段凭证及探针结果随工单交付阶段2；派单前与封存前复核哈希。
 
@@ -93,7 +94,7 @@ RETURN_TO: 执行步骤 8.5
 复盘按 `skills/deep-analysis/references/03-裁决与交接.md` 核验契约卡内的 Task 身份、`data_ref` 覆盖凭证与完成回执；历史完成回执丢失时用卡内 `data_ref.task_completion` 原参数幂等重放 `finish_ontology_task` 取回，严禁裸读轨迹 JSON、禁止补造工具结果或拿汇总计数字段充当单场证据；缺原参数或覆盖凭证标 `[赛前证据不足]`。
 
 ### 1.1 工作区挂起任务治理（Stale Task Integrity per `workspace-integrity.md`）
-仅当 `meta.md`（或历史旧日 `journal.md`）记录与现场疑似冲突或需清理遗留挂起任务时，才调用官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把其他并发批次的活跃任务当遗留任务。核对 `meta.md` 与归属确认确为已中止旧任务后，仅闭合对应 `task_id`（`finish_ontology_task(status="interrupted")`）；归属不明先阻断环境切换或演进。**`finish_ontology_task` 的 `final_answer` 严格限制 `<= 3 KB`**，防止后续 `ontology_workflow_status` 溢出 `46 KB`；若发生溢出截断，最多允许 **1 次** 有界尾读/状态核查。
+仅当 `meta.md`（或历史旧日 `journal.md`）记录与现场疑似冲突或需清理遗留挂起任务时，才调用官方 `ontology_workflow_status` 检查是否存在残留 `running` Task；严禁删底层任务文件，也不把其他并发批次的活跃任务当遗留任务。核对 `meta.md` 与归属确认确为已中止旧任务后，仅闭合对应 `task_id`（`finish_ontology_task(status="interrupted")`）；归属不明先阻断环境切换或演进。**`finish_ontology_task` 的 `final_answer` 严格限制 `<= 2048 B`（外层指针回执 `<= 3 KB`）**，防止后续 `ontology_workflow_status` 溢出 `46 KB`；若发生溢出截断，最多允许 **1 次** 有界尾读/状态核查。
 
 ### 2. 进化门禁唤醒与全自动自进化闭环（`evolve-ontology`）
 复盘末尾必须调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`：

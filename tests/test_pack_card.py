@@ -1,0 +1,730 @@
+"""Unit, consumer round-trip, PowerShell UTF-8, zero-DB AST, and SQL equivalence tests for pack_card.py."""
+
+from __future__ import annotations
+
+import ast
+import functools
+import importlib.util
+import json
+import pathlib
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import yaml
+
+_REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+_PACK_PATH = _REPO_ROOT / "skills" / "deep-analysis" / "scripts" / "pack_card.py"
+_PACK_SPEC = importlib.util.spec_from_file_location("pack_card", _PACK_PATH)
+assert _PACK_SPEC and _PACK_SPEC.loader
+_PACK = importlib.util.module_from_spec(_PACK_SPEC)
+sys.modules["pack_card"] = _PACK
+_PACK_SPEC.loader.exec_module(_PACK)
+
+_SETTLE_PATH = _REPO_ROOT / "skills" / "post-review" / "scripts" / "settle_day.py"
+_SETTLE_SPEC = importlib.util.spec_from_file_location("settle_day_for_pack", _SETTLE_PATH)
+assert _SETTLE_SPEC and _SETTLE_SPEC.loader
+_SETTLE = importlib.util.module_from_spec(_SETTLE_SPEC)
+sys.modules["settle_day_for_pack"] = _SETTLE
+_SETTLE_SPEC.loader.exec_module(_SETTLE)
+
+_SPORTS_MATH_DIR = pathlib.Path(r"C:\Users\home\.gemini\services\sports-math")
+if _SPORTS_MATH_DIR.is_dir() and str(_SPORTS_MATH_DIR) not in sys.path:
+    sys.path.insert(0, str(_SPORTS_MATH_DIR))
+
+
+@functools.lru_cache(maxsize=1)
+def _load_v10_block_ids() -> tuple[str, ...]:
+    cpath = _REPO_ROOT / ".evoontology" / "versions" / "ontology_v10" / "constraints.json"
+    items = json.loads(cpath.read_text(encoding="utf-8-sig"))
+    return tuple(it["id"] for it in items if it.get("severity") == "block")
+
+
+def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15") -> dict:
+    return {
+        "meta": {
+            "sales_date": sales_date,
+            "code": "周日006",
+            "matchId": match_id,
+            "league": "欧国联",
+            "homeTeam": "拉脱维亚",
+            "awayTeam": "亚美尼亚",
+            "kickoffTime": "2026-11-15 22:00",
+            "analysisTime": "2026-11-15 21:21",
+            "analysis_phase": "prematch",
+            "known_answer_replay": False,
+            "evo_task_id": "task_pack_test_001",
+            "ontology_version": "ontology_v10",
+            "db_path": f"data/{sales_date}/{match_id}.db",
+            "db_sha256": "ABCD1234EF567890",
+            "odds_cutoff": "2026-11-15T21:21:00+08:00",
+            "odds_companies_time": "prematch; 欧指21/21; 亚盘7/7; 大小球7/7",
+            "injury_source": "q1(22人首发+0伤停)",
+        },
+        "regime": {
+            "league_tier": "国家队赛事",
+            "ah_tier_and_refund": "浅盘(-0.25) ; half_refund",
+            "ou_tier": "小球锁死(<=2.25)",
+        },
+        "market_vector": {
+            "ah_line_water": "47平博 -0/0.5@0.74/1.09 -> 0.98/0.91 -> 0.81/1.10",
+            "euro_1x2": "177平博 3.05/3.06/2.46 -> 3.63/3.16/2.25 -> 3.20/3.14/2.47",
+            "ou_line_water": "47平博 2/2.5@1.00/0.80 -> 2@0.79/1.10 -> 2/2.5@1.02/0.85",
+            "tier_divergence": "尖锐177/47临盘抬客压平；体彩1129剪刀差+6.13pp隔离",
+            "tension_scalars": {
+                "delta_p_pin": "+0.65%",
+                "revert_ratio": "105.6% | delta_w_late: +0.19 | delta_over_late: +0.03",
+                "ah_euro_gap": "-0.052",
+            },
+        },
+        "wiki_scan": {
+            "table": "index.md#三",
+            "rows": 9,
+            "matched": 4,
+            "conflict_winner": "primary",
+            "conflict_reason": "满锁平共振主树胜出，head-fake残差树证伪客热假摔",
+            "context_bucket": "national_team:even_shallow",
+            "exploration_mode": "bayes_ucb",
+            "residual_selected": "playbooks/head-fake.md",
+            "shadow_candidates": [
+                {"page": "playbooks/multi-book-consensus-collapse.md", "direction": "客胜"},
+                {"page": "H6", "direction": "平"},
+            ],
+        },
+        "wiki_hits": [
+            {
+                "role": "primary",
+                "page": "playbooks/draw-compression-lock.md",
+                "status": "stable",
+                "trust_tier": "unverified",
+                "direction": "平",
+                "not_check": "5条not全核未触发",
+                "trigger": "7/7卡平半满水+五巨头平<=3.25+小2.25",
+                "effect": "放行平局居首",
+            },
+            {
+                "role": "residual",
+                "page": "playbooks/head-fake.md",
+                "status": "stable",
+                "trust_tier": "machine-confirmed",
+                "direction": "主不败",
+                "not_check": "not:#1触发正路假摔排伪",
+                "trigger": "临盘7/7飙水+0.19~+0.24",
+                "effect": "确立客端派发与主+0.25防线",
+            },
+        ],
+        "data_ref": {
+            "seven_tables_zero_truncation": True,
+            "constraints_checked": list(_load_v10_block_ids()),
+            "constraints_failed": [],
+            "constraints_source": "resolve",
+            "resolve_truncated": False,
+            "truncated_events": [],
+            "events_count": 11,
+            "semantic_calls_count": 3,
+            "resolved_count": "11/11 mentions (3 batches, skipped=[])",
+            "euro_coverage": "FULL(21/21)",
+            "coverage": "FULL(21/21; AH 7/7; OU 7/7)",
+            "devig": "OO-EPC",
+            "coverage_manifest": [
+                {"dimension": "基本情况", "table": "球队基本情况", "expected_rows": 46, "observed_rows": 46, "state": "present", "event_id": "q1_1", "count_event_id": "q1_1", "result": "ok; truncated=false"},
+                {"dimension": "欧指合一", "table": "欧指+欧指变盘(1x2d.js)", "expected_rows": 21, "observed_rows": 21, "state": "present", "event_id": "q2_1", "count_event_id": "q2_1", "result": "ok; truncated=false"},
+                {"dimension": "欧指关键帧", "table": "欧指变盘", "expected_rows": 80, "observed_rows": 80, "state": "present", "event_id": "q7_1", "count_event_id": "q7_1", "result": "ok; truncated=false"},
+                {"dimension": "亚盘外骨架", "table": "亚盘", "expected_rows": 7, "observed_rows": 7, "state": "present", "event_id": "q3_1", "count_event_id": "q3_1", "result": "ok; truncated=false"},
+                {"dimension": "亚盘变盘", "table": "亚盘变盘", "expected_rows": 31, "observed_rows": 31, "state": "present", "event_id": "q5_1", "count_event_id": "q5_1", "result": "ok; truncated=false"},
+                {"dimension": "大小球外骨架", "table": "大小球", "expected_rows": 7, "observed_rows": 7, "state": "present", "event_id": "q4_1", "count_event_id": "q4_1", "result": "ok; truncated=false"},
+                {"dimension": "大小球变盘", "table": "大小球变盘", "expected_rows": 49, "observed_rows": 49, "state": "present", "event_id": "q6_1", "count_event_id": "q6_1", "result": "ok; truncated=false"},
+            ],
+        },
+        "picks": {
+            "1x2_primary": "平",
+            "1x2_secondary": "负",
+            "ah": "拉脱维亚 +0.25",
+            "ou": "首选小2.25; 次选小2.0",
+            "confidence": "中",
+        },
+        "col6_decode": "22人首发落地后平博(177)与皇冠(545)临盘同步升客赔降平赔、7/7亚盘客水飙升至满水锁死2.25小球，满锁平共振放行平居首，保客胜次选。",
+        "decision": {
+            "context": {"injury_verification": "22人正式首发齐备，伤停0行", "motivation": "欧国联小组赛已定价"},
+            "three_dimensions": {"winner": "首选平 / 次选负", "margin": "拉脱维亚 +0.25（竞彩+1让胜）", "total_goals": "首选小2.25; 次选小2.0"},
+            "probabilities": {"home": 0.300255, "draw": 0.306280, "away": 0.393465, "source": "平博177最新 OO-EPC去水"},
+            "conformal": {
+                "status": "ok",
+                "alpha_t": 0.20,
+                "n_cal": 35,
+                "prediction_set": ["D", "A"],
+                "set_size": 2,
+                "tier": "DUAL_NEEDED",
+                "q_hat_lac": 0.65,
+                "mondrian_draw_alert": False,
+                "venn_abers_status": "ok",
+                "venn_abers_p_range": "H[0.25,0.34]/D[0.27,0.36]/A[0.35,0.44]",
+                "venn_abers_overlap": True,
+            },
+        },
+        "ten_steps": [
+            {"step": 1, "name": "亚盘", "answer": "[W1][W2][W7] 初盘均势浅盘客让平半，临盘7/7反抽满水。", "evidence": "q3/q5: 平博47 0.74/1.09->0.98/0.91->0.81/1.10(delta_w_late=+0.19)"},
+            {"step": 2, "name": "欧指", "answer": "[W2] 21/21全齐，五巨头压平<=3.25，平博30.0%/30.6%/39.3%。", "evidence": "q2/q7: 平博177 2.46->2.25->2.47; 威廉平2.90"},
+            {"step": 3, "name": "大小球", "answer": "[W2] 7/7锁死2/2.5小球低水0.80-0.85。", "evidence": "q4/q6: 平博47 2/2.5@1.02/0.85(delta_over_late=+0.03)"},
+            {"step": 5, "name": "基本面", "answer": "欧国联均势局以庄家盘赔主权接管。", "evidence": "q1: 比赛信息核验一致"},
+            {"step": 6, "name": "伤停", "answer": "[W4] 22人正式首发齐备，伤停0行，贴【定价已消化】。", "evidence": "q1: 主客11+11正式首发，伤停0行"},
+            {"step": 7, "name": "合理性", "answer": "[W3][W6] 同机构欧亚公允、跨流派体彩滞后矛盾，引Constantinou/Levitt纠偏。", "evidence": "平博w_actual=1.10 vs w_fair=1.152(Δ=-0.052)"},
+            {"step": 8, "name": "变动", "answer": "首发窗30分钟内三盘同步反抽锁平。", "evidence": "q5/q6/q7: 20:51-21:21全市场跟进"},
+            {"step": 9, "name": "关键点", "answer": "[W1][W7] 三端对质首选平/次选负，后台主+0.25。", "evidence": "平30.63%>主30.03%，客39.35%<40.5%"},
+            {"step": 10, "name": "风险", "answer": "落槌六问全答：未覆主胜30.03%>15%由亚盘+0.25对冲。", "evidence": "F1/F2定量认错开关已设"},
+        ],
+        "mechanism": {
+            "graph_genes": "[draw-compression-lock, head-fake] | 满锁平共振×客热派发",
+            "contract_card": {
+                "selection_and_exclusion": "首选平/次选负，主胜居末由亚盘+0.25承接。",
+                "key_decision": "7/7未退0.0+五巨头压平指向锁平而非弃守主胜。",
+                "bookmaker_hypothesis": "【假设】中盘客热吸引零售筹码后，临盘回水压平锁定平局最小赔付。",
+                "competing_explanation": "主队1:0偷袭或客队0:1小胜分叉风险。",
+                "net_payout_logic": "【假设】平局D=0同时吃-0.25半水并通杀1X2客热。",
+                "evo_block": "21项block约束全通过；体彩1129剪刀差+6.13pp隔离。【无违背·全量通过】",
+                "derivation_chain": "浅平半满水+2.25小球+五巨头压平 -> 首选平/次选负。",
+            },
+        },
+        "falsifiers": [
+            {"id": "F1", "statement": "客胜临盘回补升盘", "metric": "47/3客水", "trigger": "客水<=0.90或升-0.5", "deadline": "2026-11-15 22:00", "source": "亚盘变盘"},
+            {"id": "F2", "statement": "临盘退平手暴砸主胜", "metric": "7家退盘数", "trigger": ">=4/7退0.0且177主<=2.65", "deadline": "2026-11-15 22:00", "source": "亚盘/欧指变盘"},
+        ],
+        "premortem": {"failed_because": "这场比赛最后输了，是因为拉脱维亚1:0偷袭逸出平/负双选，或亚美尼亚0:1险胜击穿首选平。"},
+    }
+
+
+class TestPackCardDeterministicContract(unittest.TestCase):
+    def test_zero_sqlite_or_db_reads_ast_invariant(self) -> None:
+        src = _PACK_PATH.read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    self.assertNotIn("sqlite", alias.name.lower())
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                self.assertNotIn("sqlite", node.module.lower())
+        self.assertNotIn("sqlite3", src)
+        self.assertNotIn("--dry-run", src)
+        self.assertNotIn("--validate", src)
+
+    def test_pack_inplace_happy_path_line_order_and_full_consumer_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            # Clone only .evoontology/versions/ontology_v10/constraints.json
+            cdir = root / ".evoontology" / "versions" / "ontology_v10"
+            cdir.mkdir(parents=True)
+            src_c = _REPO_ROOT / ".evoontology" / "versions" / "ontology_v10" / "constraints.json"
+            (cdir / "constraints.json").write_text(src_c.read_text(encoding="utf-8"), encoding="utf-8")
+
+            day = root / "data" / "2026-11-15"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日006 | 2981563 | 欧国联 | 拉脱维亚 | 亚美尼亚 | 2026-11-15 22:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            card_path = cards / "2981563.yaml"
+            card_path.write_text(json.dumps(_make_valid_payload(), ensure_ascii=False), encoding="utf-8")
+
+            proc = subprocess.run(
+                [sys.executable, str(_PACK_PATH), "--pack-inplace", str(card_path), "--repo-root", str(root)],
+                capture_output=True, text=True, encoding="utf-8", check=False, timeout=15,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            rcpt = json.loads(proc.stdout.strip())
+            self.assertEqual(rcpt["status"], "ok")
+            self.assertLessEqual(rcpt["card_bytes"], 18432)
+            self.assertLessEqual(len(proc.stdout.strip().encode("utf-8")), 3072)
+            fa_bytes = len(json.dumps(rcpt["final_answer"], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+            self.assertLessEqual(fa_bytes, 2048)
+            self.assertEqual(rcpt["final_answer"]["coverage"]["constraints_total"], 21)
+            self.assertEqual(rcpt["final_answer"]["coverage"]["constraints_source"], "resolve")
+            self.assertIs(rcpt["final_answer"]["verdict"]["venn_abers_overlap"], True)
+
+            # Verify YAML line-order invariants: worker_receipt line 1, wiki_scan within lines 1..100
+            raw_yaml = card_path.read_text(encoding="utf-8")
+            yaml_lines = raw_yaml.splitlines()
+            self.assertTrue(yaml_lines[0].startswith("worker_receipt: { state: \"ready_to_seal\""))
+            ws_line_no = next(i for i, ln in enumerate(yaml_lines, 1) if ln.strip() == "wiki_scan:")
+            self.assertLessEqual(ws_line_no, 90)
+            parsed_doc = yaml.safe_load(raw_yaml)
+            self.assertEqual(len(parsed_doc["announce"]["memory_summary"]["ten_steps"]), 10)
+            self.assertEqual(parsed_doc["announce"]["memory_summary"]["ten_steps"][3]["answer"], "不做泊松")
+            self.assertEqual(parsed_doc["announce"]["memory_summary"]["data_ref"]["research"]["analysis_phase"], "prematch")
+
+            # Simulate Main Session sealing: flip state + task_completion.verified_by
+            sealed_yaml = raw_yaml.replace(
+                'worker_receipt: { state: "ready_to_seal"',
+                'worker_receipt: { state: "completed"',
+                1,
+            ).replace(
+                'task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }',
+                'task_completion: { status: "completed", verified_by: "finish_ontology_task" }',
+                1,
+            )
+            card_path.write_text(sealed_yaml, encoding="utf-8")
+
+            # Consumer 1: settle_day._extract_card + run_day audit
+            ext = _SETTLE._extract_card(card_path)
+            self.assertTrue(ext["conservation_ok"], ext["conservation_issues"])
+            self.assertEqual(ext["governance"]["bandit_status"], "ok")
+            self.assertEqual(ext["governance"]["draft_shadow_ids"], ["H6"])
+            self.assertIs(ext["conformal"]["venn_abers_overlap"], True)
+            self.assertFalse(ext["conformal"]["missing_va_overlap"])
+            audit = _SETTLE.run_day(root, "2026-11-15", "audit")
+            self.assertEqual(audit["status"], "ok")
+            self.assertTrue(audit["conservation_all_ok"])
+
+            # Consumer 2: sports-math sync_day_ledgers & bootstrap_from_repo
+            if _SPORTS_MATH_DIR.is_dir():
+                import server as sm_server  # type: ignore
+
+                s_res = sm_server.sync_day_ledgers("2026-11-15", str(root))
+                self.assertEqual(s_res["status"], "ok")
+                b_rows, b_err = sm_server.BayesianTrackerEngine.load_ledger(root / "data" / "bayesian_tracker.jsonl")
+                self.assertIsNone(b_err)
+                self.assertGreaterEqual(len(b_rows), 4)
+                self.assertTrue(all(r["context_bucket"] == "national_team:even_shallow" for r in b_rows))
+
+    def test_negative_gates_non_echo_constraints_mojibake_bandit_and_constantinou(self) -> None:
+        # 1. Missing 1 constraint MUST NOT echo missing constraint ID!
+        p = _make_valid_payload()
+        dropped_id = p["data_ref"]["constraints_checked"].pop()
+        rcpt, _, _, errs = _PACK.pack_payload(p, _REPO_ROOT)
+        self.assertIsNone(rcpt)
+        c_errs = [e for e in errs if e["code"] == "CONSTRAINTS_SET_MISMATCH"]
+        self.assertEqual(len(c_errs), 1)
+        self.assertNotIn(dropped_id, c_errs[0]["message"])
+        self.assertNotIn(dropped_id, c_errs[0]["fix_hint"])
+
+        # 2. Mojibake detection
+        p2 = _make_valid_payload()
+        p2["col6_decode"] = "???????? invalid mojibake string"
+        _, _, _, errs2 = _PACK.pack_payload(p2, _REPO_ROOT)
+        self.assertTrue(any(e["code"] == "MOJIBAKE_DETECTED" for e in errs2))
+
+        # 3. Constantinou split (with parenthetical AH & Sporttery [-1]让负)
+        p3 = _make_valid_payload()
+        p3["picks"]["1x2_primary"] = "胜"
+        p3["picks"]["1x2_secondary"] = "胜"  # also duplicate
+        p3["picks"]["ah"] = "[-1]让负（防冷）"
+        _, _, _, errs3 = _PACK.pack_payload(p3, _REPO_ROOT)
+        codes3 = {e["code"] for e in errs3}
+        self.assertIn("DUPLICATE_PRIMARY_SECONDARY", codes3)
+        self.assertIn("CONSTANTINOU_DUAL_MARKET_SPLIT", codes3)
+
+        # 4. Bandit flat-string shadow_candidates + missing W5 + VA null + prematch cutoff
+        p4 = _make_valid_payload()
+        p4["meta"]["odds_cutoff"] = "2026-11-15T22:05:00+08:00"
+        p4["wiki_scan"]["shadow_candidates"] = ["playbooks/bare-string.md"]
+        p4["mechanism"]["contract_card"]["bookmaker_hypothesis"] = "真实防守无关键词"
+        p4["decision"]["conformal"]["venn_abers_overlap"] = None
+        _, _, _, errs4 = _PACK.pack_payload(p4, _REPO_ROOT)
+        codes4 = {e["code"] for e in errs4}
+        self.assertTrue({"NON_PREMATCH_CUTOFF", "MALFORMED_SHADOW_CANDIDATE", "MISSING_W5_HYPOTHESIS", "MISSING_VA_OVERLAP_BOOL"} <= codes4)
+
+        # 4b. matched<=2 still rejects malformed shadow_candidates and small bookie ratios (5/6) don't misclassify AH bucket
+        p4b = _make_valid_payload()
+        p4b["wiki_scan"] = {"table": "index.md#三", "rows": 9, "matched": 1, "conflict_winner": "primary", "conflict_reason": "单树", "shadow_candidates": ["H1"]}
+        p4b["regime"]["ah_tier_and_refund"] = "浅盘(-0.25) 5/6家主高水 ; half_refund"
+        _, _, _, errs4b = _PACK.pack_payload(p4b, _REPO_ROOT)
+        self.assertEqual({e["code"] for e in errs4b}, {"MALFORMED_SHADOW_CANDIDATE"})
+        self.assertEqual(_PACK._extract_numeric_ah_bucket("浅盘(-0.25) 5/6家主高水 ; half_refund"), (0.25, "even_shallow"))
+
+        # 5. Chinese tier label '中盘(-0.5)' / '深盘(-1.0)' allowed when context_bucket matches numeric bucket!
+        p5 = _make_valid_payload()
+        p5["regime"]["ah_tier_and_refund"] = "中盘(-0.5) ; no_refund"
+        p5["wiki_scan"]["context_bucket"] = "national_team:even_shallow"
+        rcpt5, _, _, errs5 = _PACK.pack_payload(p5, _REPO_ROOT)
+        self.assertEqual(errs5, [])
+        self.assertIsNotNone(rcpt5)
+
+        # 6. Numeric bucket mismatch caught cleanly
+        p6 = _make_valid_payload()
+        p6["regime"]["ah_tier_and_refund"] = "中盘(-0.5) ; no_refund"
+        p6["wiki_scan"]["context_bucket"] = "national_team:mid"
+        _, _, _, errs6 = _PACK.pack_payload(p6, _REPO_ROOT)
+        self.assertTrue(any(e["code"] == "CONTEXT_BUCKET_AH_MISMATCH" for e in errs6))
+
+        # 7. live & known_answer_replay persistence prevents silent leakage in sports-math common.py
+        p7 = _make_valid_payload()
+        p7["meta"]["analysis_phase"] = "live"
+        p7["meta"]["odds_cutoff"] = "2026-11-15T22:30:00+08:00"
+        p7["meta"]["known_answer_replay"] = True
+        rcpt7, yaml7, _, errs7 = _PACK.pack_payload(p7, _REPO_ROOT)
+        self.assertEqual(errs7, [])
+        self.assertIsNotNone(yaml7)
+        doc7 = yaml.safe_load(yaml7 or "")
+        self.assertTrue(doc7["known_answer_replay"])
+        self.assertEqual(doc7["announce"]["memory_summary"]["data_ref"]["research"]["analysis_phase"], "live")
+
+    def test_windows_powershell_utf8_stdin_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_path = pathlib.Path(td) / "2981563.yaml"
+            payload_json = json.dumps(_make_valid_payload(), ensure_ascii=False)
+            ps_script = (
+                "[Console]::OutputEncoding = $OutputEncoding = [System.Text.UTF8Encoding]::new($false); "
+                f"@'\n{payload_json}\n'@ | py -3.13 -X utf8 \"{_PACK_PATH}\" --stdin --write --output \"{out_path}\" --repo-root \"{_REPO_ROOT}\""
+            )
+            proc = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps_script],
+                capture_output=True, text=True, encoding="utf-8", check=False, timeout=20,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            rcpt = json.loads(proc.stdout.strip())
+            self.assertEqual(rcpt["status"], "ok")
+            written = out_path.read_text(encoding="utf-8")
+            self.assertIn("拉脱维亚", written)
+            self.assertNotIn("????", written)
+
+    def test_auto_projected_summary_clipping_and_advisory_breakdown(self) -> None:
+        p = _make_valid_payload()
+        long_prose = "这是一段超过一百二十字的完整因果推演核心依据，包含初盘到终盘完整变盘节点。" * 5
+        p["mechanism"]["contract_card"]["key_decision"] = long_prose
+        next(s for s in p["ten_steps"] if s["step"] == 7)["answer"] = "[W3][W6]" + long_prose
+        rcpt, yaml_text, _, errs = _PACK.pack_payload(p, _REPO_ROOT)
+        self.assertEqual(errs, [])
+        self.assertIsNotNone(rcpt)
+        doc = yaml.safe_load(yaml_text or "")
+        ca = doc["announce"]["comprehensive_assessment"]
+        ms = doc["announce"]["memory_summary"]
+        # Auto-projected bullets are clipped cleanly & stripped of [W#] tags while source fields remain 100% verbatim
+        self.assertLessEqual(len(ca["key_points"][0]), 121)
+        self.assertTrue(ca["key_points"][0].endswith("…"))
+        self.assertFalse(ca["contradictions"][0].startswith("[W3]"))
+        self.assertEqual(ms["mechanism"]["contract_card"]["key_decision"], long_prose)
+        self.assertEqual(ms["ten_steps"][6]["answer"], "[W3][W6]" + long_prose)
+
+        # Oversized card emits top-consumer advisory hint without failing exit
+        p_big = _make_valid_payload()
+        p_big["mechanism"]["contract_card"]["derivation_chain"] = "详细演绎链条内容说明" * 700
+        rcpt_big, _, _, errs_big = _PACK.pack_payload(p_big, _REPO_ROOT)
+        self.assertEqual(errs_big, [])
+        self.assertIsNotNone(rcpt_big)
+        assert rcpt_big is not None
+        self.assertEqual(len(rcpt_big["advisory_warnings"]), 1)
+        self.assertIn("largest:", rcpt_big["advisory_warnings"][0])
+        self.assertIn("contract_card=", rcpt_big["advisory_warnings"][0])
+        self.assertIn("do NOT run --pack-inplace again on YAML", rcpt_big["advisory_warnings"][0])
+
+    def test_step3b_adversarial_hardening_invariants(self) -> None:
+        # 1. Distinct 1X2 pair + favorite AH / full-width Sporttery triggers CONSTANTINOU_DUAL_MARKET_SPLIT
+        for p1, p2, ah in (
+            ("平", "负", "拉脱维亚 -0.5"),
+            ("平", "负", "【-1】让胜"),
+            ("胜", "平", "亚美尼亚 -0.25"),
+        ):
+            p = _make_valid_payload()
+            p["picks"]["1x2_primary"] = p1
+            p["picks"]["1x2_secondary"] = p2
+            p["picks"]["ah"] = ah
+            _, _, _, errs = _PACK.pack_payload(p, _REPO_ROOT)
+            self.assertIn("CONSTANTINOU_DUAL_MARKET_SPLIT", {e["code"] for e in errs}, f"failed on {p1}/{p2}/{ah}")
+
+        # 2. Unparseable picks.ah triggers UNPARSEABLE_AH_PICK
+        p_bad_ah = _make_valid_payload()
+        p_bad_ah["picks"]["ah"] = "看好拉脱维亚不败"
+        _, _, _, errs_ah = _PACK.pack_payload(p_bad_ah, _REPO_ROOT)
+        self.assertIn("UNPARSEABLE_AH_PICK", {e["code"] for e in errs_ah})
+
+        # 3. Exact-token 7-table check blocks substring bypass ("欧指变盘" != "欧指") + validates row state/result & telemetry
+        p_sub = _make_valid_payload()
+        p_sub["data_ref"]["coverage_manifest"] = [
+            {"dimension": "基本情况", "table": "球队基本情况", "expected_rows": 46, "observed_rows": 46, "state": "present", "event_id": "q1_1", "count_event_id": "q1_1", "result": "ok; truncated=false"},
+            {"dimension": "欧指变盘", "table": "欧指变盘", "expected_rows": 80, "observed_rows": 80, "state": "missing", "event_id": "q7_1", "count_event_id": "q7_1", "result": "error"},
+            {"dimension": "亚盘变盘", "table": "亚盘变盘", "expected_rows": 31, "observed_rows": 31, "state": "present", "event_id": "q5_1", "count_event_id": "q5_1", "result": "ok; truncated=false"},
+            {"dimension": "大小球变盘", "table": "大小球变盘", "expected_rows": 49, "observed_rows": 49, "state": "present", "event_id": "q6_1", "count_event_id": "q6_1", "result": "ok; truncated=false"},
+        ]
+        p_sub["data_ref"]["events_count"] = 0
+        p_sub["data_ref"]["semantic_calls_count"] = False
+        p_sub["data_ref"]["resolved_count"] = ""
+        _, _, _, errs_sub = _PACK.pack_payload(p_sub, _REPO_ROOT)
+        codes_sub = {e["code"] for e in errs_sub}
+        self.assertTrue({
+            "INCOMPLETE_SEVEN_TABLES",
+            "INVALID_MANIFEST_STATE",
+            "INVALID_MANIFEST_RESULT",
+            "INVALID_EVENTS_COUNT",
+            "INVALID_SEMANTIC_CALLS_COUNT",
+            "MISSING_REQUIRED",
+        } <= codes_sub, codes_sub)
+
+        # 4. alpha_target=None defaults safely to 0.20; non-numeric alpha_target / wiki_scan.rows return structured errors
+        p_at_none = _make_valid_payload()
+        p_at_none["decision"]["conformal"]["alpha_target"] = None
+        rcpt_at, yaml_at, _, errs_at = _PACK.pack_payload(p_at_none, _REPO_ROOT)
+        self.assertEqual(errs_at, [])
+        self.assertIsNotNone(rcpt_at)
+        self.assertAlmostEqual(yaml.safe_load(yaml_at or "")["announce"]["memory_summary"]["decision"]["conformal"]["alpha_target"], 0.20)
+
+        p_bad_num = _make_valid_payload()
+        p_bad_num["decision"]["conformal"]["alpha_target"] = "bad"
+        p_bad_num["wiki_scan"]["rows"] = "nine"
+        _, _, _, errs_num = _PACK.pack_payload(p_bad_num, _REPO_ROOT)
+        self.assertTrue({"INVALID_ALPHA_TARGET", "INVALID_WIKI_ROWS"} <= {e["code"] for e in errs_num})
+
+        # 5. Unsigned parenthesized '(1)' rejected (parity with context.py:110); league_tier mismatch & invalid matched<=2 bucket caught
+        p_uns = _make_valid_payload()
+        p_uns["regime"]["ah_tier_and_refund"] = "深盘(1) ; full_refund"
+        _, _, _, errs_uns = _PACK.pack_payload(p_uns, _REPO_ROOT)
+        self.assertIn("MISSING_NUMERIC_AH_LINE", {e["code"] for e in errs_uns})
+
+        p_lt = _make_valid_payload()
+        p_lt["wiki_scan"]["context_bucket"] = "top5:even_shallow"
+        _, _, _, errs_lt = _PACK.pack_payload(p_lt, _REPO_ROOT)
+        self.assertIn("CONTEXT_BUCKET_LEAGUE_MISMATCH", {e["code"] for e in errs_lt})
+
+        p_m1 = _make_valid_payload()
+        p_m1["wiki_scan"] = {"table": "index.md#三", "rows": 9, "matched": 1, "context_bucket": "bogus:bucket"}
+        _, _, _, errs_m1 = _PACK.pack_payload(p_m1, _REPO_ROOT)
+        self.assertIn("INVALID_CONTEXT_BUCKET", {e["code"] for e in errs_m1})
+
+        # 6. Unescaped ASCII pipe '|' and Unicode replacement char '\ufffd' rejected
+        p_pipe = _make_valid_payload()
+        p_pipe["col6_decode"] = "临盘飙水 | 锁平\ufffd"
+        p_pipe["picks"]["ah"] = "拉脱维亚 +0.25 | 防冷"
+        _, _, _, errs_pipe = _PACK.pack_payload(p_pipe, _REPO_ROOT)
+        self.assertTrue({"UNESCAPED_PIPE", "MOJIBAKE_DETECTED"} <= {e["code"] for e in errs_pipe})
+
+        # 7. --pack-inplace target filename / sales_date mismatch guard
+        p_tgt = _make_valid_payload(match_id="2981563", sales_date="2026-11-15")
+        wrong_path = _REPO_ROOT / "data" / "2026-11-16" / "cards" / "9999999.yaml"
+        _, _, _, errs_tgt = _PACK.pack_payload(p_tgt, _REPO_ROOT, output_override=wrong_path)
+        self.assertTrue({"TARGET_MATCH_ID_MISMATCH", "TARGET_SALES_DATE_MISMATCH"} <= {e["code"] for e in errs_tgt})
+
+
+def _extract_sql_blocks(md_text: str) -> list[str]:
+    return [m.group(1).strip() for m in re.finditer(r"```sql\s*\n(.*?)\n```", md_text, flags=re.DOTALL)]
+
+
+def _build_synthetic_seven_table_db() -> sqlite3.Connection:
+    """In-memory synthetic 7-table SQLite fixture for Q1-Q7 equivalence (zero production .db reads)."""
+    conn = sqlite3.connect(":memory:")
+    conn.executescript(
+        """
+        CREATE TABLE 球队基本情况 (
+          比赛ID TEXT, 数据类型 TEXT, 联赛 TEXT, 主队 TEXT, 客队 TEXT, 开球时间 TEXT,
+          竞彩编号 TEXT, 销售日 TEXT, 队伍 TEXT, 身份 TEXT, 号码 INTEGER, 姓名 TEXT, 位置 TEXT, 伤停原因 TEXT
+        );
+        CREATE TABLE 欧指 (
+          比赛ID TEXT, 机构编号 INTEGER, 机构 TEXT,
+          初盘主胜 REAL, 初盘平局 REAL, 初盘客胜 REAL, "初盘返还率(%)" REAL,
+          最新主胜 REAL, 最新平局 REAL, 最新客胜 REAL, "最新返还率(%)" REAL
+        );
+        CREATE TABLE 欧指变盘 (
+          机构编号 INTEGER, 机构 TEXT, 来源端点 TEXT, 变盘时间 TEXT,
+          主胜赔率 REAL, 平局赔率 REAL, 客胜赔率 REAL
+        );
+        CREATE TABLE 亚盘 (
+          机构编号 INTEGER, 机构 TEXT, 更新时间 TEXT,
+          初盘盘口 TEXT, 初盘主水 REAL, 初盘客水 REAL,
+          最新盘口 TEXT, 最新主水 REAL, 最新客水 REAL
+        );
+        CREATE TABLE 亚盘变盘 (
+          机构编号 INTEGER, 机构 TEXT, 状态 TEXT, 变盘时间 TEXT,
+          主水 REAL, 盘口 TEXT, 客水 REAL
+        );
+        CREATE TABLE 大小球 (
+          机构编号 INTEGER, 机构 TEXT, 更新时间 TEXT,
+          初盘盘口 TEXT, 初盘大球 REAL, 初盘小球 REAL,
+          最新盘口 TEXT, 最新大球 REAL, 最新小球 REAL
+        );
+        CREATE TABLE 大小球变盘 (
+          机构编号 INTEGER, 机构 TEXT, 状态 TEXT, 变盘时间 TEXT,
+          大球 REAL, 盘口 TEXT, 小球 REAL
+        );
+        """
+    )
+    conn.executemany(
+        "INSERT INTO 球队基本情况 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        [
+            ("9990001", "比赛信息", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "", "", 0, "", "", ""),
+            ("9990001", "伤停", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "主队A", "伤停", 9, "球员甲", "前锋", "腿筋"),
+            ("9990001", "阵容", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "主队A", "首发", 1, "门将甲", "门将", ""),
+            ("9990001", "阵容", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "客队B", "首发", 1, "门将乙", "门将", ""),
+        ],
+    )
+    conn.executemany(
+        "INSERT INTO 欧指 VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        [
+            ("9990001", 2, "必发", 2.90, 3.20, 2.25, 99.1, 3.45, 3.30, 2.42, 99.4),
+            ("9990001", 80, "澳彩", 2.83, 3.18, 2.25, 92.1, 2.90, 3.10, 2.35, 92.4),
+            ("9990001", 177, "平博", 3.05, 3.06, 2.46, 94.2, 3.20, 3.14, 2.47, 96.5),
+            ("9990001", 281, "Bet365", 3.10, 3.20, 2.30, 94.5, 3.40, 3.25, 2.20, 94.8),
+            ("9990001", 545, "皇冠", 2.83, 3.35, 2.34, 93.8, 2.85, 3.10, 2.44, 94.1),
+            ("9990001", 1129, "中国体彩", 3.10, 3.15, 2.05, 87.8, 3.35, 3.10, 1.93, 87.8),
+        ],
+    )
+    euro_rows = [
+        (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.90, 3.20, 2.25),
+        (2, "必发", "1x2d.js", "2026-11-15 19:30:00", 3.50, 3.25, 2.10),
+        (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 3.45, 3.30, 2.42),
+        (80, "澳彩", "1x2d.js", "2026-11-14 18:00:00", 2.83, 3.18, 2.25),
+        (80, "澳彩", "1x2d.js", "2026-11-15 21:10:00", 2.90, 3.10, 2.35),
+        (281, "Bet365", "1x2d.js", "2026-11-14 18:00:00", 3.10, 3.20, 2.30),
+        (281, "Bet365", "1x2d.js", "2026-11-15 19:14:00", 3.40, 3.25, 2.20),
+        (545, "皇冠", "1x2d.js", "2026-11-14 18:00:00", 2.83, 3.35, 2.34),
+        (545, "皇冠", "1x2d.js", "2026-11-15 21:17:00", 2.85, 3.10, 2.44),
+        (1129, "中国体彩", "1x2d.js", "2026-11-14 18:00:00", 3.10, 3.15, 2.05),
+        (1129, "中国体彩", "1x2d.js", "2026-11-15 20:43:00", 3.35, 3.10, 1.93),
+        # Live row (>= 22:00) & post-cutoff row (> 21:21)
+        (177, "平博", "1x2d.js", "2026-11-15 21:55:00", 3.25, 3.12, 2.45),
+        (177, "平博", "1x2d.js", "2026-11-15 22:15:00", 2.60, 3.00, 2.80),
+    ]
+    # Add 38 prematch moves for CID 177 spanning all 5 windows to exercise M4 (>34 moves) + dedup
+    euro_rows.append((177, "平博", "1x2d.js", "2026-11-14 18:01:00", 3.05, 3.06, 2.46))
+    for i in range(1, 37):
+        day = "14" if i < 6 else "15"
+        hr = (18 + i) if i < 6 else min(21, 8 + (i - 6) // 3)
+        mn = (i * 7) % 55
+        if day == "15" and hr == 21 and mn > 19:
+            mn = 18
+        ts = f"2026-11-{day} {hr:02d}:{mn:02d}:{i % 50:02d}"
+        euro_rows.append((177, "平博", "1x2d.js", ts, round(3.05 + (i % 7) * 0.05, 2), round(3.06 + (i % 4) * 0.03, 2), round(2.46 - (i % 6) * 0.04, 2)))
+    # Exact duplicate row + latest prematch within cutoff (21:20)
+    euro_rows.append((177, "平博", "1x2d.js", "2026-11-15 21:19:00", 3.20, 3.14, 2.47))
+    euro_rows.append((177, "平博", "1x2d.js", "2026-11-15 21:20:00", 3.20, 3.14, 2.47))
+    conn.executemany("INSERT INTO 欧指变盘 VALUES (?,?,?,?,?,?,?)", euro_rows)
+
+    conn.executemany(
+        "INSERT INTO 亚盘 VALUES (?,?,?,?,?,?,?,?,?)",
+        [
+            (1, "澳彩", "2026-11-15 21:00:00", "-0/0.5", 0.79, 1.05, "-0/0.5", 0.84, 1.00),
+            (3, "皇冠", "2026-11-15 21:15:00", "-0.5", 0.90, 0.96, "-0/0.5", 0.78, 1.12),
+            (8, "Bet365", "2026-11-15 21:17:00", "0", 0.88, 0.98, "0", 0.95, 0.91),
+            (12, "易胜博", "2026-11-15 21:18:00", "1", 0.85, 0.99, "1", 0.88, 0.96),
+            (42, "188Bet", "2026-11-15 21:19:00", "-0/0.5", 0.81, 0.96, "-0/0.5", 0.77, 1.05),
+            (47, "平博", "2026-11-15 21:20:00", "-0/0.5", 0.74, 1.09, "-0/0.5", 0.81, 1.10),
+        ],
+    )
+    conn.executemany(
+        "INSERT INTO 亚盘变盘 VALUES (?,?,?,?,?,?,?)",
+        [
+            # CID 47: same-line peak + trough + late rebound (delta_w_late = +0.19; 最新距开球h = 0.7)
+            (47, "平博", "早", "2026-11-14 18:01:00", 0.74, "-0/0.5", 1.09),
+            (47, "平博", "即", "2026-11-15 19:00:00", 0.75, "-0/0.5", 1.11),
+            (47, "平博", "即", "2026-11-15 20:22:00", 0.98, "-0/0.5", 0.91),
+            (47, "平博", "即", "2026-11-15 21:20:00", 0.81, "-0/0.5", 1.10),
+            (47, "平博", "滚", "2026-11-15 22:10:00", 0.85, "-0/0.5", 1.02),
+            # CID 3: cross-line downgrade (-0.5 -> -0/0.5)
+            (3, "皇冠", "早", "2026-11-14 18:00:00", 0.90, "-0.5", 0.96),
+            (3, "皇冠", "即", "2026-11-15 21:15:00", 0.78, "-0/0.5", 1.12),
+            # CID 8: 0.0 line switching away-low
+            (8, "Bet365", "早", "2026-11-14 18:00:00", 0.88, "0", 0.98),
+            (8, "Bet365", "即", "2026-11-15 20:00:00", 0.92, "0", 0.94),
+            (8, "Bet365", "即", "2026-11-15 21:17:00", 0.95, "0", 0.91),
+            # CID 12: +1 home favorite line
+            (12, "易胜博", "早", "2026-11-14 18:00:00", 0.85, "1", 0.99),
+            (12, "易胜博", "即", "2026-11-15 21:18:00", 0.88, "1", 0.96),
+            # CID 1 & 42 single move; CID 48 intentionally empty!
+            (1, "澳彩", "即", "2026-11-15 21:00:00", 0.84, "-0/0.5", 1.00),
+            (42, "188Bet", "即", "2026-11-15 21:19:00", 0.77, "-0/0.5", 1.05),
+        ],
+    )
+    conn.executemany(
+        "INSERT INTO 大小球 VALUES (?,?,?,?,?,?,?,?,?)",
+        [
+            (47, "平博", "2026-11-15 21:20:00", "2/2.5", 1.00, 0.80, "2/2.5", 1.02, 0.85),
+            (3, "皇冠", "2026-11-15 21:15:00", "2.5", 0.95, 0.85, "2/2.5", 1.08, 0.80),
+        ],
+    )
+    conn.executemany(
+        "INSERT INTO 大小球变盘 VALUES (?,?,?,?,?,?,?)",
+        [
+            (47, "平博", "早", "2026-11-14 18:01:00", 1.00, "2/2.5", 0.80),
+            (47, "平博", "即", "2026-11-15 14:00:00", 0.79, "2", 1.10),
+            (47, "平博", "即", "2026-11-15 21:01:00", 0.99, "2/2.5", 0.88),
+            (47, "平博", "即", "2026-11-15 21:20:00", 1.02, "2/2.5", 0.85),
+            (47, "平博", "滚", "2026-11-15 22:10:00", 0.92, "2", 0.95),
+            (3, "皇冠", "早", "2026-11-14 18:00:00", 0.95, "2.5", 0.85),
+            (3, "皇冠", "即", "2026-11-15 21:15:00", 1.08, "2/2.5", 0.80),
+        ],
+    )
+    return conn
+
+
+class TestSqlTemplatesEquivalence(unittest.TestCase):
+    EXPECTED_COLS = [
+        ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因"],
+        ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向"],
+        ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘主水", "初盘客水", "同盘高水时间", "同盘最高上盘水", "谷点时间", "谷点上盘水", "谷点距最新h", "亚盘主低客高", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘上盘水", "最新让球方向", "最新时间", "最新盘口", "最新主水", "最新客水", "最新上盘水", "最新下盘水", "最新距开球h", "delta_w_late"],
+        ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘大球", "初盘小球", "同盘高水时间", "同盘最高大球", "谷点时间", "谷点大球", "谷点距最新h", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘大球", "最新时间", "最新盘口", "最新大球", "最新小球", "最新距开球h", "delta_over_late"],
+        ["机构编号", "机构", "变盘时间", "主水", "盘口", "客水", "上盘水", "下盘水"],
+        ["机构编号", "机构", "变盘时间", "大球", "盘口", "小球"],
+        ["机构编号", "机构", "阶段", "变盘时间", "主胜赔率", "平局赔率", "客胜赔率"],
+    ]
+
+    def test_size_caps_and_seven_table_sql_equivalence(self) -> None:
+        doc_path = _REPO_ROOT / "skills" / "deep-analysis" / "references" / "01-看数与物理基准.md"
+        doc_text = doc_path.read_text(encoding="utf-8")
+        file_bytes = len(doc_text.encode("utf-8"))
+        blocks = _extract_sql_blocks(doc_text)
+        self.assertEqual(len(blocks), 7)
+        sql_bytes = sum(len(b.encode("utf-8")) for b in blocks)
+        self.assertLessEqual(file_bytes, 24800, f"01-看数与物理基准.md is {file_bytes} B (>24800 B)")
+        self.assertLessEqual(sql_bytes, 18500, f"Q1-Q7 fenced SQL is {sql_bytes} B (>18500 B)")
+
+        head_proc = subprocess.run(
+            ["git", "show", "HEAD:skills/deep-analysis/references/01-看数与物理基准.md"],
+            cwd=str(_REPO_ROOT), capture_output=True, text=True, encoding="utf-8", check=False,
+        )
+        old_blocks = _extract_sql_blocks(head_proc.stdout) if head_proc.returncode == 0 else []
+
+        conn = _build_synthetic_seven_table_db()
+        try:
+            # Verify exact column names + pinned golden values for prematch and live
+            for phase, cutoff in (("prematch", "2026-11-15T21:21:00+08:00"), ("live", "2026-11-15T22:30:00+08:00")):
+                cur_results = []
+                for idx, sql in enumerate(blocks):
+                    q = sql.replace("{evidence_cutoff_at}", cutoff).replace("{analysis_phase}", phase)
+                    cur = conn.execute(q)
+                    cols = [d[0] for d in cur.description]
+                    rows = cur.fetchall()
+                    self.assertEqual(cols, self.EXPECTED_COLS[idx], f"Q{idx + 1} ({phase}) column drift")
+                    cur_results.append((cols, rows))
+
+                if phase == "prematch":
+                    # Q3 CID 47: 最新距开球h MUST be +0.7h (no -8.0h timezone drift!), delta_w_late = +0.19, CID 48 empty slot present
+                    q3_by_cid = {r[0]: dict(zip(cur_results[2][0], r)) for r in cur_results[2][1]}
+                    self.assertEqual(len(q3_by_cid), 7)
+                    self.assertEqual(q3_by_cid[47]["最新距开球h"], 0.7)
+                    self.assertEqual(q3_by_cid[47]["delta_w_late"], 0.19)
+                    self.assertEqual(q3_by_cid[47]["rebound_status"], "same_line_trough_found")
+                    self.assertEqual(q3_by_cid[3]["rebound_status"], "cross_line_no_prior_trough")
+                    self.assertEqual(q3_by_cid[48]["当前阶段变盘次数"], 0)
+                    # Q4 CID 47: 最新距开球h = 0.7h, delta_over_late = +0.03
+                    q4_by_cid = {r[0]: dict(zip(cur_results[3][0], r)) for r in cur_results[3][1]}
+                    self.assertEqual(len(q4_by_cid), 7)
+                    self.assertEqual(q4_by_cid[47]["最新距开球h"], 0.7)
+                    self.assertEqual(q4_by_cid[47]["delta_over_late"], 0.03)
+                    # Q7 M4 compaction active for CID 177 (>34 moves reduced to keyframes!)
+                    q7_177 = [r for r in cur_results[6][1] if r[0] == 177]
+                    self.assertGreater(len(q7_177), 5)
+                    self.assertLess(len(q7_177), 34)
+                else:
+                    # Live phase picks up '滚' rows & >= 22:00 euro rows
+                    q3_live = {r[0]: dict(zip(cur_results[2][0], r)) for r in cur_results[2][1]}
+                    self.assertEqual(q3_live[47]["当前阶段变盘次数"], 1)
+                    self.assertEqual(q3_live[47]["最新距开球h"], -0.2)
+
+                if len(old_blocks) == 7:
+                    for idx, old_sql in enumerate(old_blocks):
+                        oq = old_sql.replace("{evidence_cutoff_at}", cutoff).replace("{analysis_phase}", phase)
+                        ocur = conn.execute(oq)
+                        ocols = [d[0] for d in ocur.description]
+                        orows = ocur.fetchall()
+                        self.assertEqual(cur_results[idx][0], ocols, f"Q{idx + 1} ({phase}) cols != HEAD")
+                        self.assertEqual(cur_results[idx][1], orows, f"Q{idx + 1} ({phase}) rows != HEAD")
+        finally:
+            conn.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

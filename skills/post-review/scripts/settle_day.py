@@ -243,7 +243,38 @@ def settle_quarter_line(margin: float, line: float) -> Tuple[str, float, int, st
     return "full_loss", 0.0, 1, "❌ 未中"
 
 
+_SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
+
+
+def _settle_sporttery_hcap(ah_text: str, hg: int, ag: int) -> Optional[Dict[str, Any]]:
+    """Settle Sporttery 3-way handicap [±N]让胜/让平/让负 against (hg + hcap) - ag."""
+    m_sp = _SPORTTERY_AH_RE.search(_clean_str(ah_text))
+    if not m_sp:
+        return None
+    hcap = int(m_sp.group(1).replace(" ", ""))
+    sp_pick = m_sp.group(2)
+    adj_diff = (hg + hcap) - ag
+    actual_sp = "让胜" if adj_diff > 0 else ("让平" if adj_diff == 0 else "让负")
+    hit_val = sp_pick == actual_sp
+    return {
+        "raw": _clean_str(ah_text),
+        "kind": "sporttery_hcap",
+        "pick": f"[{hcap:+d}]{sp_pick}",
+        "side": "home" if hcap <= 0 else "away",
+        "line": float(hcap),
+        "parse_status": "ok",
+        "result": "full_win" if hit_val else "full_loss",
+        "credit": 1.0 if hit_val else 0.0,
+        "denom": 1,
+        "verdict": "✅ 命中" if hit_val else "❌ 未中",
+        "hit": hit_val,
+    }
+
+
 def settle_ah(ah_text: str, home: str, away: str, hg: int, ag: int) -> Dict[str, Any]:
+    sp_res = _settle_sporttery_hcap(ah_text, hg, ag)
+    if sp_res is not None:
+        return sp_res
     parsed = parse_ah_pick(ah_text, home, away)
     if parsed["parse_status"] != "ok":
         return {**parsed, "result": None, "credit": None, "denom": None, "verdict": "需人工核验"}
@@ -367,21 +398,10 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
                         "col3_1x2": cells[2], "col4_ah": cells[3], "col5_probs": cells[4],
                         "col6_decode": cells[5], "col7_polymarket": cells[6],
                     }
-            elif stripped.startswith("- **") and "串" in stripped:
-                if "0 组" in stripped or "`0 组`" in stripped:
-                    continue
-                m_lbl = re.match(r"-\s*\*\*([^*]+)\*\*\s*[：:]\s*(.+)$", stripped)
-                label = m_lbl.group(1).strip() if m_lbl else "串关"
-                body = m_lbl.group(2).strip() if m_lbl else stripped
-                if any(k in label or k in body for k in ("混投", "混合")):
-                    ptype = "混合串"
-                elif "4 串 1" in label or "4串1" in label:
-                    ptype = "4 串 1"
-                elif "3 串 1" in label or "3串1" in label:
-                    ptype = "3 串 1"
-                else:
-                    ptype = "2 串 1"
-                parlays.append({"line_no": idx, "label": label, "parlay_type": ptype, "raw_text": body})
+            elif stripped.startswith("- "):
+                parsed_p = _parse_parlay_bullet(stripped, idx)
+                if parsed_p is not None:
+                    parlays.append(parsed_p)
 
     return {
         "schedule": schedule,
@@ -392,24 +412,66 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
     }
 
 
+_PARLAY_LABEL_RE = re.compile(
+    r"^-\s*(?:\*\*([^*：:]+?)\s*[：:]\s*\*\*|\*\*([^*]+?)\*\*\s*[：:]|([^：:\n]+?)\s*[：:])\s*(.+)$"
+)
+_PARLAY_PIPE_RE = re.compile(r"[｜|]")
+_PARLAY_LEG_SEP_RE = re.compile(r"\s*×\s*|\s+[xX]\s+")
+_PARLAY_ZERO_GROUP_RE = re.compile(r"(?<!\d)0\s*组")
+_MATCH_CODE_RE = re.compile(r"周[一二三四五六日]\d{3}")
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
+
+def _parse_parlay_bullet(stripped: str, line_no: int) -> Optional[Dict[str, Any]]:
+    if "串" not in stripped:
+        return None
+    m_lbl = _PARLAY_LABEL_RE.match(stripped)
+    if not m_lbl:
+        return None
+    label = (m_lbl.group(1) or m_lbl.group(2) or m_lbl.group(3) or "").strip()
+    if "串" not in label:
+        return None
+    body = m_lbl.group(4).strip()
+    body_head = _PARLAY_PIPE_RE.split(body, maxsplit=1)[0].strip()
+    if _PARLAY_ZERO_GROUP_RE.search(body_head) or not _PARLAY_LEG_SEP_RE.search(body_head):
+        return None
+    if any(k in label or k in body for k in ("混投", "混合")):
+        ptype = "混合串"
+    elif "4 串 1" in label or "4串1" in label:
+        ptype = "4 串 1"
+    elif "3 串 1" in label or "3串1" in label:
+        ptype = "3 串 1"
+    else:
+        ptype = "2 串 1"
+    return {"line_no": line_no, "label": label, "parlay_type": ptype, "raw_text": body, "body_head": body_head}
+
+
 def _settle_parlays(parlays: List[Dict[str, Any]], settled_by_match: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
     for p in parlays:
-        body = p["raw_text"].split("｜")[0].strip()
-        raw_legs = [seg.strip() for seg in re.split(r"\s*[×xX]\s*", body) if seg.strip()]
+        body = p.get("body_head") or _PARLAY_PIPE_RE.split(p["raw_text"], maxsplit=1)[0].strip()
+        raw_legs = [seg.strip() for seg in _PARLAY_LEG_SEP_RE.split(body) if seg.strip()]
         legs_res: List[Dict[str, Any]] = []
         all_ok = True
         for leg in raw_legs:
-            matched_m = next((m for m in settled_by_match if m["home"] in leg and m["away"] in leg), None)
+            clean_leg = _MD_LINK_RE.sub(r"\1", leg).replace("**", "").replace("`", "")
+            matched_m = next((m for m in settled_by_match if m["home"] in clean_leg and m["away"] in clean_leg), None)
             if matched_m is None or matched_m.get("status") != "completed":
                 legs_res.append({"raw": leg, "parse_status": "manual_check_required", "hit": None})
                 all_ok = False
                 continue
-            tail = re.sub(r"[（(][^）)]*[）)]", " ", leg)
+            sp_res = _settle_sporttery_hcap(clean_leg, matched_m["home_goals"], matched_m["away_goals"])
+            if sp_res is not None:
+                legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "kind": "sporttery_hcap", "pick": sp_res["pick"], "hit": sp_res["hit"], "parse_status": "ok"})
+                continue
+            tail = re.sub(r"[（(][^）)]*[）)]", " ", clean_leg)
             tail = tail.replace(matched_m["home"], " ").replace(matched_m["away"], " ")
-            tail = re.sub(r"\bvs\.?\b", " ", tail, flags=re.IGNORECASE).strip()
+            tail = re.sub(r"\bvs\.?\b", " ", tail, flags=re.IGNORECASE)
+            tail = _MATCH_CODE_RE.sub(" ", tail).strip()
             if re.search(r"[+-]\d|\d/\d|平手|受让|让", tail):
-                ah_frag = leg.split("（")[0].split("(")[0].replace(f"{matched_m['home']} vs {matched_m['away']}", "").strip()
+                ah_frag = clean_leg.split("（")[0].split("(")[0]
+                ah_frag = re.sub(rf"{re.escape(matched_m['home'])}\s*vs\.?\s*{re.escape(matched_m['away'])}", " ", ah_frag, count=1, flags=re.IGNORECASE)
+                ah_frag = _MATCH_CODE_RE.sub("", ah_frag).strip()
                 ah_res = settle_ah(ah_frag, matched_m["home"], matched_m["away"], matched_m["home_goals"], matched_m["away_goals"])
                 hit_val = None if ah_res["parse_status"] != "ok" else (ah_res["result"] in ("full_win", "half_win"))
                 legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "kind": "ah", "result": ah_res.get("result"), "hit": hit_val, "parse_status": ah_res["parse_status"]})
@@ -422,7 +484,11 @@ def _settle_parlays(parlays: List[Dict[str, Any]], settled_by_match: List[Dict[s
                 legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "parse_status": "manual_check_required", "hit": None})
                 all_ok = False
         parlay_hit = (all(l["hit"] is True for l in legs_res) if (all_ok and legs_res) else None)
-        out.append({**p, "legs": legs_res, "hit": parlay_hit, "parse_status": "ok" if parlay_hit is not None else "manual_check_required"})
+        actual_ptype = p["parlay_type"]
+        if all_ok and len(legs_res) >= 2:
+            leg_families = {("1x2" if l.get("kind") == "1x2" else "handicap") for l in legs_res}
+            actual_ptype = "混合串" if len(leg_families) > 1 else f"{len(legs_res)} 串 1"
+        out.append({**p, "parlay_type": actual_ptype, "legs": legs_res, "hit": parlay_hit, "parse_status": "ok" if parlay_hit is not None else "manual_check_required"})
     return out
 
 
@@ -497,6 +563,8 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
     ann = doc.get("announce") if isinstance(doc.get("announce"), dict) else {}
     ca = ann.get("comprehensive_assessment") if isinstance(ann.get("comprehensive_assessment"), dict) else {}
     ms = ann.get("memory_summary") if isinstance(ann.get("memory_summary"), dict) else {}
+    if not ann or not ms:
+        return {"parse_error": "Missing announce.memory_summary (unpacked raw JSON or corrupt card)"}
     ident = ms.get("identity") if isinstance(ms.get("identity"), dict) else {}
     dref = ms.get("data_ref") if isinstance(ms.get("data_ref"), dict) else {}
     dec = ms.get("decision") if isinstance(ms.get("decision"), dict) else {}
@@ -639,6 +707,10 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
 
 def _fmt_pct(num: float, denom: float) -> Optional[float]:
     return round((num / denom) * 100.0, 1) if denom > 0 else None
+
+
+def _fmt_rate_text(val: Optional[float], none_text: str = "—") -> str:
+    return f"{val}%" if val is not None else none_text
 
 
 def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: bool) -> Dict[str, Any]:
@@ -868,10 +940,12 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             )
 
     parlay_results = _settle_parlays(meta["parlays"], settled_matches)
-    parlay_cnt = len(parlay_results)
-    parlay_hits = sum(1 for pr in parlay_results if pr["hit"] is True)
+    settled_parlays = [pr for pr in parlay_results if pr["hit"] is not None]
+    parlay_manual_cnt = len(parlay_results) - len(settled_parlays)
+    parlay_cnt = len(settled_parlays)
+    parlay_hits = sum(1 for pr in settled_parlays if pr["hit"] is True)
     parlay_by_type: Dict[str, Dict[str, int]] = {}
-    for pr in parlay_results:
+    for pr in settled_parlays:
         slot = parlay_by_type.setdefault(pr["parlay_type"], {"rec": 0, "hit": 0})
         slot["rec"] += 1
         slot["hit"] += int(pr["hit"] is True)
@@ -933,7 +1007,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "ou_published_in_recommend": meta["published_ou"],
             "ou_card_only_strict_hits": ou_card_strict_hits, "ou_card_only_strict_denom": ou_card_strict_denom,
             "ou_card_only_coverage_hits": ou_card_cov_hits,
-            "parlays_count": parlay_cnt, "parlays_hits": parlay_hits,
+            "parlays_count": parlay_cnt, "parlays_hits": parlay_hits, "parlays_manual_count": parlay_manual_cnt,
             "mean_brier": round(mean_brier_6, 3) if mean_brier_6 is not None else None, "mean_brier_exact": mean_brier_6,
             "mean_ign": round(mean_ign_4, 3) if mean_ign_4 is not None else None, "mean_ign_exact": mean_ign_4,
             "conformal_raw_covered": conf_raw_cov, "conformal_raw_total": conf_raw_tot, "conformal_raw_rate": _fmt_pct(conf_raw_cov, conf_raw_tot),
@@ -1127,15 +1201,23 @@ def _build_post_review_markdown(
     table_7_str = "\n".join(t7_lines)
     out: List[str] = ["## 赛后复盘", ""]
     out.append(f"处理状态：已完成（已推演 {ds['evaluated_count']} 场全量结算；未推演 {len(bundle['untraded_matches'])} 场标 `[赛前未推演/不可评分]` 排除分母）")
-    out.append(f"方法证据：完整（Aiyer 零比分盲审前置完成；`settle_day.py` 确定性结算 + 防敷衍质量门禁通过）；待办：{diagnosis['evo_summary']}")
+    todo_parts: List[str] = []
+    if bundle.get("pending_matches"):
+        todo_parts.append("未完场补录：" + "、".join(f"{p['code']}({p['match_id']})" for p in bundle["pending_matches"]))
+    if ds.get("parlays_manual_count", 0) > 0:
+        todo_parts.append(f"{ds['parlays_manual_count']} 组串关待人工复核")
+    if _clean_str(diagnosis.get("todo")):
+        todo_parts.append(_clean_str(diagnosis.get("todo")))
+    todo_txt = "；".join(todo_parts) if todo_parts else "无"
+    out.append(f"方法证据：完整（Aiyer 零比分盲审前置完成；`settle_day.py` 确定性结算 + 防敷衍质量门禁通过）；待办：{todo_txt}")
 
     if proj.get("projected_after"):
         bf, af = proj["before_summary"], proj["projected_after"]
         out.append(
             f"统计写入：{ledger_status}；入账键及旧/新贡献：`{sd}` {ds['evaluated_count']} 场——"
-            f"总推荐 `{bf['1x2']['rec']}→{af['1x2']['rec']}`、总命中 `{bf['1x2']['hit']}→{af['1x2']['hit']}`（`{af['1x2']['rate']}%`）；"
-            f"亚盘 `{bf['ah']['rec']}→{af['ah']['rec']}` / `{bf['ah']['hit']}→{af['ah']['hit']}`（`{af['ah']['rate']}%`）；"
-            f"串关 `{bf['parlays_total']['rec']}→{af['parlays_total']['rec']}` / `{bf['parlays_total']['hit']}→{af['parlays_total']['hit']}`（`{af['parlays_total']['rate']}%`）。"
+            f"总推荐 `{bf['1x2']['rec']}→{af['1x2']['rec']}`、总命中 `{bf['1x2']['hit']}→{af['1x2']['hit']}`（`{_fmt_rate_text(af['1x2']['rate'])}`）；"
+            f"亚盘 `{bf['ah']['rec']}→{af['ah']['rec']}` / `{bf['ah']['hit']}→{af['ah']['hit']}`（`{_fmt_rate_text(af['ah']['rate'])}`）；"
+            f"串关 `{bf['parlays_total']['rec']}→{af['parlays_total']['rec']}` / `{bf['parlays_total']['hit']}→{af['parlays_total']['hit']}`（`{_fmt_rate_text(af['parlays_total']['rate'])}`）。"
         )
     else:
         out.append(f"统计写入：{ledger_status}")
@@ -1164,45 +1246,76 @@ def _build_post_review_markdown(
         if m["miss_type"] == "ah_only":
             out.append(f"  - ⚠️ 亚盘失手复核：{ah_only_map[mid]}")
 
-    out.extend(["", "---", "", f"❌ **未中（{ds['evaluated_count'] - ds['1x2_primary_hits']} 场首选未中深度抓包）**："])
-    for m in bundle["matches"]:
-        if m["1x2"]["primary_hit"]:
-            continue
-        mid = m["match_id"]
-        it = missed_map[mid]
-        dims = it["bookmaker_five_dims"]
-        e = m["residual_e"]
-        e_txt = f"(e_主 {e[0]:+.2f}, e_平 {e[1]:+.2f}, e_客 {e[2]:+.2f})" if e else "无概率"
-        out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → {m['1x2']['verdict']}（亚盘 {m['ah']['raw']} {m['ah']['verdict']}）")
-        out.append(f"  - 🔗 https://m.titan007.com/analy/Analysis/{mid}.htm")
-        out.append(f"  - 关键判断回顾：{it['key_review']}")
-        out.append(f"  - 📐 三端有向残差与归因：`e = {e_txt}` | `Brier={m['brier']:.3f}, IGN={m['ign']:.3f}` | MZ三问：{it['mz_three_questions']} | 归因：**`{it['residual_category']}`**")
-        out.append(f"  - ⚖️ 反证触发判定：{aiyer_map[mid]}")
-        out.append(f"  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：{dims['levitt_bias']}")
-        out.append(f"  - ② 时序假摔与震仓 (Winkelmann 2026)：{dims['winkelmann_timing']}")
-        out.append(f"  - ③ 跨市场张力 (Constantinou 2022)：{dims['constantinou_cross_market']}")
-        out.append(f"  - ④ 庄家净赔付最小化落点：{dims['net_payout_vacuum']}")
-        out.append(f"  - ⑤ 微观七表复核 (Macrì 2025)：{dims['macri_seven_tables']}")
-        quotes = []
-        for sid in it["paper_source_ids"]:
-            pm = paper_matrix.get(sid)
-            if pm:
-                quotes.append(f"`{sid}`（{pm['citation']}；{pm['host_cards']}）— {pm['verbatim_anchor']}")
-        out.append(f"  - 📚 适用论文穿透诊断：{'；'.join(quotes)}。诊断：{it['paper_diagnosis']}")
-
-    out.extend(["", "---", "", "🔄 **反事实分析（赛前平博真实对账）**："])
-    for m in bundle["matches"]:
-        if not m["1x2"]["primary_hit"]:
+    missed_count = ds["evaluated_count"] - ds["1x2_primary_hits"]
+    if ds["evaluated_count"] > 0 and missed_count == 0:
+        out.extend(["", "---", "", "✅ **零失手复核**：今日已评估场次胜平负首选全中（0 场首选未中，免深度抓包与反事实对账）。"])
+    elif missed_count > 0:
+        out.extend(["", "---", "", f"❌ **未中（{missed_count} 场首选未中深度抓包）**："])
+        for m in bundle["matches"]:
+            if m["1x2"]["primary_hit"]:
+                continue
             mid = m["match_id"]
-            out.append(f"- `{mid}` {m['home']} {m['full_time']} {m['away']}：{missed_map[mid]['counterfactual']}")
+            it = missed_map[mid]
+            dims = it["bookmaker_five_dims"]
+            e = m["residual_e"]
+            e_txt = f"(e_主 {e[0]:+.2f}, e_平 {e[1]:+.2f}, e_客 {e[2]:+.2f})" if e else "无概率"
+            out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → {m['1x2']['verdict']}（亚盘 {m['ah']['raw']} {m['ah']['verdict']}）")
+            out.append(f"  - 🔗 https://m.titan007.com/analy/Analysis/{mid}.htm")
+            out.append(f"  - 关键判断回顾：{it['key_review']}")
+            brier_txt = f"{m['brier']:.3f}" if m.get("brier") is not None else "—"
+            ign_txt = f"{m['ign']:.3f}" if m.get("ign") is not None else "—"
+            out.append(f"  - 📐 三端有向残差与归因：`e = {e_txt}` | `Brier={brier_txt}, IGN={ign_txt}` | MZ三问：{it['mz_three_questions']} | 归因：**`{it['residual_category']}`**")
+            out.append(f"  - ⚖️ 反证触发判定：{aiyer_map[mid]}")
+            out.append(f"  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：{dims['levitt_bias']}")
+            out.append(f"  - ② 时序假摔与震仓 (Winkelmann 2026)：{dims['winkelmann_timing']}")
+            out.append(f"  - ③ 跨市场张力 (Constantinou 2022)：{dims['constantinou_cross_market']}")
+            out.append(f"  - ④ 庄家净赔付最小化落点：{dims['net_payout_vacuum']}")
+            out.append(f"  - ⑤ 微观七表复核 (Macrì 2025)：{dims['macri_seven_tables']}")
+            quotes = []
+            for sid in it["paper_source_ids"]:
+                pm = paper_matrix.get(sid)
+                if pm:
+                    quotes.append(f"`{sid}`（{pm['citation']}；{pm['host_cards']}）— {pm['verbatim_anchor']}")
+            out.append(f"  - 📚 适用论文穿透诊断：{'；'.join(quotes)}。诊断：{it['paper_diagnosis']}")
 
+        out.extend(["", "---", "", "🔄 **反事实分析（赛前平博真实对账）**："])
+        for m in bundle["matches"]:
+            if not m["1x2"]["primary_hit"]:
+                mid = m["match_id"]
+                out.append(f"- `{mid}` {m['home']} {m['full_time']} {m['away']}：{missed_map[mid]['counterfactual']}")
+
+    conf_rate_txt = _fmt_rate_text(ds["conformal_raw_rate"], "冷启动未就绪")
+    p1_rate_txt = _fmt_rate_text(ds["1x2_primary_rate"])
+    dual_rate_txt = _fmt_rate_text(ds["1x2_dual_rate"])
+    ah_rate_txt = _fmt_rate_text(ds["ah_rate"])
+    parlay_manual_note = f"（另有 {ds.get('parlays_manual_count', 0)} 组待人工复核）" if ds.get("parlays_manual_count", 0) > 0 else ""
+    mb_txt = f"{ds['mean_brier']}" if ds.get("mean_brier") is not None else "—"
+    mi_txt = f"{ds['mean_ign']}" if ds.get("mean_ign") is not None else "—"
     out.extend([
         "",
         f"💡 **今日教训**：{diagnosis['lesson']}",
         f"🛡️ **贝叶斯与待验证体检**：{diagnosis['bayesian_summary']}",
         f"🧬 **EvoOntology 进化门禁**：{diagnosis['evo_summary']}",
-        f"📈 **概率打分**：均布莱尔 **{ds['mean_brier']}**（均 IGN `{ds['mean_ign']}` bit）；原始 OO-EPC 共形覆盖 **`{ds['conformal_raw_covered']}/{ds['conformal_raw_total']}`（{ds['conformal_raw_rate']}%）** vs 我方首选 **`{ds['1x2_primary_hits']}/{ds['evaluated_count']}`（{ds['1x2_primary_rate']}%）** / 双选覆盖 **`{ds['1x2_dual_hits']}/{ds['evaluated_count']}`（{ds['1x2_dual_rate']}%）**。",
-        f"📈 **当日战绩**：胜平负 **{ds['1x2_primary_hits']}/{ds['evaluated_count']}（{ds['1x2_primary_rate']}%）**，双选 **{ds['1x2_dual_hits']}/{ds['evaluated_count']}（{ds['1x2_dual_rate']}%）**；亚盘 **{ds['ah_credit']:g}/{ds['ah_denom']}（{ds['ah_rate']}%，走水 {ds['ah_pushes']}）**；串关 **{ds['parlays_hits']}/{ds['parlays_count']}**。",
+        f"📈 **概率打分**：均布莱尔 **{mb_txt}**（均 IGN `{mi_txt}` bit）；原始 OO-EPC 共形覆盖 **`{ds['conformal_raw_covered']}/{ds['conformal_raw_total']}`（{conf_rate_txt}）** vs 我方首选 **`{ds['1x2_primary_hits']}/{ds['evaluated_count']}`（{p1_rate_txt}）** / 双选覆盖 **`{ds['1x2_dual_hits']}/{ds['evaluated_count']}`（{dual_rate_txt}）**。",
+        f"📈 **当日战绩**：胜平负 **{ds['1x2_primary_hits']}/{ds['evaluated_count']}（{p1_rate_txt}）**，双选 **{ds['1x2_dual_hits']}/{ds['evaluated_count']}（{dual_rate_txt}）**；亚盘 **{ds['ah_credit']:g}/{ds['ah_denom']}（{ah_rate_txt}，走水 {ds['ah_pushes']}）**；串关 **{ds['parlays_hits']}/{ds['parlays_count']}**{parlay_manual_note}。",
+    ])
+    if bundle.get("parlays"):
+        out.append("📈 **串关复盘**：")
+        for pr in bundle["parlays"]:
+            if pr.get("hit") is True:
+                p_verdict = "✅ 命中"
+            elif pr.get("hit") is False:
+                missed_legs = [
+                    _clean_str(lg.get("raw")).split("（")[0].split("(")[0].strip()
+                    for lg in pr.get("legs", [])
+                    if lg.get("hit") is False
+                ]
+                miss_note = f"（未中：{' / '.join(missed_legs)}）" if missed_legs else ""
+                p_verdict = f"❌ 未中{miss_note}"
+            else:
+                p_verdict = "⚠️ 待人工复核"
+            out.append(f"  - **{pr['label']}（{pr['parlay_type']}）**：{pr['raw_text']} → {p_verdict}")
+    out.extend([
         f"🔧 **策略观察**：{diagnosis['strategy_note']}",
         "",
         "*署名：足球庄家倍率精算师*",
@@ -1263,7 +1376,7 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
         elif s.startswith("- **总命中**："):
             line = f"- **总命中**：{af['1x2']['hit']} 场"
         elif s.startswith("- **总命中率**："):
-            line = f"- **总命中率**：**{af['1x2']['rate']}%**"
+            line = f"- **总命中率**：**{_fmt_rate_text(af['1x2']['rate'])}**"
         elif s.startswith("### 1.1"):
             section = "1.1"
         elif s.startswith("### 1.2"):
@@ -1276,29 +1389,29 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
                 for lg_name, lg_obj in af["leagues"].items():
                     if lg_name not in seen_leagues:
                         a = lg_obj["after"]
-                        out_lines.append(f"| {lg_name} | {a['rec']} | {a['hit']} | {a['rate']}% |")
+                        out_lines.append(f"| {lg_name} | {a['rec']} | {a['hit']} | {_fmt_rate_text(a['rate'])} |")
             section = "1.4"
         elif s.startswith("|"):
             cells = [c.strip() for c in s.strip("|").split("|")]
             if section == "1.1" and len(cells) >= 5:
                 if cells[0] == "胜平负（1X2）":
-                    line = f"| 胜平负（1X2） | {af['1x2']['rec']} | {af['1x2']['hit']} | {af['1x2']['rate']}% | {cells[4]} |"
+                    line = f"| 胜平负（1X2） | {af['1x2']['rec']} | {af['1x2']['hit']} | {_fmt_rate_text(af['1x2']['rate'])} | {cells[4]} |"
                 elif cells[0] == "亚盘让球":
-                    line = f"| 亚盘让球 | {af['ah']['rec']} | {af['ah']['hit']:g} | {af['ah']['rate']}% | {cells[4]} |"
+                    line = f"| 亚盘让球 | {af['ah']['rec']} | {af['ah']['hit']:g} | {_fmt_rate_text(af['ah']['rate'])} | {cells[4]} |"
                 elif cells[0] == "大小球":
-                    line = f"| 大小球 | {af['ou']['rec']} | {af['ou']['hit']:g} | {af['ou']['rate']}% | {cells[4]} |"
+                    line = f"| 大小球 | {af['ou']['rec']} | {af['ou']['hit']:g} | {_fmt_rate_text(af['ou']['rate'])} | {cells[4]} |"
             elif section == "1.2" and len(cells) >= 4:
                 clean_k = cells[0].replace("**", "")
                 if clean_k == "总计":
                     pt = af["parlays_total"]
-                    line = f"| **总计** | **{pt['rec']}** | **{pt['hit']}** | **{pt['rate']}%** |"
+                    line = f"| **总计** | **{pt['rec']}** | **{pt['hit']}** | **{_fmt_rate_text(pt['rate'])}** |"
                 elif clean_k in af["parlays_by_type"]:
                     pa = af["parlays_by_type"][clean_k]["after"]
-                    line = f"| {clean_k} | {pa['rec']} | {pa['hit']} | {pa['rate']}% |"
+                    line = f"| {clean_k} | {pa['rec']} | {pa['hit']} | {_fmt_rate_text(pa['rate'])} |"
             elif section == "1.3" and len(cells) >= 4 and cells[0] in af["leagues"]:
                 seen_leagues.add(cells[0])
                 la = af["leagues"][cells[0]]["after"]
-                line = f"| {cells[0]} | {la['rec']} | {la['hit']} | {la['rate']}% |"
+                line = f"| {cells[0]} | {la['rec']} | {la['hit']} | {_fmt_rate_text(la['rate'])} |"
             elif section == "1.4" and len(cells) >= 4:
                 m_tag = re.search(r"`(Noise|Gap-1|Gap-2|Gap-3)`", cells[0])
                 if m_tag:

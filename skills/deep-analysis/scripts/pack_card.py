@@ -1,0 +1,1141 @@
+#!/usr/bin/env python3
+"""Deterministic Stage-2 card packer & pre-seal validator (stdlib + PyYAML, zero .db reads)."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import pathlib
+import re
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import yaml
+except ImportError as exc:
+    sys.stderr.write(
+        "Missing PyYAML. Run with py -3.13 (or install PyYAML into active interpreter).\n"
+    )
+    raise SystemExit(2) from exc
+
+BJ_TZ = timezone(timedelta(hours=8))
+VALID_1X2 = frozenset({"胜", "平", "负"})
+VALID_CONFIDENCE = frozenset({"高", "中", "低"})
+VALID_PHASES = frozenset({"prematch", "live"})
+VALID_BANDIT_MODES = frozenset({"bayes_ucb", "contextual_ts"})
+VALID_1X2_SHADOW_DIRS = frozenset({"主胜", "平", "客胜", "主不败", "客不败"})
+LEAGUE_TIERS = ("top5", "continental_cup", "national_team", "other_domestic")
+AH_TIERS = ("even_shallow", "mid", "deep")
+VALID_CONTEXT_BUCKETS = frozenset(f"{lt}:{at}" for lt in LEAGUE_TIERS for at in AH_TIERS)
+CANONICAL_SEVEN_TABLES = (
+    "球队基本情况",
+    "欧指",
+    "欧指变盘",
+    "亚盘",
+    "亚盘变盘",
+    "大小球",
+    "大小球变盘",
+)
+STEP_NAMES = {
+    1: "亚盘",
+    2: "欧指",
+    3: "大小球",
+    4: "泊松",
+    5: "基本面",
+    6: "伤停",
+    7: "合理性",
+    8: "变动",
+    9: "关键点",
+    10: "风险",
+}
+STEP4_CANONICAL = {
+    "step": 4,
+    "name": "泊松",
+    "answer": "不做泊松",
+    "evidence": "用户决策：暂停泊松，容易被庄家反向利用",
+}
+FINAL_ANSWER_MAX_BYTES = 2048
+RECEIPT_MAX_BYTES = 3072
+CARD_ADVISORY_MAX_BYTES = 18432
+
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ISO_TZ_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$"
+)
+_TS_OPT_TZ_RE = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::(\d{2})(?:\.\d+)?)?)?(Z|[+-]\d{2}:?\d{2})?$"
+)
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_MOJIBAKE_Q_RE = re.compile(r"\?{2,}|\ufffd")
+_PLACEHOLDER_RE = re.compile(r"^\s*(?:\.\.\.|…+|TBD|TODO|占位)\s*$", flags=re.IGNORECASE)
+_SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
+_TOP5_LEAGUE_RE = re.compile(
+    r"^(?:五大联赛|英超|西甲|德甲|意甲|法甲|西班牙甲|英格兰超|德国甲|意大利甲|法国甲)(?:[\s\(\[（A-Za-z0-9]|$)"
+    r"|\b(?:english )?premier league\b|\bla liga\b|\bbundesliga\b|\bligue 1\b|\bitalian serie a\b",
+    flags=re.IGNORECASE,
+)
+_CUP_LEAGUE_KEYS = (
+    "洲际", "欧冠", "欧罗巴", "欧联", "欧协", "欧会杯", "亚冠",
+    "解放者", "南美杯", "世俱杯", "europa", "champions", "conference", "libertadores",
+)
+_NAT_LEAGUE_KEYS = (
+    "国家队", "欧国联", "世界杯", "欧洲杯", "美洲杯", "亚洲杯", "非洲杯",
+    "世预赛", "欧预赛", "亚预赛", "南美预", "友谊赛", "国际赛",
+    "nations league", "world cup",
+)
+_CHINESE_LINES: List[Tuple[str, float]] = [
+    ("三球半", 3.5), ("三球", 3.0),
+    ("两球半/三球", 2.75), ("两球/两球半", 2.25), ("两球半", 2.5), ("两球", 2.0),
+    ("球半/两球", 1.75), ("一球半/两球", 1.75), ("一球/球半", 1.25), ("球半", 1.5),
+    ("一球半", 1.5), ("半球/一球", 0.75), ("半/一", 0.75), ("半一", 0.75), ("一球", 1.0),
+    ("平手/半球", 0.25), ("平/半", 0.25), ("平半", 0.25), ("半球", 0.5), ("平手", 0.0),
+]
+
+
+def _clean_str(val: Any) -> str:
+    return str(val).strip() if val is not None else ""
+
+
+def _parse_ts(val: Any, require_tz: bool = False) -> Optional[datetime]:
+    s = _clean_str(val)
+    if not s:
+        return None
+    m = (_ISO_TZ_RE if require_tz else _TS_OPT_TZ_RE).match(s)
+    if not m:
+        return None
+    date_part, hm_part, sec_part, tz_part = m.groups()
+    iso_str = f"{date_part}T{hm_part or '00:00'}:{sec_part or '00'}{tz_part or ''}"
+    try:
+        dt = datetime.fromisoformat(iso_str)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=BJ_TZ)
+    return dt.astimezone(timezone.utc)
+
+
+def _normalize_probs(raw: Any) -> Optional[Tuple[float, float, float]]:
+    if not isinstance(raw, dict):
+        return None
+    try:
+        vals = [float(raw["home"]), float(raw["draw"]), float(raw["away"])]
+    except (KeyError, TypeError, ValueError):
+        return None
+    if any((not math.isfinite(v)) or v <= 0.0 for v in vals):
+        return None
+    tot = sum(vals)
+    if 98.0 <= tot <= 102.0:
+        vals = [v / 100.0 for v in vals]
+        tot = sum(vals)
+    if not (0.98 <= tot <= 1.02):
+        return None
+    return (round(vals[0] / tot, 6), round(vals[1] / tot, 6), round(vals[2] / tot, 6))
+
+
+def _normalize_league_tier(league: str, league_tier: str) -> str:
+    """Mirror [sports-math] engines/context.py:46-79 league_tier mapping."""
+    lt_raw = _clean_str(league_tier)
+    lg_raw = _clean_str(league)
+    lt_low, lg_low = lt_raw.lower(), lg_raw.lower()
+    if lt_low in LEAGUE_TIERS:
+        return lt_low
+    if lg_low in LEAGUE_TIERS:
+        return lg_low
+    if any(k in lt_low for k in ("五大", "top5")):
+        return "top5"
+    if any(k in lt_low for k in ("洲际", "欧战", "continental")):
+        return "continental_cup"
+    if any(k in lt_low for k in ("国家队", "national")):
+        return "national_team"
+    if any(k in lt_low for k in ("次级", "非五大", "国内", "小联赛", "other", "domestic", "顶级联赛")):
+        return "other_domestic"
+    if any(k in lg_low for k in _NAT_LEAGUE_KEYS):
+        return "national_team"
+    if any(k in lg_low for k in _CUP_LEAGUE_KEYS):
+        return "continental_cup"
+    if _TOP5_LEAGUE_RE.search(lg_low) or lg_low == "serie a":
+        return "top5"
+    if (lg_raw and lg_low != "unknown") or (lt_raw and lt_low != "unknown"):
+        return "other_domestic"
+    return "unknown"
+
+
+def _classify_ah_line(val: float) -> str:
+    if val < 0.75 - 1e-9:
+        return "even_shallow"
+    if val <= 1.0 + 1e-9:
+        return "mid"
+    return "deep"
+
+
+def _extract_numeric_ah_bucket(ah_regime: str) -> Tuple[Optional[float], Optional[str]]:
+    """Mirror [sports-math] engines/context.py:82-162 numeric latest-clause parsing without rejecting Chinese tier labels."""
+    raw = _clean_str(ah_regime)
+    if not raw:
+        return None, None
+    head = re.split(r"非原", raw, maxsplit=1)[0]
+    head = re.sub(r"退档自\s*[+-]?\d+(?:\.\d+)?(?:/[+-]?\d+(?:\.\d+)?)?", " ", head)
+    clauses = [c.strip() for c in re.split(r"[;；|]", head) if c.strip()]
+    if not clauses:
+        return None, None
+
+    def _strip(text: str) -> str:
+        t = re.sub(r"[,，、]\s*(?:香港)?马会.*$", " ", text)
+        t = re.sub(r"\b(?:full|half|no)_refund\b", " ", t, flags=re.IGNORECASE)
+        t = re.sub(r"\b188bet\b", " ", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bcid[:=\s]*\d+(?:\s*[/,]\s*\d+)*", " ", t, flags=re.IGNORECASE)
+        t = re.sub(r"(?<![.\d-])\d+(?:\s*/\s*\d+)*\s*家", " ", t)
+        t = re.sub(r"[（(]\s*\d+(?:\s*/\s*\d+)*\s*[）)]", " ", t)
+        t = re.sub(r"(?<![.\d-])\d+(?:\s*/\s*\d+)+(?![.\d])", " ", t)
+        return re.sub(r"\s+", " ", t).strip()
+
+    cleaned = [(_strip(c), c) for c in clauses]
+    cleaned = [(cl, orig) for cl, orig in cleaned if cl] or [(raw, raw)]
+    non_hkjc = [it for it in cleaned if not re.match(r"^(?:香港)?马会", it[0])]
+    pool = non_hkjc or cleaned
+    mainstream = [it for it in pool if re.search(r"最新|现主流|终盘|当前主流|主流|六家|七家|多数", it[1])]
+    arrowed = [it for it in pool if re.search(r"->|→|退至|升至|转为|转", it[1])]
+    line_bearing = [
+        it for it in pool
+        if re.search(r"深盘|中盘|浅盘|平手|平半|半一|一球|球半|两球|\d(?:\.\d+)?/\d|\d\.\d{1,2}|[+-]\d", it[0])
+    ]
+    chosen = (mainstream or arrowed or line_bearing or pool)[-1][0]
+    chosen = re.split(r"[,，、]\s*(?:香港)?马会", chosen, maxsplit=1)[0].strip() or chosen
+    step = re.split(r"->|→|退至|升至|转为|转", chosen)[-1].strip() or chosen
+
+    for seg in (step, chosen, _strip(head)):
+        q_matches: List[float] = []
+        for m in re.finditer(r"([+-]?\d+(?:\.\d+)?)\s*/\s*([+-]?\d+(?:\.\d+)?)", seg):
+            v1, v2 = abs(float(m.group(1))), abs(float(m.group(2)))
+            if v1 <= 6.0 and v2 <= 6.0:
+                q_matches.append(0.5 * (v1 + v2))
+        if q_matches:
+            v = q_matches[-1]
+            return v, _classify_ah_line(v)
+        n_matches: List[float] = []
+        for m in re.finditer(r"([+-]?\d+(?:\.\d+)?)", seg):
+            v = abs(float(m.group(1)))
+            if v <= 6.0 and abs(v * 4.0 - round(v * 4.0)) < 1e-6:
+                n_matches.append(v)
+        if n_matches:
+            v = n_matches[-1]
+            return v, _classify_ah_line(v)
+    return None, None
+
+
+def _parse_ah_for_consistency(ah_text: str, home: str, away: str) -> Tuple[bool, Optional[frozenset[str]]]:
+    """Verify picks.ah is machine-parseable and return required 1X2 overlap set (None when any 2-of-3 overlaps)."""
+    raw = _clean_str(ah_text)
+    if not raw:
+        return False, None
+
+    # Check Sporttery [±N]让胜/让平/让负 FIRST (handles ASCII [], full-width 【】, and parenthesized (±N) before rationale stripping)
+    m_sp = _SPORTTERY_AH_RE.search(raw)
+    if m_sp:
+        hcap = int(m_sp.group(1).replace(" ", ""))
+        sp = m_sp.group(2)
+        if sp == "让胜":
+            if hcap <= -1:
+                return True, frozenset({"胜"})
+            if hcap == 0:
+                return True, frozenset({"胜"})
+            return True, frozenset({"胜", "平"})
+        if sp == "让平":
+            if hcap <= -1:
+                return True, frozenset({"胜"})
+            if hcap >= 1:
+                return True, frozenset({"负"})
+            return True, frozenset({"平"})
+        # sp == "让负"
+        if hcap >= 1:
+            return True, frozenset({"负"})
+        if hcap == 0:
+            return True, frozenset({"负"})
+        return True, frozenset({"负", "平"})
+
+    head = re.sub(r"[（(][^）)]*[）)]", " ", raw).strip()
+    side: Optional[str] = None
+    team_cands = sorted(
+        [(t, s) for t, s in ((home, "home"), (away, "away")) if t],
+        key=lambda it: len(it[0]),
+        reverse=True,
+    )
+    for tname, tside in team_cands:
+        if tname in head:
+            side = tside
+            break
+    if side is None:
+        if re.search(r"(?:^|[\s（(])客(?:队|让|受让|平手|\s|[+-]|\d)", raw) or "客平手" in raw:
+            side = "away"
+        elif re.search(r"(?:^|[\s（(])主(?:队|让|受让|平手|\s|[+-]|\d)", raw) or "主平手" in raw:
+            side = "home"
+    if side is None:
+        return False, None
+
+    cleaned = head
+    for tname, _ in team_cands:
+        cleaned = cleaned.replace(tname, " ")
+
+    line: Optional[float] = None
+    if (m_split := re.search(r"([+-]?)\s*(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)", cleaned)):
+        sign = -1.0 if m_split.group(1) == "-" else 1.0
+        line = sign * (float(m_split.group(2)) + float(m_split.group(3))) / 2.0
+    elif (m_num := re.search(r"([+-]?)\s*(\d+(?:\.\d+)?)", cleaned)):
+        sign = -1.0 if m_num.group(1) == "-" else 1.0
+        line = sign * float(m_num.group(2))
+    else:
+        for word, mag in _CHINESE_LINES:
+            if word in raw:
+                line = mag
+                break
+
+    if line is None:
+        return False, None
+    if not re.search(r"[+-]\s*\d", cleaned):
+        if "受让" in raw:
+            line = abs(line)
+        elif "让" in raw and line != 0.0:
+            line = -abs(line)
+
+    # Zero-overlap guard: backing a favorite (-line) can ONLY win when that team wins in 1X2
+    if line < 0.0:
+        return True, frozenset({"胜"} if side == "home" else {"负"})
+    if line > 0.0:
+        return True, frozenset({"胜", "平"} if side == "home" else {"负", "平"})
+    return True, None
+
+
+def _load_expected_block_constraints(repo_root: pathlib.Path, ontology_version: str) -> Tuple[Optional[set[str]], Optional[str]]:
+    cfile = repo_root / ".evoontology" / "versions" / ontology_version / "constraints.json"
+    try:
+        items = json.loads(cfile.read_text(encoding="utf-8-sig"))
+    except (FileNotFoundError, IsADirectoryError):
+        return None, f"Missing ontology constraint catalog at .evoontology/versions/{ontology_version}/constraints.json"
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, f"Unreadable constraints.json for {ontology_version}: {exc}"
+    if not isinstance(items, list):
+        return None, f"Invalid constraints.json format for {ontology_version}"
+    ids = {
+        _clean_str(it.get("id"))
+        for it in items
+        if isinstance(it, dict) and _clean_str(it.get("severity")).lower() == "block" and _clean_str(it.get("id"))
+    }
+    return ids, None
+
+
+def _validate_block_constraints(
+    c_checked_raw: Any,
+    onto_ver: str,
+    repo_root: pathlib.Path,
+    add_err: Any,
+) -> List[str]:
+    """Validate severity=block constraint set without ever echoing missing constraint IDs."""
+    if not isinstance(c_checked_raw, list) or not all(isinstance(x, str) and x.strip() for x in c_checked_raw):
+        add_err("data_ref.constraints_checked", "INVALID_CONSTRAINTS_CHECKED", "constraints_checked must be a non-empty list of constraint ID strings.", "Collect all severity=block constraint IDs returned by the 3 resolve_ontology_task batches.")
+        return []
+    c_checked = list(dict.fromkeys(x.strip() for x in c_checked_raw))
+    if not onto_ver:
+        return c_checked
+    exp_ids, cat_err = _load_expected_block_constraints(repo_root, onto_ver)
+    if cat_err is not None:
+        add_err("meta.ontology_version", "ONTOLOGY_CATALOG_UNAVAILABLE", cat_err, "Ensure --repo-root points to the workspace containing .evoontology/versions/<version>/constraints.json.")
+        return c_checked
+    assert exp_ids is not None
+    got_set = set(c_checked)
+    missing_cnt = len(exp_ids - got_set)
+    unknown_cnt = len(got_set - exp_ids)
+    if missing_cnt > 0 or unknown_cnt > 0:
+        add_err(
+            "data_ref.constraints_checked",
+            "CONSTRAINTS_SET_MISMATCH",
+            f"Dynamic severity=block constraint count mismatch for {onto_ver}: observed_valid={len(got_set & exp_ids)}, expected={len(exp_ids)}, missing_count={missing_cnt}, unknown_count={unknown_cnt}.",
+            "Re-run any omitted resolve_ontology_task batch from SKILL.md §2.1 (Batch 1/2/3) to obtain the complete resolved severity=block constraint set.",
+        )
+    return c_checked
+
+
+def _clean_shadow_dir(raw: Any) -> str:
+    return re.sub(r"[（(][^）)]*[）)]$", "", _clean_str(raw)).strip()
+
+
+def _yaml_scalar(val: Any) -> str:
+    if val is None:
+        return "null"
+    if isinstance(val, bool):
+        return "true" if val else "false"
+    if isinstance(val, (int, float)):
+        return str(val)
+    return json.dumps(_clean_str(val), ensure_ascii=False)
+
+
+def _format_flow_dict(d: Dict[str, Any]) -> str:
+    parts = [f"{k}: {_yaml_scalar(v)}" for k, v in d.items()]
+    return "{ " + ", ".join(parts) + " }"
+
+
+def _render_canonical_yaml(card: Dict[str, Any]) -> str:
+    """Emit canonical card_version: 3 YAML with worker_receipt on line 1, wiki_scan <= L100, and single-line manifest rows."""
+    lines: List[str] = [f"worker_receipt: {_format_flow_dict(card['worker_receipt'])}"]
+    if card.get("known_answer_replay") is True:
+        lines.append("known_answer_replay: true")
+
+    ms = card["announce"]["memory_summary"]
+    dref_orig = ms["data_ref"]
+    manifest_rows = dref_orig["coverage_manifest"]
+    tc_obj = dref_orig["task_completion"]
+    dref_light = {**dref_orig, "coverage_manifest": "__MANIFEST__", "task_completion": "__TC__"}
+    body_card = {"announce": {**card["announce"], "memory_summary": {**ms, "data_ref": dref_light}}}
+    dumped = yaml.safe_dump(
+        body_card,
+        allow_unicode=True,
+        sort_keys=False,
+        width=4096,
+        default_flow_style=False,
+    )
+    out_lines: List[str] = []
+    for ln in dumped.splitlines():
+        if ln == "      coverage_manifest: __MANIFEST__":
+            out_lines.append("      coverage_manifest:")
+            for mr in manifest_rows:
+                out_lines.append(f"        - {_format_flow_dict(mr)}")
+        elif ln == "      task_completion: __TC__":
+            out_lines.append(f"      task_completion: {_format_flow_dict(tc_obj)}")
+        else:
+            out_lines.append(ln)
+    return "\n".join(lines + out_lines) + "\n"
+
+
+def _atomic_write_text(path: pathlib.Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".card_", suffix=".yaml.tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(content)
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def _clip_summary(text: str, limit: int = 120) -> str:
+    """Compact auto-projected comprehensive_assessment mirror bullets without altering source prose."""
+    cleaned = re.sub(r"^(?:\[W\d+\]\s*)+", "", _clean_str(text)).strip()
+    if len(cleaned) <= limit:
+        return cleaned
+    window = cleaned[:limit]
+    for sep in ("。", "；", ";", "，", ","):
+        idx = window.rfind(sep)
+        if idx >= limit // 2:
+            return window[:idx] + "…"
+    return window.rstrip() + "…"
+
+
+def _project_synthesis_bullets(
+    payload: Dict[str, Any],
+    steps_by_no: Dict[int, Dict[str, Any]],
+    contract_card: Dict[str, Any],
+) -> Dict[str, List[str]]:
+    syn = payload.get("synthesis") if isinstance(payload.get("synthesis"), dict) else {}
+
+    def _norm_list(val: Any) -> List[str]:
+        if isinstance(val, list):
+            return [_clean_str(x) for x in val if _clean_str(x)]
+        return []
+
+    kp = _norm_list(syn.get("key_points"))
+    if not kp:
+        kp = [
+            _clip_summary(x) for x in (
+                _clean_str(contract_card.get("key_decision")),
+                _clean_str(contract_card.get("derivation_chain")),
+            ) if x
+        ]
+    db = _norm_list(syn.get("doubts"))
+    if not db:
+        comp = _clean_str(contract_card.get("competing_explanation"))
+        if comp:
+            db = [_clip_summary(comp)]
+    ct = _norm_list(syn.get("contradictions"))
+    if not ct:
+        s7 = _clean_str((steps_by_no.get(7) or {}).get("answer"))
+        if s7:
+            ct = [_clip_summary(s7)]
+    rk = _norm_list(syn.get("risks"))
+    if not rk:
+        s10 = _clean_str((steps_by_no.get(10) or {}).get("answer"))
+        if s10:
+            rk = [_clip_summary(s10)]
+    return {"key_points": kp, "doubts": db, "contradictions": ct, "risks": rk}
+
+
+def pack_payload(
+    payload: Dict[str, Any],
+    repo_root: pathlib.Path,
+    output_override: Optional[pathlib.Path] = None,
+) -> Tuple[Optional[Dict[str, Any]], Optional[str], Optional[pathlib.Path], List[Dict[str, str]]]:
+    """Validate compact single-source payload and build canonical YAML + <=3 KB pointer receipt."""
+    errors: List[Dict[str, str]] = []
+
+    def _err(field: str, code: str, message: str, fix_hint: str) -> None:
+        errors.append({"field": field, "code": code, "message": message, "fix_hint": fix_hint})
+
+    if not isinstance(payload, dict):
+        _err("$", "INVALID_ROOT", "Payload root must be a JSON object.", "Pass a valid JSON object matching the compact Stage-2 input schema.")
+        return None, None, None, errors
+
+    meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+    regime = payload.get("regime") if isinstance(payload.get("regime"), dict) else {}
+    mv = payload.get("market_vector") if isinstance(payload.get("market_vector"), dict) else {}
+    ws = payload.get("wiki_scan") if isinstance(payload.get("wiki_scan"), dict) else {}
+    wiki_hits = payload.get("wiki_hits")
+    dref = payload.get("data_ref") if isinstance(payload.get("data_ref"), dict) else {}
+    picks = payload.get("picks") if isinstance(payload.get("picks"), dict) else {}
+    dec = payload.get("decision") if isinstance(payload.get("decision"), dict) else {}
+    mech = payload.get("mechanism") if isinstance(payload.get("mechanism"), dict) else {}
+    cc = mech.get("contract_card") if isinstance(mech.get("contract_card"), dict) else {}
+    falsifiers = payload.get("falsifiers")
+    premortem = payload.get("premortem") if isinstance(payload.get("premortem"), dict) else {}
+    col6_decode = _clean_str(payload.get("col6_decode"))
+
+    # Gate 1: Identity & time checks
+    sales_date = _clean_str(meta.get("sales_date"))
+    code = _clean_str(meta.get("code") or "-")
+    match_id = _clean_str(meta.get("matchId"))
+    league = _clean_str(meta.get("league"))
+    home = _clean_str(meta.get("homeTeam"))
+    away = _clean_str(meta.get("awayTeam"))
+    ko_str = _clean_str(meta.get("kickoffTime"))
+    at_str = _clean_str(meta.get("analysisTime"))
+    phase = _clean_str(meta.get("analysis_phase") or "prematch").lower()
+    known_replay = bool(meta.get("known_answer_replay") is True)
+    evo_task_id = _clean_str(meta.get("evo_task_id"))
+    onto_ver = _clean_str(meta.get("ontology_version"))
+    db_path = _clean_str(meta.get("db_path"))
+    db_sha = _clean_str(meta.get("db_sha256"))
+    odds_cutoff = _clean_str(meta.get("odds_cutoff"))
+
+    if not _DATE_RE.match(sales_date):
+        _err("meta.sales_date", "INVALID_SALES_DATE", f"Invalid sales_date={sales_date!r}.", "Set meta.sales_date to YYYY-MM-DD.")
+    for fname, fval in (
+        ("meta.matchId", match_id),
+        ("meta.league", league),
+        ("meta.homeTeam", home),
+        ("meta.awayTeam", away),
+        ("meta.kickoffTime", ko_str),
+        ("meta.analysisTime", at_str),
+        ("meta.evo_task_id", evo_task_id),
+        ("meta.ontology_version", onto_ver),
+        ("meta.db_path", db_path),
+        ("meta.db_sha256", db_sha),
+    ):
+        if not fval:
+            _err(fname, "MISSING_REQUIRED", f"Missing required field {fname}.", f"Populate {fname} from M1 work_order.")
+    if phase not in VALID_PHASES:
+        _err("meta.analysis_phase", "INVALID_PHASE", f"analysis_phase must be prematch|live, got {phase!r}.", "Set meta.analysis_phase to 'prematch' or 'live'.")
+
+    ko_dt = _parse_ts(ko_str, require_tz=False)
+    oc_dt = _parse_ts(odds_cutoff, require_tz=True)
+    if ko_dt is None:
+        _err("meta.kickoffTime", "INVALID_TIMESTAMP", f"Invalid kickoffTime={ko_str!r}.", "Use 'YYYY-MM-DD HH:mm'.")
+    if oc_dt is None:
+        _err("meta.odds_cutoff", "INVALID_CUTOFF", f"odds_cutoff must be ISO-8601 with explicit timezone, got {odds_cutoff!r}.", "Use e.g. '2026-11-15T21:21:00+08:00'.")
+    elif ko_dt is not None and phase == "prematch" and oc_dt >= ko_dt:
+        _err("meta.odds_cutoff", "NON_PREMATCH_CUTOFF", f"Prematch odds_cutoff ({odds_cutoff}) must be strictly before kickoffTime ({ko_str}).", "Use M1 prematch evidence_cutoff_at or set analysis_phase='live'.")
+
+    if output_override is not None:
+        if output_override.stem.isdigit() and match_id and output_override.stem != match_id:
+            _err("meta.matchId", "TARGET_MATCH_ID_MISMATCH", f"Target file stem {output_override.stem!r} != meta.matchId {match_id!r}.", "Ensure target card filename matches meta.matchId.")
+        if output_override.parent.name == "cards" and _DATE_RE.match(output_override.parent.parent.name) and sales_date and output_override.parent.parent.name != sales_date:
+            _err("meta.sales_date", "TARGET_SALES_DATE_MISMATCH", f"Target directory date {output_override.parent.parent.name!r} != meta.sales_date {sales_date!r}.", "Ensure target card directory matches meta.sales_date.")
+
+    # Gate 2: Mojibake guard on Chinese analytical fields
+    mojibake_fields = [
+        ("meta.homeTeam", home, False),
+        ("meta.awayTeam", away, False),
+        ("col6_decode", col6_decode, True),
+        ("mechanism.contract_card.bookmaker_hypothesis", _clean_str(cc.get("bookmaker_hypothesis")), True),
+        ("premortem.failed_because", _clean_str(premortem.get("failed_because")), True),
+    ]
+    for fpath, ftext, require_cjk in mojibake_fields:
+        if not ftext:
+            continue
+        if _MOJIBAKE_Q_RE.search(ftext) or (require_cjk and not _CJK_RE.search(ftext)):
+            _err(
+                fpath,
+                "MOJIBAKE_DETECTED",
+                f"Detected '?' replacement runs or missing Chinese text in {fpath}.",
+                "Write compact JSON directly with native UTF-8 write_file and run --pack-inplace (or set PowerShell [Console]::OutputEncoding = $OutputEncoding = [System.Text.UTF8Encoding]::new($false)).",
+            )
+
+    # Gate 3: Picks, probabilities & Constantinou dual-market self-consistency
+    p1 = _clean_str(picks.get("1x2_primary"))
+    p2 = _clean_str(picks.get("1x2_secondary"))
+    ah_pick = _clean_str(picks.get("ah"))
+    ou_pick = _clean_str(picks.get("ou"))
+    conf_level = _clean_str(picks.get("confidence"))
+    if p1 not in VALID_1X2:
+        _err("picks.1x2_primary", "INVALID_1X2", f"1x2_primary must be 胜|平|负, got {p1!r}.", "Set picks.1x2_primary to '胜', '平', or '负'.")
+    if p2 not in VALID_1X2:
+        _err("picks.1x2_secondary", "INVALID_1X2", f"1x2_secondary must be 胜|平|负, got {p2!r}.", "Set picks.1x2_secondary to '胜', '平', or '负'.")
+    if p1 in VALID_1X2 and p2 in VALID_1X2 and p1 == p2:
+        _err("picks.1x2_secondary", "DUPLICATE_PRIMARY_SECONDARY", f"1x2_primary and 1x2_secondary are both {p1!r}.", "Choose two distinct outcomes for primary and secondary.")
+    if not ah_pick:
+        _err("picks.ah", "MISSING_REQUIRED", "Missing machine-parseable picks.ah.", "Provide concise AH pick such as '主队 +0.25' or '[+1]让胜'.")
+    if not ou_pick:
+        _err("picks.ou", "MISSING_REQUIRED", "Missing machine-parseable picks.ou.", "Provide concise OU pick such as '首选小2.25; 次选小2.0'.")
+    if conf_level not in VALID_CONFIDENCE:
+        _err("picks.confidence", "INVALID_CONFIDENCE", f"confidence must be 高|中|低, got {conf_level!r}.", "Set picks.confidence to '高', '中', or '低'.")
+    for pfield, pval in (
+        ("meta.code", code),
+        ("meta.homeTeam", home),
+        ("meta.awayTeam", away),
+        ("picks.ah", ah_pick),
+        ("picks.ou", ou_pick),
+        ("col6_decode", col6_decode),
+    ):
+        if "|" in pval:
+            _err(pfield, "UNESCAPED_PIPE", f"ASCII pipe '|' in {pfield} breaks Stage-3 Markdown table columns.", "Replace ASCII '|' with full-width '｜' or ';' inside table-rendered fields.")
+
+    norm_p = _normalize_probs(dec.get("probabilities"))
+    if norm_p is None:
+        _err("decision.probabilities", "INVALID_PROBABILITIES", "decision.probabilities must contain positive home/draw/away summing to ~1.0.", "Supply normalized OO-EPC probabilities from devig_oo_epc_batch.")
+    if ah_pick:
+        ah_ok, req_1x2 = _parse_ah_for_consistency(ah_pick, home, away)
+        if not ah_ok:
+            _err("picks.ah", "UNPARSEABLE_AH_PICK", f"picks.ah is not machine-parseable by settle_ah: {ah_pick!r}.", "Use '<team|主|客> ±X.XX' (e.g. '主队 +0.25', '客队 -0.5') or Sporttery '[±N]让胜/让平/让负'.")
+        elif p1 in VALID_1X2 and p2 in VALID_1X2 and req_1x2 is not None and not (req_1x2 & {p1, p2}):
+            _err("picks.ah", "CONSTANTINOU_DUAL_MARKET_SPLIT", f"Zero-overlap dual-market conflict: AH ({ah_pick}) requires one of {sorted(req_1x2)}, but 1X2 ({p1}/{p2}) excludes all of them.", "Align 1X2 primary/secondary to cover the backed AH outcome, or revise picks.ah.")
+
+    # Gate 4: Four Conservation Laws pre-checks & non-echo dynamic constraint set check
+    if dref.get("seven_tables_zero_truncation") is not True:
+        _err("data_ref.seven_tables_zero_truncation", "CONSERVATION_TRUNCATED", "seven_tables_zero_truncation must be true.", "Re-query any truncated EvoOntology table via CID split before packing.")
+    if dref.get("resolve_truncated") is not False:
+        _err("data_ref.resolve_truncated", "RESOLVE_TRUNCATED", "resolve_truncated must be false.", "Ensure all 3 resolve_ontology_task batches returned cleanly without truncation.")
+    trunc_ev = dref.get("truncated_events")
+    if not isinstance(trunc_ev, list) or len(trunc_ev) > 0:
+        _err("data_ref.truncated_events", "TRUNCATED_EVENTS_NONEMPTY", "truncated_events must be an empty list [].", "Resolve truncated events before packing.")
+    c_failed = dref.get("constraints_failed")
+    if not isinstance(c_failed, list) or len(c_failed) > 0:
+        _err("data_ref.constraints_failed", "CONSTRAINTS_FAILED_NONEMPTY", "constraints_failed must be [].", "Resolve failed severity=block constraints before packing.")
+    c_source = _clean_str(dref.get("constraints_source"))
+    if c_source != "resolve":
+        _err("data_ref.constraints_source", "INVALID_CONSTRAINTS_SOURCE", f"constraints_source must be explicitly supplied as 'resolve', got {c_source!r}.", "Set data_ref.constraints_source to 'resolve' after calling resolve_ontology_task.")
+
+    c_checked = _validate_block_constraints(dref.get("constraints_checked"), onto_ver, repo_root, _err)
+
+    raw_ev_cnt = dref.get("events_count")
+    if not isinstance(raw_ev_cnt, int) or isinstance(raw_ev_cnt, bool) or raw_ev_cnt < 1:
+        _err("data_ref.events_count", "INVALID_EVENTS_COUNT", f"data_ref.events_count must be an explicit positive integer, got {raw_ev_cnt!r}.", "Supply actual EvoOntology events_count (typically 11 for 8 SQL + 3 resolve).")
+        events_count = 0
+    else:
+        events_count = raw_ev_cnt
+    raw_sem_cnt = dref.get("semantic_calls_count")
+    if not isinstance(raw_sem_cnt, int) or isinstance(raw_sem_cnt, bool) or raw_sem_cnt < 1:
+        _err("data_ref.semantic_calls_count", "INVALID_SEMANTIC_CALLS_COUNT", f"data_ref.semantic_calls_count must be an explicit positive integer, got {raw_sem_cnt!r}.", "Supply actual resolve_ontology_task batch count (typically 3).")
+        semantic_calls_count = 0
+    else:
+        semantic_calls_count = raw_sem_cnt
+    resolved_count_str = _clean_str(dref.get("resolved_count"))
+    if not resolved_count_str:
+        _err("data_ref.resolved_count", "MISSING_REQUIRED", "Missing data_ref.resolved_count.", "Supply actual resolved mention summary such as '11/11 mentions (3 batches, skipped=[])'.")
+
+    manifest = dref.get("coverage_manifest")
+    if not isinstance(manifest, list) or not manifest:
+        _err("data_ref.coverage_manifest", "MISSING_COVERAGE_MANIFEST", "coverage_manifest must be a non-empty list.", "Provide 7-table coverage_manifest entries from Q1-Q7.")
+    else:
+        seen_tables: set[str] = set()
+        for idx, mrow in enumerate(manifest):
+            if not isinstance(mrow, dict) or not _clean_str(mrow.get("event_id")):
+                _err(f"data_ref.coverage_manifest[{idx}]", "INVALID_MANIFEST_ROW", "Each coverage_manifest row must be an object with event_id.", "Include dimension, table, expected_rows, observed_rows, state, event_id, count_event_id, result.")
+                continue
+            r_state = _clean_str(mrow.get("state"))
+            if r_state not in ("present", "valid_empty"):
+                _err(f"data_ref.coverage_manifest[{idx}].state", "INVALID_MANIFEST_STATE", f"coverage_manifest[{idx}].state must be 'present' or 'valid_empty', got {r_state!r}.", "Set state to 'present' or 'valid_empty'.")
+            r_res = _clean_str(mrow.get("result")).lower()
+            if "truncated=true" in r_res:
+                _err(f"data_ref.coverage_manifest[{idx}]", "MANIFEST_ROW_TRUNCATED", f"coverage_manifest[{idx}] reports truncated=true.", "Re-query via CID split before packing.")
+            elif not r_res or any(bad in r_res for bad in ("error", "failed", "exception")):
+                _err(f"data_ref.coverage_manifest[{idx}].result", "INVALID_MANIFEST_RESULT", f"coverage_manifest[{idx}].result indicates failure or empty: {mrow.get('result')!r}.", "Record actual passing result such as 'ok; truncated=false'.")
+            t_tokens = [tok for tok in re.split(r"[\s,，、/+|&()（）]+", _clean_str(mrow.get("table"))) if tok]
+            seen_tables.update(tok for tok in t_tokens if tok in CANONICAL_SEVEN_TABLES)
+        missing_tables = [t for t in CANONICAL_SEVEN_TABLES if t not in seen_tables]
+        if missing_tables:
+            _err("data_ref.coverage_manifest", "INCOMPLETE_SEVEN_TABLES", f"coverage_manifest missing canonical table tokens: {missing_tables}.", "Include exact canonical table names covering all 7 tables from Q1-Q7.")
+
+    # Gate 5: ten_steps (auto-inject Step 4 if omitted) & W1-W7 tags
+    raw_steps = payload.get("ten_steps")
+    steps_by_no: Dict[int, Dict[str, Any]] = {}
+    if isinstance(raw_steps, list):
+        for s in raw_steps:
+            if isinstance(s, dict) and isinstance(s.get("step"), int):
+                sn = int(s["step"])
+                steps_by_no[sn] = {
+                    "step": sn,
+                    "name": _clean_str(s.get("name") or STEP_NAMES.get(sn, "")),
+                    "answer": _clean_str(s.get("answer")),
+                    "evidence": _clean_str(s.get("evidence")),
+                }
+    if 4 not in steps_by_no:
+        steps_by_no[4] = dict(STEP4_CANONICAL)
+
+    ordered_steps: List[Dict[str, Any]] = []
+    missing_steps = [i for i in range(1, 11) if i not in steps_by_no]
+    if missing_steps:
+        _err("ten_steps", "INCOMPLETE_TEN_STEPS", f"Missing ten_steps numbers: {missing_steps}.", "Provide steps 1..10 (Step 4 may be omitted for automatic canonical injection).")
+    else:
+        for i in range(1, 11):
+            st = steps_by_no[i]
+            ordered_steps.append(st)
+            if not st["answer"] or _PLACEHOLDER_RE.match(st["answer"]):
+                _err(f"ten_steps[{i}].answer", "EMPTY_OR_PLACEHOLDER_STEP", f"Step {i} answer is empty or a placeholder.", f"Fill concrete analytical conclusion for Step {i}.")
+            if not st["evidence"] or _PLACEHOLDER_RE.match(st["evidence"]):
+                _err(f"ten_steps[{i}].evidence", "EMPTY_OR_PLACEHOLDER_STEP", f"Step {i} evidence is empty or a placeholder.", f"Fill concrete numeric/event evidence for Step {i}.")
+            if _MOJIBAKE_Q_RE.search(st["answer"]) or _MOJIBAKE_Q_RE.search(st["evidence"]):
+                _err(f"ten_steps[{i}]", "MOJIBAKE_DETECTED", f"Detected '??' mojibake in ten_steps[{i}].", "Write payload with native UTF-8 write_file and run --pack-inplace.")
+        if steps_by_no[4]["answer"] != "不做泊松":
+            _err("ten_steps[4].answer", "INVALID_STEP4_POISSON", f"Step 4 answer must be '不做泊松', got {steps_by_no[4]['answer']!r}.", "Set Step 4 answer to '不做泊松' (or omit Step 4 for auto-injection).")
+
+        def _has_tag(step_nums: Tuple[int, ...], tag: str) -> bool:
+            return any(tag in steps_by_no[n]["answer"] for n in step_nums)
+
+        if not _has_tag((1, 9), "[W1]"):
+            _err("ten_steps", "MISSING_W_TAG", "Missing [W1] tag in Step 1/9 answer.", "Prefix Step 1 (and/or 9) answer with [W1].")
+        for sn in (1, 2, 3):
+            if "[W2]" not in steps_by_no[sn]["answer"]:
+                _err(f"ten_steps[{sn}].answer", "MISSING_W_TAG", f"Missing [W2] tag in Step {sn} answer.", f"Prefix Step {sn} answer with [W2].")
+        if "[W3]" not in steps_by_no[7]["answer"]:
+            _err("ten_steps[7].answer", "MISSING_W_TAG", "Missing [W3] tag in Step 7 answer.", "Prefix Step 7 answer with [W3].")
+        if "[W4]" not in steps_by_no[6]["answer"]:
+            _err("ten_steps[6].answer", "MISSING_W_TAG", "Missing [W4] tag in Step 6 answer.", "Prefix Step 6 answer with [W4].")
+        if "[W6]" not in steps_by_no[7]["answer"]:
+            _err("ten_steps[7].answer", "MISSING_W_TAG", "Missing [W6] tag in Step 7 answer.", "Prefix Step 7 answer with [W6].")
+        if not _has_tag((1, 9), "[W7]"):
+            _err("ten_steps", "MISSING_W_TAG", "Missing [W7] tag in Step 1/9 answer.", "Prefix Step 1 (and/or 9) answer with [W7].")
+
+    bh_text = _clean_str(cc.get("bookmaker_hypothesis"))
+    if "假设" not in bh_text:
+        _err("mechanism.contract_card.bookmaker_hypothesis", "MISSING_W5_HYPOTHESIS", "W5 violation: bookmaker_hypothesis must explicitly contain '假设'.", "Include explicit '【假设】' marker in mechanism.contract_card.bookmaker_hypothesis.")
+    for ck in ("selection_and_exclusion", "key_decision", "competing_explanation", "net_payout_logic", "evo_block", "derivation_chain"):
+        if not _clean_str(cc.get(ck)):
+            _err(f"mechanism.contract_card.{ck}", "MISSING_REQUIRED", f"Missing contract_card.{ck}.", f"Populate concise causal reasoning in contract_card.{ck}.")
+
+    # Gate 6: Bandit, shadow_candidates (always validated when non-empty), and numeric AH regime parity
+    if not isinstance(wiki_hits, list):
+        _err("wiki_hits", "INVALID_WIKI_HITS", "wiki_hits must be a list (empty [] allowed).", "Supply wiki_hits as a JSON array.")
+        wiki_hits_list: List[Dict[str, Any]] = []
+    else:
+        wiki_hits_list = [h for h in wiki_hits if isinstance(h, dict)]
+
+    raw_matched = ws.get("matched")
+    matched = int(raw_matched) if isinstance(raw_matched, int) and not isinstance(raw_matched, bool) else -1
+    if matched < 0:
+        _err("wiki_scan.matched", "INVALID_WIKI_MATCHED", f"wiki_scan.matched must be a non-negative integer, got {raw_matched!r}.", "Set wiki_scan.matched to the count of matched routes in wiki/index.md#三.")
+
+    pb_hits = sum(1 for h in wiki_hits_list if "playbooks/" in _clean_str(h.get("page")).replace("\\", "/"))
+    needs_bandit = (matched >= 3) or (pb_hits >= 3)
+    raw_shadows = ws.get("shadow_candidates")
+    exp_mode = _clean_str(ws.get("exploration_mode")).lower()
+    cb_val = _clean_str(ws.get("context_bucket")).lower()
+    res_sel = _clean_str(ws.get("residual_selected"))
+    if needs_bandit:
+        if exp_mode not in VALID_BANDIT_MODES:
+            _err("wiki_scan.exploration_mode", "MISSING_BANDIT_FIELD", f"matched={matched} requires exploration_mode in bayes_ucb|contextual_ts.", "Call bayesian_select_playbooks and record exploration_mode.")
+        if cb_val not in VALID_CONTEXT_BUCKETS:
+            _err("wiki_scan.context_bucket", "INVALID_CONTEXT_BUCKET", f"matched={matched} requires valid 12-bucket context_bucket, got {cb_val!r}.", "Record context_bucket returned by bayesian_select_playbooks.")
+        if not res_sel:
+            _err("wiki_scan.residual_selected", "MISSING_BANDIT_FIELD", f"matched={matched} requires non-empty residual_selected.", "Record the adopted residual playbook path.")
+        if raw_shadows is None:
+            _err("wiki_scan.shadow_candidates", "MISSING_BANDIT_FIELD", f"matched={matched} requires shadow_candidates as a list of {{page, direction}} objects.", "Set shadow_candidates to [] or structured [{page, direction}] objects.")
+
+    if raw_shadows is not None and not isinstance(raw_shadows, list):
+        _err("wiki_scan.shadow_candidates", "INVALID_SHADOW_CANDIDATES", "shadow_candidates must be a list.", "Use a list of {page, direction} dicts.")
+    elif isinstance(raw_shadows, list):
+        for idx, item in enumerate(raw_shadows):
+            if not isinstance(item, dict) or not _clean_str(item.get("page")) or not _clean_str(item.get("direction")):
+                _err(
+                    f"wiki_scan.shadow_candidates[{idx}]",
+                    "MALFORMED_SHADOW_CANDIDATE",
+                    "Each shadow_candidates element must be a {page, direction} object (bare strings forbidden).",
+                    "Replace bare strings with {page: 'playbooks/... or H<k>', direction: '主胜|平|客胜|主不败|客不败'}.",
+                )
+                continue
+            if _clean_shadow_dir(item.get("direction")) not in VALID_1X2_SHADOW_DIRS:
+                _err(
+                    f"wiki_scan.shadow_candidates[{idx}].direction",
+                    "INVALID_SHADOW_DIRECTION",
+                    f"Unsupported shadow 1X2 direction {item.get('direction')!r}.",
+                    "Use one of 主胜|平|客胜|主不败|客不败 (H2/H7 AH-only drafts stay out of 1X2 shadow_candidates).",
+                )
+
+    raw_ws_rows = ws.get("rows", 9)
+    if raw_ws_rows is None:
+        ws_rows_val = 9
+    elif isinstance(raw_ws_rows, int) and not isinstance(raw_ws_rows, bool) and raw_ws_rows > 0:
+        ws_rows_val = raw_ws_rows
+    else:
+        _err("wiki_scan.rows", "INVALID_WIKI_ROWS", f"wiki_scan.rows must be a positive integer, got {raw_ws_rows!r}.", "Set wiki_scan.rows to 9 (matching wiki/index.md#三).")
+        ws_rows_val = 9
+
+    if cb_val and cb_val not in VALID_CONTEXT_BUCKETS and not needs_bandit:
+        _err("wiki_scan.context_bucket", "INVALID_CONTEXT_BUCKET", f"Invalid wiki_scan.context_bucket={cb_val!r}.", "Use a valid 12-bucket key (<league_tier>:<ah_tier>) or omit when matched<=2.")
+
+    ah_regime_str = _clean_str(regime.get("ah_tier_and_refund"))
+    ah_num, ah_bucket = _extract_numeric_ah_bucket(ah_regime_str)
+    exp_lt = _normalize_league_tier(league, _clean_str(regime.get("league_tier")))
+    if ah_num is None or ah_bucket is None:
+        _err(
+            "regime.ah_tier_and_refund",
+            "MISSING_NUMERIC_AH_LINE",
+            f"regime.ah_tier_and_refund must include an explicit signed numeric handicap line (e.g. '中盘(-0.5) ; no_refund'), got {ah_regime_str!r}.",
+            "Include parenthesized signed/decimal handicap line such as (-0.25), (-0.5), (-0.75), (-1.0), or (0.0) while keeping handicap-tier-taxonomy.md Chinese tier labels.",
+        )
+    elif cb_val in VALID_CONTEXT_BUCKETS:
+        cb_lt, cb_ah = cb_val.split(":", 1)
+        if cb_ah != ah_bucket:
+            _err(
+                "wiki_scan.context_bucket",
+                "CONTEXT_BUCKET_AH_MISMATCH",
+                f"wiki_scan.context_bucket AH tier ({cb_ah}) conflicts with numeric handicap {ah_num:g} ({ah_bucket}) in regime.ah_tier_and_refund.",
+                f"Pass regime.ah_tier_and_refund with explicit numeric line into bayesian_select_playbooks so context_bucket ends with ':{ah_bucket}'.",
+            )
+        if exp_lt != "unknown" and cb_lt != exp_lt:
+            _err(
+                "wiki_scan.context_bucket",
+                "CONTEXT_BUCKET_LEAGUE_MISMATCH",
+                f"wiki_scan.context_bucket league tier ({cb_lt}) conflicts with league/regime ({exp_lt}).",
+                f"Pass matching league and regime.league_tier so context_bucket starts with '{exp_lt}:'.",
+            )
+
+    # Gate 7: Conformal & Venn-Abers 3-way parity
+    conf_in = dec.get("conformal") if isinstance(dec.get("conformal"), dict) else {}
+    conf_status = _clean_str(conf_in.get("status") or "insufficient_calibration")
+    va_status = _clean_str(conf_in.get("venn_abers_status") or "unready").lower()
+    va_overlap = conf_in.get("venn_abers_overlap")
+    if va_status == "ok" and not isinstance(va_overlap, bool):
+        _err("decision.conformal.venn_abers_overlap", "MISSING_VA_OVERLAP_BOOL", "venn_abers_status=='ok' requires boolean venn_abers_overlap.", "Copy boolean venn_abers.top1_lo_vs_other_max_hi_overlap from conformal_predict_1x2.")
+    raw_alpha_target = conf_in.get("alpha_target")
+    if raw_alpha_target is None:
+        alpha_target_val = 0.20
+    elif isinstance(raw_alpha_target, (int, float)) and not isinstance(raw_alpha_target, bool) and math.isfinite(float(raw_alpha_target)):
+        alpha_target_val = float(raw_alpha_target)
+    else:
+        _err("decision.conformal.alpha_target", "INVALID_ALPHA_TARGET", f"alpha_target must be a finite number or null, got {raw_alpha_target!r}.", "Set decision.conformal.alpha_target to 0.20.")
+        alpha_target_val = 0.20
+
+    # Gate 8: Falsifiers, premortem, col6_decode
+    if not isinstance(falsifiers, list):
+        _err("falsifiers", "MISSING_FALSIFIERS", "falsifiers must be a list containing F1 and F2.", "Provide F1 and F2 quantitative falsifier objects.")
+        f_list: List[Dict[str, Any]] = []
+    else:
+        f_list = [f for f in falsifiers if isinstance(f, dict)]
+        f_ids = {_clean_str(f.get("id")).upper() for f in f_list if _clean_str(f.get("trigger"))}
+        for req_f in ("F1", "F2"):
+            if req_f not in f_ids:
+                _err("falsifiers", "MISSING_FALSIFIER_ID", f"Missing quantitative falsifier {req_f} with non-empty trigger.", f"Add falsifier {req_f} with quantitative trigger condition.")
+    if not _clean_str(premortem.get("failed_because")):
+        _err("premortem.failed_because", "MISSING_PREMORTEM", "Missing premortem.failed_because.", "Write past-tense premortem failure narrative.")
+    if not col6_decode or "\n" in col6_decode or "`" in col6_decode:
+        _err("col6_decode", "INVALID_COL6_DECODE", "col6_decode must be a non-empty single line with zero newlines and zero backticks.", "Write a 60-90 char plain-Chinese Stage-3 column-6 decode without newlines or backticks.")
+
+    if errors:
+        return None, None, None, errors
+
+    assert norm_p is not None
+    # Build canonical card_version: 3 dict with wiki_scan placed early (<= L100 guaranteed!)
+    prob_source = _clean_str((dec.get("probabilities") or {}).get("source") or "平博177 OO-EPC")
+    source_short = prob_source.split("（", 1)[0].split("(", 1)[0][:20]
+    oo_display = f"胜 {norm_p[0] * 100:.1f}% / 平 {norm_p[1] * 100:.1f}% / 负 {norm_p[2] * 100:.1f}%（{source_short}）"
+    ca_conf_tier = conf_in.get("tier") if conf_status == "ok" else "insufficient_calibration"
+    ca_conf_size = conf_in.get("set_size") if conf_status == "ok" else None
+    ca_va_overlap = va_overlap if isinstance(va_overlap, bool) else None
+    syn_bullets = _project_synthesis_bullets(payload, steps_by_no, cc)
+
+    worker_receipt = {
+        "state": "ready_to_seal",
+        "matchId": match_id,
+        "evo_task_id": evo_task_id,
+        "ontology_version": onto_ver,
+        "db_path": db_path,
+        "db_sha256": db_sha,
+    }
+    td_in = dec.get("three_dimensions") if isinstance(dec.get("three_dimensions"), dict) else {}
+    ctx_in = dec.get("context") if isinstance(dec.get("context"), dict) else {}
+    ws_out: Dict[str, Any] = {
+        "table": _clean_str(ws.get("table") or "index.md#三"),
+        "rows": ws_rows_val,
+        "matched": matched,
+        "conflict_winner": _clean_str(ws.get("conflict_winner") or "primary"),
+        "conflict_reason": _clean_str(ws.get("conflict_reason")),
+    }
+    if cb_val:
+        ws_out["context_bucket"] = cb_val
+    if exp_mode:
+        ws_out["exploration_mode"] = exp_mode
+    elif not needs_bandit:
+        ws_out["exploration_mode"] = "not_required"
+    if res_sel:
+        ws_out["residual_selected"] = res_sel
+    if isinstance(raw_shadows, list):
+        ws_out["shadow_candidates"] = raw_shadows
+    elif needs_bandit:
+        ws_out["shadow_candidates"] = []
+
+    conformal_out = {
+        "status": conf_status,
+        "method": _clean_str(conf_in.get("method") or "LAC-Mondrian-ACI-VA"),
+        "alpha_target": alpha_target_val,
+        "alpha_t": conf_in.get("alpha_t", 0.20),
+        "n_cal": conf_in.get("n_cal", 0),
+        "prediction_set": conf_in.get("prediction_set") if conf_status == "ok" else None,
+        "set_size": ca_conf_size,
+        "tier": conf_in.get("tier") if conf_status == "ok" else None,
+        "q_hat_lac": conf_in.get("q_hat_lac") if conf_status == "ok" else None,
+        "mondrian_draw_alert": bool(conf_in.get("mondrian_draw_alert", False)),
+        "venn_abers_status": va_status,
+        "venn_abers_p_range": conf_in.get("venn_abers_p_range"),
+        "venn_abers_overlap": ca_va_overlap,
+    }
+
+    card_doc: Dict[str, Any] = {
+        "worker_receipt": worker_receipt,
+        **({"known_answer_replay": True} if known_replay else {}),
+        "announce": {
+            "comprehensive_assessment": {
+                "match_header": f"{code} | {match_id} | {home} vs {away} | 开球 {ko_str} | 分析 {at_str}",
+                "picks": {"1x2_primary": p1, "1x2_secondary": p2, "ah": ah_pick, "ou": ou_pick},
+                "poisson_status": "暂停（未算）",
+                "oo_epc_probabilities": oo_display,
+                "coverage": _clean_str(dref.get("coverage") or dref.get("euro_coverage")),
+                "key_points": syn_bullets["key_points"],
+                "doubts": syn_bullets["doubts"],
+                "contradictions": syn_bullets["contradictions"],
+                "confidence": conf_level,
+                "conformal_tier": ca_conf_tier,
+                "conformal_set_size": ca_conf_size,
+                "venn_abers_overlap": ca_va_overlap,
+                "risks": syn_bullets["risks"],
+            },
+            "memory_summary": {
+                "card_version": 3,
+                "identity": {
+                    "matchId": match_id,
+                    "league": league,
+                    "homeTeam": home,
+                    "awayTeam": away,
+                    "kickoffTime": ko_str,
+                    "analysisTime": at_str,
+                },
+                "regime": {
+                    "league_tier": _clean_str(regime.get("league_tier")),
+                    "ah_tier_and_refund": ah_regime_str,
+                    "ou_tier": _clean_str(regime.get("ou_tier")),
+                },
+                "wiki_scan": ws_out,
+                "wiki_hits": wiki_hits_list,
+                "market_vector": mv,
+                "data_ref": {
+                    "ontology_version": onto_ver,
+                    "evo_task_id": evo_task_id,
+                    "seven_tables_zero_truncation": True,
+                    "constraints_checked": c_checked,
+                    "constraints_total": len(c_checked),
+                    "constraints_failed": [],
+                    "constraints_source": "resolve",
+                    "resolve_truncated": False,
+                    "truncated_events": [],
+                    "events_count": events_count,
+                    "semantic_calls_count": semantic_calls_count,
+                    "roster_target": "21 Euro + 7 AH + 7 OU",
+                    "resolved_count": resolved_count_str,
+                    "euro_coverage": _clean_str(dref.get("euro_coverage") or dref.get("coverage")),
+                    "db_path": db_path,
+                    "db_sha256": db_sha,
+                    "odds_cutoff": odds_cutoff,
+                    "devig": _clean_str(dref.get("devig") or "OO-EPC"),
+                    "coverage": _clean_str(dref.get("coverage") or dref.get("euro_coverage")),
+                    "coverage_manifest": manifest,
+                    "task_completion": {"status": "ready_to_seal", "verified_by": "pending_finish_ontology_task"},
+                    "worker_receipt": "ready_to_seal",
+                    "research": {
+                        "paper_application": "paper-application-v2",
+                        "analysis_version": f"{match_id}+{at_str}",
+                        "analysis_phase": phase,
+                        "odds_companies_time": _clean_str(meta.get("odds_companies_time")),
+                        "injury_source": _clean_str(meta.get("injury_source")),
+                    },
+                },
+                "decision": {
+                    "context": {
+                        "injury_verification": _clean_str(ctx_in.get("injury_verification")),
+                        "motivation": _clean_str(ctx_in.get("motivation")),
+                        "not_collected": "按设计不采集",
+                    },
+                    "primary": p1,
+                    "secondary": p2,
+                    "three_dimensions": {
+                        "winner": _clean_str(td_in.get("winner") or f"首选{p1} / 次选{p2}"),
+                        "margin": _clean_str(td_in.get("margin") or ah_pick),
+                        "total_goals": _clean_str(td_in.get("total_goals") or ou_pick),
+                    },
+                    "probabilities": {
+                        "home": norm_p[0],
+                        "draw": norm_p[1],
+                        "away": norm_p[2],
+                        "source": prob_source,
+                    },
+                    "confidence": conf_level,
+                    "conformal": conformal_out,
+                },
+                "ten_steps": ordered_steps,
+                "mechanism": {
+                    "graph_genes": _clean_str(mech.get("graph_genes")),
+                    "contract_card": cc,
+                },
+                "falsifiers": f_list,
+                "premortem": {"failed_because": _clean_str(premortem.get("failed_because"))},
+            },
+        },
+    }
+
+    evidence_ids = list(dict.fromkeys(_clean_str(m.get("event_id")) for m in manifest if _clean_str(m.get("event_id"))))
+    final_answer = {
+        "identity": {"matchId": match_id, "homeTeam": home, "awayTeam": away, "kickoffTime": ko_str},
+        "probabilities": {"home": norm_p[0], "draw": norm_p[1], "away": norm_p[2], "devig_method": "devig_oo_epc_batch"},
+        "verdict": {
+            "primary": p1,
+            "secondary": p2,
+            "AH": ah_pick,
+            "OU": ou_pick,
+            "confidence": conf_level,
+            "conformal_tier": ca_conf_tier,
+            "conformal_set_size": ca_conf_size,
+            "venn_abers_overlap": ca_va_overlap,
+        },
+        "evidence": evidence_ids,
+        "coverage": {
+            "constraints_checked": len(c_checked),
+            "constraints_total": len(c_checked),
+            "constraints_failed": [],
+            "constraints_source": "resolve",
+            "resolve_truncated": False,
+            "events_count": events_count,
+            "truncated_events": [],
+            "semantic_calls_count": semantic_calls_count,
+        },
+        "source": {
+            "db_path": db_path,
+            "db_sha256": db_sha,
+            "ontology_version": onto_ver,
+            "task_id": evo_task_id,
+        },
+    }
+    fa_bytes = len(json.dumps(final_answer, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if fa_bytes > FINAL_ANSWER_MAX_BYTES:
+        _err("final_answer", "FINAL_ANSWER_TOO_LARGE", f"Built final_answer is {fa_bytes} B (> {FINAL_ANSWER_MAX_BYTES} B cap).", "Keep picks.ah, picks.ou, and evidence event_id strings compact.")
+        return None, None, None, errors
+
+    yaml_text = _render_canonical_yaml(card_doc)
+    card_bytes = len(yaml_text.encode("utf-8"))
+    advisory_warnings: List[str] = []
+    if card_bytes > CARD_ADVISORY_MAX_BYTES:
+        sec_sizes = sorted(
+            (
+                ("ten_steps", len(yaml.safe_dump(ordered_steps, allow_unicode=True, sort_keys=False).encode("utf-8"))),
+                ("contract_card", len(yaml.safe_dump(cc, allow_unicode=True, sort_keys=False).encode("utf-8"))),
+                ("wiki_hits", len(yaml.safe_dump(wiki_hits_list, allow_unicode=True, sort_keys=False).encode("utf-8"))),
+                ("market_vector", len(yaml.safe_dump(mv, allow_unicode=True, sort_keys=False).encode("utf-8"))),
+            ),
+            key=lambda it: it[1],
+            reverse=True,
+        )
+        top_str = ", ".join(f"{k}={v}B" for k, v in sec_sizes[:2])
+        advisory_warnings.append(
+            f"card_bytes={card_bytes} exceeds {CARD_ADVISORY_MAX_BYTES} B advisory target (largest: {top_str}); canonical YAML is already written (do NOT run --pack-inplace again on YAML)."
+        )
+
+    target_path = output_override or (repo_root / "data" / sales_date / "cards" / f"{match_id}.yaml")
+    ko_short = re.sub(r"^\d{4}-", "", ko_str)
+    meta_index_row = f"| {code} | {match_id} | {home} vs {away} | {p1} / {p2} | {ah_pick} | {conf_level} | [cards/{match_id}.yaml](cards/{match_id}.yaml) |"
+    receipt: Dict[str, Any] = {
+        "status": "ok",
+        "card_path": str(target_path),
+        "card_bytes": card_bytes,
+        "advisory_warnings": advisory_warnings,
+        "worker_receipt": {"state": "ready_to_seal", "matchId": match_id, "evo_task_id": evo_task_id, "ontology_version": onto_ver},
+        "final_answer": final_answer,
+        "meta_index_row": meta_index_row,
+        "seven_col_base": {
+            "col1_time": f"{code} {ko_short}",
+            "col2_teams": f"{home} vs {away}",
+            "col3_1x2": f"首选：**{p1}**｜次选：**{p2}**",
+            "col4_ah": ah_pick,
+            "col5_probs": f"胜 {norm_p[0] * 100:.1f}% / 平 {norm_p[1] * 100:.1f}% / 负 {norm_p[2] * 100:.1f}%",
+            "col6_decode": col6_decode,
+        },
+    }
+    rcpt_bytes = len(json.dumps(receipt, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if rcpt_bytes > RECEIPT_MAX_BYTES:
+        _err("receipt", "RECEIPT_TOO_LARGE", f"Pointer receipt is {rcpt_bytes} B (> {RECEIPT_MAX_BYTES} B cap).", "Shorten col6_decode (target 60-90 CJK chars) or picks strings so receipt stays <= 3072 B.")
+        return None, None, None, errors
+
+    return receipt, yaml_text, target_path, []
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8-sig")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    parser = argparse.ArgumentParser(description="Deterministic Stage-2 card packer & validator (zero .db reads).")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--pack-inplace", type=str, help="Read compact UTF-8 JSON from target card path, validate, and atomically rewrite canonical YAML in place.")
+    mode.add_argument("--stdin", action="store_true", help="Read compact UTF-8 JSON from stdin (requires --write).")
+    parser.add_argument("--write", action="store_true", help="Write canonical YAML when using --stdin.")
+    parser.add_argument("--output", type=str, default=None, help="Override output YAML path (with --stdin --write).")
+    parser.add_argument("--repo-root", type=str, default=None, help="Repository root containing .evoontology/versions/ (default: auto-detected).")
+    args = parser.parse_args(argv)
+
+    repo_root = pathlib.Path(args.repo_root).resolve() if args.repo_root else pathlib.Path(__file__).resolve().parents[3]
+
+    if args.stdin and not args.write:
+        sys.stdout.write(json.dumps({
+            "status": "error", "error_count": 1,
+            "errors": [{"field": "cli", "code": "WRITE_FLAG_REQUIRED", "message": "--stdin requires --write.", "fix_hint": "Pass --stdin --write or use --pack-inplace <card_path>."}],
+        }, ensure_ascii=False) + "\n")
+        return 1
+
+    try:
+        if args.pack_inplace:
+            target_override = pathlib.Path(args.pack_inplace)
+            raw_text = target_override.read_text(encoding="utf-8-sig")
+        else:
+            target_override = pathlib.Path(args.output) if args.output else None
+            raw_text = sys.stdin.read()
+        payload = json.loads(raw_text)
+    except (OSError, json.JSONDecodeError) as exc:
+        sys.stdout.write(json.dumps({
+            "status": "error", "error_count": 1,
+            "errors": [{"field": "input", "code": "INVALID_JSON_INPUT", "message": str(exc), "fix_hint": "Ensure input is valid UTF-8 JSON."}],
+        }, ensure_ascii=False) + "\n")
+        return 1
+
+    receipt, yaml_text, target_path, errors = pack_payload(payload, repo_root=repo_root, output_override=target_override)
+    if errors or receipt is None or yaml_text is None or target_path is None:
+        sys.stdout.write(json.dumps({"status": "error", "error_count": len(errors), "errors": errors}, ensure_ascii=False) + "\n")
+        return 1
+
+    _atomic_write_text(target_path, yaml_text)
+    sys.stdout.write(json.dumps(receipt, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

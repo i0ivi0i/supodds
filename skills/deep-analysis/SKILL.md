@@ -5,17 +5,17 @@ metadata: { "emoji": "📊" }
 ---
 # 深度分析（deep-analysis · Stage 2 Worker 总手册）
 
-> **分析入口**：阶段 2 Worker（`N<=2` 直推、`N>=3` 子代理）入口；公式、条件、战法按工位 3 读 Wiki 正文，入口摘要不替代。**7 条生产 SQL 唯一归属 [01-看数与物理基准.md](references/01-看数与物理基准.md)**，**`card_version: 3` YAML Schema 唯一归属 [03-裁决与交接.md](references/03-裁决与交接.md)**，`02-三盘定价.md` 按题查；禁读 `mcp/*/*.json`、`recommendation/SKILL.md`。**禁触碰共享总卷宗 `meta.md`（或历史旧日 `journal.md`）或提前 `finish_ontology_task`；禁止中间或寒暄 `send_message`。Worker 第10步定稿后直接全量写完整卡至专属 `data/{销售日}/cards/{matchId}.yaml`（`state: "ready_to_seal"`，免双抄，目标 `~14 KB`），仅于终态单次交付 `< 2 KB` 指针（需显式回传的宿主发 1 次 `send_message` 至主会话 `Recipient`，否则仅在最终回复输出），禁刷整卡；单场预算 $\le 25$（常规 `19~23`；`wiki_scan.matched >= 3` 多树冲突局放宽至 $\le 28$），证据不足须补齐并说明超预算**。
+> **分析入口**：阶段 2 Worker（`N<=2` 直推、`N>=3` 子代理）入口；公式、条件、战法按工位 3 读 Wiki 正文，入口摘要不替代。**7 条生产 SQL 唯一归属 [01-看数与物理基准.md](references/01-看数与物理基准.md)**，**`card_version: 3` YAML Schema 与 `pack_card.py` 单源 JSON 契约唯一归属 [03-裁决与交接.md](references/03-裁决与交接.md)**，`02-三盘定价.md` 按题查；禁读 `mcp/*/*.json`、`pack_card.py`、`recommendation/SKILL.md`。**禁触碰共享总卷宗 `meta.md`（或历史旧日 `journal.md`）或提前 `finish_ontology_task`；禁止中间或寒暄 `send_message`。Worker 第10步定稿后，用原生 UTF-8 `write_file` 将单源紧凑 JSON 写入专属 `data/{销售日}/cards/{matchId}.yaml` 再执行 `py -3.13 skills/deep-analysis/scripts/pack_card.py --pack-inplace data/{销售日}/cards/{matchId}.yaml`（确定性校验四守恒/带数字盘口/Bandit/VA/W1-W7、原子覆写规范 `card_version: 3` YAML `<= 18 KB` 并直出 `<= 3 KB` 指针回执），终态单次交付零重复（自动回传最终回复的宿主直接输出该回执 JSON、不调 `send_message`；需显式回传的宿主发 1 次 `send_message` 至主会话 `Recipient` 后最终回复写 `DONE`），禁刷整卡；单场预算 $\le 25$（常规 `18~23`；`wiki_scan.matched >= 3` 多树冲突局放宽至 $\le 28$），证据不足须补齐并说明超预算**。
 
 ## 运行指挥台
 
 | 状态 | 动作与过门条件 | 失败动作 |
 |---|---|---|
 | **1. 接单** | 核对 `work_order`、主客队名、`kickoffTime`、证据时点与 M1 绑定 `evo_task_id` | 身份不符/缺 `evo_task_id` → 停线退回主会话 |
-| **2. 看数** | 静默执行：1次 `browse_semantics` + 分批 `<=5` `resolve_ontology_task` (`skipped≡[]`) + Query `#1..#7`（按 [01 §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版直接执行零截断零冗余) 渲染执行，`truncated=false`）+ `devig_oo_epc_batch`(8核) + Graphify 1次合并探针 | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
+| **2. 看数** | 静默批查：1次 `browse_semantics` + 同轮并发 3 批 `resolve_ontology_task` (`skipped≡[]`) → **单轮并发批查 Query `#1..#7`**（按 [01 §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版单轮并发批查零截断零冗余) 渲染执行，`truncated=false`）→ 同轮并发 `devig_oo_epc_batch`(8核) + Graphify 1次合并探针 + `read_file("wiki/index.md")` | 七表缺行无来源凭证、BLOCKED (`<18`或核心4家缺1)、时序断裂 → 停线 |
 | **3. 推演** | 扫 `wiki/index.md#三` → 按工位 3 的渐进阅读与使用核对完成 10 步 (`W1-W7`，泊松固定暂停) | 矛盾未对质或证据不足 → 补证；仍不足 → 停线 |
 | **4. 落槌** | 过落槌六问与前后台自洽铁律，定首选 $\neq$ 次选与合法点概率 | 五/六问答不清或自相矛盾 → 停线，不交付 |
-| **5. 交接** | **独立定稿后直接全量覆盖落盘 `data/{销售日}/cards/{matchId}.yaml`（Schema 归 [03 §3.2](references/03-裁决与交接.md#32-announce-两段官方-schema唯一字段定义源)，`state: "ready_to_seal"`，允许覆盖同场旧卡，仅当宿主拒写提示“需先读”时才按需补读解锁）**；最终对话仅回传 `< 2 KB` 紧凑指针回执（`worker_receipt` + `final_answer` + 1行索引 + 7列表第3~6列草稿，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 翻转为 `completed` 并追加 `meta.md` 的 `## 深度分析索引` |
+| **5. 交接** | **独立定稿后用原生 UTF-8 `write_file` 将单源紧凑 JSON 写入 `data/{销售日}/cards/{matchId}.yaml`，再调用 `py -3.13 skills/deep-analysis/scripts/pack_card.py --pack-inplace data/{销售日}/cards/{matchId}.yaml`（Schema 归 [03 §3.2](references/03-裁决与交接.md#32-announce-两段官方-schema唯一字段定义源)，未过校验按结构化报错 JSON 1 轮自愈重跑；通过后自动原子落盘 `state: "ready_to_seal"` `<= 18 KB` 规范 YAML 并打印 `<= 3 KB` 指针回执）**；最终对话直接回传该紧凑指针回执（`worker_receipt` + `final_answer <= 2 KB` + `meta_index_row` + `seven_col_base`，**严禁在对话重贴整卡 YAML**） | 由主会话按 `03/04` 验签、调 `finish_ontology_task(completed)`、将卡内 `state` 与 `task_completion` 翻转为 `completed`/`finish_ontology_task` 并追加 `meta.md` 的 `## 深度分析索引` |
 
 **严禁红线**：不得脑补/外搜赔率、不得读人类简报 `{matchId}.md`、不得使用 `jq` / `PRAGMA` / 平铺 `LIMIT` / 冗余独立 `SELECT COUNT(*)`、不得用 Shell 裸读 `.evoontology/tasks|trajectories/*.json`、不得跳过 M1 Task 自建环境、**禁止 Stage 2 子代理在推演途中发送中间或寒暄 `send_message`；终态交付仅按宿主接口执行（需显式回传的宿主发 1 次 `send_message` 至主会话 `Recipient`，否则直接在最终回复输出）**、不得向用户刷屏播报“SQL 打卡口号”。
 
@@ -49,7 +49,7 @@ metadata: { "emoji": "📊" }
 
 ### 2.2 七条生产规范 SQL（时点口径与索引）
 
-> 在固定 `evo_task_id` 下使用全新 `event_id` 顺序执行 **Query #1–#7**；仅接受 `status=="ok"`（或经核验原始事件无误的 `already_recorded`）且 **`truncated==false`** 的完整结果（**7 条完整可读 SQL 唯一归属 [01-看数与物理基准.md §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版直接执行零截断零冗余)**，工位 2 读取后按实参渲染执行）。
+> 在固定 `evo_task_id` 下使用全新 `event_id` **单轮并发批查 Query #1–#7**（七条只读 SQL 互无依赖，官方 `evo-semantic` stdio 循环自动串行落盘零竞态；单轮返回后再同轮并发 `devig_oo_epc_batch` + `query_graph` + `read_file("wiki/index.md")`）；仅接受 `status=="ok"`（或经核验原始事件无误的 `already_recorded`）且 **`truncated==false`** 的完整结果（**7 条完整可读 SQL 唯一归属 [01-看数与物理基准.md §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版单轮并发批查零截断零冗余)**，工位 2 读取后按实参渲染执行）。
 
 **时点凭证与一次绑定核对**：固定凭证由 [M1凭证](../post-review/references/03-巡检与Evo环境.md) 在 `ev_m1_probe` 统一验收一次（`snapshot_captured_at` 留存 M1 凭证，不再作为七查询模板参数）。Worker 在执行 Query #1 前按 M1 原回执核对一次所用值、任务与快照身份，将 `{evidence_cutoff_at}` 与 `{analysis_phase}` 统一替换为带显式时区 ISO-8601 与 `prematch`/`live`；未替换 `{...}` 或错值直接在调用前退回，不另增工具调用，不另定截止或补造采集证明。源表无时区的时间按北京时间（+08:00）比较。
 
@@ -63,7 +63,7 @@ metadata: { "emoji": "📊" }
 
 **仅历史测试固定旧时点**：原快照、采集回执与指纹由 M1 验收，不把新抓阵容补进过去时点；仅有开球过滤或哈希不能证明盲测无污染。常规分析与重新分析按 M1 使用本批较新资料及其实际截止，`data_ref.odds_cutoff` 随本批凭证更新。
 
-| 查询 | 目标表与作用域 | 返回行上限与降级规则（SQL 正文见 [01 §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版直接执行零截断零冗余)） |
+| 查询 | 目标表与作用域 | 返回行上限与降级规则（SQL 正文见 [01 §1.4](references/01-看数与物理基准.md#14-七条生产规范-sqlwindow-压缩版单轮并发批查零截断零冗余)） |
 |---|---|---|
 | **Query #1** | `球队基本情况`（比赛信息 / 伤停 / 阵容） | 常规 `< 100` 行；仅 `truncated=true` 时按 `数据类型` 拆 3 次读取 |
 | **Query #2** | `欧指` $\bowtie$ `欧指变盘` (`1x2d.js`) 全周期合一视图 | 固定 $\le 21$ 行（含非体彩主低客高与方向聚合） |
@@ -110,7 +110,8 @@ metadata: { "emoji": "📊" }
 ## 工位 4–5：落槌校验与 `announce` 分片交接
 
 1. **前后台绝对自洽**：胜平负首/次选各取胜、平、负之一且互异；分歧入风险与竞争解释。缺证按门禁停线。后台推受让不败时前台双选必含平或受让胜。非深盘同盘回弹 `delta_w_late>=+0.05` 仅作降信心复核，仅在临盘最新距开球 `h<=3` 且 `w_actual > w_fair`，或深盘高水/掩护出货时触发强锁；平半盘 `w_actual<=w_fair` 且无 24h 新退档、未满锁平共振（五巨头平 `<=3.35` 且 `π_fav<40.5%` 且小 `<=2.25`）时，禁仅凭早中盘同盘回弹推翻 8 核第一项；全周期跨盘连退 `>=0.5` 且欧指全升、亚盘己方低 `0/7` 且 1X2 去水受让不败 `>50%` 时，前台同步站受让端；满锁平共振放行平局居首。**深盘弃守解绑、连退双覆与早盘 `[⚡领先盘背离]` / `[⚡尖锐-交易所背离]` 细则唯一遵从 [OO-EPC §1.3](wiki/features/de-vigging-oo-epc.md) 与 [伪强陷阱 §四](wiki/playbooks/false-favorite-trap.md)**（本处不重复手抄；未获主人显式发话严禁自动补抓）。首选与综合点概率自洽。
-2. **分片直写 `cards/{matchId}.yaml`（`card_version: 3`，目标体积 `~14 KB`）**：
-   - **第一步（分片直写落盘）**：Worker 须在**独立完成第 10 步与最终定稿后**，使用宿主写入工具（含其原生覆盖参数）**直接全量写入并覆盖 `data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过，默认禁先读旧卡以免污染上下文；**仅当**宿主拒写且明确报错“需先读取/版本冲突”时才按报错补读一次再重写，严禁原样重复失败请求；使用本轮数据、`evo_task_id` 与信息截止，`state` 固定初始为 `"ready_to_seal"`，单场独占文件；**严禁在 `contract_card` 中重复抄写第二遍 `key_points/doubts/contradictions/risks`**，**`coverage_manifest` 每条固定写 1 行紧凑流对象**，**严禁在 `task_completion` 重复内嵌 `final_answer` 全文**）：
-     > 完整 YAML 根结构（含顶层 `worker_receipt` 与 `announce` 双段）唯一归属 [03-裁决与交接.md §3.2](references/03-裁决与交接.md#32-announce-两段官方-schema唯一字段定义源)；Worker 写入时设 `state: "ready_to_seal"`、常规 `events_count: 11`（8 SQL `native_tool_call_count` [`ev_m1_probe` + `q1..q7`] + 3 `semantic_call_count`；若触发分页补读/计数查询则按实际总数如实填记）、`semantic_calls_count: 3`（`browse_semantics` 不挂任务）、`task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }` 与 `worker_receipt: "ready_to_seal"`。
-   - **第二步（按宿主接口交付 `< 2 KB` 紧凑指针回执，严禁中间消息与重复刷整卡）**：Worker 终态交付（需显式回传的宿主发 1 次 `send_message` 至主会话 `Recipient`，否则仅在最终回复输出）仅含：① `card_path`（`data/{销售日}/cards/{matchId}.yaml`）；② `worker_receipt`（`state: "ready_to_seal"`）；③ 精确 `final_answer` JSON（`<= 2 KB`：含 `identity`、`probabilities`、`verdict`（含紧凑 `conformal_tier`/`conformal_set_size`/`venn_abers_overlap`）、`evidence`、`coverage`、`source`）；④ `meta_index_row`（**严格按 `| {编号} | {matchId} | {主队} vs {客队} | {首选} / {次选} | {让球} | {信心} | [cards/{matchId}.yaml](cards/{matchId}.yaml) |` 固定 7 列输出**）与 `seven_col_draft`（第 3~6 列草稿；**第 6 列严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词，严禁略写成有歧义的「降主升平」**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 翻转为 `"completed"` 并追加 `meta.md` 的 `## 深度分析索引`**。
+2. **分片直写与确定性打包 `cards/{matchId}.yaml`（`card_version: 3`，目标体积 `10–16 KB <= 18 KB`）**：
+   - **第一步（原生 UTF-8 单源 JSON + `pack_card.py --pack-inplace` 确定性打包）**：Worker 须在**独立完成第 10 步与最终定稿后**，使用宿主 `write_file`（原生 UTF-8，零临时文件、零 PowerShell ASCII 管道乱码）直接将紧凑单源 JSON 写入 **`data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过，默认禁先读旧卡；仅宿主报错需先读时按需补读），随后执行单行生产脚本：
+     `py -3.13 skills/deep-analysis/scripts/pack_card.py --pack-inplace data/{销售日}/cards/{matchId}.yaml`
+     - 脚本（`stdlib + PyYAML`、**严格零 `.db` 读取**）自动派生产出冗余骨架（`worker_receipt`、`comprehensive_assessment` 镜像字段、第 4 步泊松、`data_ref` 派生计数、单行 `coverage_manifest`、规范 `final_answer <= 2 KB` 与 `meta_index_row`），并在写盘前执行硬校验（乱码检测、四守恒与动态 `severity=block` 约束全集核对 [绝不回显缺失 ID]、Constantinou 双盘自洽、带符号数字盘口与 `context_bucket` 一致、`matched>=3` 4 键 Bandit、`shadow_candidates` 结构化、Venn-Abers 三处布尔一致、`W1–W7`）。校验失败返回结构化报错 JSON（`exit 1`，保留原 JSON 供 `edit_file` 1 轮修正后重跑，不产出残缺规范卡）；通过后原子覆写规范 `card_version: 3` YAML（`worker_receipt` 第 1 行、`wiki_scan <= L100`、`state: "ready_to_seal"`）并打印 `<= 3 KB` 指针回执（已覆写为规范 YAML 后严禁再次对其执行 `--pack-inplace`）。单源字段速查与完整 YAML Schema 唯一归属 [03-裁决与交接.md §3.2](references/03-裁决与交接.md#32-announce-两段官方-schema唯一字段定义源)。
+   - **第二步（单次转发 `<= 3 KB` 紧凑指针回执，严禁中间消息与重复回传）**：Worker 终态交付直接转发 `pack_card.py` stdout 产出的紧凑指针回执（自动回传最终回复的宿主直接输出回执 JSON、**不调用 `send_message`**；仅需显式回传的宿主发 1 次 `send_message` 至主会话 `Recipient` 后最终回复写 `DONE`，严禁两者重复粘贴；含 `card_path`、`card_bytes`、`worker_receipt`、规范 `final_answer <= 2 KB`、`meta_index_row` 与 `seven_col_base`；**第 6 列 `col6_decode` 严格使用「降主赔升平赔」/「升主赔降平赔」完整双动词且单行零反引号**）——**交由主会话核验后调用 `finish_ontology_task(status="completed")`，将卡内 `state` 与 `task_completion` 翻转为 `"completed"`/`"finish_ontology_task"` 并追加 `meta.md` 的 `## 深度分析索引`**。
