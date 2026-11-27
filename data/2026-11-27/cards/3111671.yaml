@@ -1,0 +1,238 @@
+worker_receipt: { state: "completed", matchId: "3111671", evo_task_id: "task_187215a9bbd64f0d80cdd8998c0bcc12", ontology_version: "ontology_v10", db_path: "data/2026-11-27/3111671.db", db_sha256: "51C21D242FA7CFB77B9E8DA7D9E8148A01C7CD651E9C2486FFFF3509E4DE3560", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五011 | 3111671 | 哥伦布机员 vs 迈阿密国际 | 开球 2026-11-28 09:00 | 分析 2026-11-27 21:21
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 主 0.0
+      ou: 首选小球 3.25; 次选大球 3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 40.0% / 平 24.5% / 负 35.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选主胜、次选客胜(双选覆盖75.5%)，让球主0.0，大小球首选小球3.25；受共形|C|=3、VA重叠与距开球12.1h缺首发约束，信心封顶中且禁作串关核心。
+    - 时序(24日冲高1.00->27日回吐145%至0.84) -> 8核OO-EPC(40.0/24.5/35.5%) -> 公允水0.89>实水0.84 -> 隔离体彩2.10 -> 落槌胜/负+主0.0+小3.25
+    doubts:
+    - 若迈阿密国际核心攻击手临盘全员首发且主场压上留下反击空间，高进球局易演变为2:2高比分平局(0.0走水)或客胜反杀；若临盘主水回弹破0.92则护主逻辑削弱。
+    contradictions:
+    - 欧-亚一致(0.84<0.89护主)、欧-大一致(平3.87-4.00配3.25)、亚-大温和收敛；体彩逆向引Levitt/Constantinou纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    risks:
+    - 缺首发+HIGH_ENTROPY(|C|=3)+VA重叠+3.25高比分平局方差；六问完备：护主清/防客反杀或2:2/平最弱/体彩背离/可交/胜负覆盖75.5%
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3111671'
+      league: 美职业
+      homeTeam: 哥伦布机员
+      awayTeam: 迈阿密国际
+      kickoffTime: 2026-11-28 09:00
+      analysisTime: 2026-11-27 21:21
+    regime:
+      league_tier: 次级联赛
+      ah_tier_and_refund: 平手(0.0) ; full_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 2
+      conflict_winner: primary
+      conflict_reason: 命中路由7(体彩2.10逆向杀客vs外围20/20主低+0.0公允护主)与路由2(47平博1.00->0.84回吐145%)，两树同向支持主胜，无H1-H8命中
+      exploration_mode: not_required
+      residual_selected: playbooks/head-fake.md
+      shadow_candidates: []
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 未触not#1(非体彩20/20主低,6/7亚盘主低0.79-0.87<公允0.89);依not#2隔离体彩2.10杀客
+      trigger: 0.0平手6/7主低水<0.89+平博主胜40.0%居首+体彩2.10逆向剪刀差
+      effect: 确立早盘去泡沫平衡护主与体彩物理隔离，保留主胜居首
+    - role: residual
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 未触not#1(47平博回吐145%,终水0.84<0.90,delta_w_late+0.02);已核not#3伤停时点
+      trigger: 47平博0.89->1.00(+0.11)->0.82->0.84,177平博2.49->2.61->2.43全回吐
+      effect: 印证中盘诱客后收网护主，保留开放大球3.25与缺首发风险约束
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 依§2.5己方概率作分母算w_fair(0.0,主)=0.3553/0.3996=0.89，未倒算，标明full_refund
+      trigger: 平博47主水0.84<公允0.89、澳彩0.79<0.89、皇冠0.85<0.89
+      effect: 定量证伪欧降亚浅假说，确认亚盘相对欧指偏紧护主
+    market_vector:
+      ah_line_water: 47平博 0.0@0.89/0.93 -> 1.00/0.85 -> 0.82/1.09 -> 0.84/1.06; 3皇冠 1.01->0.85; 1澳彩 0.94->0.79
+      euro_1x2: 177平博 2.49/3.85/2.52 -> 2.61/3.98/2.42 -> 2.41/3.87/2.76 -> 2.43/3.87/2.72; 545皇冠 2.48/4.10/2.31->2.33/3.80/2.57
+      ou_line_water: 47平博 3.75@0.99/0.82 -> 3.5 -> 3.25@0.94/0.93; 3皇冠 3.5@0.89/0.98 -> 3.25@0.96/0.91
+      tier_divergence: 尖锐177/47与商业545/281/80及必发2全线20/20主低客高，仅1129体彩2.52/3.75/2.10逆向杀客(-0.62)
+      tension_scalars:
+        delta_p_pin: +1.67%
+        revert_ratio: '145% | delta_w_late: +0.02 | delta_over_late: +0.01'
+        ah_euro_gap: -5.0%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_187215a9bbd64f0d80cdd8998c0bcc12
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-27/3111671.db
+      db_sha256: 51C21D242FA7CFB77B9E8DA7D9E8148A01C7CD651E9C2486FFFF3509E4DE3560
+      odds_cutoff: '2026-11-27T21:00:48+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_3111671", count_event_id: "q1_3111671", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期合一", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3111671", count_event_id: "q2_3111671", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家M4关键帧", table: "欧指变盘", expected_rows: 79, observed_rows: 79, state: "present", event_id: "q7_3111671", count_event_id: "q7_3111671", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3111671", count_event_id: "q3_3111671", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧全序列", table: "亚盘变盘", expected_rows: 28, observed_rows: 28, state: "present", event_id: "q5_3111671", count_event_id: "q5_3111671", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3111671", count_event_id: "q4_3111671", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧全序列", table: "大小球变盘", expected_rows: 48, observed_rows: 48, state: "present", event_id: "q6_3111671", count_event_id: "q6_3111671", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3111671+2026-11-27 21:21
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21欧指+7/7亚盘大小球)，最新至2026-11-27 20:57(距开球12.1h)
+        injury_source: 球队基本情况实到8行(比赛信息1+主伤1+客伤停6+阵容0行未发布)
+    decision:
+      context:
+        injury_verification: 主伤1人(W·阿里CF) vs 客伤停6人(卢汉红牌+雷吉隆/瑞达2左卫+阿亚拉DM+阿连德RW+西尔维蒂LW)；阵容未发布0行
+        motivation: 美职业常规/焦点对话，迈阿密国际客场受关注度高但防线与边路受损，哥伦布主场获外围一致资金支持
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选主胜(40.0%)，次选客胜(35.5%)，平局(24.5%)在高进球均势局居末但保留高比分平局方差提示
+        margin: 哥伦布机员平手盘(主 0.0)低水0.79-0.85低于公允0.89，走水退本结构下护主明确
+        total_goals: 主流由3.75/3.5同步退盘至3.25且5/6活跃机构压低小球水，首选小球3.25、次选大球3.25
+      probabilities:
+        home: 0.4
+        draw: 0.245
+        away: 0.355
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 71
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.333,0.375]/D[0.282,0.308]/A[0.333,0.444]
+        venn_abers_overlap: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]均势平手(0.0,full_refund)骨架，6/7主低水0.79-0.87均低于公允0.89，47回吐145%偏紧护主'
+      evidence: q3/q5_3111671:47平博0.89->1.00->0.82->0.84(Δw+0.02,12.3h),1澳彩0.79,3皇冠0.85;42停更于07:11;w_fair=0.89
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，非体彩20/20全线主低客高(主14降3升/客2降17升)，尖锐商业同步挺主，1129逆向杀客隔离'
+      evidence: q2/q7_3111671:177平博2.49/3.85/2.52->2.61->2.43/3.87/2.72(40.0/24.5/35.5%),2必发2.38/4.00/2.60,1129体彩2.52/3.75/2.10
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7实到，开放大球3.75/3.5同步退盘3.25，5/6活跃机构压低小球水，进攻预期收敛但仍属开放区间'
+      evidence: q4/q6_3111671:47平博3.75@0.99->3.25@0.94/0.93(Δ+0.01),3皇冠0.96/0.91,1澳彩0.87/0.85(Δ+0.11),48马会3.5@1.02/0.70
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 美职业均势焦点战基本面权重低(Ren&Susnjak2022)，警惕迈阿密名气热手偏误，以盘赔主权接管
+      evidence: q1_3111671:美职业哥伦布机员vs迈阿密国际;8核OO-EPC主胜38.5%-40.4%紧聚，无单边实力鸿沟
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主伤1 vs 客伤停6，贴【定价已消化】'
+      evidence: q1_3111671:主9W·阿里CF伤;客2卢汉红牌,3雷吉隆/76瑞达LB,22阿亚拉DM,21阿连德RW,24西尔维蒂LW伤;禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(0.84<0.89护主)、欧-大一致(平3.87-4.00配3.25)、亚-大温和收敛；体彩逆向引Levitt/Constantinou纠偏'
+      evidence: 177去水40.0%与47平手0.84吻合偏紧;体彩2.10客赔较平博2.72低0.62属封闭池防穿，不构成外围弃守
+    - step: 8
+      name: 变动
+      answer: 27日12时后三市场强共振：平博/皇冠/澳彩/必发同步压主升客+降大小球至3.25，仅188Bet滞后未更
+      evidence: q5/q6/q7_3111671:11-27 12:12-20:57平博欧亚与大小球同窗联动，42停于07:11(25.8h)属陈旧切片
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]平手骨架三端对质：胜40.0%>负35.5%>平24.5%，定首选胜、次选负；共形|C|=3与VA重叠+缺首发封顶中'
+      evidence: 平博OO-EPC主胜领先客胜4.4pp、客胜领先平局11.0pp;VA区间A上界0.444>D上界0.308;标高比分平局方差
+    - step: 10
+      name: 风险
+      answer: 缺首发+HIGH_ENTROPY(|C|=3)+VA重叠+3.25高比分平局方差；六问完备：护主清/防客反杀或2:2/平最弱/体彩背离/可交/胜负覆盖75.5%
+      evidence: conformal n_cal=71,tier=HIGH_ENTROPY_NO_PARLAY,VA overlap=true;距开球12.1h设F1/F2临盘反证开关
+    mechanism:
+      graph_genes: '[0.0平手动态低水侧, 体彩物理隔离原则, 欧亚双盘理论折算标尺, 0.0平手配开放大球缺首发] | 演绎链：20/20外围主低+6/7亚盘<0.89公允水+体彩隔离->护主胜、防大球客反杀与高分平方差'
+      contract_card:
+        selection_and_exclusion: 主胜40.0%获20/20外围欧指与6/7亚盘低水(0.79-0.87<0.89)双重支撑居首；次选客胜(35.5%)较平局(24.5%)高11.0pp且VA上界0.444更强，平局在3.25大球局最弱故排末。
+        key_decision: 首选主胜、次选客胜(双选覆盖75.5%)，让球主0.0，大小球首选小球3.25；受共形|C|=3、VA重叠与距开球12.1h缺首发约束，信心封顶中且禁作串关核心。
+        bookmaker_hypothesis: 【假设】外围做市商中盘借迈阿密名气抬主水至1.00诱筹，27日午后随客队6伤停同步压主水至0.79-0.85防主胜赔付，体彩2.10系封闭池防国内散户追梅西被动杀水。
+        competing_explanation: 若迈阿密国际核心攻击手临盘全员首发且主场压上留下反击空间，高进球局易演变为2:2高比分平局(0.0走水)或客胜反杀；若临盘主水回弹破0.92则护主逻辑削弱。
+        net_payout_logic: 按Levitt净赔付视角【假设】国内散户筹码集中客胜，外围20家主动抬高客赔至2.50-2.72并压低主水，意在降低主胜净赔付敞口，同时降大小球3.75->3.25收缩大球赔付。
+        evo_block: 【无违背·全量通过】21项resolve硬约束全核验(7表零截断/时序ASC/0.0公允水0.89>实水0.84/8核OO-EPC)；1129体彩2.52/3.75/2.10 vs 177平博2.43/3.87/2.72剪刀差-0.62已物理隔离。
+        derivation_chain: 时序(24日冲高1.00->27日回吐145%至0.84) -> 8核OO-EPC(40.0/24.5/35.5%) -> 公允水0.89>实水0.84 -> 隔离体彩2.10 -> 落槌胜/负+主0.0+小3.25
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘平手主水失守公允防线
+      metric: 平博47/皇冠3/澳彩1平手主水
+      trigger: 开球前3h内主流主水反弹>=0.92且高于w_fair(0.0)或转为客低水
+      deadline: 2026-11-28 08:30
+      source: 亚盘变盘(CID 47/3/1)
+    - id: F2
+      statement: 临盘尖锐欧指主胜概率跌破客胜或首发曝出主队核心缺失
+      metric: 平博177去水主胜率与首发名单
+      trigger: 177主胜赔率升破2.55致主胜率<38.0%或首发确认哥伦布核心中轴缺阵
+      deadline: 2026-11-28 08:30
+      source: 欧指变盘(CID 177)及赛前首发
+    premortem:
+      failed_because: 这场比赛最后输了，是因为双方在3.25开放大球格局下打出2:2等高比分平局，或迈阿密国际临盘核心全员首发凭反击反杀，同时距开球12.1小时未获首发信息导致未能捕捉临盘反转。

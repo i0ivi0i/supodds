@@ -1,0 +1,241 @@
+worker_receipt: { state: "completed", matchId: "3013777", evo_task_id: "task_1332eb723feb4555b29d90ee44e566d9", ontology_version: "ontology_v10", db_path: "data/2026-11-27/3013777.db", db_sha256: "D99D1413AB9A7354C71BBC23140124A762FCE7222584864A11193ABE09A8F90E", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五010 | 3013777 | 莱万特 vs 桑坦德竞技 | 开球 2026-11-28 04:00 | 分析 2026-11-27 21:14
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 主 -0.5
+      ou: 首选大3.25; 次选大3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 47.3% / 平 23.8% / 负 28.9%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选主胜(主 -0.5)、次选客胜，大3.25/3.0，信心封顶中(共形|C|=3禁串关)；严守欧亚公允自洽，不被体彩1.82杀水反向猎巫亦不盲追高信心
+    - q1-q7七表零截断->8核OO-EPC(47.3/23.8/28.9)->公允水w_fair(-0.5)=1.113>实水1.08->驳回高位出货与head-fake->3.25低水配高平4.05定胜/负双选，共形|C|=3封顶中信心
+    doubts:
+    - ①head-fake被not:#1证伪(回吐7%<30%、终水1.08>初水0.95)已舍弃；②Bet365退0.25与平博-2.22pp或指向客胜冷门(已由次选负覆盖)；③4.05高平真空存在2:2大平风险(留影子追踪)
+    contradictions:
+    - 欧-亚一致(实水1.08<公允1.113)、亚-大与欧-大一致(3.25低水配4.05高平)；体彩/商业与平博分歧引Constantinou/Levitt纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 首发未出+共形|C|=3禁串关+高平4.05防2:2+澳彩压客2.75；过落槌六问：数据齐、错点在客反击/2:2、平较弱、已对质、不停线、双选胜负
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3013777'
+      league: 西甲
+      homeTeam: 莱万特
+      awayTeam: 桑坦德竞技
+      kickoffTime: 2026-11-28 04:00
+      analysisTime: 2026-11-27 21:14
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 5
+      conflict_winner: primary
+      conflict_reason: 欧亚公允自洽(w_actual 1.08<w_fair 1.113)主树胜出；次席head-fake遭not:#1证伪(回吐7%<30%且终水>初水)，顺位改采price-over-handicap对质并驳回出货；deep-water-resistance留影子
+      context_bucket: top5:even_shallow
+      exploration_mode: bayes_ucb
+      residual_selected: playbooks/price-over-handicap.md
+      shadow_candidates:
+      - page: playbooks/deep-water-resistance.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 非0.0且5/5半球w_actual<w_fair(1.113)、非体彩20/20主低客高，隔离体彩1.82削水不猎巫
+      trigger: 177/47欧亚公允残差-0.033，体彩1.82 vs 平博2.08剪刀差但去水仅差+0.90pp
+      effect: 隔离体彩被动削水噪音，确认外围欧亚公允自洽支撑主胜居首
+    - role: residual
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 5家-0.5均w_actual<w_fair(-0.023至-0.142)无+0.08正残差，Bet365退-0.25@0.83合公允0.833
+      trigger: 皇冠/立博/体彩降主赔而亚盘半球高水1.04-1.09且Bet365退0/0.5，接替被not:#1证伪的head-fake
+      effect: 驳回高位出货假说，保留客胜受让张力作次选对质并制约信心封顶中
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 必发2全周期去水+0.16pp(>0)且非体彩仅8降/11升，不触发[领先盘背离]与[尖锐-交易所背离]
+      trigger: 商业降主赔而平博去水-2.22pp、澳彩/易胜博亚盘末段回水+0.05/+0.07
+      effect: 锁定平博OO-EPC 47.3%/23.8%/28.9%主权基准，同时警示早盘走弱降信心
+    market_vector:
+      ah_line_water: t0(11-09 0.5@0.95)->t_ext(11-27 20:00 0/0.5@0.85)->t_lat(20:04 0.5@1.08) 47/3(1.05)/1(1.04)
+      euro_1x2: t0(11-09 1.95/3.93/3.42)->t_ext(11-27 19:45 2.13/3.99/3.29)->t_lat(20:04 2.08/4.05/3.36) 177/545/281
+      ou_line_water: t0(11-09 3.25@1.00)->t_ext(11-27 14:39 3.5@1.03)->t_lat(20:01 3.25@0.87) 47/3(0.86)/1(0.80)
+      tier_divergence: 尖锐177(2.08/47.3%)与必发2(2.12/46.9%)稳守，商业545/82降主，澳彩80压客2.75，体彩1129杀主1.82(+0.9pp)
+      tension_scalars:
+        delta_p_pin: -2.22%
+        revert_ratio: '7% | delta_w_late: -0.01(47)/+0.05(1)/+0.07(12) | delta_over_late: +0.02(47)/+0.01(3)'
+        ah_euro_gap: -0.26%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_1332eb723feb4555b29d90ee44e566d9
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-27/3013777.db
+      db_sha256: D99D1413AB9A7354C71BBC23140124A762FCE7222584864A11193ABE09A8F90E
+      odds_cutoff: '2026-11-27T21:00:48+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 6, observed_rows: 6, state: "present", event_id: "q1_3013777", count_event_id: "q1_3013777", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期视图", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3013777", count_event_id: "q2_3013777", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗M4变盘", table: "欧指变盘", expected_rows: 65, observed_rows: 65, state: "present", event_id: "q7_3013777", count_event_id: "q7_3013777", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3013777", count_event_id: "q3_3013777", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧序列", table: "亚盘变盘", expected_rows: 43, observed_rows: 43, state: "present", event_id: "q5_3013777", count_event_id: "q5_3013777", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3013777", count_event_id: "q4_3013777", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧序列", table: "大小球变盘", expected_rows: 65, observed_rows: 65, state: "present", event_id: "q6_3013777", count_event_id: "q6_3013777", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3013777+2026-11-27 21:14
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)核心4家全齐，亚盘7/7大小球7/7，最新11-27 20:51(快照21:00:00)
+        injury_source: 球队基本情况q1_3013777：比赛信息1行、伤停5行(主2客3)、阵容0行(赛前约7h未发布)
+    decision:
+      context:
+        injury_verification: 主2伤(双边卫托利安/M.桑切斯)，客3伤(马丁/盖耶/曼蒂拉)；赛前7h首发未发布(0行)，均标【定价已消化】
+        motivation: 西甲联赛常规轮次，莱万特主场让半球求胜，桑坦德竞技客场开放对攻格局
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选莱万特主胜(47.3%)，次选桑坦德竞技客胜(28.9%)，风险留2:2高比分冷平
+        margin: 主 -0.5(半球生死盘，5/7主盘且w_actual 1.00-1.09全低于公允1.113)
+        total_goals: 首选大3.25; 次选大3.0(7/7齐守3.25低水0.80-0.87，日内6家曾顶3.5)
+      probabilities:
+        home: 0.473255
+        draw: 0.237865
+        away: 0.28888
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 71
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.79
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.667,0.697]/D[0.282,0.308]/A[0.071,0.286]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘主让半球(-0.5)无退本；5/7守-0.5高水1.00-1.09全低于公允1.113，2/7在-0.25合公允0.862，非弃守'
+      evidence: q3/q5:47平博0.5@0.95->0.25@0.85(20:00)->0.5@1.08(20:04,delta-0.01);3皇冠1.05;1澳彩1.04(+0.05);8-365退0.25@0.83;主低客高2/7
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆；非体彩20/20主低客高(8降/11升)；平博177去水47.3%/23.8%/28.9%(-2.22pp)与必发+0.16pp未触领先背离'
+      evidence: q2/q7:177由1.95/3.93/3.42->2.13(19:45)->2.08/4.05/3.36(20:04);2必发2.06->2.12(99.04%);545降2.05;80压客2.75;1129杀主1.82
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7全线开放大球3.25且大球低水0.80-0.87，日内6/7曾脉冲顶至3.5后回落3.25低水，对攻格局极强'
+      evidence: q4/q6:47平博3.25@1.00->3.5@1.03(14:39)->3.25@0.87(20:01,+0.02);3皇冠0.86(+0.01);1澳彩0.80(0.0);same_line_trough_found
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 西甲常规赛主让半球配3.25超大球，依Tversky/Gilovich与Ren&Susnjak防热手偏误，以三盘定价主权定调
+      evidence: q1_3013777确认西甲莱万特vs桑坦德竞技04:00开球；双方开放球风已被3.25低水与4.05高平充分定价
+    - step: 6
+      name: 伤停
+      answer: '[W4]主2伤(双边卫)对客3伤(右翼/后腰/右卫)+[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；【定价已消化】'
+      evidence: q1_3013777:主22托利安(RB)/23M.桑切斯(LB)伤；客11马丁(RW)/14盖耶(DM)/2曼蒂拉(RB)伤；边防共缺支撑3.25大球
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(实水1.08<公允1.113)、亚-大与欧-大一致(3.25低水配4.05高平)；体彩/商业与平博分歧引Constantinou/Levitt纠偏'
+      evidence: 177去水折算w_fair(-0.5)=1.113、w_fair(-0.25)=0.862，7家全<=公允；体彩87.8%低返还率致1.82裸赔失真，去水仅差+0.9pp
+    - step: 8
+      name: 变动
+      answer: 早盘13:28曾同步压主并顶3.5大球，20:00平博短退0.25后1分钟复原0.5@1.08，体彩独降1.82未获外围尖锐共振
+      evidence: q5/q6/q7:11-27 19:45-20:05平博欧指2.13->2.08、亚盘0.25->0.5@1.08、365退0.25@0.83、澳彩/易胜博微涨至1.04/1.09
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]三端落槌：主胜47.3%+VA无重叠+欧亚公允护主居首；客胜28.9%超平+5.1pp且澳彩压2.75任次选；共形|C|=3信心封顶中'
+      evidence: 8核主胜45.8-48.3%居首、客胜28.3-32.5%全超平21.6-24.0%；conformal HIGH_ENTROPY_NO_PARLAY(|C|=3)且VA不重叠(false)
+    - step: 10
+      name: 风险
+      answer: 首发未出+共形|C|=3禁串关+高平4.05防2:2+澳彩压客2.75；过落槌六问：数据齐、错点在客反击/2:2、平较弱、已对质、不停线、双选胜负
+      evidence: conformal set=[H,D,A]禁作串关核；双边卫伤缺放大比分方差；赛前7h待临盘首发与F1/F2监测复核
+    mechanism:
+      graph_genes: '[战法10:multi-book-consensus-collapse, 战法03:price-over-handicap, 路由9:de-vigging-oo-epc, 高平>=3.90~4.00防冷平] | 演绎链：欧亚公允自洽压倒体彩噪音，3.25大球+高平压低平局，主胜居首防客胜对攻'
+      contract_card:
+        selection_and_exclusion: 主胜47.3%居8核第一且5家-0.5实水全低于公允1.113、VA区间无重叠；次选客胜28.9%较平高5.1pp且承接平博+1.74pp位移与澳彩2.75设防；平局因3.25大球与4.05高平居末
+        key_decision: 首选主胜(主 -0.5)、次选客胜，大3.25/3.0，信心封顶中(共形|C|=3禁串关)；严守欧亚公允自洽，不被体彩1.82杀水反向猎巫亦不盲追高信心
+        bookmaker_hypothesis: 【假设】商业庄与体彩借主场题材压低主赔吸筹，尖锐平博与必发通过半球公允高水1.08与4.05高平双向控险，在3.25对攻局中以净胜1球分胜负为主、借双边卫伤缺保留客反击赔付防线
+        competing_explanation: ①head-fake被not:#1证伪(回吐7%<30%、终水1.08>初水0.95)已舍弃；②Bet365退0.25与平博-2.22pp或指向客胜冷门(已由次选负覆盖)；③4.05高平真空存在2:2大平风险(留影子追踪)
+        net_payout_logic: 【假设】半球无退本配3.25大球下，大众筹码易同时集中主胜与大球；若主小胜2:1/3:1庄家承担常规赔付但受控于公允水位，若客反击1:2/2:3或2:2则半球上盘全灭、释放最大净赔付缓冲
+        evo_block: 【无违背·全量通过】21项severity=block约束全核销；1129体彩1.82(87.8%) vs 177平博2.08(97.5%)去水剪刀差仅+0.90pp，属封闭池削水已物理隔离
+        derivation_chain: q1-q7七表零截断->8核OO-EPC(47.3/23.8/28.9)->公允水w_fair(-0.5)=1.113>实水1.08->驳回高位出货与head-fake->3.25低水配高平4.05定胜/负双选，共形|C|=3封顶中信心
+    falsifiers:
+    - id: F1
+      statement: 临盘平博弃守主让半球或主胜去水崩塌
+      metric: 177平博主胜赔率与47亚盘盘口
+      trigger: 开球前177主胜>=2.20且47/3皇冠同步退守-0.25高水>=0.98
+      deadline: 2026-11-28 03:30
+      source: q2/q3/q5/q7
+    - id: F2
+      statement: 临盘大球预期坍塌并触发低比分锁平
+      metric: 47/3大小球盘口与177平赔
+      trigger: 主流大小球退至<=2.75高水且177平赔骤降至<=3.55
+      deadline: 2026-11-28 03:30
+      source: q2/q4/q6
+    premortem:
+      failed_because: 这场比赛最后输了，是因为莱万特双边后卫伤缺导致边路被打穿，双方陷入2:2高比分平局，恰好击穿4.05高平筹码真空并双杀主胜与客胜双选。
