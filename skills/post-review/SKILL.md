@@ -23,10 +23,10 @@ metadata: { "emoji": "📋" }
 
 逐项标已核、缺失或待办，分别保存「处理状态 / 方法证据 / 统计写入 / 投递状态」：
 
-- [ ] **先审过程，再揭比分，且比分必经一手物理存证硬门禁（Aiyer 2023 & Score Provenance Gate）**：取比分前先读取全部 N 场契约卡（优先 `data/{销售日}/cards/{matchId}.yaml`，`<=2026-11-24` 历史旧日只读兼容 `data/{销售日}/journal.md ## 深度分析`）完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；反证已触发却未降级判【过程违规 / 执拗死扛】；已知答案标事后审计。**揭晓或对账完场比分时，当前回合必须先调用 `read_file("data/{销售日}/meta.md")`（或 `match-scraper` 模式三）核实一手存证并打印 `[SCORE-PROVENANCE-GATE] source=data/{销售日}/meta.md:<line> match_id=<ID> full_time=<H:A> half_time=<h:a>`，严禁采信压缩摘要或记忆比分！**
+- [ ] **先审过程，再揭比分，且比分必经一手物理存证硬门禁（Aiyer 2023 & Score Provenance Gate）**：取比分前先运行纯只读盲审 `py -3.13 skills/post-review/scripts/settle_day.py --sales-date {D} --phase audit`（`<8 KB` 零截断、物理屏蔽全部全场/半场比分；`<=2026-11-24` 旧日兼容 `journal.md`）完成第 ④ 项【反证触发判定】（`[未触发]` / `[已触发]`）；已触发未降级判【过程违规】；已知答案标事后审计。**揭晓或对账完场比分时，依次运行 `ingest_spider.py --mode scores --sales-date {D} --quiet` 与 `settle_day.py --sales-date {D} --phase settle`（`<8 KB` 零截断，含真实半场比分），并调 `read_file("data/{销售日}/meta.md", StartLine=1, EndLine=40)` 互核一手存证！**
 - [ ] **底层物理存证体检**：核验 `data/{销售日}/{matchId}.db` 为最终七表、0 视图（`球队基本情况` 含比赛信息/阵容/伤停，六张盘赔表非空）；人类简报 `.md` 不作物理基准。
 - [ ] **严禁轻浮免责**：禁止以“绝杀/红牌/折射/天气”免责；未命中必查三张 `*变盘` 表 `t0 / t_ext / t_latest` 与 `Δ_surge / Δ_revert`。
-- [ ] **三端与 10 步过程对账**：核查 `ten_steps`（过程分 = 有效项 / 10，`0/10` 标「未按 10 步留痕，不可评分」；另列 `W1–W7` 通过数 `x/7`）；抽 2 个 W2 时间锚点回查 `*变盘` 表，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
+- [ ] **三端与 10 步过程对账**：核查 `ten_steps`（`settle_day.py --phase audit` 自动验 `10/10` 与 `W` 标签；`0/10` 标「未按 10 步留痕，不可评分」）；常规复盘凭契约卡 `data_ref` + `evolution_status` 闭环（避免复盘新建任务污染轨迹池），**仅当 `data_ref` 残缺或疑有伪造时**才按需下钻 `.db` `*变盘` 表抽查 2 个 W2 锚点，不符标 `[锚点不实]`；10/28 的 14 场固定写「未按十步留痕，不可评分」。
 - [ ] **EvoOntology 视网膜零 Shell 轨迹核验**：结合契约卡 `data_ref`（`task_id`、`db_sha256`、`ontology_version`、`task_completion` 幂等重放回执）与 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`，按 `skills/deep-analysis/references/03-裁决与交接.md` **4 条黑盒守恒定律** 零 Shell 核验闭环（**严禁读取或打印 `.evoontology/trajectories/*.json` 全文**，禁止轮询）；不手抄验签算式、不刺探推演内部查询名；触发 `block` 约束时卡内须有反向对质。
 - [ ] **阶段 2 Worker 阻断诊断**：若 `meta.md`（或历史旧日 `journal.md`）存在 `【Worker阻断诊断】`，按 `skills/deep-analysis/references/04-Worker可靠性协议.md` 核对场次、错误与处置，该场标 `[赛前未推演/不可评分]`，严禁补造预测。
 - [ ] **论文原句与 CORP 分解**：每场至少 1 句带 `source_location` 原文；有概率时算 `Brier = MCB - DSC + UNC`（无概率写「无概率，只记命中」）。
@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，依次执行：① **1.5** Aiyer 先审 N 场契约卡并输出 `【反证触发判定】`；② **2** 消费 `match-scraper` Mode 3 凭证与 `[SCORE-PROVENANCE-GATE]` 分流（完场/未完场/取消）；③ **3** 胜平负/亚盘四分之一盘/大小球/串关结算；④ **3.5–3.6** 暂停泊松声明、`Brier = MCB - DSC + UNC` 分解，并批量调用 `conformal_record_outcomes` 与 `bayesian_record_outcomes` 追加赛前正式场至各自账本；⑤ **4a–4d** 命中偷师、MZ 正交三问与 `Noise/Gap-1/2/3`（累计 $\ge 3$ 次才立项）、五维质询与 `data_ref` 零 Shell 验真、OKF 进化闭环；⑥ **4.5–4.6** 反事实分析与 `bayesian_health_report` 待验证/漂移回检（21 天时效）。
+- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<8 KB` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 含半场）+ 扁平单调 `mcp/sports-math` `sync_day_ledgers`（1 调完成 Conformal + Bayesian 入账与紧凑 Health 体检，免手抄 30 条 JSON）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
 
 ### 步骤 5～8：差量统计、7 列表报告与单写者落盘（归属 `references/02` & `04`）
 

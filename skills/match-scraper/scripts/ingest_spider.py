@@ -1347,8 +1347,14 @@ def _update_meta_scores(
         mid = cells[id_idx]
         if mid in score_map and status_idx < len(cells):
             rec = score_map[mid]
+            hs = rec.get("half_score") or {}
+            ht_suffix = (
+                f", 半{hs['home']}:{hs['away']}"
+                if hs.get("home") is not None and hs.get("away") is not None
+                else ""
+            )
             new_state = (
-                f"已完场 ({rec['score']['home']}:{rec['score']['away']})"
+                f"已完场 ({rec['score']['home']}:{rec['score']['away']}{ht_suffix})"
                 if rec["status"] == "completed" and rec["score"]["home"] is not None
                 else rec.get("status_cn", cells[status_idx])
             )
@@ -1739,21 +1745,18 @@ def run_scores_mode(args: argparse.Namespace, contract: Contract, root: Path) ->
             root, args.sales_date, by_id, meta_path=_resolve_meta_path(args, root)
         )
 
-    print(
-        json.dumps(
-            {
-                "ok": True,
-                "mode": "scores",
-                "sales_date": args.sales_date,
-                "count": len(records),
-                "completed_count": sum(1 for r in records if r.get("status") == "completed"),
-                "sources": list(dict.fromkeys(sources_used)),
-                "meta_updated": meta_updated,
-                "records": records,
-            },
-            ensure_ascii=False,
-        )
-    )
+    payload: dict[str, Any] = {
+        "ok": True,
+        "mode": "scores",
+        "sales_date": args.sales_date,
+        "count": len(records),
+        "completed_count": sum(1 for r in records if r.get("status") == "completed"),
+        "sources": list(dict.fromkeys(sources_used)),
+        "meta_updated": meta_updated,
+    }
+    if not getattr(args, "quiet", False):
+        payload["records"] = records
+    print(json.dumps(payload, ensure_ascii=False))
     return 0
 
 
@@ -2248,6 +2251,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--home", default="", help="主队名；提供时做实体核对")
     p.add_argument("--away", default="", help="客队名；提供时做实体核对")
     p.add_argument("--no-write", action="store_true", help="纯只读输出 JSON，不顺手更新 data/{销售日}/meta.md")
+    p.add_argument("--quiet", action="store_true", help="scores 模式精简 stdout，仅打印汇总 JSON（省略全量 records）")
     p.add_argument("--browser-fallback", action="store_true", help="HTTP 请求失败时用 StealthyFetcher 逐端点降级（慢）")
     p.add_argument("--http1", action="store_true", help="备用：强制 HTTP/1.1；默认走 HTTP/2")
     p.add_argument("--proxy", default=None, help="代理通道 URL，例如 http://127.0.0.1:10808")
