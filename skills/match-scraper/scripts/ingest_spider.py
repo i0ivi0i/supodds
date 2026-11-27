@@ -1611,10 +1611,12 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
 
     pm_path = root / "data" / args.sales_date / "meta.md"
     current_pm = _existing_polymarket_map(pm_path)
+    for m in today_matches:
+        m["polymarket"] = current_pm.get(m["matchId"], "[待核验]")
     unresolved = [
         m
         for m in today_matches
-        if current_pm.get(m["matchId"], "[待核验]") in {"", "[待核验]", "[链接未核验]"}
+        if m["polymarket"] in {"", "[待核验]", "[链接未核验]"}
     ]
     pm_candidates: list[dict[str, Any]] = []
     pm_warnings: list[str] = []
@@ -1633,6 +1635,7 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
                 "meta_path": meta_written,
                 "journal_path": journal_written,
                 "matches": today_matches,
+                "polymarket_resolved_count": len(today_matches) - len(unresolved),
                 "polymarket_unresolved_ids": [m["matchId"] for m in unresolved],
                 "polymarket_candidates": pm_candidates,
                 "polymarket_warnings": pm_warnings,
