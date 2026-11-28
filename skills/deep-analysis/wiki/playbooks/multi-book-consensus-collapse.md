@@ -8,7 +8,7 @@ tags:
   - sporttery-isolation
   - anti-witch-hunt
 status: stable
-stale_after: "2026-12-17T00:00:00Z"
+stale_after: "2026-12-19T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T12:39:40Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
@@ -20,6 +20,9 @@ verified:
   - by: process:post-review-okf-audit
     at: "2026-11-26T02:05:00Z"
     method: "洲际杯赛实盘赛后归因核对（4场方向命中3/4、1场Noise；1场残差核验，machine-confirmed，非人工审核）"
+  - by: process:post-review-okf-audit
+    at: "2026-11-28T03:37:00Z"
+    method: "五大联赛与次级联赛实盘赛后归因核对（5场参与：主树方向命中2/4、2场Noise次选覆、1场临界让位残差，machine-confirmed，非人工审核）"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384

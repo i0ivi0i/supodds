@@ -23,7 +23,31 @@
       ],
       "recorded_at": "2026-11-27T14:15:53.098272+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_718fd366a8640503",
+      "question": "盲测回归读取比赛 2993884 七表赛前截止内变盘时序",
+      "origin": "user",
+      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-11-27/2993884.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-11-28T03:47:58.186913+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-27T14:15:53.098377+00:00"
+  "updated_at": "2026-11-28T03:47:58.186949+00:00"
 }

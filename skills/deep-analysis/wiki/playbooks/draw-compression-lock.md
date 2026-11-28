@@ -10,12 +10,15 @@ tags:
   - oo-epc
   - skellam-zero-mass
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
+stale_after: "2026-12-19T00:00:00Z"
 generated: {by: "codex/gpt-6", at: "2026-11-22T12:41:38Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+  - by: process:post-review-okf-audit
+    at: "2026-11-28T03:37:00Z"
+    method: "五大联赛实盘赛后归因核对（1场满锁平共振残差胜出命中1/1，machine-confirmed，非人工审核）"
 sources:
   - id: constantinou_2022_ah_1x2
     resource: https://arxiv.org/abs/2003.09384

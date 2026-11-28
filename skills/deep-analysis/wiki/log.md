@@ -1,5 +1,12 @@
 # OKF Log
 
+## 2026-11-28
+
+- **2026-11-27 赛后复盘与 OKF v0.3 步骤 8.5.1 自动反哺（5 场已推演全结算）**：
+  - **实盘战绩与风控兑现**：5 场已推演全部完场——核心首选 `3/5 (60.0%)`（`2993884` 威尼斯 `0:0` 博洛尼亚、`3003967` 诺丁汉森林 `3:2` 切尔西、`3111671` 哥伦布机员 `1:0` 迈阿密国际）、双选覆盖 `5/5 (100.0%)`（`3018884` 云达不莱梅 `3:3` 门兴、`3013777` 莱万特 `1:3` 桑坦德竞技均次选覆中，两场均标 `Noise` 不改规）、亚盘 `2.5/5 (50.0%)`、卡内大小球首选 `5/5 (100.0%)`、唯一博高赔 2 串 1（不莱梅平 `4.31` × 莱万特负 `3.36`）`1/1` 全中，共形预测 `5/5 (100.0%)` 全覆并成功拦下 `0` 组高熵稳健串；另 4 场完场与 1 场取消不在当日工单内，标 `[赛前未推演/不可评分]` 排除分母。
+  - **数学账本与 `H3/H5/H6` 首单前瞻观测**：`sync_day_ledgers` 幂等同步 `conformal_calibration.jsonl`（`+5 -> 76`，`alpha_t=0.14`，覆盖率升至 `76.92%`）与 `bayesian_tracker.jsonl`（`+23 -> 118`）；主组合 `portfolio:1x2_primary`（`41/76`，后验 `53.90% > 53.04%`，`cusum` 由 `5.03 -> 3.72`）解除 `DRIFT_WATCH` 回归 `HEALTHY`，全 9 张稳定战法均为 `HEALTHY`；前瞻影子草案首批样本入账：`H3` `1/1 (E+=2.01)`、`H6` `1/1 (E+=1.67)`、`H5` `1/2 (E+=0.99)` 均保持 `COLLECTING`，`H1/H2/H4/H7/H8` 维持 `0` 观测。
+  - **OKF v0.3 战法卡核验续期与 H2 防泄漏**：为本轮采纳的 5 张稳定战法卡（[multi-book-consensus-collapse](playbooks/multi-book-consensus-collapse.md)、[draw-compression-lock](playbooks/draw-compression-lock.md)、[head-fake](playbooks/head-fake.md)、[crushing-vig-suppression](playbooks/crushing-vig-suppression.md)、[price-over-handicap](playbooks/price-over-handicap.md)）追加脱敏 `process:post-review-okf-audit` 核验记录并按 21 天观察节奏续期 `stale_after: "2026-12-19T00:00:00Z"`（严守 H2 零队名/零 matchId/零比分泄漏）；`evolution_status` 报 `evolution_due=true (111/30)`，待主人确认后决定是否触发 `ontology_v10 -> v11` 70/30 自进化评估；未执行 Git 提交。
+
 ## 2026-11-27
 
 - **新增纯影子前瞻假说 `H8` 与 `AGENTS.md` 三大数学基座立宪补注**：

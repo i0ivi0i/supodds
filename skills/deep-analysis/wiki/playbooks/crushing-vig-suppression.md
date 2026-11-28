@@ -8,12 +8,15 @@ tags:
   - hkjc
   - pinnacle-scissors
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
+stale_after: "2026-12-19T00:00:00Z"
 generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
     method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+  - by: process:post-review-okf-audit
+    at: "2026-11-28T03:37:00Z"
+    method: "五大联赛实盘赛后归因核对（1场隔离零售剪刀差降信心与冷平提示验证，machine-confirmed，非人工审核）"
 sources:
   - id: levitt_2004_bookmaker
     resource: https://www.nber.org/papers/w9422
