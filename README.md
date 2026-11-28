@@ -181,38 +181,57 @@ flowchart TD
 
 ### 🔌 AI Agent 宿主 MCP 快速接入配置指南
 
-外部开发者使用 AI 运行本项目时，只需在对应客户端的 MCP 配置文件中挂载上述必备工具（以 `supodds-mcp` 为例）：
+外部开发者克隆本项目后，只需在对应客户端的 MCP 配置文件中挂载内置引擎 `MCP/supodds-mcp/server.py` 即可（将 `<ABS_PATH_TO_SUPODDS>` 替换为本机仓库绝对路径）：
 
-#### 1. Claude Desktop (`claude_desktop_config.json`) / Cursor (`.cursor/mcp.json`)
+#### 1. Antigravity (`~/.gemini/config/mcp_config.json`) / Claude Desktop / Cursor (`.cursor/mcp.json`)
 ```json
 {
   "mcpServers": {
     "supodds-mcp": {
       "command": "uv",
-      "args": ["run", "--with", "mcp>=1.2.0", "path/to/supodds/MCP/supodds-mcp/server.py"]
+      "args": [
+        "run",
+        "--with", "mcp>=1.2.0",
+        "--with", "pyyaml>=6.0",
+        "<ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py"
+      ]
     }
   }
 }
 ```
 
-#### 2. 爱马仕 (Hermes Agent `~/.hermes/config.yaml`)
+> 若本机已通过 `pip` 安装 `mcp` 与 `pyyaml`，也可直接用 `"command": "python"`、`args: ["<ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py"]`（详见 [`MCP/supodds-mcp/README.md`](MCP/supodds-mcp/README.md)）。
+
+#### 2. Codex (`~/.codex/config.toml`)
+```toml
+[mcp_servers.supodds-mcp]
+command = "python"
+args = ["<ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py"]
+```
+
+#### 3. 爱马仕 (Hermes Agent `~/.hermes/config.yaml`)
 ```yaml
 mcp_servers:
   supodds-mcp:
     command: python
     args:
-      - path/to/supodds/MCP/supodds-mcp/server.py
+      - <ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py
 ```
 
 ### ⚡ AI Agent 3 分钟极速环境装机 (Agent Quickstart)
 
-外部 AI Agent 或开发者克隆本项目后，仅需 2 步即可完成推演生产线底座搭建（`MCP/supodds-mcp` 已内置于主仓，无需额外克隆）：
+外部 AI Agent 或开发者克隆本项目后，仅需 3 步即可完成推演生产线底座搭建并自检（`MCP/supodds-mcp` 已内置于主仓，无需额外克隆）：
 
 ```bash
-# 1. 安装核心 Python MCP 与分析依赖
+# 1. 克隆主仓并安装核心 Python MCP 与分析依赖
+git clone https://github.com/i0ivi0i/supodds.git && cd supodds
 pip install graphify "scrapling[mcp]" mcp pyyaml
 
-# 2. 安装 ETLX 引擎 (需 >= v1.200.10，支持 SQLite 方言 DDL)
+# 2. 运行仓内双套单测确认数学引擎与结算门禁全绿
+python -m unittest discover -s MCP/supodds-mcp/tests -q
+python -m unittest discover -s tests -q
+
+# 3. 安装 ETLX 引擎 (需 >= v1.200.10，支持 SQLite 方言 DDL)
 # 从 https://github.com/realdatadriven/etlx/releases 下载对应系统架构的二进制包，放入 PATH 环境变量
 ```
 
@@ -273,6 +292,8 @@ Git hooks 与 `graphify update` 维护代码结构；[官方 Watch](https://gith
 ```text
 倍率分析推演/
 ├── .evoontology/             # EvoOntology 本体工程与语义版本管辖
+├── MCP/
+│   └── supodds-mcp/          # 内置纯数学与精算 MCP 服务（OO-EPC / 共形校准 / 贝叶斯多臂 / 日结同步）
 ├── config/                  # 22家机构名册与20端点唯一机器契约 (datasources.json)
 ├── data/                    # 销售日推演原始报文与人类简报
 │   └── {销售日}/
@@ -289,6 +310,7 @@ Git hooks 与 `graphify update` 维护代码结构；[官方 Watch](https://gith
 │   ├── match-scraper/       # 工位 1：全权数据进货局（模式一赛程索引 + 模式二七表）
 │   ├── post-review/         # 工位 5：复盘审计局（含 references/04-累计战绩与复盘总表.md）
 │   └── recommendation/      # 工位 4：战报交付局
+├── tests/                   # 主仓契约打包、SQL 与赛后结算回归单测
 ├── AGENTS.md                # 核心宪章：五大工段中央总控台与最高行为规约
 └── README.md                # 本文件：智能工厂中央总控台看板与上手指南
 ```

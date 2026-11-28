@@ -24,18 +24,28 @@ Exposes pure mathematical computation with **zero business heuristics**, **zero 
 
 ## 🚀 Quick Start & MCP Host Configuration
 
-### Run Locally
+> Replace `<ABS_PATH_TO_SUPODDS>` with the absolute path where you cloned [`supodds`](https://github.com/i0ivi0i/supodds) (e.g. `/workspace/supodds` or `D:/Projects/supodds`).
+
+### Run & Verify Locally
 ```bash
+# Start MCP server (stdio)
 python MCP/supodds-mcp/server.py
+
+# Run engine unit tests (stdlib + PyYAML for ledger bootstrap tests)
+python -m unittest discover -s MCP/supodds-mcp/tests -v
+
+# Optional: rebuild/verify conformal & Bayesian JSONL ledgers from data/
+python MCP/supodds-mcp/server.py --bootstrap-ledger --repo-root . --output data/conformal_calibration.jsonl
+python MCP/supodds-mcp/server.py --bootstrap-bayesian-ledger --repo-root . --output data/bayesian_tracker.jsonl
 ```
 
-### Antigravity / Claude Desktop / Cursor (`mcp_config.json`)
+### Antigravity (`~/.gemini/config/mcp_config.json`) / Claude Desktop / Cursor
 ```json
 {
   "mcpServers": {
     "supodds-mcp": {
       "command": "python",
-      "args": ["D:/100-工作/200-交易/倍率分析推演/MCP/supodds-mcp/server.py"]
+      "args": ["<ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py"]
     }
   }
 }
@@ -45,14 +55,23 @@ python MCP/supodds-mcp/server.py
 ```toml
 [mcp_servers.supodds-mcp]
 command = "python"
-args = ["D:/100-工作/200-交易/倍率分析推演/MCP/supodds-mcp/server.py"]
+args = ["<ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py"]
+```
+
+### Hermes Agent (`~/.hermes/config.yaml`)
+```yaml
+mcp_servers:
+  supodds-mcp:
+    command: python
+    args:
+      - <ABS_PATH_TO_SUPODDS>/MCP/supodds-mcp/server.py
 ```
 
 ---
 
 ## 📦 Package Layout
 
-- `server.py` — Thin FastMCP entry point (`name="supodds-mcp"`, `version="1.5.1"`) & re-export facade.
+- `server.py` — Thin FastMCP entry point (`name="supodds-mcp"`, `version="1.5.1"`), ledger CLI (`--bootstrap-ledger` / `--bootstrap-bayesian-ledger` / `--verify-*`), and re-export facade.
 - `engines/common.py` — Pure-stdlib numeric validators, timestamp parsing, Beta/logit math, and atomic JSONL I/O.
 - `engines/devig.py` — `OoEpcCalculator` & `PoissonEngine`.
 - `engines/conformal.py` — `ConformalEngine` (LAC, Mondrian, ACI, Venn-Abers).
