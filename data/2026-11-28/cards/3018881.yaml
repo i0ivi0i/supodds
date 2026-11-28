@@ -1,0 +1,241 @@
+worker_receipt: { state: "completed", last_tool: "finish_ontology_task", matchId: "3018881", evo_task_id: "task_c9702e1e85044c6dada6de14b3c90148", ontology_version: "ontology_v10", db_path: "data/2026-11-28/3018881.db", db_sha256: "7A72D3394DCB12D8384EE34872C79F1A4871CA00517488E0C6E586DAFD8EBB77" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六010 | 3018881 | 美因茨 vs 柏林联合 | 开球 2026-11-28 22:30 | 分析 2026-11-28 20:36
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: 客 +1.25
+      ou: 首选大3.25; 次选小3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 66.4% / 平 19.1% / 负 14.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 不因亚盘-1.25满水越界推翻全线挺主的1X2主胜,也不盲追满水上盘穿盘,采用前台主胜防平+后台柏林联合+1.25的双市场最优解。
+    - 欧指8核OO-EPC全挺主(177 +0.83%,2 +2.11%) -> 锁定1X2主胜 -> 亚盘-1.0升-1.25全满水(0/7主低)+大小球3.0升3.25 -> 否定穿盘定后台客+1.25并次选高比分平。
+    doubts:
+    - 若柏林联合缺中卫Z博什导致防线崩盘,美因茨主场打出3:0/3:1大胜,则后台客+1.25失手;若平博4.95高平赔叠加对攻演化为2:2,则主胜首选失手由次选平兜底。
+    contradictions:
+    - 欧-亚小矛盾(欧挺主vs亚7/7满水),亚-大一致(深满水+3.25对攻易1球小胜),欧-大一致;引Constantinou/Levitt/Dmochowski纠偏
+    confidence: 中
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 风险:缺正式首发、美因茨残防导致2:2冷平或大胜穿盘;六问全过:见主挺+满水+大球,错在穿盘/闷平,客最弱,矛盾在满水,不需停线,次选平对冲>15%
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018881'
+      league: 德甲
+      homeTeam: 美因茨
+      awayTeam: 柏林联合
+      kickoffTime: 2026-11-28 22:30
+      analysisTime: 2026-11-28 20:36
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 深盘(-1.25) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit选tiered-defense-mismatch为主树保1X2主胜,false-favorite-trap为残差树(因Δp_Pin=+0.83%且14降不解绑1X2,仅在亚盘-1.25满水+3.25大球转守客+1.25)
+      context_bucket: top5:deep
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/false-favorite-trap.md
+      shadow_candidates:
+      - page: playbooks/deep-water-resistance.md
+        direction: 平
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 触not:#2(-1.25满水0.97-1.03非<=0.85低水),保留主胜但禁推穿盘并降信心至中
+      trigger: 主3伤停多于客1禁赛,但亚盘-1.0升-1.25且欧指14/20降主胜
+      effect: 确认伤停未动摇1X2主胜基本盘,但满水限制不追-1.25上盘
+    - role: residual
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 受让不败
+      not_check: 全周期欧指14降/2升且Δp_Pin=+0.83%>0,未达解绑argmaxP前提,禁翻主胜
+      trigger: 深盘-1.25全员满水(0/7主低,平博1.02)叠加大小球3.0升3.25对攻
+      effect: 按矩阵行3在亚盘否定主队穿盘,后台守客+1.25防1球小胜输半与冷平
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 让球方
+      not_check: 四分盘-1.25含净胜1球输半(P_S1欠识别),禁倒算封闭w_fair
+      trigger: 平博去水主胜66.4%落于§2.5一球(-1.0)上沿与一球球半(-1.25)下沿交界
+      effect: 解释-1.25高水属跨档边界溢价,支撑前台主胜与后台下盘分化
+    market_vector:
+      ah_line_water: 47:1.0@0.79/1.05->1.25@1.08->1.02/0.90; 3:1.0@0.82->1.25@1.01/0.88; 1:1.25@1.06->1.00/0.84
+      euro_1x2: 177:1.49/4.57/5.76->1.51/4.85/6.14->1.49/4.95/6.39; 545:1.52/4.75/5.7->1.46/4.85/6.6; 115:1.5/4.33/5.5->1.44/4.5/5.8
+      ou_line_water: 47:3.0@0.85/0.95->3.25@1.07->1.05/0.84; 3:3.0@0.89->3.25@1.05/0.83; 1:3.0@0.87->3.25@1.02/0.78
+      tier_divergence: 尖锐177(66.4%,+0.83%)与必发2(67.8%,+2.11%)及商业545/281/80同向挺主;体彩1129(1.33/4.58/5.90)去水吻合
+      tension_scalars:
+        delta_p_pin: +0.83%
+        revert_ratio: '100%(177自1.51回压1.49) | delta_w_late: -0.01(47)/+0.01(3,1) | delta_over_late: -0.01(47)/-0.02(8)'
+        ah_euro_gap: +0.25档高水(66.4%卡-1.0上沿与-1.25下沿)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_c9702e1e85044c6dada6de14b3c90148
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-28/3018881.db
+      db_sha256: 7A72D3394DCB12D8384EE34872C79F1A4871CA00517488E0C6E586DAFD8EBB77
+      odds_cutoff: '2026-11-28T20:24:24+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 5, observed_rows: 5, state: "present", event_id: "q1_3018881", count_event_id: "q1_3018881", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期合一", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018881", count_event_id: "q2_3018881", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗M4变盘", table: "欧指变盘", expected_rows: 62, observed_rows: 62, state: "present", event_id: "q7_3018881", count_event_id: "q7_3018881", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018881", count_event_id: "q3_3018881", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧", table: "亚盘变盘", expected_rows: 40, observed_rows: 40, state: "present", event_id: "q5_3018881", count_event_id: "q5_3018881", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018881", count_event_id: "q4_3018881", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧", table: "大小球变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "q6_3018881", count_event_id: "q6_3018881", result: "ok; truncated=false" }
+      task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }
+      worker_receipt: ready_to_seal
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018881+2026-11-28 20:36
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL),亚盘7/7,大小球7/7;最新11-28 20:17(距开球2.2h)
+        injury_source: 球队基本情况5行(比赛1/伤停4[主3客1]/阵容0行未发布)
+    decision:
+      context:
+        injury_verification: '主缺姆韦内/西拉斯/科尔(3伤),客缺Z博什(中卫禁赛);[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 德甲常规赛，盘赔定价主队明显优势但双方中卫缺损推高对攻预期
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选美因茨胜(66.4%),次选高比分平(19.1%),客胜最弱(14.5%)
+        margin: 柏林联合 +1.25(防范主队净胜1球输半或高比分平局)
+        total_goals: 首选大3.25; 次选小3.25(主流集体从3.0升3.25)
+      probabilities:
+        home: 0.664
+        draw: 0.1909
+        away: 0.1451
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 76
+        prediction_set:
+        - H
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.7792
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.6207,0.6552]/D[0.2727,0.2813]/A[0.0800,0.1200]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]深盘骨架(-1.0升-1.25,half_refund);7家全满水(0/7主低),66.4%折合卡-1.0上沿,升-1.25高水偏松不护穿盘'
+      evidence: q3/q5_3018881:47 t0 1.0@0.79->t_ext 1.25@1.08->t_lat 1.02/0.90(delta_w_late=-0.01,谷点0.1h,same_line_trough_found);3/1/8/12均为1.25@1.00-1.03
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全齐,20/20主低客高,14降/2升挺主;平博1.49拉高平客至4.95/6.39去水+0.83%,必发+2.11%,无领滞背离'
+      evidence: q2/q7_3018881:177 t0 1.49/4.57/5.76->17:05 1.51->19:22 1.49/4.95/6.39;2 1.50->1.44(+2.11%);545/281/80/115均降主升平客
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球(>=2.75),5家集体由3.0升3.25高水,188Bet停3.0@0.81超低水,强指向高比分对攻放大穿盘门槛'
+      evidence: q4/q6_3018881:47 3.0@0.85->16:55升3.25@1.07->19:22 1.05/0.84(delta_over_late=-0.01);3/1/8/12均升3.25@1.02-1.05
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲常规赛,盘赔定主队明显强于客队;依Tversky/Gilovich纠偏禁凭积分名气臆测穿盘,以盘赔与伤停实证为主权
+      evidence: q1_3018881:德甲美因茨主场迎战柏林联合(2026-11-28 22:30),无额外主观战绩加权
+    - step: 6
+      name: 伤停
+      answer: '[W4]【定价已消化】主缺3人(姆韦内/西拉斯/科尔)客缺1人(Z博什禁赛),均涉中卫推高对攻;[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+      evidence: q1_3018881:主2号姆韦内(LB)/26号西拉斯(RW)/31号科尔(CB)伤,客4号Z博什(CB)停;盘口反升-1.25且大小球升3.25,禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚小矛盾(欧挺主vs亚7/7满水),亚-大一致(深满水+3.25对攻易1球小胜),欧-大一致;引Constantinou/Levitt/Dmochowski纠偏'
+      evidence: 66.4%处-1.0与-1.25交界,亚盘满水拒压低水属穿盘分歧非弃守;平博Δp=+0.83%且无反向调水θ,不盲反主胜但守客+1.25
+    - step: 8
+      name: 变动
+      answer: 跨三市场中临盘共振:16:55-19:30大小球集体升3.25,平博17:05短抽1.51/1.08后回压1.49/1.02,挺主胜但压低穿盘意愿
+      evidence: q5/q6/q7_3018881:47/3/8/12/1大小球16:55-19:30连升3.25;亚盘同期守1.25高水不降;必发19:32主胜降至1.44
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]深盘-1.25三端对质:胜66.4%居首(共形[H]),平19.1%配4.95真空与3.25对攻居次,客14.5%最弱;前台胜/平与后台客+1.25自洽'
+      evidence: conformal_predict_1x2:n_cal=76,tier=HIGH_CONVICTION,VA H[0.62,0.66]/D[0.27,0.28]/A[0.08,0.12]无重叠;缺首发+满水限信心为中
+    - step: 10
+      name: 风险
+      answer: 风险:缺正式首发、美因茨残防导致2:2冷平或大胜穿盘;六问全过:见主挺+满水+大球,错在穿盘/闷平,客最弱,矛盾在满水,不需停线,次选平对冲>15%
+      evidence: F1临盘亚盘杀水<=0.88则穿盘风险升;F2首发揭晓后平博主胜>1.58则冷平/客胜风险骤增
+    mechanism:
+      graph_genes: '[战法04:tiered-defense-mismatch, 战法07:false-favorite-trap, 战法11:deep-water-resistance, 矩阵行3:-1.25高水+3.25大球] | 演绎链：欧指全线挺主定胜负基准 -> 亚盘升-1.25全员满水+大小球升3.25解构穿盘 -> 前台胜/平+后台客+1.25'
+      contract_card:
+        selection_and_exclusion: 主胜66.4%(8核全挺)为首选;平局19.1%(平博4.95真空+3.25对攻+主缺2后卫)作次选;客胜14.5%且14家升客赔最弱。后台客+1.25防净胜1球输半。
+        key_decision: 不因亚盘-1.25满水越界推翻全线挺主的1X2主胜,也不盲追满水上盘穿盘,采用前台主胜防平+后台柏林联合+1.25的双市场最优解。
+        bookmaker_hypothesis: 【假设】做市商借主队优势将亚盘推至-1.25高水阻热并提高穿盘门槛,同时将大小球升至3.25计入双方中卫缺损,预设2:1/3:2小胜输半或2:2高比分平局。
+        competing_explanation: 若柏林联合缺中卫Z博什导致防线崩盘,美因茨主场打出3:0/3:1大胜,则后台客+1.25失手;若平博4.95高平赔叠加对攻演化为2:2,则主胜首选失手由次选平兜底。
+        net_payout_logic: 【假设】主胜筹码集中下,庄家以1.49低欧赔控制1X2直赔,亚盘-1.25挂1.02高水借3.25大球背景博取主队净胜1球(上盘输半)或平局(上下通吃)的净留存优势。
+        evo_block: 【无违背·全量通过】21项resolve硬约束全过(0失败/0截断);1129体彩(1.33/4.58/5.90,87.74%)与177平博(1.49/4.95/6.39,97.12%)去水主胜差-0.43%无单固异动。
+        derivation_chain: 欧指8核OO-EPC全挺主(177 +0.83%,2 +2.11%) -> 锁定1X2主胜 -> 亚盘-1.0升-1.25全满水(0/7主低)+大小球3.0升3.25 -> 否定穿盘定后台客+1.25并次选高比分平。
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘从-1.25满水断崖杀水至<=0.88低水,说明主队穿盘真实设防,后台客+1.25失效
+      metric: 平博47/皇冠3在-1.25盘口主水
+      trigger: w_home <= 0.88 且平博欧指主胜跌破 1.42
+      deadline: 2026-11-28 22:25
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 正式首发公布后美因茨核心进攻手意外缺阵致平博欧指主胜暴涨,主胜首选逻辑动摇
+      metric: 平博177主胜赔率与去水胜率
+      trigger: 平博177主胜 >= 1.58 (去水 < 62%) 且亚盘退回 -1.0 高水
+      deadline: 2026-11-28 22:25
+      source: 球队基本情况/欧指变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为美因茨在缺少中卫科尔与左后卫姆韦内的情况下高位压上被柏林联合反击打穿，演变成2:2或1:2的高比分冷门，或者美因茨3:0大胜打穿了-1.25让球防线。

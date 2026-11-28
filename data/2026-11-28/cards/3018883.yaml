@@ -1,0 +1,242 @@
+worker_receipt: { state: "completed", matchId: "3018883", evo_task_id: "task_8e6d47c0aaab4afca617646e2c01461d", ontology_version: "ontology_v10", db_path: "data/2026-11-28/3018883.db", db_sha256: "361794EA83090BD48B3586D78BAD859F0191BF02C74B47DB9282B416A493CC85", last_tool: "finish_ontology_task" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六018 | 3018883 | 斯图加特 vs 法兰克福 | 开球 2026-11-29 01:30 | 分析 2026-11-28 20:45
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 客 +0.75
+      ou: 首选大3.75; 次选大3.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 53.9% / 平 21.1% / 负 25.0%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 1X2主胜/客胜走两头对冲高比分对攻方差，后台亚盘坚定客+0.75吃主赢1球输半+不胜全赢的半退本红利
+    - q1-q7全量无截断->devig_oo_epc_batch(8核)示主胜-8.57pp/客胜+6.01pp->亚盘-1.0退-0.75满水0/7主低+3.75大球->bandit选false-favorite-trap->conforma…
+    doubts:
+    - head-fake因Revert 12%<30%且终盘1.03被not:#1证伪；但若临盘首发利好主队致主胜强压回1.70下且亚盘降水<=0.88，仍存主队2球穿盘或4.52高平真空打出2:2冷平风险
+    contradictions:
+    - 欧-亚矛盾(实盘-0.75满水深于53.9%折合-0.5)、亚-大矛盾(满水配3.75超大球)、欧-大一致；引Constantinou/Levitt/Dmochowski纠偏
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 六问全答：见-1.0退-0.75满水+3.75大球；错在2:2冷平或主大胜；平弱于客胜；欧亚矛盾已化解；首发缺口需临盘复核；>=15%压力用负+客+0.75对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018883'
+      league: 德甲
+      homeTeam: 斯图加特
+      awayTeam: 法兰克福
+      kickoffTime: 2026-11-29 01:30
+      analysisTime: 2026-11-28 20:45
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: contextual_ts冷桶选中false-favorite-trap为主树、head-fake为残差；head-fake遭not:#1排伪(Revert 12%<30%且终盘1.03>=1.02)，顺位改采reverse-inducement并记H4影子观测
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/reverse-inducement.md
+      shadow_candidates:
+      - page: playbooks/head-fake.md
+        direction: 主胜
+      - page: H4
+        direction: 客不败
+    wiki_hits:
+    - role: primary
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: not:#1未临盘杀水<=0.85(平博1.03反升+0.03); not:#2大球3.75非小球; not:#3已退档挂满水非去泡沫
+      trigger: 初盘-1.0退-0.75且5/7满水>=1.00+欧指18/20升主赔(177跌-8.57pp)+3.75超大球低水
+      effect: 锁定亚盘客+0.75防穿盘，因最新-0.75未达连退>=0.5解绑线保留主胜首选并降信心至中
+    - role: residual
+      page: playbooks/reverse-inducement.md
+      status: stable
+      trust_tier: unverified
+      direction: 客不败
+      not_check: not:#1客赔大降-0.81重定价但平赔仍4.52; not:#2非升深盘低水; not:#4存在显著调水θ(-8.57pp)
+      trigger: 欧指平赔4.52/必发4.60高悬伴客胜暴涨+6.01pp与3.75开放大球
+      effect: 支持客胜作次选防冷，同时提示4.52高平赔下2:2冷平真空方差
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: unverified
+      direction: 仅降信心
+      not_check: not:#1/#2/#3区分-0.75半退本结构，以177去水53.86%作分母算w_fair(-0.5)=0.857
+      trigger: 平博53.86%折合-0.5@0.86，实盘却强挂-0.75@1.03(0/7主低)
+      effect: 证伪紧水护主，确认亚盘高位满水派发与欧指走弱共振
+    market_vector:
+      ah_line_water: 47平博 1.0@0.88/0.93 -> 0.5@0.84/1.05 -> 0.5/1@1.00 -> 0.5/1@1.03/0.89; 3皇冠 0.5/1@0.85 -> 0.5@0.81 -> 0.5/1@1.01/0.88; 1澳彩 0.5/1@0.90 -> 0.5@0.82 -> 0.5/1@1.00/0.84
+      euro_1x2: 177平博 1.56/4.76/4.65 -> 1.88/4.61/3.52 -> 1.83/4.52/3.84; 545皇冠 1.70/4.85/4.10 -> 1.86/4.60/3.50 -> 1.80/4.45/3.80; 115威廉 1.67/4.33/4.00 -> 1.80/4.20/3.50
+      ou_line_water: 47平博 3.5/4@0.92/0.88 -> 0.90 -> 0.93/0.98; 3皇冠 3.5/4@1.00/0.86 -> 0.86 -> 0.92/0.96; 8Bet365 3.5/4@1.00/0.85 -> 0.88/0.98
+      tier_divergence: 尖锐177(53.9%/21.1%/25.0%)与必发2(53.8%/21.5%/24.7%)高度一致；商业281/545(54.3%)同步升主赔；澳彩80客胜去水27.5%(+2.5pp)；体彩1129(1.63/4.16/3.50)高抽水低赔剪刀差-0.20
+      tension_scalars:
+        delta_p_pin: -8.57%
+        revert_ratio: '12% | delta_w_late: +0.03 | delta_over_late: +0.03'
+        ah_euro_gap: +0.25档(实盘-0.75@1.03深于去水53.9%折合-0.5@0.86)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_8e6d47c0aaab4afca617646e2c01461d
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-28/3018883.db
+      db_sha256: 361794EA83090BD48B3586D78BAD859F0191BF02C74B47DB9282B416A493CC85
+      odds_cutoff: '2026-11-28T20:24:24+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 2, observed_rows: 2, state: "present", event_id: "q1_3018883", count_event_id: "q1_3018883", result: "ok; truncated=false" }
+        - { dimension: "欧指静态(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018883", count_event_id: "q2_3018883", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(1x2d核心5家M4)", table: "欧指变盘", expected_rows: 71, observed_rows: 71, state: "present", event_id: "q7_3018883", count_event_id: "q2_3018883", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态(7 CID外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018883", count_event_id: "q3_3018883", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7 CID关键帧)", table: "亚盘变盘", expected_rows: 52, observed_rows: 52, state: "present", event_id: "q5_3018883", count_event_id: "q3_3018883", result: "ok; truncated=false" }
+        - { dimension: "大小球静态(7 CID外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018883", count_event_id: "q4_3018883", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7 CID关键帧)", table: "大小球变盘", expected_rows: 28, observed_rows: 28, state: "present", event_id: "q6_3018883", count_event_id: "q4_3018883", result: "ok; truncated=false" }
+      task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }
+      worker_receipt: ready_to_seal
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018883+2026-11-28 20:45
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL) 亚盘7/7 大小球7/7，最新报价至11-28 20:09(距开球5.1h)
+        injury_source: 球队基本情况2行(比赛信息1+客队伤停1人J·恩卡姆，主队0人，阵容0行未发布)
+    decision:
+      context:
+        injury_verification: 主队斯图加特0伤停，客队法兰克福仅1人伤停(中锋J·恩卡姆伤病)；22人首发未发布(0行)
+        motivation: 德甲常规联赛强强对攻局，3.75超大球盘显示双方进攻主导且防线开放
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选胜(53.9%基准仍具过半胜率且未触及连退>=0.5解绑线)，次选负(25.0%大涨+6.0pp且共形集[H,A]走两头)
+        margin: 客+0.75(主让-0.75满水1.03且0/7主低，主胜净胜1球客仅输半、不胜全赢)
+        total_goals: 首选大3.75、次选大3.5(7家齐立3.75且主流压低大球至0.86-0.93)
+      probabilities:
+        home: 0.5386
+        draw: 0.211
+        away: 0.2504
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 76
+        prediction_set:
+        - H
+        - A
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7792
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.621,0.655]/D[0.268,0.286]/A[0.080,0.200]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘-1.0/-0.75中深盘交界，退0.5后回-0.75满水1.03，0/7主低深于去水折合-0.5，守客+0.75'
+      evidence: q3/q5:47平博1.0@0.88->0.5@0.84->0.5/1@1.00(谷点5.0h)->1.03/0.89(delta+0.03);3皇冠0.85->1.01;w_fair(-0.5)=0.86
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，非体彩18/20升主赔、17/20降客赔，平博与必发主胜去水同落53.9%，客胜大涨至25.0%'
+      evidence: q2/q7:177由1.56/4.76/4.65->1.88/4.61/3.52->1.83/4.52/3.84(-8.57pp/+6.01pp);2必发1.70->1.85(53.8%);1129 1.63
+    - step: 3
+      name: 大小球
+      answer: '[W2]7家齐立3.5/4超大球且大球压低水，指向高比分对攻而非零封穿盘，支持大3.75与受让方进球能力'
+      evidence: q4/q6:3皇冠3.75@1.00->0.92(delta-0.01);8Bet365 1.00->0.88(-0.02);1澳彩0.86;47平博0.93/0.98(谷点9.0h,+0.03)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲常规对阵，依Tversky/Gilovich规避战绩热手外推，以全市场21家盘赔重定价为主权基准
+      evidence: q1:德甲斯图加特vs法兰克福，2026-11-29 01:30开球；跨机构已充分定价对攻格局
+    - step: 6
+      name: 伤停
+      answer: '[W4]主队0伤停、客队仅1伤停，[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]，贴【定价已消化】'
+      evidence: q1:主队斯图加特伤停0人，客队法兰克福伤停1人(J·恩卡姆中锋伤病)，22人首发0行；非伤停驱动盘口剧变
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚矛盾(实盘-0.75满水深于53.9%折合-0.5)、亚-大矛盾(满水配3.75超大球)、欧-大一致；引Constantinou/Levitt/Dmochowski纠偏'
+      evidence: 平博主胜-8.57pp且亚盘0/7主低，实盘偏深0.25档挂满水具实质调水θ，前台守胜防负、后台坚定让球客+0.75
+    - step: 8
+      name: 变动
+      answer: 11-27晚欧亚同步暴跌退至0.5，11-28早中盘亚盘拉回-0.75挂满水而欧指滞留高位1.80-1.85，大小球持续压大
+      evidence: q5/q6/q7:177/545/80均在11-27 23:37达主赔峰值，11-28回吐极微(Revert 12%)，跨流派同步走弱
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]主胜53.9%居首但受让端压力大，客胜25.0%(+6.0pp)强于平21.1%且共形[H,A]走两头，定胜/负+客+0.75'
+      evidence: q2/q3/conformal:平博53.9/21.1/25.0%，DUAL_NEEDED[H,A]，n_cal=76不凭VA=false盲锁单选，信心封顶中
+    - step: 10
+      name: 风险
+      answer: 六问全答：见-1.0退-0.75满水+3.75大球；错在2:2冷平或主大胜；平弱于客胜；欧亚矛盾已化解；首发缺口需临盘复核；>=15%压力用负+客+0.75对冲
+      evidence: F1临盘主水回压<=0.88且平博<1.70则客+0.75失效；F2大球退至3.25高水且平赔<4.00则防冷平
+    mechanism:
+      graph_genes: '[false-favorite-trap.md, head-fake.md, reverse-inducement.md, Boundary 2: Anti-Dogma Boundary] | 演绎链：初盘-1.0退-0.75满水+平博跌8.6pp+3.75超大球->排除head-fake(Revert 12%)->落位false-favorite-trap与对攻防穿盘'
+      contract_card:
+        selection_and_exclusion: 胜53.9%仍具过半基准且-0.75未达连退>=0.5解绑线故保首选；次选负25.0%(+6.0pp且澳彩27.5%、共形集[H,A])显著强于平21.1%(4.52高平配3.75大球压平)；亚盘0/7主低满水选客+0.75
+        key_decision: 1X2主胜/客胜走两头对冲高比分对攻方差，后台亚盘坚定客+0.75吃主赢1球输半+不胜全赢的半退本红利
+        bookmaker_hypothesis: 【假设】无注额账本下假设散户追捧主队初盘-1.0名气与体彩1.63低赔，庄家11-28拉回-0.75满水1.03派发上盘筹码并借3.75大球释放客队进球反击空间
+        competing_explanation: head-fake因Revert 12%<30%且终盘1.03被not:#1证伪；但若临盘首发利好主队致主胜强压回1.70下且亚盘降水<=0.88，仍存主队2球穿盘或4.52高平真空打出2:2冷平风险
+        net_payout_logic: 【假设】上盘-0.75挂1.03满水若净胜2球庄家赔付剧增却拒杀水，反映真实净胜>=2概率低；2:1/3:2赢1球仅赔半且3.75大球分流，1X2客胜与平局为低兑付甜点
+        evo_block: 【无违背·全量通过】21/21 block约束全核销；1129体彩1.63/4.16/3.50(87.8%) vs 177平博1.83/4.52/3.84(97.3%)主胜剪刀差-0.20已隔离不入去水池
+        derivation_chain: q1-q7全量无截断->devig_oo_epc_batch(8核)示主胜-8.57pp/客胜+6.01pp->亚盘-1.0退-0.75满水0/7主低+3.75大球->bandit选false-favorite-trap->conformal[H,A]->胜/负+客+0.75
+    falsifiers:
+    - id: F1
+      statement: 临盘首发后主胜资金强回流杀水封口，推翻亚盘客+0.75派发假说
+      metric: 平博177主胜赔率与47亚盘-0.75主水
+      trigger: 平博177主胜跌破1.70且47/3亚盘-0.75主水回压至<=0.88
+      deadline: 2026-11-29 01:25+08:00
+      source: 欧指变盘/亚盘变盘
+    - id: F2
+      statement: 临盘进球预期骤降且平赔下压，推翻走两头排除平局假设
+      metric: 平博47大小球盘口与177平局赔率
+      trigger: 大小球退至<=3.25且大球>=0.98，同时平博平赔下破4.00
+      deadline: 2026-11-29 01:25+08:00
+      source: 大小球变盘/欧指变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为双方在3.75超大球开放对攻中意外打出2:2高比分冷平，或者主队借临盘未公开的首发利好火力全开净胜两球以上，导致走两头或客+0.75失效。

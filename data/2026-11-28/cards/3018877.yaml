@@ -1,0 +1,241 @@
+worker_receipt: { state: "completed", last_tool: "finish_ontology_task", matchId: "3018877", evo_task_id: "task_73507bdf67d24ac28fa9b771a2817d75", ontology_version: "ontology_v10", db_path: "data/2026-11-28/3018877.db", db_sha256: "44E09B1F4E06D9F3D2A35D2ED2A2D631E665D7EBB6DB8B9AB58750E3A9771F9A" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六008 | 3018877 | 科隆 vs 埃尔沃斯贝格 | 开球 2026-11-28 22:30 | 分析 2026-11-28 20:33
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: 科隆 -0.5
+      ou: 首选小2.75/3; 次选大2.75
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 49.0% / 平 25.0% / 负 26.0%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选胜、次选平，让球科隆-0.5，大小球首选小2.75/3；因HIGH_ENTROPY_NO_PARLAY(|C|=3)与主水高位，信心强制封顶中、禁作串关核心
+    - 6伤早盘消化(0.5未退)->平博早盘纠偏Δp_Pin=-3.98%->被动抬高w_fair解除护主锁->临盘跨庄回压主胜+18家升客赔->大小球退盘压平赔->胜/平对冲
+    doubts:
+    - 若科隆双中锋+双中卫伤停导致临场进攻哑火且防线漏人，平博全周期Δp_Pin=-3.98%与澳彩客胜3.03低赔可能演变为真实走弱下的0-1/1-1下盘
+    contradictions:
+    - 欧-亚吻合(差-0.4%),亚-大与欧-大呈轻度收敛矛盾(守半球高水但大小球退盘);引Constantinou与Liang纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 科隆6人伤停叠加未发首发与高熵|C|=3;定F1/F2开关;六问:临盘压水守半球/错在双中锋缺阵僵平/客胜最弱/轻矛盾/不停/双选胜平
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018877'
+      league: 德甲
+      homeTeam: 科隆
+      awayTeam: 埃尔沃斯贝格
+      kickoffTime: 2026-11-28 22:30
+      analysisTime: 2026-11-28 20:33
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: residual
+      conflict_reason: 路由1/2/8/9命中(去重3战法),contextual_ts选head-fake主树与price-over-handicap残差树;主树平博回吐20.8%<30%触not:#1降权,残差树解除紧水护主锁后三端公平竞争仍由主胜居首
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/price-over-handicap.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 主胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 平博回吐20.8%<30%且终盘1.02触not:#1降权;但商业与必发临盘共振回压未判真弃守
+      trigger: 皇冠/188Bet/平博早盘曾退0.25后复原0.5,11-28 15:00-16:53冲高1.03-1.07后临盘集体回压至0.97-1.02
+      effect: 因平博未达完全收网(<0.90)仅作温和护主参考并降信心至中
+    - role: residual
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: w_actual(1.02)<=w_fair(1.042)属Δp_Pin<0被动抬高w_fair(not:#4),但欧亚差仅-0.4%非恶意出货
+      trigger: 商业10家降主赔而亚盘停0.5高水0.97-1.02(主低1/7),平博全周期Δp_Pin=-3.98%
+      effect: 解除紧水护主保护锁,开放三端公平竞争并强化平局次选对冲
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 必发Δp_BF=+0.58%>0且亚盘临盘集体回压,未触发领先盘背离或尖锐-交易所背离
+      trigger: 8核OO-EPC去水主胜47.2%-50.5%稳居榜首,平博49.0%领先客胜+23.0pp
+      effect: 确认主胜概率主权与平赔普降信号,排除盲反热门
+    market_vector:
+      ah_line_water: 平博47:0.5@0.83/1.00->11-10退0.25@0.85->11-27 1.07->20:02 1.00->20:15 1.02/0.91;皇冠3:0.5@0.95->1.06->1.00;澳彩1:0.5@1.00->0.98
+      euro_1x2: 平博177:1.83/4.03/3.76->2.12->2.07->20:15 2.01/3.85/3.71;皇冠545:1.95/4.05/3.55->2.00/3.80/3.60;威廉115:2.00/3.80/3.00->1.95/3.60/3.40
+      ou_line_water: 平博47:3.25@0.92->3.0@1.08->19:53 2.75@0.82/1.07;皇冠3:3.0@0.82->20:04 3.0@1.06/0.82;澳彩1:3.0->2.75@0.77/1.03
+      tier_divergence: 尖锐平博全周期升主降平(Δp_Pin=-3.98%)但临盘回压;必发2升主胜概率+0.58%(2.08->1.95);体彩1129(1.78/3.58/3.35)去水与平博差仅+0.3pp无异动
+      tension_scalars:
+        delta_p_pin: -3.98%
+        revert_ratio: '平博20.8%/皇冠54.5% | delta_w_late: +0.02(平博)/-0.02(365) | delta_over_late: 0.00(平博/皇冠)'
+        ah_euro_gap: -0.4%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_73507bdf67d24ac28fa9b771a2817d75
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-28/3018877.db
+      db_sha256: 44E09B1F4E06D9F3D2A35D2ED2A2D631E665D7EBB6DB8B9AB58750E3A9771F9A
+      odds_cutoff: '2026-11-28T20:24:24+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_3018877", count_event_id: "q1_3018877", result: "ok; truncated=false" }
+        - { dimension: "欧指21家静态与全周期聚合", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018877", count_event_id: "q2_3018877", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗M4", table: "欧指变盘", expected_rows: 58, observed_rows: 58, state: "present", event_id: "q7_3018877", count_event_id: "q7_3018877", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018877", count_event_id: "q3_3018877", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧序列", table: "亚盘变盘", expected_rows: 36, observed_rows: 36, state: "present", event_id: "q5_3018877", count_event_id: "q5_3018877", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018877", count_event_id: "q4_3018877", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧序列", table: "大小球变盘", expected_rows: 36, observed_rows: 36, state: "present", event_id: "q6_3018877", count_event_id: "q6_3018877", result: "ok; truncated=false" }
+      task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }
+      worker_receipt: ready_to_seal
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018877+2026-11-28 20:33
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21全覆盖、亚盘7/7、大小球7/7，最新盘2026-11-28 20:16(距开球2.2h)
+        injury_source: 主队科隆伤停6人(双中锋+双中卫+后腰+右后卫)，客队伤停1人(左后卫)；阵容0行未发布
+    decision:
+      context:
+        injury_verification: 科隆伤停6人(中锋隆迪克/达林加、中卫许伯斯/博格、后腰斯希里、右后卫蒙特斯)，客队仅左后卫米科尔森伤缺；首发未发
+        motivation: 德甲常规赛主场作战，盘口坚守半球未因伤停退档，基本面权重让渡给盘赔主权
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选科隆胜(49.0%绝对居首且临盘共振压水)，次选平局(平赔普降+大小球退盘)，排除客胜(18/20家升客赔)
+        margin: 主流半球生死盘(-0.5,no_refund)与欧指公允吻合，科隆小胜1球即赢全盘，但高水与小球退盘限制大胜穿盘
+        total_goals: 全市场从3.25/3.0退至2.75/3.0高水大球，总进球预期收敛，偏向2-3球或1-1/2-0格局
+      probabilities:
+        home: 0.4897
+        draw: 0.2502
+        away: 0.2601
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 76
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.7792
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.621,0.655]/D[0.268,0.286]/A[0.080,0.250]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘中盘(-0.5,no_refund);平博0.83->1.07->1.00->1.02(delta_w_late+0.02);折合公允1.042吻合实盘0.97-1.02'
+      evidence: q3/q5_3018877:6/7守0.5高水(主低1/7),马会0.25@0.73;11-28 15-20h全线从1.03-1.07回压;same_line_trough_found
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖,非体彩20/20主低客高(10降/7升,客1降/18升);平博1.83->2.12->2.07->2.01,必发2.08->1.95临盘挺主'
+      evidence: q2/q7_3018877+devig:平博49.0/25.0/26.0%(Δp-3.98%),必发49.3%(+0.58%),平赔普降0.15-0.40,未触领滞背离
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球(>=2.75)但全线退盘压小球;平博3.25->3.0@1.08->2.75@0.82(delta_over_late 0.00),皇冠3.0@1.06/0.82'
+      evidence: q4/q6_3018877:澳彩/365/平博退2.75,皇冠/易胜博/188Bet守3.0压小球0.79-0.82,压低大比分对攻预期
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲常规赛科隆主战埃尔沃斯贝格,高熵均势偏向局基本面权重让渡给盘赔主权,防小数定律与热手偏误
+      evidence: q1_3018877:德甲2026-11-28 22:30开球;conformal |C|=3(HIGH_ENTROPY_NO_PARLAY)提示方差偏高
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主伤6人vs客伤1人,标【定价已消化】禁重复扣分'
+      evidence: q1_3018877:主伤隆迪克/达林加/许伯斯/博格/斯希里/蒙特斯,客伤米科尔森;仅早盘微退后坚守0.5且临盘压水
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合(差-0.4%),亚-大与欧-大呈轻度收敛矛盾(守半球高水但大小球退盘);引Constantinou与Liang纠偏'
+      evidence: w_fair(-0.5)=1.042对比实盘0.97-1.02属被动抬高w_fair(price-over-handicap),按Liang伤停仅计一次不叠加反打
+    - step: 8
+      name: 变动
+      answer: 11-28 15:00-20:15三市场同步:亚盘6家集体降水回压、必发平博皇冠欧指回压主胜、平赔普降且大小球退盘压小球
+      evidence: q5/q6/q7_3018877:19:07-20:16平博2.06->2.01、皇冠1.06->1.00、365 1.05->0.98,客胜普遍拉升
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]开放三端竞争:主胜49.0%遥领先且临盘压水居首;平局25.0%获平赔普降+退盘支撑居次;客胜18家升赔最弱'
+      evidence: conformal HIGH_ENTROPY_NO_PARLAY(|C|=3)封顶信心为中;VA无重叠(n_cal=76<150)禁作锁死正据
+    - step: 10
+      name: 风险
+      answer: 科隆6人伤停叠加未发首发与高熵|C|=3;定F1/F2开关;六问:临盘压水守半球/错在双中锋缺阵僵平/客胜最弱/轻矛盾/不停/双选胜平
+      evidence: 平博全周期Δp_Pin=-3.98%且亚盘仍挂0.98-1.02高水,若临盘退0.25或升水>=1.08则主胜逻辑失效
+    mechanism:
+      graph_genes: '[战法03欧亚背离, 式(3)去泡沫与共识走弱, 伤停因果唯一归属, 德甲20场50%] | 演绎链：科隆6伤消化->平博升主被动抬高w_fair->解除护主锁三端竞争->临盘压水+18家升客赔锁胜平'
+      contract_card:
+        selection_and_exclusion: 开放三端竞争后:主胜49.0%领先23pp且临盘6家压水+必发2.08->1.95居首;平局获平赔普降+大小球退盘支撑居次;客胜遭18/20家拉升且去水普跌最弱
+        key_decision: 首选胜、次选平，让球科隆-0.5，大小球首选小2.75/3；因HIGH_ENTROPY_NO_PARLAY(|C|=3)与主水高位，信心强制封顶中、禁作串关核心
+        bookmaker_hypothesis: 【假设】做市商在初盘1.83偏深及科隆6伤曝光后借高水1.05-1.07分流主胜筹码，临盘回压至0.97-1.02控主胜赔付，同时压低平赔与大小球防范1-1闷平
+        competing_explanation: 若科隆双中锋+双中卫伤停导致临场进攻哑火且防线漏人，平博全周期Δp_Pin=-3.98%与澳彩客胜3.03低赔可能演变为真实走弱下的0-1/1-1下盘
+        net_payout_logic: 假设半球高水(1.00)下散户分流至客队低水(0.88)与主胜，客胜18家抬赔说明下盘主风险在平局而非客胜，压平赔(4.0->3.6)系控制1-1冷平赔付
+        evo_block: 21项severity:block约束全量通过【无违背·全量通过】；体彩1129(1.78/3.58/3.35,87.75%)与平博177去水主胜差仅+0.3pp无诱多剪刀差
+        derivation_chain: 6伤早盘消化(0.5未退)->平博早盘纠偏Δp_Pin=-3.98%->被动抬高w_fair解除护主锁->临盘跨庄回压主胜+18家升客赔->大小球退盘压平赔->胜/平对冲
+    falsifiers:
+    - id: F1
+      statement: 临盘首发公布后主流亚盘退档至平半(-0.25)或平博上盘水反抽>=1.08
+      metric: 平博47/皇冠3临盘盘口与上盘贴水
+      trigger: 盘口退至0.25或0.5主水>=1.08且平博欧主>=2.10
+      deadline: 2026-11-28 22:25
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 客胜赔率在最后1小时内集体逆转暴跌且平博去水客胜升破30%
+      metric: 平博177与必发2客胜赔率及去水概率
+      trigger: 平博客胜<=3.30且必发客胜<=3.20
+      deadline: 2026-11-28 22:25
+      source: 欧指变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为科隆双中锋与双中卫同时伤缺在首发确认后演变为攻防失衡，平博全周期-3.98%走弱与亚盘1.00高水实为真实退守，客队低水反击偷袭或闷平通杀上盘

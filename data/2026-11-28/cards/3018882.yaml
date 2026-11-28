@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", last_tool: "finish_ontology_task", matchId: "3018882", evo_task_id: "task_bf93e8d3f30b40dd995b36cb7aefda8d", ontology_version: "ontology_v10", db_path: "data/2026-11-28/3018882.db", db_sha256: "5845DE2026177B9EFDCA066CAEADB15077D801A0FE93BC7DC4AF97313D553681" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六007 | 3018882 | 帕德博恩 vs 沙尔克04 | 开球 2026-11-28 22:30 | 分析 2026-11-28 20:30
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 胜
+      ah: 客 0.0
+      ou: 首选大2.75; 次选大3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 35.4% / 平 27.6% / 负 36.9%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 平手均势开放大球局，按OO-EPC第一项与7/7亚盘紧水护客立客胜为首、客0.0走水托底；因主客差仅1.51pp、Venn-Abers重叠且|C|=3，信心封顶中并配主胜对冲。
+    - q1-q7零截断->8核OO-EPC客胜36.9%第一->w_fair(0.0,客)=0.96>实水0.86-0.93->主树共识走弱+残差树证伪主假摔->conformal |C|=3封顶信心为中->落槌负/胜+客0.0+大2.75
+    doubts:
+    - 客队5名中轴伤停在正式首发落地后若引发临盘崩盘，或双方2.75大球节奏下互捅打出2:2高比分平局，均可能令客胜落空。
+    contradictions:
+    - 欧-亚一致挺客(实水<公允0.96)；亚-大与欧-大呈开放对攻一致；仅体彩压平3.00矛盾，引Constantinou跨市场校准隔离体彩噪音。
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    risks:
+    - 六问全答：见逆伤挺客但主客仅差1.51pp；错在客残阵崩盘或2:2高比分平局；平局最弱(27.6%)；体彩压平矛盾已隔离；缺首发不加码，>=15%压力下双选负胜对冲。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018882'
+      league: 德甲
+      homeTeam: 帕德博恩
+      awayTeam: 沙尔克04
+      kickoffTime: 2026-11-28 22:30
+      analysisTime: 2026-11-28 20:30
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 平手(0.0) ; full_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: 主树态B共识走弱与7/7平手客低水共振；残差树证伪主队假摔，客水末段微回弹仅作降信心约束
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/head-fake.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 客不败
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 非体彩主低客高3/20、0降19升主胜，亚盘0/7失低水且平博主水1.00>=1.00，体彩已隔离
+      trigger: 5家曾开主让0/0.5全线退0.0客低水，平博去水主35.4%<39.5%且主赔2.76>2.50
+      effect: 确立主队共识走弱与客不败基准，排除主队去泡沫护主解释
+    - role: residual
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 主队全周期升水无回吐(Revert=0)且平博去水-2.88%，证伪主队假摔；客水+0.05微回弹仍<公允0.96
+      trigger: 主让0/0.5退平手高水后19:43客水砸0.84-0.88，19:49-19:59客水小幅回弹+0.03至+0.05
+      effect: 证伪主队假摔震仓，同时以客水末段微回弹限制客胜信心封顶中
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 按己方概率作分母核验w_fair(0.0,客)=0.3543/0.3694=0.96，未倒算分母
+      trigger: 7/7亚盘客水0.86-0.93全部低于平博公允客水0.96，末段回弹仍属盘内均衡
+      effect: 确认亚盘全线紧水护客，否决单凭末段+0.05回弹判客队出货
+    market_vector:
+      ah_line_water: t0:47平博0@0.83/1.00,3皇冠0/0.5@1.04/0.84 -> t_ext1:47平博0/0.5@1.09/0.78 -> t_ext2:19:43谷点0@1.05/0.88 -> t_latest:0@1.00/0.93(3皇冠0@0.98/0.91,1澳彩0@0.98/0.86)
+      euro_1x2: t0:177平博2.49/3.48/2.71 -> t_ext:2.83/3.50/2.60 -> t_latest:2.76/3.51/2.65(545皇冠2.70/3.60/2.53,115威廉2.50/3.50/2.50)
+      ou_line_water: t0:47平博3@1.01/0.80 -> t_ext:2.5@0.87/1.00 -> t_latest:2.5/3@0.85/1.07(3皇冠3@1.06/0.82)
+      tier_divergence: 尖锐177(35.4/27.6/36.9%)与必发2(35.8/27.1/37.1%)、商业545(35.6/26.3/38.1%)全线转客优；体彩1129仍2.42/3.00/2.55压平护主
+      tension_scalars:
+        delta_p_pin: -2.88%(主)/+1.95%(客)
+        revert_ratio: '0%(主无回吐) | delta_w_late: +0.05(47/3客水微回弹) | delta_over_late: +0.02(47/3)'
+        ah_euro_gap: -0.03(平博实客水0.93<公允0.96)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_bf93e8d3f30b40dd995b36cb7aefda8d
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-11-28/3018882.db
+      db_sha256: 5845DE2026177B9EFDCA066CAEADB15077D801A0FE93BC7DC4AF97313D553681
+      odds_cutoff: '2026-11-28T20:24:24+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_3018882", count_event_id: "q1_3018882", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期聚合(21家)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018882", count_event_id: "q2_3018882", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗关键帧", table: "欧指变盘", expected_rows: 79, observed_rows: 79, state: "present", event_id: "q7_3018882", count_event_id: "q2_3018882", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018882", count_event_id: "q3_3018882", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7家关键帧序列", table: "亚盘变盘", expected_rows: 41, observed_rows: 41, state: "present", event_id: "q5_3018882", count_event_id: "q3_3018882", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018882", count_event_id: "q4_3018882", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7家关键帧序列", table: "大小球变盘", expected_rows: 64, observed_rows: 64, state: "present", event_id: "q6_3018882", count_event_id: "q4_3018882", result: "ok; truncated=false" }
+      task_completion: { status: "ready_to_seal", verified_by: "pending_finish_ontology_task" }
+      worker_receipt: ready_to_seal
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018882+2026-11-28 20:30
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)，亚盘7/7，大小球7/7，最新报价至2026-11-28 20:15
+        injury_source: 主队伤停2人，客队伤停5人，阵容未发布(0行)
+    decision:
+      context:
+        injury_verification: '主队帕德博恩伤停2人(中卫格兰、中前卫汤米·盖尔)，客队沙尔克04伤停5人(双中锋+双中卫+后腰)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 德甲常规联赛抢分战，客队伤停题材显著但外围盘赔逆势向客队倾斜
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 胜
+      three_dimensions:
+        winner: 首选客胜(36.9%)，次选主胜(35.4%)防开放对攻反转
+        margin: 平手盘客低水(0.86-0.93)退本护航，防2:2高比分平局走水
+        total_goals: 6/7家2.75极低水+皇冠3.0，首选大2.75、次选大3.0
+      probabilities:
+        home: 0.354265
+        draw: 0.276372
+        away: 0.369363
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 76
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.7792
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.370,0.407]/D[0.268,0.304]/A[0.333,0.444]
+        venn_abers_overlap: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]均势平手(0.0)全退本，5家曾开主让0/0.5全线退0.0客低水(主低0/7)，实盘客水0.86-0.93均紧于公允0.96。'
+      evidence: q3/q5:47平博0@0.83/1.00->0/0.5@1.09->19:43谷点0@1.05/0.88->19:49 0@1.00/0.93(delta_w_late=+0.05,谷点距最新0.1h,same_line_trough_found)
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21满覆，非体彩主低仅3/20、0降19升主胜、16降4升客胜；平博去水客36.9%居首，必发皇冠澳彩同向挺客。'
+      evidence: q2/q7:177平博2.49/3.48/2.71->19:43 2.83/3.50/2.60->20:02 2.76/3.51/2.65；必发2(t_liq 2.42/3.4/2.94->2.63/3.4/2.55)；体彩1129 2.42/3.00/2.55
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球(>=2.75)，6/7家2.75大球低水0.78-0.85、皇冠升3.0@1.06/0.82，支持高进球分胜负格局。'
+      evidence: q4/q6:47平博3@1.01->2.5@0.87->16:13谷点2.5/3@0.83->19:53 2.5/3@0.85(delta_over_late=+0.02,谷点距最新3.7h)；1澳彩/8Bet365/42 188Bet均2.75@0.79-0.80
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲均势对阵(平博客胜36.9%vs主胜35.4%仅差1.51pp)，按Ren & Susnjak 2022均势局以庄家盘赔主权接管，防热手与小数定律偏误。
+      evidence: q1:3018882德甲帕德博恩vs沙尔克04，2026-11-28 22:30开球；平博三项去水35.4%/27.6%/36.9%
+    - step: 6
+      name: 伤停
+      answer: '[W4]主伤2人(中卫/中前卫)vs客伤5人(双中锋/双中卫/后腰)，阵容未发布0行；盘口逆客伤转客低水，定性【定价已消化】。'
+      evidence: 'q1:主伤4格兰/44汤米·盖尔；客伤11拉斯姆/15霍兰德/39沃波尔/5贝克尔/6斯查伦博格；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致挺客(实水<公允0.96)；亚-大与欧-大呈开放对攻一致；仅体彩压平3.00矛盾，引Constantinou跨市场校准隔离体彩噪音。'
+      evidence: w_fair(0.0,客)=0.3543/0.3694=0.96>实盘0.86-0.93；外围平赔3.40-3.65远高于体彩3.00；Levitt净赔付视角下体彩系封闭池削水
+    - step: 8
+      name: 变动
+      answer: 全周期三市场同步走客与大球：早中盘退平手，19:40-19:47集体砸客低水0.84-0.88，19:49-20:09微回弹+0.03至+0.05，澳彩马会守谷底。
+      evidence: q3/q5/q7:19:43-19:44平博2.83/2.60+0@0.88、皇冠2.75/2.51+0@0.86同步触极值，随后小幅回踩；大小球12:22后集体升2.75/3.0
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜占OO-EPC第一+7/7低水护客+逆伤走强；次选主胜(35.4%)领先平局7.79pp且受2.75开放大球支撑，高比分平局方差入风险。'
+      evidence: 平博35.4/27.6/36.9%；Venn-Abers H[0.370,0.407]远超D[0.268,0.304]但与A[0.333,0.444]重叠；|C|=3(HIGH_ENTROPY_NO_PARLAY)封顶信心为中
+    - step: 10
+      name: 风险
+      answer: 六问全答：见逆伤挺客但主客仅差1.51pp；错在客残阵崩盘或2:2高比分平局；平局最弱(27.6%)；体彩压平矛盾已隔离；缺首发不加码，>=15%压力下双选负胜对冲。
+      evidence: F1临盘客水升破1.00且平博主胜去水反超；F2首发公布后客队替补防线失控致欧指客赔回升破2.85；conformal |C|=3禁串关核心
+    mechanism:
+      graph_genes: '[战法10:multi-book-consensus-collapse, 假摔震仓:head-fake, 0.0平手开放大球高比分平局方差, 1129剪刀差雷达] | 演绎链：主让0/0.5退平手客低水->逆客队5人伤停走强->平博与7/7亚盘护客->隔离体彩3.00平赔噪音->2.75大球压平保主胜次选'
+      contract_card:
+        selection_and_exclusion: 首推客胜(平博36.9%第一+7/7亚盘客低水<公允0.96+逆5人伤停走强)；次选主胜(35.4%领先平7.79pp+2.75开放大球+临盘微回补)；平局(27.6%)在开放对攻中相对最弱，但保留2:2方差风险。
+        key_decision: 平手均势开放大球局，按OO-EPC第一项与7/7亚盘紧水护客立客胜为首、客0.0走水托底；因主客差仅1.51pp、Venn-Abers重叠且|C|=3，信心封顶中并配主胜对冲。
+        bookmaker_hypothesis: 【假设】无注额账本下假设散户见沙尔克04伤停5人涌向帕德博恩，庄家顺势由主让0/0.5退平手高水收主筹，并以客低水控制客胜赔付敞口。
+        competing_explanation: 客队5名中轴伤停在正式首发落地后若引发临盘崩盘，或双方2.75大球节奏下互捅打出2:2高比分平局，均可能令客胜落空。
+        net_payout_logic: 按Levitt净赔付视角，若主胜因客伤吸筹过重，客胜与平手走水对庄家最安全；开放大球下2:1/1:2分胜负概率高，故亚盘客0.0兼顾客胜盈利与平局退本。
+        evo_block: 【无违背·全量通过】21/21项severity=block约束全核销；1129体彩2.42/3.00/2.55(87.8%)vs177平博2.76/3.51/2.65(97.6%)剪刀差已物理隔离。
+        derivation_chain: q1-q7零截断->8核OO-EPC客胜36.9%第一->w_fair(0.0,客)=0.96>实水0.86-0.93->主树共识走弱+残差树证伪主假摔->conformal |C|=3封顶信心为中->落槌负/胜+客0.0+大2.75
+    falsifiers:
+    - id: F1
+      statement: 临盘客队亚盘失去低水优势且平博主胜概率反超
+      metric: 平博47客水及平博177主客去水差
+      trigger: 开球前1h内47客水>=1.00且177去水主胜>客胜>=1.5pp
+      deadline: 2026-11-28 22:30
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 正式首发公布后客队防线替补引发欧指逆向大反弹
+      metric: 平博177客胜赔率与大小球主盘
+      trigger: 首发落地后177客胜升破2.85且主流大小球退至2.5高水
+      deadline: 2026-11-28 22:00
+      source: 球队基本情况/欧指变盘/大小球变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为沙尔克04缺少双中锋双中卫和后腰的真实战力缺口在首发确认后爆发，或双方在2.75开放大球节奏下互攻打出2:2高比分平局导致1X2首选客胜落空。
