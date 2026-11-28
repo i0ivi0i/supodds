@@ -792,6 +792,86 @@ class TestParlaysAndZeroMissNullableRendering(unittest.TestCase):
             self.assertIn("| 胜平负（1X2） | 0 | 0 | — | 主玩法 |", updated_04)
             self.assertIn("| 欧国联 | 0 | 0 | — |", updated_04)
 
+    def test_parlay_strategy_tiers_ah_half_win_payout_and_ledger04_roi(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            ref_dir = root / "skills" / "post-review" / "references"
+            ref_dir.mkdir(parents=True)
+            p04 = ref_dir / "04-累计战绩与复盘总表.md"
+            p04.write_text(
+                "## 1. 累计战绩汇总（截至 2026-11-27 完场结算）\n\n"
+                "- **总推荐**：10 场\n- **总命中**：6 场\n- **总命中率**：**60.0%**\n\n"
+                "### 1.1 各玩法命中率\n\n"
+                "| 玩法 | 推荐数 | 命中数 | 命中率 | 备注 |\n"
+                "| :--- | ---: | ---: | ---: | :--- |\n"
+                "| 胜平负（1X2） | 10 | 6 | 60.0% | 主玩法 |\n"
+                "| 亚盘让球 | 10 | 5 | 50.0% | 含赢半 |\n"
+                "| 大小球 | 0 | 0 | — | 仅发布 |\n\n"
+                "### 1.2 串关统计\n\n"
+                "| 串关类型 | 推荐组合数 | 命中组合数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n"
+                "| **总计** | **81** | **25** | **30.9%** |\n"
+                "| 2 串 1 | 64 | 19 | 29.7% |\n"
+                "| 混合串 | 4 | 1 | 25.0% |\n\n"
+                "### 1.2.1 2 串 1 策略分栏与等额 ROI\n\n"
+                "| 策略分栏 | 推荐组合数 | 命中组合数 | 命中率 | 累计实收(u) | 净盈亏(u) | 等额 ROI |\n"
+                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |\n"
+                "| **新账合计** | **5** | **1** | **20.0%** | **14.48** | **+9.48** | **+189.6%** |\n"
+                "| 稳健/次稳 2 串 1 | 2 | 0 | 0.0% | 0.00 | -2.00 | -100.0% |\n"
+                "| 博高赔 2 串 1 | 3 | 1 | 33.3% | 14.48 | +11.48 | +382.7% |\n\n"
+                "### 1.3 各联赛累计分布\n\n"
+                "| 联赛 | 推荐数 | 命中数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n"
+                "| 欧国联 | 10 | 6 | 60.0% |\n\n"
+                "### 1.4 残差归因汇总\n\n"
+                "| 归因类别 | 定义 | 累计场次 | 治理动作 |\n"
+                "| :--- | :--- | ---: | :--- |\n"
+                "| `Noise`（随机异常） | UNC | 1 | 记卷宗 |\n",
+                encoding="utf-8",
+            )
+            day = root / "data" / "2026-11-28"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            # Match 1: 0:0 (平 wins; 主队甲 +0.25 half-wins -> factor=(2.00+1)/2=1.50)
+            # Match 2: 1:2 (负 wins)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周六001 | 3094001 | 欧国联 | 主队甲 | 客队乙 | 2026-11-29 03:00 | 已完场 (0:0, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周六002 | 3094002 | 欧国联 | 主队丙 | 客队丁 | 2026-11-29 03:00 | 已完场 (1:2, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "- **稳健 2 串 1**：主队甲 vs 客队乙 主队甲 +0.25（亚盘 @ 1.00） × 主队丙 vs 客队丁 胜（体彩 1.75 / 平博 1.90）｜联合 25%\n"
+                "- **次稳对冲 2 串 1**：主队甲 vs 客队乙 主队甲 +0.25（2.00） × 主队丙 vs 客队丁 负（2.40）｜联合 20%\n"
+                "- **博高赔混投 2 串 1**：主队甲 vs 客队乙 平（3.20） × 主队丙 vs 客队丁 负（3.50）｜联合 8.5%\n"
+                "- **博高赔 2 串 1**：主队甲 vs 客队乙 胜 × 主队丙 vs 客队丁 胜｜缺赔率测试不入ROI分母\n",
+                encoding="utf-8",
+            )
+            self._write_settled_card(cards, "3094001", "主队甲", "客队乙", "平", "负", "主队甲 +0.25")
+            self._write_settled_card(cards, "3094002", "主队丙", "客队丁", "负", "胜", "客队丁 +0.5")
+
+            bundle = _MOD._compute_day_bundle(root, "2026-11-28", mask_scores=False)
+            prs = bundle["parlays"]
+            self.assertEqual(len(prs), 4)
+            # Parlay 0: 稳健/次稳 2 串 1, quoted 2.00 * 1.90 = 3.80, missed -> payout 0.00
+            self.assertEqual((prs[0]["parlay_tier"], prs[0]["quoted_odds"], prs[0]["hit"], prs[0]["payout_units"]), ("稳健/次稳 2 串 1", 3.8, False, 0.0))
+            # Parlay 1: 次稳对冲 -> 稳健/次稳 2 串 1, AH +0.25 on 0:0 is half_win -> factor 1.50 * 2.40 = 3.60!
+            self.assertEqual((prs[1]["parlay_tier"], prs[1]["quoted_odds"], prs[1]["hit"], prs[1]["payout_units"]), ("稳健/次稳 2 串 1", 4.8, True, 3.6))
+            # Parlay 2: 博高赔 2 串 1, 3.20 * 3.50 = 11.20 full win!
+            self.assertEqual((prs[2]["parlay_tier"], prs[2]["quoted_odds"], prs[2]["hit"], prs[2]["payout_units"]), ("博高赔 2 串 1", 11.2, True, 11.2))
+            # Parlay 3: missing leg odds -> roi_tracked=False (no selection bias!)
+            self.assertEqual((prs[3]["parlay_tier"], prs[3]["roi_tracked"], prs[3]["payout_units"]), ("博高赔 2 串 1", False, None))
+
+            _MOD._update_ledger_04(p04, bundle, {"missed_primary": {}})
+            new_04 = p04.read_text(encoding="utf-8")
+            # 稳健/次稳: rec 2+2=4, hit 0+1=1 (25.0%), stake 2+2=4, ret 0.00+3.60=3.60, net -0.40, ROI -10.0%
+            self.assertIn("| 稳健/次稳 2 串 1 | 4 | 1 | 25.0% | 3.60 | -0.40 | -10.0% |", new_04)
+            # 博高赔: rec 3+2=5, hit 1+1=2 (40.0%), stake 3+1=4 (missing-odds leg excluded from stake!), ret 14.48+11.20=25.68, net +21.68, ROI +542.0%
+            self.assertIn("| 博高赔 2 串 1 | 5 | 2 | 40.0% | 25.68 | +21.68 | +542.0% |", new_04)
+            # 新账合计: rec 5+4=9, hit 1+2=3 (33.3%), stake 5+3=8, ret 14.48+14.80=29.28, net +21.28, ROI +266.0%
+            self.assertIn("| **新账合计** | **9** | **3** | **33.3%** | **29.28** | **+21.28** | **+266.0%** |", new_04)
+
 
 if __name__ == "__main__":
     unittest.main()

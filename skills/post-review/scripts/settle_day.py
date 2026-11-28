@@ -420,6 +420,42 @@ _PARLAY_LEG_SEP_RE = re.compile(r"\s*×\s*|\s+[xX]\s+")
 _PARLAY_ZERO_GROUP_RE = re.compile(r"(?<!\d)0\s*组")
 _MATCH_CODE_RE = re.compile(r"周[一二三四五六日]\d{3}")
 _MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+PARLAY_TIER_KEYS: Tuple[str, str] = ("稳健/次稳 2 串 1", "博高赔 2 串 1")
+
+
+def _fmt_signed_units_text(val: float) -> str:
+    return f"{val:+.2f}" if abs(val) >= 1e-9 else "0.00"
+
+
+def _fmt_signed_pct_text(val: Optional[float], fallback: str = "—") -> str:
+    return fallback if val is None else f"{val:+.1f}%"
+
+
+def _extract_leg_decimal_odds(clean_leg: str) -> Optional[float]:
+    parens = re.findall(r"[（(]([^）)]+)[）)]", clean_leg)
+    for grp in reversed(parens):
+        m_pin = re.search(r"平博\s*([1-9]\d*\.\d+)", grp)
+        if m_pin:
+            val = float(m_pin.group(1))
+            if val > 1.0:
+                return val
+        m_dec = re.search(r"(?<![+-@\d])([1-9]\d*\.\d+)", grp)
+        if m_dec:
+            val = float(m_dec.group(1))
+            if val > 1.0:
+                return val
+        m_hk = re.search(r"@\s*(0\.\d+|1\.[0-4]\d)", grp)
+        if m_hk:
+            return round(1.0 + float(m_hk.group(1)), 4)
+    return None
+
+
+def _classify_parlay_tier(label: str, leg_count: int) -> Optional[str]:
+    if leg_count != 2:
+        return None
+    if any(k in label for k in ("博高赔", "高赔", "搏冷", "博冷")):
+        return "博高赔 2 串 1"
+    return "稳健/次稳 2 串 1"
 
 
 def _parse_parlay_bullet(stripped: str, line_no: int) -> Optional[Dict[str, Any]]:
@@ -455,14 +491,15 @@ def _settle_parlays(parlays: List[Dict[str, Any]], settled_by_match: List[Dict[s
         all_ok = True
         for leg in raw_legs:
             clean_leg = _MD_LINK_RE.sub(r"\1", leg).replace("**", "").replace("`", "")
+            leg_odds = _extract_leg_decimal_odds(clean_leg)
             matched_m = next((m for m in settled_by_match if m["home"] in clean_leg and m["away"] in clean_leg), None)
             if matched_m is None or matched_m.get("status") != "completed":
-                legs_res.append({"raw": leg, "parse_status": "manual_check_required", "hit": None})
+                legs_res.append({"raw": leg, "odds": leg_odds, "parse_status": "manual_check_required", "hit": None})
                 all_ok = False
                 continue
             sp_res = _settle_sporttery_hcap(clean_leg, matched_m["home_goals"], matched_m["away_goals"])
             if sp_res is not None:
-                legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "kind": "sporttery_hcap", "pick": sp_res["pick"], "hit": sp_res["hit"], "parse_status": "ok"})
+                legs_res.append({"raw": leg, "odds": leg_odds, "match_id": matched_m["match_id"], "kind": "sporttery_hcap", "pick": sp_res["pick"], "hit": sp_res["hit"], "parse_status": "ok"})
                 continue
             tail = re.sub(r"[（(][^）)]*[）)]", " ", clean_leg)
             tail = tail.replace(matched_m["home"], " ").replace(matched_m["away"], " ")
@@ -474,21 +511,45 @@ def _settle_parlays(parlays: List[Dict[str, Any]], settled_by_match: List[Dict[s
                 ah_frag = _MATCH_CODE_RE.sub("", ah_frag).strip()
                 ah_res = settle_ah(ah_frag, matched_m["home"], matched_m["away"], matched_m["home_goals"], matched_m["away_goals"])
                 hit_val = None if ah_res["parse_status"] != "ok" else (ah_res["result"] in ("full_win", "half_win"))
-                legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "kind": "ah", "result": ah_res.get("result"), "hit": hit_val, "parse_status": ah_res["parse_status"]})
+                legs_res.append({"raw": leg, "odds": leg_odds, "match_id": matched_m["match_id"], "kind": "ah", "result": ah_res.get("result"), "hit": hit_val, "parse_status": ah_res["parse_status"]})
                 if hit_val is None:
                     all_ok = False
             elif tail in CN_TO_CLASS:
                 hit_val = CN_TO_CLASS[tail] == matched_m["outcome"]
-                legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "kind": "1x2", "pick": tail, "hit": hit_val, "parse_status": "ok"})
+                legs_res.append({"raw": leg, "odds": leg_odds, "match_id": matched_m["match_id"], "kind": "1x2", "pick": tail, "hit": hit_val, "parse_status": "ok"})
             else:
-                legs_res.append({"raw": leg, "match_id": matched_m["match_id"], "parse_status": "manual_check_required", "hit": None})
+                legs_res.append({"raw": leg, "odds": leg_odds, "match_id": matched_m["match_id"], "parse_status": "manual_check_required", "hit": None})
                 all_ok = False
         parlay_hit = (all(l["hit"] is True for l in legs_res) if (all_ok and legs_res) else None)
         actual_ptype = p["parlay_type"]
         if all_ok and len(legs_res) >= 2:
             leg_families = {("1x2" if l.get("kind") == "1x2" else "handicap") for l in legs_res}
             actual_ptype = "混合串" if len(leg_families) > 1 else f"{len(legs_res)} 串 1"
-        out.append({**p, "parlay_type": actual_ptype, "legs": legs_res, "hit": parlay_hit, "parse_status": "ok" if parlay_hit is not None else "manual_check_required"})
+        parlay_tier = _classify_parlay_tier(p["label"], len(legs_res))
+        all_odds_present = bool(legs_res) and all(l.get("odds") is not None for l in legs_res)
+        quoted_odds = round(math.prod(float(l["odds"]) for l in legs_res), 2) if all_odds_present else None
+        roi_tracked = bool(parlay_hit is not None and all_odds_present)
+        payout_units: Optional[float] = None
+        if roi_tracked:
+            if parlay_hit is True:
+                factors = [
+                    ((float(l["odds"]) + 1.0) / 2.0) if (l.get("kind") == "ah" and l.get("result") == "half_win") else float(l["odds"])
+                    for l in legs_res
+                ]
+                payout_units = round(math.prod(factors), 2)
+            else:
+                payout_units = 0.0
+        out.append({
+            **p,
+            "parlay_type": actual_ptype,
+            "parlay_tier": parlay_tier,
+            "quoted_odds": quoted_odds,
+            "roi_tracked": roi_tracked,
+            "payout_units": payout_units,
+            "legs": legs_res,
+            "hit": parlay_hit,
+            "parse_status": "ok" if parlay_hit is not None else "manual_check_required",
+        })
     return out
 
 
@@ -498,6 +559,7 @@ def parse_ledger_04(path_04: pathlib.Path) -> Dict[str, Any]:
     text = path_04.read_text(encoding="utf-8-sig", errors="replace")
     markets: Dict[str, Dict[str, float]] = {}
     parlays: Dict[str, Dict[str, int]] = {}
+    parlay_tiers: Dict[str, Dict[str, float]] = {}
     leagues: Dict[str, Dict[str, int]] = {}
     residuals: Dict[str, int] = {}
     section = ""
@@ -505,6 +567,8 @@ def parse_ledger_04(path_04: pathlib.Path) -> Dict[str, Any]:
         s = line.strip()
         if s.startswith("### 1.1"):
             section = "1.1"; continue
+        if s.startswith("### 1.2.1"):
+            section = "1.2.1"; continue
         if s.startswith("### 1.2"):
             section = "1.2"; continue
         if s.startswith("### 1.3"):
@@ -521,6 +585,11 @@ def parse_ledger_04(path_04: pathlib.Path) -> Dict[str, Any]:
                 markets[cells[0]] = {"rec": float(cells[1]), "hit": float(cells[2])}
             elif section == "1.2" and len(cells) >= 4:
                 parlays[cells[0]] = {"rec": int(float(cells[1])), "hit": int(float(cells[2]))}
+            elif section == "1.2.1" and len(cells) >= 7:
+                rec_i, hit_i = int(float(cells[1])), int(float(cells[2]))
+                ret_f, net_f = float(cells[4]), float(cells[5])
+                stake_i = max(0, int(round(ret_f - net_f)))
+                parlay_tiers[cells[0]] = {"rec": rec_i, "hit": hit_i, "stake": stake_i, "ret": ret_f, "net": net_f}
             elif section == "1.3" and len(cells) >= 4:
                 leagues[cells[0]] = {"rec": int(float(cells[1])), "hit": int(float(cells[2]))}
             elif section == "1.4" and len(cells) >= 4:
@@ -529,7 +598,7 @@ def parse_ledger_04(path_04: pathlib.Path) -> Dict[str, Any]:
                     residuals[m_tag.group(1)] = int(float(cells[2]))
         except ValueError:
             pass
-    return {"exists": True, "markets": markets, "parlays": parlays, "leagues": leagues, "residuals": residuals}
+    return {"exists": True, "markets": markets, "parlays": parlays, "parlay_tiers": parlay_tiers, "leagues": leagues, "residuals": residuals}
 
 
 def load_paper_matrix(repo_root: pathlib.Path) -> Dict[str, Dict[str, str]]:
@@ -945,10 +1014,24 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     parlay_cnt = len(settled_parlays)
     parlay_hits = sum(1 for pr in settled_parlays if pr["hit"] is True)
     parlay_by_type: Dict[str, Dict[str, int]] = {}
+    parlay_by_tier: Dict[str, Dict[str, Any]] = {}
+    parlay_roi_stake = 0
+    parlay_roi_return = 0.0
     for pr in settled_parlays:
         slot = parlay_by_type.setdefault(pr["parlay_type"], {"rec": 0, "hit": 0})
         slot["rec"] += 1
         slot["hit"] += int(pr["hit"] is True)
+        if pr.get("roi_tracked") and pr.get("payout_units") is not None:
+            parlay_roi_stake += 1
+            parlay_roi_return = round(parlay_roi_return + float(pr["payout_units"]), 2)
+        ptier = pr.get("parlay_tier")
+        if ptier:
+            tslot = parlay_by_tier.setdefault(ptier, {"rec": 0, "hit": 0, "stake": 0, "ret": 0.0})
+            tslot["rec"] += 1
+            tslot["hit"] += int(pr["hit"] is True)
+            if pr.get("roi_tracked") and pr.get("payout_units") is not None:
+                tslot["stake"] += 1
+                tslot["ret"] = round(tslot["ret"] + float(pr["payout_units"]), 2)
 
     cur_04 = parse_ledger_04(repo_root / "skills" / "post-review" / "references" / "04-累计战绩与复盘总表.md")
     proj_04: Dict[str, Any] = {"already_posted_in_meta": meta["already_posted_in_meta"]}
@@ -968,6 +1051,29 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             prev_pt = cur_04["parlays"].get(pt_name, {"rec": 0, "hit": 0})
             n_r, n_h = prev_pt["rec"] + pd["rec"], prev_pt["hit"] + pd["hit"]
             after_parlays[pt_name] = {"before": prev_pt, "delta": pd, "after": {"rec": n_r, "hit": n_h, "rate": _fmt_pct(n_h, n_r)}}
+        cur_tiers = cur_04.get("parlay_tiers") or {}
+        after_parlay_tiers: Dict[str, Any] = {}
+        if cur_tiers or parlay_by_tier:
+            tot_d_rec = sum(v["rec"] for v in parlay_by_tier.values())
+            tot_d_hit = sum(v["hit"] for v in parlay_by_tier.values())
+            tot_d_stake = sum(v["stake"] for v in parlay_by_tier.values())
+            tot_d_ret = round(sum(v["ret"] for v in parlay_by_tier.values()), 2)
+            tier_inputs = [
+                ("新账合计", {"rec": tot_d_rec, "hit": tot_d_hit, "stake": tot_d_stake, "ret": tot_d_ret}),
+                *[(tk, parlay_by_tier.get(tk, {"rec": 0, "hit": 0, "stake": 0, "ret": 0.0})) for tk in PARLAY_TIER_KEYS],
+            ]
+            for tk, td in tier_inputs:
+                prev_t = cur_tiers.get(tk, {"rec": 0, "hit": 0, "stake": 0, "ret": 0.0, "net": 0.0})
+                n_r = int(prev_t["rec"] + td["rec"])
+                n_h = int(prev_t["hit"] + td["hit"])
+                n_s = int(prev_t["stake"] + td["stake"])
+                n_ret = round(float(prev_t["ret"]) + float(td["ret"]), 2)
+                n_net = round(n_ret - n_s, 2)
+                n_roi = round((n_net / n_s) * 100.0, 1) if n_s > 0 else None
+                after_parlay_tiers[tk] = {
+                    "rec": n_r, "hit": n_h, "rate": _fmt_pct(n_h, n_r),
+                    "stake": n_s, "ret": n_ret, "net": n_net, "roi": n_roi,
+                }
         proj_04["before_summary"] = {
             "1x2": {"rec": int(c_1x2["rec"]), "hit": int(c_1x2["hit"]), "rate": _fmt_pct(c_1x2["hit"], c_1x2["rec"])},
             "ah": {"rec": int(c_ah["rec"]), "hit": c_ah["hit"], "rate": _fmt_pct(c_ah["hit"], c_ah["rec"])},
@@ -980,6 +1086,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "ou": {"rec": ou_pub_denom, "hit": ou_pub_credit},
             "parlays_total": {"rec": parlay_cnt, "hit": parlay_hits},
             "parlays_by_type": parlay_by_type,
+            "parlays_by_tier": parlay_by_tier,
             "leagues": league_deltas,
         }
         proj_04["projected_after"] = {
@@ -988,6 +1095,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "ou": {"rec": int(c_ou["rec"] + ou_pub_denom), "hit": round(c_ou["hit"] + ou_pub_credit, 1), "rate": _fmt_pct(c_ou["hit"] + ou_pub_credit, c_ou["rec"] + ou_pub_denom)},
             "parlays_total": {"rec": c_par_tot["rec"] + parlay_cnt, "hit": c_par_tot["hit"] + parlay_hits, "rate": _fmt_pct(c_par_tot["hit"] + parlay_hits, c_par_tot["rec"] + parlay_cnt)},
             "parlays_by_type": after_parlays,
+            "parlay_tiers": after_parlay_tiers,
             "leagues": after_leagues,
         }
         if meta["already_posted_in_meta"]:
@@ -1008,6 +1116,9 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "ou_card_only_strict_hits": ou_card_strict_hits, "ou_card_only_strict_denom": ou_card_strict_denom,
             "ou_card_only_coverage_hits": ou_card_cov_hits,
             "parlays_count": parlay_cnt, "parlays_hits": parlay_hits, "parlays_manual_count": parlay_manual_cnt,
+            "parlays_roi_stake": parlay_roi_stake, "parlays_roi_return": parlay_roi_return,
+            "parlays_roi_net": round(parlay_roi_return - parlay_roi_stake, 2),
+            "parlays_roi_pct": round(((parlay_roi_return - parlay_roi_stake) / parlay_roi_stake) * 100.0, 1) if parlay_roi_stake > 0 else None,
             "mean_brier": round(mean_brier_6, 3) if mean_brier_6 is not None else None, "mean_brier_exact": mean_brier_6,
             "mean_ign": round(mean_ign_4, 3) if mean_ign_4 is not None else None, "mean_ign_exact": mean_ign_4,
             "conformal_raw_covered": conf_raw_cov, "conformal_raw_total": conf_raw_tot, "conformal_raw_rate": _fmt_pct(conf_raw_cov, conf_raw_tot),
@@ -1054,7 +1165,14 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "untraded_matches": [{"code": u["code"], "id": u["match_id"], "lg": u["league"], "m": f"{u['home']} {u.get('full_time', '—')} {u['away']}", "ht": u.get("half_time", "N/A"), "tag": u["tag"]} for u in bundle["untraded_matches"]],
         "pending_matches": bundle["pending_matches"],
         "cancelled_matches": bundle["cancelled_matches"],
-        "parlays": [{"label": p["label"], "type": p["parlay_type"], "hit": p["hit"], "status": p["parse_status"]} for p in bundle["parlays"]],
+        "parlays": [
+            {
+                "label": p["label"], "type": p["parlay_type"], "tier": p.get("parlay_tier"),
+                "hit": p["hit"], "odds": p.get("quoted_odds"), "payout": p.get("payout_units"),
+                "status": p["parse_status"],
+            }
+            for p in bundle["parlays"]
+        ],
         "matches": compact_matches,
         "ledger_04_projection": bundle["ledger_04_projection"],
     }
@@ -1302,8 +1420,10 @@ def _build_post_review_markdown(
     if bundle.get("parlays"):
         out.append("📈 **串关复盘**：")
         for pr in bundle["parlays"]:
+            roi_ok = bool(pr.get("roi_tracked") and pr.get("payout_units") is not None)
             if pr.get("hit") is True:
-                p_verdict = "✅ 命中"
+                pay_note = f"（实收 {pr['payout_units']:.2f}u，净 {_fmt_signed_units_text(pr['payout_units'] - 1.0)}u）" if roi_ok else ""
+                p_verdict = f"✅ 命中{pay_note}"
             elif pr.get("hit") is False:
                 missed_legs = [
                     _clean_str(lg.get("raw")).split("（")[0].split("(")[0].strip()
@@ -1311,10 +1431,12 @@ def _build_post_review_markdown(
                     if lg.get("hit") is False
                 ]
                 miss_note = f"（未中：{' / '.join(missed_legs)}）" if missed_legs else ""
-                p_verdict = f"❌ 未中{miss_note}"
+                odds_note = f"［报价 {pr['quoted_odds']:.2f}x，实收 0.00u］" if (roi_ok and pr.get("quoted_odds") is not None) else ""
+                p_verdict = f"❌ 未中{miss_note}{odds_note}"
             else:
                 p_verdict = "⚠️ 待人工复核"
-            out.append(f"  - **{pr['label']}（{pr['parlay_type']}）**：{pr['raw_text']} → {p_verdict}")
+            tier_tag = f"［{pr['parlay_tier']}］" if pr.get("parlay_tier") else ""
+            out.append(f"  - **{pr['label']}（{pr['parlay_type']}）{tier_tag}**：{pr['raw_text']} → {p_verdict}")
     out.extend([
         f"🔧 **策略观察**：{diagnosis['strategy_note']}",
         "",
@@ -1379,6 +1501,8 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
             line = f"- **总命中率**：**{_fmt_rate_text(af['1x2']['rate'])}**"
         elif s.startswith("### 1.1"):
             section = "1.1"
+        elif s.startswith("### 1.2.1"):
+            section = "1.2.1"
         elif s.startswith("### 1.2"):
             section = "1.2"
         elif s.startswith("### 1.3"):
@@ -1408,6 +1532,22 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
                 elif clean_k in af["parlays_by_type"]:
                     pa = af["parlays_by_type"][clean_k]["after"]
                     line = f"| {clean_k} | {pa['rec']} | {pa['hit']} | {_fmt_rate_text(pa['rate'])} |"
+            elif section == "1.2.1" and len(cells) >= 7:
+                clean_k = cells[0].replace("**", "")
+                tier_af = (af.get("parlay_tiers") or {}).get(clean_k)
+                if tier_af is not None:
+                    if clean_k == "新账合计":
+                        line = (
+                            f"| **新账合计** | **{tier_af['rec']}** | **{tier_af['hit']}** | "
+                            f"**{_fmt_rate_text(tier_af['rate'])}** | **{tier_af['ret']:.2f}** | "
+                            f"**{_fmt_signed_units_text(tier_af['net'])}** | **{_fmt_signed_pct_text(tier_af['roi'])}** |"
+                        )
+                    else:
+                        line = (
+                            f"| {clean_k} | {tier_af['rec']} | {tier_af['hit']} | "
+                            f"{_fmt_rate_text(tier_af['rate'])} | {tier_af['ret']:.2f} | "
+                            f"{_fmt_signed_units_text(tier_af['net'])} | {_fmt_signed_pct_text(tier_af['roi'])} |"
+                        )
             elif section == "1.3" and len(cells) >= 4 and cells[0] in af["leagues"]:
                 seen_leagues.add(cells[0])
                 la = af["leagues"][cells[0]]["after"]
