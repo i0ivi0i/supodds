@@ -137,7 +137,7 @@ def _normalize_probs(raw: Any) -> Optional[Tuple[float, float, float]]:
 
 
 def _normalize_league_tier(league: str, league_tier: str) -> str:
-    """Mirror [sports-math] engines/context.py:46-79 league_tier mapping."""
+    """Mirror [supodds-mcp] engines/context.py:46-79 league_tier mapping."""
     lt_raw = _clean_str(league_tier)
     lg_raw = _clean_str(league)
     lt_low, lg_low = lt_raw.lower(), lg_raw.lower()
@@ -173,7 +173,7 @@ def _classify_ah_line(val: float) -> str:
 
 
 def _extract_numeric_ah_bucket(ah_regime: str) -> Tuple[Optional[float], Optional[str]]:
-    """Mirror [sports-math] engines/context.py:82-162 numeric latest-clause parsing without rejecting Chinese tier labels."""
+    """Mirror [supodds-mcp] engines/context.py:82-162 numeric latest-clause parsing without rejecting Chinese tier labels."""
     raw = _clean_str(ah_regime)
     if not raw:
         return None, None

@@ -42,7 +42,7 @@ sources:
 not:
   - term: 【论文边界】在 K=3 足球胜平负三分类中直接采用无随机化的确定性 APS 作为主集合构造器
     why: APS 累积排序概率机制在高类别数场景有效，但在 K=3 时对轻微分散的比赛（如强弱差不悬殊时）累积和极易跨越分位阈值；本仓实测确定性 APS 在 α=0.20 下几乎全数退化为全包废集合（失去单胆/双选/高熵分辨力），而引入随机 U(0,1) 平滑则会破坏契约卡与零 Shell 验签的确定性可复现要求。
-    instead: "统一选用确定性 LAC（非一致性分数 s=1-p_y）作为 sports-math MCP 主核输出 |C|=1/2/3 不确定性分级，确保完全可复现与有效分化。"
+    instead: "统一选用确定性 LAC（非一致性分数 s=1-p_y）作为 supodds-mcp MCP 主核输出 |C|=1/2/3 不确定性分级，确保完全可复现与有效分化。"
   - term: 【论文边界】忽略类别条件不平衡，仅看边际 LAC 覆盖率就认定平局概率可信或自动踢出平局
     why: Vovk (2005) Mondrian 框架指出边际覆盖保证 ∑ P(Y∈C) ≥ 1-α 并不等价于类别条件覆盖 P(Y∈C | Y=k) ≥ 1-α；本仓早期实测显示纯边际 LAC 主胜与客胜覆盖充足但平局存在系统性欠覆盖倾向。
     instead: "在 conformal_predict_1x2 中并行计算 Mondrian 类别覆盖率，当平局样本数达标且平局条件覆盖低于 (1-α_t - 0.15) 时触发 draw_under_coverage_alert，驱动推演第 9 步开展冷平三端复核。"
@@ -57,7 +57,7 @@ not:
 
 ## 一、核心理念与四大互补组件
 
-在足球胜平负（1X2，$K=3$）推演中，OO-EPC 去水给出点概率向量 $\hat{\mathbf{p}}=(p_H, p_D, p_A)$，但点概率本身不回答两件事：**① 当前历史分布下需要几个选项才能稳守目标覆盖率 $1-\alpha$？② 联赛/杯赛分布漂移时信心是否正在失真？** 本系统以 `sports-math` MCP 工具 `conformal_predict_1x2` 与 `conformal_record_outcomes` 将四大正交机制串联：
+在足球胜平负（1X2，$K=3$）推演中，OO-EPC 去水给出点概率向量 $\hat{\mathbf{p}}=(p_H, p_D, p_A)$，但点概率本身不回答两件事：**① 当前历史分布下需要几个选项才能稳守目标覆盖率 $1-\alpha$？② 联赛/杯赛分布漂移时信心是否正在失真？** 本系统以 `supodds-mcp` MCP 工具 `conformal_predict_1x2` 与 `conformal_record_outcomes` 将四大正交机制串联：
 
 1. **LAC 最小模糊集（Sadinle et al., 2019）**：定义非一致性分数 $s_i = 1 - \hat{p}_{i,y_i}$，对严格因果历史窗内近 $W$ 场计算有限样本分位数 $\hat{q}=\text{sorted}[\min(n-1,\lceil(n+1)(1-\alpha_t)\rceil-1)]$，输出确定性集合 $C(X)=\{k\in\{H,D,A\}: 1-\hat{p}_k\le\hat{q}\}$（空集兜底取 $\arg\max_k \hat{p}_k$）。其分级直接服务决策流：`|C|=1`（`HIGH_CONVICTION`）、`|C|=2`（`DUAL_NEEDED`）、`|C|=3`（`HIGH_ENTROPY_NO_PARLAY`）。[^sadinle_2019_lac]
 2. **为何弃用 APS 而取 LAC（Romano et al., 2020 边界）**：APS 按降序累加概率直到超过 $\hat{q}$，理论适配高类别数任务；但在 $K=3$ 足球三分类中，确定性 APS 无随机平滑时绝大多数场次集合大小退化为 $3$，失去不确定性区分能力；若加随机化则会违背本仓契约卡可复现验签原则。[^romano_2020_aps]
@@ -80,7 +80,7 @@ Vovk & Petej (2014) 提出的 Venn-Abers 预测器对二元分类评分运行 **
 
 1. **零未来函数过滤**：`conformal_predict_1x2` 必须显式接收带时区 `cutoff_time`（或 `cutoff_sales_date`），仅截取 `kickoff_at <= cutoff_time - 3h` 的已完场正式赛前记录，并彻底剔除 `known_answer_replay=true` 事后重演场。
 2. **小样本诚实降级**：有效因果样本 `n_cal < 20` 时必须返回 `status: "insufficient_calibration"` 且 `set_size: null`（账本前 19 条亦标 `covered_lac: null` 且不更新 `alpha_t`），严禁凑数。
-3. **上下文零膨胀**：大模型推演严格禁止直接读取 `data/conformal_calibration.jsonl` 全文，只传工作区绝对路径与单场概率由 `sports-math` MCP 在内存中计算后返回 `< 0.5 KB` 紧凑 JSON；本卡归属赛前 `0` 读层（仅随按需诊断与赛后 `post-review` 查阅）。
+3. **上下文零膨胀**：大模型推演严格禁止直接读取 `data/conformal_calibration.jsonl` 全文，只传工作区绝对路径与单场概率由 `supodds-mcp` MCP 在内存中计算后返回 `< 0.5 KB` 紧凑 JSON；本卡归属赛前 `0` 读层（仅随按需诊断与赛后 `post-review` 查阅）。
 
 ---
 

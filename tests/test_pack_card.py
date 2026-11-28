@@ -31,9 +31,9 @@ _SETTLE = importlib.util.module_from_spec(_SETTLE_SPEC)
 sys.modules["settle_day_for_pack"] = _SETTLE
 _SETTLE_SPEC.loader.exec_module(_SETTLE)
 
-_SPORTS_MATH_DIR = pathlib.Path(r"C:\Users\home\.gemini\services\sports-math")
-if _SPORTS_MATH_DIR.is_dir() and str(_SPORTS_MATH_DIR) not in sys.path:
-    sys.path.insert(0, str(_SPORTS_MATH_DIR))
+_SUPODDS_MCP_DIR = _REPO_ROOT / "MCP" / "supodds-mcp"
+if _SUPODDS_MCP_DIR.is_dir() and str(_SUPODDS_MCP_DIR) not in sys.path:
+    sys.path.insert(0, str(_SUPODDS_MCP_DIR))
 
 
 @functools.lru_cache(maxsize=1)
@@ -282,8 +282,8 @@ class TestPackCardDeterministicContract(unittest.TestCase):
             self.assertEqual(audit["status"], "ok")
             self.assertTrue(audit["conservation_all_ok"])
 
-            # Consumer 2: sports-math sync_day_ledgers & bootstrap_from_repo
-            if _SPORTS_MATH_DIR.is_dir():
+            # Consumer 2: supodds-mcp sync_day_ledgers & bootstrap_from_repo
+            if _SUPODDS_MCP_DIR.is_dir():
                 import server as sm_server  # type: ignore
 
                 s_res = sm_server.sync_day_ledgers("2026-11-15", str(root))
@@ -353,7 +353,7 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         _, _, _, errs6 = _PACK.pack_payload(p6, _REPO_ROOT)
         self.assertTrue(any(e["code"] == "CONTEXT_BUCKET_AH_MISMATCH" for e in errs6))
 
-        # 7. live & known_answer_replay persistence prevents silent leakage in sports-math common.py
+        # 7. live & known_answer_replay persistence prevents silent leakage in supodds-mcp common.py
         p7 = _make_valid_payload()
         p7["meta"]["analysis_phase"] = "live"
         p7["meta"]["odds_cutoff"] = "2026-11-15T22:30:00+08:00"

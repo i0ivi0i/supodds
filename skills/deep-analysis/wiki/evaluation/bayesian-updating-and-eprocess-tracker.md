@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: 市场先验贝叶斯更新、随时有效混合 e-进程、指数遗忘 CUSUM 与 12 桶语境分层探索
-description: 说明在 sports-math MCP (v1.5.0) 与 deep-analysis / post-review 中落地的市场先验共轭 Beta 后验、12 桶语境 logit 单重收缩分层、冷桶调用方主席保护与多冲突残差探索路由（SHA-256 确定性种子 CTS 默认与 Bayes-UCB 兼容）、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界。
+description: 说明在 supodds-mcp MCP (v1.5.0) 与 deep-analysis / post-review 中落地的市场先验共轭 Beta 后验、12 桶语境 logit 单重收缩分层、冷桶调用方主席保护与多冲突残差探索路由（SHA-256 确定性种子 CTS 默认与 Bayes-UCB 兼容）、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界。
 tags:
   - bayesian-updating
   - beta-binomial
@@ -66,7 +66,7 @@ not:
 
 ## 一、核心理念与五层统计机制
 
-传统固定硬门槛（“满 5 场且 $\ge 70\%$”）存在三项结构性失真：**忽略赔率基准难度**（1.30 低赔 4/5 并无超额信息）、**逐日偷看膨胀 I 类错误**、以及**转正战法缺少持续老化雷达**。本系统通过 `sports-math` MCP 工具（`bayesian_record_outcomes`、`bayesian_health_report`、`bayesian_select_playbooks`）在零随机（或确定性 SHA-256 种子）、纯标准库下构建五层联动机制：
+传统固定硬门槛（“满 5 场且 $\ge 70\%$”）存在三项结构性失真：**忽略赔率基准难度**（1.30 低赔 4/5 并无超额信息）、**逐日偷看膨胀 I 类错误**、以及**转正战法缺少持续老化雷达**。本系统通过 `supodds-mcp` MCP 工具（`bayesian_record_outcomes`、`bayesian_health_report`、`bayesian_select_playbooks`）在零随机（或确定性 SHA-256 种子）、纯标准库下构建五层联动机制：
 
 1. **市场锚定弱先验共轭 Beta 更新（`M_0 = 4.0`）**：对按时间顺序入账且基准概率 $p_{0,i}\in[0.02, 0.98]$ 的定向样本 $y_i\in\{0,1\}$，令平均市场基准 $\bar{p}_0=\frac{1}{n}\sum p_{0,i}$，构建先验与后验 $\alpha_{\text{full}}=M_0\bar{p}_0+\sum y_i$、$\beta_{\text{full}}=M_0(1-\bar{p}_0)+\sum(1-y_i)$；由 `math.lgamma` + Lentz 连分式精确求值正则化不完全贝塔函数 $I_{\bar{p}_0}(\alpha,\beta)$，直接输出后验均值、90% 可信区间与跑赢市场后验概率 $P(\theta > \bar{p}_0)=1 - I_{\bar{p}_0}(\alpha,\beta)$。
 2. **随时有效异质基准混合博彩 e-进程（Grünwald 等 2024；Choe & Ramdas 2023）**：针对每场不同赔率难度 $p_{0,i}$，在固定凯利网格 $\Lambda=(0.10, 0.20, 0.35, 0.50)$ 上采用均匀 `1/4` 混合权重构造非负超鞅财富过程：

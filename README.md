@@ -16,7 +16,7 @@
 [![Data Engine](https://img.shields.io/badge/Pipeline-ETLX_v1.200.10-00599C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/realdatadriven/etlx)
 [![Data Ingest](https://img.shields.io/badge/Data_Ingest-Scrapling_Official-FF9500?style=for-the-badge&logo=fastapi&logoColor=white)](https://github.com/D4Vinci/Scrapling)
 [![Semantic Retina](https://img.shields.io/badge/Retina-EvoOntology_v7_22_Makers-5856D6?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/ruc-datalab/EvoOntology)
-[![Math Engine](https://img.shields.io/badge/Math-OO--EPC_FastMCP-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](https://github.com/i0ivi0i/OO-EPC-MCP)
+[![Math Engine](https://img.shields.io/badge/Math-supodds--mcp_FastMCP-FF2D55?style=for-the-badge&logo=wolframmathematica&logoColor=white)](MCP/supodds-mcp)
 [![Cognitive Graph](https://img.shields.io/badge/Knowledge_Graph-Graphify_14.1MB-00C7BE?style=for-the-badge&logo=neo4j&logoColor=white)](https://github.com/Graphify-Labs/graphify)
 
 <p align="center">
@@ -127,7 +127,7 @@ skills/
 | 车间工位 | 核心职责（高内聚） | 机械臂绑定与标准协议 | 工业标准出厂零件托盘（零耦合接口） |
 | :--- | :--- | :--- | :--- |
 | **工位 1：全权数据进货局**<br/>`skills/match-scraper` | 赛程索引抓取、20 个分析采集端点提取（`1x2d.js` 末位请求）、21 个欧指 CID + 7 个亚洲 CID 核销、单 IP 防封控频 | `Scrapling Spider` (`scripts/ingest_spider.py`) 导出 JSONL + `ETLX` 官方 `-file` 直接读取；模式一写 `meta.md` 赛程索引 | **零件托盘 1**：`data/{销售日}/meta.md` 赛程索引 + `data/{销售日}/{id}.db`（最终七表：球队基本情况/欧指/欧指变盘/亚盘/亚盘变盘/大小球/大小球变盘）+ 可选 `matchId.md` 人类简报 |
-| **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 + 操作分册 + `wiki/` 纯领域知识库（features/ 特征、playbooks/ 条件树、evaluation/ 同层评估与证据）；泊松暂停） | `evoontology` MCP（官方任务链动态分批语义接地、法定做市商名册核销与七表零截断查询，详见 `01 §1.2–1.4`；无工具调用熔断）<br/>`sports-math` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
+| **工位 3：推演大脑总装局**<br/>`skills/deep-analysis` | 纯只读全量结构化数据、去水点概率测算、10 步庄家博弈破译（主文件 + 操作分册 + `wiki/` 纯领域知识库（features/ 特征、playbooks/ 条件树、evaluation/ 同层评估与证据）；泊松暂停） | `evoontology` MCP（官方任务链动态分批语义接地、法定做市商名册核销与七表零截断查询，详见 `01 §1.2–1.4`；无工具调用熔断）<br/>`supodds-mcp` MCP (`devig_oo_epc`；`poisson_dixon_coles` 暂停)<br/>`graphify` 知识图谱 | **零件托盘 3**：**四维不可篡改【认知契约卡】** + 纯推演单场结果（胜负平、让球、点概率、比分） |
 | **工位 4：战报交付局**<br/>`skills/recommendation` | Poka-Yoke `Count(契约卡) ≡ N` 门禁、7 列表格拼装、Polymarket 真实链接核验、文末 2 串 1 优选 | 格式校验闸门（绝不折行、字段强校验、链接真实性）、原子化前置写入当日卷宗 | **零件托盘 4**：终端交付物（标准 7 列表格 + 文末【🎯 2 串 1 组合推荐】 + 卷宗审计底账） |
 | **工位 5：复盘审计局**<br/>`skills/post-review` | Evo 环境绑定与赛前探针、真实赛果抓取、1:1 胜负平+让球双列真实对账、赛前无卡漏推红线报警、四类残差归因与 OKF v0.3 战法库进化 | `skills/deep-analysis/wiki/`（OKF v0.3 唯一知识真家）+ 累计战绩账本 (`references/04-累计战绩与复盘总表.md`) + `graphify-out/graph.json` | **零件托盘 5**：真实完场对账单（含 ✅/❌/走水） + OKF v0.3 飞行手册与图谱同步 |
 
@@ -146,7 +146,7 @@ flowchart TD
     Z_GET["主会话调度 match-scraper 模式一<br/>抓取 bf_jc.txt，秒级解析并原子更新 meta.md 赛程区 (< 2秒)"]
     P1["【阶段 1：蜂群纯物理进货】<br/>派发专职搬运工 Subagent (Data Ingest Worker)<br/>ingest_spider.py 一次抓取 20 个分析采集端点并导出 JSONL<br/>20 个分析端点经 ETLX 无损入库<br/>落盘 {id}.db（简报可选）"]
     P1_GATE{"双重质检门禁核销<br/>最终七表 + 20端点分析Schema"}
-    P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference + wiki/index.md<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>sports-math 算法去水 + 10 步深度推演"]
+    P2["【阶段 2：纯逻辑首席分析师】<br/>唤醒 Chief Match Analyst<br/>读 deep-analysis 主文件 + 当前阶段 reference + wiki/index.md<br/>EvoOntology 视网膜全量解析 + Graphify 检索<br/>supodds-mcp 算法去水 + 10 步深度推演"]
     OUT["【阶段 3：终态验收与交付】<br/>阶段 2 已逐场热封存契约卡<br/>阶段 3 只写推荐段并交付标准 7 列表格 (含 Polymarket 真实链接)"]
 
     Z --> Z_NO
@@ -168,7 +168,7 @@ flowchart TD
 
 | 工具服务 | 官方仓库地址 | 官方文档 | 工业定位与核心职责 | 核心接口与技术规格 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`sports-math`** | [i0ivi0i/OO-EPC-MCP](https://github.com/i0ivi0i/OO-EPC-MCP) | [项目文档](https://github.com/i0ivi0i/OO-EPC-MCP#readme) | **纯数学与去水精算引擎**<br/>战报第 5 列法定无偏概率计算器 | `devig_oo_epc`, `poisson_dixon_coles`<br/>FastMCP 驱动；基于东京大学 Shota Goto (2026) 凸优化去水算法，0 外部 API 费用；Dixon-Coles 修正泊松依规暂停 |
+| **`supodds-mcp`** | [仓内集成 `MCP/supodds-mcp`](MCP/supodds-mcp) | [引擎文档](MCP/supodds-mcp/README.md) | **纯数学与精算统计引擎**<br/>去水、共形校准、贝叶斯多臂与日结同步 | `devig_oo_epc_batch`, `conformal_predict_1x2`, `bayesian_select_playbooks`, `sync_day_ledgers`<br/>FastMCP 纯标准库驱动；Goto (2026) OO-EPC 去水、LAC/ACI/Venn-Abers 共形校准、12 桶汤普森采样；泊松暂停 |
 | **`evo-semantic`**<br>*(evoontology)* | [ruc-datalab/EvoOntology](https://github.com/ruc-datalab/EvoOntology) | [官方文档](https://github.com/ruc-datalab/EvoOntology#readme) | **专属只读数据视网膜（眼睛）**<br/>系统看数唯一合法入口，防止大模型裸读 | `browse_semantics`, `validate_semantics`, `evolution_status`<br/>动态分批概念接地与法定做市商名册核销（详细读取门禁归 `01-看数与物理基准.md`），Mapping 路径全量字段结构化提取与 Constraint 阻断对质，闭环 `TaskTrajectory` 自动进化 |
 | **`graphify`** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | [官方文档](https://github.com/Graphify-Labs/graphify#readme) | **做市商博弈知识图谱中枢**<br/>推演前强制 Graph-First 查图反审 | `query_graph`, `get_node`, `shortest_path`, `god_nodes`, `get_community`, `get_neighbors`, `graph_stats`<br/>覆盖规约、Skill、Wiki 与论文；文档变更收尾执行官方语义增量更新 |
 | **`scrapling`** | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | [官方文档](https://scrapling.ai/) | **官方原生隐身数据采集通道**<br/>阶段 1 数据进货机械臂，穿透 WAF 反爬 | `make_request`, `open_request_session`, `browser_fetch_once`<br/>Spider 主路径配合 MCP 诊断降级；支持 `impersonate="safari184_ios"` 伪装指纹与三路端点参数分流，温和无感抓取赛程与初终倍率 |
@@ -181,15 +181,15 @@ flowchart TD
 
 ### 🔌 AI Agent 宿主 MCP 快速接入配置指南
 
-外部开发者使用 AI 运行本项目时，只需在对应客户端的 MCP 配置文件中挂载上述必备工具（以 `sports-math` 为例）：
+外部开发者使用 AI 运行本项目时，只需在对应客户端的 MCP 配置文件中挂载上述必备工具（以 `supodds-mcp` 为例）：
 
 #### 1. Claude Desktop (`claude_desktop_config.json`) / Cursor (`.cursor/mcp.json`)
 ```json
 {
   "mcpServers": {
-    "sports-math": {
+    "supodds-mcp": {
       "command": "uv",
-      "args": ["run", "--with", "mcp>=1.2.0", "path/to/OO-EPC-MCP/server.py"]
+      "args": ["run", "--with", "mcp>=1.2.0", "path/to/supodds/MCP/supodds-mcp/server.py"]
     }
   }
 }
@@ -198,24 +198,21 @@ flowchart TD
 #### 2. 爱马仕 (Hermes Agent `~/.hermes/config.yaml`)
 ```yaml
 mcp_servers:
-  sports-math:
+  supodds-mcp:
     command: python
     args:
-      - path/to/OO-EPC-MCP/server.py
+      - path/to/supodds/MCP/supodds-mcp/server.py
 ```
 
 ### ⚡ AI Agent 3 分钟极速环境装机 (Agent Quickstart)
 
-外部 AI Agent 或开发者克隆本项目后，仅需 3 步即可完成推演生产线底座搭建：
+外部 AI Agent 或开发者克隆本项目后，仅需 2 步即可完成推演生产线底座搭建（`MCP/supodds-mcp` 已内置于主仓，无需额外克隆）：
 
 ```bash
 # 1. 安装核心 Python MCP 与分析依赖
-pip install graphify "scrapling[mcp]" mcp
+pip install graphify "scrapling[mcp]" mcp pyyaml
 
-# 2. 准备数学精算引擎 (OO-EPC-MCP)
-git clone https://github.com/i0ivi0i/OO-EPC-MCP.git
-
-# 3. 安装 ETLX 引擎 (需 >= v1.200.10，支持 SQLite 方言 DDL)
+# 2. 安装 ETLX 引擎 (需 >= v1.200.10，支持 SQLite 方言 DDL)
 # 从 https://github.com/realdatadriven/etlx/releases 下载对应系统架构的二进制包，放入 PATH 环境变量
 ```
 

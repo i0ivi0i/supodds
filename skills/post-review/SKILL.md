@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<8 KB` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 含半场）+ 扁平单调 `mcp/sports-math` `sync_day_ledgers`（1 调完成 Conformal + Bayesian 入账与紧凑 Health 体检，免手抄 30 条 JSON）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
+- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<8 KB` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 含半场）+ 扁平单调 `mcp/supodds-mcp` `sync_day_ledgers`（1 调完成 Conformal + Bayesian 入账与紧凑 Health 体检，免手抄 30 条 JSON）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
 
 ### 步骤 5～8：差量统计、7 列表报告与单写者落盘（归属 `references/02` & `04`）
 
