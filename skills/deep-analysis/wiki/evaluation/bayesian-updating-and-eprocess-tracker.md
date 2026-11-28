@@ -1,7 +1,7 @@
 ---
 type: Concept
 title: 市场先验贝叶斯更新、随时有效混合 e-进程、指数遗忘 CUSUM 与 12 桶语境分层探索
-description: 说明在 sports-math MCP (v1.4.0) 与 deep-analysis / post-review 中落地的市场先验共轭 Beta 后验、12 桶语境 logit 单重收缩分层、多冲突残差探索路由（Bayes-UCB 默认与 SHA-256 确定性种子 CTS）、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界。
+description: 说明在 sports-math MCP (v1.5.0) 与 deep-analysis / post-review 中落地的市场先验共轭 Beta 后验、12 桶语境 logit 单重收缩分层、冷桶调用方主席保护与多冲突残差探索路由（SHA-256 确定性种子 CTS 默认与 Bayes-UCB 兼容）、Grünwald/Choe-Ramdas 随时有效检验及 Page-CUSUM 战法老化预警边界。
 tags:
   - bayesian-updating
   - beta-binomial
@@ -13,7 +13,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-27T07:15:00Z"
+  at: "2026-11-28T05:35:00Z"
 sources:
   - id: choe_2023_eprocess
     resource: https://arxiv.org/abs/2110.00115v6
@@ -48,7 +48,7 @@ sources:
 not:
   - term: 在终局 1X2 胜平负裁决、推荐主/次选或赛后 e-进程评分中引入无种子随机抽签
     why: 终局 1X2 结论若掺入无种子随机性会破坏契约卡可复现性与零 Shell 验签；且足球赛后提供完整公开赛果，不需在主结论上随机牺牲准确率。
-    instead: "终局 1X2 裁决保持 100% 确定性；仅在 wiki_scan.matched >= 3 的多树冲突局允许通过 bayesian_select_playbooks 的 Bayes-UCB（默认确定性上分位数）或带 SHA-256 确定性种子的 contextual_ts 为次/对立挑战席（residual_seat）执行受控探索排座。"
+    instead: "终局 1X2 裁决保持 100% 确定性；在 wiki_scan.matched >= 3 的多树冲突局默认通过带 SHA-256 确定性种子（seed_key=matchId）的 contextual_ts（兼容 Bayes-UCB）为次/对立挑战席（residual_seat）执行受控探索排座，同时在冷桶（非 DRIFT_ALERT 候选 max(n_context) < 3）保护调用方盘赔首位主树不被跨桶全局高频样本覆盖。"
   - term: 在赛前推演阶段直接拿历史战法后验胜率叠加或覆盖平博 OO-EPC 基准概率（Double Counting）
     why: 公开战绩与常见市场信号大多已被尖锐收盘赔率消化，赛前强行叠加历史胜率修正概率会引发重复计价与偏差放大。
     instead: "绝不拿历史胜率修正 OO-EPC 1X2 概率；仅允许在 post-review 赛后全信息体检与 wiki_scan.matched >= 3 多冲突局中调用 bayesian_select_playbooks 作主/次/影子战法树排座参考。"
@@ -76,7 +76,7 @@ not:
    $$R_t^-(\lambda)=\max\left(1.0,\, R_{t-1}^-(\lambda)\left(1-\lambda\frac{y_t-p_{0,t}}{1-p_{0,t}}\right)\right),\qquad D_t^- = \frac{1}{4}\sum_{\lambda\in\Lambda} R_t^-(\lambda),$$
    使过去累积的高连胜垫层不会掩盖近期庄家反制造成的系统性失灵。[^macri_2025_dynamic]
 4. **纯 1X2 单/双选口径边界、草稿纯影子收集与诚实冷启动**：`wiki_hits[].direction` 与赛前冻结 `wiki_scan.shadow_candidates[]` 支持对纯 1X2 单选（`主胜`/`平`/`客胜`）及 1X2 双选（`主不败` 按 $\pi_H+\pi_D$、`客不败` 按 $\pi_A+\pi_D$，自举聚合上限封顶 `1.0 - 1e-6` 后经基准夹逼）自动映射 OO-EPC `p_baseline`（写入 `observation_role`: `primary | residual | shadow`）；`wiki_scan.shadow_candidates[]` 同步接纳两类记录——① `matched >= 3` 时未采纳的纯 1X2 `playbooks/*.md` 候选，② 任意场次命中 `wiki/index.md#四` 显式 1X2 验收型草稿（`H1/H3/H4/H5/H6`）的 `{page: "H<k>", direction}` 纯影子追踪条目（绝不传入 `bayesian_select_playbooks.candidate_ids`，亦由 `sync_day_ledgers` 自动按 `observation_role: "shadow"` 无偏入账）；纯亚盘型草稿（`H2/H7`）与纯亚盘方向 `受让不败`/`让球方` 及 `仅降信心` 严格跳过 1X2 自动累算（实盘入账遇非空不支持方向返回 `UNSUPPORTED_DIRECTION` 结构化跳过）；既有 `H1–H7` 无逐场结构化卡密期的历史计数仅作冷启动信息备注保留，不倒推捏造历史基准。
-5. **12 桶语境留一平滑 logit 收缩分层、草稿双席隔离与紧凑体检（v1.5+）**：将每场规范化至 `4×3 = 12` 个语境桶 `context_bucket = "{league_tier}:{ah_tier}"`（`top5 | continental_cup | national_team | other_domestic` × `even_shallow (<0.75) | mid (0.75–1.0) | deep (>=1.25)`）。为彻底消除单条样本双重计分与 `0/1 → 0.02` logit 过罚悬崖，跨桶迁移严格采用**留当前桶外（leave-context-out）共轭平滑 logit 偏移**（Hong 等 2022）：令桶外样本 $n_{\text{other}}=n_{\text{global}}-n_c$、$s_{\text{other}}=s_{\text{global}}-s_c$ 及桶外均值基准 $g_{\text{other}}$，仅当 $n_{\text{other}}>0$ 时先作共轭平滑 $\tilde{p}_{\text{other}}=(s_{\text{other}}+M_0 g_{\text{other}})/(n_{\text{other}}+M_0)$（`M_0=4.0`），再计算 $\delta_{\text{logit}}=\text{logit}(\tilde{p}_{\text{other}})-\text{logit}(g_{\text{other}})$（$n_{\text{other}}=0$ 时 $\delta_{\text{logit}}=0$），语境先验中心 $\mu_{0,c} = \text{clip}(\sigma(\text{logit}(p_{0,c,\text{anchor}}) + \delta_{\text{logit}}), 0.02, 0.98)$，进而更新当前桶共轭后验 $\text{Beta}(M_{\text{ctx}}\mu_{0,c}+s_c,\, M_{\text{ctx}}(1-\mu_{0,c})+n_c-s_c)$（`M_ctx=4.0`）。在 `wiki_scan.matched >= 3` 的多冲突局，强制传入纯 `playbooks/*.md` 候选并在严格因果历史（`row.cutoff_time < row.kickoff_at` 且 `row.kickoff_at <= cutoff_time - 3h`）上运行 `bayesian_select_playbooks`：引擎层同时将 `entity_type == "draft"` 隔离出 `primary_seat` 与 `residual_seat`（当存在非草稿候选时），`primary_seat` 按 `posterior_mean_c - p_0c_anchor` 扣减 `DRIFT_WATCH (-0.05)` / `DRIFT_ALERT (-0.15)` 惩罚作稳健利用；`residual_seat` 优先排除 `DRIFT_ALERT`，默认用 **Bayes-UCB 90% 分位超额**（`beta_ppf(0.90, a_c, b_c) - p_0c_anchor`，Kaufmann 等 2012）或可选 **SHA-256 确定性种子 Contextual Thompson Sampling**（`contextual_ts`，Russo 等 2018），冷启动同分按 `candidate_ids` 调用方顺序破平（`tie_break_policy: "caller_order"`），未采纳的纯 1X2 单/双选候选冻结为 `shadow` 并在赛后做全信息反事实更新。`bayesian_health_report` 默认 `include_contexts=False`，仅输出全局/`role_counts`/`context_counts`（`<=12` 桶），传显式 `context_bucket` 时自动展开该桶 `contexts` 下钻。[^russo_2018_ts][^kaufmann_2012_bayes_ucb][^hong_2022_hierarchical]
+5. **12 桶语境留一平滑 logit 收缩分层、草稿双席隔离与紧凑体检（v1.5+）**：将每场规范化至 `4×3 = 12` 个语境桶 `context_bucket = "{league_tier}:{ah_tier}"`（`top5 | continental_cup | national_team | other_domestic` × `even_shallow (<0.75) | mid (0.75–1.0) | deep (>=1.25)`）。为彻底消除单条样本双重计分与 `0/1 → 0.02` logit 过罚悬崖，跨桶迁移严格采用**留当前桶外（leave-context-out）共轭平滑 logit 偏移**（Hong 等 2022）：令桶外样本 $n_{\text{other}}=n_{\text{global}}-n_c$、$s_{\text{other}}=s_{\text{global}}-s_c$ 及桶外均值基准 $g_{\text{other}}$，仅当 $n_{\text{other}}>0$ 时先作共轭平滑 $\tilde{p}_{\text{other}}=(s_{\text{other}}+M_0 g_{\text{other}})/(n_{\text{other}}+M_0)$（`M_0=4.0`），再计算 $\delta_{\text{logit}}=\text{logit}(\tilde{p}_{\text{other}})-\text{logit}(g_{\text{other}})$（$n_{\text{other}}=0$ 时 $\delta_{\text{logit}}=0$），语境先验中心 $\mu_{0,c} = \text{clip}(\sigma(\text{logit}(p_{0,c,\text{anchor}}) + \delta_{\text{logit}}), 0.02, 0.98)$，进而更新当前桶共轭后验 $\text{Beta}(M_{\text{ctx}}\mu_{0,c}+s_c,\, M_{\text{ctx}}(1-\mu_{0,c})+n_c-s_c)$（`M_ctx=4.0`）。在 `wiki_scan.matched >= 3` 的多冲突局，强制传入纯 `playbooks/*.md` 候选并在严格因果历史（`row.cutoff_time < row.kickoff_at` 且 `row.kickoff_at <= cutoff_time - 3h`）上运行 `bayesian_select_playbooks`：引擎层将 `entity_type == "draft"` 隔离出 `primary_seat` 与 `residual_seat`（当存在非草稿候选时）；当非 `DRIFT_ALERT` 候选在当前桶的最大观测数 `max(n_context) < 3`（`cold_bucket: true`）时，`primary_seat` 保留调用方按当场盘赔匹配度排序的首个非 `DRIFT_ALERT` 战法（防跨桶全局高频战法垄断稀疏桶主席），一旦桶内任一健康战法累积 `n_context >= 3`（暖桶），则切换由 `posterior_mean_c - p_0c_anchor` 扣减 `DRIFT_WATCH (-0.05)` / `DRIFT_ALERT (-0.15)` 惩罚稳健主导 `primary_seat`；`residual_seat` 优先排除 `DRIFT_ALERT`，Stage 2 默认启用 **SHA-256 确定性种子 Contextual Thompson Sampling**（`mode="contextual_ts"`，`seed_key="{matchId}"`，Russo 等 2018；保留 **Bayes-UCB 90% 分位超额** `beta_ppf(0.90, a_c, b_c) - p_0c_anchor` 兼容，Kaufmann 等 2012），同分按 `candidate_ids` 调用方顺序破平（`tie_break_policy: "caller_order"`），未采纳的纯 1X2 单/双选候选冻结为 `shadow` 并在赛后做全信息反事实更新。`bayesian_health_report` 默认 `include_contexts=False`，仅输出全局/`role_counts`/`context_counts`（`<=12` 桶），传显式 `context_bucket` 时自动展开该桶 `contexts` 下钻。[^russo_2018_ts][^kaufmann_2012_bayes_ucb][^hong_2022_hierarchical]
 
 ## 二、生命周期状态流转口径（唯一引用 `01-论文与庄家复盘.md` 步骤 4.6）
 

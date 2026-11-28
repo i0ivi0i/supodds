@@ -499,6 +499,34 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         _, _, _, errs_tgt = _PACK.pack_payload(p_tgt, _REPO_ROOT, output_override=wrong_path)
         self.assertTrue({"TARGET_MATCH_ID_MISMATCH", "TARGET_SALES_DATE_MISMATCH"} <= {e["code"] for e in errs_tgt})
 
+    def test_stage2_skill_wiring_contextual_ts_and_anti_leak_contract(self) -> None:
+        skill_path = _REPO_ROOT / "skills" / "deep-analysis" / "SKILL.md"
+        skill_text = skill_path.read_text(encoding="utf-8")
+        self.assertLessEqual(len(skill_text.splitlines()), 120)
+        self.assertGreaterEqual(skill_text.count("contextual_ts"), 2)
+        self.assertEqual(skill_text.count("被动抬高w_fair"), 2)
+        self.assertIsNone(re.search(r"\b\d{7}\b", skill_text))
+
+        # U4 happy path: contextual_ts + venn_abers_overlap=False + away upset primary with consistent AH
+        p_cts = _make_valid_payload()
+        p_cts["wiki_scan"]["exploration_mode"] = "contextual_ts"
+        p_cts["picks"]["1x2_primary"] = "负"
+        p_cts["picks"]["1x2_secondary"] = "平"
+        p_cts["picks"]["ah"] = "亚美尼亚 -0.25"
+        p_cts["decision"]["conformal"]["venn_abers_overlap"] = False
+        rcpt_cts, _, _, errs_cts = _PACK.pack_payload(p_cts, _REPO_ROOT)
+        self.assertEqual(errs_cts, [])
+        self.assertIsNotNone(rcpt_cts)
+        assert rcpt_cts is not None
+        self.assertIs(rcpt_cts["final_answer"]["verdict"]["venn_abers_overlap"], False)
+
+        # U4 legacy compatibility: existing archived bayes_ucb cards on 2026-11-26 & 2026-11-27 pass audit
+        for s_date in ("2026-11-26", "2026-11-27"):
+            if (_REPO_ROOT / "data" / s_date / "meta.md").is_file():
+                aud = _SETTLE.run_day(_REPO_ROOT, s_date, "audit")
+                self.assertEqual(aud["status"], "ok", f"audit failed on {s_date}")
+                self.assertTrue(aud["conservation_all_ok"], f"conservation failed on {s_date}")
+
 
 def _extract_sql_blocks(md_text: str) -> list[str]:
     return [m.group(1).strip() for m in re.finditer(r"```sql\s*\n(.*?)\n```", md_text, flags=re.DOTALL)]
@@ -554,7 +582,7 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
     conn.executemany(
         "INSERT INTO 欧指 VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         [
-            ("9990001", 2, "必发", 2.90, 3.20, 2.25, 99.1, 3.45, 3.30, 2.42, 99.4),
+            ("9990001", 2, "必发", 2.06, 3.95, 3.10, 94.2, 2.12, 4.10, 3.40, 99.0),
             ("9990001", 80, "澳彩", 2.83, 3.18, 2.25, 92.1, 2.90, 3.10, 2.35, 92.4),
             ("9990001", 177, "平博", 3.05, 3.06, 2.46, 94.2, 3.20, 3.14, 2.47, 96.5),
             ("9990001", 281, "Bet365", 3.10, 3.20, 2.30, 94.5, 3.40, 3.25, 2.20, 94.8),
@@ -563,9 +591,10 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
         ],
     )
     euro_rows = [
-        (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.90, 3.20, 2.25),
-        (2, "必发", "1x2d.js", "2026-11-15 19:30:00", 3.50, 3.25, 2.10),
-        (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 3.45, 3.30, 2.42),
+        # CID 2: thin early open (booksum 1.0613 > 1.052632) -> liquid intraday (booksum 1.0064) -> latest
+        (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.06, 3.95, 3.10),
+        (2, "必发", "1x2d.js", "2026-11-15 19:30:00", 2.00, 3.90, 4.00),
+        (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 2.12, 4.10, 3.40),
         (80, "澳彩", "1x2d.js", "2026-11-14 18:00:00", 2.83, 3.18, 2.25),
         (80, "澳彩", "1x2d.js", "2026-11-15 21:10:00", 2.90, 3.10, 2.35),
         (281, "Bet365", "1x2d.js", "2026-11-14 18:00:00", 3.10, 3.20, 2.30),
@@ -653,7 +682,7 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
 class TestSqlTemplatesEquivalence(unittest.TestCase):
     EXPECTED_COLS = [
         ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因"],
-        ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向"],
+        ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "有效初盘t_liq", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘主水", "初盘客水", "同盘高水时间", "同盘最高上盘水", "谷点时间", "谷点上盘水", "谷点距最新h", "亚盘主低客高", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘上盘水", "最新让球方向", "最新时间", "最新盘口", "最新主水", "最新客水", "最新上盘水", "最新下盘水", "最新距开球h", "delta_w_late"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘大球", "初盘小球", "同盘高水时间", "同盘最高大球", "谷点时间", "谷点大球", "谷点距最新h", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘大球", "最新时间", "最新盘口", "最新大球", "最新小球", "最新距开球h", "delta_over_late"],
         ["机构编号", "机构", "变盘时间", "主水", "盘口", "客水", "上盘水", "下盘水"],
@@ -691,6 +720,13 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     cur_results.append((cols, rows))
 
                 if phase == "prematch":
+                    # Q2 CID 2: thin t0 -> liquid intraday t_liq; non-CID 2 rows emit None
+                    q2_by_cid = {r[1]: dict(zip(cur_results[1][0], r)) for r in cur_results[1][1]}
+                    self.assertLessEqual(len(q2_by_cid), 21)
+                    self.assertEqual(q2_by_cid[2]["初盘t0"], "11-14 18:00:00 2.06/3.95/3.1")
+                    self.assertEqual(q2_by_cid[2]["有效初盘t_liq"], "11-15 19:30:00 2.0/3.9/4.0")
+                    for non_bf_cid in (80, 177, 281, 545, 1129):
+                        self.assertIsNone(q2_by_cid[non_bf_cid]["有效初盘t_liq"])
                     # Q3 CID 47: 最新距开球h MUST be +0.7h (no -8.0h timezone drift!), delta_w_late = +0.19, CID 48 empty slot present
                     q3_by_cid = {r[0]: dict(zip(cur_results[2][0], r)) for r in cur_results[2][1]}
                     self.assertEqual(len(q3_by_cid), 7)
@@ -720,8 +756,56 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                         ocur = conn.execute(oq)
                         ocols = [d[0] for d in ocur.description]
                         orows = ocur.fetchall()
-                        self.assertEqual(cur_results[idx][0], ocols, f"Q{idx + 1} ({phase}) cols != HEAD")
-                        self.assertEqual(cur_results[idx][1], orows, f"Q{idx + 1} ({phase}) rows != HEAD")
+                        ccols, crows = cur_results[idx]
+                        if idx == 1 and "有效初盘t_liq" in ccols and "有效初盘t_liq" not in ocols:
+                            drop_i = ccols.index("有效初盘t_liq")
+                            ccols = [c for i, c in enumerate(ccols) if i != drop_i]
+                            crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
+                        self.assertEqual(ccols, ocols, f"Q{idx + 1} ({phase}) cols != HEAD")
+                        self.assertEqual(crows, orows, f"Q{idx + 1} ({phase}) rows != HEAD")
+
+            # Edge cases for CID 2 t_liq: (a) already liquid at r0=1, (b) never reaches >=95% return
+            q2_pre = blocks[1].replace("{evidence_cutoff_at}", "2026-11-15T21:21:00+08:00").replace("{analysis_phase}", "prematch")
+            conn.execute("DELETE FROM 欧指变盘 WHERE 机构编号=2")
+            conn.executemany(
+                "INSERT INTO 欧指变盘 VALUES (?,?,?,?,?,?,?)",
+                [
+                    (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.85, 3.30, 2.80),
+                    (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 3.45, 3.30, 2.42),
+                ],
+            )
+            cur_liq0 = conn.execute(q2_pre)
+            cols_liq0 = [d[0] for d in cur_liq0.description]
+            r2_liq0 = {r[1]: dict(zip(cols_liq0, r)) for r in cur_liq0.fetchall()}[2]
+            self.assertEqual(r2_liq0["有效初盘t_liq"], r2_liq0["初盘t0"])
+
+            conn.execute("DELETE FROM 欧指变盘 WHERE 机构编号=2")
+            conn.executemany(
+                "INSERT INTO 欧指变盘 VALUES (?,?,?,?,?,?,?)",
+                [
+                    (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.06, 3.95, 3.10),
+                    (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 2.10, 3.80, 3.10),
+                ],
+            )
+            cur_none = conn.execute(q2_pre)
+            cols_none = [d[0] for d in cur_none.description]
+            rows_none = cur_none.fetchall()
+            self.assertEqual(len(rows_none), 6)
+            self.assertIsNone({r[1]: dict(zip(cols_none, r)) for r in rows_none}[2]["有效初盘t_liq"])
+
+            # (c) trailing duplicate r0=rc snapshot row when first-liquid is the final distinct price -> NULL (no false Δp_BF=0)
+            conn.execute("DELETE FROM 欧指变盘 WHERE 机构编号=2")
+            conn.executemany(
+                "INSERT INTO 欧指变盘 VALUES (?,?,?,?,?,?,?)",
+                [
+                    (2, "必发", "1x2d.js", "2026-11-14 18:00:00", 2.06, 3.95, 3.10),
+                    (2, "必发", "1x2d.js", "2026-11-15 19:30:00", 2.00, 3.90, 4.00),
+                    (2, "必发", "1x2d.js", "2026-11-15 21:00:00", 2.00, 3.90, 4.00),
+                ],
+            )
+            cur_dup = conn.execute(q2_pre)
+            cols_dup = [d[0] for d in cur_dup.description]
+            self.assertIsNone({r[1]: dict(zip(cols_dup, r)) for r in cur_dup.fetchall()}[2]["有效初盘t_liq"])
         finally:
             conn.close()
 
