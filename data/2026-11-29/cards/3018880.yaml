@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "3018880", evo_task_id: "task_5cbbac2a6f4b420cb9831506b1ae0a72", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018880.db", db_sha256: "046F4FD273BDC6483D359668647C0B412655BCAFF1404B873FB55B6CC342E3D8" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日018 | 3018880 | 霍芬海姆 vs 奥格斯堡 | 开球 2026-11-30 00:30 | 分析 2026-11-29 20:08
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 霍芬海姆 -0.5
+      ou: 首选大3.75; 次选小3.75
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 52.8% / 平 20.8% / 负 26.4%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 识破初盘-1.0穿盘幻觉退守-0.5低水新平衡,隔离体彩1.51孤立杀水,在共形|C|=3高熵局封顶中信心并走胜负两头
+    - 6主5客伤停(各缺3中卫)->欧20/20全升+亚-1.0退-0.5+大球3.75低水->退后5/7主低水贴合w_fair 0.90->未达0/7解绑线->保胜/-0.5,次选负,信心封中
+    doubts:
+    - head-fake已被零回吐证伪;竞争解释为false-favorite-trap/H4(3.75对攻下主队残阵防线崩盘打出2:2或1:2/2:3),且VA D[0.28,0.29]>A提示2:2冷平真空
+    contradictions:
+    - 欧-亚一致(0.86贴合公允0.90);亚-大存在退盘vs3.75大球张力;欧-大一致指向分胜负;引Constantinou/Levitt/Dmochowski纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 共形|C|=3禁串关+缺首发+2:2冷平风险;六问:1见连退后-0.5低水企稳2错在2:2平或防崩3平最弱(20.8%)4矛盾在退盘vs低水5缺首发不重仓可止6负对冲>=15%
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018880'
+      league: 德甲
+      homeTeam: 霍芬海姆
+      awayTeam: 奥格斯堡
+      kickoffTime: 2026-11-30 00:30
+      analysisTime: 2026-11-29 20:08
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit初选head-fake被not:#1(零回吐+平博-7.74pp)证伪;顺位multi-book主树胜出,false-favorite次席压信心至中并限-0.5
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/false-favorite-trap.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主胜
+      - page: H4
+        direction: 客不败
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 隔离体彩1129(not:#2);核not:#4仅退后平衡非强紧水
+      trigger: 体彩1.51vs平博1.87背离,外围-0.5@0.83-0.86与52.75%吻合
+      effect: 隔离体彩噪音,确认-0.5低水新平衡保主胜首选
+    - role: residual
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 三项not均未触发(欧全升+3.75大球+连退0.5档)
+      trigger: 初盘-1.0退-0.5,平博-7.74pp,皇冠-0.75@1.05配3.75大球
+      effect: 未达0/7低水解绑线,压信心至中、弃-0.75、次选配负
+    - role: feature
+      page: features/handicap-tier-taxonomy.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 结合主客各缺3中卫攻防底牌,未机械套盘深浅(not:#1)
+      trigger: 主流定格中盘(-0.5)no_refund+3.75奇偶锁(2:1/3:1/3:2/2:3)
+      effect: 锁定-0.5生死盘属性及大球分胜负奇偶边界
+    market_vector:
+      ah_line_water: 47平博1.0@0.96/0.86->0.75@0.81->0.5@0.86/1.05; 3皇冠1.0@0.97->0.75@1.05/0.84; 1澳彩0.75@0.87->0.5@0.83/1.01
+      euro_1x2: 177平博1.61/4.81/4.28->1.88/4.53/3.55->1.87/4.59/3.66; 115威廉1.67->1.80; 545皇冠1.64->1.84
+      ou_line_water: 47平博3.75@0.93/0.85->1.04->0.91/1.00; 3皇冠3.75@0.98->0.88/1.00; 1澳彩3.75@0.98->0.85/0.95
+      tier_divergence: 尖锐177(1.87)、必发2(1.88,99.75%)与商业281/545(1.80-1.84)同向全升主胜; 体彩1129逆势1.53->1.51孤立杀水
+      tension_scalars:
+        delta_p_pin: -7.7%
+        revert_ratio: '0%(跨档退盘无回吐) | delta_w_late: +0.00(47)/+0.01(1) | delta_over_late: +0.02(47)/-0.02(1)'
+        ah_euro_gap: -3.6%(平博-0.5实水0.86 vs 公允0.90贴合)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_5cbbac2a6f4b420cb9831506b1ae0a72
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018880.db
+      db_sha256: 046F4FD273BDC6483D359668647C0B412655BCAFF1404B873FB55B6CC342E3D8
+      odds_cutoff: '2026-11-29T19:45:21+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 12, observed_rows: 12, state: "present", event_id: "q1_3018880", count_event_id: "q1_3018880", result: "ok; truncated=false; 1信息+11伤停+0阵容(valid_empty)" }
+        - { dimension: "欧指静态21CID", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018880", count_event_id: "q2_3018880", result: "ok; truncated=false; FULL(21/21)" }
+        - { dimension: "欧指变盘1x2d.js核心5家M4", table: "欧指变盘", expected_rows: 79, observed_rows: 79, state: "present", event_id: "q7_3018880", count_event_id: "q2_3018880", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018880", count_event_id: "q3_3018880", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧", table: "亚盘变盘", expected_rows: 53, observed_rows: 53, state: "present", event_id: "q5_3018880", count_event_id: "q3_3018880", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018880", count_event_id: "q4_3018880", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧", table: "大小球变盘", expected_rows: 29, observed_rows: 29, state: "present", event_id: "q6_3018880", count_event_id: "q4_3018880", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018880+2026-11-29 20:08
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21)欧指+7/7亚盘+7/7大小球，最新至2026-11-29 19:42(距开球4.8h)
+        injury_source: DB伤停11行(主6含3中卫/客5含3中卫); 阵容0行[阵容未发布]
+    decision:
+      context:
+        injury_verification: 主6伤停(含赫拉纳克/哈达里/卡巴克3中卫+冈德里)vs客5伤停(含班克斯/玛斯玛/古维勒乌3中卫+穆涅);阵容0行未发
+        motivation: 德甲常规赛对攻局，双方防线同步残缺以盘赔定价为准
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选主胜(平博52.75%配-0.5低水自洽); 次选客胜(19/20降客赔+3.75对攻分胜负)
+        margin: 亚盘落霍芬海姆-0.5生死盘(避皇冠-0.75@1.05满水); 防1球小胜及对攻失守
+        total_goals: 首选大3.75(7/7死守3.75大水压至0.83-0.91+双方缺6中卫); 次选小3.75
+      probabilities:
+        home: 0.5275
+        draw: 0.2084
+        away: 0.2641
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.636,0.667]/D[0.280,0.292]/A[0.071,0.250]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘深盘(-1.0)连退至中盘(-0.5)no_refund;退后5/7主低水(0.83-0.87)贴合公允0.90,皇冠马会-0.75高水难穿'
+      evidence: q3/q5:47平博11-09 1.0@0.96->11-12 0.75@0.81->11-29 16:49 0.5@0.88->19:39 0.5@0.86(delta_w_late=0.00,same_line_trough_found);主低客高5/7,w_fair(-0.5)=0.896
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21 FULL,非体彩20/20全升主胜(0降/20升)19降客胜;平博-7.74pp但仍52.75%居首,体彩1129逆降1.51剪刀差孤立'
+      evidence: q2/q7:177平博1.61->1.88(16:49)->1.87/4.59/3.66(52.75%/20.84%/26.41%);2必发1.71(t_liq)->1.88(99.75%);80澳彩1.58->1.83/3.05;1129体彩1.53->1.51
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7全周期死守3.75超大球且大水普降0.83-0.91,指向双方防线残缺的高比分对攻格局'
+      evidence: q4/q6:47平博3.75@0.93->1.04->0.89(18:52)->0.91(delta_over_late=+0.02);1澳彩0.98->0.85(-0.02);3皇冠0.98->0.88(+0.02);8Bet365 0.95->0.88
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲开放对攻背景,大幅退盘高熵局中过往积分战绩权重衰减(Ren&Susnjak),按庄家三盘即时定价主权接管并防热手偏误
+      evidence: q1:3018880德甲霍芬海姆vs奥格斯堡,开球11-30 00:30;Tversky小数定律与Gilovich热手审计下不追早盘一球名气溢价
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核];主6伤停(3中卫)vs客5伤停(3中卫),标【定价已消化】'
+      evidence: q1:主缺冈德里/卡特/沃特伯格/赫拉纳克/哈达里/卡巴克(禁),客缺穆涅/汉诺/班克斯/玛斯玛/古维勒乌;Liang(2026)唯一归属不重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(0.86贴合公允0.90);亚-大存在退盘vs3.75大球张力;欧-大一致指向分胜负;引Constantinou/Levitt/Dmochowski纠偏'
+      evidence: 退至-0.5后欧亚均衡(Constantinou),但-1.0->-0.5+3.75暗示上盘难大穿(Levitt/Feng);Dmochowski示体彩逆势降赔无外围同向调水不构成追热依据
+    - step: 8
+      name: 变动
+      answer: 11-29 15:37-16:56三市场共振:平博/必发/皇冠欧指急升+5家亚盘齐退-0.5+大球压水;此后-0.5低水企稳,体彩滞后脱钩
+      evidence: q5/q6/q7:16:42-16:56 47/8/1/12/42集体退0.5,16:49平博1.88见顶后微回1.87,19:21-19:42五家稳守0.5@0.83-0.87无再退
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]主胜52.75%配5/7低水-0.5居首;次选对质VA D>A且平4.59真空,但3.75超大球+客胜26.41%(+5.35pp)更强取负;共形|C|=3限中信心'
+      evidence: OO-EPC主52.75%/客26.41%/平20.84%;conformal |C|=3(HIGH_ENTROPY_NO_PARLAY),VA H[0.636,0.667]/D[0.280,0.292]/A[0.071,0.250];前后台胜/-0.5自洽
+    - step: 10
+      name: 风险
+      answer: 共形|C|=3禁串关+缺首发+2:2冷平风险;六问:1见连退后-0.5低水企稳2错在2:2平或防崩3平最弱(20.8%)4矛盾在退盘vs低水5缺首发不重仓可止6负对冲>=15%
+      evidence: F1亚盘再退-0.25或-0.5涨水>=0.98;F2平博去水主胜<48%或临场主锋线突缺;高平4.59与VA D>A为主要未对冲冷门尾巴
+    mechanism:
+      graph_genes: '[战法07 false-favorite-trap, H4, 深盘连退吸筹与防线崩盘剪刀差, Liang 2026因果归属, Zero-EV Net Water] | 演绎链：主客共缺6中卫->一球连退半球+3.75压大水->外围-0.5低水与52.75%自洽->隔离体彩保胜配负'
+      contract_card:
+        selection_and_exclusion: 首推胜(平博52.75%且退后5/7家-0.5低水0.83-0.87自洽);次选负(客胜26.41%领跑平20.84%达5.57pp且19/20降客配3.75分胜负);排除平居前因3.75大球压平但保留2:2风险
+        key_decision: 识破初盘-1.0穿盘幻觉退守-0.5低水新平衡,隔离体彩1.51孤立杀水,在共形|C|=3高熵局封顶中信心并走胜负两头
+        bookmaker_hypothesis: 【假设】伤停曝光后聪明资金砸客不败迫使庄家从-1.0连退至-0.5并拉升客胜赔付防守,退至-0.5后低水0.83-0.86系新均衡控赔以对冲双方互捅下霍芬海姆1球小胜
+        competing_explanation: head-fake已被零回吐证伪;竞争解释为false-favorite-trap/H4(3.75对攻下主队残阵防线崩盘打出2:2或1:2/2:3),且VA D[0.28,0.29]>A提示2:2冷平真空
+        net_payout_logic: 【假设】退至-0.5@0.86后主胜筹码门槛降低,若霍芬海姆2:1/3:2险胜则-0.5与主胜双赔;皇冠挂-0.75@1.05满水拒担净胜2球风险,4.59高平与3.66客胜分流下盘敞口
+        evo_block: 【无违背·全量通过】21/21条severity:block约束全核验(7表0截断/时间ASC/24h同盘谷点/OO-EPC去水);1129体彩1.51 vs 177平博1.87剪刀差-0.36已物理隔离
+        derivation_chain: 6主5客伤停(各缺3中卫)->欧20/20全升+亚-1.0退-0.5+大球3.75低水->退后5/7主低水贴合w_fair 0.90->未达0/7解绑线->保胜/-0.5,次选负,信心封中
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘失守-0.5低水防线再退-0.25或涨水至满水
+      metric: 平博47/澳彩1/Bet365 8亚盘盘口与主水
+      trigger: 主流>=4/7退至-0.25或-0.5主水>=0.98
+      deadline: 2026-11-30 00:15
+      source: 亚盘变盘
+    - id: F2
+      statement: 首发公布后主队进攻核心意外缺阵且平博去水主胜跌破50%
+      metric: 平博177 OO-EPC主胜概率及首发名单
+      trigger: 平博去水主胜<48.0%(欧主胜>=2.02)或主攻击手临场缺阵
+      deadline: 2026-11-30 00:15
+      source: 欧指变盘+球队基本情况
+    premortem:
+      failed_because: 这场比赛最后输了，是因为双方各缺3名中卫的对攻局在3.75超大球节奏下演变成2:2高比分握手言和，命中4.59高平真空与VA平局区间优势，导致主胜与客胜双选同时踏空。

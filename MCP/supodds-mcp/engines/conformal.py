@@ -154,6 +154,10 @@ class ConformalEngine:
             "max_other_hi_class": None,
             "top1_lo_vs_other_max_hi_gap": None,
             "top1_lo_vs_other_max_hi_overlap": None,
+            "runner_up_class": None,
+            "runner_up_strict_dominance": None,
+            "runner_up_overlap": None,
+            "runner_up_vs_raw_second_reversal": None,
         }
 
     @classmethod
@@ -255,6 +259,7 @@ class ConformalEngine:
                 "mondrian": {
                     "class_counts": cls_counts,
                     "class_cov": {c: None for c in cls.CLASSES},
+                    "draw_under_coverage_z": None,
                     "draw_under_coverage_alert": False,
                 },
                 "venn_abers": cls._unready_venn_abers(
@@ -278,11 +283,19 @@ class ConformalEngine:
             c: round(cls_hits[c] / cls_counts[c], 4) if cls_counts[c] > 0 else None
             for c in cls.CLASSES
         }
-        draw_alert = bool(
+        p0_draw = 1.0 - alpha_t
+        draw_z: Optional[float] = None
+        draw_alert = False
+        if (
             cls_counts["D"] >= min_class_cal
-            and cls_cov["D"] is not None
-            and cls_cov["D"] < (1.0 - alpha_t - 0.15)
-        )
+            and cls_counts["D"] > 0
+            and 0.0 < p0_draw < 1.0
+        ):
+            raw_cov_d = cls_hits["D"] / cls_counts["D"]
+            se_draw = math.sqrt(p0_draw * (1.0 - p0_draw) / cls_counts["D"])
+            z_raw = (raw_cov_d - p0_draw) / se_draw
+            draw_z = round(z_raw, 4)
+            draw_alert = bool(z_raw <= -1.644854)
 
         if n_cal >= min_venn_abers:
             intervals: Dict[str, List[float]] = {}
@@ -293,6 +306,24 @@ class ConformalEngine:
             top1_idx = max(range(3), key=lambda k: (norm_probs[k], -k))
             top1_cls = cls.CLASSES[top1_idx]
             others = [c for c in cls.CLASSES if c != top1_cls]
+            raw_second_cls = max(
+                others,
+                key=lambda c: (norm_probs[cls.CLASSES.index(c)], -cls.CLASSES.index(c)),
+            )
+            ranked_others = sorted(
+                others,
+                key=lambda c: (
+                    round((intervals[c][0] + intervals[c][1]) / 2.0, 7),
+                    intervals[c][1],
+                    norm_probs[cls.CLASSES.index(c)],
+                    -cls.CLASSES.index(c),
+                ),
+                reverse=True,
+            )
+            runner_up_cls, third_cls = ranked_others[0], ranked_others[1]
+            runner_up_strict_dom = bool(intervals[runner_up_cls][0] > intervals[third_cls][1] + 1e-12)
+            runner_up_ov = bool(intervals[runner_up_cls][0] <= intervals[third_cls][1] + 1e-12)
+            runner_up_rev = bool(runner_up_cls != raw_second_cls)
             max_other_hi_cls = max(others, key=lambda c: (intervals[c][1], -cls.CLASSES.index(c)))
             gap = round(intervals[top1_cls][0] - intervals[max_other_hi_cls][1], 6)
             overlap = bool(intervals[top1_cls][0] <= intervals[max_other_hi_cls][1] + 1e-12)
@@ -305,6 +336,10 @@ class ConformalEngine:
                 "max_other_hi_class": max_other_hi_cls,
                 "top1_lo_vs_other_max_hi_gap": gap,
                 "top1_lo_vs_other_max_hi_overlap": overlap,
+                "runner_up_class": runner_up_cls,
+                "runner_up_strict_dominance": runner_up_strict_dom,
+                "runner_up_overlap": runner_up_ov,
+                "runner_up_vs_raw_second_reversal": runner_up_rev,
             }
         else:
             va_block = cls._unready_venn_abers(
@@ -327,6 +362,7 @@ class ConformalEngine:
             "mondrian": {
                 "class_counts": cls_counts,
                 "class_cov": cls_cov,
+                "draw_under_coverage_z": draw_z,
                 "draw_under_coverage_alert": draw_alert,
             },
             "venn_abers": va_block,

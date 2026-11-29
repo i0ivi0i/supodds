@@ -306,6 +306,198 @@ class TestConformalEngine(unittest.TestCase):
             self.assertIsNone(va["max_other_hi_class"])
             self.assertIsNone(va["top1_lo_vs_other_max_hi_gap"])
             self.assertIsNone(va["top1_lo_vs_other_max_hi_overlap"])
+            self.assertIsNone(va["runner_up_class"])
+            self.assertIsNone(va["runner_up_strict_dominance"])
+            self.assertIsNone(va["runner_up_overlap"])
+            self.assertIsNone(va["runner_up_vs_raw_second_reversal"])
+
+    def test_mondrian_z_test_catches_71pct_deficit_at_alpha_14(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "ledger.jsonl"
+            # 76 rows: 21 draws (15 covered with s=0.70, 6 missed with s=0.84) + 55 home wins (s=0.25)
+            # At alpha=0.14 (p0=0.86), q_hat=0.70 -> D_cov = 15/21 = 0.7143, z = -1.924 <= -1.6449 -> alert True
+            recs = self._make_records(
+                76,
+                probs_fn=lambda i: (
+                    [0.70, 0.16, 0.14] if i < 6 else ([0.50, 0.30, 0.20] if i < 21 else [0.75, 0.15, 0.10])
+                ),
+                outcome_fn=lambda i: "D" if i < 21 else "H",
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.50, 0.25, 0.25],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                alpha=0.14,
+                ledger_path=str(ledger),
+            )
+            m = res["mondrian"]
+            self.assertEqual(m["class_counts"]["D"], 21)
+            self.assertAlmostEqual(m["class_cov"]["D"], 15 / 21, places=4)
+            self.assertIsNotNone(m["draw_under_coverage_z"])
+            self.assertLessEqual(m["draw_under_coverage_z"], -1.644854)
+            self.assertTrue(m["draw_under_coverage_alert"])
+
+    def test_mondrian_z_test_quiet_on_healthy_83pct_at_alpha_10(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "ledger.jsonl"
+            # 84 rows: 24 draws (20 covered with s=0.70, 4 missed with s=0.85) + 60 home wins (s=0.25)
+            # At alpha=0.10 (p0=0.90), q_hat=0.70 -> D_cov = 20/24 = 0.8333, z = -1.0887 > -1.6449 -> alert False
+            recs = self._make_records(
+                84,
+                probs_fn=lambda i: (
+                    [0.70, 0.15, 0.15] if i < 4 else ([0.50, 0.30, 0.20] if i < 24 else [0.75, 0.15, 0.10])
+                ),
+                outcome_fn=lambda i: "D" if i < 24 else "H",
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.50, 0.25, 0.25],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                alpha=0.10,
+                ledger_path=str(ledger),
+            )
+            m = res["mondrian"]
+            self.assertEqual(m["class_counts"]["D"], 24)
+            self.assertAlmostEqual(m["class_cov"]["D"], 20 / 24, places=4)
+            self.assertGreater(m["draw_under_coverage_z"], -1.644854)
+            self.assertFalse(m["draw_under_coverage_alert"])
+
+    def test_mondrian_z_test_none_on_small_draw_sample_and_insufficient_cal(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger_small = pathlib.Path(td) / "small_d.jsonl"
+            recs = self._make_records(
+                30,
+                probs_fn=lambda i: [0.80, 0.15, 0.05],
+                outcome_fn=lambda i: "D" if i < 14 else "H",
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger_small))
+            r_small = _MOD.conformal_predict_1x2(
+                [0.60, 0.25, 0.15],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_small),
+            )
+            self.assertIsNone(r_small["mondrian"]["draw_under_coverage_z"])
+            self.assertFalse(r_small["mondrian"]["draw_under_coverage_alert"])
+
+    def test_mondrian_z_test_none_on_insufficient_calibration(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger_insuff = pathlib.Path(td) / "insuff.jsonl"
+            _MOD.conformal_record_outcomes(self._make_records(10), ledger_path=str(ledger_insuff))
+            r_insuff = _MOD.conformal_predict_1x2(
+                [0.60, 0.25, 0.15],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_insuff),
+            )
+            self.assertEqual(r_insuff["status"], "insufficient_calibration")
+            self.assertIn("draw_under_coverage_z", r_insuff["mondrian"])
+            self.assertIsNone(r_insuff["mondrian"]["draw_under_coverage_z"])
+            self.assertIsNone(r_insuff["venn_abers"]["runner_up_class"])
+
+    def test_venn_abers_runner_up_strict_dominance_and_raw_reversal(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "ledger.jsonl"
+            # Raw probs [0.54, 0.21, 0.25] has raw_second='A', but ledger has frequent D (30%) and rare A (5%)
+            recs = self._make_records(
+                60,
+                probs_fn=lambda i: [0.54, 0.21, 0.25],
+                outcome_fn=lambda i: "H" if (i % 20) < 13 else ("D" if (i % 20) < 19 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.54, 0.21, 0.25],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "ok")
+            self.assertEqual(va["top1_class"], "H")
+            self.assertEqual(va["runner_up_class"], "D")
+            self.assertTrue(va["runner_up_strict_dominance"])
+            self.assertFalse(va["runner_up_overlap"])
+            self.assertTrue(va["runner_up_vs_raw_second_reversal"])
+
+    def test_venn_abers_runner_up_negative_control_keeps_away_above_draw(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "ledger.jsonl"
+            # Raw probs [0.42, 0.25, 0.33] has raw_second='A', and ledger also realizes A (35%) > D (20%)
+            recs = self._make_records(
+                60,
+                probs_fn=lambda i: [0.42, 0.25, 0.33],
+                outcome_fn=lambda i: "H" if (i % 20) < 9 else ("A" if (i % 20) < 16 else "D"),
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.42, 0.25, 0.33],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "ok")
+            self.assertEqual(va["top1_class"], "H")
+            self.assertEqual(va["runner_up_class"], "A")
+            self.assertTrue(va["runner_up_strict_dominance"])
+            self.assertFalse(va["runner_up_overlap"])
+            self.assertFalse(va["runner_up_vs_raw_second_reversal"])
+
+    def test_venn_abers_runner_up_overlap_and_identical_interval_tie_break(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "overlap.jsonl"
+            # Symmetric D/A realization (15/60 each) yields identical PAV intervals for D and A:
+            # midpoint tie must fall back to raw norm_probs (raw_second='A', reversal=False)
+            recs = self._make_records(
+                60,
+                probs_fn=lambda i: [0.50, 0.22, 0.28],
+                outcome_fn=lambda i: "H" if (i % 4) < 2 else ("D" if (i % 4) == 2 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.50, 0.22, 0.28],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "ok")
+            self.assertEqual(va["runner_up_class"], "A")
+            self.assertFalse(va["runner_up_strict_dominance"])
+            self.assertTrue(va["runner_up_overlap"])
+            self.assertFalse(va["runner_up_vs_raw_second_reversal"])
+
+    def test_mondrian_z_test_uses_aci_adapted_alpha_t_and_zero_draw_guard(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # 1) Zero draws in a ready calibration window -> draw_z is None, alert is False
+            ledger_zero = pathlib.Path(td) / "zero_draw.jsonl"
+            recs_zero = self._make_records(
+                25,
+                probs_fn=lambda i: [0.65, 0.15, 0.20],
+                outcome_fn=lambda i: "H" if i % 3 != 0 else "A",
+            )
+            _MOD.conformal_record_outcomes(recs_zero, ledger_path=str(ledger_zero))
+            r_zero = _MOD.conformal_predict_1x2(
+                [0.65, 0.15, 0.20],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_zero),
+            )
+            self.assertEqual(r_zero["status"], "ok")
+            self.assertEqual(r_zero["mondrian"]["class_counts"]["D"], 0)
+            self.assertIsNone(r_zero["mondrian"]["draw_under_coverage_z"])
+            self.assertFalse(r_zero["mondrian"]["draw_under_coverage_alert"])
+
+            # 2) Default alpha=0.20 reads ACI-adapted alpha_t from causal_rows[-1]['alpha_next']
+            ledger_aci = pathlib.Path(td) / "aci.jsonl"
+            recs_aci = self._make_records(
+                40,
+                probs_fn=lambda i: [0.60, 0.15, 0.25] if i < 20 else [0.55, 0.25, 0.20],
+                outcome_fn=lambda i: "D" if i % 2 == 0 else "H",
+            )
+            _MOD.conformal_record_outcomes(recs_aci, ledger_path=str(ledger_aci))
+            r_aci = _MOD.conformal_predict_1x2(
+                [0.55, 0.25, 0.20],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_aci),
+            )
+            self.assertEqual(r_aci["status"], "ok")
+            self.assertNotEqual(r_aci["alpha_t"], 0.20)
+            self.assertIsNotNone(r_aci["mondrian"]["draw_under_coverage_z"])
 
 
 class TestBayesianTrackerEngine(unittest.TestCase):

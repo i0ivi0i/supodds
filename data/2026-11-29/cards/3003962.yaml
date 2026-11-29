@@ -1,0 +1,238 @@
+worker_receipt: { state: "completed", matchId: "3003962", evo_task_id: "task_f34ea7f0344849b89af8636be99a8735", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003962.db", db_sha256: "6AB2CFC316B9B9B6916E78DA5F0C60B9C0CF2DD633BE6F82DAFB9FC1334EAEEE" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日007 | 3003962 | 埃弗顿 vs 利物浦 | 开球 2026-11-29 20:00 | 分析 2026-11-29 19:24
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 客 -0.75
+      ou: 首选大 3.0; 次选小 3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 19.4% / 平 23.9% / 负 56.7%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 前后台全自洽：前台双选负/平覆盖80.6%及完整共形集[D,A]，后台亚盘守客-0.75中低水、大小球站大3.0，因德比对抗及8/12微抬+0.05信心定中。
+    - 正式22人首发(主缺中卫+客强阵)->欧亚大三盘同向挺客与大球->tiered-defense-mismatch主导+reverse-inducement防4.00冷平->负/平+客-0.75+大3.0。
+    doubts:
+    - 平博4.00与必发4.20平赔顶高构成Draw_Vacuum，叠加Bet365/易胜博临盘微抬+0.05至0.93/0.97，若德比陷入开放对攻2:2或1:1则触发高赔通杀上盘风险。
+    contradictions:
+    - 欧-亚一致(56.7%配-0.75中低水)、亚-大一致(-0.75配大3.0低水)、欧-大一致；仅4.00平赔存德比高赔真空提示，引Levitt/Dmochowski核验无调水弃守
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 六问完备：见三盘挺客+首发齐整；恐错在德比2:2/1:1高平真空；主胜最弱；仅8/12微抬+0.05；可稳出；次选平对冲>=15%压力
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003962'
+      league: 英超
+      homeTeam: 埃弗顿
+      awayTeam: 利物浦
+      kickoffTime: 2026-11-29 20:00
+      analysisTime: 2026-11-29 19:24
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让中深盘(-0.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 2
+      conflict_winner: primary
+      conflict_reason: 路由8伤停逆势升-0.75中低水+大3.0低水获20/20欧指全降客胜共振，压倒路由6平4.00高赔真空冷门假设；保留H3纯影子观测
+      exploration_mode: not_required
+      shadow_candidates:
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 平博47/皇冠3均未退盘且终盘0.94/0.92远未触>=1.00满水，177全周期+8.94pp未跌，反证not#1-#4均未触发
+      trigger: 客队7人伤停但亚盘连升-0.75中低水(0/7主低)且首发窗大球重升3.0低水
+      effect: 支持客队伤停已定价与主力首发占优，锁定客胜首选与客-0.75方向，因中低水0.92-0.94非<=0.85极端低水信心控中
+    - role: residual
+      page: playbooks/reverse-inducement.md
+      status: stable
+      trust_tier: unverified
+      direction: 平
+      not_check: 已触及not#2热门真防线索(跨档升-0.75中低水+大小球升3.0低水)，且无临盘退档压主水，故仅作次选冷平对冲不反首选
+      trigger: 平博4.00/必发4.20/马拉松4.33平赔顶高>=4.00构成Draw_Vacuum，叠20/20单边降客拥挤
+      effect: 依§三Draw_Vacuum守卫不因3.0大球线排平，将平局纳入1x2_secondary防范2:2/1:1德比冷平
+    - role: feature
+      page: features/lineup-bayesian-dynamics.md
+      status: stable
+      trust_tier: unverified
+      direction: 仅降信心
+      not_check: 核对22人正式首发确认客队7伤多为既定利空已消化，严禁在终盘56.66%上重复扣分(Liang因果唯一归属)
+      trigger: 赛前45m正式首发揭晓：利物浦范戴克/维尔茨/巴尔科拉/伊萨克全出，埃弗顿中卫塔科夫斯基禁赛
+      effect: 过滤客队7人伤停表面噪音，防止散户式伤停背锅误判
+    market_vector:
+      ah_line_water: t0 -0.25/-0.5@0.82-1.02 -> 11-26升-0.75@1.01-1.05 -> t_latest -0.75@0.89-0.94(马会0.80)
+      euro_1x2: '177: 3.46/3.62/2.02 -> 4.84/4.05/1.72 -> 4.87/4.00/1.74; 545: 3.35/3.75/2.09 -> 4.70/3.95/1.73'
+      ou_line_water: '47/3/1: 2.75@0.83-0.92 -> 18:23假踩2.75 -> 18:47首发窗重升3.0@0.88-0.92(马会3.25)'
+      tier_divergence: 尖锐177(客56.7%)≈必发2(56.3%)≈商业545/281/80(56.4%-57.5%); 马会1.54与体彩1.56同向压客
+      tension_scalars:
+        delta_p_pin: +8.94%
+        revert_ratio: '177客胜回吐4.7% | delta_w_late: 47:+0.01/1:-0.01/3:+0.02/8:+0.05 | delta_over_late: 47:-0.01/1:+0.01/48:-0.03'
+        ah_euro_gap: '-0.02'
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_f34ea7f0344849b89af8636be99a8735
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003962.db
+      db_sha256: 6AB2CFC316B9B9B6916E78DA5F0C60B9C0CF2DD633BE6F82DAFB9FC1334EAEEE
+      odds_cutoff: '2026-11-29T19:15:43+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 50, observed_rows: 50, state: "present", event_id: "q1_3003962", count_event_id: "q1_3003962", result: "ok; truncated=false" }
+        - { dimension: "欧指静态(21家全槽位)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003962", count_event_id: "q2_3003962", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心5家五窗M4)", table: "欧指变盘", expected_rows: 91, observed_rows: 91, state: "present", event_id: "q7_3003962", count_event_id: "q7_3003962", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态(7家外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003962", count_event_id: "q3_3003962", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7家关键帧)", table: "亚盘变盘", expected_rows: 56, observed_rows: 56, state: "present", event_id: "q5_3003962", count_event_id: "q5_3003962", result: "ok; truncated=false" }
+        - { dimension: "大小球静态(7家外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003962", count_event_id: "q4_3003962", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7家关键帧)", table: "大小球变盘", expected_rows: 55, observed_rows: 55, state: "present", event_id: "q6_3003962", count_event_id: "q6_3003962", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003962+2026-11-29 19:24
+        analysis_phase: prematch
+        odds_companies_time: prematch; captured 2026-11-29T19:15:43+08:00; Euro 21/21 & AH/OU 7/7 latest 19:13
+        injury_source: 'Query #1 球队基本情况 (比赛1+伤停9[主2客7]+正式阵容40行[22首发+18替补])'
+    decision:
+      context:
+        injury_verification: 主缺中卫塔科夫斯基(禁赛),格拉利什实进首发;客7伤但阿利松/范戴克/麦卡/索博/维尔茨/巴尔科拉/伊萨克全首发
+        motivation: 默西塞德德比强强对话,无保级/杯赛明确轮换留力证据
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 利物浦客胜(56.7%)居绝对优势，次防德比冷平(23.9%)，主胜(19.4%)最弱
+        margin: 全网7/7站客让-0.75中低水(0.80-0.94)无满水阻穿，支持客-0.75博净胜1球赢半/2球全赢
+        total_goals: 首发窗7/7结束2.75回踩重升3.0低水(0.88-0.92)，支持大3.0开放对攻
+      probabilities:
+        home: 0.1942
+        draw: 0.2392
+        away: 0.5666
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - D
+        - A
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.267,0.333]/D[0.280,0.292]/A[0.444,0.545]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘客让-0.25/-0.5中盘骨架，11-26全网连升-0.75稳守中低水(0/7主低)，与平博-0.5公允0.765折合吻合略偏紧'
+      evidence: 'q3/q5: 47 -0.5@1.02->-0.75@0.93(19:08谷)->0.94(+0.01); 1@0.89(-0.01); 3@0.92(+0.02); 48@0.80(-0.01)'
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，非体彩20/20全降客胜升主胜，平博客胜+8.94pp与必发+9.11pp零领滞背离，体彩1.56同向压客'
+      evidence: 'q2/q7+devig: 177 2.02->1.72(02:31)->1.74(56.66%); 2有效初2.06->1.77(56.30%); 545 1.73(56.61%)'
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘2.75全线升3.0(马会3.25)，18:23短暂回踩2.75后于18:47首发窗反抽压回3.0低水0.88-0.92'
+      evidence: 'q4/q6: 47 2.75@0.83->18:23 2.75->18:57 3.0@0.91(-0.01); 1 3.0@0.88; 3 3.0@0.92; 48 3.25@1.02(-0.03)'
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超默西塞德德比，防Tversky小数定律与Gilovich热手叙事，以全市场20/20统一重定价主权为准
+      evidence: 'q1: 英超 周日007 埃弗顿 vs 利物浦(20:00), 同城德比高对抗属性记入方差风险'
+    - step: 6
+      name: 伤停
+      answer: '[W4]22人正式首发已出，贴【定价已消化】：客7伤但核心全首发、主缺禁赛中卫塔科夫斯基(格拉利什实发)，禁重复扣分'
+      evidence: 'q1: 主伤2(塔科夫斯基禁赛)客伤7(加克波/赫拉芬贝赫等); 客首发阿利松/范戴克/维尔茨/巴尔科拉/伊萨克'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(56.7%配-0.75中低水)、亚-大一致(-0.75配大3.0低水)、欧-大一致；仅4.00平赔存德比高赔真空提示，引Levitt/Dmochowski核验无调水弃守'
+      evidence: 'q2/q3/q4: 20/20欧降客+7/7亚-0.75中低水+7/7大3.0低水三盘共振，Dmochowski无弃守调水θ'
+    - step: 8
+      name: 变动
+      answer: 11-26亚盘率先全网升-0.75定骨架，11-29 18:45首发确认窗大小球7/7同步从2.75反抽回3.0低水，平博皇冠亚盘稳守不退
+      evidence: 'q5/q6/q7: 11-26 18:36-20:13 7/7齐升-0.75; 11-29 18:45-19:10大球齐压3.0低水，177稳1.74'
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜三盘共振+VA严格领先(overlap=false)定首选负；次选平(23.9%+LAC[D,A]+4.00真空兼容2:2)压倒全线暴跌主胜(19.4%,VA与平重叠)'
+      evidence: 'conformal: DUAL_NEEDED[D,A], z_D=-1.09(alert=false), VA A[0.444,0.545]严压H[0.267,0.333]/D[0.280,0.292]'
+    - step: 10
+      name: 风险
+      answer: 六问完备：见三盘挺客+首发齐整；恐错在德比2:2/1:1高平真空；主胜最弱；仅8/12微抬+0.05；可稳出；次选平对冲>=15%压力
+      evidence: Bet365/易胜博终盘微抬+0.05至0.93/0.97 + 必发平4.20/平博4.00真空，信心封顶中
+    mechanism:
+      graph_genes: '[低水深盘超额设防型, 战法02高赔真空冷门型, 反证2热门真防, 因果归属账本] | 演绎链：客7伤噪音被22人强阵首发证伪->20/20欧降客+7/7升-0.75中低水+大3.0低水三盘真防->次选留4.00冷平防德比方差'
+      contract_card:
+        selection_and_exclusion: 客胜获20/20欧指降赔(+8.94pp)+7/7升-0.75中低水+大3.0低水三盘共振居首；次选平(23.9%+LAC[D,A]+4.00真空)强于20/20全升暴跌-7.36pp且缺队长中卫的主胜。
+        key_decision: 前后台全自洽：前台双选负/平覆盖80.6%及完整共形集[D,A]，后台亚盘守客-0.75中低水、大小球站大3.0，因德比对抗及8/12微抬+0.05信心定中。
+        bookmaker_hypothesis: 【假设】在无实盘注额账本下，假设市场资金随利物浦强阵首发涌向客胜，庄家通过连升-0.75中低水与3.0大球低水真实设防穿盘风险，而非高位诱客派发。
+        competing_explanation: 平博4.00与必发4.20平赔顶高构成Draw_Vacuum，叠加Bet365/易胜博临盘微抬+0.05至0.93/0.97，若德比陷入开放对攻2:2或1:1则触发高赔通杀上盘风险。
+        net_payout_logic: 按Levitt净赔付逻辑，客胜筹码集中时庄家若想引诱穿仓应放高水>=1.00或退回-0.5；实盘反压至0.80-0.94且大球升3.0低水，说明净赔付防守底线在客队。
+        evo_block: 【无违背·全量通过】21/21 severity=block硬约束全验；体彩1129(4.36/3.71/1.56)较平博177(1.74)同向压客且去水约56.2%零逆向剪刀差背离。
+        derivation_chain: 正式22人首发(主缺中卫+客强阵)->欧亚大三盘同向挺客与大球->tiered-defense-mismatch主导+reverse-inducement防4.00冷平->负/平+客-0.75+大3.0。
+    falsifiers:
+    - id: F1
+      statement: 开球前最后40分钟平博47与皇冠3亚盘客水同步暴涨至>=1.02或退回-0.5
+      metric: AH_47_3_away_water_or_line
+      trigger: w_away >= 1.02 or line == -0.5
+      deadline: 2026-11-29 20:00
+      source: 亚盘变盘(47/3)
+    - id: F2
+      statement: 临盘平博177与必发2客胜赔率同步反弹至>=1.85且平赔下压<=3.65
+      metric: Euro_177_2_away_draw_odds
+      trigger: away >= 1.85 and draw <= 3.65
+      deadline: 2026-11-29 20:00
+      source: 欧指变盘(177/2)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为默西塞德德比高强度对抗打乱利物浦中场节奏，客队7人伤停削弱后手替补深度，主队借主场气势打出2:2或2:1冷门穿破高平真空防线。

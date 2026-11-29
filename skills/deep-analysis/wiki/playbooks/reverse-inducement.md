@@ -11,7 +11,7 @@ tags:
   - corp-reliability
 status: stable
 stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-26T08:05:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-29T02:56:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -109,7 +109,7 @@ A 为一组假想胜平负分布。B、C 为各自独立的单端反例。赔率
 
 ## 三、落槌与次选防线
 
-**【本地策略】** 条件树支持分支充分时，将平局或受让方独赢纳入胜平负对质，逐项说明另两端为何较弱。受让 `+1 / +2` 为备选盘口，按实际盘口和结算规则复核。对照 [CORP 校准](../evaluation/corp-calibration-decomposition.md) 检查相同盘面的样本外覆盖率。商业欧指与基准概率差 `3.5` 个百分点、亚盘折合水位差 `0.08` 是原策略的比较标尺，单场越过标尺不能推出历史覆盖率显著较高。
+**【本地策略】** 条件树支持分支充分时，将平局或受让方独赢纳入胜平负对质，逐项说明另两端为何较弱。**`Draw_Vacuum` 高平筹码真空次选不排斥守卫**：当全网平博/主流欧指平赔顶高 $\ge 4.00$ 且热门亚盘挂满水阻穿时，严禁因平赔高企或开放大球线（如 `>= 3.25`）直接将平局一票踢出 `1x2_secondary`——开放对攻盘口天然兼容 `2:2` 等高比分冷平，必须对照 [price-over-handicap §三](price-over-handicap.md) 与 Venn-Abers 次选校准区间完成「平 vs 受让胜」对质。受让 `+1 / +2` 为备选盘口，按实际盘口和结算规则复核。对照 [CORP 校准](../evaluation/corp-calibration-decomposition.md) 检查相同盘面的样本外覆盖率。商业欧指与基准概率差 `3.5` 个百分点、亚盘折合水位差 `0.08` 是原策略的比较标尺，单场越过标尺不能推出历史覆盖率显著较高。
 
 ## 四、反证警戒线 (Falsifiers)
 

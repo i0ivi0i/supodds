@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "3003963", evo_task_id: "task_74da5b2a615242f0812cb1c3be5851b6", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003963.db", db_sha256: "95B6081C9F1D688996C0D6B994D13B72DE2E0F91F3E0795377AA986EEDFCAD9C" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日011 | 3003963 | 富勒姆 vs 伯恩茅斯 | 开球 2026-11-29 22:05 | 分析 2026-11-29 19:58
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 客 0.0
+      ou: 首选大2.5; 次选小2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 33.7% / 平 27.9% / 负 38.4%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 守外围0.0客低水与欧亚0%公允自洽定客胜首选,拒因1129杀客1.97反向猎巫,同时借-0.25退0.0与平赔压缩配平局次选
+    - 主伤4已定价->上午冲-0.25高水1.13去泡沫退0.0->6/7客水<w_fair0.876且5/8核平增幅领先->客0.0配1X2负/平(信心中)
+    doubts:
+    - 主胜33.67%高过平局5.78pp且VA区间H[0.379,0.414]与A重叠,午后177客由2.43弹至2.55及47水+0.05留主场反杀风险;draw-lock因0.0与平均值3.39舍弃
+    contradictions:
+    - 欧-亚吻合(47去水53.30%对177去水53.30%,gap0%),亚-大微矛盾(0.0配2.5大低),欧-大吻合;引Constantinou/Levitt纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    risks:
+    - 六问:见0.0客低与平增幅;错在午后回弹或首发反转;主胜最弱(0降/20升);矛盾在1129杀客与VA叠主;缺阵容敢降信心;>=15%冲平
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003963'
+      league: 英超
+      homeTeam: 富勒姆
+      awayTeam: 伯恩茅斯
+      kickoffTime: 2026-11-29 22:05
+      analysisTime: 2026-11-29 19:58
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 平手(0.0) ; full_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: 命中路由2/3/7/9;Bandit选head-fake为主树、draw-compression-lock为残差,因6/7亚盘0.0缺平半缓冲且五巨头平均值3.39触not:#5,顺位改采multi-book-consensus-collapse
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/draw-compression-lock.md
+        direction: 平
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主不败
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 未触not:#1:47平手客水0.84->0.98->0.84回吐100%且非>=1.02,1/3/8/12终水0.79-0.85低于初盘
+      trigger: 47/3/1早中盘震仓升-0.25高水后退回0.0客低水0.79-0.85,177去水客+0.60pp
+      effect: 保留客胜第一首选,同时借47末段+0.05回弹限制信心不越中
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 核not:#1/#2:24h内-0.25退0.0但20/20客低且6/7客水<w_fair0.876,体彩1.97隔离禁反猎巫
+      trigger: 欧亚去水差+0.0%高度自洽,1129杀客至1.97较177形成+6.09pp零售剪刀差
+      effect: 隔离体彩噪音防误反客,并以24h退平手信号强化次选平局防线
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 未触领滞子型A/B:177(+0.60pp)与2(+1.20pp)同挺客,0.0无满水,不触发领先背离解绑
+      trigger: 8核OO-EPC一致客胜居首且5/8家平局增幅大于客胜,115/545商业降客较177更深
+      effect: 锁定客胜首位并提示平局增幅领先,拒绝单凭商业降客盲高信心
+    market_vector:
+      ah_line_water: 47:0@0.98/0.84->0@0.93/0.98->-0.25@0.81/1.13->0@1.10/0.84; 3:0@0.94/0.94->-0.25@0.78/1.12->0@1.08/0.81; 1:0@0.91/0.93->0@1.05/0.79
+      euro_1x2: 177:2.71/3.43/2.52->2.98/3.53/2.43->2.90/3.48/2.55; 2:2.70/3.55/2.58->2.88/3.40/2.45->3.00/3.55/2.58; 545:2.60/3.65/2.60->2.90/3.40/2.47
+      ou_line_water: 47:2.75@0.88/0.93->2.5@0.83/1.05->2.5@0.88/1.01; 3:2.75@0.91/0.95->2.5@0.85/1.04; 8:2.5@0.88/0.98->2.75->2.5@0.83/1.03
+      tier_divergence: 尖锐177(客38.44%,+0.60pp)与交易所2(客38.68%,+1.20pp)同挺客平;商业545/115压客更深;体彩1129杀客至1.97较177(2.55)偏离+6.09pp需物理隔离
+      tension_scalars:
+        delta_p_pin: +0.6%
+        revert_ratio: '100% | delta_w_late: +0.05 | delta_over_late: -0.01'
+        ah_euro_gap: +0.0%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_74da5b2a615242f0812cb1c3be5851b6
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003963.db
+      db_sha256: 95B6081C9F1D688996C0D6B994D13B72DE2E0F91F3E0795377AA986EEDFCAD9C
+      odds_cutoff: '2026-11-29T19:45:21+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q1_3003963", count_event_id: "q1_3003963", result: "ok; truncated=false" }
+        - { dimension: "欧指21家静态", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003963", count_event_id: "q2_3003963", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家M4", table: "欧指变盘", expected_rows: 82, observed_rows: 82, state: "present", event_id: "q7_3003963", count_event_id: "q2_3003963", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003963", count_event_id: "q3_3003963", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧", table: "亚盘变盘", expected_rows: 53, observed_rows: 53, state: "present", event_id: "q5_3003963", count_event_id: "q3_3003963", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003963", count_event_id: "q4_3003963", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧", table: "大小球变盘", expected_rows: 42, observed_rows: 42, state: "present", event_id: "q6_3003963", count_event_id: "q4_3003963", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003963+2026-11-29 19:58
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)+亚大7/7齐备;最新欧281@19:36/545@19:17/177@18:36,亚42@19:20/12@19:16/3@19:09/47@18:36
+        injury_source: 球队基本情况7行:比赛信息1+伤停6(主4客2)+阵容0(valid_empty未发布)
+    decision:
+      context:
+        injury_verification: 主伤4(中卫安德森/前腰S罗/右边锋鲍伯/门将莱康特)客伤2(右卫桑切斯/中前卫T阿莱克斯),阵容0行未发布,贴【定价已消化】
+        motivation: 英超中游均势对决,无明显保级或杯赛轮换偏移,基本面权重交由盘赔主权接管
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选客胜(平博38.44%居首且20/20外围客低主高),次选平局(5/8核平概率增幅超客且退0.0走水)
+        margin: 客0.0平手盘(6/7家客低水0.79-0.85<w_fair0.876,马会守客-0.25@1.06,全退本护客不败)
+        total_goals: 首选大2.5(6/6主流大球低水0.83-0.88且5家末段压水),次选小2.5(2.75退2.5防1:1)
+      probabilities:
+        home: 0.3367
+        draw: 0.2789
+        away: 0.3844
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.379,0.414]/D[0.278,0.320]/A[0.316,0.429]
+        venn_abers_overlap: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘均势平手(0.0);早盘升-0.25满水1.05-1.19后6/7家退0.0客低水0.79-0.85<w_fair0.876,欧亚0%吻合护客不败'
+      evidence: q3/q5:47 0@0.84->0.98(11-24)->-0.25@1.13->0@0.79(14:15)->0.84(18:36,delta+0.05);3/1/8/12/42皆0@0.79-0.85,48 -0.25@1.06
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖,非体彩20/20客低主高且0降/20升主;8核OO-EPC均客首位,5/8核平增幅大于客,1129杀客1.97隔离'
+      evidence: q2/q7:177 2.71/3.43/2.52->2.98/3.53/2.43->2.90/3.48/2.55(33.7/27.9/38.4%);2客38.7%(+1.2pp);1129 2.34/3.20/2.50->2.92/3.45/1.97
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘5/7家2.75退至6/7家2.5标准盘,但大球稳压0.83-0.88低水且5/6家末段压水,支持大2.5兼防1:1退档'
+      evidence: q4/q6:47 2.75@0.88->2.5@0.89->0.88(delta-0.01);3/8/12/42大2.5@0.83-0.87(delta-0.01至-0.05);1@0.85(+0.06);48静2.75@0.92/0.78
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超中游均势平手局,按Tversky小数定律与Ren(2022)弱基本面边界,不凭主场名气逆市场,全权由盘赔主权定价
+      evidence: q1:3003963英超富勒姆vs伯恩茅斯22:05;平手盘主客去水差仅4.77pp属高熵均势局,共形|C|=3
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核];主伤4客伤2,全网已抬主赔压客水,贴【定价已消化】'
+      evidence: q1:主伤4(5安德森中卫/32S罗前腰/14鲍伯右边锋/23莱康特门将)vs客伤2(24桑切斯右卫/27T阿莱克斯中前卫),禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合(47去水53.30%对177去水53.30%,gap0%),亚-大微矛盾(0.0配2.5大低),欧-大吻合;引Constantinou/Levitt纠偏'
+      evidence: w_fair(0,A)=0.3367/0.3844=0.876>实水0.79-0.85;1129杀客1.97系封闭池防串关(Levitt),禁反向猎巫外围自洽正路
+    - step: 8
+      name: 变动
+      answer: 42/47/8上午率先试探-0.25高水失败,15:00前后全网同步退0.0客低水并由商业压平至3.30-3.40,177与2守客平共振
+      evidence: q5/q7:05:16-14:51试探-0.25@1.05-1.19;15:00-19:20全退0.0;177/2/281/82/432平局去水增幅均超客胜
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜38.44%获6/7亚低水与欧亚0%自洽居首;平局27.89%获5/8核最大增幅配0.0走水列次;主胜33.67%全网20/20升赔最弱'
+      evidence: conformal|C|=3(HIGH_ENTROPY_NO_PARLAY)且VA_overlap=true(A[0.316,0.429]叠H[0.379,0.414]),强制信心封顶中、禁串关核心
+    - step: 10
+      name: 风险
+      answer: 六问:见0.0客低与平增幅;错在午后回弹或首发反转;主胜最弱(0降/20升);矛盾在1129杀客与VA叠主;缺阵容敢降信心;>=15%冲平
+      evidence: F1临盘0.0客水升破0.92或主低水;F2首发公布主中卫前腰复出或177客升破2.68;当前高熵局禁做串关胆
+    mechanism:
+      graph_genes: '[五大盘口层级做市指纹, 假摔震仓做阻型, 欧亚双盘理论折算, 体彩零售情绪隔离, 平半公允贴水] | 演绎链：均势0.0试探-0.25高水去泡沫退0.0客低水+外围欧亚0%自洽+隔离1129剪刀差->客不败(负/平)'
+      contract_card:
+        selection_and_exclusion: 客胜(38.44%)获20/20外围客低与6/7亚低水0.79-0.85居首;平局获5/8核最大去水增幅且契合0.0走水列次;主胜遭20/20普升暂排末
+        key_decision: 守外围0.0客低水与欧亚0%公允自洽定客胜首选,拒因1129杀客1.97反向猎巫,同时借-0.25退0.0与平赔压缩配平局次选
+        bookmaker_hypothesis: 【假设】因无真实注额账本,假设主伤4引发散户拥挤客胜致1129杀至1.97,外围退0.0客低水并压平赔以走水及平局控客胜净赔付
+        competing_explanation: 主胜33.67%高过平局5.78pp且VA区间H[0.379,0.414]与A重叠,午后177客由2.43弹至2.55及47水+0.05留主场反杀风险;draw-lock因0.0与平均值3.39舍弃
+        net_payout_logic: 【假设】0.0平手盘打平全额走水(AH零赔付)而1X2通杀散户重注的客胜(1129@1.97),外围压客低水0.80封顶客胜敞口实现客不败控险
+        evo_block: 【无违背·全量通过】21项block全过;1129(2.92/3.45/1.97)较177(2.90/3.48/2.55)客胜去水剪刀差+6.09pp已物理隔离
+        derivation_chain: 主伤4已定价->上午冲-0.25高水1.13去泡沫退0.0->6/7客水<w_fair0.876且5/8核平增幅领先->客0.0配1X2负/平(信心中)
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘平手客水失去低水优势
+      metric: 47平博与3皇冠0.0盘客水
+      trigger: 开球前客水升至>=0.92且反超主水或大于w_fair(0.0)
+      deadline: 2026-11-29 22:05
+      source: 亚盘变盘(CID 47/3)
+    - id: F2
+      statement: 首发公布引发领先池净去水反转挺主
+      metric: 177平博与2必发最新1X2赔率及首发名单
+      trigger: 177客胜升破2.68且主胜压破2.70致客胜去水落后主胜
+      deadline: 2026-11-29 22:05
+      source: 欧指变盘(CID 177/2)+官方首发
+    premortem:
+      failed_because: 这场比赛最后输了，是因为富勒姆首发实际防线稳固且主场借伯恩茅斯右路伤缺打穿转换，午后平博客胜2.43反弹至2.55与47回弹+0.05正是聪明钱逢高吸纳主胜的信号，最终主队取胜击穿客不败防线。

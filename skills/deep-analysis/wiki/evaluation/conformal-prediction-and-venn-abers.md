@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: "antigravity/ce-work"
-  at: "2026-11-28T05:35:00Z"
+  at: "2026-11-29T02:56:00Z"
 sources:
   - id: sadinle_2019_lac
     resource: https://doi.org/10.1080/01621459.2017.1395341
@@ -45,7 +45,7 @@ not:
     instead: "统一选用确定性 LAC（非一致性分数 s=1-p_y）作为 supodds-mcp MCP 主核输出 |C|=1/2/3 不确定性分级，确保完全可复现与有效分化。"
   - term: 【论文边界】忽略类别条件不平衡，仅看边际 LAC 覆盖率就认定平局概率可信或自动踢出平局
     why: Vovk (2005) Mondrian 框架指出边际覆盖保证 ∑ P(Y∈C) ≥ 1-α 并不等价于类别条件覆盖 P(Y∈C | Y=k) ≥ 1-α；本仓早期实测显示纯边际 LAC 主胜与客胜覆盖充足但平局存在系统性欠覆盖倾向。
-    instead: "在 conformal_predict_1x2 中并行计算 Mondrian 类别覆盖率，当平局样本数达标且平局条件覆盖低于 (1-α_t - 0.15) 时触发 draw_under_coverage_alert，驱动推演第 9 步开展冷平三端复核。"
+    instead: "在 conformal_predict_1x2 中并行计算 Mondrian 类别覆盖率与单侧二项得分检验 z_D = (Cov(D) - (1-α_t)) / sqrt((1-α_t)α_t / n_D)，当平局样本数达标且 z_D <= -1.6449（单侧 α=0.05，零魔数）时触发 draw_under_coverage_alert，驱动推演第 9 步开展冷平三端复核。"
   - term: 【本地策略】将共形预测集合 C(X) 或 Venn-Abers 区间当作胜负方向预测或一票否决死阈值
     why: 共形预测提供的是基于历史去水概率分布的有限样本覆盖保证与认知不确定性度量，不感知亚盘退水、临盘洗盘或主副盘背离等做市博弈结构；且三端 1-vs-rest Venn-Abers 各自保序求解，区间端不强制加和为 1.0。
     instead: "严格执行单向非对称认知约束：仅用 |C|=3 与无参数 Venn-Abers 全对手区间重叠（top1_lo_vs_other_max_hi_overlap == true）约束赛前信心封顶「中」与稳健/次稳对冲 2 串 1 排除（不缩减 7 列表 N 场全量交付）；反之 venn_abers_overlap == false（尤其在 |C|=3 高熵盘或 n_cal < 150 的 1D PAV 粗阶梯坪区下）严禁反向充当“单边校准占优”的正面证据锁死 1X2 首选；胜负首选/次选仍由庄家三端对质决定。"
@@ -61,7 +61,7 @@ not:
 
 1. **LAC 最小模糊集（Sadinle et al., 2019）**：定义非一致性分数 $s_i = 1 - \hat{p}_{i,y_i}$，对严格因果历史窗内近 $W$ 场计算有限样本分位数 $\hat{q}=\text{sorted}[\min(n-1,\lceil(n+1)(1-\alpha_t)\rceil-1)]$，输出确定性集合 $C(X)=\{k\in\{H,D,A\}: 1-\hat{p}_k\le\hat{q}\}$（空集兜底取 $\arg\max_k \hat{p}_k$）。其分级直接服务决策流：`|C|=1`（`HIGH_CONVICTION`）、`|C|=2`（`DUAL_NEEDED`）、`|C|=3`（`HIGH_ENTROPY_NO_PARLAY`）。[^sadinle_2019_lac]
 2. **为何弃用 APS 而取 LAC（Romano et al., 2020 边界）**：APS 按降序累加概率直到超过 $\hat{q}$，理论适配高类别数任务；但在 $K=3$ 足球三分类中，确定性 APS 无随机平滑时绝大多数场次集合大小退化为 $3$，失去不确定性区分能力；若加随机化则会违背本仓契约卡可复现验签原则。[^romano_2020_aps]
-3. **Mondrian 类别条件平局监控（Vovk et al., 2005）**：边际覆盖率不保证小类（平局）覆盖达标。本系统在不改变边际排序的前提下统计各类实测覆盖率，于平局校准样本达到最小统计窗（`n_D >= 15`）且条件覆盖显著偏低时发出 `draw_under_coverage_alert`，强制在推演步骤 9 执行冷平三端复核（小样本期方差大，仅作预警而非硬推平）。[^vovk_2005_alrw]
+3. **Mondrian 类别条件平局监控（Vovk et al., 2005）**：边际覆盖率不保证小类（平局）覆盖达标。本系统在不改变边际 LAC 集合的前提下，于平局校准样本达到最小统计窗（`n_D >= 15`）时计算单侧二项正态近似得分 $z_D = (\widehat{\text{Cov}}(D) - p_0) / \sqrt{p_0(1-p_0)/n_D}$（$p_0 = 1 - \alpha_t$）；当 `z_D <= -1.6449`（标准单侧 $\alpha = 0.05$ 临界值）时触发 `draw_under_coverage_alert` 并透出 `draw_under_coverage_z`，强制在推演第 9 步执行冷平三端复核（随 $1/\sqrt{n_D}$ 自适应收敛，不设固定魔数偏置，仅作预警而非硬推平）。[^vovk_2005_alrw]
 4. **ACI 在线自适应步长（Gibbs & Candès, 2021）**：足球赛程非平稳且跨联赛切换频繁，可交换性假设在连冷或赛制切换时短暂失效。赛后复盘按时间因果顺序通过 `conformal_record_outcomes` 执行一步 feedback 更新 $\alpha_{t+1}=\text{clip}(\alpha_t+\gamma(\alpha_{\text{target}}-\text{err}_t), 0.10, 0.40)$（其中下限 `0.10` 防连冷锁死全盘进入 `|C|=3`），与本仓 [regime-drift-cpa-eprocess](regime-drift-cpa-eprocess.md) 的序贯风险控制一脉相承。[^gibbs_2021_aci]
 
 ---
@@ -72,7 +72,7 @@ Vovk & Petej (2014) 提出的 Venn-Abers 预测器对二元分类评分运行 **
 
 - 对每个类别 $k\in\{H,D,A\}$，在严格早于当前截断时点 `cutoff_time - 3h` 的 $n_{\text{cal}}\ge 50$ 条因果历史点上分别假设测试点标签 $y^*\in\{0,1\}$ 拟合一次 1D PAV，并以 Laplace $m=1$ 平滑（$(\sum y + 1)/(n_{\text{blk}}+2)$）确保校准区间 $[p_{\text{low}}, p_{\text{high}}]$ 严格落在开区间 $(0,1)$。
 - 区间宽度 $p_{\text{high}}-p_{\text{low}}$ 度量当前预测的认知不确定性（Epistemic Uncertainty）；需注意 1-vs-rest 三端各自独立保序求解，三端区间中点不强制加和为 $1.0$，且原始排序第 3 项的校准上界 $p_{\text{high}}(\text{top3})$ 在实盘中可能高于第 2 项。
-- **无参数全对手保序占优检验（`top1_lo_vs_other_max_hi_overlap`）与单向非对称护栏**：不设任何拍脑袋宽度魔数，直接检验领先项校准下界是否严格高于其余两项的最高校准上界：$p_{\text{low}}(\text{top1}) \le \max_{c\ne\text{top1}} p_{\text{high}}(c)$。一旦重叠为 `true`（卡内透出为 `venn_abers_overlap: true`），表明保序校准尚未确立单边优势，赛前信心封顶「中」且禁入「稳健 2 串 1」与「次稳对冲 2 串 1」；反之，在中等校准样本期（`50 <= n_cal < 150`），1D PAV 会将较宽的原始概率段池化入同一粗阶梯坪区（例如 `47%~58%` 映射至同一 `[p_low, p_high]`），故 **`venn_abers_overlap: false`（尤其伴随 `HIGH_ENTROPY_NO_PARLAY` `|C|=3` 时）绝不构成锁死热门首选的正面数学背书**，亦不充当 1X2 方向一票否决死阈值（深盘早盘价格发现盲区由 `[⚡领先盘背离]` 协同守卫）。
+- **无参数全对手保序占优检验（`top1_lo_vs_other_max_hi_overlap`）与次选保序支配诊断（`runner_up_*`）**：不设任何拍脑袋宽度魔数，先检验领先项校准下界是否严格高于其余两项的最高校准上界：$p_{\text{low}}(\text{top1}) \le \max_{c\ne\text{top1}} p_{\text{high}}(c)$；一旦重叠为 `true`（卡内透出为 `venn_abers_overlap: true`），表明保序校准尚未确立单边优势，赛前信心封顶「中」且禁入「稳健 2 串 1」与「次稳对冲 2 串 1」。同时对非 `top1` 的两个次选候选按校准中点排序，无参数透出 `runner_up_class`、`runner_up_strict_dominance`（$p_{\text{low}}(\text{runner\_up}) > p_{\text{high}}(\text{third})$）、`runner_up_overlap` 与 `runner_up_vs_raw_second_reversal`（是否与原始 OO-EPC 第 2 名发生校准翻转）。当 `runner_up_class == "D"` 且 `runner_up_vs_raw_second_reversal == true`（尤其伴随 `runner_up_strict_dominance == true`）时，**严禁仅凭原始未校准 LAC 集合（如 `[H, A]`）机械抄录次选而跳过平局**，必须在第 9 步执行平局 vs 受让胜跨盘对质（仍仅作提示信号而非硬否决）。反之，在中等校准样本期（`50 <= n_cal < 150`），1D PAV 会将较宽的原始概率段池化入同一粗阶梯坪区（例如 `47%~58%` 映射至同一 `[p_low, p_high]`），故 **`venn_abers_overlap: false`（尤其伴随 `HIGH_ENTROPY_NO_PARLAY` `|C|=3` 时）绝不构成锁死热门首选的正面数学背书**，亦不充当 1X2 方向一票否决死阈值（深盘早盘价格发现盲区由 `[⚡领先盘背离]` 协同守卫）。
 
 ---
 

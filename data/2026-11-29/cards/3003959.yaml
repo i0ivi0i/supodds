@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "3003959", evo_task_id: "task_b26087c5a8164404b11c23535a472245", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003959.db", db_sha256: "A7C568D452AA67DE599D67159253E6945DB70A0B32DE26FFFE252523E4C0A308" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日017 | 3003959 | 阿森纳 vs 曼彻斯特城 | 开球 2026-11-30 00:30 | 分析 2026-11-29 20:06
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: 主 -0.5
+      ou: 首选大2.75; 次选小3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 49.2% / 平 25.5% / 负 25.3%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 识破-0.5@1.00系49.25%胜率下的公允水(w_fair1.03)非欧亚背离出货；因|C|=3高熵与首发未出封顶信心「中」，主胜配平对冲
+    - 早盘0.25升0.5确立主让骨架->三核伤停期拉水1.10震仓不退盘->19:33四庄齐压回公允1.00且平博客飙3.82->欧亚残差-0.03证伪出货->落槌胜/平+主-0.5(中信心)
+    doubts:
+    - 若澳彩80独降客胜3.00反映内部掌握拉亚/萨卡全缺且替补失衡的真实利空，或3.0大球满水系防线崩盘对攻剧本，则曼城客场抢分甚至爆冷可发生
+    contradictions:
+    - 欧亚一致(残差-0.03)；亚大/欧大轻度张力(高水配3.0升满水+澳彩逆客)；引Constantinou/Levitt纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 首发坐实3核全缺或澳彩3.00先知爆冷为最大风险；高熵|C|=3禁串；过六问并设F1/F2定量止损
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003959'
+      league: 英超
+      homeTeam: 阿森纳
+      awayTeam: 曼彻斯特城
+      kickoffTime: 2026-11-30 00:30
+      analysisTime: 2026-11-29 20:06
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit原primary_seat(price-over-handicap)被not:#3及-0.5零残差(w_actual1.00<w_fair1.03)证伪，顺位以tiered-defense-mismatch补为主树、multi-book-consensus-collapse补为次席对质，共指主胜防平
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/price-over-handicap.md
+        direction: 客不败
+      - page: playbooks/head-fake.md
+        direction: 主胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 未退档(稳守-0.5)非深盘；按not:#4去双计不重复扣伤停；水1.00未达<=0.85限信心
+      trigger: 阿森纳3核心伤停下47平博/3皇冠稳守-0.5且19:33齐回压至1.00
+      effect: 确认伤停已定价消化、支主胜首选，但高水区间限制信心封顶中
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 非0.0盘且Δp_pin+6.2%非同步走弱(排not:#4)；隔离1129高抽水(not:#2)
+      trigger: 47平博w_actual1.00<w_fair1.03(ah_euro_gap-0.1%)，对质澳彩80独降客3.00
+      effect: 隔离体彩抽水噪音、确认外围欧亚公允挺主，保留澳彩分歧入风险
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: unverified
+      direction: 让球方
+      not_check: 严格按-0.5无退本闭式解(eq.9)与己方概率分母算w_fair，未混用退本盘
+      trigger: 177平博49.25%折w_fair(-0.5)=1.030对比47平博实盘1.00/0.93(49.11%)
+      effect: 证伪-0.5高水属欧亚背离出货假象，定性公允高水支撑主胜
+    market_vector:
+      ah_line_water: 47平博 0/0.5@0.94->0.5@0.93->1.10->1.00/0.93; 3皇冠 0.5@1.04->0.95->1.04->1.00/0.89; 1澳彩 0.5@0.91->1.00/0.84
+      euro_1x2: 177平博 2.23/3.64/2.99->1.93->2.06->2.00/3.79/3.82; 115威廉 2.05->1.95; 545皇冠 2.06->1.95->2.04->2.00
+      ou_line_water: 47平博 2.75@0.95->3.0@1.00->1.06/0.85; 3皇冠 2.75@0.94->3.0@1.05->2.75@0.80/1.09
+      tier_divergence: 尖锐177(49.3%)/必发2(48.7%)/商业545(48.7%)与365(49.6%)共识挺主；澳彩80独逆(客3.00/29.5%)；体彩1129(1.81/87.8%)抽水差
+      tension_scalars:
+        delta_p_pin: +6.2%
+        revert_ratio: '23% | delta_w_late: +0.01 | delta_over_late: +0.06'
+        ah_euro_gap: -0.1%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_b26087c5a8164404b11c23535a472245
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003959.db
+      db_sha256: A7C568D452AA67DE599D67159253E6945DB70A0B32DE26FFFE252523E4C0A308
+      odds_cutoff: '2026-11-29T19:45:21+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 6, observed_rows: 6, state: "present", event_id: "q1_3003959", count_event_id: "q1_3003959", result: "ok; truncated=false; 比赛1+伤停5+阵容0(valid_empty)" }
+        - { dimension: "欧指静态与全周期聚合(21CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003959", count_event_id: "q2_3003959", result: "ok; truncated=false; FULL 21/21" }
+        - { dimension: "欧指核心5家五窗M4变盘(1x2d.js)", table: "欧指变盘", expected_rows: 70, observed_rows: 70, state: "present", event_id: "q7_3003959", count_event_id: "q7_3003959", result: "ok; truncated=false; 5家关键帧70行" }
+        - { dimension: "亚盘7CID外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003959", count_event_id: "q3_3003959", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "亚盘变盘7CID关键帧", table: "亚盘变盘", expected_rows: 39, observed_rows: 39, state: "present", event_id: "q5_3003959", count_event_id: "q5_3003959", result: "ok; truncated=false; 7CID关键帧39行" }
+        - { dimension: "大小球7CID外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003959", count_event_id: "q4_3003959", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "大小球变盘7CID关键帧", table: "大小球变盘", expected_rows: 55, observed_rows: 55, state: "present", event_id: "q6_3003959", count_event_id: "q6_3003959", result: "ok; truncated=false; 7CID关键帧55行" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003959+2026-11-29 20:06
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21全覆、亚盘大小球7/7全覆；快照19:43:42，最新报价至19:39
+        injury_source: 'Query #1实到伤停5人(主3客2)；阵容0行[阵容未发布]'
+    decision:
+      context:
+        injury_verification: 主3核心伤停(拉亚/祖比门迪/萨卡)与客2人(努内斯/塞梅尼奥)已为盘赔定价消化；首发0行待临盘复核
+        motivation: 英超榜首级强强对话，战意拉满无放水空间，高难局以盘赔定价主权为准
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 阿森纳主胜(49.25%)首选，平局(25.48%筹码真空)次选对冲
+        margin: 阿森纳 -0.5(生死盘无退本，w_actual 1.00 < w_fair 1.03公允护主)
+        total_goals: 首选大2.75(全盘升3.0底色)，次选小3.0(防满水1.06末段降温卡2-3球)
+      probabilities:
+        home: 0.4925
+        draw: 0.2548
+        away: 0.2527
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.6364,0.6667]/D[0.2800,0.2917]/A[0.0714,0.1818]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘(-0.5)无退本；早盘0.25升0.5，经1.10震仓19:33回压1.00<公允1.03吻合'
+      evidence: q3/q5_3003959:47平博0/0.5@0.94->11-21 0.5@0.93->11-28 1.10->19:33 1.00/0.93(Δw+0.01,5.3h);皇冠/365/188齐回压;主低1/7(仅马会0.25@0.73)
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，领先池平博+6.2pp与必发共识挺主；唯澳彩80独降客3.00逆行；未触领滞背离'
+      evidence: q2/q7_3003959:非体彩主低20/20(14降/3升);177平博2.23->1.93->2.06->19:39 2.00/3.79/3.82(客新高);必发2.04/3.90/3.80;澳彩1.91->2.00/3.60/3.00
+    - step: 3
+      name: 大小球
+      answer: '[W2]全盘由2.75升3.0属开放大球，但末段大水升至1.05~1.08压低小球，卡2~3球区间'
+      evidence: q4/q6_3003959:47平博2.75@0.95->3.0@1.00->19:39 1.06/0.85(Δ+0.06,3.2h);365/188/澳彩均3.0@1.05;3皇冠19:39退回2.75@0.80/1.09
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超榜首级焦点战，双豪门题材均强易生Tversky/Gilovich情绪偏误，按Ren(2022)以盘赔主权接管
+      evidence: q1_3003959:周日017英超阿森纳vs曼彻斯特城(11-30 00:30)；高难均势偏上局禁凭名气热手或直觉定胜负
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主3核客2人，贴【定价已消化】'
+      evidence: q1_3003959:主伤1拉亚(GK)/36祖比门迪(DM)/7萨卡(RW)，客伤27努内斯(RB)/42塞梅尼奥(RW)；重伤下盘口不退且19:33回压，按Liang禁双计
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚一致(残差-0.03)；亚大/欧大轻度张力(高水配3.0升满水+澳彩逆客)；引Constantinou/Levitt纠偏'
+      evidence: 47平博49.11%vs177平博49.25%(gap-0.14%)证高水为公允非出货；Levitt解伤停与曼城名气分流下盘注额，保留澳彩3.00防线风险
+    - step: 8
+      name: 变动
+      answer: 三市场呈早盘挺主->赛前24h拉水震仓->距开球5h平博皇冠365与188同步回压主水共振；隔离体彩1.81
+      evidence: q5/q6/q7_3003959:19:33-19:35四庄齐压主水(平博1.06->1.00/皇冠1.04->1.00/365 1.03->0.98/188 1.00->0.96);体彩87.79%去水48.5%无异
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]主胜(49.3%)公允零残差居首；平(25.5%)享3.79高赔真空+VA次席胜出；客胜遭平博3.82弃守最弱'
+      evidence: devig_oo_epc_batch+conformal:|C|=3高熵禁串且首发0行封顶信心「中」；末段大球满水禁走两头抹杀平局，落槌胜/平+主-0.5
+    - step: 10
+      name: 风险
+      answer: 首发坐实3核全缺或澳彩3.00先知爆冷为最大风险；高熵|C|=3禁串；过六问并设F1/F2定量止损
+      evidence: 六问:见欧亚零残差回压/错在3核缺阵失衡或澳彩先知/客最弱/矛在澳彩与3.0满水/敢停已封中/次选平做>=15%压力对冲
+    mechanism:
+      graph_genes: '[欧亚双盘理论折算与去泡沫/弃守辨析, 假摔震仓做阻型, 反证2:热门真防, 表1足球三端敞口与留存率算例] | 演绎链：三核伤停不退盘+N型拉水震仓后19:33齐回压+欧亚零残差(w_actual1.00<w_fair1.03)->伤停已消化护主胜，高平赔3.79+3.0满水防平真空'
+      contract_card:
+        selection_and_exclusion: 首选主胜(7/8核心共识48.7%-49.6%且欧亚零残差)、次选平(平赔3.79筹码真空且VA次席严格压客)；客胜遭平博2.99->3.82(-6.2pp)与必发3.80共同弃守，仅澳彩独压3.00作风险留存
+        key_decision: 识破-0.5@1.00系49.25%胜率下的公允水(w_fair1.03)非欧亚背离出货；因|C|=3高熵与首发未出封顶信心「中」，主胜配平对冲
+        bookmaker_hypothesis: 【假设】无实测注额账本下，假设阿森纳三核伤停与曼城豪门号召力已分流可观下盘筹码，庄家借赛前24h拉至1.06~1.10高水阻上洗筹，19:33回压1.00守净赔付底线
+        competing_explanation: 若澳彩80独降客胜3.00反映内部掌握拉亚/萨卡全缺且替补失衡的真实利空，或3.0大球满水系防线崩盘对攻剧本，则曼城客场抢分甚至爆冷可发生
+        net_payout_logic: 按Levitt(2004)净赔付逻辑，-0.5高水与3.79高平赔诱导强强对话走两头，平局形成低筹码高留存甜点，故次选必覆平局；主胜49.3%配1.00公允水无超额派发迹象
+        evo_block: 【无违背·全量通过】21/21项severity=block约束全核销(skipped=[])，7表零截断；体彩1129(1.81/87.79%)去水48.5%vs平博49.3%剪刀差仅-0.75pp属正常抽水隔离
+        derivation_chain: 早盘0.25升0.5确立主让骨架->三核伤停期拉水1.10震仓不退盘->19:33四庄齐压回公允1.00且平博客飙3.82->欧亚残差-0.03证伪出货->落槌胜/平+主-0.5(中信心)
+    falsifiers:
+    - id: F1
+      statement: 临盘首发确认后平博退盘至-0.25或同盘主水飙破1.08且主胜破2.15，证伪伤停已消化护主假说
+      metric: 47平博亚盘盘口/主水 & 177平博主胜赔率
+      trigger: 盘口退至-0.25或主水>=1.08且177主胜>=2.15(去水<46.5%)
+      deadline: 2026-11-29 23:30(+08:00)
+      source: 亚盘变盘(47平博) & 欧指变盘(177平博)
+    - id: F2
+      statement: 临盘平博与必发客胜同步大幅下砸向澳彩3.00靠拢，证伪尖锐弃客假说
+      metric: 177平博 & 2必发客胜赔率
+      trigger: 177客胜<=3.35且2必发客胜<=3.40
+      deadline: 2026-11-29 23:30(+08:00)
+      source: 欧指变盘(177平博, 2必发)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为临盘首发坐实拉亚、祖比门迪与萨卡三核同时缺阵导致阿森纳中后场控制与终结双降，澳彩独压客胜3.00提前捕捉到了曼城反击打穿替补防线的真实信号，最终阿森纳主场负于曼城。

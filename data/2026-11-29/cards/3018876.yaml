@@ -1,0 +1,245 @@
+worker_receipt: { state: "completed", matchId: "3018876", evo_task_id: "task_8193bfc096cc4b2b9f34d073668c3c12", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018876.db", db_sha256: "602DB31DACB9E095DD8DA3FCD95884F7073E3EF6580788DCF7FEBB173BFFFFE3" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日019 | 3018876 | 多特蒙德 vs 勒沃库森 | 开球 2026-11-30 02:30 | 分析 2026-11-29 20:13
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 主 -0.25
+      ou: 首选大 3.25; 次选小 3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 46.0% / 平 23.5% / 负 30.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 亚盘-0.25低水护主与W3跨庄回吐共振，前后台自洽站主胜+主-0.25，受conformal |C|=3与首发0行约束信心封顶中且禁作串关核心
+    - 初盘-0.25低水->11-29 17h午后冲高(47:0.95/177:2.21)->18:18-19:30跨庄回压(47:0.88/177:2.14)->实水<公允0.92+3.25大球->主推胜防负
+    doubts:
+    - 平博全周期主胜去水降2.02pp且澳彩客胜压2.63，若首发证伪核心缺阵并引发W4/W5二次反抽，则主让虚弱转向勒沃库森客胜或2:2高平真空
+    contradictions:
+    - 欧-亚吻合偏紧(0.88<0.92)、亚-大与欧-大一致(3.25配4.09高平)；唯体彩1.78与澳彩客2.63局部偏离，引Levitt/Constantinou纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 见主胜防客胜但|C|=3与无首发致熵高；可能错在W4反抽或2:2高平；平端无满水较弱；矛盾在体彩/澳彩；数据齐不停线；双选胜负对冲>=15%波动
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018876'
+      league: 德甲
+      homeTeam: 多特蒙德
+      awayTeam: 勒沃库森
+      kickoffTime: 2026-11-30 02:30
+      analysisTime: 2026-11-29 20:13
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 浅盘(-0.25) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit(contextual_ts,top5:even_shallow)选head-fake为主树、multi-book-consensus-collapse为残差树，两树均过not:校验且同指主胜；高平真空缺满水阻穿仅作风险保留
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/reverse-inducement.md
+        direction: 平
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 客不败
+      - page: H5
+        direction: 主胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 皇冠回吐117%/平博78%且末段-0.02~-0.03、实水0.86-0.88远低于1.02，未触not:#1-#3
+      trigger: 11-29 15:37-17:26五家亚盘冲0.88-0.95、177冲2.21后，18:18-19:30同步回压主低水
+      effect: 支持午后升水为中盘震仓洗盘，锁定多特主胜候选并设W4/W5二次反抽为F1开关
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 实盘-0.25非0.0，w_actual 0.88<w_fair 0.92(Δ=-0.04)且末段压水非满水，未触not:#1-#4
+      trigger: 体彩1129杀主1.87->1.78(+3.35pp剪刀差)vs外围8核44.6-47.1%共识与7/7主低水
+      effect: 隔离体彩被动杀水噪音，确认外围欧亚公允去泡沫自洽护主，禁反向猎巫
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: unverified
+      direction: 主胜
+      not_check: 用8核devig_oo_epc_batch去水并联合三盘，必发+0.34pp且亚盘7/7低水，未触领滞背离
+      trigger: 平博177(46.0%/Δ-2.02pp)与必发2(45.7%/Δ+0.34pp)及商业20/20主低客高交叉
+      effect: 锚定平博去水概率主权(46.0%/23.5%/30.5%)并排除领先盘背离解绑分支
+    market_vector:
+      ah_line_water: 平博47:0.5@1.01->0/0.5@0.95(17:24)->0.88/1.04(18:57);皇冠3:0.87->0.93->0.86/1.03;澳彩1:0.88->0.89(7/7主低)
+      euro_1x2: 平博177:2.01/3.96/3.23->2.21/4.07/3.05(17:24)->2.14/4.09/3.19(18:57);皇冠545:2.10->2.16->2.11;威廉115:2.10/3.75/3.00
+      ou_line_water: 平博47:3.25@0.88/0.93->1.02->0.96->0.97/0.93(17:24);皇冠3:3.25@0.92->0.98->0.95/0.93(7/7守3.25)
+      tier_divergence: 尖锐177(46.0%)/47(0.88)与必发2(45.7%/+0.34pp)及商业3/8一致护主;澳彩80客偏低2.63;体彩1129杀主1.78(+3.35pp剪刀差)隔离
+      tension_scalars:
+        delta_p_pin: -2.0%
+        revert_ratio: '皇冠117%/平博78% | delta_w_late: -0.02(47)/-0.03(3) | delta_over_late: +0.01(47)/-0.01(3)'
+        ah_euro_gap: -1.2%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_8193bfc096cc4b2b9f34d073668c3c12
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018876.db
+      db_sha256: 602DB31DACB9E095DD8DA3FCD95884F7073E3EF6580788DCF7FEBB173BFFFFE3
+      odds_cutoff: '2026-11-29T19:45:21+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_3018876", count_event_id: "q1_3018876", result: "ok; truncated=false; 比赛1+伤停8+阵容0(未发布)" }
+        - { dimension: "欧指静态(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018876", count_event_id: "q2_3018876", result: "ok; truncated=false; FULL 21/21" }
+        - { dimension: "欧指变盘(1x2d.js核心5家)", table: "欧指变盘", expected_rows: 77, observed_rows: 77, state: "present", event_id: "q7_3018876", count_event_id: "q7_3018876", result: "ok; truncated=false; q2全21家+q7核心5家77行" }
+        - { dimension: "亚盘静态(7 CID外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018876", count_event_id: "q3_3018876", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "亚盘变盘(7 CID关键帧)", table: "亚盘变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "q5_3018876", count_event_id: "q5_3018876", result: "ok; truncated=false; 7/7关键帧32行" }
+        - { dimension: "大小球静态(7 CID外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018876", count_event_id: "q4_3018876", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "大小球变盘(7 CID关键帧)", table: "大小球变盘", expected_rows: 30, observed_rows: 30, state: "present", event_id: "q6_3018876", count_event_id: "q6_3018876", result: "ok; truncated=false; 7/7关键帧30行" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018876+2026-11-29 20:13
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)+亚盘7/7+大小球7/7，核心最新截至2026-11-29 19:37(距开球6.7h，W4/W5未观测)
+        injury_source: 球队基本情况表9行(比赛信息1+主5客3伤停8+阵容0行未发布)
+    decision:
+      context:
+        injury_verification: '主5伤(23詹/28索利兹/40伊纳西奥/45基安尼斯/48穆萨卡巴)/客3伤(11特雷尔/17巴斯克斯/18艾希霍恩); [阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 德甲强强对话，盘赔以主让平半低水配3.25开放大球定价
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选多特主胜(46.0%居首+中盘回压)，次选勒沃库森客胜(30.5%第二+高大球对攻)
+        margin: 主让-0.25(7/7低水0.84-0.89<公允0.92)，胜全赢平输半
+        total_goals: 首选大3.25(7/7守3.25且主流微压大水)，次选小3.25
+      probabilities:
+        home: 0.46
+        draw: 0.235
+        away: 0.305
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.636,0.667]/D[0.280,0.292]/A[0.250,0.333]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]浅盘(-0.25)骨架；7/7主低水0.84-0.89，午后冲高后同步回压(47:-0.02/3:-0.03)，实水0.88<公允0.92偏紧护主'
+      evidence: q3/q5_3018876:47平博0.5@1.01->0/0.5@0.95(17:24)->0.90(18:47)->0.88/1.04(18:57,谷距0.2h);3皇冠0.87->0.93->0.86;7/7实到无空槽
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖；20/20非体彩主低客高，早盘14升去泡沫后W3同步压主抬客，8核去水主胜44.6-47.1%全居首，无领滞背离'
+      evidence: q2/q7_3018876:177平博2.01->2.21(17:24)->2.14/4.09/3.19(46.0/23.5/30.5%);2必发45.7%(+0.34pp)客3.30;1129体彩1.78(+3.35pp)隔离
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7稳守3.25开放大球，午后大球高水(0.98-1.03)后主流微压回落(3:-0.01/8:-0.02/48:-0.07)，支撑高节奏对攻'
+      evidence: q4/q6_3018876:47平博3.25@0.88->1.02->0.96(16:59)->0.97/0.93(17:24,delta+0.01);3皇冠0.92->0.98->0.95/0.93(19:14);7/7实到
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲强强对话均势偏主，遵循Tversky/Gilovich反热手与Ren(2022)高难局原则，不以积分榜名气主观加权，全由三盘定价接管
+      evidence: q1_3018876:德甲周日019 多特蒙德vs勒沃库森(11-30 02:30)；20/20非体彩主低客高配3.25大球体现攻强于守定价
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主5伤vs客3伤同屏核对，亚盘逆势守低水定性【定价已消化】'
+      evidence: q1_3018876:主23詹/28索利兹/40伊纳西奥/45基安尼斯/48穆萨卡巴;客11特雷尔/17巴斯克斯/18艾希霍恩;18:18后仍压主低水
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合偏紧(0.88<0.92)、亚-大与欧-大一致(3.25配4.09高平)；唯体彩1.78与澳彩客2.63局部偏离，引Levitt/Constantinou纠偏'
+      evidence: 平博w_fair(-0.25)=0.92>w_actual 0.88;体彩1129封闭池防穿杀主(+3.35pp)非外围出货;Dmochowski(2026)无反向调水禁盲反
+    - step: 8
+      name: 变动
+      answer: 11-29 15:37-17:26商业与尖锐先升主水(47:0.95/177:2.21)，18:18-19:30皇冠/平博/易胜博/必发跨市场共振回压主胜与大球
+      evidence: q5/q6/q7_3018876:18:18-19:30同步回压(47:0.95->0.88,3:0.93->0.86,177:2.21->2.14,2客升3.30)，距开球7h未入W4/W5
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]浅盘-0.25低水护主；胜(46.0%/实水<公允)首推，负(30.5%/对攻)次选；平(23.5%/4.09真空)无满水配合暂弱但保2:2风险'
+      evidence: OO-EPC主46.0%>客30.5%>平23.5%;conformal |C|=3(HIGH_ENTROPY_NO_PARLAY)且VA客平重叠(A[0.25,0.33]/D[0.28,0.29])，信心封顶中
+    - step: 10
+      name: 风险
+      answer: 见主胜防客胜但|C|=3与无首发致熵高；可能错在W4反抽或2:2高平；平端无满水较弱；矛盾在体彩/澳彩；数据齐不停线；双选胜负对冲>=15%波动
+      evidence: conformal n_cal=84 |C|=3禁作串关胆;阵容0行缺口;设F1(亚盘反抽>=0.98)与F2(平博降<42%且客升>34%)定量认错开关
+    mechanism:
+      graph_genes: '[假摔震仓做阻型(head-fake.md), 平半公允贴水w_fair(-0.25), 战法02高赔真空(reverse-inducement.md)] | 演绎链：午后升水震仓后跨流派同步回压-0.25低水，实水0.88<公允0.92隔离体彩杀水，3.25大球配4.09高平指向分胜负'
+      contract_card:
+        selection_and_exclusion: 首选胜(8核46.0%居首+7/7主-0.25低水<公允0.92+中盘回压)，次选负(30.5%领先平7pp+3.25开放对攻)；平(23.5%/4.09)无满水配合偏弱，仅留2:2风险
+        key_decision: 亚盘-0.25低水护主与W3跨庄回吐共振，前后台自洽站主胜+主-0.25，受conformal |C|=3与首发0行约束信心封顶中且禁作串关核心
+        bookmaker_hypothesis: 【假设】做市商午后借多特5伤推升主水至0.90-0.95震仓驱筹下盘，晚间同步回压0.84-0.88锁主胜赔付；无实盘注额账本，筹码流向属假设
+        competing_explanation: 平博全周期主胜去水降2.02pp且澳彩客胜压2.63，若首发证伪核心缺阵并引发W4/W5二次反抽，则主让虚弱转向勒沃库森客胜或2:2高平真空
+        net_payout_logic: 【假设】若体彩杀主1.78致散户集中主胜与3.25大球，平半半退缓平局兑付，但4.09高平配低注额仍为庄家最小赔付甜点，须防2:2通杀两头
+        evo_block: 21/21硬约束全核销【无违背·全量通过】；体彩1129(1.78/49.3%)vs平博177(2.14/46.0%)剪刀差+3.35pp已物理隔离不入共识
+        derivation_chain: 初盘-0.25低水->11-29 17h午后冲高(47:0.95/177:2.21)->18:18-19:30跨庄回压(47:0.88/177:2.14)->实水<公允0.92+3.25大球->主推胜防负
+    falsifiers:
+    - id: F1
+      statement: 临盘首发窗口亚盘二次反抽至满水或退平手，推翻假摔护主假设
+      metric: 平博47与皇冠3主水/盘口
+      trigger: W4/W5主-0.25升水至>=0.98(delta_w_late>=+0.08)或主流>=4/7退0.0
+      deadline: 2026-11-30 02:20
+      source: 亚盘变盘(47/3/8)
+    - id: F2
+      statement: 临盘尖锐欧指重新走弱且客胜实质压低，主胜失去概率优势
+      metric: 平博177与必发2 OO-EPC去水概率
+      trigger: 177主胜去水跌破42.0%且客胜升破34.0%(平博客赔<=2.85)
+      deadline: 2026-11-30 02:20
+      source: 欧指变盘(177/2)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为W4/W5首发公布后多特中后场伤停超预期引发亚盘二次反抽，或双方开放对攻战打成2:2高比分平局通杀胜负双选。

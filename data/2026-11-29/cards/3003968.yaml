@@ -1,0 +1,241 @@
+worker_receipt: { state: "completed", matchId: "3003968", evo_task_id: "task_765690e6699e41f98d900ff28170ba73", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003968.db", db_sha256: "18F8C13BEDF31D9BFD1A0C07B340D47A844F16D7B99213CCAB0EDCE2D88B7545" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日012 | 3003968 | 桑德兰 vs 托特纳姆热刺 | 开球 2026-11-29 22:05 | 分析 2026-11-29 19:58
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 主 +0.5
+      ou: 首选小 2.5; 次选大 2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 22.6% / 平 27.9% / 负 49.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 不因1129剪刀差盲反踢出49.5%客胜首选,同时尊重6/8核心主不败>50%与日内回吐,定1X2负/平、AH主+0.5、OU小2.5且信心封顶中
+    - q1-q7全量核销->8核OO-EPC(49.5%客胜/50.5%主不败)->公允水1.0204吻合47(1.00)->CTS顺位crushing-vig+multi-book->|C|=3封顶中->负/平+主+0.5
+    doubts:
+    - 原主树head-fake因-0.5段先降后临盘反升水触not:#1舍弃;替代解释为全周期升盘纯基本面实力碾压(桑德兰中轴残缺),热刺0:1/0:2完胜
+    contradictions:
+    - 欧亚平博吻合但特许与澳彩/日内回吐矛盾,亚大/欧大轻度矛盾;引Levitt/Constantinou/Tversky纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 六问:见升盘后回吐+小球低水;错在热刺1球小胜或主爆冷;主胜22.6%最弱;矛盾在特许vs回吐;缺首发|C|=3封顶中;平局对冲>=15%
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003968'
+      league: 英超
+      homeTeam: 桑德兰
+      awayTeam: 托特纳姆热刺
+      kickoffTime: 2026-11-29 22:05
+      analysisTime: 2026-11-29 19:58
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让(-0.5) ; no_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: CTS选head-fake主树/crushing-vig次席;本场-0.5先降后临盘反升水触发head-fake not:#1被排除,顺位以crushing-vig为主树、multi-book为次席(tiered-defense缺深盘低水入shadow);H1-H8未命中
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 核not:#1-4:已隔离1129并OO-EPC去水(+8.58pp),全周期C=+1但客水1.00处0.90-1.02过渡区禁硬套体制II/III
+      trigger: 1129客胜杀至1.62(58.07%)与177平博1.99(49.49%)剪刀差+8.58pp,马会跳-0.75@1.18
+      effect: 隔离体彩被动杀水噪音,不因剪刀差盲反客胜,结合日内回吐将信心封顶中
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 核not:#1-4:非0.0盘且全周期Δp_Pin=+6.62%>0非同步走弱抬公允,未拿1129剪刀差否决外围自洽
+      trigger: 177客胜49.5%对应-0.5公允客水1.0204,实盘47平博1.00/3皇冠0.96/1澳彩0.96高度自洽
+      effect: 保客胜为1X2第一概率首选,同时确认主+0.5公允50.5%对应全网7/7主低水
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 核not:#1-3:8核用OO-EPC去水非心算,联审三盘且未单凭去水直接拍板
+      trigger: 全周期177(+6.62pp)/必发2(+6.52pp)同向挺客未触领先盘背离,但日内04:11->19:36同步回吐
+      effect: 锁定平博OO-EPC 22.6%/27.9%/49.5%为基准,将日内领先池回吐记入降信心与下盘防线
+    market_vector:
+      ah_line_water: t0(-0.25@0.89/0.93)->t_ext1(-0.5@0.97/0.93 02:02)->t_latest(-0.5@0.93/1.00 19:02) (47平博;3皇冠0.93/0.96;1澳彩0.88/0.96)
+      euro_1x2: t0(3.22/3.33/2.24)->t_ext1(4.32/3.53/1.93 02:02)->t_latest(4.25/3.47/1.99 19:19) (177平博;115威廉3.9/3.5/1.91;545皇冠4.0/3.5/1.97)
+      ou_line_water: t0(2.5@0.89/0.91)->t_ext1(2.25@0.82/1.06 14:27)->t_latest(2.5@1.05/0.86 18:39) (47平博;3皇冠2.5@1.05/0.84)
+      tier_divergence: 尖锐177(49.5%)/必发2(48.8%日内1.91->2.04) vs 商业545/281(49.5%/49.7%) vs 澳彩80护主(47.5%,主胜26.4%) vs 体彩1129杀客1.62(58.1%,+8.6pp)
+      tension_scalars:
+        delta_p_pin: +6.6%
+        revert_ratio: '44%-63%(-0.5段) | delta_w_late: +0.07(澳彩)/+0.05(188)/+0.03(365)/0.00(平博) | delta_over_late: +0.02(皇冠)/+0.03(365)/0.00(平博)'
+        ah_euro_gap: -2.0%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_765690e6699e41f98d900ff28170ba73
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3003968.db
+      db_sha256: 18F8C13BEDF31D9BFD1A0C07B340D47A844F16D7B99213CCAB0EDCE2D88B7545
+      odds_cutoff: '2026-11-29T19:45:21+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛1/伤停14/阵容0)", table: "球队基本情况", expected_rows: 15, observed_rows: 15, state: "present", event_id: "q1_3003968", count_event_id: "q1_3003968", result: "ok; truncated=false" }
+        - { dimension: "欧指21家静态与全周期视图", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003968", count_event_id: "q2_3003968", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗M4关键帧", table: "欧指变盘", expected_rows: 74, observed_rows: 74, state: "present", event_id: "q7_3003968", count_event_id: "q7_3003968", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003968", count_event_id: "q3_3003968", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7家关键帧全序列", table: "亚盘变盘", expected_rows: 50, observed_rows: 50, state: "present", event_id: "q5_3003968", count_event_id: "q5_3003968", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003968", count_event_id: "q4_3003968", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7家关键帧全序列", table: "大小球变盘", expected_rows: 40, observed_rows: 40, state: "present", event_id: "q6_3003968", count_event_id: "q6_3003968", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003968+2026-11-29 19:58
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)最新19:36;亚盘7/7最新19:34;大小球7/7最新19:34
+        injury_source: 球队基本情况15行(比赛1/主伤7/客伤7/阵容0行未发布)
+    decision:
+      context:
+        injury_verification: 主客各7人伤停(主中轴+中锋、客4左边锋+前腰西蒙斯)，首发0行未发布，标【定价已消化】
+        motivation: 英超客战升班马型对阵，热刺客场人气占优但左路进攻群重伤，小比分格局明显
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选负(49.5%居首)，次选平(27.9%+小球防闷平)
+        margin: 主 +0.5(6/8核心主不败>50%、亚盘7/7主低水、日内客水回吐)
+        total_goals: 首选小 2.5; 次选大 2.5(4家中盘探2.25后2.5小球0.80-0.86低水)
+      probabilities:
+        home: 0.2259
+        draw: 0.2791
+        away: 0.495
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.1
+        n_cal: 84
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.8017
+        mondrian_draw_alert: false
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.267,0.333]/D[0.278,0.320]/A[0.438,0.500]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让浅盘-0.25升中盘-0.5(no_refund)7/7主低客满水,47客水1.00贴合公允1.0204,日内回弹防受让'
+      evidence: q3/q5:47 -0.25@0.93->-0.5@0.93(02:02)->1.00(19:02);1澳彩Δw=+0.07,42+0.05,8+0.03,48(-0.75)+0.06,全same_line_trough
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全齐非体彩20/20全升主全降客,但14点后领先池177/2与商业同步降主升客回吐,1129杀客1.62背离'
+      evidence: q2/q7:177 2.24->1.93(02:02)->1.99(19:19)去水49.5%(+6.6pp);2 1.91->2.04;80 3.53->3.30/1.97;1129 1.62(+8.58pp)
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7初盘2.5,中盘4家探底2.25后回2.5挂满水大球1.03-1.05、小球0.80-0.86超低水,指向低比分胶着'
+      evidence: q4/q6:47/3/8/42 14:15-15:30退2.25后回2.5;47 1.05/0.86(Δo=0),3 1.05/0.84(+0.02),8(+0.03),42 1.03/0.80(+0.03)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超桑德兰主战热刺;防Tversky小数定律与热手谬误放大名气,均势偏客局以庄家三盘主权接管定价
+      evidence: q1:3003968英超周日012 22:05;Mandadapu平局召回弱且Ren&Susnjak均势局基本面让位盘赔
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主客7v7重伤,定性【定价已消化】禁重复扣分'
+      evidence: q1:主伤7(巴拉德/阿尔德雷特/梅塔利/扎卡/迪亚拉/蒙德尔/布罗比);客伤7(阿达拉比奥约/贝里瓦尔/西蒙斯/特尔/萨维尼奥/穆德里克/奥多波特)
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚平博吻合但特许与澳彩/日内回吐矛盾,亚大/欧大轻度矛盾;引Levitt/Constantinou/Tversky纠偏'
+      evidence: w_fair(-0.5,客)=1.0204吻合47(1.00);1129杀1.62造热而2.5小球低水限大胜;6/8机构主+0.5>50%契合7/7主低水
+    - step: 8
+      name: 变动
+      answer: W1-W2全市场同向押客升盘降水,W3-W4(14:00后)必发/平博/澳彩/365同步回吐客胜且大小球下探2.25共振降温
+      evidence: q5/q6/q7:02:02-11:58客胜探底1.85-1.93;14:15-19:36必发1.91->2.04、澳彩主胜3.53->3.30且亚盘Δw=+0.07
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜49.5%居首守1X2首选,平27.9%+小球防闷平任次选,后台主+0.5(50.5%+7/7低水);|C|=3信心封顶中'
+      evidence: devig+conformal:负49.5%>平27.9%>胜22.6%,VA A[0.438,0.500]无重叠但n_cal=84且|C|=3(HIGH_ENTROPY_NO_PARLAY)
+    - step: 10
+      name: 风险
+      answer: 六问:见升盘后回吐+小球低水;错在热刺1球小胜或主爆冷;主胜22.6%最弱;矛盾在特许vs回吐;缺首发|C|=3封顶中;平局对冲>=15%
+      evidence: F1客水跌<=0.88且必发<=1.92则下盘弱;F2临盘首发热刺残阵且平博退-0.25则客胜弱;严禁作串关核心
+    mechanism:
+      graph_genes: '[欧亚双盘理论折算与去泡沫/弃守辨析, 假摔震仓做阻型, 体彩单固逼平通杀与本土哨兵共振辨析型, 客让满水>=1.00警戒] | 演绎链：初盘-0.25升-0.5合公允1.0204->隔离1129剪刀差+8.58pp->日内领先池回吐配2.5小球低水->1X2负/平+AH主+0.5'
+      contract_card:
+        selection_and_exclusion: 1X2首选负(49.5%居首+20/20降客)、次选平(27.9%+小球低水防0:0/1:1);主胜22.6%且缺中锋布罗比较平局更弱;后台主+0.5(50.5%+7/7低水)
+        key_decision: 不因1129剪刀差盲反踢出49.5%客胜首选,同时尊重6/8核心主不败>50%与日内回吐,定1X2负/平、AH主+0.5、OU小2.5且信心封顶中
+        bookmaker_hypothesis: 【假设】散户筹码因桑德兰7伤与热刺名气集中客胜(1129杀1.62印证);庄家借升-0.5满水承压并在14点后降主升客防闷平受让净赔付穿仓
+        competing_explanation: 原主树head-fake因-0.5段先降后临盘反升水触not:#1舍弃;替代解释为全周期升盘纯基本面实力碾压(桑德兰中轴残缺),热刺0:1/0:2完胜
+        net_payout_logic: 【假设】若客胜与-0.5上盘占高注额,2.5小球低水下打出0:0/1:1闷平可通杀客胜与上盘;若热刺1球小胜则1X2首选负命中对冲下盘
+        evo_block: 21项severity=block约束【无违背·全量通过】(7表零截断,3批resolve skipped=[]);1129(58.07%)vs177(49.49%)去水剪刀差+8.58pp已隔离
+        derivation_chain: q1-q7全量核销->8核OO-EPC(49.5%客胜/50.5%主不败)->公允水1.0204吻合47(1.00)->CTS顺位crushing-vig+multi-book->|C|=3封顶中->负/平+主+0.5
+    falsifiers:
+    - id: F1
+      statement: 临盘热刺首发齐整且主流重新强压客胜穿盘
+      metric: 平博47客水与必发2客胜赔率
+      trigger: 47客水回落至<=0.88且必发客胜回压<=1.92且大小球大球<=0.92
+      deadline: 2026-11-29 22:05
+      source: 亚盘变盘/欧指变盘/大小球变盘
+    - id: F2
+      statement: 临盘退档弃守令客胜失去第一概率护航
+      metric: 主流亚盘盘口与平博177去水客胜率
+      trigger: '>=4/7家亚盘由-0.5退回-0.25或平博177客胜升至>=2.15(去水<46%)'
+      deadline: 2026-11-29 22:05
+      source: 亚盘变盘/欧指变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为热刺在4名左边锋和西蒙斯缺阵下进攻瘫痪且被残阵桑德兰反击爆冷主胜(22.6%低概率小样本打出)，或临盘未发布首发出现核心突发缺阵导致盘赔主权彻底反转。
