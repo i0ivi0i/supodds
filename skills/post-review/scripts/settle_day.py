@@ -493,6 +493,10 @@ def _settle_parlays(parlays: List[Dict[str, Any]], settled_by_match: List[Dict[s
             clean_leg = _MD_LINK_RE.sub(r"\1", leg).replace("**", "").replace("`", "")
             leg_odds = _extract_leg_decimal_odds(clean_leg)
             matched_m = next((m for m in settled_by_match if m["home"] in clean_leg and m["away"] in clean_leg), None)
+            if matched_m is None:
+                m_code = _MATCH_CODE_RE.search(clean_leg)
+                if m_code:
+                    matched_m = next((m for m in settled_by_match if m.get("code") == m_code.group(0)), None)
             if matched_m is None or matched_m.get("status") != "completed":
                 legs_res.append({"raw": leg, "odds": leg_odds, "parse_status": "manual_check_required", "hit": None})
                 all_ok = False

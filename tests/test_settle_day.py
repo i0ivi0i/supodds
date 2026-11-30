@@ -872,6 +872,69 @@ class TestParlaysAndZeroMissNullableRendering(unittest.TestCase):
             # 新账合计: rec 5+4=9, hit 1+2=3 (33.3%), stake 5+3=8, ret 14.48+14.80=29.28, net +21.28, ROI +266.0%
             self.assertIn("| **新账合计** | **9** | **3** | **33.3%** | **29.28** | **+21.28** | **+266.0%** |", new_04)
 
+    def test_parlay_match_code_single_team_legs_with_parenthetical_label(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-29"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日012 | 3003968 | 英超 | 桑德兰 | 托特纳姆热刺 | 2026-11-29 22:05 | 已完场 (0:2, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "| 周日013 | 3003961 | 英超 | 水晶宫 | 赫尔城 | 2026-11-29 22:05 | 已完场 (2:3, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "- 博高赔混投 2 串 1（精锐 1 组）：周日012 桑德兰 平（3.47） × 周日013 赫尔城 负（3.75）｜平博去水联合概率 7.19%（参考赔率 13.01x）\n"
+                "- 博高赔 2 串 1（精锐 1 组）：周日012 托特纳姆热刺 负（1.99） × 周日013 赫尔城 负（3.75）｜命中验证\n",
+                encoding="utf-8",
+            )
+            self._write_settled_card(cards, "3003968", "桑德兰", "托特纳姆热刺", "负", "平", "主 +0.5")
+            self._write_settled_card(cards, "3003961", "水晶宫", "赫尔城", "胜", "负", "客 +0.5")
+
+            bundle = _MOD._compute_day_bundle(root, "2026-11-29", mask_scores=False)
+            prs = bundle["parlays"]
+            self.assertEqual(len(prs), 2)
+            # Parlay 0: leg1 平 missed (0:2 -> 负), leg2 负 hit (2:3 -> 负) -> overall miss, fully parsed
+            self.assertEqual(prs[0]["parse_status"], "ok")
+            self.assertEqual((prs[0]["parlay_type"], prs[0]["parlay_tier"]), ("2 串 1", "博高赔 2 串 1"))
+            self.assertEqual((prs[0]["quoted_odds"], prs[0]["hit"], prs[0]["roi_tracked"], prs[0]["payout_units"]), (13.01, False, True, 0.0))
+            self.assertEqual((prs[0]["legs"][0]["hit"], prs[0]["legs"][1]["hit"]), (False, True))
+            # Parlay 1: both legs hit -> full win payout 1.99 * 3.75 = 7.46
+            self.assertEqual(prs[1]["parse_status"], "ok")
+            self.assertEqual((prs[1]["quoted_odds"], prs[1]["hit"], prs[1]["roi_tracked"], prs[1]["payout_units"]), (7.46, True, True, 7.46))
+
+    def test_parlay_match_code_guard_degrades_on_unknown_missing_or_mismatched_team(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-11-29"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周日012 | 3003968 | 英超 | 桑德兰 | 托特纳姆热刺 | 2026-11-29 22:05 | 已完场 (0:2, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "| 周日013 | 3003961 | 英超 | 水晶宫 | 赫尔城 | 2026-11-29 22:05 | 已完场 (2:3, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "- 博高赔 2 串 1：周日099 桑德兰 平（3.47） × 周日013 赫尔城 负（3.75）｜未知场次编号\n"
+                "- 博高赔 2 串 1：桑德兰 平（3.47） × 周日013 赫尔城 负（3.75）｜单队名无编号\n"
+                "- 博高赔 2 串 1：周日012 赫尔城 负（3.47） × 周日013 赫尔城 负（3.75）｜编号与队名冲突\n",
+                encoding="utf-8",
+            )
+            self._write_settled_card(cards, "3003968", "桑德兰", "托特纳姆热刺", "负", "平", "主 +0.5")
+            self._write_settled_card(cards, "3003961", "水晶宫", "赫尔城", "胜", "负", "客 +0.5")
+
+            bundle = _MOD._compute_day_bundle(root, "2026-11-29", mask_scores=False)
+            prs = bundle["parlays"]
+            self.assertEqual(len(prs), 3)
+            for p in prs:
+                self.assertEqual(p["parse_status"], "manual_check_required")
+                self.assertIsNone(p["hit"])
+                self.assertFalse(p["roi_tracked"])
+
 
 if __name__ == "__main__":
     unittest.main()
