@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_3620827738c8dba9",
-      "question": "读取比赛 3018876 七表本批阶段数据与信息截止内变盘时序",
+      "id": "q_blind_audit_3018878",
+      "question": "Blind audit prematch analysis for matchId 3018878 (Freiburg vs RB Leipzig)",
       "origin": "user",
-      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018876.db",
+      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018878.db",
       "provenance": [
         {
           "origin": "user",
@@ -12,18 +12,10 @@
           "evidence_refs": []
         }
       ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-11-29T11:52:59.545021+00:00",
+      "topics": [],
+      "recorded_at": "2026-11-30T02:37:11.237344+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-29T11:52:59.545051+00:00"
+  "updated_at": "2026-11-30T02:37:11.237386+00:00"
 }
