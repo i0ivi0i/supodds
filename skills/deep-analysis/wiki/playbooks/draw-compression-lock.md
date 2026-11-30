@@ -11,7 +11,7 @@ tags:
   - skellam-zero-mass
 status: stable
 stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "codex/gpt-6", at: "2026-11-22T12:41:38Z"}
+generated: {by: "antigravity/ce-work", at: "2026-11-30T03:00:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -35,6 +35,9 @@ sources:
   - id: egidi_2018_poisson_odds
     resource: https://arxiv.org/abs/1802.08848
     title: "Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores"
+  - id: andrikogiannopoulou_2011_bias
+    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
+    title: "Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market"
 usage_window:
   from: "2026-10-10T00:00:00Z"
   to: "2026-11-10T06:00:00Z"
@@ -49,8 +52,8 @@ not:
     why: 【本地策略】报价方向支持受让方独赢这一竞争解释。是否强于平局取决于三端对质。
     instead: "【本地策略】经三端对质，若证据相对占优，可将受让方独赢列为首选候选、平局列为次选候选（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 去水胜率主权与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。"
   - term: 【本地策略】浅盘平手（0.0）或平半（-0.25）下大小球高开 >=3.0 低水且平赔高挂 >=3.60
-    why: 【本地策略】大小球与平赔同时偏向开放走势时，本卡需要检验胜负分流。盘口不是总进球上限。
-    instead: "【本地策略】将开放对攻作为竞争解释，与平局分支一并对质（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。"
+    why: 【本地策略】大小球与平赔同时偏向开放走势时，本卡需要检验胜负分流。盘口不是总进球上限；但若第 3 步大小球大球升至满水（>=1.00）压低小球（首选转向小球），则不再适用大球分流排除平局。
+    instead: "【本地策略】将开放对攻作为竞争解释，与平局分支一并对质（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）；若大球满水压小且欧指出现相对压平，转入次选平局三端对质。"
   - term: 【本地策略】平赔处于 3.35 与 3.50 之间、平博去水平率处于 23% 与 27.5% 之间，或让球方去水胜率处于 39.5% 与 40.5% 之间
     why: 【本地策略】这些区间未达到本卡相应的锁平支持线或受让方夺权线；数值处于边界区不能单独判为任一状态。
     instead: 【本地策略】对照平博及五巨头完整三项赔率、同场动态公允贴水、大小球和初终盘，比较主胜、平、客胜后给出有条件的首选与次选并说明竞争解释。
@@ -100,9 +103,9 @@ $$\Pi_{\text{bookie}}^{1\text{X}2}(D_F=0) = 1 - O_D w_D, \qquad \Pi_{\text{booki
 
 1. 【本地策略】**亚盘平半缓冲池**：
    - 【本地策略】初盘开平手（`0.0`）或半球（`-0.5`），中临盘退守或死卡平半（`-0.25`）中高水（`0.90 ~ 1.02`），拒不升入半球低水生死盘。
-2. 【本地策略】**五巨头平赔联手收紧（平局生存空间感知机位激活）**：
-   - 【本地策略】威廉希尔、立博、Bet365、平博、澳彩主流平赔系统性压低至 $\le 3.35$（如从 `3.50` 压至 `3.20 ~ 3.30`），平博 OO-EPC 去水平局概率 $\ge 27.5\%$；
-   - 【本地策略】大小球稳定在 `2.0 / 2.25 / 2.5` 球区间。
+2. 【本地策略】**五巨头平赔联手收紧与相对压平（平局生存空间感知机位激活）**：
+   - 【本地策略】**绝对锁平（常规/低进球环境 `O/U <= 2.5`）**：威廉希尔、立博、Bet365、平博、澳彩主流平赔系统性压低至 $\le 3.35$（如从 `3.50` 压至 `3.20 ~ 3.30`），平博 OO-EPC 去水平局概率 $\ge 27.5\%$，大小球稳定在 `2.0 / 2.25 / 2.5` 球区间。
+   - 【本地策略】**相对压平复核线索（高进球联赛基准校正，`Andrikogiannopoulou 2011 & Levitt 2004` 泄洪阀）**：平赔高低须结合该联赛天然进球环境与初即相对位移（$\Delta\pi_D^*$）解读，严禁拿常规 `<=3.35` 一刀切误杀高进球环境（`O/U >= 3.0`）的相对压平避险信号。[^andrikogiannopoulou_2011_bias] 若高进球环境叠加密集退盘（如 `-0.25 -> 0.0`）中，平博/交易所欧指平局成为三端**唯一去水上涨项**（$\Delta\pi_D^* > 0$ 且主流商业平赔显著下修）同时第 3 步大小球大球推至满水（`>= 1.00`）压低小球（首选转向小球），须将平局纳入次选三端对质（见 [price-over-handicap §三](price-over-handicap.md)）；**概率纪律护栏**：在 `0.0` 均势盘中两头胜负原始概率和通常高于单边带平约 `10pp`，本条仅作条件对质复核线索，绝不设强制推平或强制带平硬规则。
 3. 【本地策略】**平局真空暴跌收割（平手盘退守与平赔断崖跳水，`source_type: project_heuristic`）**：
    - 【本地策略】初盘平赔高开（$\ge 3.60$），中临盘平赔断崖式暴跌至 $\le 3.10$ 且亚盘同步退守平手（`0.0`）低水时，代表做市商在临盘紧急封死平局赔付敞口。
 
@@ -142,7 +145,7 @@ $$\Pi_{\text{bookie}}^{1\text{X}2}(D_F=0) = 1 - O_D w_D, \qquad \Pi_{\text{booki
 ## 四、反证警戒线 (Falsifiers)
 
 - 【本地策略】**升生死盘破平反证**：若临盘欧洲五巨头平赔全线反弹升破 $\ge 3.50$（平博去水平率跌破 $23\%$），且亚盘逆势升回 `-0.5` 半球低水生死盘、大小球开放大球，则触发反证复核，将优势方设防列为竞争解释，完成三端对质后再调整排序。
-- 【本地策略】**浅盘大球分流反证（`source_type: project_heuristic`）**：仅限平手（`0.0`）或平半（`-0.25`）浅盘（半球 `-0.5` 及以上禁用），当大小球高开 $\ge 3.0$ 低水且平赔高挂 $\ge 3.60$ 时，触发反证复核，将开放对攻列为竞争解释，比较胜、平、负各端的证据。
+- 【本地策略】**浅盘大球分流反证（`source_type: project_heuristic`）**：仅限平手（`0.0`）或平半（`-0.25`）浅盘（半球 `-0.5` 及以上禁用），当大小球高开 $\ge 3.0$ **低水**且平赔高挂 $\ge 3.60$ 时，触发反证复核，将开放对攻列为竞争解释，比较胜、平、负各端的证据；若第 3 步大小球大球升至满水（`>= 1.00`）压低小球（首选转向小球）且出现相对压平（$\Delta\pi_D^* > 0$），则不触发本反证排除平局。
 - 【本地策略】**欧亚公允去泡沫反证**：若亚盘稳守 `-0.25 @ 0.90` 中低水，平博欧指虽从 `2.05` 回升至 `2.20`（处于 `[2.03, 2.38]` 公允区间），但五巨头平赔始终高挂在 `3.45 ~ 3.60` 未作下压，且上盘去水胜率稳居 $43.5\%+$ 第一主权，则触发反证复核，比较 [multi-book-consensus-collapse](multi-book-consensus-collapse.md) 的去泡沫解释与防平解释，经三端对质后按整体证据排序。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[crushing-vig-suppression](crushing-vig-suppression.md)。
 
@@ -155,3 +158,4 @@ $$\Pi_{\text{bookie}}^{1\text{X}2}(D_F=0) = 1 - O_D w_D, \qquad \Pi_{\text{booki
 [^goto_2026_oo_epc]: Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models。arXiv:2604.17194v1。PDF 第 5 页为 Algorithm 5 与 Proposition 3，第 8–9 页为 Tables 1–4 与 Figure 1。
 [^hegarty_whelan_2023]: Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets。MPRA 116925。PDF 第 15、28 页 Tables 3、7 为期望与实际亏损率，第 18–19 页为亚盘识别与拆分，第 27 页 Table 6 为盘型分组。
 [^egidi_2018_poisson_odds]: Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores。arXiv:1802.08848v1。PDF 第 3–7 页为分层建模与赔率信息的使用，第 27 页 Table 3 为三项赛果的平均正确概率。
+[^andrikogiannopoulou_2011_bias]: Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market。2011 年 5 月工作稿。PDF 第 8 页为样本，第 29 页 Table 3 为下注描述统计，第 32 页 Table 6 为赛果线性概率回归与市场定价偏误分析。
