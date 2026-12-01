@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "2993880", evo_task_id: "task_53b1378c38fc4097a83f220581b2e9de", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-11-30/2993880.db", db_sha256: "242BC252B622AD5BFCE6695EED6EDEFF057BDE55416331788B1EF91D6486BDB0" }
+announce:
+  comprehensive_assessment:
+    match_header: 周一001 | 2993880 | 莱切 vs 亚特兰大 | 开球 2026-12-01 01:30 | 分析 2026-11-30 19:45
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 客 -0.5
+      ou: 首选大3.0; 次选大3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 23.9% / 平 24.4% / 负 51.6%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 识破上午-0.75回落-0.5属去泡沫重定价而非高位弃守，结合3.0大球低水消化客双门将双中卫伤停，守客-0.5与首负次平、共形|C|=3压信心至中
+    - 初盘-0.5->06:26脉冲-0.75满水->12:30退回-0.5低水(w_actual<w_fair)->17:05砸3.0大球消化客防5伤->平博必发51.6%零背离->首负次平/客-0.5/大3.0
+    doubts:
+    - 澳彩主胜独压3.23(+3.07pp)且VA上界0.375，若亚特兰大三号门将临场崩盘，莱切借主场反击2:1爆冷主胜仍是残余尾部风险
+    contradictions:
+    - 欧-亚高度吻合(0.92<0.938)；亚-大/欧-大呈中盘客让配3.0开放大球张力；引Dmochowski(2026)无实质调水θ不盲反热门。
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 缺首发+客防线5伤+共形|C|=3+澳彩主低3.23；六问：见去泡沫护客配3.0大球/恐客替补门将失误爆冷/主胜必发4.20最弱/已对质大球张力/敢停/次平对冲。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2993880'
+      league: 意甲
+      homeTeam: 莱切
+      awayTeam: 亚特兰大
+      kickoffTime: 2026-12-01 01:30
+      analysisTime: 2026-11-30 19:45
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 5
+      conflict_winner: residual
+      conflict_reason: primary_seat(price-over-handicap)因6/7家-0.5客低水0.85-0.92<=w_fair 0.938被not:#3/#4证伪；顺位以reverse-inducement补主核高平真空次选防线、false-favorite-trap补次席依Eq.4去泡沫保留客胜首选
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/false-favorite-trap.md
+      shadow_candidates:
+      - page: playbooks/head-fake.md
+        direction: 客胜
+      - page: playbooks/multi-book-consensus-collapse.md
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/reverse-inducement.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 平
+      not_check: 未升深盘<=0.82免not:#2；平博必发共振无实质调水θ触not:#4故不反客胜仅防高平
+      trigger: 皇冠必发平4.00平博3.94触Draw_Vacuum+体彩客1.59拥挤
+      effect: 保客胜首选不盲反，借Draw_Vacuum与2:2兼容锁次选平并降信心
+    - role: residual
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 中盘-0.5客低水0.85-0.92<=0.94合not:#3去泡沫，未触满水>=1.00派发
+      trigger: 11-30脉冲-0.75退回-0.5配3.0大球低水0.82-0.86核验去泡沫
+      effect: 定性De-bubbling去泡沫保留客胜首选，防线伤停大球压信心至中
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 调用devig_oo_epc_batch 8核去水；必发+1.29%亚盘6/7客低未触领先盘背离
+      trigger: 商业15/20降客赔vs平博1.84->1.91(-0.98pp)与体彩1.59剪刀差+3.59pp
+      effect: 确认平博51.61%与必发51.64%零背离，隔离体彩马会高抽水噪音
+    market_vector:
+      ah_line_water: 平博47:11-09 -0.5@0.85->11-30 06:26 -0.75@1.05->12:30 -0.5@0.88->19:28 -0.5@0.92(主1.01); 皇冠3:-0.5@0.97->-0.75@1.09->-0.5@0.87; 澳彩1:-0.5@0.93->0.79->0.86
+      euro_1x2: 平博177:3.83/3.88/1.84->06:26 4.32/3.97/1.82->19:28 4.02/3.94/1.91; 皇冠545:3.55/3.95/1.97->1.82->3.90/4.00/1.87; 威廉115:3.30/3.50/2.00->3.60/3.75/1.85
+      ou_line_water: 平博47:3.0@0.97/0.84->17:06 3.25@1.05->19:24 3.0@0.86/1.05; 皇冠3:3.0@1.06/0.82->18:46 3.0@0.83/1.05; 澳彩1:3.0@1.00->0.84
+      tier_divergence: 尖锐平博51.61%≈必发51.64%≈商业皇冠52.31%/B365 52.16%/威廉51.64%; 马会55.94%(+4.33pp)与体彩1.59(约55.20%,+3.59pp)低返杀水压客
+      tension_scalars:
+        delta_p_pin: -0.98%
+        revert_ratio: '69% | delta_w_late: 0.00(47)/+0.02(3)/+0.07(1) | delta_over_late: +0.02(47)/0.00(3)/-0.05(1)'
+        ah_euro_gap: -1.8% (平博w_actual 0.92 vs w_fair 0.938)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_53b1378c38fc4097a83f220581b2e9de
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-11-30/2993880.db
+      db_sha256: 242BC252B622AD5BFCE6695EED6EDEFF057BDE55416331788B1EF91D6486BDB0
+      odds_cutoff: '2026-11-30T19:35:36+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_2993880", count_event_id: "q1_2993880", result: "ok; truncated=false" }
+        - { dimension: "欧指(21家静态)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2993880", count_event_id: "q2_2993880", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘(核心5家M4)", table: "欧指变盘", expected_rows: 85, observed_rows: 85, state: "present", event_id: "q7_2993880", count_event_id: "q2_2993880", result: "ok; truncated=false" }
+        - { dimension: "亚盘(7CID骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2993880", count_event_id: "q3_2993880", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(7CID关键帧)", table: "亚盘变盘", expected_rows: 47, observed_rows: 47, state: "present", event_id: "q5_2993880", count_event_id: "q3_2993880", result: "ok; truncated=false" }
+        - { dimension: "大小球(7CID骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2993880", count_event_id: "q4_2993880", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: 36, observed_rows: 36, state: "present", event_id: "q6_2993880", count_event_id: "q4_2993880", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2993880+2026-11-30 19:45
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21欧指+7/7亚盘+7/7大小球); 最新t_latest=2026-11-30 19:31(距开球6.0h)
+        injury_source: 主3伤(伊利奇/皮亚罗迪/卡巴)客5伤(双门将卡内塞基/庞贝+双中卫科苏努/希恩+拉斯帕多里); 阵容0行未发布
+    decision:
+      context:
+        injury_verification: 主3伤客5伤(双门将双中卫)，大球3.0暴跌与亚盘回归-0.5已定价消化；阵容0行未发布
+        motivation: 意甲常规赛，亚特兰大客场抢分进攻火力占优，莱切主场依托对手防线伤停寻对攻机会
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选负(客胜51.6%)，次选平(防2:2/1:1高平真空冷平)
+        margin: 客 -0.5(6/7主流稳守-0.5客低水0.85-0.92<=w_fair 0.938)
+        total_goals: 首选大3.0; 次选大3.25(17:05全网暴压大球至0.82-0.86)
+      probabilities:
+        home: 0.2394
+        draw: 0.2445
+        away: 0.5161
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.11
+        n_cal: 92
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.79
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.250,0.375]/D[0.288,0.304]/A[0.450,0.500]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让中盘(-0.5,no_refund)；11-30上午脉冲-0.75满水12:30退回-0.5客低水0.85-0.92<=w_fair 0.938，6/7客低主高。'
+      evidence: q3/q5_2993880:平博47 -0.5@0.85->-0.75@1.05->-0.5@0.92(Δw=0.00);皇冠0.87(+0.02);澳彩0.86(+0.07);马会-0.75@0.99;主低1/7。
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，非体彩0/20主低、客胜15降5升；平博51.61%≈必发51.64%零背离，未触领先盘背离，体彩1.59剪刀差+3.59pp。'
+      evidence: q2/q7_2993880+devig_oo_epc_batch:平博3.83/3.88/1.84->1.82->4.02/3.94/1.91(-0.98pp);必发1.96->1.93(+1.29pp);皇冠52.31%。
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球3.0，11-30 16:23-17:19全网暴压大球至0.82-0.86，马会跳3.25，市场强定价防线漏风对攻战。'
+      evidence: q4/q6_2993880:平博3.0@0.97->3.25@1.05->3.0@0.86(Δov=+0.02);皇冠0.83(0.00);澳彩0.84(-0.05);same_line_trough_found。
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 意甲客强主弱格局；严防Tversky小数定律与Gilovich热手外推，基本面仅作题材审计，由跨市场盘赔主权接管。
+      evidence: q1_2993880:意甲周一001莱切vs亚特兰大(2026-12-01 01:30)，强弱名气差已折算入客让半球低水与3.0开放大球。
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主3伤客5伤含双门将双中卫；标签：【定价已消化】。'
+      evidence: q1_2993880:主伊利奇/皮亚罗迪/卡巴3伤；客卡内塞基/庞贝2门将+科苏努/希恩2后卫+拉斯帕多里5伤，盘口回归-0.5并砸大球。
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚高度吻合(0.92<0.938)；亚-大/欧-大呈中盘客让配3.0开放大球张力；引Dmochowski(2026)无实质调水θ不盲反热门。'
+      evidence: q2/q3/q4_2993880:6/7家-0.5客低水且平博必发同锚51.6%，大球3.0低水指向2:1/3:1或2:2对攻，非单边冷门出货。
+    - step: 8
+      name: 变动
+      answer: 11-30上午06:26-12:29四家冲-0.75满水，12:30齐退-0.5，17:05全网暴砸3.0大球，跨三盘同步完成去泡沫与伤停重定价。
+      evidence: q5/q6/q7_2993880:平博/皇冠/B365/188Bet同刻退回-0.5后稳守0.85-0.92，大小球大水单日跌0.18-0.23，跨流派步调一致。
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜51.6%+6/7客低水稳居首选；平博平+0.92pp+必发4.00真空+Mondrian告警锁次选平防2:2，主胜必发升4.20较弱；共形|C|=3封顶中。'
+      evidence: conformal_predict_1x2:HIGH_ENTROPY_NO_PARLAY(|C|=3),draw_alert=true,VA H[0.25,0.375]/D[0.288,0.304]重叠;104平3.55。
+    - step: 10
+      name: 风险
+      answer: 缺首发+客防线5伤+共形|C|=3+澳彩主低3.23；六问：见去泡沫护客配3.0大球/恐客替补门将失误爆冷/主胜必发4.20最弱/已对质大球张力/敢停/次平对冲。
+      evidence: q1/q2_2993880:若临盘亚盘客水升破1.00或退-0.25触F1/F2认错，当前禁入稳健2串1，保留平局对冲>=15%压力测试。
+    mechanism:
+      graph_genes: '[高赔真空冷门通杀型, 欧亚双盘理论折算与去泡沫/弃守辨析, 假摔震仓做阻型] | 演绎链：脉冲-0.75退-0.5低水+平博必发共振51.6%->去泡沫护客(非弃守)+3.0大球消化客双门将伤停->首负次平'
+      contract_card:
+        selection_and_exclusion: 首负(平博必发51.6%+6/7家-0.5客低水0.85-0.92<=w_fair 0.938)；次平(平博平+0.92pp+必发皇冠4.00真空+104平3.55+Mondrian告警防2:2)；主胜必发升4.20(-1.90pp)相对较弱
+        key_decision: 识破上午-0.75回落-0.5属去泡沫重定价而非高位弃守，结合3.0大球低水消化客双门将双中卫伤停，守客-0.5与首负次平、共形|C|=3压信心至中
+        bookmaker_hypothesis: 【假设】客胜受亚特兰大名气吸筹早盘冲-0.75满水，做市商借客防伤停退回-0.5低水控客胜净赔付并用3.0低水消化失球方差，高平4.00留作筹码真空备选甜点
+        competing_explanation: 澳彩主胜独压3.23(+3.07pp)且VA上界0.375，若亚特兰大三号门将临场崩盘，莱切借主场反击2:1爆冷主胜仍是残余尾部风险
+        net_payout_logic: 假设注码偏向客胜但外围6/7家主动压低客水至0.85-0.92(未放高水诱买)，做市商正路防客胜穿盘；一旦防线失守，4.00高平真空提供最高净留存对冲
+        evo_block: 【无违背·全量通过】21项resolve硬约束全核销零截断；体彩1129(4.00/3.84/1.59,87.77%,比例去水客55.20%)vs平博177(51.61%)剪刀差+3.59pp仅作零售防穿雷达
+        derivation_chain: 初盘-0.5->06:26脉冲-0.75满水->12:30退回-0.5低水(w_actual<w_fair)->17:05砸3.0大球消化客防5伤->平博必发51.6%零背离->首负次平/客-0.5/大3.0
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘客让半球失守并升水至满水弃守
+      metric: 平博47与皇冠3临盘亚盘盘口及客水
+      trigger: 退盘至-0.25或-0.5客水同步涨破>=1.00且平博客胜升破2.05
+      deadline: 2026-12-01 01:00
+      source: 亚盘变盘(47/3)+欧指变盘(177)
+    - id: F2
+      statement: 首发确认后客队核心前锋同步缺阵且大小球回撤
+      metric: 22人官方首发与大小球3.0大球贴水
+      trigger: 官方首发缺核心得分手且大小球退至2.75或3.0大水弹破>=1.00
+      deadline: 2026-12-01 01:00
+      source: 球队基本情况(阵容)+大小球变盘(47/3)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为亚特兰大双门将与双中卫缺阵的防守断层远超盘口3.0大球所计价的幅度，替补门将与重组防线在莱切主场反击下早早崩盘，致使澳彩3.23独低主胜的冷门预警成真，莱切爆冷取胜打穿了客胜与平局双选防线。

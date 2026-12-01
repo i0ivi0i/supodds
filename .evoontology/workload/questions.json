@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_blind_audit_3018878",
-      "question": "Blind audit prematch analysis for matchId 3018878 (Freiburg vs RB Leipzig)",
+      "id": "q_20261130_3013776",
+      "question": "Prematch deep analysis for 2026-11-30 周一004 西甲 西班牙人 vs 赫塔菲 (matchId 3013776)",
       "origin": "user",
-      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-11-29/3018878.db",
+      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-11-30/3013776.db",
       "provenance": [
         {
           "origin": "user",
@@ -13,9 +13,9 @@
         }
       ],
       "topics": [],
-      "recorded_at": "2026-11-30T02:37:11.237344+00:00",
+      "recorded_at": "2026-11-30T11:38:18.846839+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-11-30T02:37:11.237386+00:00"
+  "updated_at": "2026-11-30T11:38:18.846868+00:00"
 }
