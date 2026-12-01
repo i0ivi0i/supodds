@@ -335,11 +335,13 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
     parlays: List[Dict[str, Any]] = []
     in_schedule = in_recommend = in_post_review = False
     already_posted = published_ou = False
+    sched_col_map: Dict[str, int] = {}
 
     for idx, line in enumerate(lines, 1):
         stripped = line.strip()
         if "<!-- SCRAPER:SCHEDULE:START -->" in stripped:
             in_schedule = True
+            sched_col_map = {}
             continue
         if "<!-- SCRAPER:SCHEDULE:END -->" in stripped:
             in_schedule = False
@@ -358,12 +360,19 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
 
         if in_schedule and stripped.startswith("|"):
             cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if not sched_col_map and any(k in cells for k in ("比赛 ID", "比赛ID")):
+                sched_col_map = {name: i for i, name in enumerate(cells)}
+                continue
             if len(cells) >= 8 and re.fullmatch(r"\d{7}", cells[1]):
                 code, mid, league, home, away, kickoff, status_cell, data_state = cells[:8]
-                poly = cells[8] if len(cells) >= 9 else "[官方未开盘]"
+                pm_idx = sched_col_map.get("Polymarket", 8)
+                poly = cells[pm_idx] if pm_idx < len(cells) else "[官方未开盘]"
+                gl_idx = sched_col_map.get("体彩让球")
+                sp_gl = cells[gl_idx] if (gl_idx is not None and gl_idx < len(cells)) else ""
                 entry: Dict[str, Any] = {
                     "line_no": idx, "code": code, "match_id": mid, "league": league,
-                    "home": home, "away": away, "kickoff": kickoff, "data_state": data_state, "polymarket": poly,
+                    "home": home, "away": away, "kickoff": kickoff, "data_state": data_state,
+                    "polymarket": poly, "sporttery_goal_line": sp_gl,
                 }
                 if mask_scores:
                     entry["status"] = "hidden_in_audit"
@@ -897,7 +906,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     cancelled_matches: List[Dict[str, Any]] = []
     score_provenance_gate: List[str] = []
 
-    p_hits = dual_hits = eval_cnt = ah_denom = ah_pushes = ou_pub_denom = ou_card_strict_denom = ou_card_cov_hits = 0
+    p_hits = dual_hits = eval_cnt = ah_denom = ah_pushes = sp_hcap_denom = sp_hcap_hits = ou_pub_denom = ou_card_strict_denom = ou_card_cov_hits = 0
     ah_credit = ou_pub_credit = ou_card_strict_hits = 0.0
     brier_vals: List[float] = []
     ign_vals: List[float] = []
@@ -946,7 +955,11 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         ah_res = settle_ah(c["picks"]["ah"], home, away, hg, ag)
         ah_missed = False
         if ah_res["parse_status"] == "ok":
-            if ah_res["denom"] == 0:
+            if ah_res.get("kind") == "sporttery_hcap":
+                sp_hcap_denom += int(ah_res["denom"])
+                sp_hcap_hits += int(bool(ah_res.get("hit")))
+                ah_missed = not bool(ah_res.get("hit"))
+            elif ah_res["denom"] == 0:
                 ah_pushes += 1
             else:
                 ah_denom += int(ah_res["denom"])
@@ -1043,6 +1056,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         mk = cur_04["markets"]
         c_1x2 = mk.get("胜平负（1X2）", {"rec": 0.0, "hit": 0.0})
         c_ah = mk.get("亚盘让球", {"rec": 0.0, "hit": 0.0})
+        c_sp = mk.get("体彩让球", {"rec": 0.0, "hit": 0.0})
         c_ou = mk.get("大小球", {"rec": 0.0, "hit": 0.0})
         c_par_tot = cur_04["parlays"].get("总计", {"rec": 0, "hit": 0})
         after_leagues = {}
@@ -1081,12 +1095,14 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         proj_04["before_summary"] = {
             "1x2": {"rec": int(c_1x2["rec"]), "hit": int(c_1x2["hit"]), "rate": _fmt_pct(c_1x2["hit"], c_1x2["rec"])},
             "ah": {"rec": int(c_ah["rec"]), "hit": c_ah["hit"], "rate": _fmt_pct(c_ah["hit"], c_ah["rec"])},
+            "sporttery_hcap": {"rec": int(c_sp["rec"]), "hit": int(c_sp["hit"]), "rate": _fmt_pct(c_sp["hit"], c_sp["rec"])},
             "parlays_total": {**c_par_tot, "rate": _fmt_pct(c_par_tot["hit"], c_par_tot["rec"])},
             "residuals": cur_04["residuals"],
         }
         proj_04["delta"] = {
             "1x2": {"rec": eval_cnt, "hit": p_hits},
             "ah": {"rec": ah_denom, "hit": ah_credit, "pushes": ah_pushes},
+            "sporttery_hcap": {"rec": sp_hcap_denom, "hit": sp_hcap_hits},
             "ou": {"rec": ou_pub_denom, "hit": ou_pub_credit},
             "parlays_total": {"rec": parlay_cnt, "hit": parlay_hits},
             "parlays_by_type": parlay_by_type,
@@ -1096,6 +1112,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         proj_04["projected_after"] = {
             "1x2": {"rec": int(c_1x2["rec"] + eval_cnt), "hit": int(c_1x2["hit"] + p_hits), "rate": _fmt_pct(c_1x2["hit"] + p_hits, c_1x2["rec"] + eval_cnt)},
             "ah": {"rec": int(c_ah["rec"] + ah_denom), "hit": round(c_ah["hit"] + ah_credit, 1), "rate": _fmt_pct(c_ah["hit"] + ah_credit, c_ah["rec"] + ah_denom)},
+            "sporttery_hcap": {"rec": int(c_sp["rec"] + sp_hcap_denom), "hit": int(c_sp["hit"] + sp_hcap_hits), "rate": _fmt_pct(c_sp["hit"] + sp_hcap_hits, c_sp["rec"] + sp_hcap_denom)},
             "ou": {"rec": int(c_ou["rec"] + ou_pub_denom), "hit": round(c_ou["hit"] + ou_pub_credit, 1), "rate": _fmt_pct(c_ou["hit"] + ou_pub_credit, c_ou["rec"] + ou_pub_denom)},
             "parlays_total": {"rec": c_par_tot["rec"] + parlay_cnt, "hit": c_par_tot["hit"] + parlay_hits, "rate": _fmt_pct(c_par_tot["hit"] + parlay_hits, c_par_tot["rec"] + parlay_cnt)},
             "parlays_by_type": after_parlays,
@@ -1116,6 +1133,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "evaluated_count": eval_cnt, "1x2_primary_hits": p_hits, "1x2_primary_rate": _fmt_pct(p_hits, eval_cnt),
             "1x2_dual_hits": dual_hits, "1x2_dual_rate": _fmt_pct(dual_hits, eval_cnt),
             "ah_denom": ah_denom, "ah_credit": ah_credit, "ah_pushes": ah_pushes, "ah_rate": _fmt_pct(ah_credit, ah_denom),
+            "sporttery_hcap_denom": sp_hcap_denom, "sporttery_hcap_hits": sp_hcap_hits, "sporttery_hcap_rate": _fmt_pct(sp_hcap_hits, sp_hcap_denom),
             "ou_published_in_recommend": meta["published_ou"],
             "ou_card_only_strict_hits": ou_card_strict_hits, "ou_card_only_strict_denom": ou_card_strict_denom,
             "ou_card_only_coverage_hits": ou_card_cov_hits,
@@ -1357,7 +1375,12 @@ def _build_post_review_markdown(
     out.append(f"> **步骤 1.5 结果偏见防火墙（Aiyer 2023）**：{diagnosis['blind_audit_summary']}")
     out.extend(["", "### 📊 赛前推演与赛果全对账总表（标准 7 列 · 胜负平+让球双对账）", "", table_7_str, "", "---", ""])
 
-    out.append(f"✅ **命中（{ds['1x2_primary_hits']} / {ds['evaluated_count']} 胜平负首选命中；{ds['ah_credit']:g} / {ds['ah_denom']} 亚盘命中）**：")
+    hcap_parts: List[str] = []
+    if ds.get("sporttery_hcap_denom", 0) > 0:
+        hcap_parts.append(f"{ds['sporttery_hcap_hits']} / {ds['sporttery_hcap_denom']} 体彩让球命中")
+    if ds["ah_denom"] > 0 or not hcap_parts:
+        hcap_parts.append(f"{ds['ah_credit']:g} / {ds['ah_denom']} 亚盘命中")
+    out.append(f"✅ **命中（{ds['1x2_primary_hits']} / {ds['evaluated_count']} 胜平负首选命中；{'；'.join(hcap_parts)}）**：")
     for m in bundle["matches"]:
         if not m["1x2"]["primary_hit"]:
             continue
@@ -1410,6 +1433,12 @@ def _build_post_review_markdown(
     p1_rate_txt = _fmt_rate_text(ds["1x2_primary_rate"])
     dual_rate_txt = _fmt_rate_text(ds["1x2_dual_rate"])
     ah_rate_txt = _fmt_rate_text(ds["ah_rate"])
+    sp_rate_txt = _fmt_rate_text(ds.get("sporttery_hcap_rate"))
+    daily_hcap_segs: List[str] = []
+    if ds.get("sporttery_hcap_denom", 0) > 0:
+        daily_hcap_segs.append(f"体彩让球 **{ds['sporttery_hcap_hits']}/{ds['sporttery_hcap_denom']}（{sp_rate_txt}）**")
+    if ds["ah_denom"] > 0 or ds["ah_pushes"] > 0 or not daily_hcap_segs:
+        daily_hcap_segs.append(f"亚盘 **{ds['ah_credit']:g}/{ds['ah_denom']}（{ah_rate_txt}，走水 {ds['ah_pushes']}）**")
     parlay_manual_note = f"（另有 {ds.get('parlays_manual_count', 0)} 组待人工复核）" if ds.get("parlays_manual_count", 0) > 0 else ""
     mb_txt = f"{ds['mean_brier']}" if ds.get("mean_brier") is not None else "—"
     mi_txt = f"{ds['mean_ign']}" if ds.get("mean_ign") is not None else "—"
@@ -1419,7 +1448,7 @@ def _build_post_review_markdown(
         f"🛡️ **贝叶斯与待验证体检**：{diagnosis['bayesian_summary']}",
         f"🧬 **EvoOntology 进化门禁**：{diagnosis['evo_summary']}",
         f"📈 **概率打分**：均布莱尔 **{mb_txt}**（均 IGN `{mi_txt}` bit）；原始 OO-EPC 共形覆盖 **`{ds['conformal_raw_covered']}/{ds['conformal_raw_total']}`（{conf_rate_txt}）** vs 我方首选 **`{ds['1x2_primary_hits']}/{ds['evaluated_count']}`（{p1_rate_txt}）** / 双选覆盖 **`{ds['1x2_dual_hits']}/{ds['evaluated_count']}`（{dual_rate_txt}）**。",
-        f"📈 **当日战绩**：胜平负 **{ds['1x2_primary_hits']}/{ds['evaluated_count']}（{p1_rate_txt}）**，双选 **{ds['1x2_dual_hits']}/{ds['evaluated_count']}（{dual_rate_txt}）**；亚盘 **{ds['ah_credit']:g}/{ds['ah_denom']}（{ah_rate_txt}，走水 {ds['ah_pushes']}）**；串关 **{ds['parlays_hits']}/{ds['parlays_count']}**{parlay_manual_note}。",
+        f"📈 **当日战绩**：胜平负 **{ds['1x2_primary_hits']}/{ds['evaluated_count']}（{p1_rate_txt}）**，双选 **{ds['1x2_dual_hits']}/{ds['evaluated_count']}（{dual_rate_txt}）**；{'；'.join(daily_hcap_segs)}；串关 **{ds['parlays_hits']}/{ds['parlays_count']}**{parlay_manual_note}。",
     ])
     if bundle.get("parlays"):
         out.append("📈 **串关复盘**：")
@@ -1526,6 +1555,9 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
                     line = f"| 胜平负（1X2） | {af['1x2']['rec']} | {af['1x2']['hit']} | {_fmt_rate_text(af['1x2']['rate'])} | {cells[4]} |"
                 elif cells[0] == "亚盘让球":
                     line = f"| 亚盘让球 | {af['ah']['rec']} | {af['ah']['hit']:g} | {_fmt_rate_text(af['ah']['rate'])} | {cells[4]} |"
+                elif cells[0] == "体彩让球":
+                    sp_af = af.get("sporttery_hcap") or {"rec": 0, "hit": 0, "rate": None}
+                    line = f"| 体彩让球 | {sp_af['rec']} | {sp_af['hit']} | {_fmt_rate_text(sp_af['rate'])} | {cells[4]} |"
                 elif cells[0] == "大小球":
                     line = f"| 大小球 | {af['ou']['rec']} | {af['ou']['hit']:g} | {_fmt_rate_text(af['ou']['rate'])} | {cells[4]} |"
             elif section == "1.2" and len(cells) >= 4:

@@ -936,5 +936,235 @@ class TestParlaysAndZeroMissNullableRendering(unittest.TestCase):
                 self.assertFalse(p["roi_tracked"])
 
 
+class TestSportteryPureGoalLineIntegration(unittest.TestCase):
+    def test_parse_sporttery_goal_lines_pure_integer_zero_odds(self) -> None:
+        raw_payload = {
+            "success": True,
+            "value": {
+                "matchInfoList": [
+                    {
+                        "businessDate": "2026-12-01",
+                        "subMatchList": [
+                            {
+                                "matchNumStr": "周二004",
+                                "hhad": {"goalLine": "+1", "h": "2.05", "d": "3.70", "a": "2.62"},
+                                "had": {"h": "4.15", "d": "3.95", "a": "1.55"},
+                            },
+                            {
+                                "matchNumStr": "周二007",
+                                "hhad": {"goalLine": "-2", "h": "2.52", "d": "3.35", "a": "2.25"},
+                            },
+                            {
+                                "matchNumStr": "周二008",
+                                "hhad": {"goalLine": "0", "h": "1.90", "d": "3.10", "a": "3.50"},
+                            },
+                            {
+                                "matchNumStr": "周二009",
+                                "hhad": {"goalLine": "-1.5", "h": "2.10", "d": "3.20", "a": "2.80"},
+                            },
+                        ],
+                    },
+                    {
+                        "businessDate": "2026-12-02",
+                        "subMatchList": [
+                            {
+                                "matchNumStr": "周三001",
+                                "hhad": {"goalLine": "-1", "h": "2.15", "d": "3.40", "a": "2.60"},
+                            },
+                            {
+                                # Same weekday code on different sales date must not overwrite 2026-12-01
+                                "matchNumStr": "周二007",
+                                "hhad": {"goalLine": "+3", "h": "1.30", "d": "5.20", "a": "7.00"},
+                            },
+                        ],
+                    },
+                ]
+            },
+        }
+        parsed = _SPIDER._parse_sporttery_goal_lines(raw_payload, "2026-12-01")
+        self.assertEqual(parsed, {"周二004": "+1", "周二007": "-2"})
+        # Physical zero-odds guarantee: no Sporttery odds digits anywhere in parsed result
+        dumped = json.dumps(parsed, ensure_ascii=False)
+        for forbidden in ("2.05", "3.70", "2.62", "2.52", "3.35", "2.25", "4.15", "hhad", "had"):
+            self.assertNotIn(forbidden, dumped)
+
+    def test_schedule_10col_meta_write_preserves_goalline_across_sync_and_scores_and_legacy_9col(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            matches = [
+                {
+                    "matchId": "3110182",
+                    "code": "周二004",
+                    "league": "德国杯",
+                    "home": "荷尔斯泰因",
+                    "away": "科隆",
+                    "kickoff": "2026-12-02 01:00",
+                    "sales_date": "2026-12-01",
+                    "status": "not_started",
+                    "status_cn": "未开赛",
+                    "score": {"home": None, "away": None},
+                    "half_score": {"home": None, "away": None},
+                    "sporttery_goal_line": "+1",
+                },
+                {
+                    "matchId": "3094531",
+                    "code": "周二007",
+                    "league": "意杯",
+                    "home": "国际米兰",
+                    "away": "热那亚",
+                    "kickoff": "2026-12-02 04:00",
+                    "sales_date": "2026-12-01",
+                    "status": "not_started",
+                    "status_cn": "未开赛",
+                    "score": {"home": None, "away": None},
+                    "half_score": {"home": None, "away": None},
+                    "sporttery_goal_line": "-2",
+                },
+            ]
+            meta_str, _ = _SPIDER._write_schedule_files(root, "2026-12-01", matches, "https://jc.titan007.com/xml/bf_jc.txt")
+            meta_path = pathlib.Path(meta_str)
+            text = meta_path.read_text(encoding="utf-8")
+            self.assertIn("| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket | 体彩让球 |", text)
+            self.assertIn("| 周二004 | 3110182 | 德国杯 | 荷尔斯泰因 | 科隆 | 2026-12-02 01:00 | 未开赛 | [待进货] | [待核验] | +1 |", text)
+            self.assertIn("| 周二007 | 3094531 | 意杯 | 国际米兰 | 热那亚 | 2026-12-02 04:00 | 未开赛 | [待进货] | [待核验] | -2 |", text)
+
+            # Existing goal-line cache reads back cleanly
+            self.assertEqual(_SPIDER._existing_sporttery_goal_line_map(meta_path), {"3110182": "+1", "3094531": "-2"})
+
+            # --sync-polymarket updates col 9 while preserving col 10 intact
+            sync_args = _SPIDER.parser().parse_args([
+                "--sales-date", "2026-12-01",
+                "--sync-polymarket", "3094531=https://polymarket.com/event/itc-int-gen-2026-12-01",
+            ])
+            rc = _SPIDER.run_sync_polymarket_mode(sync_args, root)
+            self.assertEqual(rc, 0)
+            updated_text = meta_path.read_text(encoding="utf-8")
+            self.assertIn("[国际米兰 vs 热那亚](https://polymarket.com/event/itc-int-gen-2026-12-01) | -2 |", updated_text)
+
+            # --mode scores update preserves col 10 intact
+            changed = _SPIDER._update_meta_scores(
+                root,
+                "2026-12-01",
+                {"3094531": {"status": "completed", "score": {"home": 2, "away": 0}, "half_score": {"home": 1, "away": 0}}},
+            )
+            self.assertTrue(changed)
+            parsed_10 = _MOD.parse_meta_md(meta_path, mask_scores=False)
+            row_inter = next(r for r in parsed_10["schedule"] if r["match_id"] == "3094531")
+            self.assertEqual(row_inter["sporttery_goal_line"], "-2")
+            self.assertEqual(row_inter["full_time"], "2:0")
+            self.assertIn("itc-int-gen-2026-12-01", row_inter["polymarket"])
+
+            # Legacy 9-column meta.md still parses cleanly with empty sporttery_goal_line
+            legacy = root / "data" / "2026-11-30" / "meta.md"
+            legacy.parent.mkdir(parents=True)
+            legacy.write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周一001 | 2993880 | 意甲 | 维罗纳 | 拉齐奥 | 2026-12-01 01:30 | 已完场 (0:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            parsed_9 = _MOD.parse_meta_md(legacy, mask_scores=False)
+            self.assertEqual(parsed_9["schedule"][0]["polymarket"], "[官方未开盘]")
+            self.assertEqual(parsed_9["schedule"][0]["sporttery_goal_line"], "")
+
+    def test_sporttery_multi_goal_settlement_minus2_plus2_minus3(self) -> None:
+        # [-2] 让胜 / 让平 / 让负
+        self.assertEqual(_MOD.settle_ah("[-2] 让胜", "国米", "热那亚", 3, 0)["result"], "full_win")
+        self.assertEqual(_MOD.settle_ah("[-2] 让胜", "国米", "热那亚", 2, 0)["result"], "full_loss")
+        self.assertEqual(_MOD.settle_ah("[-2] 让平", "国米", "热那亚", 2, 0)["result"], "full_win")
+        self.assertEqual(_MOD.settle_ah("[-2] 让负", "国米", "热那亚", 1, 0)["result"], "full_win")
+        self.assertEqual(_MOD.settle_ah("[-2] 让负", "国米", "热那亚", 2, 0)["result"], "full_loss")
+        # [+2] 让胜 / 让平 / 让负
+        self.assertEqual(_MOD.settle_ah("[+2] 让胜", "弱队", "强队", 0, 1)["result"], "full_win")
+        self.assertEqual(_MOD.settle_ah("[+2] 让平", "弱队", "强队", 0, 2)["result"], "full_win")
+        self.assertEqual(_MOD.settle_ah("[+2] 让负", "弱队", "强队", 0, 3)["result"], "full_win")
+        # [-3] 让平
+        self.assertEqual(_MOD.settle_ah("[-3] 让平", "豪门", "升班马", 4, 1)["result"], "full_win")
+
+    def test_sporttery_hcap_tracks_independently_from_asian_handicap_in_ledger_04(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-12-01"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            ref_dir = root / "skills" / "post-review" / "references"
+            ref_dir.mkdir(parents=True)
+            ledger_04 = ref_dir / "04-累计战绩与复盘总表.md"
+            ledger_04.write_text(
+                "# 04 累计战绩与复盘总表\n\n"
+                "## 1. 累计战绩汇总（截至 2026-11-30）\n\n"
+                "- **总推荐**：334 场\n- **总命中**：193 场\n- **总命中率**：**57.8%**\n\n"
+                "### 1.1 各玩法命中率\n\n"
+                "| 玩法 | 推荐数 | 命中数 | 命中率 | 备注 |\n"
+                "| :--- | ---: | ---: | ---: | :--- |\n"
+                "| 胜平负（1X2） | 334 | 193 | 57.8% | 核心主玩法 |\n"
+                "| 亚盘让球 | 315 | 137.5 | 43.7% | 含全赢计 1、赢半计 0.5（走水排除分母） |\n"
+                "| 体彩让球 | 0 | 0 | — | 2026-12-01 起独立计账（[±N] 让胜/让平/让负三选一，不与历史亚盘混算） |\n"
+                "| 大小球 | 83 | 47.5 | 57.2% | 备注 |\n\n"
+                "### 1.2 串关统计\n\n"
+                "| 串关类型 | 推荐组合数 | 命中组合数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n"
+                "| **总计** | **85** | **25** | **29.4%** |\n\n"
+                "### 1.3 各联赛累计分布\n\n"
+                "| 联赛 | 推荐数 | 命中数 | 命中率 |\n"
+                "| :--- | ---: | ---: | ---: |\n"
+                "| 意杯 | 2 | 1 | 50.0% |\n\n"
+                "### 1.4 残差归因汇总\n\n"
+                "| 归因标签 | 定义与对应 CORP 维度 | 累计场次 | 占比 |\n"
+                "| :--- | :--- | ---: | ---: |\n"
+                "| `Noise` | 随机 | 10 | 100.0% |\n",
+                encoding="utf-8",
+            )
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket | 体彩让球 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周二004 | 3110182 | 德国杯 | 荷尔斯泰因 | 科隆 | 2026-12-02 01:00 | 已完场 (0:2, 半0:1) | [已推演] | [官方未开盘] | +1 |\n"
+                "| 周二007 | 3094531 | 意杯 | 国际米兰 | 热那亚 | 2026-12-02 04:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] | -2 |\n"
+                "| 周二008 | 3094599 | 意杯 | 试例主 | 试例客 | 2026-12-02 04:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] | [未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n",
+                encoding="utf-8",
+            )
+            # Card 1: [+1] 让负 -> 0:2 -> HIT (Sporttery)
+            # Card 2: [-2] 让胜 -> 2:0 -> MISS (Sporttery, exact 2-goal win is 让平)
+            # Card 3: 主 +0.5 -> 1:1 -> HIT (Outer AH fallback)
+            for mid, lg, h, a, p1, p2, ah in (
+                ("3110182", "德国杯", "荷尔斯泰因", "科隆", "负", "平", "[+1] 让负"),
+                ("3094531", "意杯", "国际米兰", "热那亚", "胜", "平", "[-2] 让胜"),
+                ("3094599", "意杯", "试例主", "试例客", "平", "胜", "主 +0.5"),
+            ):
+                (cards / f"{mid}.yaml").write_text(
+                    f'worker_receipt: {{ state: "completed", matchId: "{mid}", evo_task_id: "t_{mid}", ontology_version: "ontology_v10" }}\n'
+                    "announce:\n"
+                    "  comprehensive_assessment:\n"
+                    f"    picks: {{ 1x2_primary: {p1}, 1x2_secondary: {p2}, ah: '{ah}', ou: '首选大2.5' }}\n"
+                    "    confidence: 中\n"
+                    "  memory_summary:\n"
+                    "    card_version: 3\n"
+                    f"    identity: {{ matchId: '{mid}', league: {lg}, homeTeam: {h}, awayTeam: {a}, kickoffTime: '2026-12-02 04:00' }}\n"
+                    "    data_ref: { seven_tables_zero_truncation: true, constraints_failed: [], truncated_events: [], odds_cutoff: '2026-12-01T20:00:00+08:00', task_completion: { status: completed } }\n"
+                    "    decision: { probabilities: { home: 0.4, draw: 0.3, away: 0.3 } }\n"
+                    "    ten_steps: []\n",
+                    encoding="utf-8",
+                )
+
+            bundle = _MOD._compute_day_bundle(root, "2026-12-01", mask_scores=False)
+            ds = bundle["daily_summary"]
+            # Sporttery handicap is 1/2 (50.0%), completely separate from outer AH 1/1 (100.0%)!
+            self.assertEqual((ds["sporttery_hcap_denom"], ds["sporttery_hcap_hits"], ds["sporttery_hcap_rate"]), (2, 1, 50.0))
+            self.assertEqual((ds["ah_denom"], ds["ah_credit"], ds["ah_rate"]), (1, 1.0, 100.0))
+            af = bundle["ledger_04_projection"]["projected_after"]
+            self.assertEqual((af["sporttery_hcap"]["rec"], af["sporttery_hcap"]["hit"], af["sporttery_hcap"]["rate"]), (2, 1, 50.0))
+            self.assertEqual((af["ah"]["rec"], af["ah"]["hit"]), (316, 138.5))
+
+            _MOD._update_ledger_04(ledger_04, bundle, {"missed_primary": {}})
+            updated_04 = ledger_04.read_text(encoding="utf-8")
+            self.assertIn("| 亚盘让球 | 316 | 138.5 | 43.8% |", updated_04)
+            self.assertIn("| 体彩让球 | 2 | 1 | 50.0% |", updated_04)
+
+
 if __name__ == "__main__":
     unittest.main()

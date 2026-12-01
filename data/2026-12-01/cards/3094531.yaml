@@ -5,7 +5,7 @@ announce:
     picks:
       1x2_primary: 胜
       1x2_secondary: 平
-      ah: 国际米兰 -1.75
+      ah: '[-2] 让胜'
       ou: 首选大3.0; 次选小3.0
     poisson_status: 暂停（未算）
     oo_epc_probabilities: 胜 80.6% / 平 13.4% / 负 6.0%（平博177 OO-EPC）
@@ -32,6 +32,7 @@ announce:
       awayTeam: 热那亚
       kickoffTime: 2026-12-02 04:00
       analysisTime: 2026-12-01 20:16
+      sporttery_goal_line: '-2'
     regime:
       league_tier: 次级联赛
       ah_tier_and_refund: 深盘(-1.75) ; half_refund

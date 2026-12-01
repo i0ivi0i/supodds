@@ -73,6 +73,7 @@ _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _MOJIBAKE_Q_RE = re.compile(r"\?{2,}|\ufffd")
 _PLACEHOLDER_RE = re.compile(r"^\s*(?:\.\.\.|…+|TBD|TODO|占位)\s*$", flags=re.IGNORECASE)
 _SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
+_VALID_GOAL_LINE_RE = re.compile(r"^[+-][1-9]\d*$")
 _TOP5_LEAGUE_RE = re.compile(
     r"^(?:五大联赛|英超|西甲|德甲|意甲|法甲|西班牙甲|英格兰超|德国甲|意大利甲|法国甲)(?:[\s\(\[（A-Za-z0-9]|$)"
     r"|\b(?:english )?premier league\b|\bla liga\b|\bbundesliga\b|\bligue 1\b|\bitalian serie a\b",
@@ -243,6 +244,8 @@ def _parse_ah_for_consistency(ah_text: str, home: str, away: str) -> Tuple[bool,
                 return True, frozenset({"胜"})
             if hcap == 0:
                 return True, frozenset({"胜"})
+            if hcap >= 2:
+                return True, None
             return True, frozenset({"胜", "平"})
         if sp == "让平":
             if hcap <= -1:
@@ -255,6 +258,8 @@ def _parse_ah_for_consistency(ah_text: str, home: str, away: str) -> Tuple[bool,
             return True, frozenset({"负"})
         if hcap == 0:
             return True, frozenset({"负"})
+        if hcap <= -2:
+            return True, None
         return True, frozenset({"负", "平"})
 
     head = re.sub(r"[（(][^）)]*[）)]", " ", raw).strip()
@@ -520,6 +525,8 @@ def pack_payload(
     db_path = _clean_str(meta.get("db_path"))
     db_sha = _clean_str(meta.get("db_sha256"))
     odds_cutoff = _clean_str(meta.get("odds_cutoff"))
+    raw_sp_gl = _clean_str(meta.get("sporttery_goal_line")).replace(" ", "")
+    sp_goal_line = f"{int(raw_sp_gl):+d}" if _VALID_GOAL_LINE_RE.match(raw_sp_gl) else ""
 
     if not _DATE_RE.match(sales_date):
         _err("meta.sales_date", "INVALID_SALES_DATE", f"Invalid sales_date={sales_date!r}.", "Set meta.sales_date to YYYY-MM-DD.")
@@ -612,6 +619,25 @@ def pack_payload(
             _err("picks.ah", "UNPARSEABLE_AH_PICK", f"picks.ah is not machine-parseable by settle_ah: {ah_pick!r}.", "Use '<team|主|客> ±X.XX' (e.g. '主队 +0.25', '客队 -0.5') or Sporttery '[±N]让胜/让平/让负'.")
         elif p1 in VALID_1X2 and p2 in VALID_1X2 and req_1x2 is not None and not (req_1x2 & {p1, p2}):
             _err("picks.ah", "CONSTANTINOU_DUAL_MARKET_SPLIT", f"Zero-overlap dual-market conflict: AH ({ah_pick}) requires one of {sorted(req_1x2)}, but 1X2 ({p1}/{p2}) excludes all of them.", "Align 1X2 primary/secondary to cover the backed AH outcome, or revise picks.ah.")
+        if sp_goal_line:
+            m_sp_gl = _SPORTTERY_AH_RE.search(ah_pick)
+            if not m_sp_gl:
+                _err(
+                    "picks.ah",
+                    "SPORTTERY_AH_FORMAT_REQUIRED",
+                    f"meta.sporttery_goal_line is {sp_goal_line!r}, so picks.ah must be Sporttery '[±N] 让胜|让平|让负', got {ah_pick!r}.",
+                    f"Map outer-market margin projection onto official goalLine {sp_goal_line}: '[{sp_goal_line}] 让胜', '[{sp_goal_line}] 让平', or '[{sp_goal_line}] 让负'.",
+                )
+            else:
+                pick_gl = int(m_sp_gl.group(1).replace(" ", ""))
+                exp_gl = int(sp_goal_line)
+                if pick_gl != exp_gl:
+                    _err(
+                        "picks.ah",
+                        "SPORTTERY_GOAL_LINE_MISMATCH",
+                        f"picks.ah integer handicap ({pick_gl:+d}) does not match official meta.sporttery_goal_line ({sp_goal_line}).",
+                        f"Rewrite picks.ah using the official goalLine [{sp_goal_line}] 让胜/让平/让负.",
+                    )
 
     # Gate 4: Four Conservation Laws pre-checks & non-echo dynamic constraint set check
     if dref.get("seven_tables_zero_truncation") is not True:
@@ -931,6 +957,7 @@ def pack_payload(
                     "awayTeam": away,
                     "kickoffTime": ko_str,
                     "analysisTime": at_str,
+                    **({"sporttery_goal_line": sp_goal_line} if sp_goal_line else {}),
                 },
                 "regime": {
                     "league_tier": _clean_str(regime.get("league_tier")),

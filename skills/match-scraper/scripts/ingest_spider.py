@@ -52,6 +52,9 @@ CORE_EURO_CIDS = frozenset({80, 545, 281, 177})
 # Data-admission floor, not an analysis standard.  deep-analysis still
 # reconciles the 22-bookmaker roster and labels 18-20/21 as PARTIAL.
 MIN_EURO_CIDS = 18
+SPORTTERY_HHAD_URL = "https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?poolCode=hhad&channel=c"
+SPORTTERY_REFERER = "https://www.lottery.gov.cn/"
+SPORTTERY_GOAL_LINE_RE = re.compile(r"^[+-][1-9]\d*$")
 
 
 def _now() -> str:
@@ -140,6 +143,8 @@ class Contract:
     bookmakers: tuple[Bookmaker, ...]
     non_roster_cids: tuple[int, ...]
     base_urls: dict[str, str] = field(default_factory=dict)
+    sporttery_url: str = SPORTTERY_HHAD_URL
+    sporttery_referer: str = SPORTTERY_REFERER
 
     @property
     def endpoint_keys(self) -> tuple[str, ...]:
@@ -259,12 +264,17 @@ def load_contract(root: Path | str) -> Contract:
     bookmakers = tuple(Bookmaker.from_dict(item) for item in primary["tracked_bookmakers"])
     non_roster = tuple(int(cid) for cid in primary.get("non_roster_cids", ()))
     base_urls = {str(k): str(v) for k, v in primary.get("base_urls", {}).items()}
+    sp_cfg = source_data.get("datasources", {}).get("sporttery_match_codes", {}) or {}
+    sporttery_url = str(sp_cfg.get("url") or SPORTTERY_HHAD_URL).strip() or SPORTTERY_HHAD_URL
+    sporttery_referer = str(sp_cfg.get("referer") or SPORTTERY_REFERER).strip() or SPORTTERY_REFERER
     _validate_contract(endpoints, bookmakers, non_roster)
     return Contract(
         endpoints=endpoints,
         bookmakers=bookmakers,
         non_roster_cids=non_roster,
         base_urls=base_urls,
+        sporttery_url=sporttery_url,
+        sporttery_referer=sporttery_referer,
     )
 
 
@@ -1260,6 +1270,93 @@ def _existing_polymarket_map(meta_path: Path) -> dict[str, str]:
     return pm_map
 
 
+def _existing_sporttery_goal_line_map(meta_path: Path) -> dict[str, str]:
+    """Read previously cached valid integer Sporttery goalLine (±N) cells from meta.md."""
+    gl_map: dict[str, str] = {}
+    if not meta_path.exists():
+        return gl_map
+    try:
+        col_map, id_idx, rows = _parse_primary_meta_rows(meta_path.read_text(encoding="utf-8-sig").splitlines())
+    except OSError:
+        return gl_map
+    gl_col_idx = col_map.get("体彩让球")
+    if gl_col_idx is None:
+        return gl_map
+    for _, cells in rows:
+        if gl_col_idx < len(cells):
+            val = cells[gl_col_idx].strip()
+            if SPORTTERY_GOAL_LINE_RE.match(val):
+                gl_map[cells[id_idx]] = f"{int(val):+d}"
+    return gl_map
+
+
+def _parse_sporttery_goal_lines(payload: Any, sales_date: str) -> dict[str, str]:
+    """Extract ONLY official integer goalLine (±N) keyed by matchNumStr; physically discard all Sporttery odds."""
+    if not isinstance(payload, dict):
+        return {}
+    value = payload.get("value")
+    if not isinstance(value, dict):
+        return {}
+    groups = value.get("matchInfoList")
+    if not isinstance(groups, list):
+        return {}
+
+    exact_date_map: dict[str, str] = {}
+    undated_map: dict[str, str] = {}
+    for grp in groups:
+        if not isinstance(grp, dict):
+            continue
+        bdate = str(grp.get("businessDate") or "").strip()
+        sub_list = grp.get("subMatchList")
+        if not isinstance(sub_list, list):
+            continue
+        for item in sub_list:
+            if not isinstance(item, dict):
+                continue
+            code = str(item.get("matchNumStr") or "").strip()
+            hhad = item.get("hhad")
+            if not code or not isinstance(hhad, dict):
+                continue
+            raw_gl = str(hhad.get("goalLine") or "").strip().replace(" ", "")
+            if not SPORTTERY_GOAL_LINE_RE.match(raw_gl):
+                continue
+            norm_gl = f"{int(raw_gl):+d}"
+            item_bdate = str(item.get("businessDate") or bdate).strip()
+            if item_bdate == sales_date:
+                exact_date_map[code] = norm_gl
+            elif not item_bdate:
+                undated_map.setdefault(code, norm_gl)
+    return exact_date_map or undated_map
+
+
+def _fetch_sporttery_goal_lines(
+    contract: Contract,
+    sales_date: str,
+    *,
+    http1: bool = False,
+    proxy: str | None = None,
+) -> tuple[dict[str, str] | None, list[str]]:
+    """Fetch official Sporttery HHAD integer goalLine map (zero odds retained)."""
+    status, text, err = _fetch_text_via_scrapling(
+        contract.sporttery_url,
+        http1=http1,
+        proxy=proxy,
+        impersonate="chrome",
+        stealthy_headers=False,
+        headers={"Referer": contract.sporttery_referer, "Accept": "application/json"},
+        timeout=15,
+    )
+    if err or status != 200 or not text.strip():
+        return None, [f"sporttery_fetch_failed:{err or f'HTTP {status}'}"]
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as exc:
+        return None, [f"sporttery_json_error:{exc}"]
+    if not isinstance(payload, dict) or payload.get("success") is False:
+        return None, [f"sporttery_api_error:{payload.get('errorMessage') if isinstance(payload, dict) else 'invalid_payload'}"]
+    return _parse_sporttery_goal_lines(payload, sales_date), []
+
+
 def _write_schedule_files(
     root: Path,
     sales_date: str,
@@ -1273,6 +1370,7 @@ def _write_schedule_files(
     preserved_tail = _extract_preserved_tail(existing_text) if existing_text else ""
     existing_status = _existing_data_status_map(meta_path, day_dir)
     existing_pm = _existing_polymarket_map(meta_path)
+    existing_gl = _existing_sporttery_goal_line_map(meta_path)
 
     dt_obj = datetime.strptime(sales_date, "%Y-%m-%d").date()
     wk_cn = WEEKDAY_CN[dt_obj.weekday()]
@@ -1299,24 +1397,25 @@ def _write_schedule_files(
         "",
         "## 今日全量赛程与【推演源数据】索引表",
         "",
-        "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket | 体彩让球 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     if today_matches:
         for m in today_matches:
             mid = m["matchId"]
             d_state = existing_status.get(mid, "[待进货]")
             pm_val = existing_pm.get(mid, "[待核验]")
+            gl_val = str(m.get("sporttery_goal_line") or "").strip() or existing_gl.get(mid, "[待同步]")
             st_display = (
                 f"{m['status_cn']} ({m['score']['home']}:{m['score']['away']})"
                 if m["status"] == "completed" and m["score"]["home"] is not None
                 else m["status_cn"]
             )
             meta_lines.append(
-                f"| {m['code']} | {mid} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {st_display} | {d_state} | {pm_val} |"
+                f"| {m['code']} | {mid} | {m['league']} | {m['home']} | {m['away']} | {m['kickoff']} | {st_display} | {d_state} | {pm_val} | {gl_val} |"
             )
     else:
-        meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` | - |")
+        meta_lines.append(f"| `[官方未开盘]` | - | - | - | - | - | 今日{wk_cn}无开售场次 | `[今日无赛程]` | - | - |")
     meta_lines.append(SCRAPER_SCHEDULE_END)
 
     schedule_block = "\n".join(meta_lines) + "\n"
@@ -1602,6 +1701,20 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
         or (not m["sales_date"] and m["code"].startswith(wk_prefix))
     ]
 
+    pm_path = root / "data" / args.sales_date / "meta.md"
+    existing_gl = _existing_sporttery_goal_line_map(pm_path)
+    sporttery_map: dict[str, str] | None = None
+    sporttery_warnings: list[str] = []
+    if today_matches and not getattr(args, "no_sporttery", False):
+        sporttery_map, sporttery_warnings = _fetch_sporttery_goal_lines(
+            contract, args.sales_date, http1=args.http1, proxy=args.proxy
+        )
+    for m in today_matches:
+        if sporttery_map is not None:
+            m["sporttery_goal_line"] = sporttery_map.get(m["code"], "[未开盘]")
+        else:
+            m["sporttery_goal_line"] = existing_gl.get(m["matchId"], "[待同步]")
+
     meta_written = None
     journal_written = None
     if not args.no_write:
@@ -1609,7 +1722,6 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
             root, args.sales_date, today_matches, url
         )
 
-    pm_path = root / "data" / args.sales_date / "meta.md"
     current_pm = _existing_polymarket_map(pm_path)
     for m in today_matches:
         m["polymarket"] = current_pm.get(m["matchId"], "[待核验]")
@@ -1635,6 +1747,10 @@ def run_schedule_mode(args: argparse.Namespace, contract: Contract, root: Path) 
                 "meta_path": meta_written,
                 "journal_path": journal_written,
                 "matches": today_matches,
+                "sporttery_resolved_count": sum(
+                    1 for m in today_matches if SPORTTERY_GOAL_LINE_RE.match(str(m.get("sporttery_goal_line") or ""))
+                ),
+                "sporttery_warnings": sporttery_warnings,
                 "polymarket_resolved_count": len(today_matches) - len(unresolved),
                 "polymarket_unresolved_ids": [m["matchId"] for m in unresolved],
                 "polymarket_candidates": pm_candidates,
@@ -2261,6 +2377,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--output", default=None, help="临时 JSONL 路径；默认在系统临时目录生成")
     p.add_argument("--force", action="store_true", help="跳过同一输出文件 10 分钟冷却；仅在主人明确要求重新分析时使用")
     p.add_argument("--no-polymarket", action="store_true", help="schedule 模式跳过顺带预拉 Polymarket 赛事候选")
+    p.add_argument("--no-sporttery", action="store_true", help="schedule 模式跳过体彩官方整数让球数 goalLine 拉取")
     p.add_argument("--sync-status", action="store_true", help="离线单写者同步 data/{销售日}/meta.md 数据状态列（[待进货]/[已进货]/[已推演]）")
     p.add_argument("--sync-polymarket", default="", help="离线单写者写入 meta.md 第9列 Polymarket 链接或状态（支持 'id=url_or_status,...' 或 JSON 对象）")
     p.add_argument("--verify-db", default="", help="确定性 SQLite 七表/行底线/DELETE模式强验路径；违规退出码 1")

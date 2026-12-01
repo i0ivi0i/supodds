@@ -23,7 +23,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 1：接单四问与时点边界
 
-1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致。
+1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/sporttery_goal_line/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致。
 2. **七表可见**：`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘` 在绑定 Task 内可读。
 3. **取数与一次绑定核对**：按 [M1工位](../post-review/references/03-巡检与Evo环境.md) 区分新资料重推与历史测试（普通重新分析尽量用新抓资料，不因旧卡已完结而跳过）；Worker 沿用 M1 签发回执在首条查询前执行一次绑定核对，使用本批阶段、快照与截止，不另定截止或自动沿用旧卡。途中开球按原证据完成，标开球后发布，不计赛前成绩。
 
@@ -109,7 +109,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 4–5：落槌校验与 `announce` 分片交接
 
-1. **前后台绝对自洽**：胜平负首/次选各取胜、平、负之一且互异；分歧入风险与竞争解释。缺证按门禁停线。后台推受让不败时前台双选必含平或受让胜。非深盘同盘回弹 `delta_w_late>=+0.05` 仅作降信心复核，仅在临盘最新距开球 `h<=3` 且 `w_actual > w_fair`，或深盘高水/掩护出货时触发强锁；平半盘 `w_actual<=w_fair`（非 [欧亚背离](wiki/playbooks/price-over-handicap.md) 被动抬高w_fair）且无 24h 新退档、未满锁平共振（五巨头平 `<=3.35` 且 `π_fav<40.5%` 且小 `<=2.25`）时，禁仅凭早中盘同盘回弹推翻 8 核第一项；全周期跨盘连退 `>=0.5` 且欧指全升、亚盘己方低 `0/7` 且 1X2 去水受让不败 `>50%` 时，前台同步站受让端；满锁平共振放行平局居首。**深盘弃守解绑、连退双覆与早盘 `[⚡领先盘背离]` / `[⚡尖锐-交易所背离]` 细则唯一遵从 [OO-EPC §1.3](wiki/features/de-vigging-oo-epc.md) 与 [伪强陷阱 §四](wiki/playbooks/false-favorite-trap.md)**（本处不重复手抄；`|h|<=0.5` 配 `[⚡领先盘背离]` 且 `picks.ah` 站受让 `+0.5/+0.25` 时前台 `1x2_primary` 须同步扶正受让端最强项禁前后台分裂；未获主人显式发话严禁自动补抓）。首选须与综合点概率或上述合法解绑分支自洽。
+1. **前后台绝对自洽与纯整数让球落点映射**：胜平负首/次选各取胜、平、负之一且互异；分歧入风险与竞争解释。缺证按门禁停线。**推演归外围、落点归体彩**：胜负与净胜球分布 100% 由外围 22 家欧亚大小球联合推演（外围亚盘方向记于 `decision.three_dimensions.margin`）；当 `work_order.sporttery_goal_line` 为合法官方整数 `±N`（取自 `meta.md` 第 10 列，零体彩赔率注入）时，末步将净胜球预期映射为体彩单选 `picks.ah = "[±N] 让胜|让平|让负"` 并由 `pack_card.py` 强校整数一致；官方 `[未开盘]`/`[待同步]` 时回退外围亚盘 `主/客 ±X.XX`，严禁脑补整数让球数。后台推受让不败时前台双选必含平或受让胜。非深盘同盘回弹 `delta_w_late>=+0.05` 仅作降信心复核，仅在临盘最新距开球 `h<=3` 且 `w_actual > w_fair`，或深盘高水/掩护出货时触发强锁；平半盘 `w_actual<=w_fair`（非 [欧亚背离](wiki/playbooks/price-over-handicap.md) 被动抬高w_fair）且无 24h 新退档、未满锁平共振（五巨头平 `<=3.35` 且 `π_fav<40.5%` 且小 `<=2.25`）时，禁仅凭早中盘同盘回弹推翻 8 核第一项；全周期跨盘连退 `>=0.5` 且欧指全升、亚盘己方低 `0/7` 且 1X2 去水受让不败 `>50%` 时，前台同步站受让端；满锁平共振放行平局居首。**深盘弃守解绑、连退双覆与早盘 `[⚡领先盘背离]` / `[⚡尖锐-交易所背离]` 细则唯一遵从 [OO-EPC §1.3](wiki/features/de-vigging-oo-epc.md) 与 [伪强陷阱 §四](wiki/playbooks/false-favorite-trap.md)**（本处不重复手抄；`|h|<=0.5` 配 `[⚡领先盘背离]` 且 `picks.ah` 站受让 `+0.5/+0.25` 时前台 `1x2_primary` 须同步扶正受让端最强项禁前后台分裂；未获主人显式发话严禁自动补抓）。首选须与综合点概率或上述合法解绑分支自洽。
 2. **分片直写与确定性打包 `cards/{matchId}.yaml`（`card_version: 3`，目标体积 `10–16 KB <= 18 KB`）**：
    - **第一步（原生 UTF-8 单源 JSON + `pack_card.py --pack-inplace` 确定性打包）**：Worker 须在**独立完成第 10 步与最终定稿后**，使用宿主 `write_file`（原生 UTF-8，零临时文件、零 PowerShell ASCII 管道乱码）直接将紧凑单源 JSON 写入 **`data/{销售日}/cards/{matchId}.yaml`**（赛前重推不因同场旧卡已标 `completed` 而跳过，默认禁先读旧卡；仅宿主报错需先读时按需补读），随后执行单行生产脚本：
      `py -3.13 skills/deep-analysis/scripts/pack_card.py --pack-inplace data/{销售日}/cards/{matchId}.yaml`

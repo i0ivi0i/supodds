@@ -5,7 +5,7 @@ announce:
     picks:
       1x2_primary: 负
       1x2_secondary: 平
-      ah: 主 +0.5
+      ah: '[+1] 让胜'
       ou: 首选小 2.5; 次选大 2.5
     poisson_status: 暂停（未算）
     oo_epc_probabilities: 胜 26.1% / 平 28.4% / 负 45.5%（平博177 OO-EPC）
@@ -32,6 +32,7 @@ announce:
       awayTeam: SBV精英
       kickoffTime: 2026-12-02 03:00
       analysisTime: 2026-12-01 20:16
+      sporttery_goal_line: '+1'
     regime:
       league_tier: 次级联赛
       ah_tier_and_refund: 客让(-0.25) ; half_refund

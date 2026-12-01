@@ -5,7 +5,7 @@ announce:
     picks:
       1x2_primary: 胜
       1x2_secondary: 负
-      ah: 主 0.0
+      ah: '[-1] 让负'
       ou: 首选小球 2.75; 次选大球 2.75
     poisson_status: 暂停（未算）
     oo_epc_probabilities: 胜 38.1% / 平 27.7% / 负 34.2%（平博177 OO-EPC）
@@ -32,6 +32,7 @@ announce:
       awayTeam: 伊普斯维奇
       kickoffTime: 2026-12-02 04:00
       analysisTime: 2026-12-01 19:57
+      sporttery_goal_line: '-1'
     regime:
       league_tier: 五大联赛
       ah_tier_and_refund: 平手(0.0) ; full_refund

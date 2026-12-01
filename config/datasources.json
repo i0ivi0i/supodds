@@ -361,11 +361,11 @@
       }
     },
     "sporttery_match_codes": {
-      "name": "中国体彩官方网关（场次编号 / 开售窗口 / 节假日休市）",
+      "name": "中国体彩官方网关（场次编号 / 开售窗口 / 整数让球数 goalLine）",
       "type": "official_lottery_lookup",
       "status": "active",
-      "role": "核对竞彩场次代号、当日是否开售、节假日休市。三项静态赔不是完整盘口资料。",
-      "url": "https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?channel=c",
+      "role": "核对竞彩场次代号、当日是否开售与官方整数让球数 goalLine（解析层物理丢弃全部体彩赔率，绝不注入推演引擎）。",
+      "url": "https://webapi.sporttery.cn/gateway/uniform/football/getMatchCalculatorV1.qry?poolCode=hhad&channel=c",
       "referer": "https://www.lottery.gov.cn/"
     },
     "standby_open_apis": {

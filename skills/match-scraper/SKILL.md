@@ -39,7 +39,7 @@ metadata:
 ```bash
 py -3.13 skills/match-scraper/scripts/ingest_spider.py --mode schedule --sales-date {YYYY-MM-DD}
 ```
-- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`；跳过顺带预拉 Polymarket 候选加 `--no-polymarket`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。`meta.md` 赛程区保留第 9 列 `Polymarket`（二次刷新保留已核验链接）：Stage 0 顺带返回未核验场次的 `polymarket_candidates`，由主会话匹配后立即调 `--sync-polymarket "<id>=https://polymarket.com/event/<slug>,..." --sales-date {YYYY-MM-DD}` 落盘；离线仅同步 `数据状态` 列时由主会话唯一单写者调用 `--sync-status --sales-date {YYYY-MM-DD}`（`[待进货]/[已进货]/[已推演]`）。
+- 仅需只读 JSON 加 `--no-write`；HTTP/2 波动加 `--http1`；跳过顺带预拉 Polymarket 候选加 `--no-polymarket`；跳过体彩官方让球数拉取加 `--no-sporttery`。Feed 字段：`[0]` ID、`[1]` 开球 `Y,M0,D,h,m,s`、`[3]` 状态、`[4]` 编号、`[5]` 联赛ID、`[8]` 主队、`[10]` 客队、`[11-14]` 比分、`[20/21]` `rangeDate`。`meta.md` 赛程区保留第 9 列 `Polymarket`（二次刷新保留已核验链接）与第 10 列 `体彩让球`（直连 `datasources.json` `sporttery_match_codes` 仅提取官方整数 `goalLine` 如 `-1/+1/-2`，解析层物理丢弃全部体彩赔率；官方无盘记 `[未开盘]`，拉取失败保留缓存或记 `[待同步]`）：Stage 0 顺带返回未核验场次的 `polymarket_candidates`，由主会话匹配后立即调 `--sync-polymarket "<id>=https://polymarket.com/event/<slug>,..." --sales-date {YYYY-MM-DD}` 落盘；离线仅同步 `数据状态` 列时由主会话唯一单写者调用 `--sync-status --sales-date {YYYY-MM-DD}`（`[待进货]/[已进货]/[已推演]`）。
 - `index.aspx` 非数据源；禁落盘 `bf_jc.txt` 或 `.txt` 中转。仅 CLI 异常需诊断时用 `scrapling` `make_request`（`url: "https://jc.titan007.com/xml/bf_jc.txt?{ts}"`, `extraction_type: "text"`, `impersonate: "safari184_ios"`, `stealthy_headers: true`）；仍失败置顶报警「🚨 球探赛程 Feed 无法打开，数据通道受阻！」并保错误 JSON。
 
 ### 1.2 模式三：`--mode scores`

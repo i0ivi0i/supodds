@@ -810,5 +810,59 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
             conn.close()
 
 
+class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
+    def test_multi_goal_sporttery_constantinou_overlap_math(self) -> None:
+        # [-2] 让负 wins when home wins by 1, draws, or away wins -> all 3 1X2 outcomes can overlap (None)
+        self.assertEqual(_PACK._parse_ah_for_consistency("[-2] 让负", "国际米兰", "热那亚"), (True, None))
+        # [+2] 让胜 wins when home wins, draws, or away wins by 1 -> all 3 1X2 outcomes can overlap (None)
+        self.assertEqual(_PACK._parse_ah_for_consistency("[+2] 让胜", "弱队", "强队"), (True, None))
+        # [-1] / [+1] strict overlaps remain intact
+        self.assertEqual(_PACK._parse_ah_for_consistency("[-1] 让负", "主队", "客队"), (True, frozenset({"负", "平"})))
+        self.assertEqual(_PACK._parse_ah_for_consistency("[+1] 让胜", "主队", "客队"), (True, frozenset({"胜", "平"})))
+        self.assertEqual(_PACK._parse_ah_for_consistency("[-2] 让平", "主队", "客队"), (True, frozenset({"胜"})))
+        self.assertEqual(_PACK._parse_ah_for_consistency("[+2] 让平", "主队", "客队"), (True, frozenset({"负"})))
+
+    def test_pack_payload_enforces_sporttery_goal_line_parity_and_allows_fallback(self) -> None:
+        # 1. Valid [-2] 让负 with 1X2=胜/平 (1-goal win scenario) passes!
+        p_ok = _make_valid_payload()
+        p_ok["meta"]["sporttery_goal_line"] = "-2"
+        p_ok["picks"]["1x2_primary"] = "胜"
+        p_ok["picks"]["1x2_secondary"] = "平"
+        p_ok["picks"]["ah"] = "[-2] 让负"
+        receipt, yaml_text, _, errs = _PACK.pack_payload(p_ok, repo_root=_REPO_ROOT)
+        self.assertEqual(errs, [], f"Expected clean pass for [-2] 让负 + 胜/平, got: {errs}")
+        self.assertIsNotNone(receipt)
+        self.assertEqual(receipt["seven_col_base"]["col4_ah"], "[-2] 让负")
+        assert yaml_text is not None
+        self.assertIn("sporttery_goal_line: '-2'", yaml_text)
+
+        # 2. Mismatched integer line (-1 vs official -2) is blocked deterministically!
+        p_mis = _make_valid_payload()
+        p_mis["meta"]["sporttery_goal_line"] = "-2"
+        p_mis["picks"]["1x2_primary"] = "胜"
+        p_mis["picks"]["1x2_secondary"] = "平"
+        p_mis["picks"]["ah"] = "[-1] 让胜"
+        _, _, _, errs_mis = _PACK.pack_payload(p_mis, repo_root=_REPO_ROOT)
+        self.assertIn("SPORTTERY_GOAL_LINE_MISMATCH", {e["code"] for e in errs_mis})
+
+        # 3. Asian Handicap format when official goalLine is present is blocked!
+        p_ah = _make_valid_payload()
+        p_ah["meta"]["sporttery_goal_line"] = "-2"
+        p_ah["picks"]["1x2_primary"] = "胜"
+        p_ah["picks"]["1x2_secondary"] = "平"
+        p_ah["picks"]["ah"] = "拉脱维亚 -1.75"
+        _, _, _, errs_ah = _PACK.pack_payload(p_ah, repo_root=_REPO_ROOT)
+        self.assertIn("SPORTTERY_AH_FORMAT_REQUIRED", {e["code"] for e in errs_ah})
+
+        # 4. Legal empty state [未开盘] allows outer AH fallback cleanly
+        p_fb = _make_valid_payload()
+        p_fb["meta"]["sporttery_goal_line"] = "[未开盘]"
+        p_fb["picks"]["1x2_primary"] = "平"
+        p_fb["picks"]["1x2_secondary"] = "负"
+        p_fb["picks"]["ah"] = "拉脱维亚 +0.25"
+        _, _, _, errs_fb = _PACK.pack_payload(p_fb, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_fb, [], f"Expected AH fallback allowed on [未开盘], got: {errs_fb}")
+
+
 if __name__ == "__main__":
     unittest.main()
