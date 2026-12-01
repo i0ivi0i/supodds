@@ -1,0 +1,245 @@
+worker_receipt: { state: "completed", matchId: "3110162", evo_task_id: "task_68eff81e4e0c428db88a00ee21dcdbd1", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-01/3110162.db", db_sha256: "FA876332F1531CDAA82965D513BEF1DCE79E842F076F91E70DE21B35CB565D60" }
+announce:
+  comprehensive_assessment:
+    match_header: 周二005 | 3110162 | 威廉二世 vs SBV精英 | 开球 2026-12-02 03:00 | 分析 2026-12-01 20:16
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: 主 +0.5
+      ou: 首选小 2.5; 次选大 2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 26.1% / 平 28.4% / 负 45.5%（平博177 OO-EPC）
+    coverage: PARTIAL(20/21，缺90易胜博；亚盘6/7、大小球6/7缺12易胜博not_offered)
+    key_points:
+    - 1X2首选负/次选平、后台让球主+0.5、大小球首选小2.5；因PARTIAL 20/21+|C|=3+VA重叠，信心封顶中、禁作串关核心。
+    - Evo7表零截断->OO-EPC客45.5%/平28.4%/主26.1%->head-fake被not:#1/#2证伪->multi-book保负+draw-lock锁平->共形|C|=3+VA重叠封顶信心为中。
+    doubts:
+    - 若head-fake中盘震仓成立或临盘客队全主力首发致亚盘全线升回-0.5低水，则SBV精英2:0穿盘令次选平与后台主+0.5同时失手(因平博回吐24.1%<30%暂舍head-fake)。
+    contradictions:
+    - 欧-亚退-0.25吻合但3家留-0.5满水分化，亚-大与欧-大高度一致；引Levitt/Constantinou纠偏体彩诱客。
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    risks:
+    - PARTIAL 20/21+阵容0行+|C|=3+VA重叠+距开球7.3h具临盘变数；过落槌六问，双选负/平配主+0.5覆盖>=15%平局压测。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3110162'
+      league: 荷兰杯
+      homeTeam: 威廉二世
+      awayTeam: SBV精英
+      kickoffTime: 2026-12-02 03:00
+      analysisTime: 2026-12-01 20:16
+    regime:
+      league_tier: 次级联赛
+      ah_tier_and_refund: 客让(-0.25) ; half_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: residual
+      conflict_reason: 路由2/3/7命中3条；Bandit抽得主树draw-compression-lock与残差树head-fake，head-fake被not:#1(平博客胜回吐24.1%<30%且Δπ_D=+3.27%>=2%)/not:#2(次级杯赛)证伪，顺位改采首影子候选multi-book-consensus-collapse任残差树；主树受not:#1约束(客胜45.5%>=40.5%且退-0.25低水合公允)禁抬平居首，残差树保负首选并隔离体彩1.70噪音，主树锁定次选平+后台主+0.5对冲
+      context_bucket: other_domestic:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主不败
+      - page: H5
+        direction: 客胜
+      - page: H6
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/draw-compression-lock.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 平
+      not_check: 核not:#1-#4:客胜45.5%>=40.5%且退-0.25贴0.83合公允禁抬平居首;非升-0.5低水;主26.1%<平28.4%;大小退2.5
+      trigger: 平博/澳彩/马会退卡-0.25;平博平3.61->3.29(28.44%,+3.27pp)、立博3.25、威廉3.30、澳彩3.18;大小退2.5
+      effect: 锁定次选平局与后台受让+0.5防线，叠加Mondrian平局欠覆盖警报，禁以主胜替代平局
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 核not:#1/#2/#4:非0.0平手;隔离体彩1.70杀水噪音;退-0.25后平博0.83/澳彩0.74低水非满水，-5.11pp限信心为中
+      trigger: 平博47退-0.25@0.83(w_fair=0.887,Δ=-0.057);8核客胜45.0%-49.1%全第一;体彩逆市降客1.78->1.70
+      effect: 顺位替补被证伪的head-fake，压制盲抬平居首，保客胜(负)为1X2首选并提示让球配受让防平
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 核not:#1-#3:以客胜45.46%作分母算w_fair(-0.25)=0.887与w_fair(-0.5)=1.20;区分-0.25半退与-0.5无退
+      trigger: 平博-0.25@0.83贴含水公允0.82，而皇冠0.97/365 1.00/188 1.01挂-0.5满水反映客胜仅45.5%
+      effect: 判退-0.25属欧亚同步去泡沫非真弃守，但-0.5满水段客胜性价比劣于受让主+0.5(54.54%)
+    market_vector:
+      ah_line_water: 11-30 20:31 -0.5@0.90 -> 12-01 15:01 -0.5@1.08 -> 19:33退-0/0.5@0.85 -> 19:39 -0/0.5@0.83(平博47;皇冠/365/188Bet挂-0.5@0.97-1.01)
+      euro_1x2: 11-30 20:31 3.73/3.61/1.90 -> 15:22平最低3.13 -> 17:27客反抽1.95 -> 19:34客最高2.19 -> 19:39 3.56/3.29/2.12(平博177)
+      ou_line_water: 11-30 20:31 2.75@0.88/0.93 -> 14:38退2.5 -> 15:23大峰值1.01 -> 17:53谷0.85 -> 19:37 2.5@0.91/0.94(平博47;365/188由3.0退2.5)
+      tier_divergence: 尖锐平博177客胜-5.11pp退-0.25@0.83、必发2客2.14与8核16/19外围同步走弱，商业皇冠/365仍挂-0.5满水，体彩1129逆市压客1.78->1.70剪刀差+6.1pp
+      tension_scalars:
+        delta_p_pin: -5.11%(客)/+3.27%(平)/+1.84%(主)
+        revert_ratio: '24.1%(平博客胜) | delta_w_late: +0.02(平博)/+0.05(365)/+0.09(188) | delta_over_late: +0.06(平博)/+0.05(365/188)'
+        ah_euro_gap: -5.7pp(平博-0.25实0.83 vs 无水公允0.887，含水公允0.820吻合)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_68eff81e4e0c428db88a00ee21dcdbd1
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: PARTIAL(20/21，缺90易胜博valid_empty，核心4家全到)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-01/3110162.db
+      db_sha256: FA876332F1531CDAA82965D513BEF1DCE79E842F076F91E70DE21B35CB565D60
+      odds_cutoff: '2026-12-01T19:47:47+08:00'
+      devig: OO-EPC
+      coverage: PARTIAL(20/21，缺90易胜博；亚盘6/7、大小球6/7缺12易胜博not_offered)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛1/伤停2/阵容0 valid_empty)", table: "球队基本情况", expected_rows: 3, observed_rows: 3, state: "present", event_id: "q1_3110162", count_event_id: "q1_3110162", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期合一(20/21 PARTIAL缺90)", table: "欧指", expected_rows: 21, observed_rows: 20, state: "present", event_id: "q2_3110162", count_event_id: "q2_3110162", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗M4关键帧(1x2d.js)", table: "欧指变盘", expected_rows: 85, observed_rows: 85, state: "present", event_id: "q7_3110162", count_event_id: "q2_3110162", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与24h同盘谷点(6/7缺12 valid_empty)", table: "亚盘", expected_rows: 7, observed_rows: 6, state: "present", event_id: "q3_3110162", count_event_id: "q3_3110162", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧全序列(状态!='滚')", table: "亚盘变盘", expected_rows: 47, observed_rows: 47, state: "present", event_id: "q5_3110162", count_event_id: "q3_3110162", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与24h同盘谷点(6/7缺12 valid_empty)", table: "大小球", expected_rows: 7, observed_rows: 6, state: "present", event_id: "q4_3110162", count_event_id: "q4_3110162", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧全序列(状态!='滚')", table: "大小球变盘", expected_rows: 42, observed_rows: 42, state: "present", event_id: "q6_3110162", count_event_id: "q4_3110162", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3110162+2026-12-01 20:16
+        analysis_phase: prematch
+        odds_companies_time: 欧指20/21 PARTIAL(缺90易胜博not_offered)、亚盘6/7、大小球6/7(缺12易胜博not_offered)，最新报价截至2026-12-01 19:42(距开球7.3h)
+        injury_source: Query#1 球队基本情况：主队伤停2人(1号门将T·迪迪隆腿筋、4号后卫J·霍格马膝伤)，客队0人，阵容0行(valid_empty未发布)
+    decision:
+      context:
+        injury_verification: 主队缺1号门将T·迪迪隆与4号后卫J·霍格马，客队无伤停，首发0行未发布；外围未放大客让反退-0.25，定性【虚假题材诱下】
+        motivation: 荷兰杯单场淘汰次级杯赛，客队纸面定位占优但轮换与战意不明，以庄家盘赔主权接管
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选负(客胜45.5%全场第一且平博退-0.25低水合公允)；次选平(28.4%暴涨+3.27pp+五巨头压平+VA重叠)
+        margin: 后台站主 +0.5(主不败去水54.54%>50%，对冲3家客让-0.5满水0.97-1.01与客胜-5.11pp走弱风险)
+        total_goals: 首选小 2.5(6/6由3.0/2.75齐退2.5且末段大球升水+0.05至+0.06)；次选大 2.5防低水反弹
+      probabilities:
+        home: 0.261
+        draw: 0.2844
+        away: 0.4546
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.211,0.375]/D[0.280,0.500]/A[0.471,0.529]
+        venn_abers_overlap: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘客让中盘-0.5无退本，平博/澳彩/马会退浅盘-0.25半退本挂0.74-0.83低水合公允，3家挂-0.5满水。'
+      evidence: q3/q5_3110162:平博-0.5@0.90->15:01 1.08->19:33退-0/0.5->19:39 0.83(Δw=+0.02,谷0.1h);w_fair(-0.25)=0.887;主低3/6;12缺valid_empty
+    - step: 2
+      name: 欧指
+      answer: '[W2]20/21 PARTIAL，16/19非体彩升客胜并集体压平，平博客胜去水跌5.11pp至45.5%仍居首，体彩1.70逆市杀客。'
+      evidence: q2/q7_3110162:平博3.73/3.61/1.90->15:22平3.13->17:27客1.95->19:34客2.19->19:39 3.56/3.29/2.12(回吐24.1%);必发2.14;0/19主低
+    - step: 3
+      name: 大小球
+      answer: '[W2]6/7实到由3.0/2.75全线急退统一至2.5球，末段平博/365/188大球升水压小，显著压缩大比分空间。'
+      evidence: q4/q6_3110162:平博2.75@0.88->14:38退2.5->15:23峰1.01->17:53谷0.85->19:37 0.91/0.94(Δover=+0.06,谷1.7h);12缺valid_empty
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 荷兰杯单场淘汰赛，SBV精英纸面占优获客让；防小数定律与热手偏误，次级杯赛轮换难测须由庄家盘赔主权接管。
+      evidence: q1_3110162:周二005荷兰杯威廉二世vsSBV精英(2026-12-02 03:00)；遵循Ren & Susnjak与Mandadapu平局召回偏弱提醒
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主缺门将后卫2人客0伤，贴标【虚假题材诱下】。'
+      evidence: q1_3110162:主1号门将T·迪迪隆(腿筋)、4号后卫J·霍格马(膝伤)，客0行；外围不升反退-0.25，守因果唯一归属禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚退-0.25吻合但3家留-0.5满水分化，亚-大与欧-大高度一致；引Levitt/Constantinou纠偏体彩诱客。'
+      evidence: 平博-0.25@0.83合含水公允0.82，-0.5公允1.20显皇冠0.97/365 1.00满水偏紧；体彩1.70放大客胜筹码集中度，退-0.25吃平半水最优
+    - step: 8
+      name: 变动
+      answer: 三市场强共振：14:38大小球先退2.5叠加15:22平赔压谷，17:27短暂反抽洗盘后，19:33平博领退-0.25且客胜冲2.19。
+      evidence: q5/q6/q7_3110162:14:38-15:30大小退2.5+平赔最低；17:24-18:40澳彩/平博/365反抽客胜；19:15-19:42全线退盘升客水
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客让中盘退浅盘-0.25合公允；三端客45.5%第一保首选负，平28.4%暴涨+压平+VA重叠锁次选平，主26.1%最弱。'
+      evidence: 8核客胜45.0%-49.1%全第一；平局+3.27pp且VA D[0.280,0.500]重叠A[0.471,0.529]+Mondrian警报；后台主+0.5(54.54%)，信心封顶中
+    - step: 10
+      name: 风险
+      answer: PARTIAL 20/21+阵容0行+|C|=3+VA重叠+距开球7.3h具临盘变数；过落槌六问，双选负/平配主+0.5覆盖>=15%平局压测。
+      evidence: 六问:①退-0.25+压平+退2.5+体彩杀客②易错1:1逼平或客2:0穿盘③主26.1%且必发3.65最弱④体彩vs外围⑤合法空槽不停线⑥双选对冲
+    mechanism:
+      graph_genes: '[H5, H6, 客让满水>=1.00警戒, 欧亚双盘理论折算与去泡沫/弃守辨析, 假摔震仓做阻型] | 演绎链：初盘客让-0.5去泡沫退-0.25合公允+五巨头压平+大小球退2.5->head-fake回吐<30%证伪->multi-book保负首选+draw-lock锁次选平与主+0.5'
+      contract_card:
+        selection_and_exclusion: 客胜45.5%稳居8核第一且平博退-0.25挂0.83合公允保首选负；平28.4%(+3.27pp)获压平+退2.5+VA重叠锁次选平；主26.1%垫底且缺门将后卫+必发3.65最弱。
+        key_decision: 1X2首选负/次选平、后台让球主+0.5、大小球首选小2.5；因PARTIAL 20/21+|C|=3+VA重叠，信心封顶中、禁作串关核心。
+        bookmaker_hypothesis: 【假设】借主队门将后卫伤停与体彩1.70吸引散户押客胜，外围退客让-0.25并齐压平赔与大小球，在0:0/1:1平局时通杀1X2客胜并吃-0.25半水。
+        competing_explanation: 若head-fake中盘震仓成立或临盘客队全主力首发致亚盘全线升回-0.5低水，则SBV精英2:0穿盘令次选平与后台主+0.5同时失手(因平博回吐24.1%<30%暂舍head-fake)。
+        net_payout_logic: 假设散户筹码集中于客胜与-0.5上盘，平局时做市商1X2通杀客胜且-0.25净收上盘半水，客胜1球小胜仅兑付客胜低赔而-0.5/2.5大球可控，实现净赔付极小化。
+        evo_block: 【无违背·全量通过】21项severity=block约束全部核销无违背；1129体彩(3.82/3.45/1.70,87.73%) vs 177平博(3.56/3.29/2.12,94.65%)剪刀差+6.1pp已物理隔离。
+        derivation_chain: Evo7表零截断->OO-EPC客45.5%/平28.4%/主26.1%->head-fake被not:#1/#2证伪->multi-book保负+draw-lock锁平->共形|C|=3+VA重叠封顶信心为中。
+    falsifiers:
+    - id: F1
+      statement: 临盘升回客让-0.5低水且平赔反弹，证明中盘退盘系真洗盘、主+0.5与平局防线失效
+      metric: 平博47亚盘盘口与客水 + 平博177平赔
+      trigger: 开球前1h平博47升回-0.5且客水<=0.88，同时平博177平赔反弹>=3.50且大小球升回>=2.75
+      deadline: 2026-12-02 02:30
+      source: 平博47/177临盘实盘数据
+    - id: F2
+      statement: 临盘全线退至0.0平手且主胜暴跌反超平局，证明客队真弃守、首选负失效
+      metric: 主流亚盘盘口 + 平博177去水概率
+      trigger: 开球前1h平博/皇冠/365退至0.0且客胜去水<40.0%、主胜欧指<=2.90且主胜去水>平局
+      deadline: 2026-12-02 02:30
+      source: 平博47/177与皇冠/365临盘数据
+    premortem:
+      failed_because: 这场比赛最后输了，是因为荷兰杯临盘首发公布后SBV精英大面积轮换而威廉二世主场抢攻打出主胜冷门，导致负/平双选全部落空；或SBV精英借主队替补门将失误2球完胜令后台主+0.5与小2.5同时失手。

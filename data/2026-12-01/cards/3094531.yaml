@@ -1,0 +1,241 @@
+worker_receipt: { state: "completed", matchId: "3094531", evo_task_id: "task_e308b81426664c4bb2a9e546b5fbb491", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-01/3094531.db", db_sha256: "2F7163DBEB6BCD9F984E80B6EFFF3E51E619DD1F1A4BE774EFA9B445BC5A4E14" }
+announce:
+  comprehensive_assessment:
+    match_header: 周二007 | 3094531 | 国际米兰 vs 热那亚 | 开球 2026-12-02 04:00 | 分析 2026-12-01 20:16
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: 国际米兰 -1.75
+      ou: 首选大3.0; 次选小3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 80.6% / 平 13.4% / 负 6.0%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 主树伤停守-1.75低水压倒残差树盲反，守主胜首选与-1.75后台；但因未发意杯首发及Mondrian平局预警，信心控中并锁平对冲。
+    - 伤停公开->13:00测试0.93/1.25->19:45全网压回-1.75低水0.81-0.88且客胜拉13.17->大小球因客攻损退3.0仍偏大低水->胜首选/平次选/-1.75。
+    doubts:
+    - 若意杯大幅轮换二队且1.23拥挤引发高位慢热，大小球退3.0+平博平去水唯一升+0.78%可能指向低节奏闷平(0:0/1:1)通杀深盘。
+    contradictions:
+    - 欧亚一致、欧大一致、亚大轻度分歧(退3.0)；引Dmochowski(θ≈0禁盲反)与Liang(伤停不双计)纠偏，指向零封2:0/3:0。
+    confidence: 中
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 未发首发轮换/2:0赢半/高平冷平风险。六问:看7/7伤停低水;恐轮换哑火;客胜最弱;亚大微歧;可推控中;15%压测次选平对冲。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3094531'
+      league: 意杯
+      homeTeam: 国际米兰
+      awayTeam: 热那亚
+      kickoffTime: 2026-12-02 04:00
+      analysisTime: 2026-12-01 20:16
+    regime:
+      league_tier: 次级联赛
+      ah_tier_and_refund: 深盘(-1.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: 路由8主树伤停守-1.75低水过全部not检查；路由6残差树因平博-0.04%且亚盘7/7低水(θ≈0)无法推翻主胜，转作次选锁平与降信心约束
+      context_bucket: other_domestic:deep
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/reverse-inducement.md
+      shadow_candidates:
+      - page: playbooks/ou-handicap-divergence.md
+        direction: 主胜
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 平博皇冠未退盘且非>=1.00高水(0.88)，大小球3.0未破2.25，伤停单次归属
+      trigger: 国米恰尔汗/巴斯托尼等3伤，7/7亚盘13:00探0.93后晚间逆势压回-1.75@0.81-0.88
+      effect: 确认主队核心伤停已被消化，支撑主胜首选与-1.75上盘防守底线
+    - role: residual
+      page: playbooks/reverse-inducement.md
+      status: stable
+      trust_tier: unverified
+      direction: 平
+      not_check: 亚盘7/7低水且平博去水-0.04%无调水θ(Dmochowski Eq.10)，不触发杀热翻盘
+      trigger: 主胜1.23(80.6%)拥挤配平赔6.69/必发7.00高赔真空，平去水唯一升+0.78%
+      effect: 依Draw_Vacuum与Mondrian预警将次选锁平，并把信心封顶于中
+    - role: feature
+      page: features/handicap-tier-taxonomy.md
+      status: stable
+      trust_tier: unverified
+      direction: 让球方
+      not_check: 已核实-1.75半退本与T>=|D|同奇偶锁，未脱离水位机械断定穿盘
+      trigger: 7/7亚盘定格-1.75(0.5@-1.5+0.5@-2.0)配3.0开放大小球
+      effect: 界定深盘半退本regime，明确2:0赢半/3:0全赢兼走水三盘相容解
+    market_vector:
+      ah_line_water: 47平博1.5/2@0.84->12-01 12:59 0.93->19:45 0.88/1.00; 3皇冠0.85->2@1.08->0.93->0.88; 1澳彩0.84->0.79->0.81
+      euro_1x2: 177:1.22/6.43/10.26->12:59 1.25->19:44 1.23/6.69/13.17; 545:1.25->1.23/6.6/12.5; 115:1.22/5.5->5.8/11
+      ou_line_water: 47:3.25@0.92->14:34退3@0.86->16:02 0.98->16:22 0.85->19:44 3@0.91/0.96; 3皇冠3.25@0.95->3@0.93/0.95
+      tier_divergence: 尖锐177(80.6%)≈必发2(79.8%)≈皇冠545(80.5%)≈Bet365(80.7%)≈威廉(80.4%); 澳彩1.08/马会1.13力挺; 体彩1129(1.14/6.1/10.2)高抽压低
+      tension_scalars:
+        delta_p_pin: -0.04%
+        revert_ratio: '67% | delta_w_late: +0.02 | delta_over_late: +0.06'
+        ah_euro_gap: N/A(-1.75缺净胜2/3球概率,实盘低水偏紧)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_e308b81426664c4bb2a9e546b5fbb491
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-01/3094531.db
+      db_sha256: 2F7163DBEB6BCD9F984E80B6EFFF3E51E619DD1F1A4BE774EFA9B445BC5A4E14
+      odds_cutoff: '2026-12-01T19:47:47+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 6, observed_rows: 6, state: "present", event_id: "q1_3094531", count_event_id: "q1_3094531", result: "ok; truncated=false" }
+        - { dimension: "欧指21家静态+全周期", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3094531", count_event_id: "q2_3094531", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗M4", table: "欧指变盘", expected_rows: 63, observed_rows: 63, state: "present", event_id: "q7_3094531", count_event_id: "q7_3094531", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3094531", count_event_id: "q3_3094531", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家变盘关键帧", table: "亚盘变盘", expected_rows: 34, observed_rows: 34, state: "present", event_id: "q5_3094531", count_event_id: "q5_3094531", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3094531", count_event_id: "q4_3094531", result: "ok; truncated=false" }
+        - { dimension: "大小球7家变盘关键帧", table: "大小球变盘", expected_rows: 45, observed_rows: 45, state: "present", event_id: "q6_3094531", count_event_id: "q6_3094531", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3094531+2026-12-01 20:16
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL)、亚盘7/7、大小球7/7，最新报价至2026-12-01 19:45(距开球8.3h)
+        injury_source: DB球队基本情况:比赛1行/伤停5行(主3客2)/阵容0行[阵容未发布]
+    decision:
+      context:
+        injury_verification: '主3伤(恰尔汗奥卢/巴斯托尼/约瑟马丁内斯)，客2伤(科伦坡/T.巴尔丹齐)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 意杯单场淘汰赛，国米主场实力占优具轮换控场诉求，热那亚进攻双核伤缺客战重守
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选胜(平博80.6%领跑)，次选平(13.4%唯一升幅+Draw_Vacuum对冲)
+        margin: 国际米兰 -1.75(7/7低水设防，兼容2:0赢半与3:0全赢)
+        total_goals: 首选大3.0(平博/澳彩/皇冠大低水); 次选小3.0(防3.25退3.0后2:0控场)
+      probabilities:
+        home: 0.8058
+        draw: 0.1342
+        away: 0.06
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.588,0.714]/D[0.222,0.284]/A[0.088,0.333]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]深盘(-1.75)半退本；7/7主低客高(0.81-0.88)，13:00探0.93后晚间强压回低，与欧指1.23吻合偏紧。'
+      evidence: q3/q5:47平博0.84->0.93->0.86->0.88(Δ+0.02,0h);3皇冠0.85->2@1.08->0.93->0.88;1澳彩0.81;6家same_line_trough_found
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全齐，非体彩20/20主低(6降/6升)、客胜3降/13升；8核去水高度收敛80.4%-80.8%，平博极稳-0.04%。'
+      evidence: q2/q7:177 1.22/6.43/10.26->12:59 1.25->19:44 1.23/6.69/13.17(80.6%/13.4%/6.0%);2必发1.25/7.0/15(79.8%);无领先背离
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘7/7开3.25，午后6/7同步退3.0；退后平博0.91/0.96与澳彩0.77仍偏大低水，但末段回弹提示控场2:0风险。'
+      evidence: q4/q6:47 3.25@0.92->14:34退3@0.86->16:02 0.98->16:22 0.85->19:44 0.91(Δ+0.06);1澳彩0.77(Δ-0.04);8/12回弹+0.05/+0.09
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 意杯淘汰赛强弱悬殊，国米主场占优具轮换预期；经Tversky/Gilovich审计，不凭豪门惯性盲信大穿，以盘赔主权为准。
+      evidence: q1:3094531意杯国际米兰vs热那亚2026-12-02 04:00；距开球8.2h属早盘末段，无历史连胜外推
+    - step: 6
+      name: 伤停
+      answer: '[W4]【做市借伤恐吓阻上】主3伤(恰尔汗/巴斯托尼/约瑟)客2伤(科伦坡/巴尔丹齐)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]。'
+      evidence: q1:主缺后腰/中卫/门将3人，客缺中锋/前腰2人；13:00伤停发酵探0.93后盘口逆势压低至0.81-0.88，已定价消化
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚一致、欧大一致、亚大轻度分歧(退3.0)；引Dmochowski(θ≈0禁盲反)与Liang(伤停不双计)纠偏，指向零封2:0/3:0。'
+      evidence: q2/q3/q4:平博-0.04%+7/7低水vs大小球3.25->3.0；热那亚双攻击手伤停致客胜拉升至13.17并拉低总进球预期
+    - step: 8
+      name: 变动
+      answer: 12:59-13:10平博/皇冠/Bet365欧亚同步探高后晚间协同压低，14:13-14:52 6/7大小球共振退3.0，资金抛弃客胜。
+      evidence: q5/q6/q7:177 12:59 1.25/47 0.93同步见顶后19:44压回1.23/0.88；1129体彩1.14/6.1/10.2未动仅作隔离雷达
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]胜80.6%欧亚共识首选；平13.4%唯一升幅+高平真空+Mondrian预警锁次选；负6.0%客攻损最弱；后台-1.75自洽。'
+      evidence: OO-EPC 80.6/13.4/6.0%; LAC=[H] HIGH_CONVICTION, VA无重叠(H[0.588,0.714]), Mondrian平局预警z=-2.12; 未发首发封顶中
+    - step: 10
+      name: 风险
+      answer: 未发首发轮换/2:0赢半/高平冷平风险。六问:看7/7伤停低水;恐轮换哑火;客胜最弱;亚大微歧;可推控中;15%压测次选平对冲。
+      evidence: F1临盘平博退-1.5或升水>=0.98; F2平博欧主胜>=1.28且去水跌>2.5pp; 缺首发待临盘复核
+    mechanism:
+      graph_genes: '[tiered-defense-mismatch, reverse-inducement, ou-handicap-divergence] | 演绎链：主力伤停逆势守-1.75低水(主胜真防) vs 1.23拥挤+6.69高平真空(次选锁平) + 3.25退3.0(2:0/3:0控场)'
+      contract_card:
+        selection_and_exclusion: 首选主胜次选平；排除客胜为首选/次选因客攻双核伤缺、13/20家抬客赔至12-15且去水仅6.0%持续下滑，平13.4%获VA次席与高平真空支撑。
+        key_decision: 主树伤停守-1.75低水压倒残差树盲反，守主胜首选与-1.75后台；但因未发意杯首发及Mondrian平局预警，信心控中并锁平对冲。
+        bookmaker_hypothesis: 【假设】若大众因恰尔汗/巴斯托尼伤停及意杯轮换顾虑分流下盘，庄家13:00轻探0.93后迅速压低-1.75水位控赔付；退3.0主因热那亚锋损零封预期。
+        competing_explanation: 若意杯大幅轮换二队且1.23拥挤引发高位慢热，大小球退3.0+平博平去水唯一升+0.78%可能指向低节奏闷平(0:0/1:1)通杀深盘。
+        net_payout_logic: 按Levitt假设若主胜筹码极度拥挤，唯6.69/7.00高平真空为最大留存甜点，但平博去水-0.04%无调水θ(Dmochowski)，真防胜出仍占优。
+        evo_block: 【无违背·全量通过】21项severity:block约束全核验(skipped=[],truncated=false)；1129(1.14/6.1/10.2,87.8%)较177高抽压低三端无剪刀差背离。
+        derivation_chain: 伤停公开->13:00测试0.93/1.25->19:45全网压回-1.75低水0.81-0.88且客胜拉13.17->大小球因客攻损退3.0仍偏大低水->胜首选/平次选/-1.75。
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘低水设防崩塌
+      metric: 平博(47)与皇冠(3)主盘口与上盘水
+      trigger: 退盘至-1.5或同盘-1.75上盘水升至>=0.98
+      deadline: 2026-12-02 03:30
+      source: 亚盘变盘(CID 47/3)
+    - id: F2
+      statement: 意杯首发大幅轮换引发欧指尖锐弃守
+      metric: 平博(177)主胜赔率及OO-EPC去水胜率
+      trigger: 主胜升至>=1.28且去水主胜跌破78.0%(跌>2.5pp)
+      deadline: 2026-12-02 03:30
+      source: 欧指变盘(CID 177)与官方首发
+    premortem:
+      failed_because: 这场比赛最后输了，是因为国米意杯大幅轮换锋线导致破密集乏力，恰尔汗奥卢与巴斯托尼缺阵放大出球迟滞，在大小球3.25退3.0的低节奏下被热那亚死守拖入0:0或1:1冷平。
