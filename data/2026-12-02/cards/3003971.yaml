@@ -1,0 +1,244 @@
+worker_receipt: { state: "completed", matchId: "3003971", evo_task_id: "task_d6725fccbdba4add94e355a7494ca235", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db", db_sha256: "1a73e4226b5411001d964ebd7fb526417ce2b774278b5eab77d7388c91ba36f2" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三009 | 3003971 | 布伦特福德 vs 阿森纳 | 开球 2026-12-03 04:15 | 分析 2026-12-02 20:16
+    picks:
+      1x2_primary: 平
+      1x2_secondary: 负
+      ah: '[+1] 让胜'
+      ou: 首选小2.5; 次选大2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 24.4% / 平 26.4% / 负 49.2%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 全网19/20升客+平博Δp=-5.22%(回吐12%)+热门低水0/7+主不败50.79%，满false-favorite-trap§四②解绑条件，前后台自洽落平+[+1]让胜
+    - q1(主7客3核伤/0首发)->q2/q7(19/20升客,Δp=-5.22%,回吐12%)->q3/q5(-0.75退-0.5@1.01,0/7低水)->q4/q6(2.75退2.5)->解绑落平/负+[+1]让胜+小2.5
+    doubts:
+    - 竞争解释：布伦特福德伤停7人(含3中锋3后卫)或致首发确认后资金回流阿森纳(0:1/0:2)，或澳彩压主3.18指向布伦特福德主场爆冷(1:0/2:1)
+    contradictions:
+    - 欧-亚一致(47去水48.85% vs 177 49.21%)、亚-大一致(同退0.25)、欧-大一致；1129/432矛盾依Levitt/Constantinou采平博。
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 共形|C|=3与缺首发双封顶信心至中且禁串关；六问齐备：客中轴减员vs主伤7人、防首发回压或主胜爆冷、触F1/F2停推复核。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003971'
+      league: 英超
+      homeTeam: 布伦特福德
+      awayTeam: 阿森纳
+      kickoffTime: 2026-12-03 04:15
+      analysisTime: 2026-12-02 20:16
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让(-0.5) ; no_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: 命中路由2/4/7/8(4项)；Bandit选false-favorite-trap主树与crushing-vig-suppression残差树，两树过not共指主不败，压倒被低回吐12%与退盘证伪的head-fake/tiered-defense-mismatch
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+      - page: playbooks/head-fake.md
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 未触not#1-3：客赔升1.78->2.00、满§四②中浅盘全共识解绑、4/7退档非去泡沫
+      trigger: 19/20欧指升客、Δp_Pin=-5.22%、回吐12%、47退-0.5@1.01、热门低水0/7、主不败50.79%
+      effect: 触发§四②中浅盘全共识解绑，解除argmax P锁死，平局居首选客胜退次选，信心封顶中
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 1129未入去水池；OO-EPC剪刀差+9.22pp(>3.5pp)且C=-1非过渡区，证伪跟特许池
+      trigger: 体彩1129逆势降客1.68->1.61(+9.22pp)、马会432降1.78->1.76(+4.04pp) vs 平博升2.00
+      effect: 定性体制III逆向剪刀差，物理隔离零售低赔噪音，强化外围主不败受让防线
+    - role: feature
+      page: features/handicap-tier-taxonomy.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 未孤立判浅深，已联合-0.75->-0.5退档、7/7主低水与(T,D)奇偶锁交叉核验
+      trigger: 终盘客让-0.5(no_refund)配大小球2.75->2.5，D=0对应0:0/1:1、D=-1对应0:1/1:2
+      effect: 明确客让-0.5无退本生死结算与(T,D)比分边界，支撑平局与小2.5联动
+    market_vector:
+      ah_line_water: 平博47:-0.75@0.81/1.02->-0.5@1.04/0.81->0.89/1.04->0.92/1.01; 皇冠3:-0.75@0.81/1.07->-0.5@0.91/0.98; 澳彩1:-0.5@1.04/0.80->0.88/0.96
+      euro_1x2: 平博177:4.20/3.80/1.78->3.86/3.64/2.03->3.94/3.66/2.00; 威廉115:4.33/3.60/1.75->3.60/3.50/1.95; 皇冠545:4.20/3.95/1.82->3.75/3.70/1.98
+      ou_line_water: 平博47:2.75@0.93/0.88->2.5@0.85/1.03; 皇冠3:2.75@0.98/0.88->2.5@0.84/1.04
+      tier_divergence: 尖锐平博(2.00/49.21%)+必发(2.04/48.82%)+商业19/20齐升客胜，仅体彩1129(1.68->1.61,+9.22pp)与马会432(1.78->1.76,+4.04pp)逆势降客
+      tension_scalars:
+        delta_p_pin: -5.22%
+        revert_ratio: '12.0% | delta_w_late: -0.03(47)/+0.02(3)/+0.03(8) | delta_over_late: 0.00(47)/-0.02(3)'
+        ah_euro_gap: -0.36% (47客-0.5去水48.85% vs 177客胜49.21%, w_actual 1.01 vs w_fair 1.03)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_d6725fccbdba4add94e355a7494ca235
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db
+      db_sha256: 1a73e4226b5411001d964ebd7fb526417ce2b774278b5eab77d7388c91ba36f2
+      odds_cutoff: '2026-12-02T19:56:16+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q1_3003971", count_event_id: "q1_3003971", result: "ok; truncated=false (比赛1+伤停10+阵容0 valid_empty)" }
+        - { dimension: "欧指静态(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003971", count_event_id: "q2_3003971", result: "ok; truncated=false (FULL 21/21 含核心4家)" }
+        - { dimension: "欧指变盘(核心5家M4)", table: "欧指变盘", expected_rows: 62, observed_rows: 62, state: "present", event_id: "q7_3003971", count_event_id: "q7_3003971", result: "ok; truncated=false (1x2d.js 五窗关键帧)" }
+        - { dimension: "亚盘静态+24h谷点(7 CID)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003971", count_event_id: "q3_3003971", result: "ok; truncated=false (7/7 CID 主低7/7)" }
+        - { dimension: "亚盘变盘关键帧(7 CID)", table: "亚盘变盘", expected_rows: 34, observed_rows: 34, state: "present", event_id: "q5_3003971", count_event_id: "q5_3003971", result: "ok; truncated=false (全周期ASC关键帧)" }
+        - { dimension: "大小球静态+24h谷点(7 CID)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003971", count_event_id: "q4_3003971", result: "ok; truncated=false (7/7 CID 主流2.5)" }
+        - { dimension: "大小球变盘关键帧(7 CID)", table: "大小球变盘", expected_rows: 50, observed_rows: 50, state: "present", event_id: "q6_3003971", count_event_id: "q6_3003971", result: "ok; truncated=false (全周期ASC关键帧)" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003971+2026-12-02 20:16
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21欧指+7/7亚盘+7/7大小球)；快照2026-12-02T19:53:05+08:00；平博177/47最新12-02 19:25(距开球8.8h)
+        injury_source: 球队基本情况q1_3003971：比赛信息1行、伤停10行(主7客3)、阵容0行(valid_empty，待临盘首发)
+    decision:
+      context:
+        injury_verification: '主伤停7人(蒂亚戈红牌+威尔逊/弗罗/席尔瓦/柯林斯/希基/亨利)；客伤停3核(萨卡/赖斯/祖比门迪)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 英超常规赛抢分战；阿森纳中右轴3核缺阵削弱攻坚，布伦特福德虽伤7人但受让获全网低水设防
+        not_collected: 按设计不采集
+      primary: 平
+      secondary: 负
+      three_dimensions:
+        winner: 平局首选(26.37%)+客胜次选对冲(49.21%)，主胜(24.42%)由后台受让防线兜底
+        margin: 外围亚盘站布伦特福德+0.5(主不败50.79%/7家全低水)，映射体彩[+1]让胜
+        total_goals: 大小球2.75->2.5退盘配双边锋线伤停首选小2.5(0:0/1:1/0:1)，次选大2.5防2.5低水(0.85)
+      probabilities:
+        home: 0.2442
+        draw: 0.2637
+        away: 0.4921
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.214,0.375]/D[0.280,0.310]/A[0.471,0.529]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让中盘(-0.75)退终盘客让(-0.5,no_refund)；热门低水0/7(主低7/7)，平博47客1.01紧贴公允1.03，站主+0.5。'
+      evidence: q3/q5:47 -0.75@1.02->-0.5@0.81->1.04->1.01(delta_w -0.03,trough 0.0h);3/8/42同退-0.5(0.94-0.98);48 -0.75@1.13;主低7/7。
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖；非体彩19/20升客18/20降主，平博177客胜率-5.22%且回吐12%，仅体彩1129/马会432逆势降客。'
+      evidence: q2/q7:177 4.2/3.8/1.78->3.86/3.64/2.03->3.94/3.66/2.00;必发2 t_liq 1.82->2.04(48.82%);1129 1.68->1.61(+9.22pp)。
+    - step: 3
+      name: 大小球
+      answer: '[W2]5/7自2.75退守2.5标准盘(大0.81-0.85)，与客让退档同向走弱，(T,D)奇偶锁利好0:0/1:1及0:1。'
+      evidence: q4/q6:47 2.75@0.93/0.88->2.5@0.85/1.03(delta_over 0.00);3 2.75->2.5@0.84(-0.02);1/8/42同退2.5;12/48 2.75小0.80-0.82。
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超主弱客强格局；依Tversky/Gilovich纠偏，禁迷信豪门名气热手，阿森纳中轴减员已由盘赔主权接管。
+      evidence: q1_3003971:英超布伦特福德vs阿森纳(12-03 04:15)；欧亚大小球全周期同步削弱阿森纳，主不败去水50.79%。
+    - step: 6
+      name: 伤停
+      answer: '[W4]主伤7(蒂亚戈红牌+2锋3卫)客伤3核(萨卡/赖斯/祖比门迪)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；【真弃守出货】。'
+      evidence: q1_3003971:主10席尔瓦/13威尔逊/2希基/22柯林斯/3亨利/47弗罗/9蒂亚戈；客36祖比门迪/41赖斯/7萨卡；阵容0行valid_empty。
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(47去水48.85% vs 177 49.21%)、亚-大一致(同退0.25)、欧-大一致；1129/432矛盾依Levitt/Constantinou采平博。'
+      evidence: devig+q3/q4:177与47差-0.36%吻合；1129(+9.22pp)与432(+4.04pp)逆势降客属零售顺热噪音，非外围设防。
+    - step: 8
+      name: 变动
+      answer: 11-23起平博/皇冠/365/188Bet先退-0.5，12-02早盘19/20欧指共振推客至2.00+、大小球退2.5，三市场无回吐同向。
+      evidence: q5/q6/q7:47于11-23 13:39退-0.5@0.81后升至12-02 19:23 1.04(收1.01)；177/2/545/80同日齐升客赔降平主赔。
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客让(-0.5)满全共识弃守解绑；平(26.37%/VA下界0.280)优胜主(24.42%且缺3中锋)，客(49.21%)次选对冲，[+1]让胜。'
+      evidence: conformal:|C|=3 HIGH_ENTROPY,Mondrian平低覆警报,VA D[0.280,0.310]稳于H[0.214,0.375]；主不败50.79%映射[+1]让胜。
+    - step: 10
+      name: 风险
+      answer: 共形|C|=3与缺首发双封顶信心至中且禁串关；六问齐备：客中轴减员vs主伤7人、防首发回压或主胜爆冷、触F1/F2停推复核。
+      evidence: 距开球8.8h缺首发(0行)；n_cal=95<150且|C|=3禁以VA无重叠锁客胜；澳彩压主3.18提示主胜24.42%对冲边界。
+    mechanism:
+      graph_genes: '[战法07:false-favorite-trap, 战法09:crushing-vig-suppression, 客让满水>=1.00警戒, 假摔震仓head-fake] | 演绎链：阿森纳3核伤停->4/7退-0.5挂满水+19/20欧指升客(回吐12%)->证伪head-fake->触发§四②全共识解绑+体制III隔离体彩剪刀差->平/负+[+1]让胜'
+      contract_card:
+        selection_and_exclusion: 中浅盘(-0.5)全共识解绑主推平(26.37%,VA下界0.280,Mondrian平低覆警报)配[+1]让胜；主胜(24.42%)因缺3中锋弱于平，客胜(49.21%)留次选对冲0:1/1:2
+        key_decision: 全网19/20升客+平博Δp=-5.22%(回吐12%)+热门低水0/7+主不败50.79%，满false-favorite-trap§四②解绑条件，前后台自洽落平+[+1]让胜
+        bookmaker_hypothesis: 【假设】散户与体彩(1129压客1.61)仍惯性追捧阿森纳名气，外围庄家在萨卡/赖斯/祖比门迪缺阵后退-0.5挂1.01满水派发客胜，博0:0/1:1通杀独赢与-0.5
+        competing_explanation: 竞争解释：布伦特福德伤停7人(含3中锋3后卫)或致首发确认后资金回流阿森纳(0:1/0:2)，或澳彩压主3.18指向布伦特福德主场爆冷(1:0/2:1)
+        net_payout_logic: 【假设】若客胜与-0.5聚集高比例散户注额，平局(1:1/0:0)通杀1X2客胜与-0.5无退本全输且避开主胜3.94高赔穿仓，为做市商净赔付极小化甜点(Levitt 2004)
+        evo_block: 【无违背·全量通过】21/21 block约束全核销；体彩1129(4.05/3.68/1.61, 87.74%, 去水客58.43%) vs 平博177(49.21%)逆向剪刀差+9.22pp(C=-1)已物理隔离
+        derivation_chain: q1(主7客3核伤/0首发)->q2/q7(19/20升客,Δp=-5.22%,回吐12%)->q3/q5(-0.75退-0.5@1.01,0/7低水)->q4/q6(2.75退2.5)->解绑落平/负+[+1]让胜+小2.5
+    falsifiers:
+    - id: F1
+      statement: 临盘首发公布后阿森纳核心意外复出或外围杀水封口
+      metric: 平博47客-0.5水位与177客胜赔率
+      trigger: 47客水回压<=0.88且177客胜跌破1.86(回吐>=65%)
+      deadline: 2026-12-03 03:30
+      source: 平博177/47临盘快照
+    - id: F2
+      statement: 澳彩领跌主胜引发平博倒向布伦特福德主场爆冷
+      metric: 平博177主胜赔率与大小球主盘
+      trigger: 177主胜跌破3.45且大小球升回2.75大球<=0.90
+      deadline: 2026-12-03 03:30
+      source: 平博177/47与澳彩80临盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为布伦特福德伤停7人(缺3中锋3后卫)在正式首发确认后防线承压，阿森纳凭替补厚度临盘回稳1球小胜或大胜，抑或主队主场反击直接拿下1:0/2:1令平局首选落空。

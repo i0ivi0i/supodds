@@ -1,0 +1,244 @@
+worker_receipt: { state: "completed", matchId: "3003974", evo_task_id: "task_390bf31d91dd4e39b2d84ba1f641efe9", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003974.db", db_sha256: "727f7fc962e64c7ba547a29f5e2473633ef45c674c8a37b0585a99d475e1fff5" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三004 | 3003974 | 赫尔城 vs 诺丁汉森林 | 开球 2026-12-03 03:30 | 分析 2026-12-02 20:08
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: '[+1] 让胜'
+      ou: 首选小球(2.25/2.5); 次选1-2球(0:1/1:1/0:0)
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 22.9% / 平 27.1% / 负 50.0%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 前台负/平保77.1%高概率覆盖;后台依外围7/7主低水与2.25压制净胜2球,将净胜球分布映射为体彩[+1]让胜(主不败50.0%)
+    - q1-q7零截断->OO-EPC客50.0%->w_fair1.001>w_act0.98证伪盲反->2.25小球+升平定次选平->7/7主低水映射[+1]让胜->高熵|C|=3信心封顶中
+    doubts:
+    - tiered-defense被not证伪舍弃;若森林客场凭借健康阵容早破门打穿2.25小球(0:2),则[+1]让胜失效;若体彩澳彩降主系知情资金,防主爆冷
+    contradictions:
+    - 欧亚吻合、欧大一致压低比分、亚大存在中盘客让配2.25小球张力;引Constantinou/Levitt/Liang纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 高熵|C|=3禁串关+缺首发+0:1卡位让平风险;六问齐备:见公允客50%配2.25小球,错在0:1或爆冷主胜,主胜最弱,亚大有张力,敢停串关,双选覆盖77%
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003974'
+      league: 英超
+      homeTeam: 赫尔城
+      awayTeam: 诺丁汉森林
+      kickoffTime: 2026-12-03 03:30
+      analysisTime: 2026-12-02 20:08
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让(-0.5) ; no_refund
+      ou_tier: 小球锁死(<=2.25)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 5
+      conflict_winner: primary
+      conflict_reason: matched=5调contextual_ts;residual(tiered-defense)因利空在受让方且非深盘低水被not证伪,顺位改采crushing-vig;primary经not#3#4确认欧亚公允保客胜+小球锁平次选
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates:
+      - page: playbooks/multi-book-consensus-collapse.md
+        direction: 客胜
+      - page: playbooks/ou-handicap-divergence.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: not#3#4成立:外围-0.5实水0.95-0.98<公允1.001且平博+0.16%未走弱,排除盲反出货
+      trigger: 商业降客赔+1.4~2.5%而亚盘7/7主低客高不升-0.75,叠加2.25小球压缩
+      effect: 核验欧亚公允保客胜首选,并按§三大小球一致性与Mondrian警报定次选为平
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: not#1#3核查:体彩87.7%隔离出外围共识,去水剪刀差-2.03pp未达体制III+3.5pp诱客线
+      trigger: 体彩1129逆势降主升客4.15/3.30/1.68->3.50/3.25/1.83且马会客52.9%高平博+2.95%
+      effect: 隔离零售噪音不推翻客胜首选,同步印证平赔紧压与降信心至中
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: unverified
+      direction: 客胜
+      not_check: not#1#2执行:OO-EPC剥离平博返还率94.35->97.35%假升水,未单凭欧指拍板
+      trigger: 平博标称1.94->1.97掩盖去水+0.16%,必发+1.25%同向挺客,未触发领滞背离
+      effect: 证实领先池平博+必发未走弱,防止肉眼误判客胜走弱反打
+    market_vector:
+      ah_line_water: 47平博-0.5@0.88/0.94->0.99/0.87->0.91/1.00->0.94/0.98;3皇冠0.99->0.91->0.96;1澳彩0.90->0.96->0.95
+      euro_1x2: 177平博3.83/3.53/1.94->4.17/3.66/1.86->4.19/3.56/1.97;545皇冠3.75/3.65/1.99->4.05/3.50/1.96;115威廉3.5/3.3/2.05->3.8/3.3/1.95
+      ou_line_water: 47平博2.5@0.91/0.89->17:59@1.09/0.83->2.25@0.83/1.08;3皇冠2.5@0.95/0.91->1.08/0.80
+      tier_divergence: 尖锐177客50.0%(+0.16%)/必发49.8%(+1.25%) vs 商业降客(+1.4~2.5%) vs 澳彩48.0%(-1.36%)/体彩1.68->1.83
+      tension_scalars:
+        delta_p_pin: +0.16%
+        revert_ratio: '65% | delta_w_late: +0.03 | delta_over_late: -0.03(47)/+0.09(3)'
+        ah_euro_gap: -0.48%(w_act0.98 vs w_fair1.001)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_390bf31d91dd4e39b2d84ba1f641efe9
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003974.db
+      db_sha256: 727f7fc962e64c7ba547a29f5e2473633ef45c674c8a37b0585a99d475e1fff5
+      odds_cutoff: '2026-12-02T19:56:16+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容0valid_empty)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present", event_id: "q1_3003974", count_event_id: "q1_3003974", result: "ok; truncated=false" }
+        - { dimension: "欧指21家全周期视图", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003974", count_event_id: "q2_3003974", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗M4", table: "欧指变盘", expected_rows: 69, observed_rows: 69, state: "present", event_id: "q7_3003974", count_event_id: "q7_3003974", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003974", count_event_id: "q3_3003974", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7家关键帧", table: "亚盘变盘", expected_rows: 31, observed_rows: 31, state: "present", event_id: "q5_3003974", count_event_id: "q5_3003974", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003974", count_event_id: "q4_3003974", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7家关键帧", table: "大小球变盘", expected_rows: 30, observed_rows: 30, state: "present", event_id: "q6_3003974", count_event_id: "q6_3003974", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003974+2026-12-02 20:08
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL),亚盘7/7,大小球7/7;最新12-02 19:44(距开球7.8h)
+        injury_source: 球队基本情况q1:主赫尔城10人伤停,客森林2人伤停;阵容0行未发布
+    decision:
+      context:
+        injury_verification: 主赫尔城10人伤停(双中锋+4中场+3后卫),客森林仅2人;阵容0行未发布;盘口守-0.5主低水属定价已消化
+        motivation: 英超常规赛;赫尔城残阵主场死守保分,森林客战求稳控节奏
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选客胜(平博50.0%/必发49.8%领先且公允自洽),次选平局(27.1%且全网升平+2.25小球)
+        margin: 外围7/7主低客高(平博+0.5去水主50.5%)+2.25小球压制穿盘,映射体彩[+1]让胜(主不败50.0%远高于让负)
+        total_goals: 平博188Bet降盘2.25,澳皇365小球压至0.79-0.80,锁定低比分0:1/1:1/0:0
+      probabilities:
+        home: 0.2289
+        draw: 0.2714
+        away: 0.4997
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.214,0.300]/D[0.280,0.310]/A[0.471,0.529]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让(-0.5)中盘无退本,全程0跨盘;7/7主低客高,47平博实水0.98<公允1.001属欧亚吻合'
+      evidence: q3/q5:47平博t0=0.94->t1=0.87->t2=1.00->tlat=0.98(dw=+0.03,谷7.8h);3皇冠0.96,1澳彩0.95;48马会-0.75@1.17
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖,0/20主低客高;平博返还升3%实则客+0.16%/平+0.92%,必发客+1.25%,未触发领滞背离'
+      evidence: q2/q7+OO-EPC:177由3.83/3.53/1.94->4.19/3.56/1.97(22.9/27.1/50.0%);80澳彩客-1.36%,1129体彩1.68->1.83
+    - step: 3
+      name: 大小球
+      answer: '[W2]全线暴压向小球锁死,平博与188Bet降盘2.25,澳皇365维持2.5小球极低水0.79-0.80'
+      evidence: q4/q6:47平博2.5@0.91->17:59@1.09->2.25@0.83(do=-0.03);3皇冠2.5@1.08/0.80(do=+0.09);1澳彩1.01/0.79(do=+0.07)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超客让半球均势偏客格局;依Tversky/Gilovich不追客队名气,以盘赔公允定价主权为准
+      evidence: q1比赛信息:英超赫尔城vs诺丁汉森林(12-03 03:30);Mandadapu提示平局召回弱须结合2.25小球防平
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核];主10伤vs客2伤,【定价已消化】'
+      evidence: q1:主缺格尔哈特/安萨/守田英正/马塔佐/休斯/阿贾伊/塔吉特等10人,客缺萨沃纳/多明格斯;盘守-0.5未升,禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚吻合、欧大一致压低比分、亚大存在中盘客让配2.25小球张力;引Constantinou/Levitt/Liang纠偏'
+      evidence: 47/3/8实水0.95-0.98均低于公允1.00-1.01排除盲反;2.25小球压缩穿盘仅留0:1或闷平;伤停归主一次不双计
+    - step: 8
+      name: 变动
+      answer: 早盘11-23客热压水后回吐企稳,12-02 18:00后大小球全网先动领跌2.25,欧指同步压平、体彩澳彩逆降主赔
+      evidence: q5/q6/q7同步时序:平博18:16先退2.25,188Bet19:26跟退,177/545/281平局去水齐涨+0.75~1.20%
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜50%公允居首不解绑;次选对质平27.1%(全网升平+2.25+Mondrian警报)完胜主22.9%;后台[+1]让胜'
+      evidence: 首选负/次选平覆盖77.1%;外围7/7主低水+2.25锁穿盘映射[+1]让胜(主不败50%>让平33%>让负17%),交集锚定平局
+    - step: 10
+      name: 风险
+      answer: 高熵|C|=3禁串关+缺首发+0:1卡位让平风险;六问齐备:见公允客50%配2.25小球,错在0:1或爆冷主胜,主胜最弱,亚大有张力,敢停串关,双选覆盖77%
+      evidence: conformal_tier=HIGH_ENTROPY_NO_PARLAY(n_cal=95),mondrian_draw_alert=true,信心封顶中;设F1/F2临盘开关
+    mechanism:
+      graph_genes: '[欧亚双盘理论折算与去泡沫/弃守辨析, 大小球协同响应(delta_over_late), 因果归属账本] | 演绎链：去水剥离返还率假升水->-0.5公允吻合保客胜->2.25小球+平局上调锁次选平->7/7主低水映射[+1]让胜'
+      contract_card:
+        selection_and_exclusion: 客胜50.0%公允且平博必发同挺立首选;次选平27.1%获五大流派升平+2.25小球+Mondrian警报完胜主胜22.9%(16/20升主赔+10人缺阵乏力)
+        key_decision: 前台负/平保77.1%高概率覆盖;后台依外围7/7主低水与2.25压制净胜2球,将净胜球分布映射为体彩[+1]让胜(主不败50.0%)
+        bookmaker_hypothesis: 【假设】借主队10人伤停与商业欧指降客赔吸纳客胜及穿盘筹码,实盘死锁-0.5高水并暴压2.25小球,以0:1卡位或0:0/1:1闷平控制净赔付
+        competing_explanation: tiered-defense被not证伪舍弃;若森林客场凭借健康阵容早破门打穿2.25小球(0:2),则[+1]让胜失效;若体彩澳彩降主系知情资金,防主爆冷
+        net_payout_logic: 无注额账本按Levitt假设:客胜穿盘拥挤下,0:0/1:1通杀客胜与亚盘上盘赔付最低,0:1次之实现体彩让平分流
+        evo_block: 【无违背·全量通过】21项block约束全核销;1129体彩客去水47.94% vs 177平博49.97%剪刀差-2.03pp已隔离审计,未混入外围共识
+        derivation_chain: q1-q7零截断->OO-EPC客50.0%->w_fair1.001>w_act0.98证伪盲反->2.25小球+升平定次选平->7/7主低水映射[+1]让胜->高熵|C|=3信心封顶中
+    falsifiers:
+    - id: F1
+      statement: 临盘平博与皇冠退盘至客让-0.25或同盘客水拉破1.05且必发客去水跌破46%
+      metric: 平博47盘口/客水与必发2客胜去水
+      trigger: ah>-0.5 或 w_away>=1.05 且 P_BF_away<46%
+      deadline: 2026-12-03 03:00
+      source: 亚盘变盘(CID=47,3)/欧指变盘(CID=2,177)
+    - id: F2
+      statement: 临盘首发揭晓后主流亚盘补升-0.75低水<=0.90且大小球回升2.5大球<=0.88
+      metric: 平博47/皇冠3亚盘与大小球主盘
+      trigger: ah<=-0.75@<=0.90 且 ou>=2.5@over<=0.88
+      deadline: 2026-12-03 03:00
+      source: 亚盘变盘/大小球变盘(CID=47,3)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为诺丁汉森林凭借主队10人残阵防线崩盘在2.25小球盘下意外打出0:2穿盘击穿[+1]让胜，或赫尔城主场死守反击1:0爆冷同时击穿前台负/平双选。

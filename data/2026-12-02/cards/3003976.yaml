@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "3003976", evo_task_id: "task_68cef695c1b94a38b5b42dc4ab773537", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003976.db", db_sha256: "88c102933054418b58fc5fbd46bed68b4e1d6796d3c8a6b6ea42e9f485e8c1c5" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三006 | 3003976 | 曼彻斯特城 vs 利兹联 | 开球 2026-12-03 03:30 | 分析 2026-12-02 20:14
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让负'
+      ou: 首选大2.75; 次选小3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 57.7% / 平 22.9% / 负 19.4%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 不越界推翻57.7%主胜首选，但尊重原-1.0收盘1.04-1.11拒穿盘实证，前台胜/平覆盖80.6%，后台体彩[-1]择让负防冷与不穿
+    - t0深盘-1.25/-1.0(68.3%)->11-29同步退-0.75->12-02回踩-1.0挂1.08失败->定格-0.75低水(57.7%吻合)&OU退2.75->主胜首选/平次选/[-1]让负
+    doubts:
+    - 竞争解释为贴近H9边界的降盘降水诱买掩护(47连退0.5档+20/20升热+177降10.7%零回吐)，因商业仅退0.25档且OU退2.75<3.0未全触发，已由平局次选与[-1]让负对冲
+    contradictions:
+    - 欧-亚(-0.75吻合57.7%)、亚-大(同退0.25档)、欧-大一致；唯1129(1.40)与177(1.71)剪刀差矛盾，引Levitt/Constantinou隔离
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 缺首发+20/20全升主胜+平局欠覆盖警报，信心封顶中；六问：退档再均衡/防1:1或客冷/客胜最弱/1129剪刀差/证齐不停/胜平+[-1]让负对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003976'
+      league: 英超
+      homeTeam: 曼彻斯特城
+      awayTeam: 利兹联
+      kickoffTime: 2026-12-03 03:30
+      analysisTime: 2026-12-02 20:14
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: residual
+      conflict_reason: 路由4/2/7命中(matched=3)；primary_seat(false-favorite-trap)未达§四满水0/7弃守解绑线仅控让球与信心，residual_seat(multi-book-consensus-collapse)依退-0.75后7/7主低水吻合57.7%公允区守住主胜首选并隔离体彩1.40噪音
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 客不败
+      - page: playbooks/head-fake.md
+        direction: 主胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 核not#2/#3：现盘-0.75且7/7主低水0.79-0.91、OU退2.75，未触>=1.0满水0/7或>=3.25弃守共振，不解除主胜首选
+      trigger: 177主胜1.43->1.71(-10.7%)、20/20非体彩全升主胜、47由-1.25连退至-0.75且原-1.0收盘1.08
+      effect: 否决[-1]让胜穿盘，锁定[-1]让负防线与冷平次选对冲，信心封顶中
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 核not#1/#2/#4：7/7主低水0.79-0.91无满水，非同步走弱被动抬w_fair，隔离体彩1.40剪刀差禁反向猎巫
+      trigger: 退-0.75后177/2/281去水主胜57.6%-57.7%落-0.75公允区(55%-60%)，7/7亚盘主低水护盘
+      effect: 守住主胜1X2首选主权，隔离体彩+5.0pp零售噪音，与平局构成双选
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 核not#2/#3：区分-1.0全退本与-0.75半退本，未凭欠识别1X2倒算-0.75/-1.0公允水
+      trigger: §2.5七级折算：初盘68.3%吻合-1.25，现盘57.7%吻合-0.75(55%-60%)，原-1.0收盘1.04-1.11
+      effect: 确认退档后欧亚于-0.75重新对齐，同时揭示-1.0穿盘概率显著低于让负
+    market_vector:
+      ah_line_water: 47平博 -1.25@0.95/0.86(11-23) -> -0.75@0.81/1.06(11-29) -> -1@1.08/0.81(12-02 02:29) -> -0.75@0.91/1.02(18:56); 3皇冠 -1@0.96 -> -0.75@0.88/1.01; 1澳彩 -1@0.95 -> -0.75@0.86/0.98
+      euro_1x2: 177平博 1.43/4.77/6.27 -> 1.72/4.18/4.83(峰) -> 1.71/4.17/4.86; 2必发 1.58/4.60/5.70 -> 1.73/4.30/5.10; 281 1.53/4.20/5.50 -> 1.70/4.10/4.75
+      ou_line_water: 47平博 3.0@0.90/0.90 -> 2.75@0.81/1.06(谷) -> 2.75@0.85/1.03; 3皇冠 3.0@1.03 -> 2.75@0.83/1.05; 1澳彩 3.0@0.95 -> 2.75@0.79/1.01
+      tier_divergence: 尖锐177(57.7%)与必发2(57.6%)、商业281(57.7%)/115(57.9%)/80(57.1%)高度共识；零售马会432(62.1%,+4.5pp)与体彩1129(1.40,~+5.0pp)显著低赔滞后
+      tension_scalars:
+        delta_p_pin: -10.7%
+        revert_ratio: '3.4% | delta_w_late: 0.00(47/3/42)至+0.05(1) | delta_over_late: +0.02~+0.04'
+        ah_euro_gap: +0.2%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_68cef695c1b94a38b5b42dc4ab773537
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003976.db
+      db_sha256: 88c102933054418b58fc5fbd46bed68b4e1d6796d3c8a6b6ea42e9f485e8c1c5
+      odds_cutoff: '2026-12-02T19:56:16+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 5, observed_rows: 5, state: "present", event_id: "q1_3003976", count_event_id: "q1_3003976", result: "ok; truncated=false; 比赛1+伤停4+阵容0(valid_empty)" }
+        - { dimension: "欧指静态与全周期合一", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003976", count_event_id: "q2_3003976", result: "ok; truncated=false; 21/21 FULL" }
+        - { dimension: "欧指变盘核心5家五窗M4", table: "欧指变盘", expected_rows: 63, observed_rows: 63, state: "present", event_id: "q7_3003976", count_event_id: "q7_3003976", result: "ok; truncated=false; 5核(2/80/177/281/545)" }
+        - { dimension: "亚盘7家外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003976", count_event_id: "q3_3003976", result: "ok; truncated=false; 7/7 CIDs" }
+        - { dimension: "亚盘变盘7家关键帧序列", table: "亚盘变盘", expected_rows: 58, observed_rows: 58, state: "present", event_id: "q5_3003976", count_event_id: "q5_3003976", result: "ok; truncated=false; 7 CID关键帧" }
+        - { dimension: "大小球7家外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003976", count_event_id: "q4_3003976", result: "ok; truncated=false; 7/7 CIDs" }
+        - { dimension: "大小球变盘7家关键帧序列", table: "大小球变盘", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q6_3003976", count_event_id: "q6_3003976", result: "ok; truncated=false; 7 CID关键帧" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003976+2026-12-02 20:14
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21欧指+7/7亚盘+7/7大小球)；平博177最新12-02 19:28，亚盘7家最新17:28-19:35(距开球7.9-10.0h)
+        injury_source: 球队基本情况q1_3003976：比赛1行+伤停4行(主2客2)+阵容0行(valid_empty未发布)
+    decision:
+      context:
+        injury_verification: 主伤努内斯/塞梅尼奥，客伤M.约瑟夫/博格尔停赛，22人首发未发布(0行valid_empty)，伤停已计价
+        motivation: 英超常规赛，曼城主场声望易聚散户筹码，利兹联客场守反抢分
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 曼彻斯特城主胜首选(平博57.7%/VA[0.533,0.588])，防冷平次选(22.9%/VA[0.280,0.293])
+        margin: 外围亚盘自-1.25/-1.0退-0.75主低水(0.79-0.91,7/7)防净胜1球半赢；原-1.0收盘1.04-1.11拒穿盘，体彩[-1]让负(42.3%)优于让胜(~34%)与让平(~24%)
+        total_goals: 6/7主流由3.0退2.75挂0.79-0.85低大水，指向2-3球格局，首选大2.75次选小3.0
+      probabilities:
+        home: 0.5767
+        draw: 0.2288
+        away: 0.1945
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        - D
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.533,0.588]/D[0.280,0.293]/A[0.083,0.125]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘深盘(-1.25/-1.0)退至中盘-0.75(half_refund)，7/7主低水0.79-0.91吻合57.7%公允区；原-1.0收盘1.04-1.11拒穿盘'
+      evidence: q3/q5_3003976：47(-1.25@0.95->-1@1.08->-0.75@0.91,delta_w_late=0.0)、3(0.88)、1(0.86,+0.05)、8(0.85,-0.03)，7/7主低客高
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，非体彩20/20主低客高且0降/20升主胜；177与2必发高度一致(57.7%/57.6%)，无领先盘背离，1129挂1.40隔离'
+      evidence: q2/q7_3003976：177 1.43->1.72(峰)->1.71(57.7%/22.9%/19.5%,-10.7%,回吐3.4%)；2 1.58->1.73；281 1.53->1.70；1129 1.40
+    - step: 3
+      name: 大小球
+      answer: '[W2]6/7主流由3.0退2.75挂0.79-0.85低大水(马会3.25)，末段大水微抬+0.02~+0.04，总进球预期略收但仍属开放大球'
+      evidence: q4/q6_3003976：47 3.0@0.90->2.75@0.81(谷)->0.85(+0.04)；3 3.0@1.03->2.75@0.83(+0.02)；1 2.75@0.79(+0.03)；8 2.75@0.83(+0.03)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超强弱对话，曼城主场声望易引发Tversky小数定律与Gilovich热手错觉；按Ren&Susnjak交由庄家盘赔主权接管
+      evidence: q1_3003976：英超周三006曼彻斯特城vs利兹联(2026-12-03 03:30)；不做主观实力加减分
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主伤2客伤2均属边路/轮换对冲，贴【定价已消化】'
+      evidence: q1_3003976：主伤27努内斯(右后卫)/42塞梅尼奥(右边锋)；客伤0 M.约瑟夫(中锋)/2博格尔(右后卫禁赛)，阵容0行valid_empty
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚(-0.75吻合57.7%)、亚-大(同退0.25档)、欧-大一致；唯1129(1.40)与177(1.71)剪刀差矛盾，引Levitt/Constantinou隔离'
+      evidence: 1129去水~62.7% vs 177 57.7%(+5.0pp)；Constantinou双盘结算区分-0.75半赢与-1.0全赢，Levitt警示热门名气集中敞口
+    - step: 8
+      name: 变动
+      answer: 11-29首轮全网同步拉主胜退-0.75，12-01~02回踩-1.0满水1.04-1.08受阻后再度稳守-0.75低水与2.75低大水，三盘同向再定价
+      evidence: q5/q6/q7_3003976：177/281/545与47/3/8/42跨盘节点严格同频，体彩1129独守1.40不跟进
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]主胜57.7%获7/7亚盘-0.75低水与VA[0.533,0.588]稳居首选；平22.9%(VA[0.280,0.293])严压客胜19.5%且OU退2.75，次选平；[-1]守让负'
+      evidence: conformal LAC=[H,D](DUAL_NEEDED)、Mondrian draw_alert=true、VA D[0.280,0.293]>A[0.083,0.125]；原-1.0收盘1.08推让负42.3%居首
+    - step: 10
+      name: 风险
+      answer: 缺首发+20/20全升主胜+平局欠覆盖警报，信心封顶中；六问：退档再均衡/防1:1或客冷/客胜最弱/1129剪刀差/证齐不停/胜平+[-1]让负对冲
+      evidence: 距离开球约7.6h缺22人首发，若临盘升回-1.0低水或再退-0.5满水即触F1/F2复核
+    mechanism:
+      graph_genes: '[路由4:false-favorite-trap, 欧亚折算§2.5, Cover Distribution Operator, 体彩剪刀差隔离] | 演绎链：深盘-1.25/-1.0受阻1.08退-0.75低水->欧亚57.7%再均衡->主胜保首选+[-1]让负防不穿盘'
+      contract_card:
+        selection_and_exclusion: 主胜57.7%+7/7主低水居首选；次选平(22.9%,VA[0.280,0.293],Draw_Vacuum 4.17+OU退2.75)严压客胜(19.5%,VA[0.083,0.125],客右后卫停赛)；[-1]择让负(42.3%>让胜~34%)
+        key_decision: 不越界推翻57.7%主胜首选，但尊重原-1.0收盘1.04-1.11拒穿盘实证，前台胜/平覆盖80.6%，后台体彩[-1]择让负防冷与不穿
+        bookmaker_hypothesis: 【假设】无注额账本下假设曼城主场名气吸纳散户资金致体彩死压1.40；外围拉升主胜至1.71并退-0.75低水，假设通过退档再均衡控管穿盘敞口并防1球小胜/冷平
+        competing_explanation: 竞争解释为贴近H9边界的降盘降水诱买掩护(47连退0.5档+20/20升热+177降10.7%零回吐)，因商业仅退0.25档且OU退2.75<3.0未全触发，已由平局次选与[-1]让负对冲
+        net_payout_logic: 曼城大胜(-1让胜)体彩1.40散户全收；外围-0.75低水控1球小胜半赢，而体彩[-1]下1:1冷平或0:1冷负通杀独赢与让胜两头筹码
+        evo_block: 【无违背·全量通过】21项resolve block约束全核销(7表零截断/时序ASC/8核OO-EPC)；1129(1.40,~62.7%) vs 177(1.71,57.7%)剪刀差+5.0pp已物理隔离
+        derivation_chain: t0深盘-1.25/-1.0(68.3%)->11-29同步退-0.75->12-02回踩-1.0挂1.08失败->定格-0.75低水(57.7%吻合)&OU退2.75->主胜首选/平次选/[-1]让负
+    falsifiers:
+    - id: F1
+      statement: 临盘退至-0.5且主胜跌破52%证实掩护出货
+      metric: 平博47亚盘盘口与177主胜赔率
+      trigger: 47退至-0.5或-0.75升破1.00满水且177主胜>=1.85
+      deadline: 2026-12-03 03:00
+      source: 平博177/47临盘变盘
+    - id: F2
+      statement: 临盘强势回升-1.0低水证实假摔穿盘
+      metric: 主流7家亚盘盘口与主水
+      trigger: '>=5/7家升回-1.0且主水<=0.90、177主胜回落<=1.58'
+      deadline: 2026-12-03 03:00
+      source: 亚盘7家与177临盘变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为曼城首发公布后全主力强攻且临盘资金回压穿盘大胜(如3:0)打穿[-1]让负，或全周期-10.7%退档实为降盘降水掩护出货导致利兹联客场反击爆冷独赢击穿胜平双选。

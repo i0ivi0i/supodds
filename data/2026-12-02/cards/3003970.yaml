@@ -1,0 +1,240 @@
+worker_receipt: { state: "completed", matchId: "3003970", evo_task_id: "task_f4c8306ec70949feb36535f601e6325f", ontology_version: "ontology_v10", db_path: "d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003970.db", db_sha256: "e83a890d66033c72539b6a7f00f5f8535532fbd77aa7587040594439fc270c7d" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三008 | 3003970 | 阿斯顿维拉 vs 埃弗顿 | 开球 2026-12-03 04:15 | 分析 2026-12-02 20:15
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让负'
+      ou: 首选 小2.75; 次选 小2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 49.8% / 平 26.0% / 负 24.2%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 外围-0.5实水0.95-0.98低于公允1.01护主胜首选，但2.75压小且马会-0.75@1.17拒穿，体彩-1门槛过高单选让负防平与爆冷，信心封顶中
+    - q1-q7零截断->8核OO-EPC平博49.8/26.0/24.2%->w_actual<w_fair证伪背离->2.75全线压小+mondrian平警+本土压平->胜/平+[-1]让负+小2.75
+    doubts:
+    - Bandit首推price-over-handicap因同机构实水<w_fair且领先池正位移证伪；竞争风险在于维拉4名中后场伤停临盘发酵致0-1客胜或1-0小胜击穿体彩-1让负
+    contradictions:
+    - 欧亚一致(残差-0.030)，亚大/欧大轻度矛盾(2.75压小+体彩降平)；引Constantinou与Levitt纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 距开球8.5h缺22人首发、|C|=3禁串关；六问过关：见欧亚挺主+压小矛盾、防1-1/1-0、客最弱、敢停、15%压力配平与让负
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003970'
+      league: 英超
+      homeTeam: 阿斯顿维拉
+      awayTeam: 埃弗顿
+      kickoffTime: 2026-12-03 04:15
+      analysisTime: 2026-12-02 20:15
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit首推price-over-handicap经同机构w_actual<w_fair(-0.030)及平博必发正位移not证伪，顺位采multi-book-consensus-collapse主树与crushing-vig-suppression次席；无剩余可采1X2候选及H1-H9命中故shadow_candidates留空
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates: []
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 非0.0失低水或同步走弱满水；47/3/8/1实水均<w_fair且平博+1.79%、必发+1.15%未违背not
+      trigger: 欧指非体彩20/20主低客高(17降/0升,客20升)与6/6亚盘-0.5降水公允自洽
+      effect: 隔离体彩剪刀差与表面高水误判，确认维拉主胜居1X2首选
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 平
+      not_check: 体彩未闭单固且平博未逆向跌；1129降平-0.20、马会降平-0.10与平博平+0.71%同向
+      trigger: 1129体彩1.72/3.55/3.62->1.75/3.35/3.73且432马会降平3.50->3.40配2.75压小
+      effect: 隔离体彩初盘杀水噪音，强化冷平作为1X2次选与体彩-1让负防穿
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 平博+1.79%、必发+1.15%双正且亚盘无满水退档，未触发领先盘或尖锐交易所背离
+      trigger: 8核OO-EPC去水核验领先池(177/2/亚盘)与滞后商业欧指(281/115/82)同向
+      effect: 锁定平博49.75%/26.04%/24.20%基准，排除盲反热门冲动
+    market_vector:
+      ah_line_water: 47:0.5@1.01/0.81->0.93/0.89->1.03/0.88->0.98/0.94; 3:1.00/0.88->0.93/0.95->0.96/0.93; 1:1.02/0.82->0.94/0.90->0.95/0.89
+      euro_1x2: 177:2.01/3.64/3.47->1.92->2.03->1.98/3.71/3.98; 115:2.05/3.50/3.30->1.91/3.50/3.60; 545:2.00/3.70/3.65->1.91->1.95/3.70/3.90
+      ou_line_water: 47:2.75@0.91/0.89->0.89/0.91->1.05/0.86; 3:2.75@0.94/0.92->1.06/0.82->1.03/0.85
+      tier_divergence: 尖锐177(+1.79%)与必发2(+1.15%)同向挺主；商业115/82/281急降主(+2.84%~+3.56%)；体彩1129逆势升主降平(1.72->1.75,3.55->3.35)
+      tension_scalars:
+        delta_p_pin: +1.79%
+        revert_ratio: '33% | delta_w_late: +0.03 | delta_over_late: +0.04'
+        ah_euro_gap: -0.26%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_f4c8306ec70949feb36535f601e6325f
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003970.db
+      db_sha256: e83a890d66033c72539b6a7f00f5f8535532fbd77aa7587040594439fc270c7d
+      odds_cutoff: '2026-12-02T19:56:16+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q1_3003970", count_event_id: "q1_3003970", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期聚合", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003970", count_event_id: "q2_3003970", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗关键帧", table: "欧指变盘", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q7_3003970", count_event_id: "q7_3003970", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003970", count_event_id: "q3_3003970", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家变盘关键帧", table: "亚盘变盘", expected_rows: 28, observed_rows: 28, state: "present", event_id: "q5_3003970", count_event_id: "q5_3003970", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003970", count_event_id: "q4_3003970", result: "ok; truncated=false" }
+        - { dimension: "大小球7家变盘关键帧", table: "大小球变盘", expected_rows: 27, observed_rows: 27, state: "present", event_id: "q6_3003970", count_event_id: "q6_3003970", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003970+2026-12-02 20:15
+        analysis_phase: prematch
+        odds_companies_time: 欧21/21全覆盖、亚7/7、大7/7；最新报价至12-02 19:48（距开球8.5-10.5h）
+        injury_source: 球队基本情况7行（比赛信息1、主伤停4、客伤停2、阵容0 valid_empty）
+    decision:
+      context:
+        injury_verification: 阵容未发布(0行valid_empty)；主4伤停(奥纳纳/林德洛夫/万比萨卡/鲁格里)客2停赛(塔科夫斯基/格拉利什)，定价已消化
+        motivation: 英超联赛常规争分，无特殊杯赛战意缺口，盘赔主权接管
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选胜(49.75%)、次选平(26.04%)；客胜20/20全升最弱
+        margin: 外围亚盘-0.5实水低于公允偏主小胜，但2.75压小且马会-0.75@1.17拒穿，映射体彩[-1]让负(50.25%)
+        total_goals: 首选小2.75、次选小2.5；6家大球升至0.98-1.05满水压小
+      probabilities:
+        home: 0.49755
+        draw: 0.260426
+        away: 0.242024
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.12
+        n_cal: 95
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.789
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.500,0.588]/D[0.280,0.310]/A[0.083,0.286]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘(-0.5)no_refund无跨档；6家降水至0.92-0.98全<w_fair，主低0/7系主胜<50%公允结构'
+      evidence: q3/q5:47 1.01->0.93->1.03->0.95->0.98(dw=+0.03,3.3h),w_fair=1.010;3 1.00->0.93->0.96;48 0.75@1.17
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，非体彩20/20主低(17降/0升,客20升)；平博+1.79%、必发+1.15%与商业同向，无领滞背离'
+      evidence: q2/q7+devig:177 2.01->1.92->2.03->1.98/3.71/3.98(49.8/26.0/24.2%);2 2.04->2.02/3.80/4.00;1129 1.72->1.75/3.35
+    - step: 3
+      name: 大小球
+      answer: '[W2]全7家守2.5/3无跨档，6家活跃机构大球普涨+0.07~+0.14至0.98-1.05满水、小球压至0.81-0.86'
+      evidence: q4/q6:47 0.91/0.89->0.89->1.05/0.86(do=+0.04,2.7h);3 0.94->1.03/0.85;8 0.90->1.03/0.83;same_line_trough
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超主客常规交锋，均势中盘避免热手与小数定律外推，以跨流派盘赔主权接管定价
+      evidence: q1_3003970:英超周三008阿斯顿维拉vs埃弗顿,2026-12-03 04:15开球;Ren&Susnjak盘赔主权
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主4中后场伤停、客2核心停赛【定价已消化】'
+      evidence: q1:主奥纳纳/林德洛夫/万比萨卡/鲁格里,客塔科夫斯基/格拉利什;亚盘反降水证明已计价,禁二次扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚一致(残差-0.030)，亚大/欧大轻度矛盾(2.75压小+体彩降平)；引Constantinou与Levitt纠偏'
+      evidence: 47/3/8/1实水均<w_fair证伪背离出货；但2.75压小限制穿盘空间，体彩降平-0.20提示1-1风险
+    - step: 8
+      name: 变动
+      answer: 全周期欧亚同向挺主杀客，唯大小球于12-02午后集体压小且本土体彩/马会同步压平，呈现低比分主胜与平局张力
+      evidence: 12-02 12:46-18:55 6家大小球大水破1.00;1129 18:30降平3.35,432 13:35降平3.40;47亚盘微弹+0.03
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]胜49.8%获欧亚公允支撑居首；平26.0%(VA 28-31%+压小+本土压平)居次；客20/20全升最弱；-1落让负'
+      evidence: conformal:|C|=3(HIGH_ENTROPY),mondrian_draw_alert=true,VA H[.50,.59]/D[.28,.31]/A[.08,.29];P(D<=0)=50.25%
+    - step: 10
+      name: 风险
+      answer: 距开球8.5h缺22人首发、|C|=3禁串关；六问过关：见欧亚挺主+压小矛盾、防1-1/1-0、客最弱、敢停、15%压力配平与让负
+      evidence: F1临盘首发后47升水>=1.03或退0.25;F2临盘177客胜跌破3.55且平博去水主胜<46.5%;信心封顶中
+    mechanism:
+      graph_genes: '[欧亚折合公允均衡, Zero-EV Net Water Formulas, 大小球协同响应, 体彩单固逼平通杀] | 演绎链：20/20欧指挺主+4家实水<w_fair证伪背离->2.75满水压小+本土降平锁平次选->体彩-1高门槛转让负'
+      contract_card:
+        selection_and_exclusion: 胜49.75%获欧亚同向降水与VA[.50,.59]支撑居首；平26.04%获平博+0.71%、体彩马会降平及压小共振居次；客胜20/20全升且VA[.08,.29]最弱；-1让负50.25%优于让平~26%/让胜~24%
+        key_decision: 外围-0.5实水0.95-0.98低于公允1.01护主胜首选，但2.75压小且马会-0.75@1.17拒穿，体彩-1门槛过高单选让负防平与爆冷，信心封顶中
+        bookmaker_hypothesis: 【假设】无注额账本下假设欧亚全周期降主水系真实上调维拉不败及小胜概率，同时2.75压小与本土降平系防范1-0/1-1低比分、借-1高门槛收割追穿盘散户
+        competing_explanation: Bandit首推price-over-handicap因同机构实水<w_fair且领先池正位移证伪；竞争风险在于维拉4名中后场伤停临盘发酵致0-1客胜或1-0小胜击穿体彩-1让负
+        net_payout_logic: 按Levitt净赔付假设，商业庄1.91吸纳主胜与体彩-1让胜穿盘筹码，低比分1-1冷平或0-0闷平使1X2主胜与体彩-1让胜双杀，实现庄家净留存最大化
+        evo_block: 【无违背·全量通过】21项block约束全核销(skipped=[])；1129体彩1.75/3.35/3.73(87.87%)vs平博177 1.98/3.71/3.98(97.48%)去水剪刀差+3.5pp主/平同向已物理隔离
+        derivation_chain: q1-q7零截断->8核OO-EPC平博49.8/26.0/24.2%->w_actual<w_fair证伪背离->2.75全线压小+mondrian平警+本土压平->胜/平+[-1]让负+小2.75
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘退档或平博满水失守则主胜首选失效
+      metric: 平博47亚盘盘口及上盘水
+      trigger: 退至-0.25或-0.5上盘水>=1.03且delta_w_late>=+0.06
+      deadline: 2026-12-03 03:30+08:00
+      source: 亚盘变盘(CID=47/3/1)
+    - id: F2
+      statement: 首发公布后平博客胜急降则客胜最弱假设失效
+      metric: 平博177 OO-EPC去水主客概率
+      trigger: 平博客胜<=3.55或去水主胜<46.5%
+      deadline: 2026-12-03 03:45+08:00
+      source: 欧指变盘(CID=177/2)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为未发布的22人首发中维拉中后场伤停叠加轮换超预期导致防线崩盘客队0-1/1-2爆冷，或比赛以1-0小胜结束致使体彩[-1]让负惜败。
