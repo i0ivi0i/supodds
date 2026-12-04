@@ -1,0 +1,245 @@
+worker_receipt: { state: "completed", matchId: "3003978", evo_task_id: "task_d78058fb4cba4421b273feb228466788", ontology_version: "ontology_v10", db_path: "data/2026-12-03/3003978.db", db_sha256: "f1d94b6839e1a5a0863c9f46d2889a36656c94fc1c809ffa84eeac6dd16e68b9" }
+announce:
+  comprehensive_assessment:
+    match_header: 周四002 | 3003978 | 托特纳姆热刺 vs 富勒姆 | 开球 2026-12-04 04:00 | 分析 2026-12-03 19:40
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让负'
+      ou: 首选 大2.5; 次选 小2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 55.0% / 平 24.9% / 负 20.1%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 识破平博1.75->1.79系抽水压3.34pp非弃守，故1X2首选保主胜、次选顺应共形[H,D]防平；同时因0/7主低高水与大小球退2.5，体彩[-1]拒追让胜改守[-1]让负
+    - t0 -0.5低水->11-30全线升-0.75->12-01大小球退2.5->12-03平博1.09回调1.03且必发+2.10%->欧亚公允无弃守但穿盘受限->1X2胜/平、[-1]让负、大2.5
+    doubts:
+    - 若临盘首发公布热刺主力伤愈或替补火力充足、亚盘压入-0.75@0.85低水且大小球升回2.75低水，则热刺净胜>=2球打穿[-1]让胜概率显著上升
+    contradictions:
+    - 欧-亚一致(-0.5公允0.817顺势升-0.75)，亚-大存在微张力(升半一却退2.5)，引Constantinou/Levitt纠偏防盲追穿盘
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 首发未出(8.3h)+热刺8人伤停致穿盘与平局方差；六问已核：看清升盘高水与退2.5张力，无领先盘弃守但守中信心
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003978'
+      league: 英超
+      homeTeam: 托特纳姆热刺
+      awayTeam: 富勒姆
+      kickoffTime: 2026-12-04 04:00
+      analysisTime: 2026-12-03 19:40
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.75) ; half_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 6
+      conflict_winner: primary
+      conflict_reason: 主树ou-handicap-divergence(machine-confirmed)契合升-0.75高水配大小球2.75退2.5限穿盘；残差树price-over-handicap(unverified)高位出货假说被-0.5公允0.817顺势升盘与必发+2.10%排伪，仅保留防大穿警示
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/price-over-handicap.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 主胜
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主胜
+      - page: playbooks/deep-water-resistance.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/ou-handicap-divergence.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 未触发not:#1(大小球由2.75全退2.5非升档低水)与not:#3(非<=2.25极小)；规避not:#2已做三端对质不单挑闷平
+      trigger: 7/7亚盘升-0.75挂0.96-1.03高水且大小球由2.75全线退2.5、平赔3.60-3.85
+      effect: 确认热刺独赢主线但下修净胜>=2球穿盘预期，体彩[-1]防让负并兼顾1球小胜风险
+    - role: residual
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: unverified
+      direction: 客不败
+      not_check: 触及not:#3(体彩1.52系87.8%低返还率)与not:#4逆证(必发+2.10%、平博仅-0.37%且亚盘主动升-0.75非同步走弱出货)
+      trigger: 商业18家降主胜而亚盘升-0.75后0/7主低且平博18:08一度挂1.09高水
+      effect: 排伪纯欧亚出货翻盘但保留0/7主低穿盘阻力警示，支撑次选带平与体彩[-1]站让负
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: unverified
+      direction: 主胜
+      not_check: 实调devig_oo_epc_batch核验8核非体彩未心算，核实177标称1.75->1.79系抽水压缩3.34pp非弃守
+      trigger: 商业18降主胜对比平博177标称初终盘微升1.75->1.79
+      effect: 澄清平博真实去水55.41%->55.04%持平且必发+2.10%，未触发领先盘背离
+    market_vector:
+      ah_line_water: t0 0.5@0.85-0.88(平博0.75@0.97) -> t_ext1 11-30全线升0.75@0.87-0.94 -> t_ext2 12-03 18:08平博1.09 -> t_latest 0.75@0.96-1.03(平博1.03/0.89, 皇冠0.98/0.91, 澳彩0.98/0.86)
+      euro_1x2: 177平博 1.75/3.96/4.18 -> 11-30 1.73 -> 12-03 18:08 1.83 -> 19:30 1.79/3.85/4.73; 2必发 1.88/3.85/4.20 -> 1.83/3.90/4.90; 545皇冠 1.86->1.77
+      ou_line_water: t0 6/7开2.75(平博0.79/1.02) -> t_ext 12-01晚全线退2.5 -> t_latest 2.5@0.86-0.94大低(平博0.91/1.00, 皇冠0.94/0.94)
+      tier_divergence: 尖锐177稳守55.0%(-0.37%系抽水6.32%->2.98%压缩)与必发+2.10%共振，商业18降收敛至54-55.6%；体彩1129压主1.52(87.8%)属低返还率抽水差
+      tension_scalars:
+        delta_p_pin: -0.37%
+        revert_ratio: '55%(1.73->1.83->1.79) | delta_w_late: 0.00(-0.01~0.00) | delta_over_late: +0.02'
+        ah_euro_gap: -0.5公允0.817已顺势升-0.75，实盘0.98-1.03合公允(缺净胜1球分项不强填残差)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_d78058fb4cba4421b273feb228466788
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-03/3003978.db
+      db_sha256: f1d94b6839e1a5a0863c9f46d2889a36656c94fc1c809ffa84eeac6dd16e68b9
+      odds_cutoff: '2026-12-03T19:40:13+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 13, observed_rows: 13, state: "present", event_id: "q1_3003978", count_event_id: "q1_3003978", result: "ok; truncated=false (比赛1+伤停12+阵容0未发布)" }
+        - { dimension: "欧指静态与全周期聚合", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003978", count_event_id: "q2_3003978", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗关键帧", table: "欧指变盘", expected_rows: 50, observed_rows: 50, state: "present", event_id: "q7_3003978", count_event_id: "q7_3003978", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003978", count_event_id: "q3_3003978", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧全序列", table: "亚盘变盘", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q5_3003978", count_event_id: "q5_3003978", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003978", count_event_id: "q4_3003978", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧全序列", table: "大小球变盘", expected_rows: 46, observed_rows: 46, state: "present", event_id: "q6_3003978", count_event_id: "q6_3003978", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: "updated to completed via finish_ontology_task (task_d78058fb4cba4421b273feb228466788, trajectory_persisted=true)"
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003978+2026-12-03 19:40
+        analysis_phase: prematch
+        odds_companies_time: prematch; snapshot=2026-12-03T19:39:22+08:00; FULL(21/21 Euro + 7/7 AH + 7/7 OU); latest=12-03 19:36
+        injury_source: 球队基本情况 13行(比赛信息1+伤停12[主8客4]+阵容0行未发布合法空槽)
+    decision:
+      context:
+        injury_verification: 主队热刺8人伤停(含西蒙斯/理查利森/特尔等)、客队富勒姆4人伤停(含安德森/S·罗)；22人首发距开球8.3h未发布(0行合法空槽)
+        motivation: 英超伦敦德比主场抢分战；盘口已提前消化热刺锋线减员，客队防线核心安德森缺阵致客胜全市场遭抛弃
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选主胜(平博55.0%领跑+必发+2.10%+亚盘升-0.75拒退)，次选平局(平博唯一去水上升项+1.94%、共形[H,D]且VA平局严压客胜)
+        margin: 外围亚盘倾向富勒姆+0.75守下盘(0/7主低且-0.75高水0.96-1.03)；由Constantinou式(1c)反推体彩[-1]让负45.0%>让胜32-35%>让平20-23%，落[-1]让负并注1球小胜次级风险
+        total_goals: 首选大2.5(全线由2.75退2.5挤泡沫后，平博0.91/1.00等5/7机构压大低水)，次选小2.5(防热刺伤停拖累成1:0/2:0/1:1)
+      probabilities:
+        home: 0.5504
+        draw: 0.2491
+        away: 0.2005
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 102
+        prediction_set:
+        - H
+        - D
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7721
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.5882,0.6429]/D[0.2712,0.3182]/A[0.0741,0.1111]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘(-0.5)全线升半一(-0.75)四分盘，最新0/7主低挂0.96-1.03高水但拒退盘，18:08冲高1.09后略回落'
+      evidence: 'q3/q5: 6/7初开0.5@0.85-0.88，11-30全升0.75；12-03平博1.09->1.03/0.89，皇冠/澳彩0.98，delta_w_late -0.01~0.00'
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，非体彩20/20主低、18降主/20升客；平博1.75->1.79系抽水压3.34pp，去水55.04%持平且必发+2.10%'
+      evidence: 'q2/q7+devig: 177(55.41%->55.04%,平+1.94%,客-1.57%)；2必发(52.35%->54.45%)；545/281/115/82齐升至55.2-55.6%'
+    - step: 3
+      name: 大小球
+      answer: '[W2]6/7初开2.75于12-01晚全线退至2.5标准盘挤泡沫，退盘后平博/澳彩/188Bet/易胜博/马会5/7压大球低水'
+      evidence: 'q4/q6: 平博2.75@0.79->2.5@0.91/1.00(+0.02)；188Bet 0.86/0.94；澳彩0.88/0.92；马会0.77/0.93；皇冠0.94/0.94'
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超德比热刺主场名气占优易吸大众筹码，严守Tversky/Gilovich不凭名气单押穿盘，锚定三盘真实定价
+      evidence: 'q1: 3003978 英超 托特纳姆热刺 vs 富勒姆 2026-12-04 04:00；距开球8.3h，无客队逆势走强信号'
+    - step: 6
+      name: 伤停
+      answer: '[W4]【定价已消化】[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主8伤停触发复核但不推翻升盘'
+      evidence: 'q1: 主8人(特尔/贝里瓦尔/萨维尼奥/穆德里克/奥多波特/阿达拉比奥约/西蒙斯/理查利森) vs 客4人(鲍伯/莱康特/S·罗/安德森)'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致(-0.5公允0.817顺势升-0.75)，亚-大存在微张力(升半一却退2.5)，引Constantinou/Levitt纠偏防盲追穿盘'
+      evidence: w_fair(-0.5)=0.817；-0.75实水0.98-1.03对应让负45.0%>让胜32-35%>让平20-23%，不盲追大胜
+    - step: 8
+      name: 变动
+      answer: 跨三市场先动一致：11-30全线升半一降客胜，12-01全退2.5，12-03 18:08平博上盘冲1.09后19:24回压至1.03企稳
+      evidence: q5/q6/q7时间升序对齐；体彩1129压主1.52(87.82%)独立作剪刀差雷达不混入国际共识
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]胜平负55.0%/24.9%/20.0%主胜领跑；共形[H,D]且Mondrian平局预警(z=-2.77)+VA平严压客胜，定胜/平、[-1]让负'
+      evidence: 'conformal: n_cal=102, DUAL_NEEDED [H,D], VA H[0.588,0.643]/D[0.271,0.318]/A[0.074,0.111], overlap=false'
+    - step: 10
+      name: 风险
+      answer: 首发未出(8.3h)+热刺8人伤停致穿盘与平局方差；六问已核：看清升盘高水与退2.5张力，无领先盘弃守但守中信心
+      evidence: F1临盘退回-0.5防爆冷；F2临盘压低-0.75<=0.86且大球升2.75低水则穿盘增强；>=15%压力测试次选锁平对冲
+    mechanism:
+      graph_genes: '[Zero-EV Net Water Formulas Eq.1a-1d, 欧亚背离高位出货, 大小球协同响应, 平局一对其余MCB审计] | 演绎链：-0.5公允0.817升-0.75高水+2.5退盘限大穿->1X2主胜防平+体彩[-1]守让负'
+      contract_card:
+        selection_and_exclusion: 主胜由平博55.0%+必发+2.10%+全线升-0.75支撑；平局为平博唯一去水上升项(+1.94%)且VA严格支配客胜，客胜0降/20升最弱；[-1]让负45.0%高于让胜/让平
+        key_decision: 识破平博1.75->1.79系抽水压3.34pp非弃守，故1X2首选保主胜、次选顺应共形[H,D]防平；同时因0/7主低高水与大小球退2.5，体彩[-1]拒追让胜改守[-1]让负
+        bookmaker_hypothesis: 【假设】热刺8人伤停吸纳部分下盘筹码但大众仍偏爱主队独赢，做市商升-0.75挂高水阻大穿同时借2.5退盘控赔付，1:0/2:1或1:1均为较优净赔付区间
+        competing_explanation: 若临盘首发公布热刺主力伤愈或替补火力充足、亚盘压入-0.75@0.85低水且大小球升回2.75低水，则热刺净胜>=2球打穿[-1]让胜概率显著上升
+        net_payout_logic: 【假设】若主胜筹码集中于独赢与-1让胜，0.75高水阻流下热刺恰胜1球(让平)或1:1闷平(让负)均可令庄家规避主让穿盘高额赔付
+        evo_block: 【无违背·全量通过】21/21 block约束全核；1129体彩1.52/3.70/4.75(87.82%) vs 177平博1.79/3.85/4.73(97.10%)属低返还率抽水剪刀差，物理隔离
+        derivation_chain: t0 -0.5低水->11-30全线升-0.75->12-01大小球退2.5->12-03平博1.09回调1.03且必发+2.10%->欧亚公允无弃守但穿盘受限->1X2胜/平、[-1]让负、大2.5
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘退回-0.5且平博欧指主胜拉升破1.90
+      metric: 47平博亚盘盘口 & 177平博去水主胜率
+      trigger: 盘口退回-0.5且平博去水主胜跌破50%
+      deadline: 2026-12-04 03:30
+      source: 亚盘变盘/欧指变盘 临盘复核
+    - id: F2
+      statement: 临盘首发利好引发亚盘-0.75压入低水且大小球升回2.75低水
+      metric: 47/3亚盘主水 & 大小球主盘
+      trigger: -0.75主水<=0.86且大小球升2.75大水<=0.88
+      deadline: 2026-12-04 03:30
+      source: 亚盘变盘/大小球变盘 临盘复核
+    premortem:
+      failed_because: 这场比赛最后输了，是因为热刺8人伤停导致进攻完全哑火且被富勒姆反击爆冷客胜(击穿胜/平双选)，或临盘首发利好热刺火力全开净胜两球以上击穿[-1]让负。
