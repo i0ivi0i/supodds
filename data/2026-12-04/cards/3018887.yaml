@@ -1,0 +1,247 @@
+worker_receipt: { state: "completed", matchId: "3018887", evo_task_id: "task_a5d0c57888024d1a99f9aac895e3c451", ontology_version: "ontology_v10", db_path: "data/2026-12-04/3018887.db", db_sha256: "dfa23cd7cba9914dcca41d9e7ec4b519aacd5ac2c35742a794529b5b057e93b0" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五006 | 3018887 | 拜仁慕尼黑 vs 帕德博恩 | 开球 2026-12-05 03:30 | 分析 2026-12-04 19:21
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-2] 让负'
+      ou: 首选大4.25; 次选小4.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 86.3% / 平 9.2% / 负 4.5%（平博177 OO-EPC）
+    coverage: PARTIAL(20/21, 核心4/4全, 缺1129体彩未开胜平负)
+    key_points:
+    - 全周期退0.75档且2.5档0/7高水末段反抽,借4.25大球防拜仁残阵丢球不穿盘([-2]让负),但未破1.05弃守红线故1X2保主胜不盲反
+    - q1(主10伤停/0首发)+q2/q7(177降9.34pp至86.3%)+q3/q5(3.25->2->2.5@0.99,0/7低水)+q4/q6(4.25低水)->胜/平+[-2]让负+大4.25
+    doubts:
+    - head-fake竞争解释称12-02~04同步升2.5与4.25系纠偏伤停恐慌,若首发主力意外复出且压水<=0.85,拜仁仍可能大胜打穿[-2]让胜
+    contradictions:
+    - 欧-亚矛盾(欧86.3%强挺vs亚2.5 0/7高水反抽),亚-大/欧-大一致;引Levitt与Constantinou纠偏,亚盘底线优位
+    confidence: 中
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 缺首发/1129缺席/净胜2球[-2]让平分流风险;六问:见退后回弹高水/错在拜仁大胜或净胜2球/客负最弱/欧亚矛盾/缺核心敢停/双选对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018887'
+      league: 德甲
+      homeTeam: 拜仁慕尼黑
+      awayTeam: 帕德博恩
+      kickoffTime: 2026-12-05 03:30
+      analysisTime: 2026-12-04 19:21
+      sporttery_goal_line: '-2'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 深盘(-2.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 5
+      conflict_winner: primary
+      conflict_reason: 主树false-favorite-trap获全周期退0.75档+17/20欧升+0/7高水+末段+0.05/+0.08支撑;次席head-fake遭not#1削弱(回吐38.9%+末段反抽),路由8亦被0/7高水证伪
+      context_bucket: top5:deep
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/head-fake.md
+      shadow_candidates:
+      - page: playbooks/crushing-vig-suppression.md
+        direction: 主胜
+      - page: playbooks/deep-water-resistance.md
+        direction: 平
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 主胜
+      - page: H4
+        direction: 客不败
+    wiki_hits:
+    - role: primary
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 受让不败
+      not_check: not#1末段升水+0.05未杀水;not#2为4.25大球非小球;not#3退0.75档非去泡沫
+      trigger: 47/3/8全周期3.25-3.5退2.5且0/7低水(0.95-1.03)+177降9.34pp+4.25大球
+      effect: 支持帕德博恩+2.5及[-2]让负;但核心未破1.05且仅3/7>=1.00,1X2不解绑保主胜
+    - role: residual
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 触及not#1:欧指回吐38.9%<65%+47末段+0.05/8挂1.03高于初盘,假摔削弱
+      trigger: 12-01伤停恐慌退2.0/1.22后12-02~04回升2.5/1.15且大小球回升4.25
+      effect: 作为竞争解释支撑1X2主胜86.3%,但无法证伪2.5高水阻力故不推[-2]让胜
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: not#1用OO-EPC禁心算;not#2已联审三盘;not#3深盘受让独赢已入三端对质
+      trigger: 8核去水177主86.3%/平9.1%/客4.5%,必发85.3%(-6.96pp),澳/马92%高抽水偏离
+      effect: 锚定1X2主胜概率主权与平>客2倍次选,排除1129缺席干扰
+    market_vector:
+      ah_line_water: t0 11-23平博3.25@0.83/皇冠3@1.04 -> t_ext1 12-01退2@0.95/0.91 -> t_ext2 12-04 16h回升2.5@0.94/0.97 -> t_latest 18:43 2.5@0.99/0.99(澳0.96,0/7低水)
+      euro_1x2: t0 平博1.04/18.6/25.23 -> t_ext1 12-01 1.22/8.33/9.71 -> t_ext2 12-04 06h 1.14/9.98/16.47 -> t_latest 1.15/9.22/15.92(威1.15/8.5/13,皇1.15/9.3/15)
+      ou_line_water: t0 平博4.5@0.88/皇冠4.25@0.98 -> t_ext1 11-29退3.75@0.80 -> t_latest 12-04 18:43回升4.25@0.89/0.88(5/7大球低水)
+      tier_divergence: 尖锐(177:86.3%/-9.34pp,47:2.5@0.99)与必发(2:85.3%/-6.96pp)及商业(545/281:86.3-86.7%)共振走弱;澳/马92%高抽水偏挺;1129未开普通胜平负
+      tension_scalars:
+        delta_p_pin: -9.34%
+        revert_ratio: '38.9% | delta_w_late: +0.05(易+0.08) | delta_over_late: 0.00(皇+0.02)'
+        ah_euro_gap: +0.08(2.5档0/7高水较欧指主86.3%略松)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_a5d0c57888024d1a99f9aac895e3c451
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 13
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: PARTIAL(20/21, 核心4/4全, 缺1129体彩未开胜平负)
+      db_path: data/2026-12-04/3018887.db
+      db_sha256: dfa23cd7cba9914dcca41d9e7ec4b519aacd5ac2c35742a794529b5b057e93b0
+      odds_cutoff: '2026-12-04T19:09:14+08:00'
+      devig: OO-EPC
+      coverage: PARTIAL(20/21, 核心4/4全, 缺1129体彩未开胜平负)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 15, observed_rows: 15, state: "present", event_id: "q1_3018887", count_event_id: "q1_3018887", result: "ok; truncated=false; 阵容0行valid_empty" }
+        - { dimension: "欧指静态(20/21 PARTIAL缺1129)", table: "欧指", expected_rows: 20, observed_rows: 20, state: "present", event_id: "q2_3018887", count_event_id: "q2_3018887", result: "ok; truncated=false; 1129未开valid_empty" }
+        - { dimension: "欧指变盘(1x2d.js全周期+5核M4)", table: "欧指变盘", expected_rows: 1846, observed_rows: 71, state: "present", event_id: "q7_3018887", count_event_id: "q2_3018887", result: "ok; truncated=false; q2聚合20家+q7核心71帧" }
+        - { dimension: "亚盘静态(7 CID外骨架)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018887", count_event_id: "q3_3018887", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(CID 1/3/8/12拆读)", table: "亚盘变盘", expected_rows: 273, observed_rows: 58, state: "present", event_id: "q5a_3018887", count_event_id: "q3_3018887", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘(CID 42/47/48拆读)", table: "亚盘变盘", expected_rows: 283, observed_rows: 45, state: "present", event_id: "q5b_3018887", count_event_id: "q3_3018887", result: "ok; truncated=false" }
+        - { dimension: "大小球静态(7 CID外骨架)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018887", count_event_id: "q4_3018887", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘(7 CID关键帧)", table: "大小球变盘", expected_rows: 513, observed_rows: 89, state: "present", event_id: "q6_3018887", count_event_id: "q4_3018887", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018887+2026-12-04 19:21
+        analysis_phase: prematch
+        odds_companies_time: 欧指PARTIAL(20/21,核心4/4全,缺1129体彩未开胜平负)+亚/大7/7;最新12-04 19:01(距开球8.5h)
+        injury_source: DB球队基本情况15行(比赛1+伤停14:主10客4+阵容0行未发布)
+    decision:
+      context:
+        injury_verification: 主队10人伤停(凯恩/诺伊尔/穆西亚拉/戴维斯/乌帕梅卡诺/莱默/基米希/格纳布里/乌尔比格/塞巴里);客队4人伤停;阵容0行未发布
+        motivation: 德甲霸主主场战弱旅需稳取3分,但中轴大面积伤停叠加距开球8.5h无首发,进攻穿盘效率存疑
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选胜(平博86.3%/必发85.3%/共形单集H);次选平(9.15%为客胜2倍+Draw_Vacuum+Mondrian平局警示)
+        margin: 外围亚盘站帕德博恩+2.5(0/7主低水+末段反抽+0.05/+0.08),映射体彩[-2]选让负防1球小胜/冷平(记净胜2球让平分流风险)
+        total_goals: 首选大4.25(7/7回升4.25且5/7大球低水0.86-0.91);次选小4.25防拜仁残阵火力降档
+      probabilities:
+        home: 0.8631
+        draw: 0.0915
+        away: 0.0454
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 102
+        prediction_set:
+        - H
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.7721
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.643,0.714]/D[0.222,0.277]/A[0.077,0.333]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]深盘(-2.5/no_refund);全周期3.25退2.0回升2.5挂0/7主低水,末段反抽+0.05/+0.08显高水阻力'
+      evidence: q3/q5a/q5b:47 11-23 3.25@0.83->12-01 2@0.95->12-04 15:59 2.5@0.94->18:43 0.99(delta+0.05);8 1.03/12 1.01/48 2.75@1.09;same_line_trough_found
+    - step: 2
+      name: 欧指
+      answer: '[W2]PARTIAL(20/21,缺1129未开);17/20全周期升主降客,平博1.04->1.22->1.15去水86.3%(-9.34pp)仍稳居榜首'
+      evidence: q2/q7+OO-EPC:177 86.3%/9.1%/4.5%(delta-9.34pp,12-04 06h 1.14->18h 1.15);2 85.3%(-6.96pp);80/432 92%高抽水;非体彩20/20主低
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7定格4.25开放大球;从4.5退3.75后再回升4.25且5/7大球低水,指向对攻而非零封穿盘'
+      evidence: q4/q6:47 11-23 4.5@0.88->11-29 3.75@0.80->12-04 18:43 4.25@0.89(delta_over 0.00);3 0.88(+0.02)/1 0.86/42 0.87;same_line_trough_found
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲领头羊主场迎战弱旅基本面悬殊,防Tversky小数定律与热手偏误,以盘赔主权接管定价
+      evidence: q1比赛信息确认德甲拜仁vs帕德博恩(2026-12-05 03:30);强弱极度悬殊局禁凭名气脑补净胜球
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主10伤停vs客4伤停,贴【定价已消化】防重复扣分'
+      evidence: q1伤停14行:主凯恩/诺伊尔/穆西亚拉/戴维斯/基米希/格纳布里/莱默/乌帕/乌尔比格/塞巴里10人,客4人;12-01已退2.0消化
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚矛盾(欧86.3%强挺vs亚2.5 0/7高水反抽),亚-大/欧-大一致;引Levitt与Constantinou纠偏,亚盘底线优位'
+      evidence: 欧指86.3%支撑胜但亚盘2.5全高水且末段升水+4.25开放大球削弱3球净胜;遵循Constantinou跨市场校验与亚盘优先
+    - step: 8
+      name: 变动
+      answer: 三市场11-29~12-01共振暴跌消化10人伤停,12-02~04同步回弹但2.5档末段遇阻升水,平博先动商业跟随
+      evidence: q5a/q5b/q6/q7交叉:12-04 16h后47(+0.05)/12(+0.08)/8(+0.03)同向抬主水,177同步1.14->1.15并压平9.98->9.22
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]胜86.3%独大保首选,平9.1%>客4.5%且高平真空+Mondrian警示作次选;亚盘帕德博恩+2.5落[-2]让负,信心封顶中'
+      evidence: 共形LAC单集H/VA无重叠(H0.64-0.71/D0.22-0.28),但PARTIAL(20/21)+缺首发+0/7高水封顶中;客负仅4.5%最弱
+    - step: 10
+      name: 风险
+      answer: 缺首发/1129缺席/净胜2球[-2]让平分流风险;六问:见退后回弹高水/错在拜仁大胜或净胜2球/客负最弱/欧亚矛盾/缺核心敢停/双选对冲
+      evidence: F1临盘2.5压水<=0.85杀水;F2临盘退2.0且177破1.25;胜+平双选覆盖95.5%概率空间
+    mechanism:
+      graph_genes: '[战法07深盘高水派发,假摔震仓,伤停不背锅律,H4深盘超大球冷门] | 演绎链：10人伤停12-01退2.0计价->12-04回弹2.5挂0/7高水+4.25大球->穿盘解构选[-2]让负,1X2守胜防平'
+      contract_card:
+        selection_and_exclusion: 1X2首选胜(86.3%独大+VA无重叠)、次选平(9.15%为客2倍+平博末段压平+高平真空),排除客负(4.54%最弱+必发升19.0);亚盘站帕德博恩+2.5落[-2]让负,不追高水[-2]让胜
+        key_decision: 全周期退0.75档且2.5档0/7高水末段反抽,借4.25大球防拜仁残阵丢球不穿盘([-2]让负),但未破1.05弃守红线故1X2保主胜不盲反
+        bookmaker_hypothesis: 【假设】12-01退2.0吸引散户涌入拜仁后,庄家顺势抬回2.5挂0.99-1.03满水派发筹码,利用名气与4.25大球对攻收割-2.5穿盘注码
+        competing_explanation: head-fake竞争解释称12-02~04同步升2.5与4.25系纠偏伤停恐慌,若首发主力意外复出且压水<=0.85,拜仁仍可能大胜打穿[-2]让胜
+        net_payout_logic: 【假设】无注额账本;若拜仁赢1球(2:1/3:2)或2球(3:1),高水-2.5穿盘筹码全损,庄家在让球池净利最大化;若冷平2:2则通杀1X2主胜与让胜
+        evo_block: 21项severity=block约束【无违背·全量通过】;1129体彩未开普通胜平负合法PARTIAL(20/21),信心硬封顶中,独立于平博177对照
+        derivation_chain: q1(主10伤停/0首发)+q2/q7(177降9.34pp至86.3%)+q3/q5(3.25->2->2.5@0.99,0/7低水)+q4/q6(4.25低水)->胜/平+[-2]让负+大4.25
+    falsifiers:
+    - id: F1
+      statement: 临盘拜仁首发主力复出且主流亚盘2.5档强力压水杀穿低水,推翻高位派发假说
+      metric: 平博47与皇冠3在2.5档最新上盘水
+      trigger: 平博47及皇冠3同时压水<=0.85或升回2.75中低水
+      deadline: 2026-12-05 03:20
+      source: 亚盘变盘(CID=47,3)
+    - id: F2
+      statement: 临盘欧亚再次联动坍塌退档,触发深盘弃守解绑主胜首选
+      metric: 平博177主胜赔率与47亚盘盘口
+      trigger: 177主胜破1.25且47退回2.0挂>=1.00满水
+      deadline: 2026-12-05 03:20
+      source: 欧指变盘(177)+亚盘变盘(47)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为拜仁虽伤停10人但主场火力仍轻松打穿帕德博恩赢3球以上([-2]让负失手)，或恰以净胜2球(2:0/3:1)落入[-2]让平缝隙。

@@ -1,0 +1,243 @@
+worker_receipt: { state: "completed", matchId: "2993886", evo_task_id: "task_1dfeeb34462d4440ab251ab9feef6f67", ontology_version: "ontology_v10", db_path: "data/2026-12-04/2993886.db", db_sha256: "1eb0d0f12931e5fe2ce085f59ea4f592bec49ce854274f7c3622b9a2e798032e" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五007 | 2993886 | 博洛尼亚 vs 罗马 | 开球 2026-12-05 03:45 | 分析 2026-12-04 19:22
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: '[+1] 让胜'
+      ou: 首选 小2.5/2.75; 次选 大2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 20.1% / 平 25.5% / 负 54.4%（平博177 OO-EPC）
+    coverage: FULL(21/21, 核心4/4)
+    key_points:
+    - 全周期平博/必发仍挺客(+3.73%/+3.56%)未触领滞背离故保客胜首选，但7/7亚盘主低客高与退2.5否决客大穿，转以[+1]让胜与平局双层防线锁住低比分/逼平红利
+    - q1-q7零截断->8核OO-EPC(54.4%/25.5%/20.1%)->conformal[D,A]+VA无重叠->head-fake被not:#1证伪->ou-handicap-divergence主树+crushing-vig次席…
+    doubts:
+    - 若12-04晚盘回吐系假摔洗筹(原Bandit主树head-fake已由not:#1暂排除)，或博洛尼亚首发替补防线崩盘，罗马仍可能0:2穿盘；反之若客核心临场缺阵则博洛尼亚可主胜
+    contradictions:
+    - 欧-亚短线矛盾(281/1129偏热vs7/7亚盘高水)、亚-大矛盾(-0.75配2.5退盘)、欧-大一致；引Constantinou与Levitt纠偏
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 六问齐备：见先热后降温+退2.5；恐罗马2球穿盘或主爆冷；主胜最弱；欧亚短线冲突；信息齐不停；>=15%压力用负+平与+1对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2993886'
+      league: 意甲
+      homeTeam: 博洛尼亚
+      awayTeam: 罗马
+      kickoffTime: 2026-12-05 03:45
+      analysisTime: 2026-12-04 19:22
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让中盘(-0.75) ; half_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 6
+      conflict_winner: primary
+      conflict_reason: Bandit原主席head-fake被not:#1证伪(回吐12.5%<30%且终盘1.06>=1.02)，按规约由residual_seat(ou-handicap-divergence)递补主树，首非漂移shadow(crushing-vig-suppression)递补次席；H2属纯亚盘追踪不入1X2 shadow
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates:
+      - page: playbooks/price-over-handicap.md
+        direction: 主不败
+      - page: playbooks/deep-water-resistance.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/ou-handicap-divergence.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 5/7大小球2.75退2.5未升档破锁，且已完成三端对质非单凭高平赔定比分
+      trigger: 半一-0.75高水0.99-1.06配五巨头平3.50-3.85与5/7大小球退2.5
+      effect: 压缩罗马净胜2+球空间，支持前台客胜防冷平、后台守博洛尼亚+1让胜
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 仅降信心
+      not_check: 物理隔离1129且以去水比较；177全周期+3.73%未逆转但零售剪刀差>5pp
+      trigger: 1129体彩1.46(~60.1%)与432马会59.4%较177(54.4%)剪刀差超+5pp
+      effect: 剥离体彩/马会低赔过热噪音，拒追客穿盘并将信心封顶中
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 8核OO-EPC工具去水非心算；177(+3.73%)与必发(+3.56%)未触领先盘背离
+      trigger: 8核去水客胜53.4%-59.4%全居首，177/2同向领涨但日内回吐58%
+      effect: 锁定客胜OO-EPC概率主权，否定盲反热门但警示晚盘去泡沫风险
+    market_vector:
+      ah_line_water: 47平博 -0.5@0.91/0.91(11-23) -> -0.75@1.06/0.85(12-03) -> -0.5@1.07/0.83(17:36) -> -0.75@0.87/1.06(19:03); 3皇冠 -0.5@0.99/0.89 -> -0.75@1.04/0.84 -> 0.87/1.02; 1澳彩 -0.75@0.93/0.91 -> 1.00/0.84 -> 0.85/0.99
+      euro_1x2: 177平博 3.83/3.64/1.91 -> 5.14/4.16/1.67(12-03) -> 4.61/3.65/1.85(15:59) -> 4.70/3.76/1.81(19:03); 545皇冠 3.95/3.85/1.89 -> 4.95/4.20/1.66 -> 4.60/3.85/1.78; 115威廉 3.10/3.40/2.10 -> 4.60/3.80/1.67 -> 4.20/3.50/1.75
+      ou_line_water: 47平博 2.75@0.99/0.80 -> 2.75@0.81/1.04 -> 2.5@0.88/1.03(18:40); 3皇冠 2.75@0.97/0.89 -> 2.5@0.86/1.02(17:40)
+      tier_divergence: 尖锐177(54.4%)/47(-0.75@1.06)与必发2(54.5%)中盘骤降后反抽降温; 商业281(56.3%)/马会432(59.4%)/体彩1129(1.46)滞后偏热
+      tension_scalars:
+        delta_p_pin: +3.7%
+        revert_ratio: '58.3%(177欧客1.91->1.67->1.81) | delta_w_late: -0.01(47)/+0.15(1)/+0.19(12) | delta_over_late: +0.01(47)/-0.02(3)'
+        ah_euro_gap: +0.0%(177客54.4%折-0.5公允0.84合17:36实盘0.83; -0.75缺p_+1不强算残差)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_1dfeeb34462d4440ab251ab9feef6f67
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21, 核心4/4)
+      db_path: data/2026-12-04/2993886.db
+      db_sha256: 1eb0d0f12931e5fe2ce085f59ea4f592bec49ce854274f7c3622b9a2e798032e
+      odds_cutoff: '2026-12-04T19:09:14+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21, 核心4/4)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_2993886", count_event_id: "q1_2993886", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期聚合(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2993886", count_event_id: "q2_2993886", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗关键帧", table: "欧指变盘", expected_rows: 68, observed_rows: 68, state: "present", event_id: "q7_2993886", count_event_id: "q2_2993886", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态与7 CID外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2993886", count_event_id: "q3_2993886", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7 CID关键帧全序列", table: "亚盘变盘", expected_rows: 49, observed_rows: 49, state: "present", event_id: "q5_2993886", count_event_id: "q3_2993886", result: "ok; truncated=false" }
+        - { dimension: "大小球静态与7 CID外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2993886", count_event_id: "q4_2993886", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7 CID关键帧全序列", table: "大小球变盘", expected_rows: 47, observed_rows: 47, state: "present", event_id: "q6_2993886", count_event_id: "q4_2993886", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2993886+2026-12-04 19:22
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21欧指, 核心4/4), 7/7亚盘与大小球; 最新报价 12-04 19:03(距开球8.7h), 快照 19:07:24+08:00
+        injury_source: '球队基本情况8行(比赛1+伤停7: 主5/客2; 阵容0行 valid_empty)'
+    decision:
+      context:
+        injury_verification: '主5伤(阿祖齐/霍尔姆/恩内姆/德西尔维斯特里/哈波宁)vs客2伤(伦希/佩莱格里尼)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+        motivation: 意甲常规赛对决，无额外杯赛保级特殊题材实证，以三盘即时定价为主权
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选负(罗马54.4%去水居首)、次选平(25.5%配蒙德里安防平预警与晚盘压平)
+        margin: 外围亚盘7/7主+0.75低水(0.82-0.90)对客-0.75高水(0.95-1.06)，映射体彩[+1] 让胜(45.6%最高概率，兼容平局与主胜；次备0:1/1:2让平)
+        total_goals: 5/7大小球2.75退2.5且另2家2.75小球低水(0.79-0.85)，首选小2.5/2.75，次防大2.5
+      probabilities:
+        home: 0.2013
+        draw: 0.2549
+        away: 0.5438
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 102
+        prediction_set:
+        - D
+        - A
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7721
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.1875,0.2381]/D[0.2712,0.3158]/A[0.5000,0.5625]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让中盘(-0.75,half_refund)；初-0.5升-0.75后反抽，7/7主低客高，折合-0.5公允0.84吻合'
+      evidence: q3/q5:47(-0.5@0.91->-0.75@0.85->-0.5@0.83->1.06,dl-0.01);1(+0.15至0.99);12(+0.19至1.06);无空槽
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，0/20主低客高；177(54.4%,+3.73%)与2(54.5%,+3.56%)领涨但日内回吐58%，未触领先盘背离'
+      evidence: q2/q7:177(1.91->1.67->1.85->1.81);2(t_liq1.93->1.65->1.83);281(1.73,56.3%);1129(1.46剪刀差+5.7pp)
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘7/7开2.75，12-04午间5/7同步退2.5，另2家2.75小球低水0.79-0.85，总进球空间下移'
+      evidence: q4/q6:47(2.75@0.99->2.5@0.88/1.03,do+0.01);3(2.5@0.86/1.02,do-0.02);8(2.75@1.00/0.85);48(2.75@0.91/0.79)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 意甲常规赛，主队博洛尼亚与客队罗马实力差已由-0.75/54.4%充分定价；防热手谬误与小数定律，不凭名气追加罗马穿盘
+      evidence: 'q1_2993886: 2993886 意甲 博洛尼亚 vs 罗马 2026-12-05 03:45 周五007；无额外基本面强加权'
+    - step: 6
+      name: 伤停
+      answer: '[W4]【定价已消化】主5伤(双右卫霍尔姆/德西尔维斯特里等)客2伤(伦希/佩莱格里尼)；[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+      evidence: 'q1_2993886: 主伤阿祖齐/霍尔姆/恩内姆/德西尔维斯特里/哈波宁；客伤伦希/佩莱格里尼；阵容0行valid_empty'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚短线矛盾(281/1129偏热vs7/7亚盘高水)、亚-大矛盾(-0.75配2.5退盘)、欧-大一致；引Constantinou与Levitt纠偏'
+      evidence: 177折-0.5公允0.84合17:36实盘0.83，-0.75缺p_+1不强算残差；Levitt净赔付下低赔客穿盘拥挤，守亚盘底线
+    - step: 8
+      name: 变动
+      answer: 三盘呈先冲后退共振：12-03客热极值(1.67/-0.75@0.84)后，12-04午间5/7大小球退2.5，15:50欧亚同步反抽降温
+      evidence: 'q5/q6/q7: 12-04 12:26-13:10大小球先退2.5，15:27-16:06平博/皇冠/澳彩欧亚同步降平升客，体彩1129滞后'
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜54.4%(VA非重叠)守首选，平25.5%(VA严格压主+蒙德里安警报+退2.5)作次选，主胜20.1%最弱；后台守[+1]让胜'
+      evidence: conformal DUAL_NEEDED[D,A],mondrian_draw_alert=true,VA H[.19,.24]/D[.27,.32]/A[.50,.56],7/7主低水
+    - step: 10
+      name: 风险
+      answer: 六问齐备：见先热后降温+退2.5；恐罗马2球穿盘或主爆冷；主胜最弱；欧亚短线冲突；信息齐不停；>=15%压力用负+平与+1对冲
+      evidence: F1盯平博47临盘回压-0.75<=0.90且大球升2.75；F2盯平博177客胜破1.92或退守-0.5高水；阵容未出控中信心
+    mechanism:
+      graph_genes: '[大小球卡口三大微观形态, 客让满水>=1.00警戒, 两层价格发现领滞守卫, Zero-EV Net Water] | 演绎链：初-0.5升-0.75造热->午间退2.5压缩进球->晚盘欧亚回吐58%守+0.75低水->前台负防平/后台[+1]让胜'
+      contract_card:
+        selection_and_exclusion: 1X2首选负(54.4%全周期+3.73%)、次选平(25.5%配蒙德里安警报与退2.5)，主胜20.1%且双右卫伤缺最弱；让球[+1]让胜(45.6%)优于让平/让负，非单一伤停定性
+        key_decision: 全周期平博/必发仍挺客(+3.73%/+3.56%)未触领滞背离故保客胜首选，但7/7亚盘主低客高与退2.5否决客大穿，转以[+1]让胜与平局双层防线锁住低比分/逼平红利
+        bookmaker_hypothesis: 【假设】庄家借主队5伤在中盘将罗马压至1.67/-0.75低水诱导散户追客穿盘，午间降大小球2.5并在晚盘升客水至1.06降温去泡沫，以0:1/1:1控制客让-1穿仓赔付
+        competing_explanation: 若12-04晚盘回吐系假摔洗筹(原Bandit主树head-fake已由not:#1暂排除)，或博洛尼亚首发替补防线崩盘，罗马仍可能0:2穿盘；反之若客核心临场缺阵则博洛尼亚可主胜
+        net_payout_logic: 【假设】体彩1.46/马会1.59使公众筹码过度集中罗马独赢与-1穿盘；按Levitt净赔付模型，打出1:1闷平通杀客胜与-0.75，0:1则让-0.75仅赢半、压低庄家净赔付
+        evo_block: 【无违背·全量通过】21项severity=block约束全核销，7表零截断；体彩1129(1.46/87.73%)与平博177(1.81/96.97%)剪刀差+5.7pp物理隔离不入共识
+        derivation_chain: q1-q7零截断->8核OO-EPC(54.4%/25.5%/20.1%)->conformal[D,A]+VA无重叠->head-fake被not:#1证伪->ou-handicap-divergence主树+crushing-vig次席->负/平+[+1]让胜
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘重新压低客水且大小球升回2.75低水则否决[+1]让胜防线
+      metric: 平博47客-0.75水位与大小球主盘
+      trigger: 47客-0.75<=0.90且大小球升2.75大<=0.88
+      deadline: 2026-12-05 03:30
+      source: 亚盘变盘/大小球变盘
+    - id: F2
+      statement: 临盘平博欧指客胜继续拉升跌破初盘或亚盘退守-0.5高水则动摇客胜首选
+      metric: 平博177客胜赔率与47盘口
+      trigger: 177客胜>=1.92(Δp_Pin<0)且47退-0.5>=0.95
+      deadline: 2026-12-05 03:30
+      source: 欧指变盘/亚盘变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为临盘首发确认罗马全主力爆发而博洛尼亚右路双伤替补崩盘，罗马2球以上大穿导致[+1]让胜失手，或早盘反抽实为真弃守信号引发博洛尼亚爆冷主胜。

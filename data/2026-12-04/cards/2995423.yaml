@@ -1,0 +1,234 @@
+worker_receipt: { state: "completed", matchId: "2995423", evo_task_id: "task_5e17dd4bcd784cc19c2d1127f25be71d", ontology_version: "ontology_v10", db_path: "data/2026-12-04/2995423.db", db_sha256: "7269a67be537270d25e52c5f71b5adb85810fb76138c34fc16da3103b7e21018" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五008 | 2995423 | 图卢兹 vs 巴黎圣日耳曼 | 开球 2026-12-05 03:45 | 分析 2026-12-04 19:31
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: '[+1] 让负'
+      ou: 首选大3.5; 次选小3.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 12.6% / 平 17.8% / 负 69.6%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选负/次选平，让球由外围客-1.25低水映射体彩[+1]让负，大小球首选大3.5次选小3.5，信心高
+    - q1客4伤主2伤(缺首发)->q2-q7全周期14/20降客+7/7-1.25低水+5/7升3.5->OO-EPC 69.64%+LAC单点A->证伪reverse-inducement->落槌负/平与[+1]让负
+    doubts:
+    - Bandit首推reverse-inducement(H3高平5.24真空+热门1.42拥挤)，但被not:#2/#4(7/7低水+OU3.5+无反向θ)证伪，仅保留平局作次选对冲
+    contradictions:
+    - 【欧-亚】一致【亚-大】一致【欧-大】一致；高平5.24及客4伤无反向调水θ，引Dmochowski+Levitt+Liang纠偏禁盲反热门
+    confidence: 高
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 缺首发/客4伤轮换/3.5对攻防2:2/Mondrian平局预警/n_cal=102；落槌六问全过：看三盘共振、防轮换2:2、主胜最弱、无跨盘冲突、敢停、平对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2995423'
+      league: 法甲
+      homeTeam: 图卢兹
+      awayTeam: 巴黎圣日耳曼
+      kickoffTime: 2026-12-05 03:45
+      analysisTime: 2026-12-04 19:31
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让深盘(-1.25) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 3
+      conflict_winner: primary
+      conflict_reason: Bandit推reverse-inducement为主但被not:#2/#4证伪(7/7客-1.25低水+OU3.5+无反向调水)，依工位3升tiered-defense-mismatch为主树、crushing-vig-suppression(体制II)为次席
+      context_bucket: top5:deep
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates:
+      - page: playbooks/reverse-inducement.md
+        direction: 主不败
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 平博皇冠未退盘升满水(均-1.25@0.83-0.87)，无空心高水且OU升3.5非<=2.25，未重复扣伤停
+      trigger: 客队4人公开伤停下7/7亚盘死卡-1.25低水0.77-0.88且177平博客胜+3.14%
+      effect: 确立伤停已定价与三盘共振真防主线，锁定客胜及[+1]让负
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 隔离1129不入外围共识；平博全周期+3.14%与马会体彩同向C=+1非逆向剪刀差，平博贴水0.87<=0.90
+      trigger: 马会432(+5.76pp)澳彩80(+3.68pp)与体彩1129(1.38->1.23)同向深压且平博同步降赔
+      effect: 确认体制II哨兵-尖锐同向共振真防，排除零售单边诱买假说
+    market_vector:
+      ah_line_water: '47平博: -1.25@0.98(11-23)->1.09(11-30)->-1.5@1.06(12-04 18:51)->-1.25@0.87(19:03); 3皇冠:-1@0.81->-1.25@0.83; 1澳彩:-1.25@1.01->0.82'
+      euro_1x2: '177平博: 5.63/4.86/1.47(11-23)->5.7/4.95/1.52(11-30)->7.38/5.3/1.41(18:51)->7.2/5.24/1.42(19:03); 545皇冠:5.3/4.9/1.52->6.4/5.3/1.41'
+      ou_line_water: '47平博: 3.25@0.86/0.93(11-23)->3.25@0.84(12-04 06:57)->3.5@1.04(10:07)->3.5@1.03/0.85(18:51); 3皇冠:3.25@0.93->3.5@1.00/0.88'
+      tier_divergence: 尖锐177(69.64%)与必发2(68.81%)同向挺客; 商业545(69.68%)对齐; 马会432(75.41%,+5.76pp)澳彩80(73.33%)及体彩1129(1.23 vs 1.42)零售同向深压
+      tension_scalars:
+        delta_p_pin: +3.14%
+        revert_ratio: '17% | delta_w_late: +0.01 | delta_over_late: 0.00'
+        ah_euro_gap: N/A(缺净胜球概率不填-1.25公允水; 欧1.42对-1.25@0.87吻合偏硬)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_5e17dd4bcd784cc19c2d1127f25be71d
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-04/2995423.db
+      db_sha256: 7269a67be537270d25e52c5f71b5adb85810fb76138c34fc16da3103b7e21018
+      odds_cutoff: '2026-12-04T19:09:14+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q1_2995423", count_event_id: "q1_2995423", result: "ok; truncated=false; 比赛1/伤停6/阵容0(valid_empty)" }
+        - { dimension: "欧指静态21家", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2995423", count_event_id: "q2_2995423", result: "ok; truncated=false; FULL(21/21,核心4/4)" }
+        - { dimension: "欧指变盘核心5家五窗M4", table: "欧指变盘", expected_rows: 752, observed_rows: 752, state: "present", event_id: "q7_2995423", count_event_id: "q2_2995423", result: "ok; truncated=false; 55关键帧(21家752条)" }
+        - { dimension: "亚盘静态7家", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2995423", count_event_id: "q3_2995423", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "亚盘变盘7家关键帧", table: "亚盘变盘", expected_rows: 251, observed_rows: 251, state: "present", event_id: "q5_2995423", count_event_id: "q3_2995423", result: "ok; truncated=false; 42关键帧(7家251条)" }
+        - { dimension: "大小球静态7家", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2995423", count_event_id: "q4_2995423", result: "ok; truncated=false; 7/7实到" }
+        - { dimension: "大小球变盘7家关键帧", table: "大小球变盘", expected_rows: 142, observed_rows: 142, state: "present", event_id: "q6_2995423", count_event_id: "q4_2995423", result: "ok; truncated=false; 37关键帧(7家142条)" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2995423+2026-12-04 19:31
+        analysis_phase: prematch
+        odds_companies_time: 欧21/21(FULL) 亚7/7 大7/7; 截止2026-12-04T19:09:14+08:00(距开球8.7h)
+        injury_source: '球队基本情况7行: 比赛信息1+伤停6(主2客4)+阵容0行(valid_empty)'
+    decision:
+      context:
+        injury_verification: 阵容未发布0行(valid_empty); 伤停主2(尼科莱森/梅萨利)客4(杜埃/门德斯/克瓦拉茨赫利亚/鲁伊斯)，盘赔已消化
+        motivation: 法甲强弱对阵，无额外战意信息，依盘赔定价主权研判
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选客胜(69.64%且LAC单点A)，次选平局(17.80%叠加高平真空5.24与Mondrian预警)
+        margin: 外围7/7客让-1.25低水(0.77-0.88)支持净胜>=2球，映射体彩[+1]让负
+        total_goals: 5/7主流升3.5球(平博1.03/马会0.90)，2/7守3.25低水，首选大3.5次选小3.5
+      probabilities:
+        home: 0.1256
+        draw: 0.178
+        away: 0.6964
+        source: 平博177 OO-EPC
+      confidence: 高
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.13
+        n_cal: 102
+        prediction_set:
+        - A
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.7721
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.235,0.333]/D[0.286,0.288]/A[0.500,0.600]
+        venn_abers_overlap: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让深盘(-1.25 half_refund)；7/7全低水0.77-0.88(主低0/7)，缺净胜球概率不填-1.25公允水，对欧1.42吻合偏硬'
+      evidence: 'q3/q5: 47平博11-23(-1.25@0.98)->11-30(1.09)->12-04 18:51(-1.5@1.06)->19:03(-1.25@0.87,delta_w_late+0.01,谷距0.2h);3皇冠-1升-1.25@0.83;1澳彩0.82(-0.03);无中盘变盘(距开球8.7h)'
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21 FULL，主低0/20、客胜14降/4升；领先池177(+3.14%)与必发2(+1.56%)同向降客无领滞背离，体彩1129仅作雷达'
+      evidence: 'q2/q7: 177初5.63/4.86/1.47->11-30极值1.52->12-04 18:51低1.41->19:03定7.2/5.24/1.42(OO-EPC 69.64%); 2必发1.47->1.45(68.81%); 545皇冠1.52->1.41; 1129体彩1.38->1.23'
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球3.5；5/7升3.5球且马会/188Bet/澳彩末段压大水，2/7守3.25低水0.82-0.85，进攻空间支撑客队穿盘'
+      evidence: 'q4/q6: 47平博11-23(3.25@0.86)->11-30(0.94)->12-04 06:57(0.84)->10:07升3.5@1.04->18:51定3.5@1.03(delta_over_late 0.00,谷距4.0h); 48马会3.5@1.01->0.90(-0.07); 12易胜博3.25@0.82'
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 法甲强弱对阵，防Tversky小数定律与Gilovich热手外推，以庄家全周期盘赔定价主权为核心依据
+      evidence: 'q1: 2995423 法甲 周五008 图卢兹 vs 巴黎圣日耳曼 2026-12-05 03:45；历史战绩与名气均已隐含于初盘-1.25深让骨架'
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主2后卫伤 vs 客4主力伤，贴【定价已消化】标签，禁重复扣分'
+      evidence: 'q1: 主队2尼科莱森(中卫)/22梅萨利(右卫); 客队14杜埃(右边锋)/25门德斯(左卫)/7克瓦拉茨赫利亚(左边锋)/8鲁伊斯(中前卫)；依Liang因果唯一归属，客4伤已由7/7低水-1.25充分消化'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]【欧-亚】一致【亚-大】一致【欧-大】一致；高平5.24及客4伤无反向调水θ，引Dmochowski+Levitt+Liang纠偏禁盲反热门'
+      evidence: 欧1.42/亚-1.25@0.77-0.88/大3.5三盘同向；Dmochowski证明无反向调水θ时不可凭名气盲反，Liang禁对已消化伤停二次扣分，且177/2/545/432同向共振
+    - step: 8
+      name: 变动
+      answer: 12-04早盘10:00-19:03跨三市场同步共振：尖锐平博与皇冠先动压客水升3.5，澳彩马会必发全线跟随，体彩单边低赔隔离
+      evidence: 'q5/q6/q7: 11-26至11-30曾现-1与1.09洗盘，12-04 10:07平博升3.5、14:52压-1.25@0.86、18:51脉冲-1.5，澳彩马会皇冠同步降客赔压客水'
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客让深盘(-1.25)；三端对质：负69.6%获7/7低水+LAC单点A居首；平17.8%含高平真空5.24+Mondrian预警胜主胜12.6%；定负/平与[+1]让负'
+      evidence: 177去水12.6%/17.8%/69.6%，conformal单点[A] HIGH_CONVICTION，VA无重叠A[0.50,0.60]；次选复核D(17.8%,VA中位高于H,3.5大球兼容2:2)>主胜12.6%
+    - step: 10
+      name: 风险
+      answer: 缺首发/客4伤轮换/3.5对攻防2:2/Mondrian平局预警/n_cal=102；落槌六问全过：看三盘共振、防轮换2:2、主胜最弱、无跨盘冲突、敢停、平对冲
+      evidence: 六问：1看7/7-1.25低水+OU3.5+177降1.42；2防首发再减员或2:2冷平；3主胜12.6%最弱；4矛盾为客4伤与5.24高平已对质；5触发F1/F2即停；6降15%客胜仍54.6%居首且平已对冲
+    mechanism:
+      graph_genes: '[tiered-defense-mismatch, crushing-vig-suppression, reverse-inducement, Liang-Causal-Ownership] | 演绎链：客4伤未致退盘反遭7/7死卡-1.25低水与OU升3.5->证伪高赔真空盲反->确认三盘同向真防，仅次选防高平真空'
+      contract_card:
+        selection_and_exclusion: 主推客胜(69.64%+7/7-1.25低水+LAC单点A)；次选平(17.80%+高平5.24真空+Mondrian预警+3.5大球兼容2:2)；主胜12.6%且主队缺两后卫最弱
+        key_decision: 首选负/次选平，让球由外围客-1.25低水映射体彩[+1]让负，大小球首选大3.5次选小3.5，信心高
+        bookmaker_hypothesis: 【假设】无实盘注额账本，假设客4伤叙事分流部分散户至主队受让，庄家同步压低-1.25客水至0.77-0.88并升3.5球控客队净胜>=2球赔付
+        competing_explanation: Bandit首推reverse-inducement(H3高平5.24真空+热门1.42拥挤)，但被not:#2/#4(7/7低水+OU3.5+无反向θ)证伪，仅保留平局作次选对冲
+        net_payout_logic: 按Levitt净赔付模型，客胜1.42配-1.25@0.82低水与3.5大球下，巴黎大胜穿盘赔付敞口最高，平博必发皇冠主动降赔压水控穿仓风险
+        evo_block: 【无违背·全量通过】21项block约束全核销；1129(1.23,87.74%) vs 177(1.42,96.72%)返还率差9.0%且同向C=+1，物理隔离不入外围共识
+        derivation_chain: q1客4伤主2伤(缺首发)->q2-q7全周期14/20降客+7/7-1.25低水+5/7升3.5->OO-EPC 69.64%+LAC单点A->证伪reverse-inducement->落槌负/平与[+1]让负
+    falsifiers:
+    - id: F1
+      statement: 临盘平博与皇冠亚盘退回-1.0或-1.25客水反抽至>=0.98满水，推翻低水真防
+      metric: 47平博与3皇冠亚盘最新盘口及客水
+      trigger: 盘口退至-1.0或-1.25客水>=0.98且177客胜>=1.50
+      deadline: 2026-12-05 03:30
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 首发公布巴黎核心进攻线大幅轮换且大小球退回3.0及以下高水，削弱净胜>=2球穿盘基础
+      metric: 22人官方首发及47平博/3皇冠大小球盘口
+      trigger: 首发再减员>=2名进攻主力且OU退至<=3.0大球>=0.95
+      deadline: 2026-12-05 03:15
+      source: 球队基本情况/大小球变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为巴黎圣日耳曼在4名主力缺阵基础上临盘进一步轮换，图卢兹主场高强度对攻逼出2:2冷平或1:2仅一球小胜导致让负折戟。
