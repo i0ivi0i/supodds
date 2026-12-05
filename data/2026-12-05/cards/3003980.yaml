@@ -1,0 +1,242 @@
+worker_receipt: { state: "completed", matchId: "3003980", evo_task_id: "task_eb99871965d94a798aadce1b5034ce74", ontology_version: "ontology_v10", db_path: "data/2026-12-05/3003980.db", db_sha256: "c6a52cd8e010ab874a7b06f4990f6445f328d3a328d299fd0f8c3204c8d0d87c" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六015 | 3003980 | 阿斯顿维拉 vs 水晶宫 | 开球 2026-12-05 23:00 | 分析 2026-12-05 19:52
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让胜'
+      total_goals: 2球 / 3球
+      ou: 首选小球3.0; 次选大球3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 58.7% / 平 23.2% / 负 18.1%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 外围主让-0.75低水(0.83-0.87)配欧指1.68残差仅+0.48%，映射体彩[-1]让胜(35.8%>让平22.9%)；总进球取2球/3球(45.3%)契合3.0大水飙1.05
+    - t0(-1.0/-0.75)->t_ext1(14:59平博0.93/1.74)->t_latest(7/7压回0.83-0.87+177回1.68)->三盘反演RMSE 0.36%->主胜/平+[-1]让胜+2球/3球
+    doubts:
+    - 必发1.73(-1.11pp)较平博偏高、澳彩80客胜低至4.05且全周期17/20欧升主赔，若维拉临盘首发失双后腰导致中场失控，存在1:1平局或冷负风险
+    contradictions:
+    - 欧-亚吻合(残差+0.48%)；亚-大与欧-大微矛盾(低水主让配大水升1.05)，引Levitt/Dmochowski纠偏
+    confidence: 中
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 六问：见假摔回压护主+大球升水；错在首发失中场致1:1；客胜最弱；微矛盾在必发1.73与大水；不需停线；平局已对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003980'
+      league: 英超
+      homeTeam: 阿斯顿维拉
+      awayTeam: 水晶宫
+      kickoffTime: 2026-12-05 23:00
+      analysisTime: 2026-12-05 19:52
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: 路由2/6/7/8命中4项，contextual_ts选head-fake主树+multi-book-consensus-collapse残差树；午后假摔回压与7/7低水同指主胜，reverse-inducement高平真空留作次选防平
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 主胜
+      - page: playbooks/reverse-inducement.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 皇冠回吐100%/365 167%,终水0.75-0.87<<1.02,6/7家delta_w_late<=0,未触not#1-#3
+      trigger: 12-05 14:25-16:04平博47冲高0.93/177升1.74,16:30后全网压回0.83-0.87低水
+      effect: 定性午后升水属假摔震仓而非弃守，锁定主胜首选并配平赔4.10防平
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 非0.0盘且终水0.75-0.87远低于满水,非被抬高公允假象,体彩差+0.2pp隔离,未触not#1-#4
+      trigger: 非体彩20/20主低+亚盘7/7主低,平博58.7%配-0.75残差+0.48%自洽,隔离体彩1.49
+      effect: 确认17/20欧升属早盘退1.0去泡沫均衡，排除共识崩塌误判
+    market_vector:
+      ah_line_water: t0(11-30)平博-0.75@0.79/1.05(皇冠/365开-1.0) -> t_ext1(12-05 14:59)平博-0.75@0.93/0.98(皇冠0.89/365 0.88) -> t_latest(17:53-19:23)7/7守-0.75低水(平博0.87/1.06,皇冠0.83/1.06,365 0.83/1.03,澳彩0.85/0.99)
+      euro_1x2: t0平博1.62/4.20/4.78(60.1%/21.4%/18.5%) -> t_ext1(15:59)1.74/4.05/4.91 -> t_latest(19:14)1.68/4.10/5.20(58.7%/23.3%/18.1%); 皇冠1.66/4.10/5.10, 威廉1.67/3.90/4.75
+      ou_line_water: t0平博3.0@0.92/0.88(皇冠0.94/0.92,365/188Bet 3.25退3.0) -> t_ext1(15:59)平博3.0@1.06/0.85 -> t_latest(16:30-18:26)平博3.0@1.05/0.86,皇冠3.0@1.05/0.84,澳彩3.0@0.99/0.81
+      tier_divergence: 尖锐平博177(58.7%/23.3%/18.1%)与商业皇冠545(59.1%)/365(59.5%)高度贴合；必发2主胜1.73(57.6%,-1.11pp)偏谨慎；澳彩80客胜4.05(+2.56pp)与马会432主胜1.53(+3.37pp)分歧；体彩1129(1.49/3.95/4.65,返87.8%)比例主胜58.9%与平博差+0.2pp
+      tension_scalars:
+        delta_p_pin: -1.36%
+        revert_ratio: '60%(平博日内)/100%(皇冠)/167%(365) | delta_w_late: 0.00(平博)/-0.01(皇冠)/-0.02(365) | delta_over_late: -0.01(平博)/+0.07(皇冠)/+0.05(澳彩)'
+        ah_euro_gap: +0.48%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_eb99871965d94a798aadce1b5034ce74
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-05/3003980.db
+      db_sha256: c6a52cd8e010ab874a7b06f4990f6445f328d3a328d299fd0f8c3204c8d0d87c
+      odds_cutoff: '2026-12-05T19:31:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛1/伤停8/阵容0 valid_empty)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_3003980", count_event_id: "q1_3003980", result: "ok; truncated=false" }
+        - { dimension: "欧指静态21家(FULL)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003980", count_event_id: "q2_3003980", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家M4关键帧(1x2d.js)", table: "欧指变盘", expected_rows: 75, observed_rows: 75, state: "present", event_id: "q7_3003980", count_event_id: "q7_3003980", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架+24h同盘谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003980", count_event_id: "q3_3003980", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7家关键帧全序列", table: "亚盘变盘", expected_rows: 45, observed_rows: 45, state: "present", event_id: "q5_3003980", count_event_id: "q5_3003980", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架+24h同盘谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003980", count_event_id: "q4_3003980", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7家关键帧全序列", table: "大小球变盘", expected_rows: 28, observed_rows: 28, state: "present", event_id: "q6_3003980", count_event_id: "q6_3003980", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003980+2026-12-05 19:52
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)及亚盘/大小球7/7齐备；最新行情截至2026-12-05 19:23(距开球3.6h，证据截止19:31+08:00)
+        injury_source: 球队基本情况共9行(比赛信息1+主伤停4+客伤停4+阵容0行valid_empty)
+    decision:
+      context:
+        injury_verification: 主4(奥纳纳/卡马拉/鲁格里/万比萨卡)vs客4(富安/沃顿/里亚德/萨尔)，阵容0行valid_empty；标签【定价已消化】
+        motivation: 英超常规轮次；基本面退居背景，盘赔主权接管
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选主胜(平博58.7%,LAC单点H),次选平(23.3%,平博全周期+1.81%且VA严格压客)
+        margin: 外围7/7守主让-0.75低水(0.75-0.87)➔映射体彩[-1]让胜(三盘反演35.8%>让平22.9%，防1球小胜)
+        total_goals: 2球 / 3球(无条件45.3%居首，条件43.6%，匹配大小3.0大水升至1.05小球倾向及2:0/3:0/1:1)
+      probabilities:
+        home: 0.5869
+        draw: 0.2325
+        away: 0.1806
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 107
+        prediction_set:
+        - H
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.7662
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.579,0.643]/D[0.276,0.312]/A[0.071,0.107]
+        venn_abers_overlap: false
+      tri_goals:
+        market_baseline_prob: 0.4531
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 3球 / 4球
+        implied_total: 3.0725
+        fit_rmse: 0.00363
+        shifted_by_ah: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘(-0.75)half_refund；早盘1.0退0.75，午后冲高后7/7压回低水0.75-0.87，欧亚高度吻合'
+      evidence: q3/q5_3003980:平博47 0.79->0.93(14:59)->0.87(d_late 0.00);皇冠0.89->0.83(-0.01);365 0.88->0.83(-0.02);7/7主低,残差+0.48%
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖,非体彩20/20主低(2降/17升)；平博1.62->1.74->1.68(58.7%/23.3%/18.1%),平局增+1.81%'
+      evidence: q2/q7_3003980:177 Δp主-1.36%/平+1.81%/客-0.45%;必发1.73(57.6%);皇冠1.66/365 1.65;体彩1.49隔离
+    - step: 3
+      name: 大小球
+      answer: '[W2]开放大球3.0全网大水走高至0.99-1.05、小水压至0.81-0.86，进球预期收敛利小球3.0与2-3球'
+      evidence: q4/q6_3003980:平博47 3.0@0.92->1.06(15:59)->1.05(d_over -0.01);皇冠0.94->1.05(+0.07);365/188Bet 3.25退3.0
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超主客常规对阵，反Tversky小数定律与Gilovich热手谬误，基本面已入价由盘赔主权接管
+      evidence: q1_3003980:英超周六015阿斯顿维拉vs水晶宫(23:00)，按Ren & Susnjak原则不以名气或主客战绩覆盖三盘定价
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；主4vs客4对称伤停，标签【定价已消化】'
+      evidence: q1_3003980:主奥纳纳/卡马拉/鲁格里/万比萨卡(疑);客富安/沃顿/里亚德/萨尔;7/7亚盘稳守-0.75低水未弃守
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合(残差+0.48%)；亚-大与欧-大微矛盾(低水主让配大水升1.05)，引Levitt/Dmochowski纠偏'
+      evidence: 三盘反演RMSE 0.00363;大球升水收窄大胜上限但不否定主胜，按Dmochowski无实质逆向调水θ不盲反主胜，防1:1
+    - step: 8
+      name: 变动
+      answer: 14:25-16:04欧亚同步冲高(平博1.74/0.93)，16:30-19:23平博/皇冠/365/马会共振压回低水，大小球单边升大水
+      evidence: q5/q6/q7_3003980:皇冠18:07->19:23压0.83,365 19:23压1.65/0.83,马会18:15压1.53/0.75;大球维持高水
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]中盘-0.75低水+58.7%+LAC单点H定主胜首选；Mondrian平警+平4.10+VA D压A定次选平，客胜最弱'
+      evidence: conformal HIGH_CONVICTION(|C|=1,overlap=false,draw_alert=true);VA H[0.579,0.643]>D[0.276,0.312]>A[0.071,0.107]
+    - step: 10
+      name: 风险
+      answer: 六问：见假摔回压护主+大球升水；错在首发失中场致1:1；客胜最弱；微矛盾在必发1.73与大水；不需停线；平局已对冲
+      evidence: 缺22人正式首发(距开球3.6h)与必发1.73(-1.11pp)致信心定中；设F1临盘反抽、F2退半球认错开关
+    mechanism:
+      graph_genes: '[假摔震仓做阻型 (head-fake.md), 欧亚折合公允均衡 (multi-book-consensus-collapse.md), 伤停不背锅律, 表1足球三端敞口] | 演绎链：早盘退1.0去泡沫->午后假摔升水->6/7家临盘回压低水->欧亚残差+0.48%自洽护主，高平4.10防冷平'
+      contract_card:
+        selection_and_exclusion: 选主胜因7/7低水护主+平博58.7%+LAC单点H；次选平因平+1.81%且VA[0.276,0.312]严压客[0.071,0.107]；客胜弱在平博升至5.20(-0.45%)无资金承接
+        key_decision: 外围主让-0.75低水(0.83-0.87)配欧指1.68残差仅+0.48%，映射体彩[-1]让胜(35.8%>让平22.9%)；总进球取2球/3球(45.3%)契合3.0大水飙1.05
+        bookmaker_hypothesis: 【假设】做市商借维拉双后腰伤缺先退1.0再于14:25-16:00拉高主水洗筹，随后全线压回0.83-0.87控穿盘赔付；高平4.10配小球升水防1:1通杀
+        competing_explanation: 必发1.73(-1.11pp)较平博偏高、澳彩80客胜低至4.05且全周期17/20欧升主赔，若维拉临盘首发失双后腰导致中场失控，存在1:1平局或冷负风险
+        net_payout_logic: 【假设】热门主胜约58.7%吸纳主流筹码，低水0.83-0.87压缩主赢赔付；平赔4.10处于筹码真空区，若打出1:1可同时收割主胜、-0.75上盘与3.0大球三池
+        evo_block: 【无违背·全量通过】21项block全核销；体彩1129(1.49/3.95/4.65,返87.8%)比例主胜58.9%vs平博177(58.7%)差+0.2pp隔离无异动
+        derivation_chain: t0(-1.0/-0.75)->t_ext1(14:59平博0.93/1.74)->t_latest(7/7压回0.83-0.87+177回1.68)->三盘反演RMSE 0.36%->主胜/平+[-1]让胜+2球/3球
+    falsifiers:
+    - id: F1
+      statement: 临盘首发公布后主胜防线坍塌
+      metric: 平博47 -0.75主水 & 177主胜/平赔
+      trigger: 47主水反抽>=0.98且177主胜>=1.78、平赔<=3.80
+      deadline: 2026-12-05 22:30
+      source: q3/q7_3003980
+    - id: F2
+      statement: 临盘穿盘与进球门槛同步坍塌
+      metric: 主流亚盘盘口 & 大小球主盘
+      trigger: 主流退至-0.5且大小球退至2.75大水>=1.00
+      deadline: 2026-12-05 22:30
+      source: q3/q4_3003980
+    premortem:
+      failed_because: 这场比赛最后输了，是因为临盘首发确认维拉双后腰奥纳纳与卡马拉缺阵导致中场拦截崩塌，必发1.73与澳彩客4.05的谨慎预警兑现，大小球3.0升大水映射的进攻受阻演化为1:1平局或客队反击爆冷。

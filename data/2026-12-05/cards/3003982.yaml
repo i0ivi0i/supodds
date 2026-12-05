@@ -1,0 +1,254 @@
+worker_receipt: { state: "completed", matchId: "3003982", evo_task_id: "task_7f851dae5d6e47fe95f311be7ccc05a4", ontology_version: "ontology_v10", db_path: "data/2026-12-05/3003982.db", db_sha256: "e6148fcdbc78bccb31ac47c85e1bce921bb80cd01af3045731d94a19c07c3b78" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六005 | 3003982 | 切尔西 vs 利物浦 | 开球 2026-12-05 20:30 | 分析 2026-12-05 19:31
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: '[+1] 让负'
+      total_goals: 3球 / 4球
+      ou: 首选大3.0; 次选小3.0
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 25.8% / 平 24.7% / 负 49.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选负(客胜)、次选平；外围站客让-0.5，映射体彩[+1]让负(28.7%>让平20.8%)；三盘联合反演锁定总进球3球/4球。
+    - q1首发证实客全主力->q5/q7 19:15-19:23三盘共振升-0.5压水->devig 49.5%且实水<公允->VA次席反转D+高平真空锁次选平->tri_market定3/4球。
+    doubts:
+    - 若高平3.90~4.00(H3)与威廉3.50/体彩3.45压平指向平局低赔付甜点，且切尔西凭帕尔默/内托主场对攻逼出1:1或2:2，则-0.5与大球双杀。
+    contradictions:
+    - 欧亚/亚大/欧大三组一致指向客胜对攻；仅平赔3.90与威廉体彩分化，引Constantinou+Levitt纠偏。
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: false
+    risks:
+    - 1见首发三盘共振;2错在2:2/1:1冷平或切尔西反击;3主胜最弱;4体彩威廉压平;5高熵不作胆;6留平对冲。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003982'
+      league: 英超
+      homeTeam: 切尔西
+      awayTeam: 利物浦
+      kickoffTime: 2026-12-05 20:30
+      analysisTime: 2026-12-05 19:31
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: 主树head-fake与残差树multi-book-consensus-collapse同向指向客胜且not均未触发，仅以reverse-inducement与H3作次选高平防线
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+      - page: playbooks/reverse-inducement.md
+        direction: 平
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 6家-0.5同盘由1.05~1.09压至0.95~1.01且delta_w_late全负无末段反抽，未触发not#1~#3
+      trigger: 平博47/皇冠3/澳彩1于18:19退-0.25震仓后，19:15首发窗齐升-0.5并急压客水
+      effect: 确认中盘借客7伤假退震仓、临盘首发收网，锁定客胜首选
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 平博客胜+10.73pp走强且5/5机构实水<公允水(如47 0.99<1.02)，非走弱被动抬高w_fair
+      trigger: 外围欧亚升-0.5紧于公允水，隔离体彩1129压平3.45/客1.87低返噪音
+      effect: 与主树共振排除反向猎巫，强化欧亚公允正路客胜
+    - role: feature
+      page: features/goal-processes-skellam.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 让球方
+      not_check: 严守暂停独立泊松边界，仅作三盘联合反演与T>=|D|奇偶支撑集自洽核验
+      trigger: 平博三盘反演总进球3.26球，[+1]让负条件后验由2/3球修正为3/4球(43.9%)
+      effect: 锁定体彩总进球3球/4球与[+1]让负数学自洽
+    market_vector:
+      ah_line_water: 47平博 0@0.83(11-30)->-0.5@1.09(18:05)->退-0.25@0.84(18:19)->-0.5@0.99(19:23); 3皇冠 -0.25@0.94->-0.5@1.09->0.95; 1澳彩 -0.25@0.88->-0.5@1.07->0.96
+      euro_1x2: 177平博 2.66/3.62/2.46->18:23 3.42/3.77/2.14->19:23 3.75/3.90/1.99; 545皇冠 2.97/3.95/2.20->3.70/3.85/1.95; 115威廉 3.25/3.70/2.05->3.30/3.50/2.05
+      ou_line_water: 47平博 3.25@1.00/0.80->18:05退3.0@0.86->19:07 0.93->19:22压至0.85/1.06; 3皇冠 3.25@1.04->3.0@0.93->0.83/1.06
+      tier_divergence: 尖锐177(客49.5%/平3.90)与商业545(50.0%)/281(49.5%)/432(51.3%)高度趋同；交易所2停12-04 23:47(客47.1%/平4.00)；威廉115压平3.50与体彩1129(3.18/3.45/1.87,87.79%)滞后防守平局
+      tension_scalars:
+        delta_p_pin: +10.73%
+        revert_ratio: '100%+(-0.5高点1.09->0.99) | delta_w_late: -0.01~-0.06 | delta_over_late: -0.01~-0.05'
+        ah_euro_gap: +0.2%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_7f851dae5d6e47fe95f311be7ccc05a4
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 13
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-05/3003982.db
+      db_sha256: e6148fcdbc78bccb31ac47c85e1bce921bb80cd01af3045731d94a19c07c3b78
+      odds_cutoff: '2026-12-05T19:31:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 54, observed_rows: 54, state: "present", event_id: "q1_3003982", count_event_id: "q1_3003982", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期合一", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003982", count_event_id: "q2_3003982", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗变盘", table: "欧指变盘", expected_rows: 107, observed_rows: 107, state: "present", event_id: "q7a_3003982,q7b_3003982", count_event_id: "q7a_3003982,q7b_3003982", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003982", count_event_id: "q3_3003982", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID关键帧变盘", table: "亚盘变盘", expected_rows: 60, observed_rows: 60, state: "present", event_id: "q5_3003982", count_event_id: "q5_3003982", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003982", count_event_id: "q4_3003982", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID关键帧变盘", table: "大小球变盘", expected_rows: 59, observed_rows: 59, state: "present", event_id: "q6_3003982", count_event_id: "q6_3003982", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003982+2026-12-05 19:31
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21与亚盘大小球7/7全到齐，核心最新19:22-19:23(距开球1.1h，必发停12-04 23:47)
+        injury_source: 主伤6/客伤7(客阿劳霍复出首发、主吉滕斯替补)，双边22首发+18替补共40行已公布
+    decision:
+      context:
+        injury_verification: 主伤6人(R.詹姆斯/拉克鲁瓦/哈托/佩德罗等,吉滕斯入替补);客伤7人但阿劳霍复出首发,攻击群全主力齐发
+        motivation: 英超豪门焦点战，临盘首发确认后客队中轴与锋线实力差获全市场重定价
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      three_dimensions:
+        winner: 首选利物浦客胜(49.5%)，次防平局(VA次席反转+高平3.90真空)
+        margin: 外围站客让-0.5上盘，映射体彩[+1]让负(客净胜2+球概率28.7%高于净胜1球20.8%)
+        total_goals: 3球 / 4球(三盘反演条件后验43.9%且兼容0:3/1:3/1:2/2:2)
+      probabilities:
+        home: 0.2576
+        draw: 0.2473
+        away: 0.4951
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 107
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.7662
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.2273,0.3750]/D[0.2917,0.3333]/A[0.4000,0.4500]
+        venn_abers_overlap: false
+      tri_goals:
+        market_baseline_prob: 0.4022
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 3球 / 4球
+        implied_total: 3.2564
+        fit_rmse: 0.00106
+        shifted_by_ah: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让浅盘(-0.25)骨架临盘6家强升中盘-0.5并压水，实盘全紧于公允水护客。'
+      evidence: q3/q5:47 0@0.83->-0.5@1.09->退-0.25->19:23 -0.5@0.99<公允1.02;3 0.95/1 0.96,delta_w_late全负
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，非体彩0/20主低客高、0降18升主与15降2升客；平博皇冠临盘齐砸客胜。'
+      evidence: q2/q7a/q7b:177 2.46->18:23回弹2.14->19:23 1.99(+10.73pp);545 1.95(50.0%);2停12-04
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘3.25退3.0消化高水后，19:20首发窗6家大球急压至0.82~0.85低水支持开放对攻。'
+      evidence: q4/q6:47 3.25@1.00->3.0@0.93(19:07)->0.85(19:22),delta_over_late -0.02;3 0.83/1 0.82
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超豪门强强对话，防范热手与名气偏见；中盘客让-0.5高难局须以庄家盘赔主权接管定价。
+      evidence: q1:3003982英超切尔西vs利物浦(20:30),客队全周期获+10.73pp真金重定价
+    - step: 6
+      name: 伤停
+      answer: '[W4]22首发已公布:主伤6(詹姆斯/拉克鲁瓦等)防线重组;客名义伤7但阿劳霍首发锋线齐整【定价已消化】。'
+      evidence: q1(54行):主帕尔默/凯塞多首发、吉滕斯替补;客阿利松/范戴克/阿劳霍/维尔茨/巴尔科拉/伊萨克齐发
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚/亚大/欧大三组一致指向客胜对攻；仅平赔3.90与威廉体彩分化，引Constantinou+Levitt纠偏。'
+      evidence: 5/5欧亚实水<公允水(47 0.99<1.02);无盲反调水θ(Dmochowski),不因体彩3.45杀水否决正路
+    - step: 8
+      name: 变动
+      answer: 19:15首发确认窗触发欧指/亚盘/大小球三市场分钟级同步砸客胜、升-0.5与压大3.0低水共振。
+      evidence: q5/q6/q7:19:15-19:23平博/皇冠/澳彩/365/188/易胜博六家同向压水，必发滞留12-04未跟进
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜49.5%+三盘紧水居首;主胜0降18升最弱;平局获VA次席反转+Mondrian告警与高平真空取次选。'
+      evidence: conformal |C|=3(HIGH_ENTROPY)封顶中信心;VA D[0.292,0.333]反超H中点;三盘反演[+1]让负配3/4球
+    - step: 10
+      name: 风险
+      answer: 1见首发三盘共振;2错在2:2/1:1冷平或切尔西反击;3主胜最弱;4体彩威廉压平;5高熵不作胆;6留平对冲。
+      evidence: F1开球前47退回-0.25或水>=1.05;F2 177客胜回弹>=2.10;高熵|C|=3与必发缺临盘价入风险
+    mechanism:
+      graph_genes: '[战法01 head-fake, 战法10 multi-book-consensus-collapse, 战法02 reverse-inducement, H3] | 演绎链：中盘借客7伤假退-0.25震仓->19:15首发确认阿劳霍与全锋线出战->欧亚大小球三市场同步升-0.5压水紧于公允->高平3.90真空作次选防平'
+      contract_card:
+        selection_and_exclusion: 客胜获177/545/281/432全线紧水支持居首；主胜20家0降18升暴跌9.91pp最弱；平局获VA次席反转、威廉体彩压平与3.90真空作次选。
+        key_decision: 首选负(客胜)、次选平；外围站客让-0.5，映射体彩[+1]让负(28.7%>让平20.8%)；三盘联合反演锁定总进球3球/4球。
+        bookmaker_hypothesis: 【假设】无注额账本下，假设庄家18:19借客7伤假退-0.25赶筹下盘，19:15首发确认后急升-0.5并压水控制客胜赔付，顶平3.90留冷平空间。
+        competing_explanation: 若高平3.90~4.00(H3)与威廉3.50/体彩3.45压平指向平局低赔付甜点，且切尔西凭帕尔默/内托主场对攻逼出1:1或2:2，则-0.5与大球双杀。
+        net_payout_logic: 按Levitt净赔付，临盘紧压客水0.95~0.99(<公允1.02)意在压低客胜兑付率；体彩1129压平3.45系封闭池防平局穿仓，不改变外围真防。
+        evo_block: 【无违背·全量通过】21条block约束全验真；1129(3.18/3.45/1.87,87.79%)相对177(3.75/3.90/1.99,97.5%)全面低返截留已隔离。
+        derivation_chain: q1首发证实客全主力->q5/q7 19:15-19:23三盘共振升-0.5压水->devig 49.5%且实水<公允->VA次席反转D+高平真空锁次选平->tri_market定3/4球。
+    falsifiers:
+    - id: F1
+      statement: 临盘封盘前主流亚盘放弃客让半球退回-0.25或上盘水反抽至满水
+      metric: 平博47/皇冠3亚盘盘口与客水
+      trigger: 退回-0/0.5 或 -0.5客水 >= 1.05
+      deadline: 2026-12-05 20:30
+      source: 亚盘变盘(CID 47/3)
+    - id: F2
+      statement: 尖锐标杆欧指客胜在临盘最后1小时大幅回弹吐回首发窗口跌幅
+      metric: 平博177客胜赔率
+      trigger: 客胜赔率 >= 2.10 且平赔 <= 3.70
+      deadline: 2026-12-05 20:30
+      source: 欧指变盘(CID 177)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为临盘三盘齐砸客胜过度消化了切尔西防线缺员题材，切尔西靠帕尔默与内托主场高效反击打出高比分2:2或爆冷取胜，高平3.90真空兑现。

@@ -1,0 +1,246 @@
+worker_receipt: { state: "completed", matchId: "3003984", evo_task_id: "task_9454f7911deb4e71b157da0be3ccc4ff", ontology_version: "ontology_v10", db_path: "data/2026-12-05/3003984.db", db_sha256: "90a079804ad5b8b112a1c5dee7f1962969073afed1c432284ac81891598fcd74" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六012 | 3003984 | 利兹联 vs 伊普斯维奇 | 开球 2026-12-05 23:00 | 分析 2026-12-05 19:44
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让胜'
+      total_goals: 2球 / 3球
+      ou: 首选大2.75; 次选小2.75
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 68.7% / 平 19.5% / 负 11.8%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 首选主胜、次选平；让球[-1]让胜(隐含44.0%居首，升盘压水+2.75大球支撑穿盘)；总进球2球/3球(三盘反演45.6%/47.7%覆盖2:0/3:0/2:1/1:1)
+    - 11-30初盘-1/1.56 -> 12-02 17:51全网共振升-1.25 -> 12-05 16:34平博压至1.44/0.98+2.75稳盘 -> 三盘反演RMSE 0.0045 -> 落槌主胜/平、[-1]让胜、2球/3球
+    doubts:
+    - 竞争解释为H3热门单边拥挤+4.85-5.0高平赔驱赶，叠加主队3伤停未发首发与亚盘0.98未破0.85，若临盘破密防受阻可能打出1:1闷平或1:0/2:1小胜卡让平
+    contradictions:
+    - 欧-亚吻合(残差+0.57pp)、亚-大与欧-大一致。无跨盘硬矛盾，仅存高平4.85拥挤，引Levitt/Constantinou防冷平
+    confidence: 高
+    conformal_tier: HIGH_CONVICTION
+    conformal_set_size: 1
+    venn_abers_overlap: false
+    risks:
+    - 六问:全网升盘压水;错在4.85高平闷平或仅胜1球;客胜最弱;矛盾仅0.98中高水与无首发;证据齐不停线;>=15%用平对冲
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3003984'
+      league: 英超
+      homeTeam: 利兹联
+      awayTeam: 伊普斯维奇
+      kickoffTime: 2026-12-05 23:00
+      analysisTime: 2026-12-05 19:44
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 深盘(-1.25) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 2
+      conflict_winner: primary
+      conflict_reason: 路由8(伤停逆势升-1.25且24h全线压水、平博+6.29pp零回吐、必发同向压主且2.75大球稳守)胜出，否决路由6假摔满水悬空；保留4.85高平与H3次选对冲
+      exploration_mode: not_required
+      shadow_candidates:
+      - page: H3
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/tiered-defense-mismatch.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 未见退盘升水(7/7守-1.25,delta_w_late<=0);贴水0.95-0.98高于0.85线索，降穿盘盲信
+      trigger: 主3伤停下12-02全网-1升-1.25，平博177主+6.29pp、47由1.08压至0.98、2.75大球稳守
+      effect: 支持主胜与[-1]让胜优先，提示0.95-0.98中高水仍存1球小胜阻力
+    - role: residual
+      page: playbooks/deep-water-resistance.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 平
+      not_check: 升盘后水由1.08压至0.95-0.98非满水悬空，2.75大球未压小、必发同压主，否决冷平居首
+      trigger: 全网-1升-1.25初挂1.04-1.08满水，平赔抬至4.75-5.00(必发5.0/平博4.85)，19/20连降主胜
+      effect: 排除假摔通杀主论，结合Mondrian平局预警强制将【平】锁为次选防真空
+    - role: feature
+      page: features/goal-processes-skellam.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 严守独立泊松暂停规则，仅用三盘反演核验T>=|D|支撑集与2球零封路径
+      trigger: picks.ah=[-1]让胜配2.75开放大球，三盘反演无条件/AH条件Top1均为2球/3球
+      effect: 锁定2球 / 3球(覆盖2:0/3:0/2:1/1:1)，避免盲跟2.75跳过2球零封小穿
+    market_vector:
+      ah_line_water: 47平博:-1@0.97/0.85->-1.25@1.08(12-03)->0.98/0.94(16:34); 3皇冠:-1@0.86->-1.25@0.97/0.92; 1澳彩:-1@0.91->-1.25@0.96/0.88
+      euro_1x2: 177平博:1.56/4.16/5.42->1.44/4.85/7.68(16:34); 545皇冠:1.52/4.4/6.2->1.43/4.8/7.6; 115威廉:1.50/4.2/6.0->1.44/4.4/7.0
+      ou_line_water: 47平博:2.75@0.93/0.88->0.86/0.98->0.94/0.96(16:34); 3皇冠:2.75@0.90/0.96->0.92/0.97; 7/7稳守2.75
+      tier_divergence: 尖锐(177主68.7%/47-1.25@0.98)≈商业(545 69.0%/281 69.1%)≈必发(67.9%/5.0平); 港马432(74.2%/0.87)与体彩1129(1.27)同向共振
+      tension_scalars:
+        delta_p_pin: +6.29%
+        revert_ratio: '0% | delta_w_late: -0.05(47)/-0.04(3)/0.00(1) | delta_over_late: 0.00(47)/0.00(3)/+0.01(1)'
+        ah_euro_gap: +0.57% (三盘联合反演AH残差+0.57pp，欧亚高度吻合)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_9454f7911deb4e71b157da0be3ccc4ff
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-05/3003984.db
+      db_sha256: 90a079804ad5b8b112a1c5dee7f1962969073afed1c432284ac81891598fcd74
+      odds_cutoff: '2026-12-05T19:31:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 6, observed_rows: 6, state: "present", event_id: "q1_3003984", count_event_id: "q1_3003984", result: "ok; truncated=false; 比赛1+伤停5+阵容0(valid_empty)" }
+        - { dimension: "欧指静态与21家聚合", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3003984", count_event_id: "q2_3003984", result: "ok; truncated=false; FULL 21/21" }
+        - { dimension: "欧指核心5家五窗关键帧", table: "欧指变盘", expected_rows: 61, observed_rows: 61, state: "present", event_id: "q7_3003984", count_event_id: "q7_3003984", result: "ok; truncated=false; 5家全齐" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3003984", count_event_id: "q3_3003984", result: "ok; truncated=false; 7/7全齐" }
+        - { dimension: "亚盘7家变盘关键帧序列", table: "亚盘变盘", expected_rows: 47, observed_rows: 47, state: "present", event_id: "q5_3003984", count_event_id: "q5_3003984", result: "ok; truncated=false; 47行" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3003984", count_event_id: "q4_3003984", result: "ok; truncated=false; 7/7全齐" }
+        - { dimension: "大小球7家变盘关键帧序列", table: "大小球变盘", expected_rows: 30, observed_rows: 30, state: "present", event_id: "q6_3003984", count_event_id: "q6_3003984", result: "ok; truncated=false; 30行" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3003984+2026-12-05 19:44
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL)、亚盘7/7、大小球7/7全齐；核心最新行情12-05 16:34-19:00(距开球4.0-6.4h)
+        injury_source: 球队基本情况6行(比赛信息1+伤停5:主3客2+阵容0行未发布)
+    decision:
+      context:
+        injury_verification: 主3伤停(中锋约瑟夫/左卫古德蒙松/右锋詹姆斯)客2伤停(右卫弗隆/中卫帕拉西奥斯)；首发0行未发，升盘压水标【定价已消化】
+        motivation: 英超常规轮次抢分战，按Ren&Susnjak以盘赔主权接管定价，不凭主观战意加权
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 首选主胜(平博68.7%/19家齐降/必发共振)，次选平局(防4.85-5.0高平真空与Mondrian平局预警)
+        margin: 外围主让-1.25由1.08压至0.95-0.98(马会0.87)，[-1]让胜隐含44.0%居首，映射[-1]让胜(防1球小胜阻力)
+        total_goals: 三盘反演无条件/AH条件一致指2球/3球(45.6%/47.7%)，覆盖2:0/3:0/2:1/1:1；OU首选大2.75次选小2.75
+      probabilities:
+        home: 0.6873
+        draw: 0.1946
+        away: 0.1181
+        source: 平博177 OO-EPC
+      confidence: 高
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.14
+        n_cal: 107
+        prediction_set:
+        - H
+        set_size: 1
+        tier: HIGH_CONVICTION
+        q_hat_lac: 0.7662
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.593,0.700]/D[0.267,0.300]/A[0.097,0.333]
+        venn_abers_overlap: false
+      tri_goals:
+        market_baseline_prob: 0.4564
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 2球 / 3球
+        implied_total: 2.9139
+        fit_rmse: 0.00453
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]深盘骨架(-1升-1.25)。7/7同升并压水，delta_w_late<=0，折合吻合(+0.57pp)；主低1/7存小胜阻力'
+      evidence: q3/q5_3003984:47由1@0.97->1.25@1.08(12-03)->0.98/0.94(16:34,delta-0.05);3:0.97;48:0.87
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全齐，非体彩主低20/20、19降1升、客0降18升。平博+6.29pp零回吐，必发与商业齐降主升平，全派系共振'
+      evidence: q2/q7_3003984:177 1.56/4.16/5.42->1.44/4.85/7.68(68.7/19.5/11.8%);2:1.47/5.0/8.0;1129:1.27
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7全周期稳守2.75开放大球，平博皇冠大球微低，delta_over_late 0.00~+0.03无萎缩，支撑主队进攻产出'
+      evidence: q4/q6_3003984:47 2.75@0.93/0.88->0.86->0.94/0.96(delta 0.0);3:0.92/0.97;1:0.90/0.90;48:0.78/0.92
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英超常规轮次，按Tversky/Gilovich禁凭排名与热手线性外推，由盘赔主权接管定价，警惕平局召回偏弱
+      evidence: q1_3003984:英超 利兹联 vs 伊普斯维奇(2026-12-05 23:00)；截至19:31距开球3.5h，以三盘定价为锚
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主3伤停客2伤停，逆势升-1.25压水贴【定价已消化】'
+      evidence: q1_3003984:主约瑟夫(韧带)/古德蒙松/詹姆斯;客弗隆/帕拉西奥斯;首发0行，按Liang去双计禁重复扣分
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合(残差+0.57pp)、亚-大与欧-大一致。无跨盘硬矛盾，仅存高平4.85拥挤，引Levitt/Constantinou防冷平'
+      evidence: 三盘反演RMSE 0.00453，AH残差+0.57pp、OU残差-0.11pp；主水0.95-0.98未压穿0.85保留1球小胜波动
+    - step: 8
+      name: 变动
+      answer: 12-02 17:51-56平博/澳彩/皇冠/365同步升-1.25，12-05 16:34全网再降主赔压主水，三市场单向同频无背离
+      evidence: q5/q7_3003984:12-02 17:51-56跨盘共振;12-05 16:34-46平博1.44/0.98、皇冠1.43/0.97、必发1.47齐定格
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]胜68.7%三盘共振居首;平19.5%具4.85真空+Mondrian预警定次选;客11.8%18升最弱。深盘主胜+平，让球[-1]让胜'
+      evidence: OO-EPC 68.7/19.5/11.8%;LAC HIGH_CONVICTION[H]但Mondrian平预警(z=-2.81);三盘反演2球/3球(45.6%)
+    - step: 10
+      name: 风险
+      answer: 六问:全网升盘压水;错在4.85高平闷平或仅胜1球;客胜最弱;矛盾仅0.98中高水与无首发;证据齐不停线;>=15%用平对冲
+      evidence: F1临盘平博退回-1或主水>=1.04;F2平博欧指反抽>=1.52且大球退至2.5高水；首发确认前保留风险
+    mechanism:
+      graph_genes: '[路由8:tiered-defense-mismatch, H3:高平真空, 升盘+降水, 表1:三端敞口] | 演绎链：伤停公开后12-02同步升-1.25且24h连续压水，否决空心假摔，保留4.85高平对冲'
+      contract_card:
+        selection_and_exclusion: 选主胜因平博68.7%(+6.29pp)、19/20齐降主赔、7/7升-1.25压水且2.75大球支撑；次选平防4.85高平真空与Mondrian预警；客胜11.8%且18家齐升最弱
+        key_decision: 首选主胜、次选平；让球[-1]让胜(隐含44.0%居首，升盘压水+2.75大球支撑穿盘)；总进球2球/3球(三盘反演45.6%/47.7%覆盖2:0/3:0/2:1/1:1)
+        bookmaker_hypothesis: 【假设】无实测注额账本下，假设知情与主流资金持续涌入利兹联，庄家在12-02齐升-1.25并从1.08压至0.95-0.98控净赔付，以4.85高平与0.98中高水设阻力
+        competing_explanation: 竞争解释为H3热门单边拥挤+4.85-5.0高平赔驱赶，叠加主队3伤停未发首发与亚盘0.98未破0.85，若临盘破密防受阻可能打出1:1闷平或1:0/2:1小胜卡让平
+        net_payout_logic: 据Levitt净赔付框架，平博欧指1.44+必发1.47(99.5%返还)同向压低显示真实防主胜而非诱多；若主胜筹码拥挤，4.85高平为次优净留存甜点，故深盘必以平对冲
+        evo_block: 【无违背·全量通过】21/21 block约束全核销；体彩1129(1.27/4.75/7.05,去水69.1%)与平博177(68.7%)差仅+0.36pp，完全同向共振无剪刀差异动
+        derivation_chain: 11-30初盘-1/1.56 -> 12-02 17:51全网共振升-1.25 -> 12-05 16:34平博压至1.44/0.98+2.75稳盘 -> 三盘反演RMSE 0.0045 -> 落槌主胜/平、[-1]让胜、2球/3球
+    falsifiers:
+    - id: F1
+      statement: 临盘亚盘升盘压水防线崩塌，退回一球盘或上盘重挂满水
+      metric: 平博47/皇冠3亚盘盘口与上盘水
+      trigger: 退回-1.0或-1.25上盘水反弹至>=1.04且delta_w_late>=+0.06
+      deadline: 2026-12-05 22:55
+      source: 亚盘变盘(CID=47,3)
+    - id: F2
+      statement: 首发揭晓后尖锐欧指反抽且大球萎缩，穿盘与主胜逻辑失效
+      metric: 平博177主胜赔率与47大小球盘口
+      trigger: 177主胜反抽至>=1.52且47大小球退至2.5且大球>=0.98
+      deadline: 2026-12-05 22:55
+      source: 欧指变盘(177)+大小球变盘(47)+首发
+    premortem:
+      failed_because: 这场比赛最后输了，是因为利兹联伤停影响的锋线终结在首发确认后未能打开局面，0.95-0.98中高水隐含的穿盘阻力兑现为1:1高平冷门（触发H3与Mondrian平局预警）或1:0经济型小胜令[-1]让胜落空。
