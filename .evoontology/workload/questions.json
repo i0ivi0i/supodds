@@ -1,10 +1,10 @@
 {
   "questions": [
     {
-      "id": "q_4fb37cfa6ac69190",
-      "question": "读取比赛 3003982 七表本批阶段数据与信息截止内变盘时序",
+      "id": "q_9dde4597b7ec8fdb",
+      "question": "读取比赛 3003970 七表本批阶段数据与信息截止内变盘时序(多机构共识升级正路对照盲测)",
       "origin": "user",
-      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_blind_005_closing/3003982.db",
+      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003970.db",
       "provenance": [
         {
           "origin": "user",
@@ -21,9 +21,9 @@
         "阵容",
         "伤停"
       ],
-      "recorded_at": "2026-12-05T15:23:43.980174+00:00",
+      "recorded_at": "2026-12-05T15:58:40.838354+00:00",
       "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-05T15:23:43.980212+00:00"
+  "updated_at": "2026-12-05T15:58:40.838384+00:00"
 }

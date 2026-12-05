@@ -683,7 +683,7 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
 class TestSqlTemplatesEquivalence(unittest.TestCase):
     EXPECTED_COLS = [
         ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因"],
-        ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "有效初盘t_liq", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向"],
+        ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "有效初盘t_liq", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向", "非体彩近3h主胜方向", "非体彩近3h客胜方向"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘主水", "初盘客水", "同盘高水时间", "同盘最高上盘水", "谷点时间", "谷点上盘水", "谷点距最新h", "亚盘主低客高", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘上盘水", "最新让球方向", "最新时间", "最新盘口", "最新主水", "最新客水", "最新上盘水", "最新下盘水", "最新距开球h", "delta_w_late"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘大球", "初盘小球", "同盘高水时间", "同盘最高大球", "谷点时间", "谷点大球", "谷点距最新h", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘大球", "最新时间", "最新盘口", "最新大球", "最新小球", "最新距开球h", "delta_over_late"],
         ["机构编号", "机构", "变盘时间", "主水", "盘口", "客水", "上盘水", "下盘水"],
@@ -698,8 +698,8 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
         blocks = _extract_sql_blocks(doc_text)
         self.assertEqual(len(blocks), 7)
         sql_bytes = sum(len(b.encode("utf-8")) for b in blocks)
-        self.assertLessEqual(file_bytes, 24800, f"01-看数与物理基准.md is {file_bytes} B (>24800 B)")
-        self.assertLessEqual(sql_bytes, 18500, f"Q1-Q7 fenced SQL is {sql_bytes} B (>18500 B)")
+        self.assertLessEqual(file_bytes, 26500, f"01-看数与物理基准.md is {file_bytes} B (>26500 B)")
+        self.assertLessEqual(sql_bytes, 20000, f"Q1-Q7 fenced SQL is {sql_bytes} B (>20000 B)")
 
         head_proc = subprocess.run(
             ["git", "show", "HEAD:skills/deep-analysis/references/01-看数与物理基准.md"],
@@ -758,10 +758,12 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                         ocols = [d[0] for d in ocur.description]
                         orows = ocur.fetchall()
                         ccols, crows = cur_results[idx]
-                        if idx == 1 and "有效初盘t_liq" in ccols and "有效初盘t_liq" not in ocols:
-                            drop_i = ccols.index("有效初盘t_liq")
-                            ccols = [c for i, c in enumerate(ccols) if i != drop_i]
-                            crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
+                        if idx == 1:
+                            for new_col in ("有效初盘t_liq", "非体彩近3h主胜方向", "非体彩近3h客胜方向"):
+                                if new_col in ccols and new_col not in ocols:
+                                    drop_i = ccols.index(new_col)
+                                    ccols = [c for i, c in enumerate(ccols) if i != drop_i]
+                                    crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
                         self.assertEqual(ccols, ocols, f"Q{idx + 1} ({phase}) cols != HEAD")
                         self.assertEqual(crows, orows, f"Q{idx + 1} ({phase}) rows != HEAD")
 

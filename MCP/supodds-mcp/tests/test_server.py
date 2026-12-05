@@ -53,6 +53,33 @@ class TestOoEpcFloorOdds(unittest.TestCase):
         self.assertEqual(res["errors"], [])
         self.assertEqual(res["count"], 2)
 
+    def test_batch_multi_book_consensus_and_sporttery_isolation(self) -> None:
+        res = _MOD.devig_oo_epc_batch(
+            [
+                {"cid": 177, "name": "平博", "open": [2.66, 3.62, 2.46], "latest": [3.56, 3.91, 2.04]},
+                {"cid": 2, "name": "必发", "open": [3.15, 3.95, 2.16], "latest": [3.60, 4.00, 2.10]},
+                {"cid": 80, "name": "澳彩", "open": [2.70, 3.82, 2.08], "latest": [2.87, 3.72, 2.02]},
+                {"cid": 545, "name": "皇冠", "open": [2.97, 3.95, 2.20], "latest": [3.40, 3.90, 2.03]},
+                {"cid": 281, "name": "Bet365", "open": [3.20, 3.70, 2.00], "latest": [3.40, 3.80, 2.00]},
+                {"cid": 1129, "name": "中国体彩", "open": [2.90, 3.65, 1.92], "latest": [3.05, 3.55, 1.89]},
+            ]
+        )
+        self.assertEqual(res["status"], "success")
+        mbc = res["multi_book_consensus"]
+        self.assertIsNotNone(mbc)
+        # 1129 Sporttery must be excluded from multi_book_consensus even if passed
+        self.assertEqual(mbc["count"], 5)
+        self.assertAlmostEqual(sum(mbc["equal_mean_prob_1x2"].values()), 1.0, places=5)
+        self.assertAlmostEqual(sum(mbc["inv_margin_weighted_prob_1x2"].values()), 1.0, places=5)
+        # Macau (80) has higher home prob than Pinnacle (177), producing real dispersion
+        self.assertEqual(mbc["dispersion_pp"]["home"]["max_cid"], 80)
+        self.assertGreater(mbc["dispersion_pp"]["home"]["range_pp"], 2.0)
+        # All 3 factions populated with mean deltas
+        self.assertIn("sharp_exchange", mbc["factions"])
+        self.assertIn("asian_core", mbc["factions"])
+        self.assertIn("euro_commercial", mbc["factions"])
+        self.assertIn("mean_delta_prob_pct", mbc["factions"]["sharp_exchange"])
+
 
 class TestConformalEngine(unittest.TestCase):
     @staticmethod

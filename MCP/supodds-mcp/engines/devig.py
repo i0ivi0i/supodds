@@ -163,11 +163,92 @@ class OoEpcCalculator:
                     lp = r["latest"]["prob_1x2"]
                     r["gap_vs_pin_latest_pct"] = {k: round((lp[k] - pin_p[k]) * 100.0, 2) for k in ("home", "draw", "away")}
 
+        # Multi-bookmaker consensus & cross-faction dispersion (excluding 1129 Sporttery).
+        consensus_rows = [
+            r for r in results
+            if "latest" in r and str(r.get("cid")) != "1129" and "体彩" not in str(r.get("name", ""))
+        ]
+        multi_book_consensus: Optional[Dict[str, Any]] = None
+        if consensus_rows:
+            keys = ("home", "draw", "away")
+            n_c = len(consensus_rows)
+            eq_raw = {k: sum(r["latest"]["prob_1x2"][k] for r in consensus_rows) / n_c for k in keys}
+            eq_sum = sum(eq_raw.values()) or 1.0
+            eq_prob = {k: round(eq_raw[k] / eq_sum, 6) for k in keys}
+
+            # Inverse-margin precision weighting (zero hardcoded faction weights; low-vig sharp/exchange naturally higher).
+            inv_weights = [1.0 / max(r["latest"]["margin_pct"] / 100.0, 0.01) for r in consensus_rows]
+            w_total = sum(inv_weights) or 1.0
+            iw_raw = {
+                k: sum(w * r["latest"]["prob_1x2"][k] for w, r in zip(inv_weights, consensus_rows)) / w_total
+                for k in keys
+            }
+            iw_sum = sum(iw_raw.values()) or 1.0
+            iw_prob = {k: round(iw_raw[k] / iw_sum, 6) for k in keys}
+
+            dispersion_pp: Dict[str, Any] = {}
+            for k in keys:
+                vals = [(r["latest"]["prob_1x2"][k], r["cid"]) for r in consensus_rows]
+                hi_v, hi_cid = max(vals, key=lambda x: x[0])
+                lo_v, lo_cid = min(vals, key=lambda x: x[0])
+                dispersion_pp[k] = {
+                    "range_pp": round((hi_v - lo_v) * 100.0, 2),
+                    "max_pct": round(hi_v * 100.0, 2),
+                    "max_cid": hi_cid,
+                    "min_pct": round(lo_v * 100.0, 2),
+                    "min_cid": lo_cid,
+                }
+
+            faction_defs = {
+                "sharp_exchange": {"177", "2", "90", "649"},
+                "asian_core": {"80", "545", "432", "474"},
+            }
+            factions: Dict[str, Any] = {}
+            for fname, cid_set in (
+                ("sharp_exchange", faction_defs["sharp_exchange"]),
+                ("asian_core", faction_defs["asian_core"]),
+                ("euro_commercial", None),
+            ):
+                if cid_set is not None:
+                    frows = [r for r in consensus_rows if str(r.get("cid")) in cid_set]
+                else:
+                    used = faction_defs["sharp_exchange"] | faction_defs["asian_core"]
+                    frows = [r for r in consensus_rows if str(r.get("cid")) not in used]
+                if not frows:
+                    continue
+                fp_raw = {k: sum(r["latest"]["prob_1x2"][k] for r in frows) / len(frows) for k in keys}
+                fp_sum = sum(fp_raw.values()) or 1.0
+                fp_norm = {k: round(fp_raw[k] / fp_sum, 6) for k in keys}
+                drows = [r for r in frows if isinstance(r.get("delta_prob_pct"), dict)]
+                f_entry: Dict[str, Any] = {
+                    "count": len(frows),
+                    "cids": [r["cid"] for r in frows],
+                    "mean_prob_1x2": fp_norm,
+                    "display_text": f"{fp_norm['home']*100:.1f}% / {fp_norm['draw']*100:.1f}% / {fp_norm['away']*100:.1f}%",
+                }
+                if drows:
+                    f_entry["mean_delta_prob_pct"] = {
+                        k: round(sum(r["delta_prob_pct"][k] for r in drows) / len(drows), 2)
+                        for k in keys
+                    }
+                factions[fname] = f_entry
+
+            multi_book_consensus = {
+                "count": n_c,
+                "equal_mean_prob_1x2": eq_prob,
+                "equal_mean_display_text": f"{eq_prob['home']*100:.1f}% / {eq_prob['draw']*100:.1f}% / {eq_prob['away']*100:.1f}%",
+                "inv_margin_weighted_prob_1x2": iw_prob,
+                "inv_margin_weighted_display_text": f"{iw_prob['home']*100:.1f}% / {iw_prob['draw']*100:.1f}% / {iw_prob['away']*100:.1f}%",
+                "dispersion_pp": dispersion_pp,
+                "factions": factions,
+            }
+
         return {
             "status": "success" if len(errors) == 0 else ("partial" if len(results) > 0 else "error"),
             "algorithm": "Goto-OO-EPC-Batch",
             "count": len(results),
             "pinnacle_anchor": pinnacle_anchor,
+            "multi_book_consensus": multi_book_consensus,
             "results": results,
             "errors": errors,
         }
