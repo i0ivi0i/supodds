@@ -391,8 +391,8 @@ class TestRenderAntiSlopGateAndTwoPhaseSandbox(unittest.TestCase):
             dry = _MOD.run_render(root, "2026-11-28", self._valid_diagnosis(), apply_write=False)
             self.assertEqual(dry["status"], "ok")
             self.assertIn(
-                "| 周六003 11-29 04:00 | 球队戊 **1:0** 球队己 | [赛前未推演/不可评分] | [赛前未推演/不可评分] | — | 赛前未推演，排除分母。 | [官方未开盘] |",
-                dry["table_7col"],
+                "| 周六003 11-29 04:00 | 球队戊 **1:0** 球队己 | [赛前未推演/不可评分] | [赛前未推演/不可评分] | [赛前未推演/不可评分] | — | 赛前未推演，排除分母。 | [官方未开盘] |",
+                dry["table_8col"],
             )
 
 
@@ -1164,6 +1164,92 @@ class TestSportteryPureGoalLineIntegration(unittest.TestCase):
             updated_04 = ledger_04.read_text(encoding="utf-8")
             self.assertIn("| 亚盘让球 | 316 | 138.5 | 43.8% |", updated_04)
             self.assertIn("| 体彩让球 | 2 | 1 | 50.0% |", updated_04)
+
+    def test_sporttery_total_goals_settlement_and_ledger_04_tracking(self) -> None:
+        # 1. Direct unit checks including 7+ cap and legacy empty fallback
+        r_hit = _MOD.settle_sporttery_goals("1球 / 2球", 1, 1)
+        self.assertTrue(r_hit["hit"])
+        self.assertEqual(r_hit["verdict"], "✅ 命中")
+        r_miss = _MOD.settle_sporttery_goals("1球 / 2球", 2, 1)
+        self.assertFalse(r_miss["hit"])
+        self.assertEqual(r_miss["verdict"], "❌ 未中")
+        r_7plus = _MOD.settle_sporttery_goals("6球 / 7+球", 5, 3)
+        self.assertTrue(r_7plus["hit"])
+        r_empty = _MOD.settle_sporttery_goals("", 1, 0)
+        self.assertEqual((r_empty["parse_status"], r_empty["denom"], r_empty["verdict"]), ("empty", 0, "—"))
+
+        # 2. End-to-end 8-col meta.md + ledger 04 update (with 1 legacy card lacking total_goals)
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day_dir = root / "data" / "2026-12-05"
+            cards = day_dir / "cards"
+            cards.mkdir(parents=True)
+            ref_dir = root / "skills" / "post-review" / "references"
+            ref_dir.mkdir(parents=True)
+            ledger_04 = ref_dir / "04-累计战绩与复盘总表.md"
+            ledger_04.write_text(
+                "## 1. 累计战绩汇总（截至 2026-12-04 完场结算）\n\n"
+                "- **总推荐**：346 场\n- **总命中**：201 场\n- **总命中率**：**58.1%**\n\n"
+                "### 1.1 各玩法命中率\n\n"
+                "| 玩法 | 推荐数 | 命中数 | 命中率 | 备注 |\n"
+                "| :--- | ---: | ---: | ---: | :--- |\n"
+                "| 胜平负（1X2） | 346 | 201 | 58.1% | 核心主玩法 |\n"
+                "| 亚盘让球 | 315 | 137.5 | 43.7% | 历史 |\n"
+                "| 体彩让球 | 12 | 6 | 50.0% | 独立 |\n"
+                "| 体彩总进球 | 0 | 0 | — | 2026-12-05 起独立计账 |\n"
+                "| 大小球 | 83 | 47.5 | 57.2% | 仅发布时 |\n\n"
+                "### 1.2 串关统计\n\n| 串关类型 | 推荐组合数 | 命中组合数 | 命中率 |\n| :--- | ---: | ---: | ---: |\n| **总计** | **87** | **25** | **28.7%** |\n\n"
+                "### 1.3 各联赛累计分布\n\n| 联赛 | 推荐数 | 命中数 | 命中率 |\n| :--- | ---: | ---: | ---: |\n| 英超 | 31 | 17 | 54.8% |\n\n"
+                "### 1.4 残差归因\n\n| 归因类别 | 定义 | 累计场次 | 治理动作 |\n| :--- | :--- | ---: | :--- |\n| `Noise` | x | 18 | y |\n",
+                encoding="utf-8",
+            )
+            (day_dir / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket | 体彩让球 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周六001 | 4000001 | 英超 | 主队甲 | 客队乙 | 2026-12-05 23:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] | -1 |\n"
+                "| 周六002 | 4000002 | 英超 | 主队丙 | 客队丁 | 2026-12-05 23:00 | 已完场 (2:2, 半1:1) | [已推演] | [官方未开盘] | +1 |\n"
+                "| 周六003 | 4000003 | 英超 | 主队戊 | 客队己 | 2026-12-05 23:00 | 已完场 (1:0, 半0:0) | [已推演] | [官方未开盘] | -1 |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n\n"
+                "## 推荐\n\n"
+                "| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 总进球数 | 胜/平/负点概率（OO-EPC去水） | 庄家诱盘破译 | Polymarket 真实链接 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周六001 12-05 23:00 | 主队甲 vs 客队乙 | 首选：**胜**｜次选：**平** | [-1] 让胜 | 1球 / 2球 | 胜 60.0% / 平 25.0% / 负 15.0% | 破译一 | [官方未开盘] |\n"
+                "| 周六002 12-05 23:00 | 主队丙 vs 客队丁 | 首选：**平**｜次选：**胜** | [+1] 让胜 | 1球 / 2球 | 胜 30.0% / 平 35.0% / 负 35.0% | 破译二 | [官方未开盘] |\n"
+                "| 周六003 12-05 23:00 | 主队戊 vs 客队己 | 首选：**胜**｜次选：**平** | [-1] 让平 | — | 胜 55.0% / 平 25.0% / 负 20.0% | 破译三 | [官方未开盘] |\n",
+                encoding="utf-8",
+            )
+            for mid, h, a, p1, p2, ah, tg_kv in (
+                ("4000001", "主队甲", "客队乙", "胜", "平", "[-1] 让胜", ", total_goals: '1球 / 2球'"),
+                ("4000002", "主队丙", "客队丁", "平", "胜", "[+1] 让胜", ", total_goals: '1球 / 2球'"),
+                ("4000003", "主队戊", "客队己", "胜", "平", "[-1] 让平", ""),
+            ):
+                (cards / f"{mid}.yaml").write_text(
+                    f'worker_receipt: {{ state: "completed", matchId: "{mid}", evo_task_id: "t_{mid}", ontology_version: "ontology_v10" }}\n'
+                    "announce:\n"
+                    "  comprehensive_assessment:\n"
+                    f"    picks: {{ 1x2_primary: {p1}, 1x2_secondary: {p2}, ah: '{ah}'{tg_kv}, ou: '首选小2.5' }}\n"
+                    "    confidence: 中\n"
+                    "  memory_summary:\n"
+                    "    card_version: 3\n"
+                    f"    identity: {{ matchId: '{mid}', league: 英超, homeTeam: {h}, awayTeam: {a}, kickoffTime: '2026-12-05 23:00' }}\n"
+                    "    data_ref: { seven_tables_zero_truncation: true, constraints_failed: [], truncated_events: [], odds_cutoff: '2026-12-05T18:00:00+08:00', task_completion: { status: completed } }\n"
+                    "    decision: { probabilities: { home: 0.5, draw: 0.25, away: 0.25 } }\n"
+                    "    ten_steps: []\n",
+                    encoding="utf-8",
+                )
+
+            bundle = _MOD._compute_day_bundle(root, "2026-12-05", mask_scores=False)
+            ds = bundle["daily_summary"]
+            self.assertEqual((ds["sporttery_goals_denom"], ds["sporttery_goals_hits"], ds["sporttery_goals_rate"]), (2, 1, 50.0))
+            self.assertEqual(bundle["matches"][0]["pre_decode_col6"], "破译一")
+            self.assertEqual(bundle["matches"][2]["total_goals"]["verdict"], "—")
+            af = bundle["ledger_04_projection"]["projected_after"]
+            self.assertEqual((af["sporttery_goals"]["rec"], af["sporttery_goals"]["hit"], af["sporttery_goals"]["rate"]), (2, 1, 50.0))
+
+            _MOD._update_ledger_04(ledger_04, bundle, {"missed_primary": {}})
+            updated_04 = ledger_04.read_text(encoding="utf-8")
+            self.assertIn("| 体彩总进球 | 2 | 1 | 50.0% |", updated_04)
 
 
 if __name__ == "__main__":

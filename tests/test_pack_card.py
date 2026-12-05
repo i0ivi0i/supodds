@@ -143,6 +143,7 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
             "1x2_primary": "平",
             "1x2_secondary": "负",
             "ah": "拉脱维亚 +0.25",
+            "total_goals": "1球 / 2球",
             "ou": "首选小2.25; 次选小2.0",
             "confidence": "中",
         },
@@ -832,7 +833,8 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         receipt, yaml_text, _, errs = _PACK.pack_payload(p_ok, repo_root=_REPO_ROOT)
         self.assertEqual(errs, [], f"Expected clean pass for [-2] 让负 + 胜/平, got: {errs}")
         self.assertIsNotNone(receipt)
-        self.assertEqual(receipt["seven_col_base"]["col4_ah"], "[-2] 让负")
+        self.assertEqual(receipt["eight_col_base"]["col4_ah"], "[-2] 让负")
+        self.assertEqual(receipt["eight_col_base"]["col5_goals"], "1球 / 2球")
         assert yaml_text is not None
         self.assertIn("sporttery_goal_line: '-2'", yaml_text)
 
@@ -862,6 +864,31 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         p_fb["picks"]["ah"] = "拉脱维亚 +0.25"
         _, _, _, errs_fb = _PACK.pack_payload(p_fb, repo_root=_REPO_ROOT)
         self.assertEqual(errs_fb, [], f"Expected AH fallback allowed on [未开盘], got: {errs_fb}")
+
+    def test_pack_payload_validates_sporttery_total_goals(self) -> None:
+        # 1. Valid adjacent formats normalize cleanly (including 6球 / 7+球)
+        for raw, expected in (("1-2球", "1球 / 2球"), ("2球 / 3球", "2球 / 3球"), ("6/7+球", "6球 / 7+球")):
+            p = _make_valid_payload()
+            p["picks"]["total_goals"] = raw
+            receipt, yaml_text, _, errs = _PACK.pack_payload(p, repo_root=_REPO_ROOT)
+            self.assertEqual(errs, [], f"Expected {raw!r} to pass, got: {errs}")
+            assert receipt is not None and yaml_text is not None
+            self.assertEqual(receipt["eight_col_base"]["col5_goals"], expected)
+            self.assertEqual(receipt["final_answer"]["verdict"]["total_goals"], expected)
+            self.assertIn(f"total_goals: {expected}", yaml_text)
+
+        # 2. Missing total_goals is blocked
+        p_miss = _make_valid_payload()
+        del p_miss["picks"]["total_goals"]
+        _, _, _, errs_miss = _PACK.pack_payload(p_miss, repo_root=_REPO_ROOT)
+        self.assertIn(("picks.total_goals", "MISSING_REQUIRED"), {(e["field"], e["code"]) for e in errs_miss})
+
+        # 3. Non-adjacent or single-bucket picks are blocked
+        for bad in ("1球 / 3球", "2球", "2球 / 2球", "7+球 / 8球"):
+            p_bad = _make_valid_payload()
+            p_bad["picks"]["total_goals"] = bad
+            _, _, _, errs_bad = _PACK.pack_payload(p_bad, repo_root=_REPO_ROOT)
+            self.assertIn("INVALID_TOTAL_GOALS_PICK", {e["code"] for e in errs_bad}, f"Expected reject for {bad!r}")
 
 
 if __name__ == "__main__":

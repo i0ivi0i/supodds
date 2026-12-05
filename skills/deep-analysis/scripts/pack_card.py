@@ -74,6 +74,26 @@ _MOJIBAKE_Q_RE = re.compile(r"\?{2,}|\ufffd")
 _PLACEHOLDER_RE = re.compile(r"^\s*(?:\.\.\.|…+|TBD|TODO|占位)\s*$", flags=re.IGNORECASE)
 _SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
 _VALID_GOAL_LINE_RE = re.compile(r"^[+-][1-9]\d*$")
+_GOAL_BUCKET_TOKEN_RE = re.compile(r"(7\+|7\s*球\s*\+|[0-6])(?:\s*球)?")
+
+
+def _parse_sporttery_total_goals(raw_text: str) -> Optional[Tuple[int, int, str]]:
+    """Parse exactly 2 distinct adjacent Sporttery total-goal buckets from {0..6, 7+}."""
+    raw = _clean_str(raw_text)
+    if not raw:
+        return None
+    tokens = _GOAL_BUCKET_TOKEN_RE.findall(raw)
+    if len(tokens) != 2:
+        return None
+    vals: List[int] = []
+    for tok in tokens:
+        t = tok.replace(" ", "")
+        vals.append(7 if t.startswith("7") else int(t))
+    a, b = vals[0], vals[1]
+    if not (0 <= a < b <= 7 and b == a + 1):
+        return None
+    b_lbl = "7+" if b == 7 else str(b)
+    return a, b, f"{a}球 / {b_lbl}球"
 _TOP5_LEAGUE_RE = re.compile(
     r"^(?:五大联赛|英超|西甲|德甲|意甲|法甲|西班牙甲|英格兰超|德国甲|意大利甲|法国甲)(?:[\s\(\[（A-Za-z0-9]|$)"
     r"|\b(?:english )?premier league\b|\bla liga\b|\bbundesliga\b|\bligue 1\b|\bitalian serie a\b",
@@ -586,6 +606,7 @@ def pack_payload(
     p2 = _clean_str(picks.get("1x2_secondary"))
     ah_pick = _clean_str(picks.get("ah"))
     ou_pick = _clean_str(picks.get("ou"))
+    tg_raw = _clean_str(picks.get("total_goals"))
     conf_level = _clean_str(picks.get("confidence"))
     if p1 not in VALID_1X2:
         _err("picks.1x2_primary", "INVALID_1X2", f"1x2_primary must be 胜|平|负, got {p1!r}.", "Set picks.1x2_primary to '胜', '平', or '负'.")
@@ -597,6 +618,15 @@ def pack_payload(
         _err("picks.ah", "MISSING_REQUIRED", "Missing machine-parseable picks.ah.", "Provide concise AH pick such as '主队 +0.25' or '[+1]让胜'.")
     if not ou_pick:
         _err("picks.ou", "MISSING_REQUIRED", "Missing machine-parseable picks.ou.", "Provide concise OU pick such as '首选小2.25; 次选小2.0'.")
+    tg_pick = ""
+    if not tg_raw:
+        _err("picks.total_goals", "MISSING_REQUIRED", "Missing picks.total_goals (2 adjacent Sporttery goal buckets).", "Provide 2 adjacent Sporttery goal buckets from {0球..6球, 7+球}, e.g. '1球 / 2球' or '2球 / 3球'.")
+    else:
+        tg_parsed = _parse_sporttery_total_goals(tg_raw)
+        if tg_parsed is None:
+            _err("picks.total_goals", "INVALID_TOTAL_GOALS_PICK", f"picks.total_goals must be 2 distinct adjacent Sporttery buckets from {{0球..6球, 7+球}}, got {tg_raw!r}.", "Use 2 adjacent buckets such as '0球 / 1球', '1球 / 2球', '2球 / 3球', or '6球 / 7+球'.")
+        else:
+            tg_pick = tg_parsed[2]
     if conf_level not in VALID_CONFIDENCE:
         _err("picks.confidence", "INVALID_CONFIDENCE", f"confidence must be 高|中|低, got {conf_level!r}.", "Set picks.confidence to '高', '中', or '低'.")
     for pfield, pval in (
@@ -605,6 +635,7 @@ def pack_payload(
         ("meta.awayTeam", away),
         ("picks.ah", ah_pick),
         ("picks.ou", ou_pick),
+        ("picks.total_goals", tg_raw),
         ("col6_decode", col6_decode),
     ):
         if "|" in pval:
@@ -935,7 +966,7 @@ def pack_payload(
         "announce": {
             "comprehensive_assessment": {
                 "match_header": f"{code} | {match_id} | {home} vs {away} | 开球 {ko_str} | 分析 {at_str}",
-                "picks": {"1x2_primary": p1, "1x2_secondary": p2, "ah": ah_pick, "ou": ou_pick},
+                "picks": {"1x2_primary": p1, "1x2_secondary": p2, "ah": ah_pick, "total_goals": tg_pick, "ou": ou_pick},
                 "poisson_status": "暂停（未算）",
                 "oo_epc_probabilities": oo_display,
                 "coverage": _clean_str(dref.get("coverage") or dref.get("euro_coverage")),
@@ -1039,6 +1070,7 @@ def pack_payload(
             "primary": p1,
             "secondary": p2,
             "AH": ah_pick,
+            "total_goals": tg_pick,
             "OU": ou_pick,
             "confidence": conf_level,
             "conformal_tier": ca_conf_tier,
@@ -1089,7 +1121,7 @@ def pack_payload(
 
     target_path = output_override or (repo_root / "data" / sales_date / "cards" / f"{match_id}.yaml")
     ko_short = re.sub(r"^\d{4}-", "", ko_str)
-    meta_index_row = f"| {code} | {match_id} | {home} vs {away} | {p1} / {p2} | {ah_pick} | {conf_level} | [cards/{match_id}.yaml](cards/{match_id}.yaml) |"
+    meta_index_row = f"| {code} | {match_id} | {home} vs {away} | {p1} / {p2} | {ah_pick} | {tg_pick} | {conf_level} | [cards/{match_id}.yaml](cards/{match_id}.yaml) |"
     receipt: Dict[str, Any] = {
         "status": "ok",
         "card_path": str(target_path),
@@ -1098,13 +1130,14 @@ def pack_payload(
         "worker_receipt": {"state": "ready_to_seal", "matchId": match_id, "evo_task_id": evo_task_id, "ontology_version": onto_ver},
         "final_answer": final_answer,
         "meta_index_row": meta_index_row,
-        "seven_col_base": {
+        "eight_col_base": {
             "col1_time": f"{code} {ko_short}",
             "col2_teams": f"{home} vs {away}",
             "col3_1x2": f"首选：**{p1}**｜次选：**{p2}**",
             "col4_ah": ah_pick,
-            "col5_probs": f"胜 {norm_p[0] * 100:.1f}% / 平 {norm_p[1] * 100:.1f}% / 负 {norm_p[2] * 100:.1f}%",
-            "col6_decode": col6_decode,
+            "col5_goals": tg_pick,
+            "col6_probs": f"胜 {norm_p[0] * 100:.1f}% / 平 {norm_p[1] * 100:.1f}% / 负 {norm_p[2] * 100:.1f}%",
+            "col7_decode": col6_decode,
         },
     }
     rcpt_bytes = len(json.dumps(receipt, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))

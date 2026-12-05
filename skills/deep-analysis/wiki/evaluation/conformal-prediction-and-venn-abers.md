@@ -48,7 +48,7 @@ not:
     instead: "在 conformal_predict_1x2 中并行计算 Mondrian 类别覆盖率与单侧二项得分检验 z_D = (Cov(D) - (1-α_t)) / sqrt((1-α_t)α_t / n_D)，当平局样本数达标且 z_D <= -1.6449（单侧 α=0.05，零魔数）时触发 draw_under_coverage_alert，驱动推演第 9 步开展冷平三端复核。"
   - term: 【本地策略】将共形预测集合 C(X) 或 Venn-Abers 区间当作胜负方向预测或一票否决死阈值
     why: 共形预测提供的是基于历史去水概率分布的有限样本覆盖保证与认知不确定性度量，不感知亚盘退水、临盘洗盘或主副盘背离等做市博弈结构；且三端 1-vs-rest Venn-Abers 各自保序求解，区间端不强制加和为 1.0。
-    instead: "严格执行单向非对称认知约束：仅用 |C|=3 与无参数 Venn-Abers 全对手区间重叠（top1_lo_vs_other_max_hi_overlap == true）约束赛前信心封顶「中」与稳健/次稳对冲 2 串 1 排除（不缩减 7 列表 N 场全量交付）；反之 venn_abers_overlap == false（尤其在 |C|=3 高熵盘或 n_cal < 150 的 1D PAV 粗阶梯坪区下）严禁反向充当“单边校准占优”的正面证据锁死 1X2 首选；胜负首选/次选仍由庄家三端对质决定。"
+    instead: "严格执行单向非对称认知约束：仅用 |C|=3 与无参数 Venn-Abers 全对手区间重叠（top1_lo_vs_other_max_hi_overlap == true）约束赛前信心封顶「中」与稳健/次稳对冲 2 串 1 排除（不缩减 8 列表 N 场全量交付）；反之 venn_abers_overlap == false（尤其在 |C|=3 高熵盘或 n_cal < 150 的 1D PAV 粗阶梯坪区下）严禁反向充当“单边校准占优”的正面证据锁死 1X2 首选；胜负首选/次选仍由庄家三端对质决定。"
 ---
 
 # 共形预测（LAC / Mondrian / ACI）与 Inductive Venn-Abers 多概率校准边界
