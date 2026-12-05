@@ -890,6 +890,20 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
             _, _, _, errs_bad = _PACK.pack_payload(p_bad, repo_root=_REPO_ROOT)
             self.assertIn("INVALID_TOTAL_GOALS_PICK", {e["code"] for e in errs_bad}, f"Expected reject for {bad!r}")
 
+        # 4. Pure mathematical support-set gate (T >= |D|): [-2] 让胜 requires T >= 3
+        p_imp = _make_valid_payload()
+        p_imp["meta"]["sporttery_goal_line"] = "-2"
+        p_imp["picks"]["1x2_primary"] = "胜"
+        p_imp["picks"]["1x2_secondary"] = "平"
+        p_imp["picks"]["ah"] = "[-2] 让胜"
+        p_imp["picks"]["total_goals"] = "1球 / 2球"
+        _, _, _, errs_imp = _PACK.pack_payload(p_imp, repo_root=_REPO_ROOT)
+        self.assertIn("TOTAL_GOALS_AH_IMPOSSIBLE", {e["code"] for e in errs_imp})
+
+        p_imp["picks"]["total_goals"] = "2球 / 3球"
+        _, _, _, errs_ok3 = _PACK.pack_payload(p_imp, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ok3, [], f"Expected [-2] 让胜 + 2球/3球 (3:0) to pass, got: {errs_ok3}")
+
 
 if __name__ == "__main__":
     unittest.main()

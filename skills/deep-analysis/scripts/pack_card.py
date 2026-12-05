@@ -94,6 +94,28 @@ def _parse_sporttery_total_goals(raw_text: str) -> Optional[Tuple[int, int, str]
         return None
     b_lbl = "7+" if b == 7 else str(b)
     return a, b, f"{a}球 / {b_lbl}球"
+
+
+def _check_sporttery_total_goals_ah_support(ah_text: str, tg_a: int, tg_b: int) -> Optional[str]:
+    """Pure integer support-set theorem (T >= |D|): reject picks.total_goals impossible under Sporttery picks.ah."""
+    m_sp = _SPORTTERY_AH_RE.search(_clean_str(ah_text))
+    if not m_sp:
+        return None
+    hcap = int(m_sp.group(1).replace(" ", ""))
+    sp = m_sp.group(2)
+    min_t = 0
+    if (hcap <= -1 and sp == "让胜") or (hcap >= 1 and sp == "让负"):
+        min_t = abs(hcap) + 1
+    elif hcap != 0 and sp == "让平":
+        min_t = abs(hcap)
+    else:
+        return None
+    # Bucket 7 represents >=7 goals; for adjacent (a, b) with b == a + 1, parity T == |D| (mod 2) is always
+    # satisfiable once max_bucket >= min_t (if b == 7, unbounded >=7 always satisfies both parities).
+    max_t = 99 if tg_b == 7 else tg_b
+    if max_t < min_t:
+        return f"picks.ah ({ah_text}) mathematically requires total goals T >= {min_t}, which is impossible under picks.total_goals ({tg_a}球 / {'7+' if tg_b == 7 else tg_b}球)."
+    return None
 _TOP5_LEAGUE_RE = re.compile(
     r"^(?:五大联赛|英超|西甲|德甲|意甲|法甲|西班牙甲|英格兰超|德国甲|意大利甲|法国甲)(?:[\s\(\[（A-Za-z0-9]|$)"
     r"|\b(?:english )?premier league\b|\bla liga\b|\bbundesliga\b|\bligue 1\b|\bitalian serie a\b",
@@ -619,6 +641,7 @@ def pack_payload(
     if not ou_pick:
         _err("picks.ou", "MISSING_REQUIRED", "Missing machine-parseable picks.ou.", "Provide concise OU pick such as '首选小2.25; 次选小2.0'.")
     tg_pick = ""
+    tg_bounds: Optional[Tuple[int, int]] = None
     if not tg_raw:
         _err("picks.total_goals", "MISSING_REQUIRED", "Missing picks.total_goals (2 adjacent Sporttery goal buckets).", "Provide 2 adjacent Sporttery goal buckets from {0球..6球, 7+球}, e.g. '1球 / 2球' or '2球 / 3球'.")
     else:
@@ -626,6 +649,7 @@ def pack_payload(
         if tg_parsed is None:
             _err("picks.total_goals", "INVALID_TOTAL_GOALS_PICK", f"picks.total_goals must be 2 distinct adjacent Sporttery buckets from {{0球..6球, 7+球}}, got {tg_raw!r}.", "Use 2 adjacent buckets such as '0球 / 1球', '1球 / 2球', '2球 / 3球', or '6球 / 7+球'.")
         else:
+            tg_bounds = (tg_parsed[0], tg_parsed[1])
             tg_pick = tg_parsed[2]
     if conf_level not in VALID_CONFIDENCE:
         _err("picks.confidence", "INVALID_CONFIDENCE", f"confidence must be 高|中|低, got {conf_level!r}.", "Set picks.confidence to '高', '中', or '低'.")
@@ -669,6 +693,15 @@ def pack_payload(
                         f"picks.ah integer handicap ({pick_gl:+d}) does not match official meta.sporttery_goal_line ({sp_goal_line}).",
                         f"Rewrite picks.ah using the official goalLine [{sp_goal_line}] 让胜/让平/让负.",
                     )
+        if tg_bounds is not None:
+            tg_ah_err = _check_sporttery_total_goals_ah_support(ah_pick, tg_bounds[0], tg_bounds[1])
+            if tg_ah_err:
+                _err(
+                    "picks.total_goals",
+                    "TOTAL_GOALS_AH_IMPOSSIBLE",
+                    tg_ah_err,
+                    "Align picks.total_goals with picks.ah via tri-market joint support (T >= |D|, goal-processes-skellam.md §4.1).",
+                )
 
     # Gate 4: Four Conservation Laws pre-checks & non-echo dynamic constraint set check
     if dref.get("seven_tables_zero_truncation") is not True:

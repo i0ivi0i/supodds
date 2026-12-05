@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-12-05
+
+- **交付总表升级 8 列（新增「体彩总进球数」）与三盘联合总进球自洽约束（OKF v0.3）**：
+  - **8 列全链路契约升级**：在 [recommendation/SKILL.md](../../recommendation/SKILL.md)、[AGENTS.md](../../../AGENTS.md)、[03-裁决与交接](../references/03-%E8%A3%81%E5%86%B3%E4%B8%8E%E4%BA%A4%E6%8E%A5.md)、[pack_card.py](../scripts/pack_card.py)、[settle_day.py](../../post-review/scripts/settle_day.py) 与 [04-累计战绩与复盘总表](../../post-review/references/04-%E7%B4%AF%E8%AE%A1%E6%88%98%E7%BB%A9%E4%B8%8E%E5%A4%8D%E7%9B%98%E6%80%BB%E8%A1%A8.md) 新增第 5 列「总进球数」（体彩 8 档 `{0球..6球, 7+球}` 取 2 个相邻档）及独立 `体彩总进球` 账本行（自 `2026-12-05` 计账，100% 向后兼容旧卡）。
+  - **三盘联合总进球自洽规约（[goal-processes-skellam](features/goal-processes-skellam.md) §4.1）**：增补 `not:` 禁止盲抄大小球静态盘口线直填总进球，确立“先由 `1X2 + AH` 锁定净胜球支撑集 $\mathcal{D}$ → 再叠加大小球动态升降位移定高低侧 → 最后以整数比分恒等式 $T \ge |D|$ 强核自洽”三步规约；同步在 `pack_card.py` 接入纯数学支撑集硬门禁 `TOTAL_GOALS_AH_IMPOSSIBLE`（零魔数、严守 H2 脱敏与 2026-10-29 暂停独立泊松边界）。
+
 ## 2026-11-30
 
 - **Wiki 防过拟合微调（相对压平心法 + `0.0` 退盘压小对质 + 中浅盘全共识单调性修复 + 纯影子 `H9`）**：
