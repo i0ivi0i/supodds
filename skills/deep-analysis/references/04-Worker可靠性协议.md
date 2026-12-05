@@ -4,7 +4,7 @@
 
 ## 1. 状态机与紧凑回执
 
-- **批次状态**：`prepared -> dispatching -> draining -> complete | incomplete`（任一请求场次未完成有效热封存则必为 `incomplete`）。
+- **批次状态**：`prepared -> dispatching -> draining -> complete | incomplete`（任一请求场次未完成有效热封存则必为 `incomplete`）。**临开球早场独立优先流（Urgent Kickoff Split）**：当多场批次中存在距开球 `<= 1.5h` 的临开球早场与 `>= 3h` 晚场混排时，主会话须**优先独立完成早场的进货、推演、封存与战报先发**，严禁把临开球早场与数小时后的晚场捆绑等待，导致交付快照过时错过终局出清期。
 - **单场状态**：`not_started -> dispatched -> running -> ready_to_seal -> completed | retry_pending | blocked`（`blocked` 禁建契约卡；Worker 定稿直写本场专属分片 `cards/{matchId}.yaml` 置 `state: "ready_to_seal"`，主会话在官方完结验签后翻转为 `completed`）。
 - 每个 Worker 只处理一场，不嵌套派单；定稿后用原生 UTF-8 `write_file` 将单源紧凑 JSON 写入 `cards/{matchId}.yaml` 并调用 `py -3.13 skills/deep-analysis/scripts/pack_card.py --pack-inplace data/{销售日}/cards/{matchId}.yaml`（确定性预封签校验 + 规范 YAML 原子落盘），终态在对话中**仅转发脚本产出的 `<= 3 KB` 紧凑指针回执**（含 `card_path`、`worker_receipt`、`final_answer <= 2 KB`、`meta_index_row` 与 `eight_col_base`，**严禁在对话重复打印整卡 YAML**），由主会话完成 `finish_ontology_task` 并将 `cards/{matchId}.yaml` 的 `state` 与 `task_completion` 翻转为 `"completed"`/`"finish_ontology_task"`。
 

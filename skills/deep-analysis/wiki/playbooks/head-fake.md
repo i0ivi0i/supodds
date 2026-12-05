@@ -11,7 +11,7 @@ tags:
   - kalman-filter
 status: stable
 stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+generated: {by: "antigravity/ce-work", at: "2026-12-05T14:54:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -48,6 +48,9 @@ not:
   - term: 【本地策略】把赛前已知老伤号或无基本面支撑的局部高频脉冲当成真弃守理由
     why: 【本地策略】旧伤停是否已被定价须结合信息发布时间与后续报价核查。单庄脉冲本身无法识别持久方向。
     instead: "【本地策略】伤停名单本身不足以确认弃守；核查临盘 6 小时报价、首发确认时点、同盘口 Revert Ratio 与平博去水胜率，再与另外两端交叉比较（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。"
+  - term: 【本地策略】全周期在当前让球档从未站稳己方低水（<=0.90）且最新亚盘仍由对手方占据 >=5/7 低水（如主低客高 6/7），仅凭短时脉冲降幅误判假摔收网
+    why: 【本地策略】真正假摔收网需在同档位将上盘贴水压回 <=0.90 护盘；若 24–48h 反复升档皆悬满水退回，且最新仍由受让方全线占低水，实为上盘天花板阻力与双向锯齿洗盘，而非假摔护上盘（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
+    instead: "【本地策略】否决本树假摔护上盘定性，强制转入 [deep-water-resistance](deep-water-resistance.md) 与 [late-whipsaw-wash](late-whipsaw-wash.md) 核验受让方设防底线，严禁仅因单点 w_actual 略低于 w_fair 忽略 >=5/7 对手低水实证。"
 ---
 
 # 战法 01：假摔震仓做阻型（暂时偏移与持续位移）

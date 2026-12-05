@@ -2,7 +2,7 @@
   "boundary": {
     "strategy": "rolling_trajectory"
   },
-  "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-12-05/3003981.db",
+  "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_blind_005_closing/3003982.db",
   "evaluation": {
     "type": "llm_judge"
   },
