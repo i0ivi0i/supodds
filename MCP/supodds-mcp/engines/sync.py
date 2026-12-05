@@ -16,6 +16,7 @@ from .common import (
 )
 from .conformal import ConformalEngine
 from .context import enrich_ah_regime
+from .tri_goals import parse_sporttery_total_goals
 
 _DRAFT_LINE_RE = re.compile(
     r"^\*\s*\[(H\d+)\b.*?stale_after:\s*([0-9T:\-+Z]+)",
@@ -99,11 +100,11 @@ def sync_day_ledgers(
     bayesian_records: List[Dict[str, Any]] = []
 
     try:
-        card_tuples = list(iter_settled_prematch_cards(str(root), sales_date=sd))
+        card_tuples = list(iter_settled_prematch_cards(str(root), sales_date=sd, include_goals=True))
     except RuntimeError as exc:
         return {"status": "error", "error": {"error_code": "CARD_ITER_ERROR", "message": str(exc)}}
 
-    for mid, card_sd, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome in card_tuples:
+    for mid, card_sd, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome, ca_picks, score_pair in card_tuples:
         ko_iso = ko_dt.astimezone(BJ_TZ).isoformat()
         ct_iso = oc_dt.astimezone(BJ_TZ).isoformat()
         src_card = f"data/{card_sd}/cards/{mid}.yaml"
@@ -203,6 +204,33 @@ def sync_day_ledgers(
         for sh_item in (ws.get("shadow_candidates") or []):
             _maybe_add(sh_item, "shadow")
 
+        # Record Sporttery total-goals portfolio observation when card has frozen picks.total_goals + tri_goals market baseline.
+        tg_parsed = parse_sporttery_total_goals(clean_str(ca_picks.get("total_goals")))
+        tri_g = dec.get("tri_goals") if isinstance(dec.get("tri_goals"), dict) else {}
+        tg_p0 = tri_g.get("market_baseline_prob")
+        if tg_parsed is not None and isinstance(tg_p0, (int, float)) and not isinstance(tg_p0, bool) and 0.0 < float(tg_p0) < 1.0:
+            tg_a, tg_b, tg_lbl = tg_parsed
+            actual_b = min(int(score_pair[0]) + int(score_pair[1]), 7)
+            bayesian_records.append(
+                {
+                    "match_id": mid,
+                    "sales_date": card_sd,
+                    "kickoff_at": ko_iso,
+                    "cutoff_time": ct_iso,
+                    "entity_id": "portfolio:sporttery_goals",
+                    "direction": tg_lbl,
+                    "p_baseline": round(float(tg_p0), 6),
+                    "hit": 1 if actual_b in (tg_a, tg_b) else 0,
+                    "observation_role": "primary",
+                    "league": league,
+                    "league_tier": league_tier,
+                    "ah_tier_and_refund": ah_regime,
+                    "context_bucket": frozen_cb_raw,
+                    "source_card": src_card,
+                    "known_answer_replay": False,
+                }
+            )
+
     if conformal_records:
         c_res = ConformalEngine.record_outcomes(
             conformal_records,
@@ -245,12 +273,13 @@ def sync_day_ledgers(
         return {"status": "error", "stage": "health", "error": h_res.get("error")}
 
     portfolio_obj = None
+    goals_portfolio_obj = None
     playbooks_compact: List[Dict[str, Any]] = []
     drafts_by_status: Dict[str, List[str]] = {}
     for ent in h_res.get("entities") or []:
         etype = ent.get("entity_type")
         if etype == "portfolio":
-            portfolio_obj = {
+            p_compact = {
                 "entity_id": ent["entity_id"],
                 "n_obs": ent["n_obs"],
                 "hits": ent["hits"],
@@ -262,6 +291,10 @@ def sync_day_ledgers(
                 "cusum_drift_e": ent["cusum_drift_e"],
                 "advisory_status": ent["advisory_status"],
             }
+            if ent["entity_id"] == "portfolio:sporttery_goals":
+                goals_portfolio_obj = p_compact
+            else:
+                portfolio_obj = p_compact
         elif etype == "draft":
             st = str(ent.get("advisory_status") or "COLLECTING")
             if ent.get("n_obs", 0) == 0:
@@ -313,6 +346,7 @@ def sync_day_ledgers(
             "context_counts": h_res.get("context_counts"),
             "alerts": h_res.get("alerts"),
             "portfolio": portfolio_obj,
+            **({"sporttery_goals_portfolio": goals_portfolio_obj} if goals_portfolio_obj is not None else {}),
             "playbooks": playbooks_compact,
             "zero_obs_drafts": drafts_by_status,
         },

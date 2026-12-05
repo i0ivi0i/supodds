@@ -919,6 +919,29 @@ def pack_payload(
         _err("decision.conformal.alpha_target", "INVALID_ALPHA_TARGET", f"alpha_target must be a finite number or null, got {raw_alpha_target!r}.", "Set decision.conformal.alpha_target to 0.20.")
         alpha_target_val = 0.20
 
+    # Gate 7b: Optional decision.tri_goals (from infer_total_goals_tri_market)
+    tri_in = dec.get("tri_goals")
+    tri_out: Optional[Dict[str, Any]] = None
+    if tri_in is not None:
+        if not isinstance(tri_in, dict):
+            _err("decision.tri_goals", "INVALID_TRI_GOALS", "decision.tri_goals must be a dict when provided.", "Copy compact summary from infer_total_goals_tri_market or omit.")
+        else:
+            raw_mbp = tri_in.get("market_baseline_prob")
+            if not isinstance(raw_mbp, (int, float)) or isinstance(raw_mbp, bool) or not math.isfinite(float(raw_mbp)) or not (0.0 < float(raw_mbp) < 1.0):
+                _err("decision.tri_goals.market_baseline_prob", "INVALID_TRI_GOALS_BASELINE", f"market_baseline_prob must be strictly in (0, 1), got {raw_mbp!r}.", "Copy unconditional.all_pairs[picks.total_goals] (or recommended_summary.market_baseline_prob) from infer_total_goals_tri_market.")
+            else:
+                tri_out = {"market_baseline_prob": round(float(raw_mbp), 4)}
+                for k_str in ("unconditional_top1", "conditional_top1"):
+                    v_str = _clean_str(tri_in.get(k_str))
+                    if v_str:
+                        tri_out[k_str] = v_str
+                for k_num in ("implied_total", "fit_rmse"):
+                    v_num = tri_in.get(k_num)
+                    if isinstance(v_num, (int, float)) and not isinstance(v_num, bool) and math.isfinite(float(v_num)):
+                        tri_out[k_num] = round(float(v_num), 4 if k_num == "implied_total" else 5)
+                if isinstance(tri_in.get("shifted_by_ah"), bool):
+                    tri_out["shifted_by_ah"] = tri_in["shifted_by_ah"]
+
     # Gate 8: Falsifiers, premortem, col6_decode
     if not isinstance(falsifiers, list):
         _err("falsifiers", "MISSING_FALSIFIERS", "falsifiers must be a list containing F1 and F2.", "Provide F1 and F2 quantitative falsifier objects.")
@@ -1083,6 +1106,7 @@ def pack_payload(
                     },
                     "confidence": conf_level,
                     "conformal": conformal_out,
+                    **({"tri_goals": tri_out} if tri_out is not None else {}),
                 },
                 "ten_steps": ordered_steps,
                 "mechanism": {

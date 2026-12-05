@@ -41,6 +41,7 @@ from .context import (
 )
 from .devig import OoEpcCalculator, PoissonEngine
 from .sync import sync_day_ledgers
+from .tri_goals import TriMarketGoalEngine, parse_sporttery_total_goals
 
 __all__ = [
     "AH_TIERS",
@@ -59,6 +60,7 @@ __all__ = [
     "ConformalEngine",
     "OoEpcCalculator",
     "PoissonEngine",
+    "TriMarketGoalEngine",
     "_betacf",
     "_is_strict_finite_number",
     "_is_truthy_flag",
@@ -75,6 +77,7 @@ __all__ = [
     "normalize_context_bucket",
     "normalize_league_tier",
     "normalize_probs",
+    "parse_sporttery_total_goals",
     "parse_timestamp",
     "regularized_incomplete_beta",
     "resolve_context_parts",

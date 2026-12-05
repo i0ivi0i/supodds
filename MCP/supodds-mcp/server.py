@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import pathlib
 import sys
@@ -17,6 +18,7 @@ from engines import (  # noqa: E402
     ConformalEngine,
     OoEpcCalculator,
     PoissonEngine,
+    TriMarketGoalEngine,
     _betacf,
     _is_strict_finite_number,
     _is_truthy_flag,
@@ -41,7 +43,7 @@ except ImportError:
 mcp = FastMCP(
     name="supodds-mcp",
     description="Mathematical computation engine for sports betting odds devigging, score probability modeling, conformal calibration, and contextual Bayesian/e-process playbook selection.",
-    version="1.5.1",
+    version="1.6.0",
 )
 
 
@@ -239,6 +241,50 @@ def bayesian_select_playbooks(
 
 
 @mcp.tool()
+def infer_total_goals_tri_market(
+    euro_1x2: Union[List[float], Dict[str, float]],
+    ah_line: float,
+    ah_home_water: float,
+    ah_away_water: float,
+    ou_line: float,
+    ou_over_water: float,
+    ou_under_water: float,
+    ah_verdict: Optional[str] = None,
+    ou_delta_line: float = 0.0,
+    ou_delta_over_late: float = 0.0,
+    max_goals: int = 10,
+) -> dict:
+    """Jointly invert live 1X2 + Asian Handicap + Over/Under odds into 8-bucket Sporttery total-goal probabilities and AH-conditioned Bayesian posteriors.
+
+    Args:
+        euro_1x2: Pinnacle 1X2 decimal odds [h,d,a] (>1.0) or devigged probabilities summing to ~1.0.
+        ah_line: Asian Handicap line from home perspective (e.g. -2.5 home fav, +1.25 away fav, 0.0 pick'em).
+        ah_home_water: Home side Hong Kong net water (e.g. 0.99).
+        ah_away_water: Away side Hong Kong net water (e.g. 0.91).
+        ou_line: Over/Under total goals line (e.g. 2.5, 3.5, 4.25).
+        ou_over_water: Over side Hong Kong net water (e.g. 0.89).
+        ou_under_water: Under side Hong Kong net water (e.g. 0.99).
+        ah_verdict: Optional Sporttery handicap pick (e.g. '[-2] 让负', '[+1] 让负') to compute exact Bayesian conditional P(T=k | ah_verdict).
+        ou_delta_line: Optional full-cycle O/U line shift (latest - open) for diagnostic reporting.
+        ou_delta_over_late: Optional late Over water shift (delta_over_late) for diagnostic reporting.
+        max_goals: Truncation grid per team (default 10).
+    """
+    return TriMarketGoalEngine.infer(
+        euro_1x2=euro_1x2,
+        ah_line=ah_line,
+        ah_home_water=ah_home_water,
+        ah_away_water=ah_away_water,
+        ou_line=ou_line,
+        ou_over_water=ou_over_water,
+        ou_under_water=ou_under_water,
+        ah_verdict=ah_verdict,
+        ou_delta_line=ou_delta_line,
+        ou_delta_over_late=ou_delta_over_late,
+        max_goals=max_goals,
+    )
+
+
+@mcp.tool()
 def sync_day_ledgers(
     sales_date: str,
     repo_root: str,
@@ -265,6 +311,7 @@ def _cli_main() -> int:
     parser = argparse.ArgumentParser(add_help=True)
     parser.add_argument("--bootstrap-ledger", action="store_true")
     parser.add_argument("--bootstrap-bayesian-ledger", action="store_true")
+    parser.add_argument("--infer-tri-goals", action="store_true")
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--output", default="data/conformal_calibration.jsonl")
     parser.add_argument("--verify-ledger", default=None)
@@ -272,6 +319,18 @@ def _cli_main() -> int:
     parser.add_argument("--min-rows", type=int, default=50)
     args, _ = parser.parse_known_args()
 
+    if args.infer_tri_goals:
+        if hasattr(sys.stdin, "reconfigure"):
+            sys.stdin.reconfigure(encoding="utf-8-sig")
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        payload = json.loads(sys.stdin.read())
+        if isinstance(payload, list):
+            out = [TriMarketGoalEngine.infer(**item) for item in payload]
+        else:
+            out = TriMarketGoalEngine.infer(**payload)
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+        return 0
     if args.bootstrap_ledger:
         _, msg = ConformalEngine.bootstrap_from_repo(args.repo_root, args.output)
         print(msg)
@@ -294,11 +353,11 @@ def _cli_main() -> int:
 
 
 __all__ = [
-    "BayesianTrackerEngine", "ConformalEngine", "OoEpcCalculator", "PoissonEngine",
+    "BayesianTrackerEngine", "ConformalEngine", "OoEpcCalculator", "PoissonEngine", "TriMarketGoalEngine",
     "_betacf", "_is_strict_finite_number", "_is_truthy_flag", "beta_ppf",
     "bayesian_health_report", "bayesian_record_outcomes", "bayesian_select_playbooks",
     "conformal_predict_1x2", "conformal_record_outcomes",
-    "devig_oo_epc", "devig_oo_epc_batch", "evaluate_context", "mcp",
+    "devig_oo_epc", "devig_oo_epc_batch", "evaluate_context", "infer_total_goals_tri_market", "mcp",
     "normalize_ah_tier", "normalize_context_bucket", "normalize_league_tier",
     "os", "poisson_dixon_coles", "regularized_incomplete_beta", "select_playbooks",
     "sync_day_ledgers",

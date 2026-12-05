@@ -904,6 +904,30 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         _, _, _, errs_ok3 = _PACK.pack_payload(p_imp, repo_root=_REPO_ROOT)
         self.assertEqual(errs_ok3, [], f"Expected [-2] 让胜 + 2球/3球 (3:0) to pass, got: {errs_ok3}")
 
+        # 5. Optional decision.tri_goals pass-through & validation
+        p_tg = _make_valid_payload()
+        p_tg["decision"]["tri_goals"] = {
+            "market_baseline_prob": 0.4425,
+            "unconditional_top1": "2球 / 3球",
+            "conditional_top1": "1球 / 2球",
+            "implied_total": 2.41,
+            "fit_rmse": 0.00812,
+            "shifted_by_ah": True,
+        }
+        rcpt_tg, yaml_tg, _, errs_tg = _PACK.pack_payload(p_tg, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_tg, [], f"Expected valid decision.tri_goals to pass, got: {errs_tg}")
+        assert rcpt_tg is not None and yaml_tg is not None
+        parsed_tg = yaml.safe_load(yaml_tg)
+        self.assertAlmostEqual(
+            parsed_tg["announce"]["memory_summary"]["decision"]["tri_goals"]["market_baseline_prob"],
+            0.4425,
+            places=4,
+        )
+        p_tg_bad = _make_valid_payload()
+        p_tg_bad["decision"]["tri_goals"] = {"market_baseline_prob": 1.2}
+        _, _, _, errs_tg_bad = _PACK.pack_payload(p_tg_bad, repo_root=_REPO_ROOT)
+        self.assertIn("INVALID_TRI_GOALS_BASELINE", {e["code"] for e in errs_tg_bad})
+
 
 if __name__ == "__main__":
     unittest.main()

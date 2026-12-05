@@ -298,7 +298,7 @@ def atomic_write_ledger(path: pathlib.Path, rows: List[Dict[str, Any]], prefix: 
         raise
 
 
-def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None):
+def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None, include_goals: bool = False):
     """Yield validated settled prematch card tuples shared by ConformalEngine, BayesianTrackerEngine, and sync_day_ledgers."""
     try:
         import yaml  # Lazy import so online MCP stays 100% stdlib
@@ -398,4 +398,8 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
             hg, ag = scores_map[mid]
             outcome = "H" if hg > ag else ("D" if hg == ag else "A")
             seen_ids.add(mid)
-            yield mid, sales_date, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome
+            if include_goals:
+                ca_picks = ca.get("picks") if isinstance(ca.get("picks"), dict) else {}
+                yield mid, sales_date, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome, ca_picks, (hg, ag)
+            else:
+                yield mid, sales_date, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome

@@ -69,6 +69,7 @@ class BayesianTrackerEngine:
         "客不败": ((2, 1), ("A", "D")),
     }
     _PRIMARY_DIR_LABELS: Dict[str, str] = {"胜": "主胜", "平": "平", "负": "客胜"}
+    _GOALS_DIR_RE = re.compile(r"^[0-6]球\s*/\s*(?:[1-6]|7\+)球$")
 
     @staticmethod
     def resolve_ledger_path(ledger_path: Optional[str]) -> Tuple[Optional[pathlib.Path], Optional[dict]]:
@@ -442,8 +443,9 @@ class BayesianTrackerEngine:
 
             direction_val = clean_str(rec.get("direction"))
             if direction_val and direction_val not in cls._DIR_1X2_MAP:
-                skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "UNSUPPORTED_DIRECTION"})
-                continue
+                if not (norm_eid == "portfolio:sporttery_goals" and cls._GOALS_DIR_RE.match(direction_val)):
+                    skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "UNSUPPORTED_DIRECTION"})
+                    continue
 
             lt, at, cb = resolve_context_parts(
                 context_bucket=rec.get("context_bucket"),
