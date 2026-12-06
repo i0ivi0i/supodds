@@ -1,5 +1,18 @@
 # OKF Log
 
+## 2026-12-06
+
+- **半球临界生死盘（`|h|=0.5`）前后台自洽双通道勇敢推平解绑**：
+  - **通道 1 小球多流派压平解绑（[draw-compression-lock](playbooks/draw-compression-lock.md) §二 #4/§三 #3、[wiki/index](index.md) 路由 3）**：针对 `|h|=0.5` 无赢 1 球缓冲生死盘，确立当 `π_fav<=50.5%` + 亚盘热门低水 `<=1/7`（后台已站受让 `+0.5`）+ `O/U<=2.25`（或 `2.5` 小球 `<=0.82`）+ 多流派同步压平 + `mondrian_draw_alert=true` 且三端对质平局占优时，找回 Constantinou 前后台双盘自洽解绑，扶正【平】为 `1x2_primary`（原热门退次选、信心封顶「中」禁入稳健串；`|h|>=0.75` 或热门低水 `>=2/7` 严禁套用）；
+  - **通道 2 满水弃守高平真空解绑与早盘回吐免误杀（[false-favorite-trap](playbooks/false-favorite-trap.md) §四 ②、[SKILL.md](../SKILL.md) 步 9/工位 4–5）**：将 `Revert < 30%` 收敛为临盘 `<=3h` 且亚盘杀水 `<=0.94` 的真实回稳反证，明确距开球 `>3h` 或回吐后亚盘仍 `>=5/7` 满水 `>=1.00`、热门低水 `<=1/7` 且平博/必发双走弱 `<= -2.0pp`（叠加体彩剪刀差/高平真空 `>=3.90` + `mondrian_draw_alert=true` + VA 平局支配受让胜）时不阻断中浅盘解绑，勇敢扶正【平】为 `1x2_primary`（保留历史 `verified[]` 不自续期，严守 H2/H3/H4）。
+- **三处实盘取证外科手术（伤停去水防骗 / 无首发高危信心封顶 / 深盘满水与大小球反向撕裂条款）**：
+  - **伤停表结构去水（[01-看数与物理基准](../references/01-%E7%9C%8B%E6%95%B0%E4%B8%8E%E7%89%A9%E7%90%86%E5%9F%BA%E5%87%86.md) `Query #1`、[lineup-bayesian-dynamics](features/lineup-bayesian-dynamics.md) §1.2）**：在 `Query #1` 确定性新增派生列 `伤停状态分组`（区分 `复出(非缺阵)` / `出战待定` / `长期非伤停(资格/回避)` / `实质缺阵`，零丢行），明确仅计 `实质缺阵` 杜绝将复出主力误算进缺阵总数，并严禁以伤停叙事洗白大小球退档/升水或亚盘满水跨盘背离；
+  - **无首发极端伤停单场信心封顶与共形盲视防线（[deep-analysis/SKILL.md](../SKILL.md) 步 6/9、[03-裁决与交接](../references/03-%E8%A3%81%E5%86%B3%E4%B8%8E%E4%BA%A4%E6%8E%A5.md) W4）**：找回高危乱局风控，当 `阵容=0行` 且单边 `实质缺阵 >= 5` 或主客差 `>= 3` 时单场 `confidence` 强制封顶「中」，并明确静态 1X2 共形 `HIGH_CONVICTION` 严禁覆盖该封顶或三盘反向撕裂封顶；
+  - **深盘硬升满水 + 大小球反向走冷条款（[ou-handicap-divergence](playbooks/ou-handicap-divergence.md) §二 #4/§三、[deep-water-resistance](playbooks/deep-water-resistance.md) §二）**：当 $|h|\ge 1.25$ 临盘硬升挂 $\ge 1.04$ 超满水（$\ge 5/7$ 家）且同期主流大小球（$\ge 5/7$ 家）退档或大球拉升至 $\ge 0.98$ 压低小球时，禁用让球穿盘（如 `[-1] 让胜`）、转向受让下盘防线、单场信心封顶「中」并完成冷门三端对质（保留历史 `verified[]` 不自续期，严守 H2/H3/H4）。
+- **2026-12-05 英超 6 场全量赛后复盘结算与 `v1.6.0` 总进球首日验证**：
+  - **全量战绩落账**：6 场已推演英超全量完场结算——胜平负首选 `2/6 (33.3%)`、双选覆盖 `4/6 (66.7%)`、体彩让球 `1/6 (16.7%)`、体彩总进球 `4/6 (66.7% vs 市场基准 43.5%)`、2 串 1 `0/2`（两条均 1 红 1 黑；高熵 `|C|=3` 与客 12 伤无首发护栏成功挡掉 2 场最大冷门不入稳胆）；另 13 场非工单场次标 `[赛前未推演/不可评分]` 排除分母。
+  - **数学账本与漂移监控**：`sync_day_ledgers` 幂等同步 `conformal_calibration.jsonl`（`113` 行，`alpha_t=0.15`，覆盖 `80.9%`）与 `bayesian_tracker.jsonl`（`303` 行）；`portfolio:sporttery_goals` 首日 `4/6 (66.7%)` 显著跑赢市场基准（`p_beat_market=81.3%`, `HEALTHY`）；`portfolio:1x2_primary`（`58/113`, `cusum=5.01`）及 `head-fake`/`multi-book-consensus-collapse`/`tiered-defense-mismatch` 进入 `DRIFT_WATCH`（零 `DRIFT_ALERT`）；`015` 归因 `Gap-1`（早盘退档 + 17/20 欧升主 + 必发偏高下 `head-fake` 护主过重，累计同类未破改规前先留观测），`005`/`014`/`023` 归 `Noise`；`evolution_status` 报 `evolution_due=true (183/30)` 待主人审批；未执行 Git 提交。
+
 ## 2026-12-05
 
 - **交付总表升级 8 列（新增「体彩总进球数」）与三盘联合总进球自洽约束（OKF v0.3）**：

@@ -576,6 +576,9 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
         [
             ("9990001", "比赛信息", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "", "", 0, "", "", ""),
             ("9990001", "伤停", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "主队A", "伤停", 9, "球员甲", "前锋", "腿筋"),
+            ("9990001", "伤停", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "客队B", "伤停", 6, "球员乙", "中卫", "复出"),
+            ("9990001", "伤停", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "客队B", "伤停", 20, "球员丙", "后腰", "资格限制"),
+            ("9990001", "伤停", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "客队B", "伤停", 11, "球员丁", "边锋", "出战待定"),
             ("9990001", "阵容", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "主队A", "首发", 1, "门将甲", "门将", ""),
             ("9990001", "阵容", "示例联赛", "主队A", "客队B", "2026-11-15 22:00", "周日001", "2026-11-15", "客队B", "首发", 1, "门将乙", "门将", ""),
         ],
@@ -682,7 +685,7 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
 
 class TestSqlTemplatesEquivalence(unittest.TestCase):
     EXPECTED_COLS = [
-        ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因"],
+        ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因", "伤停状态分组"],
         ["比赛ID", "机构编号", "机构", "初盘主胜", "初盘平局", "初盘客胜", "初盘返还率(%)", "最新主胜", "最新平局", "最新客胜", "最新返还率(%)", "变盘次数", "初盘t0", "有效初盘t_liq", "主最低", "主最高", "平最低", "平最高", "客最低", "客最高", "最新已知t_latest", "非体彩主低客高", "非体彩主胜方向", "非体彩客胜方向", "非体彩近3h主胜方向", "非体彩近3h客胜方向"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘主水", "初盘客水", "同盘高水时间", "同盘最高上盘水", "谷点时间", "谷点上盘水", "谷点距最新h", "亚盘主低客高", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘上盘水", "最新让球方向", "最新时间", "最新盘口", "最新主水", "最新客水", "最新上盘水", "最新下盘水", "最新距开球h", "delta_w_late"],
         ["机构编号", "机构", "当前阶段变盘次数", "静态盘切片", "初盘时间", "初盘盘口", "初盘大球", "初盘小球", "同盘高水时间", "同盘最高大球", "谷点时间", "谷点大球", "谷点距最新h", "rebound_status", "前盘口收盘时间", "前盘口", "前盘口收盘大球", "最新时间", "最新盘口", "最新大球", "最新小球", "最新距开球h", "delta_over_late"],
@@ -721,6 +724,12 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     cur_results.append((cols, rows))
 
                 if phase == "prematch":
+                    # Q1 injury de-duplication column separates 复出 / 待定 / 资格限制 from 实质缺阵
+                    q1_by_name = {r[11]: dict(zip(cur_results[0][0], r)) for r in cur_results[0][1] if r[1] == "伤停"}
+                    self.assertEqual(q1_by_name["球员甲"]["伤停状态分组"], "实质缺阵")
+                    self.assertEqual(q1_by_name["球员乙"]["伤停状态分组"], "复出(非缺阵)")
+                    self.assertEqual(q1_by_name["球员丙"]["伤停状态分组"], "长期非伤停(资格/回避)")
+                    self.assertEqual(q1_by_name["球员丁"]["伤停状态分组"], "出战待定")
                     # Q2 CID 2: thin t0 -> liquid intraday t_liq; non-CID 2 rows emit None
                     q2_by_cid = {r[1]: dict(zip(cur_results[1][0], r)) for r in cur_results[1][1]}
                     self.assertLessEqual(len(q2_by_cid), 21)
@@ -758,6 +767,10 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                         ocols = [d[0] for d in ocur.description]
                         orows = ocur.fetchall()
                         ccols, crows = cur_results[idx]
+                        if idx == 0 and "伤停状态分组" in ccols and "伤停状态分组" not in ocols:
+                            drop_i = ccols.index("伤停状态分组")
+                            ccols = [c for i, c in enumerate(ccols) if i != drop_i]
+                            crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
                         if idx == 1:
                             for new_col in ("有效初盘t_liq", "非体彩近3h主胜方向", "非体彩近3h客胜方向"):
                                 if new_col in ccols and new_col not in ocols:

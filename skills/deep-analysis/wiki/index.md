@@ -49,7 +49,7 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 
 * [路由 1：热门欧赔下调而亚盘未跟进](playbooks/price-over-handicap.md) - 核对[同场欧亚折算](features/asian-handicap-euro-mapping.md)、主副盘和临盘修复。
 * [路由 2：中盘退档、临盘回踩或频繁摇水/极端高水](playbooks/head-fake.md) - 用[报价时序](features/odds-timeseries-dynamics.md)核对回吐、多家同步及末段反抽；相邻档位反复摇水或出现 >1.25 极端贴水见[剧烈摇水洗盘](playbooks/late-whipsaw-wash.md)。
-* [路由 3：均势退守或停在平半/平手且多家平赔绝对或相对压平](playbooks/draw-compression-lock.md) - 核对[让球结算](features/handicap-tier-taxonomy.md)、大小球和三端去水概率。累计概率校准见 [CORP](evaluation/corp-calibration-decomposition.md)。
+* [路由 3：均势退守/停在平半或平手、或半球临界(<=50.5%且热门低水<=1/7)配小球锁死与多流派压平](playbooks/draw-compression-lock.md) - 核对[让球结算](features/handicap-tier-taxonomy.md)、大小球和三端去水概率。累计概率校准见 [CORP](evaluation/corp-calibration-decomposition.md)。
 * [路由 4：热门深让高水或退盘，平博反抽且大小球走高](playbooks/false-favorite-trap.md) - 核对[条件性赔付敞口](features/bookmaker-io-and-biases.md)及[让球与大小球背离](playbooks/ou-handicap-divergence.md)。
 * [路由 5：深让与偏低大小球预期并存](playbooks/ou-handicap-divergence.md) - 按[总进球、净胜球与比分相容性](features/goal-processes-skellam.md)核查一球小胜、平局与大胜各端。
 * [路由 6：跳深盘挂高水、高平赔抬升或热门拥挤真空](playbooks/deep-water-resistance.md) - 用大小球和受让方防守检验冷平解释；低赔热门拥挤配高赔筹码真空见[高赔真空冷门](playbooks/reverse-inducement.md)，按[赔付敞口](features/bookmaker-io-and-biases.md)核实调水 θ 与注码假设。
