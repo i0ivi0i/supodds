@@ -1,0 +1,251 @@
+worker_receipt: { state: "completed", matchId: "3018889", evo_task_id: "task_3043650c7e0b45719755b8716df8211f", ontology_version: "ontology_v10", db_path: "data/2026-12-06/3018889.db", db_sha256: "a367b33a4d6f4c8d151cc60478996f14ca2b8d0e8402302394660676bd7fa515" }
+announce:
+  comprehensive_assessment:
+    match_header: 周日017 | 3018889 | 埃尔沃斯贝格 vs 斯图加特 | 开球 2026-12-07 00:30 | 分析 2026-12-06 20:59
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: '[+1] 让胜'
+      total_goals: 2球 / 3球
+      ou: 首选小3.5; 次选大3.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 29.3% / 平 23.2% / 负 47.5%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 按false-favorite-trap§四②中浅盘全共识解绑(6项硬条件全齐)解除客胜首选锁死，主胜居首、客胜退次选对冲，配合三盘联合反演锁定2球/3球与小3.5
+    - 客双中卫缺阵->19/20欧指升客+177/2跌5.3%-6.0%->7/7亚盘客满水1.00-1.13->触发§四②全共识解绑->主胜/客胜+[+1]让胜+2球/3球
+    doubts:
+    - 竞争解释为281 Bet365临盘回压客胜1.91暗示斯图加特进攻火力仍可硬穿，或Mondrian平局欠覆盖预警(z=-2.83)下高平4.15打出2:2冷平通杀胜负两头
+    contradictions:
+    - 欧-亚一致弃客，但3.5高线大球升满水与体彩1.70剪刀差(+7.5pp)存在跨市场张力；引Levitt净赔付敞口与Dmochowski实质调水θ纠偏，守半球受让底线
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: true
+    risks:
+    - 见F1/F2开关；六问：见全网弃客/恐错在2:2冷平或客反扑/3.5线平弱于主胜/矛盾在1129与281回压/证齐不停/15%压力下胜负双选配[+1]让胜已覆盖冷平
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3018889'
+      league: 德甲
+      homeTeam: 埃尔沃斯贝格
+      awayTeam: 斯图加特
+      kickoffTime: 2026-12-07 00:30
+      analysisTime: 2026-12-06 20:59
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 客让(+0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: 路由3/4/7/9命中4项，Bandit选false-favorite-trap主树+crushing-vig-suppression次席均指向客满水弃守与体彩剪刀差；draw-compression-lock因3.5大球线与高平4.15证伪，multi-book去泡沫因7/7满水证伪
+      context_bucket: top5:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/crushing-vig-suppression.md
+      shadow_candidates:
+      - page: playbooks/draw-compression-lock.md
+        direction: 平
+      - page: playbooks/multi-book-consensus-collapse.md
+        direction: 客胜
+    wiki_hits:
+    - role: primary
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 平博客赔2.07未下砸、亚盘7/7客满水1.00-1.13未压低、OU=3.5非小球、调水θ显著非去泡沫
+      trigger: 客让0.5临界π_客47.5%<=50.5%+19/20欧升客+177/2双弱+7/7客满水0/7低水+3.5大球
+      effect: 触发§四②中浅盘全共识解绑，解除客胜首选锁死，扶正主胜为首选、客胜退次选，信心封顶中
+    - role: residual
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 已物理隔离1129且按OO-EPC去水对比；全周期C_客=-1非过渡区且亚盘客水1.08>=1.02
+      trigger: 体彩1129守1.70(去水55.0%,剪刀差+7.5pp)且马会432达52.45%，与平博47.5%反向背离
+      effect: 确认体制III逆向剪刀差顺热诱客，否决跟从零售低赔，强化后台[+1]让胜防线
+    - role: feature
+      page: features/de-vigging-oo-epc.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 采用supodds-mcp 8核OO-EPC解析去水，未心算或混入1129，且与亚盘/大小球三盘联审
+      trigger: 尖锐/交易所177/2客胜均跌-5.63pp，亚系均跌-3.79pp，领先池与零售商业形成阶梯差
+      effect: 锚定平博29.3%/23.2%/47.5%与8核47.9%共识，确认受让不败52.5%>50%底线
+    market_vector:
+      ah_line_water: t0 -0.5@1.01/0.81 -> t_ext -0.5/1@0.83/1.04(11-30) -> t_latest -0.5@0.86/1.08(47平博); 3皇冠0.85/1.04; 1澳彩0.83/1.01
+      euro_1x2: t0 3.57/4.36/1.81 -> t_ext 3.30/4.14/2.08 -> t_latest 3.31/4.15/2.07(177平博); 2必发3.4/4.2/2.1; 545皇冠3.25/4.1/2.04
+      ou_line_water: t0 3.5@0.88/0.92 -> t_ext 3.5@0.94(16:52) -> t_latest 3.5@1.01/0.90(47平博); 3皇冠3.5@0.99/0.89
+      tier_divergence: 尖锐/交易所(177客47.5%/2客47.4%)与亚系(80主2.75/客46.1%)同步弃客；商业281微回压1.91；体彩1129逆势守1.70(去水55.0%,剪刀差+7.5pp)
+      tension_scalars:
+        delta_p_pin: -5.98%(客) / +3.49%(主) / +2.49%(平)
+        revert_ratio: '3.7% | delta_w_late: +0.19(皇冠)/+0.13(澳彩)/+0.15(365) | delta_over_late: +0.07(平博)/+0.06(皇冠)'
+        ah_euro_gap: -0.024(47实1.08 vs 177公允1.104，属同步走弱被动抬高w_fair；主+0.5实0.86<公允0.906)
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_3043650c7e0b45719755b8716df8211f
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-06/3018889.db
+      db_sha256: a367b33a4d6f4c8d151cc60478996f14ca2b8d0e8402302394660676bd7fa515
+      odds_cutoff: '2026-12-06T20:48:33+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛1/伤停8/阵容0行valid_empty)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_3018889", count_event_id: "q1_3018889", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期(21/21 FULL)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3018889", count_event_id: "q2_3018889", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗M4(1x2d.js)", table: "欧指变盘", expected_rows: 70, observed_rows: 70, state: "present", event_id: "q7_3018889", count_event_id: "q7_3018889", result: "ok; truncated=false" }
+        - { dimension: "亚盘7CID外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3018889", count_event_id: "q3_3018889", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧全序列", table: "亚盘变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "q5_3018889", count_event_id: "q5_3018889", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3018889", count_event_id: "q4_3018889", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧全序列", table: "大小球变盘", expected_rows: 23, observed_rows: 23, state: "present", event_id: "q6_3018889", count_event_id: "q6_3018889", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3018889+2026-12-06 20:59
+        analysis_phase: prematch
+        odds_companies_time: 欧21/21(FULL)+亚7/7+大7/7齐备；最新行情截至2026-12-06 20:43（距开球3.8h）
+        injury_source: 球队基本情况表：比赛1行+伤停8行(主3实质/1待定,客3实质/1待定)+阵容0行(valid_empty)
+    decision:
+      context:
+        injury_verification: 阵容未发布(0行valid_empty)；实质缺阵主3人(米科尔森/塞弗特/坎贝尔)vs客3人(查沃特/杰尔奇双中卫+斯帕尔特)，双方各1待定
+        motivation: 德甲常规赛，升班马埃尔沃斯贝格主场迎战斯图加特，客队双中卫缺阵引发外围全线弃客
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 首选胜(主队受让独赢解绑扶正)，次选负(对冲47.5%客胜第一概率质量)
+        margin: 外围站主队+0.5受让低水(0.83-0.86)，映射体彩[+1]让胜(主不败52.5%)
+        total_goals: 三盘反演条件后验2球/3球居首(41.1%)且主流3.5大球升满水压小，选2球 / 3球配小3.5
+      probabilities:
+        home: 0.2931
+        draw: 0.2316
+        away: 0.4753
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.15
+        n_cal: 113
+        prediction_set:
+        - H
+        - A
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7662
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.300,0.385]/D[0.333,0.333]/A[0.370,0.409]
+        venn_abers_overlap: true
+      tri_goals:
+        market_baseline_prob: 0.3979
+        unconditional_top1: 3球 / 4球
+        conditional_top1: 2球 / 3球
+        implied_total: 3.6041
+        fit_rmse: 0.00121
+        shifted_by_ah: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让半球(-0.5,no_refund)中浅盘骨架；7/7客满水1.00-1.13且主低水7/7，47平博1.08系同步走弱被动抬高w_fair=1.104，主+0.5实0.86<公允0.906护主'
+      evidence: q3/q5_3018889:47平博t0 11-23 -0.5@1.01/0.81->11-30 -0.5/1@1.04->12-06 20:34 -0.5@0.86/1.08;皇冠delta_w_late=+0.19(8.3h)澳彩+0.13(6.9h)365+0.15(7.4h),same_line_trough_found
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，非体彩主低0/20但全周期主19降/1升、客1降/19升，近3h主17降/1升；177平博客跌-5.98%至47.5%且2必发跌-5.29%，8核共识47.9%'
+      evidence: q2/q7_3018889:177 t0 3.57/4.36/1.81->11-30 3.68/4.51/1.83->20:21 3.30/4.14/2.08->20:34 3.31/4.15/2.07(Revert 3.7%);2必发3.4/4.2/2.1;80澳彩主砸2.75;1129守1.70
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7稳守3.5开放大球线但6家变动全线推高大球至满水、压低小球至0.86-0.90，无退档下释放降温信号，叠加[+1]让胜条件后验指向小3.5与2球/3球'
+      evidence: q4/q6_3018889:47平博t0 3.5@0.88/0.92->16:52 0.94->19:28 1.01/0.90(delta_over_late=+0.07,2.6h,same_line_trough_found);皇冠0.99/0.89(+0.06);365 0.98/0.88(+0.05)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 德甲升班马主场迎战老牌强队斯图加特，公众易受Tversky小数定律与名气热手偏误驱动追客胜；按Grady升班马稀疏样本原则以庄家即时盘赔主权接管
+      evidence: q1_3018889:比赛信息确认3018889德甲埃尔沃斯贝格vs斯图加特(2026-12-07 00:30);无名气主导溢价保护，盘面全面向主队倾斜
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；实质缺阵主3vs客3(双中卫缺阵)，各1待定；贴标【定价已消化】，禁重复扣分'
+      evidence: q1_3018889:主实质缺阵#2左卫/#4中卫/#39右边锋(#10待定);客实质缺阵#24/#29双中卫+#47中前卫(#31待定);阵容0行属valid_empty
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚一致弃客，但3.5高线大球升满水与体彩1.70剪刀差(+7.5pp)存在跨市场张力；引Levitt净赔付敞口与Dmochowski实质调水θ纠偏，守半球受让底线'
+      evidence: devig_oo_epc_batch+q2/q3/q4:客让-0.5全网0/7低水+19/20欧升客证实调水θ>0；体彩1129去水55.0%显著背离平博47.5%，属零售滞后顺热
+    - step: 8
+      name: 变动
+      answer: 12-06 14:19起尖锐(177/47)、交易所(2)与亚系(80/545/1/3)同步砸低主胜、抬客满水并压小3.5水；仅281临盘20:19小幅回压1.91与1129孤立守1.70
+      evidence: q5/q6/q7_3018889:14:19-20:41平博客1.89->2.07、必发1.92->2.10、皇冠1.89->2.04、澳彩主3.12->2.75，亚盘客水同步由0.85升至1.04-1.08
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客让0.5满水弃守6条件全过触发中浅盘全共识解绑；3.5大球线+VA H[0.30,0.385]压过D[0.333]扶正主胜首选、客胜退次选，[+1]让胜+2/3球，信心封顶中'
+      evidence: conformal_predict_1x2(LAC=[H,A],VA_overlap=true,mondrian_draw_alert=true)+infer_total_goals_tri_market(条件2/3球41.1%,rmse=0.00121)
+    - step: 10
+      name: 风险
+      answer: 见F1/F2开关；六问：见全网弃客/恐错在2:2冷平或客反扑/3.5线平弱于主胜/矛盾在1129与281回压/证齐不停/15%压力下胜负双选配[+1]让胜已覆盖冷平
+      evidence: venn_abers_overlap=true、mondrian_draw_alert=true(z=-2.83)与阵容0行(valid_empty)共同约束单场信心为中，严禁作稳健串关胆
+    mechanism:
+      graph_genes: '[战法07:false-favorite-trap, 战法09:crushing-vig-suppression, U2:同步走弱被动抬高w_fair, 客让满水>=1.00警戒] | 演绎链：客让0.5满水弃守+19/20欧升客+体彩+7.5pp剪刀差->全共识解绑扶正主胜配[+1]让胜'
+      contract_card:
+        selection_and_exclusion: 后台站[+1]让胜(主不败52.5%)；三端对质中主胜29.3%(VA上限0.385、澳彩砸2.75)在3.5大球线优于平局23.2%(4.15高平稀释)故扶正主胜，客胜47.5%占最大质量且入LAC[H,A]保留次选
+        key_decision: 按false-favorite-trap§四②中浅盘全共识解绑(6项硬条件全齐)解除客胜首选锁死，主胜居首、客胜退次选对冲，配合三盘联合反演锁定2球/3球与小3.5
+        bookmaker_hypothesis: 【假设】在客队双中卫缺阵背景下，无注额账本假设国内零售与名气资金仍偏客胜，尖锐与亚系全网抬客满水1.08压主低水0.83系主动派发客热、防主队拿分
+        competing_explanation: 竞争解释为281 Bet365临盘回压客胜1.91暗示斯图加特进攻火力仍可硬穿，或Mondrian平局欠覆盖预警(z=-2.83)下高平4.15打出2:2冷平通杀胜负两头
+        net_payout_logic: 客让-0.5无1球缓冲，假设客热筹码集中且含本赔率达2.07-2.08，庄家若防客穿仓必杀低客水而非7/7推至1.00-1.13满水；主不败52.5%为净赔付甜点
+        evo_block: 【无违背·全量通过】21项severity=block全过；体彩1129(3.4/3.9/1.7,返87.8%,客去水55.0%)vs平博177(47.5%)剪刀差+7.5pp已隔离审计
+        derivation_chain: 客双中卫缺阵->19/20欧指升客+177/2跌5.3%-6.0%->7/7亚盘客满水1.00-1.13->触发§四②全共识解绑->主胜/客胜+[+1]让胜+2球/3球
+    falsifiers:
+    - id: F1
+      statement: 临盘首发公布后客队主力中卫复出且尖锐盘杀水回防客胜
+      metric: 平博47亚盘客水 & 平博177客胜欧赔
+      trigger: 开球前47客水回压<=0.90且177客胜回落<=1.88
+      deadline: 2026-12-07 00:15
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 临盘大小球退档至3.0/2.75且主流平赔断崖压低至<=3.60引发锁平
+      metric: 平博47大小球盘口 & 平博177平赔
+      trigger: 大小球退至<=3.0且177平赔跌破<=3.60
+      deadline: 2026-12-07 00:15
+      source: 大小球变盘/欧指变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为斯图加特凭借德甲强队进攻上限在客场强行打穿残阵防线，或双方在3.5大球格局下激战成2:2高比分冷平，触发Mondrian平局欠覆盖预警并通杀前台胜负双选。

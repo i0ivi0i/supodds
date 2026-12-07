@@ -1,5 +1,11 @@
 # OKF Log
 
+## 2026-12-07
+
+- **2026-12-06 英超+德甲 5 场全量赛后复盘结算与 `DRIFT_ALERT` 预警**：
+  - **全量战绩落账**：5 场工单全量完场结算——胜平负首选 `2/5 (40.0%)`（德甲 `2/2=100%`、英超 `0/3`；`017` 新版 `false-favorite-trap §四 ②` 解绑精准暴击 `3.31` 客让半球主胜 `5:2`）、双选覆盖 `4/5 (80.0%)`、体彩让球 `4/5 (80.0%)`、体彩总进球 `2/5 (40.0%)`、唯一博高赔 2 串 1（`埃尔沃斯贝格 胜 3.31 × 热刺vs阿森纳 平 3.54`）全中收米 `11.72` 倍（2 串 1 新账累计 ROI 跃升至 `+87.1%`，博高赔栏 `+138.2%`）；另 13 场非工单场次标 `[赛前未推演/不可评分]` 排除分母。
+  - **数学账本与漂移监控**：`sync_day_ledgers` 幂等同步 `conformal_calibration.jsonl`（`118` 行，`alpha_t=0.16`，覆盖 `80.85%`）与 `bayesian_tracker.jsonl`（`333` 行）；`portfolio:sporttery_goals` `6/11 (54.5% vs 市场基准 44.3%)` 保持 `HEALTHY`；`price-over-handicap`（`10/11`, `p_beat=98.9%`）与 `draw-compression-lock`（`4/6`, `p_beat=93.4%`）领跑，而 `multi-book-consensus-collapse`（`19/40`, `cusum=14.59`）与 `head-fake`（`16/33`, `cusum=9.64`）同步进入 **`DRIFT_ALERT`**（`010` 埃弗顿 `2:2` 归因 `Gap-3`：`multi-book-consensus-collapse` 以 `not:#1` 压制了 `draw-compression-lock` + `VA D [0.40,0.60]` 重叠锁平信号；`011`/`016` 归因 `Noise`）；`evolution_status` 报 `evolution_due=true (199/30)` 待主人审批；未修改策略文件、未执行 Git 提交。
+
 ## 2026-12-06
 
 - **半球临界生死盘（`|h|=0.5`）前后台自洽双通道勇敢推平解绑**：
