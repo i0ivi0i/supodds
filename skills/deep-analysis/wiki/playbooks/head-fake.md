@@ -11,7 +11,7 @@ tags:
   - kalman-filter
 status: stable
 stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-05T14:54:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-12-07T10:35:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -51,6 +51,9 @@ not:
   - term: 【本地策略】全周期在当前让球档从未站稳己方低水（<=0.90）且最新亚盘仍由对手方占据 >=5/7 低水（如主低客高 6/7），仅凭短时脉冲降幅误判假摔收网
     why: 【本地策略】真正假摔收网需在同档位将上盘贴水压回 <=0.90 护盘；若 24–48h 反复升档皆悬满水退回，且最新仍由受让方全线占低水，实为上盘天花板阻力与双向锯齿洗盘，而非假摔护上盘（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
     instead: "【本地策略】否决本树假摔护上盘定性，强制转入 [deep-water-resistance](deep-water-resistance.md) 与 [late-whipsaw-wash](late-whipsaw-wash.md) 核验受让方设防底线，严禁仅因单点 w_actual 略低于 w_fair 忽略 >=5/7 对手低水实证。"
+  - term: 【本地策略】处于贝叶斯 DRIFT_ALERT（或同桶负超额）状态且终盘热门低水 0/7、全网平局普涨/临盘倒戈时，仍凭中盘短暂升水震仓叙事强保热门独赢
+    why: 【本地策略】中盘回吐若未在终盘压出己方真实低水防线（<=0.90 且 >=2/7 低水），反与全网平局上涨及后台受让不败冲突，强行套用假摔护热会持续扩大漂移亏损。
+    instead: "【本地策略】撤出本树主据地位（仅记竞争解释），移交 [draw-compression-lock](draw-compression-lock.md) 与 [false-favorite-trap](false-favorite-trap.md) §四完成三端对质。"
 ---
 
 # 战法 01：假摔震仓做阻型（暂时偏移与持续位移）

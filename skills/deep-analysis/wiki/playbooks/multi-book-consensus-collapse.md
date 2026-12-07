@@ -9,7 +9,7 @@ tags:
   - anti-witch-hunt
 status: stable
 stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-28T05:35:00Z"}
+generated: {by: "antigravity/ce-work", at: "2026-12-07T10:35:00Z"}
 verified:
   - by: process:okf-v0.2-refactor-audit
     at: 2026-11-15T17:54:50.284Z
@@ -55,6 +55,9 @@ not:
   - term: 【本地策略】在非 0.0 让球盘中将同步走弱被动抬高 w_fair 误判为紧水去泡沫护主
     why: 【本地策略】优势方去水胜率下移会数学性推高分母外的公允净水，令主流满水或临盘升水机械呈现实水低于公允假象。
     instead: "【本地策略】非 0.0 让球盘若伴随领先池去水走弱与主流满水或临盘升水，排除本树去泡沫保护，唯一转交 [price-over-handicap](price-over-handicap.md) 核对判据并开放三端竞争。"
+  - term: 【本地策略】在平半或半球盘已满足锁平解绑共振（热门低水 0/7 且后台站受让端、配 VA 重叠/平局区间反超或反抽水共识跌破 50%）时，仍仅凭静态 w_actual <= w_fair 强保热门独赢
+    why: 【本地策略】平半打平吃上盘半水本就是静态公允水下的做市甜点，半球热门低水 0/7 且多机构反抽水共识跌破 50% 时后台已站受让不败；退化或低超额公允树不得以单点贴水残差反杀高胜率锁平树与 Venn-Abers/Mondrian 双重校准警报。
+    instead: "【本地策略】立即退出本树强保热门结论，移交 [draw-compression-lock](draw-compression-lock.md) §三 #1/#3 通道 0/1A/1B 执行前后台自洽与三端对质。"
 ---
 
 # 战法 10：欧亚折合公允均衡与剪刀差反向猎巫破局型
