@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import json
 import pathlib
@@ -1250,6 +1251,120 @@ class TestSportteryPureGoalLineIntegration(unittest.TestCase):
             _MOD._update_ledger_04(ledger_04, bundle, {"missed_primary": {}})
             updated_04 = ledger_04.read_text(encoding="utf-8")
             self.assertIn("| 体彩总进球 | 2 | 1 | 50.0% |", updated_04)
+
+
+class TestU8AuditDraftNormSameDayAbAndZeroDb(unittest.TestCase):
+    def test_zero_sqlite_or_db_reads_ast_invariant(self) -> None:
+        src = _SETTLE_PATH.read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    self.assertNotIn("sqlite", alias.name.lower())
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                self.assertNotIn("sqlite", node.module.lower())
+        self.assertNotIn("sqlite3", src)
+
+    def test_draft_path_normalization_advisory_lookup_and_audit_counters(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-12-08"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周二001 | 4100001 | 英超 | 主队甲 | 客队乙 | 2026-12-09 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周二002 | 4100002 | 英超 | 主队丙 | 客队丁 | 2026-12-09 03:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            # Card 1: matched=2 with advisory_lookup + drafts/H1.md shadow + va_top1_reversal=true + primary_feedback_applied
+            TestPureOddsGovernanceAudit._write_card(
+                cards,
+                "4100001",
+                "{ table: 'index.md#三', rows: 9, matched: 2, exploration_mode: 'advisory_lookup', context_bucket: 'top5:even_shallow', primary_feedback_applied: 'reversed_to_va_bayesian', shadow_candidates: [{ page: 'drafts/H1.md', direction: '平' }, { page: 'wiki/drafts/H3.md', direction: '主不败' }] }",
+                "{ tier: 'DUAL_NEEDED', set_size: 2, venn_abers_status: 'ok', venn_abers_overlap: true, va_top1_reversal: true }",
+                ca_va_line="venn_abers_overlap: true\n    va_top1_reversal: true",
+            )
+            # Card 2: matched=1 with not_required, no reversal, no primary feedback
+            TestPureOddsGovernanceAudit._write_card(
+                cards,
+                "4100002",
+                "{ table: 'index.md#三', rows: 9, matched: 1, exploration_mode: 'not_required' }",
+                "{ tier: 'HIGH_CONVICTION', set_size: 1, venn_abers_status: 'ok', venn_abers_overlap: false, va_top1_reversal: false }",
+                ca_va_line="venn_abers_overlap: false",
+            )
+
+            aud = _MOD.run_day(root, "2026-12-08", "audit")
+            self.assertEqual(aud["status"], "ok")
+            ga = aud["governance_audit"]
+            self.assertEqual(ga["matched_ge3_count"], 0)
+            self.assertEqual(ga["missing_bandit_ids"], [])
+            self.assertEqual(ga["draft_shadow_ids"], ["H1", "H3"])
+            self.assertEqual(ga["va_rev_cnt"], 1)
+            self.assertEqual(ga["pf_cov"], "1/2")
+            card_b_map = {c["id"]: c["b"] for c in aud["cards"]}
+            self.assertEqual(card_b_map, {"4100001": "advisory", "4100002": "na"})
+            card_va_rev_map = {c["id"]: c.get("va_rev") for c in aud["cards"]}
+            self.assertEqual(card_va_rev_map, {"4100001": True, "4100002": None})
+
+    def test_same_day_ab_summary_and_live_byte_guards(self) -> None:
+        # Synthetic same_day_ab verification (zero .db files in sandbox!)
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-12-08"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 周二001 | 4100011 | 英超 | 主队甲 | 客队乙 | 2026-12-09 03:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周二002 | 4100012 | 英超 | 主队丙 | 客队丁 | 2026-12-09 03:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            # Match 1: raw argmax=H (0.50), actual primary=D (平), outcome=D -> discordant, raw miss, actual hit
+            # Match 2: raw argmax=H (0.55), actual primary=H (胜), outcome=H -> concordant, both hit
+            for mid, p1, p2, probs_yaml in (
+                ("4100011", "平", "胜", "{ home: 0.50, draw: 0.30, away: 0.20 }"),
+                ("4100012", "胜", "平", "{ home: 0.55, draw: 0.25, away: 0.20 }"),
+            ):
+                (cards / f"{mid}.yaml").write_text(
+                    f"worker_receipt: {{ state: 'completed', matchId: '{mid}', last_tool: 'finish_ontology_task' }}\n"
+                    "announce:\n"
+                    "  comprehensive_assessment:\n"
+                    f"    picks: {{ 1x2_primary: '{p1}', 1x2_secondary: '{p2}', ah: '主队甲 -0.5', ou: '首选小2.5' }}\n"
+                    "    confidence: '中'\n"
+                    "  memory_summary:\n"
+                    f"    identity: {{ matchId: '{mid}', league: '英超', homeTeam: '主队甲', awayTeam: '客队乙', kickoffTime: '2026-12-09 03:00' }}\n"
+                    "    data_ref: { odds_cutoff: '2026-12-08T20:00:00+08:00', seven_tables_zero_truncation: true, constraints_failed: [], resolve_truncated: false }\n"
+                    f"    decision: {{ primary: '{p1}', secondary: '{p2}', probabilities: {probs_yaml}, conformal: {{}} }}\n"
+                    "    ten_steps: []\n",
+                    encoding="utf-8",
+                )
+            res = _MOD.run_day(root, "2026-12-08", "settle")
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(res["same_day_ab"], {"n": 2, "disc": 1, "raw_hits": 1, "act_hits": 2})
+            ab_bytes = len(json.dumps({"same_day_ab": res["same_day_ab"]}, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+            self.assertLessEqual(ab_bytes, 140)
+
+        # Live byte guards on real production dates
+        aud_1126 = _MOD.run_day(_REPO_ROOT, "2026-11-26", "audit")
+        self.assertEqual(aud_1126["status"], "ok")
+        aud_1126_bytes = len(json.dumps(aud_1126, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        self.assertLess(aud_1126_bytes, 5500)
+        self.assertEqual(aud_1126["governance_audit"]["va_rev_cnt"], 0)
+
+        for sdate in ("2026-12-02", "2026-12-07"):
+            if (_REPO_ROOT / "data" / sdate / "meta.md").is_file():
+                st = _MOD.run_day(_REPO_ROOT, sdate, "settle")
+                self.assertEqual(st["status"], "ok", f"settle failed on {sdate}")
+                self.assertIn("same_day_ab", st)
+                st_bytes = len(json.dumps(st, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+                self.assertLess(st_bytes, 8000, f"settle exceeded 8000 B on {sdate}: {st_bytes} B")
 
 
 if __name__ == "__main__":

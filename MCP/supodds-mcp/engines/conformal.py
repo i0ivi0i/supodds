@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import pathlib
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
+
+from .residual_model import load_residual_state, predict_residual_1x2
 
 from .common import (
     BJ_TZ,
@@ -143,6 +146,142 @@ class ConformalEngine:
 
         return round(min(results), 6), round(max(results), 6)
 
+    @classmethod
+    def _pav_venn_abers_binary_raw(cls, cal_pairs: List[Tuple[float, int]], test_score: float) -> Tuple[float, float]:
+        """Unsmoothed Inductive Venn-Abers via 1D Pool Adjacent Violators (exact blk_sum / blk_cnt)."""
+        base_grouped: Dict[float, List[float | int]] = {}
+        for s, y in cal_pairs:
+            grp = base_grouped.setdefault(float(s), [0.0, 0])
+            grp[0] += float(y)
+            grp[1] += 1
+        t_score = float(test_score)
+        base_grouped.setdefault(t_score, [0.0, 0])
+        sorted_keys = sorted(base_grouped.keys())
+
+        results: List[float] = []
+        for y_hyp in (0, 1):
+            stack: List[List[Any]] = []
+            for s_val in sorted_keys:
+                sum_y, cnt = base_grouped[s_val]
+                if s_val == t_score:
+                    stack.append([sum_y + float(y_hyp), cnt + 1, True])
+                else:
+                    stack.append([sum_y, cnt, False])
+                while len(stack) >= 2:
+                    prev_sum, prev_cnt, prev_test = stack[-2]
+                    curr_sum, curr_cnt, curr_test = stack[-1]
+                    if (prev_sum / prev_cnt) > (curr_sum / curr_cnt):
+                        stack.pop()
+                        stack[-1] = [prev_sum + curr_sum, prev_cnt + curr_cnt, prev_test or curr_test]
+                    else:
+                        break
+
+            p_raw = 0.5
+            for blk_sum, blk_cnt, has_test in stack:
+                if has_test:
+                    p_raw = blk_sum / blk_cnt
+                    break
+            results.append(p_raw)
+
+        return min(results), max(results)
+
+    @classmethod
+    def _va_multiclass_raw(
+        cls,
+        cal_rows: List[Dict[str, Any]],
+        test_probs: List[float],
+    ) -> Tuple[List[float], List[Tuple[float, float]]]:
+        """Compute unsmoothed 1-vs-rest [p0_raw, p1_raw] and Vovk-Petej (2014) normalized probabilities."""
+        raw_intervals: List[Tuple[float, float]] = []
+        p_bin: List[float] = []
+        for k, cname in enumerate(cls.CLASSES):
+            pairs = [(float(r["probs"][k]), 1 if r["outcome"] == cname else 0) for r in cal_rows]
+            p0_raw, p1_raw = cls._pav_venn_abers_binary_raw(pairs, test_probs[k])
+            raw_intervals.append((p0_raw, p1_raw))
+            denom = 1.0 - p0_raw + p1_raw
+            p_k = (p1_raw / denom) if denom > 0.0 else 0.5
+            p_bin.append(p_k)
+        total = sum(p_bin)
+        if total > 0.0:
+            va_probs = [p / total for p in p_bin]
+        else:
+            va_probs = [1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0]
+        return va_probs, raw_intervals
+
+    @staticmethod
+    def _multiclass_brier(probs: List[float], outcome_idx: int) -> float:
+        """Summed 3-class Brier score in [0, 2] matching repository standard."""
+        return sum((probs[k] - (1.0 if k == outcome_idx else 0.0)) ** 2 for k in range(3))
+
+    @staticmethod
+    def _multiclass_logloss(probs: List[float], outcome_idx: int) -> float:
+        """Multiclass cross-entropy log-loss."""
+        return -math.log(max(float(probs[outcome_idx]), 1e-15))
+
+    @classmethod
+    def _rolling_va_causal_eval(
+        cls,
+        causal_rows: List[Dict[str, Any]],
+        min_venn_abers: int,
+    ) -> Tuple[int, Optional[float], Optional[float]]:
+        """Evaluate unsmoothed multiclass VA causally over causal_rows having >= min_venn_abers strict priors."""
+        meta: List[Tuple[Optional[datetime], str, str, Dict[str, Any]]] = []
+        for r in causal_rows:
+            ko_dt = cls.parse_timestamp(r.get("kickoff_at"))
+            row_sd = str(r.get("sales_date", ""))
+            cutoff_bj = ko_dt.astimezone(cls.BJ_TZ).strftime("%Y-%m-%d") if ko_dt else row_sd
+            meta.append((ko_dt, row_sd, cutoff_bj, r))
+
+        va_brier_sum = 0.0
+        raw_brier_sum = 0.0
+        va_logloss_sum = 0.0
+        raw_logloss_sum = 0.0
+        n_eval = 0
+
+        for idx, (ko_dt, row_sd, cutoff_bj, row) in enumerate(meta):
+            deadline = (ko_dt - timedelta(hours=3)) if ko_dt is not None else None
+            priors: List[Dict[str, Any]] = []
+            for j, (p_ko, p_sd, _p_bj, p_row) in enumerate(meta):
+                if j == idx:
+                    continue
+                if ko_dt is not None:
+                    assert deadline is not None
+                    if p_ko is not None:
+                        if p_ko > deadline:
+                            continue
+                    elif not p_sd or not cutoff_bj or p_sd >= cutoff_bj:
+                        continue
+                elif row_sd:
+                    if not p_sd or p_sd >= row_sd:
+                        continue
+                else:
+                    continue
+                priors.append(p_row)
+
+            if len(priors) < min_venn_abers:
+                continue
+
+            raw_p = [float(x) for x in row["probs"]]
+            raw_sum = sum(raw_p)
+            if raw_sum <= 0.0:
+                continue
+            raw_p = [x / raw_sum for x in raw_p]
+            y_idx = cls.CLASSES.index(row["outcome"])
+
+            va_p, _ = cls._va_multiclass_raw(priors, raw_p)
+            va_brier_sum += cls._multiclass_brier(va_p, y_idx)
+            raw_brier_sum += cls._multiclass_brier(raw_p, y_idx)
+            va_logloss_sum += cls._multiclass_logloss(va_p, y_idx)
+            raw_logloss_sum += cls._multiclass_logloss(raw_p, y_idx)
+            n_eval += 1
+
+        if n_eval < 10:
+            return n_eval, None, None
+
+        brier_delta = (va_brier_sum - raw_brier_sum) / n_eval
+        logloss_delta = (va_logloss_sum - raw_logloss_sum) / n_eval
+        return n_eval, brier_delta, logloss_delta
+
     @staticmethod
     def _unready_venn_abers(min_required: int, note: str) -> Dict[str, Any]:
         return {
@@ -158,7 +297,71 @@ class ConformalEngine:
             "runner_up_strict_dominance": None,
             "runner_up_overlap": None,
             "runner_up_vs_raw_second_reversal": None,
+            "va_calibrated_probs": None,
+            "va_top1_class": None,
+            "va_top1_vs_raw_top1_reversal": None,
+            "va_top1_margin": None,
+            "va_interval_width_max": None,
+            "va_strict_top1_dominance": None,
+            "n_rolling_eval": None,
+            "va_rolling_brier_delta": None,
+            "va_rolling_logloss_delta": None,
+            "va_primary_feedback_eligible": False,
         }
+
+    @classmethod
+    def _attach_residual_model(
+        cls,
+        result: Dict[str, Any],
+        norm_probs: List[float],
+        ledger_path: pathlib.Path,
+        market_features: Optional[Dict[str, Any]],
+        residual_state_path: Optional[str],
+        cutoff_dt: Optional[datetime] = None,
+        cutoff_sales_date: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        if market_features is None:
+            return result
+        env_state = os.environ.get("SPORTS_MATH_RESIDUAL_STATE", "").strip()
+        raw_rpath = (residual_state_path or "").strip()
+        if raw_rpath:
+            rpath = pathlib.Path(raw_rpath)
+        elif env_state:
+            rpath = pathlib.Path(env_state)
+        else:
+            rpath = ledger_path.parent / "residual_model_state.json"
+        state = load_residual_state(rpath)
+        if isinstance(state, dict) and state.get("max_kickoff_at"):
+            state_ko_dt = _parse_timestamp(state.get("max_kickoff_at"))
+            violated = False
+            if state_ko_dt is not None and cutoff_dt is not None:
+                if state_ko_dt > cutoff_dt - timedelta(hours=3):
+                    violated = True
+            elif state_ko_dt is not None and cutoff_sales_date:
+                state_date = state_ko_dt.astimezone(BJ_TZ).strftime("%Y-%m-%d")
+                if state_date >= cutoff_sales_date:
+                    violated = True
+            if violated:
+                raw_top1_idx = max(range(3), key=lambda k: (norm_probs[k], -k))
+                result["residual_model"] = {
+                    "status": "causal_cutoff_fallback",
+                    "residual_probs": [round(p, 6) for p in norm_probs],
+                    "residual_top1_class": cls.CLASSES[raw_top1_idx],
+                    "residual_vs_raw_reversal": False,
+                    "residual_feedback_eligible": False,
+                    "residual_health_state": "CAUSAL_CUTOFF_EXCEEDED",
+                    "active_dim": 0,
+                    "selected_lambda": None,
+                    "n_train": int(state.get("n_train", 0)),
+                    "param_drift_l2": state.get("param_drift_l2"),
+                    "state_max_kickoff_at": state.get("max_kickoff_at"),
+                    "state_path": str(rpath),
+                }
+                return result
+        res_block = predict_residual_1x2(norm_probs, market_features, state)
+        res_block["state_path"] = str(rpath)
+        result["residual_model"] = res_block
+        return result
 
     @classmethod
     def predict_1x2(
@@ -172,6 +375,8 @@ class ConformalEngine:
         min_cal: int = 20,
         min_class_cal: int = 15,
         min_venn_abers: int = 50,
+        market_features: Optional[Dict[str, Any]] = None,
+        residual_state_path: Optional[str] = None,
     ) -> dict:
         norm_probs, p_err = cls.normalize_probs(probs, context="probs")
         if p_err is not None:
@@ -244,29 +449,38 @@ class ConformalEngine:
             cls_counts[r["outcome"]] += 1
 
         if n_cal < min_cal:
-            return {
-                "status": "insufficient_calibration",
-                "algorithm": "LAC-Mondrian-ACI-VA",
-                "ledger_path": str(lpath),
-                "n_cal": n_cal,
-                "min_cal_required": min_cal,
-                "alpha_target": alpha_target,
-                "alpha_t": alpha_t,
-                "q_hat_lac": None,
-                "prediction_set": None,
-                "set_size": None,
-                "tier": None,
-                "mondrian": {
-                    "class_counts": cls_counts,
-                    "class_cov": {c: None for c in cls.CLASSES},
-                    "draw_under_coverage_z": None,
-                    "draw_under_coverage_alert": False,
+            assert norm_probs is not None
+            return cls._attach_residual_model(
+                {
+                    "status": "insufficient_calibration",
+                    "algorithm": "LAC-Mondrian-ACI-VA",
+                    "ledger_path": str(lpath),
+                    "n_cal": n_cal,
+                    "min_cal_required": min_cal,
+                    "alpha_target": alpha_target,
+                    "alpha_t": alpha_t,
+                    "q_hat_lac": None,
+                    "prediction_set": None,
+                    "set_size": None,
+                    "tier": None,
+                    "mondrian": {
+                        "class_counts": cls_counts,
+                        "class_cov": {c: None for c in cls.CLASSES},
+                        "draw_under_coverage_z": None,
+                        "draw_under_coverage_alert": False,
+                    },
+                    "venn_abers": cls._unready_venn_abers(
+                        min_venn_abers,
+                        "Marginal 1-vs-rest calibrated intervals (do not sum to 1.0).",
+                    ),
                 },
-                "venn_abers": cls._unready_venn_abers(
-                    min_venn_abers,
-                    "Marginal 1-vs-rest calibrated intervals (do not sum to 1.0).",
-                ),
-            }
+                norm_probs=norm_probs,
+                ledger_path=lpath,
+                market_features=market_features,
+                residual_state_path=residual_state_path,
+                cutoff_dt=cutoff_dt,
+                cutoff_sales_date=cutoff_sales_date,
+            )
 
         assert norm_probs is not None
         scores = [1.0 - float(r["probs"][cls.CLASSES.index(r["outcome"])]) for r in causal_rows]
@@ -327,6 +541,36 @@ class ConformalEngine:
             max_other_hi_cls = max(others, key=lambda c: (intervals[c][1], -cls.CLASSES.index(c)))
             gap = round(intervals[top1_cls][0] - intervals[max_other_hi_cls][1], 6)
             overlap = bool(intervals[top1_cls][0] <= intervals[max_other_hi_cls][1] + 1e-12)
+
+            va_probs_raw, raw_intervals = cls._va_multiclass_raw(causal_rows, norm_probs)
+            va_calibrated_probs = [round(p, 6) for p in va_probs_raw]
+            max_va = max(va_probs_raw)
+            top_va_candidates = [k for k in range(3) if max_va - va_probs_raw[k] <= 1e-9]
+            va_top1_idx = max(top_va_candidates, key=lambda k: (norm_probs[k], -k))
+            va_top1_cls = cls.CLASSES[va_top1_idx]
+            va_top1_rev = bool(va_top1_cls != top1_cls)
+            va_other_max = max(va_probs_raw[k] for k in range(3) if k != va_top1_idx)
+            va_top1_margin = round(max(0.0, va_probs_raw[va_top1_idx] - va_other_max), 6)
+            va_interval_width_max = round(max(p1 - p0 for p0, p1 in raw_intervals), 6)
+            va_other_max_hi_raw = max(raw_intervals[k][1] for k in range(3) if k != va_top1_idx)
+            va_strict_top1_dom = bool(raw_intervals[va_top1_idx][0] > va_other_max_hi_raw + 1e-12)
+
+            n_rolling_eval, raw_brier_delta, raw_logloss_delta = cls._rolling_va_causal_eval(
+                causal_rows,
+                min_venn_abers=min_venn_abers,
+            )
+            va_rolling_brier_delta = round(raw_brier_delta, 6) if raw_brier_delta is not None else None
+            va_rolling_logloss_delta = round(raw_logloss_delta, 6) if raw_logloss_delta is not None else None
+            va_primary_feedback_eligible = bool(
+                n_cal >= max(50, min_venn_abers)
+                and n_rolling_eval >= 10
+                and raw_brier_delta is not None
+                and raw_logloss_delta is not None
+                and raw_brier_delta <= 0.0
+                and raw_logloss_delta <= 0.0
+                and va_strict_top1_dom
+            )
+
             va_block: Dict[str, Any] = {
                 "status": "ok",
                 "min_required": min_venn_abers,
@@ -340,6 +584,16 @@ class ConformalEngine:
                 "runner_up_strict_dominance": runner_up_strict_dom,
                 "runner_up_overlap": runner_up_ov,
                 "runner_up_vs_raw_second_reversal": runner_up_rev,
+                "va_calibrated_probs": va_calibrated_probs,
+                "va_top1_class": va_top1_cls,
+                "va_top1_vs_raw_top1_reversal": va_top1_rev,
+                "va_top1_margin": va_top1_margin,
+                "va_interval_width_max": va_interval_width_max,
+                "va_strict_top1_dominance": va_strict_top1_dom,
+                "n_rolling_eval": n_rolling_eval,
+                "va_rolling_brier_delta": va_rolling_brier_delta,
+                "va_rolling_logloss_delta": va_rolling_logloss_delta,
+                "va_primary_feedback_eligible": va_primary_feedback_eligible,
             }
         else:
             va_block = cls._unready_venn_abers(
@@ -347,26 +601,34 @@ class ConformalEngine:
                 "Marginal 1-vs-rest Laplace-smoothed PAV intervals require >= 50 causal samples.",
             )
 
-        return {
-            "status": "ok",
-            "algorithm": "LAC-Mondrian-ACI-VA",
-            "ledger_path": str(lpath),
-            "n_cal": n_cal,
-            "window_size": win_cap,
-            "alpha_target": alpha_target,
-            "alpha_t": alpha_t,
-            "q_hat_lac": q_hat,
-            "prediction_set": pred_set,
-            "set_size": set_size,
-            "tier": tier,
-            "mondrian": {
-                "class_counts": cls_counts,
-                "class_cov": cls_cov,
-                "draw_under_coverage_z": draw_z,
-                "draw_under_coverage_alert": draw_alert,
+        return cls._attach_residual_model(
+            {
+                "status": "ok",
+                "algorithm": "LAC-Mondrian-ACI-VA",
+                "ledger_path": str(lpath),
+                "n_cal": n_cal,
+                "window_size": win_cap,
+                "alpha_target": alpha_target,
+                "alpha_t": alpha_t,
+                "q_hat_lac": q_hat,
+                "prediction_set": pred_set,
+                "set_size": set_size,
+                "tier": tier,
+                "mondrian": {
+                    "class_counts": cls_counts,
+                    "class_cov": cls_cov,
+                    "draw_under_coverage_z": draw_z,
+                    "draw_under_coverage_alert": draw_alert,
+                },
+                "venn_abers": va_block,
             },
-            "venn_abers": va_block,
-        }
+            norm_probs=norm_probs,
+            ledger_path=lpath,
+            market_features=market_features,
+            residual_state_path=residual_state_path,
+            cutoff_dt=cutoff_dt,
+            cutoff_sales_date=cutoff_sales_date,
+        )
 
     @classmethod
     def _replay_aci_rows(

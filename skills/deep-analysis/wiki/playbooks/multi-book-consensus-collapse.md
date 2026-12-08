@@ -3,61 +3,68 @@ type: Playbook
 title: 欧亚折合公允均衡与剪刀差反向猎巫破局型（Constantinou 跨市场对齐 & Hegarty 去泡沫回归）
 description: 【本地策略】核对平半盘口、欧指公允粗筛区间与零售去水差异，结合盘口时序和胜平负三端评估去泡沫或共识走弱。
 tags:
-  - fair-conversion
-  - de-bubbling
-  - sporttery-isolation
-  - anti-witch-hunt
+- fair-conversion
+- de-bubbling
+- sporttery-isolation
+- anti-witch-hunt
 status: stable
-stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-07T10:35:00Z"}
+stale_after: '2026-12-19T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-07T10:35:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-25T02:38:00Z"
-    method: "洲际杯赛实盘赛后归因核对（1场树命中1/1，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-26T02:05:00Z"
-    method: "洲际杯赛实盘赛后归因核对（4场方向命中3/4、1场Noise；1场残差核验，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-28T03:37:00Z"
-    method: "五大联赛与次级联赛实盘赛后归因核对（5场参与：主树方向命中2/4、2场Noise次选覆、1场临界让位残差，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-25T02:38:00Z'
+  method: 洲际杯赛实盘赛后归因核对（1场树命中1/1，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-26T02:05:00Z'
+  method: 洲际杯赛实盘赛后归因核对（4场方向命中3/4、1场Noise；1场残差核验，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-28T03:37:00Z'
+  method: 五大联赛与次级联赛实盘赛后归因核对（5场参与：主树方向命中2/4、2场Noise次选覆、1场临界让位残差，machine-confirmed，非人工审核）
 sources:
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-  - id: kaunitz_2017_mispricing
-    resource: https://arxiv.org/abs/1710.02824
-    title: "Kaunitz, Zhong & Kreiner — Beating the bookies with their own numbers - and how the online sports betting market is rigged"
-  - id: goto_2026_oo_epc
-    resource: https://arxiv.org/abs/2604.17194
-    title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
-  - id: macri_2025_dynamic
-    resource: https://arxiv.org/abs/2508.05891
-    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: kaunitz_2017_mispricing
+  resource: https://arxiv.org/abs/1710.02824
+  title: Kaunitz, Zhong & Kreiner — Beating the bookies with their own numbers - and how the online sports betting market is rigged
+- id: goto_2026_oo_epc
+  resource: https://arxiv.org/abs/2604.17194
+  title: 'Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models'
+- id: macri_2025_dynamic
+  resource: https://arxiv.org/abs/2508.05891
+  title: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 31
+  last_modified: '2026-12-06T12:47:42Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-24T12:18:16Z'
+  to: '2026-12-06T12:47:42Z'
 not:
-  - term: 【本地策略】仅凭终盘平手与热门胜率低于 39.5%，或仅凭平半贴水残差 +0.08，判为共识走弱
-    why: 【本地策略】仅有 h=0.0 且 π_fav<39.5% 不得触发共识走弱；必须同时核对临盘丢失己方低水优势（w_actual>=w_opp、w_actual>=1.00 或 w_actual>w_fair(0.0)），或确认赛前 24h 内新退至 0.0。早盘已落定 0.0、主水<客水且 w_actual<=w_fair(0.0) 属早盘去泡沫平衡护主。残差 Δ_AH-1X2 = w_actual - w_fair(-0.25) 达到 +0.08 仍只触发报价、去水与结算假设复核，不单独证明弃守；单一机构全周期 delta_p_pin 位移也不能越过跨派系核对。
-    instead: "【本地策略】同时核对同一时点主流盘口、平博去水三项概率与同场公允贴水。诊断多机构共识走弱前，先确认：(i) 非体彩 21-book 是否形成主低客高，且欧陆哨兵与交易所必发方向是否同步看弱或反向护主；(ii) 0.0 亚盘是否临盘失去己方低水优势，即 w_actual>=w_opp、w_actual>=1.00 或 w_actual>w_fair(0.0)，或在赛前 24h 内新退档；(iii) delta_w_late 是否来自距最新时间 <=24h 的临盘日内谷点。若早盘已稳定 0.0、主水<客水且 w_actual<=w_fair(0.0)，应保留去泡沫平衡护主解释，不得仅凭早盘退平手或 0.0 盘内低水小幅回弹（仍<0.96且<w_fair(0.0)）踢出第一概率项或强制反锁客胜。"
-  - term: 【本地策略】拿国内体彩被动杀水形成的剪刀差一票否决外围欧亚自洽正路
-    why: 【本地策略】体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
-    instead: "【本地策略】把外围亚盘平半、同场公允贴水与去水胜平负三端一并核对；若多端共同支持优势方，才保留其独赢候选。体彩报价单独作为一条证据，不能一票否决其他结果（参见 [crushing-vig-suppression](crushing-vig-suppression.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。"
-  - term: 【本地策略】把赛前 5 小时向全网共识均值正常收敛的商业庄赔率微调当成内幕崩盘
-    why: 【本地策略】多机构均值提供报价比较基准，单家向均值靠拢也可能只是报价修正。Kaunitz 未给出这里的收敛比例。
-    instead: 【本地策略】同时核对平博、主流欧亚方向和临盘持续性。赛前 6 小时是本地观察窗口。参见 [首发动态](../features/lineup-bayesian-dynamics.md)。
-  - term: 【本地策略】在非 0.0 让球盘中将同步走弱被动抬高 w_fair 误判为紧水去泡沫护主
-    why: 【本地策略】优势方去水胜率下移会数学性推高分母外的公允净水，令主流满水或临盘升水机械呈现实水低于公允假象。
-    instead: "【本地策略】非 0.0 让球盘若伴随领先池去水走弱与主流满水或临盘升水，排除本树去泡沫保护，唯一转交 [price-over-handicap](price-over-handicap.md) 核对判据并开放三端竞争。"
-  - term: 【本地策略】在平半或半球盘已满足锁平解绑共振（热门低水 0/7 且后台站受让端、配 VA 重叠/平局区间反超或反抽水共识跌破 50%）时，仍仅凭静态 w_actual <= w_fair 强保热门独赢
-    why: 【本地策略】平半打平吃上盘半水本就是静态公允水下的做市甜点，半球热门低水 0/7 且多机构反抽水共识跌破 50% 时后台已站受让不败；退化或低超额公允树不得以单点贴水残差反杀高胜率锁平树与 Venn-Abers/Mondrian 双重校准警报。
-    instead: "【本地策略】立即退出本树强保热门结论，移交 [draw-compression-lock](draw-compression-lock.md) §三 #1/#3 通道 0/1A/1B 执行前后台自洽与三端对质。"
+- term: 【本地策略】仅凭终盘平手与热门胜率低于 39.5%，或仅凭平半贴水残差 +0.08，判为共识走弱
+  why: 【本地策略】仅有 h=0.0 且 π_fav<39.5% 不得触发共识走弱；必须同时核对临盘丢失己方低水优势（w_actual>=w_opp、w_actual>=1.00 或 w_actual>w_fair(0.0)），或确认赛前 24h 内新退至 0.0。早盘已落定 0.0、主水<客水且 w_actual<=w_fair(0.0) 属早盘去泡沫平衡护主。残差 Δ_AH-1X2 = w_actual - w_fair(-0.25) 达到 +0.08 仍只触发报价、去水与结算假设复核，不单独证明弃守；单一机构全周期 delta_p_pin 位移也不能越过跨派系核对。
+  instead: 【本地策略】同时核对同一时点主流盘口、平博去水三项概率与同场公允贴水。诊断多机构共识走弱前，先确认：(i) 非体彩 21-book 是否形成主低客高，且欧陆哨兵与交易所必发方向是否同步看弱或反向护主；(ii) 0.0 亚盘是否临盘失去己方低水优势，即 w_actual>=w_opp、w_actual>=1.00 或 w_actual>w_fair(0.0)，或在赛前 24h 内新退档；(iii) delta_w_late 是否来自距最新时间 <=24h 的临盘日内谷点。若早盘已稳定 0.0、主水<客水且 w_actual<=w_fair(0.0)，应保留去泡沫平衡护主解释，不得仅凭早盘退平手或 0.0 盘内低水小幅回弹（仍<0.96且<w_fair(0.0)）踢出第一概率项或强制反锁客胜。
+- term: 【本地策略】拿国内体彩被动杀水形成的剪刀差一票否决外围欧亚自洽正路
+  why: 【本地策略】体彩封闭池防散户串关穿仓的被动降赔不代表外围做市商出货。
+  instead: 【本地策略】把外围亚盘平半、同场公允贴水与去水胜平负三端一并核对；若多端共同支持优势方，才保留其独赢候选。体彩报价单独作为一条证据，不能一票否决其他结果（参见 [crushing-vig-suppression](crushing-vig-suppression.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
+- term: 【本地策略】把赛前 5 小时向全网共识均值正常收敛的商业庄赔率微调当成内幕崩盘
+  why: 【本地策略】多机构均值提供报价比较基准，单家向均值靠拢也可能只是报价修正。Kaunitz 未给出这里的收敛比例。
+  instead: 【本地策略】同时核对平博、主流欧亚方向和临盘持续性。赛前 6 小时是本地观察窗口。参见 [首发动态](../features/lineup-bayesian-dynamics.md)。
+- term: 【本地策略】在非 0.0 让球盘中将同步走弱被动抬高 w_fair 误判为紧水去泡沫护主
+  why: 【本地策略】优势方去水胜率下移会数学性推高分母外的公允净水，令主流满水或临盘升水机械呈现实水低于公允假象。
+  instead: 【本地策略】非 0.0 让球盘若伴随领先池去水走弱与主流满水或临盘升水，排除本树去泡沫保护，唯一转交 [price-over-handicap](price-over-handicap.md) 核对判据并开放三端竞争。
+- term: 【本地策略】在平半或半球盘已满足锁平解绑共振（热门低水 0/7 且后台站受让端、配 VA 重叠/平局区间反超或反抽水共识跌破 50%）时，仍仅凭静态 w_actual <= w_fair 强保热门独赢
+  why: 【本地策略】平半打平吃上盘半水本就是静态公允水下的做市甜点，半球热门低水 0/7 且多机构反抽水共识跌破 50% 时后台已站受让不败；退化或低超额公允树不得以单点贴水残差反杀高胜率锁平树与 Venn-Abers/Mondrian 双重校准警报。
+  instead: '【本地策略】立即退出本树强保热门结论，移交 [draw-compression-lock](draw-compression-lock.md) §三 #1/#3 通道 0/1A/1B 执行前后台自洽与三端对质。'
 ---
 
 # 战法 10：欧亚折合公允均衡与剪刀差反向猎巫破局型

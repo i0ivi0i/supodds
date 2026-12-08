@@ -3,51 +3,61 @@ type: Playbook
 title: 欧亚背离高位出货型（Constantinou 跨市场均衡破裂）
 description: 【本地策略】欧指与亚盘定价出现分歧时，核算给定概率下的让球零期望贴水，并比较胜平负、亚盘与大小球三端以复核跨市场解释。
 tags:
-  - euro-ah-divergence
-  - shallow-cap
-  - distribution
-  - handicap-defense
-  - cross-market-arbitrage
-  - quarter-line-split
+- euro-ah-divergence
+- shallow-cap
+- distribution
+- handicap-defense
+- cross-market-arbitrage
+- quarter-line-split
 status: stable
-stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-30T03:00:00Z"}
+stale_after: '2026-12-29T04:36:31Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-11-30T03:00:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-26T02:05:00Z"
-    method: "洲际杯赛实盘赛后归因核对（1场not:#1排伪验证命中1/1，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-28T03:37:00Z"
-    method: "五大联赛实盘赛后归因核对（2场not:#1欧亚公允排伪与受让次选提示核验，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-26T02:05:00Z'
+  method: 洲际杯赛实盘赛后归因核对（1场not:#1排伪验证命中1/1，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-28T03:37:00Z'
+  method: 五大联赛实盘赛后归因核对（2场not:#1欧亚公允排伪与受让次选提示核验，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-08T04:36:31Z'
+  method: 样本外采纳台账历史回填核对（改写后采纳样本 7 场，累计采纳 12 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-  - id: goto_2026_oo_epc
-    resource: https://arxiv.org/abs/2604.17194
-    title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: goto_2026_oo_epc
+  resource: https://arxiv.org/abs/2604.17194
+  title: 'Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models'
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 12
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-27T13:00:48Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
-    why: 【假设数值算例】若让球胜、平、受让胜是 41.5%、28.0%、30.5%，则平半公允贴水约 1.072。实盘贴水须与当前同场公允值比较。
-    instead: "【本地策略】将 +0.08 仅作本地异常复核线索，不作反打阈值。先核对同场赔率来源、抽水去除方法及平局概率 p_D；四分盘另核对恰胜一球概率 p_{+1}。再比较胜平负主胜/平/客胜、亚盘各结算区间与大小球情景。只有跨市场证据共同支持受让方不败，才将其列为有条件候选；残差本身不证明套利、出货或方向（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
-  - term: 【本地策略】临盘 3h 内平博与皇冠亚盘补升一档并将贴水压入 <=0.85 低水
-    why: 【本地策略】临盘跨档补升和低水可能反映净胜球风险上调，但不是“欧亚背离归零”的恒等条件，也不能单独确定胜负方向。
-    instead: "【本地策略】把补档与压水作为反向证据，按同一时点比较胜平负三端、亚盘净胜球各结算区间及大小球情景；只有这些证据整体支持时，才转列真防正路候选（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
-  - term: 【本地策略】外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩单边低开
-    why: 【假设数值算例】若体彩与外围的理论返还率取 88% 和 97.5%，即使概率一致，报价仍会因抽水不同而有差别。
-    instead: "【本地策略】分别按同一机构与玩法核对欧亚抽水后再作比较；继续对质胜平负三端、亚盘结算及大小球线索，优势方独赢只在证据相对占优时列为条件性选择（参见 [multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。"
-  - term: 【本地策略】欧指热门赔率拉升且平博同步跟拉，但去水绝对胜率仍稳居榜首且亚盘坚守实盘低水（<=0.96 或己方低水 >=5/7）
-    why: 【本地策略】亚盘真紧水守盘将该走势留在去泡沫候选；唯当平博全周期走弱（delta_p_pin < 0 且回吐 < 30%）同时叠加主流亚盘挂 >=1.00 满水且己方低水 <4/7（退档计走弱）时，w_actual <= w_fair 仅系分母缩水导致的同步走弱被动抬高 w_fair，不再构成紧水护主。
-    instead: "【本地策略】先区分真紧水去泡沫与同步走弱被动抬高 w_fair：前者保留优势方候选；后者解除紧水护主保护锁，结合大小球（尤以 >=3.0 开放大球配防线减员）开放胜平负三端公平竞争首选（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。"
+- term: 【本地策略】在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
+  why: 【假设数值算例】若让球胜、平、受让胜是 41.5%、28.0%、30.5%，则平半公允贴水约 1.072。实盘贴水须与当前同场公允值比较。
+  instead: 【本地策略】将 +0.08 仅作本地异常复核线索，不作反打阈值。先核对同场赔率来源、抽水去除方法及平局概率 p_D；四分盘另核对恰胜一球概率 p_{+1}。再比较胜平负主胜/平/客胜、亚盘各结算区间与大小球情景。只有跨市场证据共同支持受让方不败，才将其列为有条件候选；残差本身不证明套利、出货或方向（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。
+- term: 【本地策略】临盘 3h 内平博与皇冠亚盘补升一档并将贴水压入 <=0.85 低水
+  why: 【本地策略】临盘跨档补升和低水可能反映净胜球风险上调，但不是“欧亚背离归零”的恒等条件，也不能单独确定胜负方向。
+  instead: 【本地策略】把补档与压水作为反向证据，按同一时点比较胜平负三端、亚盘净胜球各结算区间及大小球情景；只有这些证据整体支持时，才转列真防正路候选（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
+- term: 【本地策略】外围欧指与亚盘处于同档位公允折算区间内，仅国内体彩单边低开
+  why: 【假设数值算例】若体彩与外围的理论返还率取 88% 和 97.5%，即使概率一致，报价仍会因抽水不同而有差别。
+  instead: 【本地策略】分别按同一机构与玩法核对欧亚抽水后再作比较；继续对质胜平负三端、亚盘结算及大小球线索，优势方独赢只在证据相对占优时列为条件性选择（参见 [multi-book-consensus-collapse](multi-book-consensus-collapse.md) 与 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
+- term: 【本地策略】欧指热门赔率拉升且平博同步跟拉，但去水绝对胜率仍稳居榜首且亚盘坚守实盘低水（<=0.96 或己方低水 >=5/7）
+  why: 【本地策略】亚盘真紧水守盘将该走势留在去泡沫候选；唯当平博全周期走弱（delta_p_pin < 0 且回吐 < 30%）同时叠加主流亚盘挂 >=1.00 满水且己方低水 <4/7（退档计走弱）时，w_actual <= w_fair 仅系分母缩水导致的同步走弱被动抬高 w_fair，不再构成紧水护主。
+  instead: 【本地策略】先区分真紧水去泡沫与同步走弱被动抬高 w_fair：前者保留优势方候选；后者解除紧水护主保护锁，结合大小球（尤以 >=3.0 开放大球配防线减员）开放胜平负三端公平竞争首选（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）。
 ---
 
 # 战法 03：欧亚背离高位出货型（Constantinou 跨市场均衡破裂）

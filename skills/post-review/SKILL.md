@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<8 KB` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 含半场）+ 扁平单调 `mcp/supodds-mcp` `sync_day_ledgers`（1 调完成 Conformal + Bayesian 入账与紧凑 Health 体检，免手抄 30 条 JSON）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
+- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<5.5 KB` 严格零 `.db` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 严守零 `.db`，含半场与当日分歧快报）+ 扁平单调 `mcp/supodds-mcp` `sync_day_ledgers`（1 调完成 Conformal + Bayesian + `.db` 10 维三盘特征入库与 `market_vector_drift_warnings` 抽核 + 阻尼残差重训 + 全量 `N` 场双轨 A/B 主账与 `high_conviction_track` 只读辅账 + CORP `MCB/DSC` 三元防劣化健康体检）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
 
 ### 步骤 5～8：差量统计、8 列表报告与单写者落盘（归属 `references/02` & `04`）
 
@@ -56,7 +56,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 8.5：Wiki OKF v0.3 沉淀与 Evo 自进化闭环（归属 `references/03`）
 
-- 读取 `references/03-巡检与Evo环境.md`：单向沉淀经验至 `skills/deep-analysis/wiki/` 并增量同步 `graphify-out/graph.json`；调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（禁裸读轨迹 JSON），只要满足 **`evolution_due: true` 且 `new_trajectories >= 30`**（样本充足即刻触发，无需苦等 7 天）即全自动驱动 `EvolutionSession` 70/30 验证与晋升。
+- 读取 `references/03-巡检与Evo环境.md`：步骤 8.5.1 直接运行确定性维护脚本 `py -3.13 skills/post-review/scripts/okf_lifecycle.py --sync-day {D}` 自动完成抗洗白 OKF v0.3 元数据同步、`wiki/log.md` 倒序记录与官方 `validate.py --strict` 校验（触发改法信号时走 `--propose-delta --proposal-stdin` → 零回归盲测 + Walk-Forward 回执 → 审批后 `--finalize-proposal` 闭环）；若改动正文或完成提案收口则增量同步 `graphify-out/graph.json`；调用 `evolution_status(workspace="{CURRENT_WORKSPACE}/.evoontology")`（禁裸读轨迹 JSON），只要满足 **`evolution_due: true` 且 `new_trajectories >= 30`**（样本充足即刻触发，无需苦等 7 天）即全自动驱动 `EvolutionSession` 70/30 验证与晋升。
 
 ### 步骤 9：交互与定时推送
 

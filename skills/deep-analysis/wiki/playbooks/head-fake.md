@@ -3,57 +3,64 @@ type: Playbook
 title: 假摔震仓做阻型（暂时偏移与持续位移）
 description: 【本地策略】优势方中盘借利空题材退盘或挂满水制造弃守假象，临盘6小时断崖折返回踩初盘防线完成震仓赶筹。
 tags:
-  - head-fake
-  - transient-shock
-  - lineup-window
-  - reversion
-  - state-space-model
-  - kalman-filter
+- head-fake
+- transient-shock
+- lineup-window
+- reversion
+- state-space-model
+- kalman-filter
 status: stable
-stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-07T10:35:00Z"}
+stale_after: '2026-12-19T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-07T10:35:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-25T02:38:00Z"
-    method: "洲际杯赛实盘赛后归因核对（1场树命中1/1，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-26T02:05:00Z"
-    method: "洲际杯赛实盘赛后归因核对（1场not:#1残差排伪验证命中1/1，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-28T03:37:00Z"
-    method: "五大联赛与次级联赛实盘赛后归因核对（1场回吐护主命中1/1及3场not:#1排伪验证，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-25T02:38:00Z'
+  method: 洲际杯赛实盘赛后归因核对（1场树命中1/1，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-26T02:05:00Z'
+  method: 洲际杯赛实盘赛后归因核对（1场not:#1残差排伪验证命中1/1，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-28T03:37:00Z'
+  method: 五大联赛与次级联赛实盘赛后归因核对（1场回吐护主命中1/1及3场not:#1排伪验证，machine-confirmed，非人工审核）
 sources:
-  - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v2
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
-  - id: macri_2025_dynamic
-    resource: https://arxiv.org/abs/2508.05891
-    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
-  - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2505.21275v1
-    title: "Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
+- id: winkelmann_2026_anomaly
+  resource: https://arxiv.org/abs/2605.30209v2
+  title: 'Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football'
+- id: macri_2025_dynamic
+  resource: https://arxiv.org/abs/2508.05891
+  title: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction
+- id: bundesliga_2025_odds_info
+  resource: https://arxiv.org/abs/2505.21275v1
+  title: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 15
+  last_modified: '2026-12-06T12:46:47Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-24T12:18:16Z'
+  to: '2026-12-06T12:46:47Z'
 not:
-  - term: 【本地策略】Revert Ratio < 0.30 且终盘贴水 >= 1.02，或临盘末段反抽并使终盘贴水高于初盘
-    why: 【本地策略】低回吐、终盘高水与临盘反抽共同构成不利于“假摔收网”解释的线索；单个条件不决定真假，也不直接推出赛果方向。
-    instead: "【本地策略】复核同一机构、同一主盘口的初盘至终盘贴水，并对照胜平负三项去水概率、亚盘净胜球结算和大小球情景。只有三端证据共同支持走弱时，才把受让方不败列为有条件候选；冲突未解则保留不确定性（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
-  - term: 【本地策略】低流动性次级杯赛或友谊赛早盘孤立跳水
-    why: 【本地策略】浅资金池单笔注码即可造成水位失真，不具备主流联赛做市商中盘赶筹、临盘首发窗口收网的双向洗盘深度。
-    instead: "【本地策略】降低本战法解释权重，按均势或次级市场重新核对三端证据；样本不足时标为缺证（参见 [late-whipsaw-wash](late-whipsaw-wash.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。"
-  - term: 【本地策略】把赛前已知老伤号或无基本面支撑的局部高频脉冲当成真弃守理由
-    why: 【本地策略】旧伤停是否已被定价须结合信息发布时间与后续报价核查。单庄脉冲本身无法识别持久方向。
-    instead: "【本地策略】伤停名单本身不足以确认弃守；核查临盘 6 小时报价、首发确认时点、同盘口 Revert Ratio 与平博去水胜率，再与另外两端交叉比较（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。"
-  - term: 【本地策略】全周期在当前让球档从未站稳己方低水（<=0.90）且最新亚盘仍由对手方占据 >=5/7 低水（如主低客高 6/7），仅凭短时脉冲降幅误判假摔收网
-    why: 【本地策略】真正假摔收网需在同档位将上盘贴水压回 <=0.90 护盘；若 24–48h 反复升档皆悬满水退回，且最新仍由受让方全线占低水，实为上盘天花板阻力与双向锯齿洗盘，而非假摔护上盘（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
-    instead: "【本地策略】否决本树假摔护上盘定性，强制转入 [deep-water-resistance](deep-water-resistance.md) 与 [late-whipsaw-wash](late-whipsaw-wash.md) 核验受让方设防底线，严禁仅因单点 w_actual 略低于 w_fair 忽略 >=5/7 对手低水实证。"
-  - term: 【本地策略】处于贝叶斯 DRIFT_ALERT（或同桶负超额）状态且终盘热门低水 0/7、全网平局普涨/临盘倒戈时，仍凭中盘短暂升水震仓叙事强保热门独赢
-    why: 【本地策略】中盘回吐若未在终盘压出己方真实低水防线（<=0.90 且 >=2/7 低水），反与全网平局上涨及后台受让不败冲突，强行套用假摔护热会持续扩大漂移亏损。
-    instead: "【本地策略】撤出本树主据地位（仅记竞争解释），移交 [draw-compression-lock](draw-compression-lock.md) 与 [false-favorite-trap](false-favorite-trap.md) §四完成三端对质。"
+- term: 【本地策略】Revert Ratio < 0.30 且终盘贴水 >= 1.02，或临盘末段反抽并使终盘贴水高于初盘
+  why: 【本地策略】低回吐、终盘高水与临盘反抽共同构成不利于“假摔收网”解释的线索；单个条件不决定真假，也不直接推出赛果方向。
+  instead: 【本地策略】复核同一机构、同一主盘口的初盘至终盘贴水，并对照胜平负三项去水概率、亚盘净胜球结算和大小球情景。只有三端证据共同支持走弱时，才把受让方不败列为有条件候选；冲突未解则保留不确定性（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
+- term: 【本地策略】低流动性次级杯赛或友谊赛早盘孤立跳水
+  why: 【本地策略】浅资金池单笔注码即可造成水位失真，不具备主流联赛做市商中盘赶筹、临盘首发窗口收网的双向洗盘深度。
+  instead: 【本地策略】降低本战法解释权重，按均势或次级市场重新核对三端证据；样本不足时标为缺证（参见 [late-whipsaw-wash](late-whipsaw-wash.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- term: 【本地策略】把赛前已知老伤号或无基本面支撑的局部高频脉冲当成真弃守理由
+  why: 【本地策略】旧伤停是否已被定价须结合信息发布时间与后续报价核查。单庄脉冲本身无法识别持久方向。
+  instead: 【本地策略】伤停名单本身不足以确认弃守；核查临盘 6 小时报价、首发确认时点、同盘口 Revert Ratio 与平博去水胜率，再与另外两端交叉比较（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。
+- term: 【本地策略】全周期在当前让球档从未站稳己方低水（<=0.90）且最新亚盘仍由对手方占据 >=5/7 低水（如主低客高 6/7），仅凭短时脉冲降幅误判假摔收网
+  why: 【本地策略】真正假摔收网需在同档位将上盘贴水压回 <=0.90 护盘；若 24–48h 反复升档皆悬满水退回，且最新仍由受让方全线占低水，实为上盘天花板阻力与双向锯齿洗盘，而非假摔护上盘（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
+  instead: 【本地策略】否决本树假摔护上盘定性，强制转入 [deep-water-resistance](deep-water-resistance.md) 与 [late-whipsaw-wash](late-whipsaw-wash.md) 核验受让方设防底线，严禁仅因单点 w_actual 略低于 w_fair 忽略 >=5/7 对手低水实证。
+- term: 【本地策略】处于贝叶斯 DRIFT_ALERT（或同桶负超额）状态且终盘热门低水 0/7、全网平局普涨/临盘倒戈时，仍凭中盘短暂升水震仓叙事强保热门独赢
+  why: 【本地策略】中盘回吐若未在终盘压出己方真实低水防线（<=0.90 且 >=2/7 低水），反与全网平局上涨及后台受让不败冲突，强行套用假摔护热会持续扩大漂移亏损。
+  instead: 【本地策略】撤出本树主据地位（仅记竞争解释），移交 [draw-compression-lock](draw-compression-lock.md) 与 [false-favorite-trap](false-favorite-trap.md) §四完成三端对质。
 ---
 
 # 战法 01：假摔震仓做阻型（暂时偏移与持续位移）

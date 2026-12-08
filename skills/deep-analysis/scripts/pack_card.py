@@ -27,6 +27,17 @@ VALID_1X2 = frozenset({"胜", "平", "负"})
 VALID_CONFIDENCE = frozenset({"高", "中", "低"})
 VALID_PHASES = frozenset({"prematch", "live"})
 VALID_BANDIT_MODES = frozenset({"bayes_ucb", "contextual_ts"})
+VALID_ADVISORY_MODES = frozenset({"", "not_required", "advisory_lookup"})
+VALID_PRIMARY_FEEDBACK_APPLIED = frozenset({
+    "none",
+    "reinforced",
+    "reversed_to_va_bayesian",
+    "reversed_to_residual",
+    "conflict_capped",
+})
+VALID_CLASS_CODES = frozenset({"H", "D", "A"})
+_CLASSES_ORDERED: Tuple[str, str, str] = ("H", "D", "A")
+_CLASS_TO_CN: Dict[str, str] = {"H": "胜", "D": "平", "A": "负"}
 VALID_1X2_SHADOW_DIRS = frozenset({"主胜", "平", "客胜", "主不败", "客不败"})
 LEAGUE_TIERS = ("top5", "continental_cup", "national_team", "other_domestic")
 AH_TIERS = ("even_shallow", "mid", "deep")
@@ -407,6 +418,215 @@ def _validate_block_constraints(
 
 def _clean_shadow_dir(raw: Any) -> str:
     return re.sub(r"[（(][^）)]*[）)]$", "", _clean_str(raw)).strip()
+
+
+def _is_finite_num(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+
+
+def _validate_prob_triple(raw: Any) -> Optional[List[float]]:
+    if not isinstance(raw, (list, tuple)) or len(raw) != 3:
+        return None
+    vals: List[float] = []
+    for x in raw:
+        if not _is_finite_num(x):
+            return None
+        fv = float(x)
+        if fv < 0.0 or fv > 1.0:
+            return None
+        vals.append(fv)
+    if abs(sum(vals) - 1.0) > 1e-3:
+        return None
+    return [round(v, 6) for v in vals]
+
+
+def _normalize_playbook_id(raw: Any) -> str:
+    s = _clean_str(raw).replace("\\", "/").lstrip("/")
+    for prefix in ("./", "skills/deep-analysis/wiki/", "deep-analysis/wiki/", "wiki/"):
+        if s.startswith(prefix):
+            s = s[len(prefix):]
+    s = s.lstrip("/")
+    for sub in ("playbooks/", "drafts/"):
+        if s.startswith(sub):
+            s = s[len(sub):]
+    if s.endswith(".md"):
+        s = s[:-3]
+    return s.lower()
+
+
+def _get_tri_float(tri: Optional[Dict[str, Any]], key: str) -> Optional[float]:
+    if tri is None:
+        return None
+    v = tri.get(key)
+    return float(v) if _is_finite_num(v) else None
+
+
+def _get_tri_int(tri: Optional[Dict[str, Any]], key: str) -> Optional[int]:
+    if tri is None:
+        return None
+    v = tri.get(key)
+    if isinstance(v, int) and not isinstance(v, bool):
+        return v
+    if _is_finite_num(v) and float(v).is_integer():
+        return int(float(v))
+    return None
+
+
+def enforce_playbook_preconditions(
+    picks_1x2_primary: str,
+    picks_1x2_secondary: str,
+    norm_p: Optional[Tuple[float, float, float]],
+    market_vector: Dict[str, Any],
+    wiki_scan: Dict[str, Any],
+    wiki_hits: List[Dict[str, Any]],
+    contract_card: Dict[str, Any],
+    conformal_in: Dict[str, Any],
+    drift_alert_ids: List[str],
+    add_err: Any,
+) -> None:
+    """Gate 6b: deterministic zero-.db rule-precondition guard on self-reported card facts."""
+    tri_raw = market_vector.get("tri_market_features")
+    tri = tri_raw if isinstance(tri_raw, dict) else None
+
+    raw_argmax_cn = ""
+    max_prob = 0.0
+    if norm_p is not None:
+        raw_argmax_idx = max(range(3), key=lambda k: norm_p[k])
+        raw_argmax_cn = _CLASS_TO_CN[_CLASSES_ORDERED[raw_argmax_idx]]
+        max_prob = max(norm_p)
+
+    # Check 1: draw-compression-lock Channel 0 / 满锁平共振 draw-flip O/U precondition
+    hit_texts: List[str] = []
+    has_dcl_hit = False
+    for h in wiki_hits:
+        if _normalize_playbook_id(h.get("page")) == "draw-compression-lock":
+            has_dcl_hit = True
+        for hk in ("page", "trigger", "effect", "not_check"):
+            tv = _clean_str(h.get(hk))
+            if tv:
+                hit_texts.append(tv)
+    conflict_reason = _clean_str(wiki_scan.get("conflict_reason"))
+    key_decision = _clean_str(contract_card.get("key_decision"))
+    combined_text = " ".join([conflict_reason, key_decision, *hit_texts])
+    refs_ch0_phrase = bool(re.search(r"通道\s*0|满锁平共振|channel\s*0", combined_text, flags=re.IGNORECASE))
+    refs_dcl = has_dcl_hit or ("draw-compression-lock" in combined_text.lower())
+
+    if picks_1x2_primary == "平" and raw_argmax_cn and raw_argmax_cn != "平" and (refs_dcl or refs_ch0_phrase):
+        explicit_ch0 = bool(re.search(r"通道\s*0|channel\s*0", combined_text, flags=re.IGNORECASE))
+        cites_ch1b = bool(re.search(r"通道\s*1B|channel\s*1B", combined_text, flags=re.IGNORECASE))
+        cites_ch2 = bool(re.search(r"通道\s*2|channel\s*2", combined_text, flags=re.IGNORECASE))
+        ah_low_cnt = _get_tri_int(tri, "ah_fav_low_water_count")
+        ah_gap = _get_tri_float(tri, "ah_fair_water_gap")
+        dp_full = _get_tri_float(tri, "delta_p_fav_full")
+        dp_3h = _get_tri_float(tri, "delta_p_fav_3h")
+
+        ch1b_valid = (not explicit_ch0) and cites_ch1b and (tri is not None) and (ah_low_cnt == 0)
+        ch2_valid = (
+            (not explicit_ch0)
+            and cites_ch2
+            and (tri is not None)
+            and (
+                (ah_low_cnt == 0 and ((ah_gap is not None and ah_gap > 0.0) or (dp_full is not None and dp_full < 0.0) or (dp_3h is not None and dp_3h < 0.0)))
+                or (ah_gap is not None and ah_gap >= 0.06)
+            )
+        )
+        if not (ch1b_valid or ch2_valid):
+            ou_line = _get_tri_float(tri, "ou_line")
+            ou_under = _get_tri_float(tri, "ou_under_water")
+            ou_ok = (
+                ou_line is not None
+                and ou_under is not None
+                and (
+                    (ou_line <= 2.25 + 1e-9)
+                    or (abs(ou_line - 2.5) <= 1e-9 and ou_under <= 0.85 + 1e-9)
+                )
+            )
+            if not ou_ok:
+                detail = (
+                    "missing market_vector.tri_market_features (ou_line/ou_under_water)"
+                    if (tri is None or ou_line is None or ou_under is None)
+                    else f"ou_line={ou_line:g}, ou_under_water={ou_under:g}"
+                )
+                add_err(
+                    "market_vector.tri_market_features",
+                    "PLAYBOOK_PRECONDITION_VIOLATION",
+                    f"Draw-flip primary ('平' vs raw argmax '{raw_argmax_cn}') citing draw-compression-lock Channel 0 fails O/U precondition: {detail}.",
+                    "Provide tri_market_features with (ou_line <= 2.25) or (ou_line == 2.5 and ou_under_water <= 0.85), or cite valid Channel 1B (ah_fav_low_water_count=0) / Channel 2 abandonment, or keep raw OO-EPC argmax as 1x2_primary.",
+                )
+
+    # Check 2: Favorite >= 40% dropped from BOTH 1x2_primary and 1x2_secondary requires unbind proof
+    if (
+        norm_p is not None
+        and max_prob >= 0.40 - 1e-9
+        and picks_1x2_primary in VALID_1X2
+        and picks_1x2_secondary in VALID_1X2
+        and raw_argmax_cn not in (picks_1x2_primary, picks_1x2_secondary)
+    ):
+        ah_low_cnt = _get_tri_int(tri, "ah_fav_low_water_count")
+        dp_full = _get_tri_float(tri, "delta_p_fav_full")
+        dp_3h = _get_tri_float(tri, "delta_p_fav_3h")
+        physical_abandonment = (
+            tri is not None
+            and ah_low_cnt == 0
+            and ((dp_full is not None and dp_full < 0.0) or (dp_3h is not None and dp_3h < 0.0))
+        )
+        dual_math_resonance = (
+            conformal_in.get("va_primary_feedback_eligible") is True
+            and conformal_in.get("residual_feedback_eligible") is True
+        )
+        pfa = _clean_str(wiki_scan.get("primary_feedback_applied"))
+        has_unbind_path = pfa in {"reversed_to_va_bayesian", "reversed_to_residual"}
+        if not (tri is not None and has_unbind_path and (physical_abandonment or dual_math_resonance)):
+            reasons: List[str] = []
+            if tri is None:
+                reasons.append("missing tri_market_features")
+            if not has_unbind_path:
+                reasons.append(f"primary_feedback_applied={pfa!r} not in reversed_to_va_bayesian|reversed_to_residual")
+            if not (physical_abandonment or dual_math_resonance):
+                reasons.append("missing physical abandonment (ah_fav_low_water_count=0 & adverse Euro shift) and dual math-gate resonance")
+            add_err(
+                "picks.1x2_primary",
+                "FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF",
+                f"Market favorite '{raw_argmax_cn}' ({max_prob * 100:.1f}% >= 40%) excluded from both 1x2_primary ('{picks_1x2_primary}') and 1x2_secondary ('{picks_1x2_secondary}'): {'; '.join(reasons)}.",
+                "Retain the >=40% favorite in 1x2_primary/1x2_secondary, or supply tri_market_features + primary_feedback_applied in {reversed_to_va_bayesian, reversed_to_residual} with physical abandonment or dual VA+residual gate resonance.",
+            )
+
+    # Check 3: DRIFT_ALERT playbooks cannot hold role=='primary' or win conflict_winner over healthy playbooks
+    drift_norm_set = {_normalize_playbook_id(x) for x in drift_alert_ids if _normalize_playbook_id(x)}
+    if drift_norm_set:
+        offending: List[str] = []
+        healthy_pages: List[str] = []
+        residual_pages: List[str] = []
+        for h in wiki_hits:
+            pg = _clean_str(h.get("page"))
+            pnorm = _normalize_playbook_id(pg)
+            role = _clean_str(h.get("role")).lower()
+            if pnorm and pnorm not in drift_norm_set:
+                healthy_pages.append(pg)
+            if role == "primary" and pnorm in drift_norm_set:
+                offending.append(f"wiki_hits[primary]={pg}")
+            elif role == "residual" and pnorm:
+                residual_pages.append(pg)
+
+        cw_raw = _clean_str(wiki_scan.get("conflict_winner"))
+        cw_norm = _normalize_playbook_id(cw_raw)
+        if cw_norm in drift_norm_set:
+            offending.append(f"conflict_winner={cw_raw}")
+        elif cw_raw.lower() == "residual" and healthy_pages:
+            res_sel_raw = _clean_str(wiki_scan.get("residual_selected"))
+            res_cands = [*residual_pages, *([res_sel_raw] if res_sel_raw else [])]
+            for rc in res_cands:
+                if _normalize_playbook_id(rc) in drift_norm_set:
+                    offending.append(f"conflict_winner=residual({rc})")
+                    break
+
+        if offending:
+            add_err(
+                "wiki_scan.drift_alert_ids",
+                "DRIFT_ALERT_OVERRIDE_FORBIDDEN",
+                f"DRIFT_ALERT playbook(s) cannot serve as role='primary' or win conflict_winner: {', '.join(dict.fromkeys(offending))}.",
+                "Demote DRIFT_ALERT playbooks out of role='primary' and conflict_winner in favor of a non-drift HEALTHY playbook.",
+            )
 
 
 def _yaml_scalar(val: Any) -> str:
@@ -843,6 +1063,45 @@ def pack_payload(
             _err("wiki_scan.residual_selected", "MISSING_BANDIT_FIELD", f"matched={matched} requires non-empty residual_selected.", "Record the adopted residual playbook path.")
         if raw_shadows is None:
             _err("wiki_scan.shadow_candidates", "MISSING_BANDIT_FIELD", f"matched={matched} requires shadow_candidates as a list of {{page, direction}} objects.", "Set shadow_candidates to [] or structured [{page, direction}] objects.")
+    elif matched in (1, 2):
+        if exp_mode not in VALID_ADVISORY_MODES:
+            _err(
+                "wiki_scan.exploration_mode",
+                "INVALID_EXPLORATION_MODE",
+                f"matched={matched} requires exploration_mode in '', 'not_required', or 'advisory_lookup', got {exp_mode!r}.",
+                "Use exploration_mode='advisory_lookup' (with legal 12-bucket context_bucket) or 'not_required' for matched in (1, 2).",
+            )
+        if exp_mode == "advisory_lookup" and cb_val not in VALID_CONTEXT_BUCKETS:
+            _err(
+                "wiki_scan.context_bucket",
+                "INVALID_CONTEXT_BUCKET",
+                f"exploration_mode='advisory_lookup' requires valid 12-bucket context_bucket, got {cb_val!r}.",
+                "Record the legal 12-bucket context_bucket returned by bayesian_select_playbooks.",
+            )
+
+    raw_pfa = ws.get("primary_feedback_applied")
+    pfa_val = _clean_str(raw_pfa)
+    if raw_pfa is not None and pfa_val != "":
+        if pfa_val not in VALID_PRIMARY_FEEDBACK_APPLIED:
+            _err(
+                "wiki_scan.primary_feedback_applied",
+                "INVALID_PRIMARY_FEEDBACK_APPLIED",
+                f"wiki_scan.primary_feedback_applied must be one of {sorted(VALID_PRIMARY_FEEDBACK_APPLIED)}, got {pfa_val!r}.",
+                "Set wiki_scan.primary_feedback_applied to none|reinforced|reversed_to_va_bayesian|reversed_to_residual|conflict_capped.",
+            )
+
+    raw_drift = ws.get("drift_alert_ids")
+    drift_alert_ids: List[str] = []
+    if raw_drift is not None:
+        if not isinstance(raw_drift, list) or not all(isinstance(x, str) and x.strip() for x in raw_drift):
+            _err(
+                "wiki_scan.drift_alert_ids",
+                "INVALID_DRIFT_ALERT_IDS",
+                "wiki_scan.drift_alert_ids must be a list of non-empty strings.",
+                "Copy drift_alert_ids from bayesian_select_playbooks or set [].",
+            )
+        else:
+            drift_alert_ids = list(dict.fromkeys(x.strip() for x in raw_drift))
 
     if raw_shadows is not None and not isinstance(raw_shadows, list):
         _err("wiki_scan.shadow_candidates", "INVALID_SHADOW_CANDIDATES", "shadow_candidates must be a list.", "Use a list of {page, direction} dicts.")
@@ -873,7 +1132,7 @@ def pack_payload(
         _err("wiki_scan.rows", "INVALID_WIKI_ROWS", f"wiki_scan.rows must be a positive integer, got {raw_ws_rows!r}.", "Set wiki_scan.rows to 9 (matching wiki/index.md#三).")
         ws_rows_val = 9
 
-    if cb_val and cb_val not in VALID_CONTEXT_BUCKETS and not needs_bandit:
+    if cb_val and cb_val not in VALID_CONTEXT_BUCKETS and not needs_bandit and not (matched in (1, 2) and exp_mode == "advisory_lookup"):
         _err("wiki_scan.context_bucket", "INVALID_CONTEXT_BUCKET", f"Invalid wiki_scan.context_bucket={cb_val!r}.", "Use a valid 12-bucket key (<league_tier>:<ah_tier>) or omit when matched<=2.")
 
     ah_regime_str = _clean_str(regime.get("ah_tier_and_refund"))
@@ -918,6 +1177,128 @@ def pack_payload(
     else:
         _err("decision.conformal.alpha_target", "INVALID_ALPHA_TARGET", f"alpha_target must be a finite number or null, got {raw_alpha_target!r}.", "Set decision.conformal.alpha_target to 0.20.")
         alpha_target_val = 0.20
+
+    raw_argmax_class = _CLASSES_ORDERED[max(range(3), key=lambda k: norm_p[k])] if norm_p is not None else None
+    raw_va_probs = conf_in.get("va_calibrated_probs")
+    va_probs_clean: Optional[List[float]] = None
+    if raw_va_probs is not None:
+        va_probs_clean = _validate_prob_triple(raw_va_probs)
+        if va_probs_clean is None:
+            _err(
+                "decision.conformal.va_calibrated_probs",
+                "INVALID_VA_CALIBRATED_PROBS",
+                "va_calibrated_probs must be 3 finite floats in [0, 1] summing to 1.0 ± 1e-3.",
+                "Copy venn_abers.va_calibrated_probs directly from conformal_predict_1x2.",
+            )
+
+    raw_va_top1 = conf_in.get("va_top1_class")
+    va_top1_clean = _clean_str(raw_va_top1).upper() if raw_va_top1 is not None else ""
+    if raw_va_top1 is not None and va_top1_clean != "":
+        if va_top1_clean not in VALID_CLASS_CODES:
+            _err(
+                "decision.conformal.va_top1_class",
+                "INVALID_VA_TOP1_CLASS",
+                f"va_top1_class must be H|D|A, got {raw_va_top1!r}.",
+                "Copy venn_abers.va_top1_class ('H', 'D', or 'A') from conformal_predict_1x2.",
+            )
+
+    raw_va_rev = conf_in.get("va_top1_reversal")
+    va_rev_clean: Optional[bool] = None
+    if raw_va_rev is not None:
+        if not isinstance(raw_va_rev, bool):
+            _err(
+                "decision.conformal.va_top1_reversal",
+                "INVALID_VA_TOP1_REVERSAL",
+                f"va_top1_reversal must be a boolean, got {raw_va_rev!r}.",
+                "Set va_top1_reversal to boolean (va_top1_class != raw_oo_epc_argmax).",
+            )
+        else:
+            va_rev_clean = raw_va_rev
+            if va_top1_clean in VALID_CLASS_CODES and raw_argmax_class is not None:
+                exp_rev = va_top1_clean != raw_argmax_class
+                if va_rev_clean != exp_rev:
+                    _err(
+                        "decision.conformal.va_top1_reversal",
+                        "VA_TOP1_REVERSAL_MISMATCH",
+                        f"va_top1_reversal={va_rev_clean} conflicts with va_top1_class={va_top1_clean!r} vs raw_oo_epc_argmax={raw_argmax_class!r} (expected {exp_rev}).",
+                        "Set va_top1_reversal to match (va_top1_class != raw_oo_epc_argmax).",
+                    )
+
+    raw_va_elig = conf_in.get("va_primary_feedback_eligible")
+    va_elig_clean: Optional[bool] = None
+    if raw_va_elig is not None:
+        if not isinstance(raw_va_elig, bool):
+            _err(
+                "decision.conformal.va_primary_feedback_eligible",
+                "INVALID_VA_FEEDBACK_ELIGIBLE",
+                f"va_primary_feedback_eligible must be a boolean, got {raw_va_elig!r}.",
+                "Copy boolean venn_abers.va_primary_feedback_eligible from conformal_predict_1x2.",
+            )
+        else:
+            va_elig_clean = raw_va_elig
+
+    raw_res_probs = conf_in.get("residual_probs")
+    res_probs_clean: Optional[List[float]] = None
+    if raw_res_probs is not None:
+        res_probs_clean = _validate_prob_triple(raw_res_probs)
+        if res_probs_clean is None:
+            _err(
+                "decision.conformal.residual_probs",
+                "INVALID_RESIDUAL_PROBS",
+                "residual_probs must be 3 finite floats in [0, 1] summing to 1.0 ± 1e-3.",
+                "Copy residual_model.residual_probs directly from conformal_predict_1x2.",
+            )
+
+    raw_res_top1 = conf_in.get("residual_top1_class")
+    res_top1_clean = _clean_str(raw_res_top1).upper() if raw_res_top1 is not None else ""
+    if raw_res_top1 is not None and res_top1_clean != "":
+        if res_top1_clean not in VALID_CLASS_CODES:
+            _err(
+                "decision.conformal.residual_top1_class",
+                "INVALID_RESIDUAL_TOP1_CLASS",
+                f"residual_top1_class must be H|D|A, got {raw_res_top1!r}.",
+                "Copy residual_model.residual_top1_class ('H', 'D', or 'A') from conformal_predict_1x2.",
+            )
+
+    raw_res_elig = conf_in.get("residual_feedback_eligible")
+    res_elig_clean: Optional[bool] = None
+    if raw_res_elig is not None:
+        if not isinstance(raw_res_elig, bool):
+            _err(
+                "decision.conformal.residual_feedback_eligible",
+                "INVALID_RESIDUAL_FEEDBACK_ELIGIBLE",
+                f"residual_feedback_eligible must be a boolean, got {raw_res_elig!r}.",
+                "Copy boolean residual_model.residual_feedback_eligible from conformal_predict_1x2.",
+            )
+        else:
+            res_elig_clean = raw_res_elig
+
+    raw_res_hs = conf_in.get("residual_health_state")
+    res_hs_clean: Optional[str] = None
+    if raw_res_hs is not None:
+        if not isinstance(raw_res_hs, str):
+            _err(
+                "decision.conformal.residual_health_state",
+                "INVALID_RESIDUAL_HEALTH_STATE",
+                f"residual_health_state must be a string, got {raw_res_hs!r}.",
+                "Copy residual_model.residual_health_state string from conformal_predict_1x2.",
+            )
+        else:
+            res_hs_clean = _clean_str(raw_res_hs)
+
+    # Gate 6b: Deterministic playbook precondition guard (zero .db reads)
+    enforce_playbook_preconditions(
+        picks_1x2_primary=p1,
+        picks_1x2_secondary=p2,
+        norm_p=norm_p,
+        market_vector=mv,
+        wiki_scan=ws,
+        wiki_hits=wiki_hits_list,
+        contract_card=cc,
+        conformal_in=conf_in,
+        drift_alert_ids=drift_alert_ids,
+        add_err=_err,
+    )
 
     # Gate 7b: Optional decision.tri_goals (from infer_total_goals_tri_market)
     tri_in = dec.get("tri_goals")
@@ -999,8 +1380,12 @@ def pack_payload(
         ws_out["shadow_candidates"] = raw_shadows
     elif needs_bandit:
         ws_out["shadow_candidates"] = []
+    if pfa_val:
+        ws_out["primary_feedback_applied"] = pfa_val
+    if raw_drift is not None:
+        ws_out["drift_alert_ids"] = drift_alert_ids
 
-    conformal_out = {
+    conformal_out: Dict[str, Any] = {
         "status": conf_status,
         "method": _clean_str(conf_in.get("method") or "LAC-Mondrian-ACI-VA"),
         "alpha_target": alpha_target_val,
@@ -1015,6 +1400,22 @@ def pack_payload(
         "venn_abers_p_range": conf_in.get("venn_abers_p_range"),
         "venn_abers_overlap": ca_va_overlap,
     }
+    if va_probs_clean is not None:
+        conformal_out["va_calibrated_probs"] = va_probs_clean
+    if va_top1_clean:
+        conformal_out["va_top1_class"] = va_top1_clean
+    if va_rev_clean is not None:
+        conformal_out["va_top1_reversal"] = va_rev_clean
+    if va_elig_clean is not None:
+        conformal_out["va_primary_feedback_eligible"] = va_elig_clean
+    if res_probs_clean is not None:
+        conformal_out["residual_probs"] = res_probs_clean
+    if res_top1_clean:
+        conformal_out["residual_top1_class"] = res_top1_clean
+    if res_elig_clean is not None:
+        conformal_out["residual_feedback_eligible"] = res_elig_clean
+    if res_hs_clean:
+        conformal_out["residual_health_state"] = res_hs_clean
 
     card_doc: Dict[str, Any] = {
         "worker_receipt": worker_receipt,
@@ -1033,6 +1434,7 @@ def pack_payload(
                 "conformal_tier": ca_conf_tier,
                 "conformal_set_size": ca_conf_size,
                 "venn_abers_overlap": ca_va_overlap,
+                **({"va_top1_reversal": va_rev_clean} if va_rev_clean is not None else {}),
                 "risks": syn_bullets["risks"],
             },
             "memory_summary": {

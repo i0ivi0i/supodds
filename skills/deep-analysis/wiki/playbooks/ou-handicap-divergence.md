@@ -3,48 +3,58 @@ type: Playbook
 title: 大小球卡口诱空型（进球空间压缩与让平卡位）
 description: 【本地策略】亚盘深让与大小球报价空间不协调时，交叉核验净胜球、总进球及胜平负结算，比较一球小胜、平局和大胜等竞争解释。
 tags:
-  - ou-cap
-  - goal-space
-  - one-goal-margin
-  - feng-geometry
-  - skellam-parity
-  - bivariate-poisson
+- ou-cap
+- goal-space
+- one-goal-margin
+- feng-geometry
+- skellam-parity
+- bivariate-poisson
 status: stable
-stale_after: "2026-12-16T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-06T02:45:00Z"}
+stale_after: '2026-12-29T04:36:31Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-06T02:45:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-25T02:38:00Z"
-    method: "洲际杯赛实盘赛后归因核对（1场树失手0/1，单次待观察未超3次门槛，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-25T02:38:00Z'
+  method: 洲际杯赛实盘赛后归因核对（1场树失手0/1，单次待观察未超3次门槛，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-08T04:36:31Z'
+  method: 样本外采纳台账历史回填核对（改写后采纳样本 3 场，累计采纳 6 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
-  - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1604.03614v5
-    title: "Feng, Polson & Xu — The Market for English Premier League (EPL) Odds"
-  - id: egidi_2018_poisson_odds
-    resource: https://arxiv.org/abs/1802.08848
-    title: "Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores"
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
+- id: feng_2017_goals
+  resource: https://arxiv.org/abs/1604.03614v5
+  title: Feng, Polson & Xu — The Market for English Premier League (EPL) Odds
+- id: egidi_2018_poisson_odds
+  resource: https://arxiv.org/abs/1802.08848
+  title: Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 6
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-24T12:18:16Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】临盘平博与主流主盘大小球同步升档至 2.75/3.0 且大球贴水 <=0.88，仍套用本卡的进球空间压缩解释
-    why: 同步升档和大球低水是进球空间上调的反证线索，但不构成单一盘口一票否决。3.0 与 2.75 的结算边界不同：总进球恰为 3 时，3.0 走水；2.75 由 2.5 与 3.0 两注各半组成，大球赢半、小球输半。水位不会改变结算规则。高大球赔率可能反映该报价含水隐含的大球概率较低或高价阻大，不能代替三端核对。
-    instead: "【本地策略】将平博与主流主盘同步升档至 2.75/3.0 且大球贴水 <=0.88 记为反证线索；逐一按实际盘口核算总进球 3 球及相邻结果的结算，并与胜平负概率和亚盘净胜球风险三端对质。只把水位作为价格线索，不据此改写盘口结算边界或单独否决其他解释。"
-  - term: 【本地策略】亚盘为半一（-0.75）高水且欧指平赔 >=3.50 高悬，仅凭高平赔就直接单挑闷平或锁定优势方一球小胜
-    why: 【本地策略】-0.75 下净胜一球上盘赢半、平局全输；高平赔只是价格信息，不能单独证明平局概率或净胜一球最可能。应比较胜平负三种结果、让球各结算区间和大小球所示的总进球空间。
-    instead: "【本地策略】完成胜平负（主胜/平/客胜）、亚盘（全赢/赢半/走水/输半/全输，按盘口适用）及大小球结算三端比较后，若多源证据共同支持优势方净胜一球，才将其列作有条件的首选；同时保留平局、净胜两球以上及受让方不败的反证与风险边界（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。"
-  - term: 【本地策略】未核对总进球预期而在大小球 <=2.25 高水场次盲目博取让胜大穿或 3:1/4:0 大比分波胆
-    why: 【本地策略】在已知总进球不超过 2 的条件下，优势方净胜至少 2 球的唯一比分是 2:0。赛前大小球报价并不限制实际总进球。
-    instead: "【本地策略】把赛前大小球当作价格与市场预期线索，不视为实际总进球上限；比较胜平负三端、亚盘结算与大小球结算，再按证据列比分候选和反证（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。"
+- term: 【本地策略】临盘平博与主流主盘大小球同步升档至 2.75/3.0 且大球贴水 <=0.88，仍套用本卡的进球空间压缩解释
+  why: 同步升档和大球低水是进球空间上调的反证线索，但不构成单一盘口一票否决。3.0 与 2.75 的结算边界不同：总进球恰为 3 时，3.0 走水；2.75 由 2.5 与 3.0 两注各半组成，大球赢半、小球输半。水位不会改变结算规则。高大球赔率可能反映该报价含水隐含的大球概率较低或高价阻大，不能代替三端核对。
+  instead: 【本地策略】将平博与主流主盘同步升档至 2.75/3.0 且大球贴水 <=0.88 记为反证线索；逐一按实际盘口核算总进球 3 球及相邻结果的结算，并与胜平负概率和亚盘净胜球风险三端对质。只把水位作为价格线索，不据此改写盘口结算边界或单独否决其他解释。
+- term: 【本地策略】亚盘为半一（-0.75）高水且欧指平赔 >=3.50 高悬，仅凭高平赔就直接单挑闷平或锁定优势方一球小胜
+  why: 【本地策略】-0.75 下净胜一球上盘赢半、平局全输；高平赔只是价格信息，不能单独证明平局概率或净胜一球最可能。应比较胜平负三种结果、让球各结算区间和大小球所示的总进球空间。
+  instead: 【本地策略】完成胜平负（主胜/平/客胜）、亚盘（全赢/赢半/走水/输半/全输，按盘口适用）及大小球结算三端比较后，若多源证据共同支持优势方净胜一球，才将其列作有条件的首选；同时保留平局、净胜两球以上及受让方不败的反证与风险边界（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
+- term: 【本地策略】未核对总进球预期而在大小球 <=2.25 高水场次盲目博取让胜大穿或 3:1/4:0 大比分波胆
+  why: 【本地策略】在已知总进球不超过 2 的条件下，优势方净胜至少 2 球的唯一比分是 2:0。赛前大小球报价并不限制实际总进球。
+  instead: 【本地策略】把赛前大小球当作价格与市场预期线索，不视为实际总进球上限；比较胜平负三端、亚盘结算与大小球结算，再按证据列比分候选和反证（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
 ---
 
 # 战法 06：大小球卡口诱空型（进球空间压缩与让平卡位）

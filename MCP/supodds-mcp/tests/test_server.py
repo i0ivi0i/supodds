@@ -6,6 +6,7 @@ import importlib.util
 import json
 import math
 import pathlib
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -525,6 +526,240 @@ class TestConformalEngine(unittest.TestCase):
             self.assertEqual(r_aci["status"], "ok")
             self.assertNotEqual(r_aci["alpha_t"], 0.20)
             self.assertIsNotNone(r_aci["mondrian"]["draw_under_coverage_z"])
+
+    def test_va_unsmoothed_extreme_favorite_no_singleton_wall(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "extreme_fav.jsonl"
+            # 60 causal matches spanning away-favorite bins up to 0.85; test extreme favorite 0.93
+            recs = self._make_records(
+                60,
+                probs_fn=lambda i: (
+                    [0.05, 0.10, 0.85]
+                    if (i % 4) == 0
+                    else ([0.15, 0.20, 0.65] if (i % 4) in (1, 2) else [0.55, 0.25, 0.20])
+                ),
+                outcome_fn=lambda i: (
+                    "A"
+                    if (i % 4) == 0
+                    else (
+                        ("A" if (i % 12) != 1 else "D")
+                        if (i % 4) in (1, 2)
+                        else ("H" if (i % 8) == 3 else "D")
+                    )
+                ),
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.015, 0.055, 0.93],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "ok")
+            self.assertAlmostEqual(sum(va["va_calibrated_probs"]), 1.0, delta=1e-5)
+            # Unsmoothed Vovk-Petej avoids Laplace 2/3 singleton wall (~0.52 normalized)
+            self.assertGreater(va["va_calibrated_probs"][2], 0.80)
+            self.assertEqual(va["top1_class"], "A")
+            self.assertEqual(va["va_top1_class"], "A")
+            self.assertFalse(va["va_top1_vs_raw_top1_reversal"])
+            self.assertTrue(va["va_strict_top1_dominance"])
+            self.assertGreater(va["va_top1_margin"], 0.60)
+            self.assertGreaterEqual(va["va_interval_width_max"], 0.0)
+            self.assertLessEqual(va["va_interval_width_max"], 1.0)
+            # Backward-compatible Laplace intervals_1x2 still strictly inside (0, 1)
+            for c in ("H", "D", "A"):
+                lo, hi = va["intervals_1x2"][c]
+                self.assertTrue(0.0 < lo <= hi < 1.0)
+
+    def test_va_unsmoothed_happy_path_reversal_and_self_gate_ae1(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "reversal.jsonl"
+            # Systematically overestimates H (0.43) and underestimates D (0.34): realized 20% H, 60% D, 20% A
+            recs = self._make_records(
+                70,
+                probs_fn=lambda i: [0.43, 0.34, 0.23],
+                outcome_fn=lambda i: "D" if (i % 5) in (0, 1, 2) else ("H" if (i % 5) == 3 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs, ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.43, 0.34, 0.23],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "ok")
+            self.assertAlmostEqual(sum(va["va_calibrated_probs"]), 1.0, delta=1e-5)
+            self.assertEqual(va["top1_class"], "H")
+            self.assertEqual(va["va_top1_class"], "D")
+            self.assertTrue(va["va_top1_vs_raw_top1_reversal"])
+            self.assertEqual(va["n_rolling_eval"], 20)
+            self.assertIsNotNone(va["va_rolling_brier_delta"])
+            self.assertIsNotNone(va["va_rolling_logloss_delta"])
+            self.assertLessEqual(va["va_rolling_brier_delta"], 0.0)
+            self.assertLessEqual(va["va_rolling_logloss_delta"], 0.0)
+            self.assertTrue(va["va_strict_top1_dominance"])
+            self.assertTrue(va["va_primary_feedback_eligible"])
+
+    def test_va_self_gate_protective_lock_brier_and_logloss_degradation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # 1) Perfectly calibrated market: realized frequencies match stated probs exactly in every 10-match cycle
+            # By strict propriety of Brier/LogLoss, finite-sample 1D PAV perturbation degrades Brier (> 0) -> locked False
+            ledger_brier = pathlib.Path(td) / "calibrated_brier.jsonl"
+            cycle_outcomes = ["H", "H", "H", "H", "H", "D", "D", "D", "A", "A"]  # 50% H, 30% D, 20% A
+            recs_cal = self._make_records(
+                60,
+                probs_fn=lambda i: [0.50, 0.30, 0.20],
+                outcome_fn=lambda i: cycle_outcomes[i % 10],
+            )
+            _MOD.conformal_record_outcomes(recs_cal, ledger_path=str(ledger_brier))
+            res_brier = _MOD.conformal_predict_1x2(
+                [0.50, 0.30, 0.20],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_brier),
+            )
+            va_b = res_brier["venn_abers"]
+            self.assertEqual(va_b["status"], "ok")
+            self.assertEqual(va_b["n_rolling_eval"], 10)
+            self.assertGreater(va_b["va_rolling_brier_delta"], 0.0)
+            self.assertFalse(va_b["va_primary_feedback_eligible"])
+
+            # 2) LogLoss degrades (> 0) even when Brier improves (<= 0) -> protective lock must still hold
+            ledger_ll = pathlib.Path(td) / "logloss_degrades.jsonl"
+            # First 50 rows: 49 H, 1 D, 0 A at [0.60, 0.15, 0.25] -> VA drives p(A) near ~0.019
+            # Eval rows 50..59: 8 H + 2 A -> VA improves Brier on H (<= 0) but degrades LogLoss (> 0) on rare A upsets
+            recs_ll = self._make_records(
+                60,
+                probs_fn=lambda i: [0.60, 0.15, 0.25],
+                outcome_fn=lambda i: (
+                    ("D" if i == 0 else "H")
+                    if i < 50
+                    else ("A" if i in (50, 55) else "H")
+                ),
+            )
+            _MOD.conformal_record_outcomes(recs_ll, ledger_path=str(ledger_ll))
+            res_ll = _MOD.conformal_predict_1x2(
+                [0.60, 0.15, 0.25],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_ll),
+            )
+            va_ll = res_ll["venn_abers"]
+            self.assertEqual(va_ll["status"], "ok")
+            self.assertEqual(va_ll["n_rolling_eval"], 10)
+            self.assertTrue(va_ll["va_strict_top1_dominance"])
+            self.assertLessEqual(va_ll["va_rolling_brier_delta"], 0.0)
+            self.assertGreater(va_ll["va_rolling_logloss_delta"], 0.0)
+            self.assertFalse(va_ll["va_primary_feedback_eligible"])
+
+    def test_va_cold_start_invariance_n30(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "cold30.jsonl"
+            _MOD.conformal_record_outcomes(self._make_records(30), ledger_path=str(ledger))
+            res = _MOD.conformal_predict_1x2(
+                [0.64, 0.21, 0.15],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            va = res["venn_abers"]
+            self.assertEqual(va["status"], "unready")
+            self.assertIsNone(va["va_calibrated_probs"])
+            self.assertIsNone(va["va_top1_class"])
+            self.assertIsNone(va["va_top1_vs_raw_top1_reversal"])
+            self.assertIsNone(va["va_top1_margin"])
+            self.assertIsNone(va["va_interval_width_max"])
+            self.assertIsNone(va["va_strict_top1_dominance"])
+            self.assertIsNone(va["n_rolling_eval"])
+            self.assertIsNone(va["va_rolling_brier_delta"])
+            self.assertIsNone(va["va_rolling_logloss_delta"])
+            self.assertFalse(va["va_primary_feedback_eligible"])
+
+    def test_va_rolling_eval_boundary_under_10_and_strict_3h_causality(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # 1) n_cal = 59 -> n_rolling_eval = 9 < 10 -> deltas None, eligible False
+            ledger_59 = pathlib.Path(td) / "n59.jsonl"
+            recs_59 = self._make_records(
+                59,
+                probs_fn=lambda i: [0.43, 0.34, 0.23],
+                outcome_fn=lambda i: "D" if (i % 5) in (0, 1, 2) else ("H" if (i % 5) == 3 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs_59, ledger_path=str(ledger_59))
+            res_59 = _MOD.conformal_predict_1x2(
+                [0.43, 0.34, 0.23],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_59),
+            )
+            va_59 = res_59["venn_abers"]
+            self.assertEqual(va_59["status"], "ok")
+            self.assertIsNotNone(va_59["va_calibrated_probs"])
+            self.assertEqual(va_59["n_rolling_eval"], 9)
+            self.assertIsNone(va_59["va_rolling_brier_delta"])
+            self.assertIsNone(va_59["va_rolling_logloss_delta"])
+            self.assertFalse(va_59["va_primary_feedback_eligible"])
+
+            # 2) n_cal = 60 where last 12 matches share identical kickoff -> only 48 strict priors each -> n_rolling_eval = 0
+            ledger_simul = pathlib.Path(td) / "simul.jsonl"
+            recs_simul = self._make_records(
+                60,
+                probs_fn=lambda i: [0.43, 0.34, 0.23],
+                outcome_fn=lambda i: "D" if (i % 5) in (0, 1, 2) else ("H" if (i % 5) == 3 else "A"),
+            )
+            same_ko = datetime(2026, 11, 15, 20, 0, tzinfo=timezone(timedelta(hours=8)))
+            for idx in range(48, 60):
+                recs_simul[idx]["sales_date"] = same_ko.strftime("%Y-%m-%d")
+                recs_simul[idx]["kickoff_at"] = same_ko.isoformat()
+                recs_simul[idx]["cutoff_time"] = (same_ko - timedelta(hours=3)).isoformat()
+            _MOD.conformal_record_outcomes(recs_simul, ledger_path=str(ledger_simul))
+            res_simul = _MOD.conformal_predict_1x2(
+                [0.43, 0.34, 0.23],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_simul),
+            )
+            va_simul = res_simul["venn_abers"]
+            self.assertEqual(va_simul["status"], "ok")
+            self.assertEqual(va_simul["n_rolling_eval"], 0)
+            self.assertIsNone(va_simul["va_rolling_brier_delta"])
+            self.assertIsNone(va_simul["va_rolling_logloss_delta"])
+            self.assertFalse(va_simul["va_primary_feedback_eligible"])
+
+    def test_va_top1_tie_break_raw_probs_then_h_d_a(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            # 1) VA gives identical calibrated prob for H (25/60) and D (25/60) -> tie-break by raw norm_probs picks D
+            ledger_d = pathlib.Path(td) / "tiebreak_d.jsonl"
+            recs_d = self._make_records(
+                60,
+                probs_fn=lambda i: [0.34, 0.38, 0.28],
+                outcome_fn=lambda i: "H" if (i % 12) < 5 else ("D" if (i % 12) < 10 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs_d, ledger_path=str(ledger_d))
+            res_d = _MOD.conformal_predict_1x2(
+                [0.34, 0.38, 0.28],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_d),
+            )
+            va_d = res_d["venn_abers"]
+            self.assertAlmostEqual(va_d["va_calibrated_probs"][0], va_d["va_calibrated_probs"][1], places=6)
+            self.assertEqual(va_d["va_top1_class"], "D")
+            self.assertEqual(va_d["va_top1_margin"], 0.0)
+            self.assertFalse(va_d["va_top1_vs_raw_top1_reversal"])
+            self.assertFalse(va_d["va_strict_top1_dominance"])
+            self.assertFalse(va_d["va_primary_feedback_eligible"])
+
+            # 2) Equal VA probs AND equal raw probs for H and D -> tie-break by H > D > A picks H
+            ledger_h = pathlib.Path(td) / "tiebreak_h.jsonl"
+            recs_h = self._make_records(
+                60,
+                probs_fn=lambda i: [0.38, 0.38, 0.24],
+                outcome_fn=lambda i: "H" if (i % 12) < 5 else ("D" if (i % 12) < 10 else "A"),
+            )
+            _MOD.conformal_record_outcomes(recs_h, ledger_path=str(ledger_h))
+            res_h = _MOD.conformal_predict_1x2(
+                [0.38, 0.38, 0.24],
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger_h),
+            )
+            va_h = res_h["venn_abers"]
+            self.assertAlmostEqual(va_h["va_calibrated_probs"][0], va_h["va_calibrated_probs"][1], places=6)
+            self.assertEqual(va_h["va_top1_class"], "H")
+            self.assertFalse(va_h["va_top1_vs_raw_top1_reversal"])
 
 
 class TestBayesianTrackerEngine(unittest.TestCase):
@@ -1082,6 +1317,400 @@ class TestSyncDayLedgers(unittest.TestCase):
                     proc.stderr.close()
                 proc.terminate()
                 proc.wait(timeout=5)
+
+    @staticmethod
+    def _create_match_db(
+        path: pathlib.Path,
+        *,
+        match_id: str,
+        sales_date: str,
+        kickoff: str,
+        latest_ts: str,
+        ah_titan_line: str = "0.5",
+        ou_line: str = "2.5",
+    ) -> None:
+        conn = sqlite3.connect(str(path))
+        try:
+            cur = conn.cursor()
+            cur.executescript(
+                """
+                CREATE TABLE "球队基本情况" (
+                  "比赛ID" TEXT NOT NULL, "数据类型" TEXT NOT NULL, "联赛" TEXT, "主队" TEXT, "客队" TEXT,
+                  "开球时间" TEXT, "竞彩编号" TEXT, "销售日" TEXT, "队伍" TEXT NOT NULL, "身份" TEXT NOT NULL,
+                  "号码" TEXT NOT NULL, "姓名" TEXT NOT NULL, "位置" TEXT, "伤停原因" TEXT
+                );
+                CREATE TABLE "欧指变盘" (
+                  "比赛ID" TEXT NOT NULL, "机构编号" INTEGER NOT NULL, "机构" TEXT NOT NULL,
+                  "变盘时间" TEXT NOT NULL, "主胜赔率" REAL NOT NULL, "平局赔率" REAL NOT NULL,
+                  "客胜赔率" REAL NOT NULL, "凯利主胜" REAL NOT NULL, "凯利平局" REAL NOT NULL,
+                  "凯利客胜" REAL NOT NULL, "来源端点" TEXT NOT NULL
+                );
+                CREATE TABLE "亚盘变盘" (
+                  "比赛ID" TEXT NOT NULL, "机构编号" INTEGER NOT NULL, "机构" TEXT NOT NULL,
+                  "状态" TEXT NOT NULL, "变盘时间" TEXT NOT NULL, "主水" REAL NOT NULL, "盘口" TEXT, "客水" REAL NOT NULL
+                );
+                CREATE TABLE "大小球变盘" (
+                  "比赛ID" TEXT NOT NULL, "机构编号" INTEGER NOT NULL, "机构" TEXT NOT NULL,
+                  "状态" TEXT NOT NULL, "变盘时间" TEXT NOT NULL, "大球" REAL NOT NULL, "盘口" TEXT, "小球" REAL NOT NULL
+                );
+                """
+            )
+            cur.execute(
+                'INSERT INTO "球队基本情况" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                (match_id, "比赛信息", "欧罗巴杯", "主队甲", "客队乙", kickoff, "周四001", sales_date, "", "", "", "", "", ""),
+            )
+            for cid, name, o_open, o_lat in (
+                (177, "平博", (2.10, 3.30, 3.60), (1.98, 3.25, 4.05)),
+                (2, "必发", (2.12, 3.32, 3.62), (2.00, 3.28, 4.08)),
+                (545, "皇冠", (2.14, 3.28, 3.45), (2.05, 3.22, 3.70)),
+                (281, "Bet365", (2.15, 3.30, 3.40), (2.06, 3.22, 3.65)),
+                (80, "澳彩", (2.12, 3.25, 3.38), (2.04, 3.20, 3.58)),
+            ):
+                cur.execute(
+                    'INSERT INTO "欧指变盘" VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, f"{sales_date} 10:00", o_open[0], o_open[1], o_open[2], 0.95, 0.95, 0.95, "1x2d.js"),
+                )
+                cur.execute(
+                    'INSERT INTO "欧指变盘" VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, latest_ts, o_lat[0], o_lat[1], o_lat[2], 0.95, 0.95, 0.95, "1x2d.js"),
+                )
+            for cid, name in ((1, "澳彩"), (3, "皇冠"), (8, "Bet365"), (12, "易胜博"), (42, "188Bet"), (47, "平博"), (48, "香港马会")):
+                cur.execute(
+                    'INSERT INTO "亚盘变盘" VALUES (?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, "早", f"{sales_date} 11:00", 0.94, "0/0.5", 0.92),
+                )
+                cur.execute(
+                    'INSERT INTO "亚盘变盘" VALUES (?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, "即", latest_ts, 0.88, ah_titan_line, 0.98),
+                )
+                cur.execute(
+                    'INSERT INTO "大小球变盘" VALUES (?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, "早", f"{sales_date} 11:00", 0.95, "2.5", 0.91),
+                )
+                cur.execute(
+                    'INSERT INTO "大小球变盘" VALUES (?,?,?,?,?,?,?,?)',
+                    (match_id, cid, name, "即", latest_ts, 0.92, ou_line, 0.94),
+                )
+            conn.commit()
+        finally:
+            conn.close()
+
+    def test_sync_day_ledgers_drafts_priority_and_stale_playbooks(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            self._build_fixture_repo(root)
+            wiki = root / "skills" / "deep-analysis" / "wiki"
+            drafts = wiki / "drafts"
+            playbooks = wiki / "playbooks"
+            drafts.mkdir(parents=True)
+            playbooks.mkdir(parents=True)
+
+            # index.md has stale H1 (2026-11-26), but drafts/H1.md is fresh (2026-12-20) -> drafts/ MUST win
+            (drafts / "H1.md").write_text(
+                '---\ntype: Playbook\ntitle: H1\nstatus: draft\nstale_after: "2026-12-20T00:00:00Z"\n'
+                'generated: {by: "test", at: "2026-11-25T00:00:00Z"}\nx-entity-id: H1\n---\n# H1\n',
+                encoding="utf-8",
+            )
+            (drafts / "H2.md").write_text(
+                '---\ntype: Playbook\ntitle: H2\nstatus: draft\nstale_after: "2026-11-20T00:00:00Z"\n'
+                'generated: {by: "test", at: "2026-11-10T00:00:00Z"}\nx-entity-id: H2\n---\n# H2\n',
+                encoding="utf-8",
+            )
+            (playbooks / "head-fake.md").write_text(
+                '---\ntype: Playbook\ntitle: Head Fake\nstatus: stable\nstale_after: "2026-11-20T00:00:00Z"\n'
+                'generated: {by: "test", at: "2026-11-10T00:00:00Z"}\n---\n# Head Fake\n',
+                encoding="utf-8",
+            )
+            (playbooks / "price-over-handicap.md").write_text(
+                '---\ntype: Playbook\ntitle: POH\nstatus: stable\nstale_after: "2026-12-30T00:00:00Z"\n'
+                'generated: {by: "test", at: "2026-11-10T00:00:00Z"}\n---\n# POH\n',
+                encoding="utf-8",
+            )
+
+            res = _MOD.sync_day_ledgers("2026-11-26", str(root), as_of="2026-11-27T04:00:00Z")
+            self.assertEqual(res["status"], "ok")
+            alerts = res["health"]["alerts"]
+            # drafts/H1.md overrode index.md stale H1 -> H1 is COLLECTING, H2 is STALE_REVIEW
+            self.assertNotIn("H1", alerts["stale_reviews"])
+            self.assertIn("H1", res["health"]["zero_obs_drafts"].get("COLLECTING", []))
+            self.assertIn("H2", alerts["stale_reviews"])
+            # stale_playbooks populated via wiki_root okf_meta scan
+            self.assertIn("playbooks/head-fake.md", alerts["stale_playbooks"])
+            self.assertNotIn("playbooks/price-over-handicap.md", alerts["stale_playbooks"])
+            # Conformal ledger rows enriched with context_bucket
+            c_rows, c_err = _MOD.ConformalEngine.load_ledger(root / "data" / "conformal_calibration.jsonl")
+            self.assertIsNone(c_err)
+            self.assertEqual(len(c_rows), 2)
+            self.assertTrue(all(r.get("context_bucket") for r in c_rows))
+
+    def test_sync_day_ledgers_dual_track_ab_and_high_conviction_track(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            day = root / "data" / "2026-12-08"
+            cards = day / "cards"
+            cards.mkdir(parents=True)
+            (root / "skills" / "deep-analysis" / "wiki").mkdir(parents=True)
+            (day / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| 周二001 | 4010001 | 英超 | 主队1 | 客队1 | 2026-12-09 01:00 | 已完场 (1:1, 半0:0) | [已推演] | [官方未开盘] |\n"
+                "| 周二002 | 4010002 | 英超 | 主队2 | 客队2 | 2026-12-09 02:00 | 已完场 (2:0, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "| 周二003 | 4010003 | 英超 | 主队3 | 客队3 | 2026-12-09 03:00 | 已完场 (0:2, 半0:1) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            # Match 1: Discordant win (raw argmax=H, actual_primary=D, outcome=D); not high conviction
+            (cards / "4010001.yaml").write_text(
+                "worker_receipt: { state: 'completed', matchId: '4010001' }\n"
+                "announce:\n"
+                "  memory_summary:\n"
+                "    identity: { matchId: '4010001', league: '英超', kickoffTime: '2026-12-09 01:00' }\n"
+                "    regime: { league_tier: '五大联赛', ah_tier_and_refund: '浅盘(-0.25) ; half_refund' }\n"
+                "    data_ref: { odds_cutoff: '2026-12-08T18:00:00+08:00', research: { analysis_phase: 'prematch' } }\n"
+                "    decision:\n"
+                "      primary: '平'\n"
+                "      secondary: '胜'\n"
+                "      confidence: '中'\n"
+                "      probabilities: { home: 0.48, draw: 0.28, away: 0.24 }\n"
+                "      conformal:\n"
+                "        prediction_set: ['H', 'D']\n"
+                "        alpha_t: 0.16\n"
+                "        tier: 'DUAL_NEEDED'\n"
+                "        venn_abers_overlap: true\n"
+                "        va_calibrated_probs: [0.34, 0.44, 0.22]\n"
+                "        residual_probs: [0.30, 0.50, 0.20]\n",
+                encoding="utf-8",
+            )
+            # Match 2: High conviction via confidence='高' (concordant win H)
+            (cards / "4010002.yaml").write_text(
+                "worker_receipt: { state: 'completed', matchId: '4010002' }\n"
+                "announce:\n"
+                "  memory_summary:\n"
+                "    identity: { matchId: '4010002', league: '英超', kickoffTime: '2026-12-09 02:00' }\n"
+                "    regime: { league_tier: '五大联赛', ah_tier_and_refund: '深盘(-1.25) ; half_refund' }\n"
+                "    data_ref: { odds_cutoff: '2026-12-08T18:00:00+08:00', research: { analysis_phase: 'prematch' } }\n"
+                "    decision:\n"
+                "      primary: '胜'\n"
+                "      secondary: '平'\n"
+                "      confidence: '高'\n"
+                "      probabilities: { home: 0.72, draw: 0.18, away: 0.10 }\n"
+                "      conformal:\n"
+                "        prediction_set: ['H', 'D']\n"
+                "        alpha_t: 0.16\n"
+                "        tier: 'DUAL_NEEDED'\n"
+                "        venn_abers_overlap: true\n"
+                "        va_calibrated_probs: [0.74, 0.16, 0.10]\n"
+                "        residual_probs: [0.78, 0.14, 0.08]\n",
+                encoding="utf-8",
+            )
+            # Match 3: High conviction via tier=='HIGH_CONVICTION' & venn_abers_overlap==False (concordant win A)
+            (cards / "4010003.yaml").write_text(
+                "worker_receipt: { state: 'completed', matchId: '4010003' }\n"
+                "announce:\n"
+                "  memory_summary:\n"
+                "    identity: { matchId: '4010003', league: '英超', kickoffTime: '2026-12-09 03:00' }\n"
+                "    regime: { league_tier: '五大联赛', ah_tier_and_refund: '中盘(+0.75) ; half_refund' }\n"
+                "    data_ref: { odds_cutoff: '2026-12-08T18:00:00+08:00', research: { analysis_phase: 'prematch' } }\n"
+                "    decision:\n"
+                "      primary: '负'\n"
+                "      secondary: '平'\n"
+                "      confidence: '中'\n"
+                "      probabilities: { home: 0.15, draw: 0.20, away: 0.65 }\n"
+                "      conformal:\n"
+                "        prediction_set: ['A']\n"
+                "        alpha_t: 0.16\n"
+                "        tier: 'HIGH_CONVICTION'\n"
+                "        venn_abers_overlap: false\n"
+                "        va_calibrated_probs: [0.14, 0.20, 0.66]\n"
+                "        residual_probs: [0.12, 0.18, 0.70]\n",
+                encoding="utf-8",
+            )
+
+            res = _MOD.sync_day_ledgers("2026-12-08", str(root), as_of="2026-12-09T06:00:00Z")
+            self.assertEqual(res["status"], "ok")
+            self.assertLess(len(json.dumps(res, ensure_ascii=False).encode("utf-8")), 4000)
+
+            ab = res["primary_ab_eval"]
+            self.assertEqual(ab["n_total"], 3)
+            self.assertEqual(ab["n_discordant"], 1)
+            self.assertAlmostEqual(ab["raw_argmax_hit_rate"], round(2 / 3, 4), places=4)
+            self.assertEqual(ab["actual_primary_hit_rate"], 1.0)
+            self.assertAlmostEqual(ab["delta_hit_rate"], round(1 / 3, 4), places=4)
+            self.assertGreater(ab["e_ab_pos"], 1.0)
+            self.assertIsNotNone(ab["raw_oo_epc_brier"])
+            self.assertIsNotNone(ab["raw_oo_epc_logloss"])
+            self.assertIsNotNone(ab["va_calibrated_brier"])
+            self.assertIsNotNone(ab["va_calibrated_logloss"])
+            self.assertIsNotNone(ab["residual_brier"])
+            self.assertIsNotNone(ab["residual_logloss"])
+            self.assertLess(ab["delta_brier"], 0.0)
+            self.assertLess(ab["delta_logloss"], 0.0)
+
+            hc = ab["high_conviction_track"]
+            self.assertEqual(hc["n_hc"], 2)
+            self.assertAlmostEqual(hc["coverage_ratio"], round(2 / 3, 4), places=4)
+            self.assertEqual(hc["hc_primary_hit_rate"], 1.0)
+            self.assertIsNotNone(hc["hc_brier"])
+
+            # Verify conformal ledger rows persisted enrichment fields cleanly
+            c_rows, _ = _MOD.ConformalEngine.load_ledger(root / "data" / "conformal_calibration.jsonl")
+            by_mid = {r["match_id"]: r for r in c_rows}
+            self.assertEqual(by_mid["4010001"]["actual_1x2_primary"], "D")
+            self.assertFalse(by_mid["4010001"]["high_conviction"])
+            self.assertEqual(by_mid["4010001"]["context_bucket"], "top5:even_shallow")
+            self.assertTrue(by_mid["4010002"]["high_conviction"])
+            self.assertTrue(by_mid["4010003"]["high_conviction"])
+            self.assertEqual(by_mid["4010001"]["residual_probs"], [0.3, 0.5, 0.2])
+
+    def test_sync_day_ledgers_db_drift_check_and_damped_residual_retrain(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            self._build_fixture_repo(root)
+            day = root / "data" / "2026-11-26"
+            cards = day / "cards"
+
+            # Add tri_market_features to the two cards: 3073720 drifts on ou_line (3.25 vs 2.5), 3073761 matches
+            c1_txt = (cards / "3073720.yaml").read_text(encoding="utf-8") + (
+                "    market_vector:\n"
+                "      tri_market_features: { ou_line: 3.25, ah_line_latest: -0.5 }\n"
+            )
+            (cards / "3073720.yaml").write_text(c1_txt, encoding="utf-8")
+            c2_txt = (cards / "3073761.yaml").read_text(encoding="utf-8") + (
+                "    market_vector:\n"
+                "      tri_market_features: { ou_line: 2.5, ah_line_latest: -0.5 }\n"
+            )
+            (cards / "3073761.yaml").write_text(c2_txt, encoding="utf-8")
+
+            # Create read-only synthetic .db files matching the two cards
+            self._create_match_db(
+                day / "3073720.db",
+                match_id="3073720",
+                sales_date="2026-11-26",
+                kickoff="2026-11-27 01:45",
+                latest_ts="2026-11-26 20:00",
+                ah_titan_line="0.5",  # home -0.5
+                ou_line="2.5",
+            )
+            self._create_match_db(
+                day / "3073761.db",
+                match_id="3073761",
+                sales_date="2026-11-26",
+                kickoff="2026-11-27 01:45",
+                latest_ts="2026-11-26 20:00",
+                ah_titan_line="0.5",
+                ou_line="2.5",
+            )
+
+            # Seed 80 historical residual_features rows in isolated tmp root so active_dim == 8 activates
+            rf_path = root / "data" / "residual_features.jsonl"
+            rs_path = root / "data" / "residual_model_state.json"
+            base_dt = datetime(2026, 9, 1, 18, 0, tzinfo=timezone(timedelta(hours=8)))
+            seed_lines = []
+            for i in range(80):
+                dt = base_dt + timedelta(days=i)
+                # Alternating directional signal on feature[0]
+                sig = 0.08 if (i % 2 == 0) else -0.08
+                outcome = "H" if (i % 4 in (0, 2)) else ("A" if (i % 4 == 1) else "D")
+                vec = [sig, sig * 0.5, 0.01, 0.25 if sig > 0 else -0.25, -0.05, 0.6, 0.0, 1.2, 0.0, 0.0]
+                seed_lines.append(
+                    json.dumps(
+                        {
+                            "match_id": str(2900000 + i),
+                            "sales_date": dt.strftime("%Y-%m-%d"),
+                            "kickoff_at": dt.isoformat(),
+                            "cutoff_time": (dt - timedelta(hours=3)).isoformat(),
+                            "market_probs": [0.45, 0.28, 0.27],
+                            "outcome": outcome,
+                            "vector_10": vec,
+                            "source_db": f"data/{dt.strftime('%Y-%m-%d')}/{2900000 + i}.db",
+                        },
+                        ensure_ascii=False,
+                    )
+                )
+            rf_path.write_text("\n".join(seed_lines) + "\n", encoding="utf-8")
+
+            r1 = _MOD.sync_day_ledgers("2026-11-26", str(root), as_of="2026-11-27T04:00:00Z")
+            self.assertEqual(r1["status"], "ok")
+            self.assertLess(len(json.dumps(r1, ensure_ascii=False).encode("utf-8")), 4000)
+
+            # Drift check caught exact ou_line mismatch on 3073720 and zero false positives on 3073761
+            warns = r1["market_vector_drift_warnings"]
+            self.assertEqual(len(warns), 1)
+            self.assertEqual(warns[0]["match_id"], "3073720")
+            self.assertEqual(warns[0]["field"], "ou_line")
+            self.assertGreater(warns[0]["abs_diff"], 0.05)
+
+            # Verify no SQLite -wal/-shm sidecars were created
+            self.assertFalse((day / "3073720.db-wal").exists())
+            self.assertFalse((day / "3073720.db-shm").exists())
+
+            # Verify residual_features.jsonl grew 80 -> 82 and state file was atomically persisted
+            rf_rows = [json.loads(l) for l in rf_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+            self.assertEqual(len(rf_rows), 82)
+            self.assertTrue(rs_path.is_file())
+            state1 = json.loads(rs_path.read_text(encoding="utf-8"))
+            self.assertEqual(state1["n_train"], 82)
+            self.assertEqual(state1["active_dim"], 8)
+            self.assertEqual(state1["damping_eta"], 1.0)
+
+            rh = r1["residual_health"]
+            self.assertEqual(rh["active_dim"], 8)
+            self.assertIsNotNone(rh["selected_lambda"])
+            self.assertIn(
+                rh["health_state"],
+                ("CONVERGED_HEALTHY", "OVERFITTING_SIGNAL", "UNDERFITTING_SIGNAL", "PARAM_OSCILLATION_ALERT"),
+            )
+            self.assertIsNotNone(rh["mcb_dsc_summary"])
+            self.assertIn("mcb_delta", rh["mcb_dsc_summary"])
+            self.assertIn("dsc_delta", rh["mcb_dsc_summary"])
+
+            # Repeat call on same day is idempotent (no duplicate features, no spurious damping)
+            r1_dup = _MOD.sync_day_ledgers("2026-11-26", str(root), as_of="2026-11-27T04:00:00Z")
+            self.assertEqual(r1_dup["status"], "ok")
+            rf_rows_dup = [json.loads(l) for l in rf_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+            self.assertEqual(len(rf_rows_dup), 82)
+            state1_dup = json.loads(rs_path.read_text(encoding="utf-8"))
+            self.assertEqual(state1_dup["damping_eta"], 1.0)
+
+            # Next day adds 1 new .db -> triggers damped online update (damping_eta < 1.0)
+            day2 = root / "data" / "2026-11-27"
+            cards2 = day2 / "cards"
+            cards2.mkdir(parents=True)
+            (day2 / "meta.md").write_text(
+                "<!-- SCRAPER:SCHEDULE:START -->\n"
+                "| 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket |\n"
+                "| 周五001 | 3073999 | 欧罗巴杯 | 主队丙 | 客队丁 | 2026-11-28 01:45 | 已完场 (2:1, 半1:0) | [已推演] | [官方未开盘] |\n"
+                "<!-- SCRAPER:SCHEDULE:END -->\n",
+                encoding="utf-8",
+            )
+            (cards2 / "3073999.yaml").write_text(
+                "worker_receipt: { state: 'completed', matchId: '3073999' }\n"
+                "announce:\n"
+                "  memory_summary:\n"
+                "    identity: { matchId: '3073999', league: '欧罗巴杯', kickoffTime: '2026-11-28 01:45' }\n"
+                "    regime: { league_tier: '洲际杯赛', ah_tier_and_refund: '浅盘(-0.5) ; no_refund' }\n"
+                "    data_ref: { odds_cutoff: '2026-11-27T20:00:00+08:00', research: { analysis_phase: 'prematch' } }\n"
+                "    decision:\n"
+                "      primary: '胜'\n"
+                "      secondary: '平'\n"
+                "      probabilities: { home: 0.49, draw: 0.27, away: 0.24 }\n",
+                encoding="utf-8",
+            )
+            self._create_match_db(
+                day2 / "3073999.db",
+                match_id="3073999",
+                sales_date="2026-11-27",
+                kickoff="2026-11-28 01:45",
+                latest_ts="2026-11-27 19:30",
+                ah_titan_line="0.5",
+                ou_line="2.5",
+            )
+            r2 = _MOD.sync_day_ledgers("2026-11-27", str(root), as_of="2026-11-28T04:00:00Z")
+            self.assertEqual(r2["status"], "ok")
+            state2 = json.loads(rs_path.read_text(encoding="utf-8"))
+            self.assertEqual(state2["n_train"], 83)
+            self.assertLess(state2["damping_eta"], 1.0)
+            self.assertGreaterEqual(state2["param_drift_l2"], 0.0)
 
 
 if __name__ == "__main__":

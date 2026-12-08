@@ -3,54 +3,64 @@ type: Playbook
 title: 高赔真空冷门型（足球三端赔付敞口）
 description: 用足球胜平负的赔率与注码份额核算条件性赔付敞口，并用欧亚和大小球走势检验热门出货与真实设防两种解释。
 tags:
-  - levitt-payout
-  - draw-vacuum
-  - cold-upset
-  - favorite-trap
-  - behavioral-bias
-  - corp-reliability
+- levitt-payout
+- draw-vacuum
+- cold-upset
+- favorite-trap
+- behavioral-bias
+- corp-reliability
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-29T02:56:00Z"}
+stale_after: '2026-12-29T04:36:31Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-11-29T02:56:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-12-08T04:36:31Z'
+  method: 样本外采纳台账历史回填核对（改写后采纳样本 5 场，累计采纳 6 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: andrikogiannopoulou_2011_bias
-    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
-    title: "Angie Andrikogiannopoulou & Filippos Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market (May 2011 working paper)"
-  - id: dimitriadis_2021_corp
-    resource: https://doi.org/10.1073/pnas.2016191118
-    title: "Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS 118(8), pp. 1–6)"
-  - id: gilovich_1985_hot_hand
-    resource: https://doi.org/10.1016/0010-0285(85)90010-6
-    title: "Gilovich, Vallone & Tversky (1985) — The Hot Hand in Basketball: On the Misperception of Random Sequences (Cognitive Psychology 17(3), pp. 295–314, Table 1–4)"
-  - id: tversky_1971_small_numbers
-    resource: https://doi.org/10.1037/h0031322
-    title: "Tversky & Kahneman (1971) — Belief in the Law of Small Numbers (Psychological Bulletin 76(2), pp. 105–110)"
-  - id: dmochowski_2026_profit_bias
-    resource: https://arxiv.org/abs/2609.06739v1
-    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)"
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: andrikogiannopoulou_2011_bias
+  resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
+  title: Angie Andrikogiannopoulou & Filippos Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market (May 2011 working paper)
+- id: dimitriadis_2021_corp
+  resource: https://doi.org/10.1073/pnas.2016191118
+  title: Dimitriadis, Gneiting & Jordan (2021) — Stable Reliability Diagrams for Probabilistic Classifiers (CORP, PNAS 118(8), pp. 1–6)
+- id: gilovich_1985_hot_hand
+  resource: https://doi.org/10.1016/0010-0285(85)90010-6
+  title: 'Gilovich, Vallone & Tversky (1985) — The Hot Hand in Basketball: On the Misperception of Random Sequences (Cognitive Psychology 17(3), pp. 295–314, Table 1–4)'
+- id: tversky_1971_small_numbers
+  resource: https://doi.org/10.1037/h0031322
+  title: Tversky & Kahneman (1971) — Belief in the Law of Small Numbers (Psychological Bulletin 76(2), pp. 105–110)
+- id: dmochowski_2026_profit_bias
+  resource: https://arxiv.org/abs/2609.06739v1
+  title: 'Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public''s prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)'
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 6
+  last_modified: '2026-12-06T12:46:47Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  from: '2026-11-28T12:24:24Z'
+  to: '2026-12-06T12:46:47Z'
 not:
-  - term: "【本地策略】临盘平赔或冷门端下降约 0.30 或更多，且亚盘同步退档并压低受让水位"
-    why: 冷门端重新定价，原筹码真空解释需要重审。资金来源须有注码记录才能确认。
-    instead: "对照 [欧指与亚盘背离](price-over-handicap.md) 和 [赔率时序](../features/odds-timeseries-dynamics.md)。"
-  - term: "【本地策略】亚盘向热门升深盘、热门端约 0.82 或更低，大小球同步开到 2.75 或更高并贴低水"
-    why: 让球与总进球同步变化支持热门真防的竞争解释。
-    instead: "对照 [盘层设防](tiered-defense-mismatch.md) 和 [进球过程](../features/goal-processes-skellam.md)。"
-  - term: "【假设数值算例】把赔率达到 3.60 的选项直接认定为赔付敞口最大的一端"
-    why: 赔付随赔率与注码份额的乘积变化，赔率排序不能代替敞口排序。
-    instead: "按三端各自的赔率和注码计算敞口，注码未观测时注明假设。"
-  - term: "【论文边界】仅凭热门名气或假设公众倾向 λ 就断定庄家必杀热门（未见对应调水偏移 θ）"
-    why: "Dmochowski (2026, Eq. 10) 证明庄家超额毛利取决于调水 θ 与公众倾向 λ 的乘积（θ=0 时超额利润归零）；无实质调水或位移证据时单靠热门叙事不可盲反。"
-    instead: "同场核验平博与主流亚盘/欧指是否存在方向性调水位移，并按主热/客热分组核对，参见 [做市商产业组织](../features/bookmaker-io-and-biases.md)。"
+- term: 【本地策略】临盘平赔或冷门端下降约 0.30 或更多，且亚盘同步退档并压低受让水位
+  why: 冷门端重新定价，原筹码真空解释需要重审。资金来源须有注码记录才能确认。
+  instead: 对照 [欧指与亚盘背离](price-over-handicap.md) 和 [赔率时序](../features/odds-timeseries-dynamics.md)。
+- term: 【本地策略】亚盘向热门升深盘、热门端约 0.82 或更低，大小球同步开到 2.75 或更高并贴低水
+  why: 让球与总进球同步变化支持热门真防的竞争解释。
+  instead: 对照 [盘层设防](tiered-defense-mismatch.md) 和 [进球过程](../features/goal-processes-skellam.md)。
+- term: 【假设数值算例】把赔率达到 3.60 的选项直接认定为赔付敞口最大的一端
+  why: 赔付随赔率与注码份额的乘积变化，赔率排序不能代替敞口排序。
+  instead: 按三端各自的赔率和注码计算敞口，注码未观测时注明假设。
+- term: 【论文边界】仅凭热门名气或假设公众倾向 λ 就断定庄家必杀热门（未见对应调水偏移 θ）
+  why: Dmochowski (2026, Eq. 10) 证明庄家超额毛利取决于调水 θ 与公众倾向 λ 的乘积（θ=0 时超额利润归零）；无实质调水或位移证据时单靠热门叙事不可盲反。
+  instead: 同场核验平博与主流亚盘/欧指是否存在方向性调水位移，并按主热/客热分组核对，参见 [做市商产业组织](../features/bookmaker-io-and-biases.md)。
 ---
 
 # 战法 02：高赔真空冷门型（足球三端赔付敞口）

@@ -20,6 +20,7 @@ from .common import (
     is_valid_sales_date,
     iter_settled_prematch_cards,
     load_ledger as _load_ledger,
+    normalize_probs,
     parse_timestamp as _parse_timestamp,
     regularized_incomplete_beta,
     resolve_ledger_path as _resolve_ledger_path,
@@ -38,6 +39,12 @@ from .context import (
     normalize_context_bucket,
     resolve_context_parts,
 )
+from .okf_meta import (
+    TRUST_TIER_RANK,
+    is_stale_after,
+    parse_okf_timestamp,
+    scan_wiki_metadata,
+)
 
 
 class BayesianTrackerEngine:
@@ -51,7 +58,9 @@ class BayesianTrackerEngine:
     DEFAULT_DECAY_GAMMA: float = DEFAULT_DECAY_GAMMA
     DEFAULT_UCB_QUANTILE: float = DEFAULT_UCB_QUANTILE
     VALID_ENTITY_TYPES = ("draft", "playbook", "feature", "portfolio")
-    VALID_SELECTION_MODES = ("bayes_ucb", "contextual_ts")
+    VALID_SELECTION_MODES = ("bayes_ucb", "contextual_ts", "advisory_lookup")
+    _SINGLE_1X2_DIRS = frozenset({"主胜", "胜", "平", "平局", "客胜", "负"})
+    _DOUBLE_CHANCE_DIRS = frozenset({"主不败", "客不败"})
     _ENTITY_PATTERNS = (
         re.compile(r"^playbooks/[a-z0-9][a-z0-9-]*\.md$"),
         re.compile(r"^features/[a-z0-9][a-z0-9-]*\.md$"),
@@ -96,6 +105,9 @@ class BayesianTrackerEngine:
             if s.startswith(prefix):
                 s = s[len(prefix):]
                 break
+        m_draft = re.match(r"^drafts/(H\d+)(?:\.md)?$", s, flags=re.IGNORECASE)
+        if m_draft:
+            return m_draft.group(1).upper()
         s = re.sub(r"^(playbooks|features)/\d{2}-", r"\1/", s)
         if re.match(r"^(playbooks|features)/[a-z0-9][a-z0-9-]*$", s):
             s = f"{s}.md"
@@ -522,6 +534,7 @@ class BayesianTrackerEngine:
         include_contexts: bool = False,
         ctx_strength: float = DEFAULT_CTX_STRENGTH,
         ucb_quantile: float = DEFAULT_UCB_QUANTILE,
+        wiki_root: Optional[str] = None,
     ) -> dict:
         hp_err = cls._validate_positive_hyperparams(
             prior_strength=prior_strength, decay_gamma=decay_gamma,
@@ -558,11 +571,18 @@ class BayesianTrackerEngine:
         by_eid = cls._group_by_entity_id(non_replay_rows, target_ids=want)
 
         meta_norm: Dict[str, Dict[str, Any]] = {}
+        if isinstance(wiki_root, str) and wiki_root.strip():
+            scanned = scan_wiki_metadata(wiki_root.strip(), as_of=as_of)
+            for k, v in scanned.items():
+                norm_k = cls.normalize_entity_id(k) or str(k)
+                meta_norm[norm_k] = dict(v)
         if isinstance(entity_metadata, dict):
             for k, v in entity_metadata.items():
                 norm_k = cls.normalize_entity_id(k) or str(k)
                 if isinstance(v, dict):
-                    meta_norm[norm_k] = v
+                    merged_entry = dict(meta_norm.get(norm_k, {}))
+                    merged_entry.update(v)
+                    meta_norm[norm_k] = merged_entry
 
         all_eids = set(by_eid.keys()) | set(meta_norm.keys())
         if want is not None:
@@ -571,6 +591,8 @@ class BayesianTrackerEngine:
         filter_type = entity_type.strip().lower() if isinstance(entity_type, str) and entity_type.strip() else None
         entities: List[Dict[str, Any]] = []
         matched_rows: List[Dict[str, Any]] = []
+        stale_playbooks: List[str] = []
+        has_as_of = bool(isinstance(as_of, str) and as_of.strip())
         for eid in sorted(all_eids):
             erows = by_eid.get(eid, [])
             m = meta_norm.get(eid, {})
@@ -587,6 +609,14 @@ class BayesianTrackerEngine:
                 prior_strength=prior_strength, decay_gamma=decay_gamma,
                 stale_after=m.get("stale_after"), as_of=as_of,
             )
+            if etype == "playbook":
+                pb_status = clean_str(m.get("status") or "stable").lower()
+                if pb_status != "deprecated":
+                    if has_as_of and m.get("stale_after") is not None and str(m.get("stale_after")).strip():
+                        if is_stale_after(m.get("stale_after"), as_of):
+                            stale_playbooks.append(eid)
+                    elif not has_as_of and bool(m.get("stale")):
+                        stale_playbooks.append(eid)
             show_contexts = bool(include_contexts) or (filter_ctx is not None)
             if show_contexts:
                 by_ctx: Dict[str, List[Dict[str, Any]]] = {}
@@ -627,6 +657,7 @@ class BayesianTrackerEngine:
             "promote_candidates": [e["entity_id"] for e in entities if e["advisory_status"] in ("PROMOTE_RECOMMENDED", "STRONG_EVIDENCE")],
             "deprecate_candidates": [e["entity_id"] for e in entities if e["advisory_status"] == "DEPRECATE_RECOMMENDED"],
             "stale_reviews": [e["entity_id"] for e in entities if e["advisory_status"] == "STALE_REVIEW"],
+            "stale_playbooks": stale_playbooks,
             "drift_watches": [e["entity_id"] for e in entities if e["advisory_status"] == "DRIFT_WATCH"],
             "drift_alerts": [e["entity_id"] for e in entities if e["advisory_status"] == "DRIFT_ALERT"],
         }
@@ -662,6 +693,10 @@ class BayesianTrackerEngine:
         ctx_strength: float = DEFAULT_CTX_STRENGTH,
         decay_gamma: float = DEFAULT_DECAY_GAMMA,
         min_ctx_exploit: int = 3,
+        wiki_root: Optional[str] = None,
+        as_of: Optional[str] = None,
+        candidate_directions: Optional[Dict[str, str]] = None,
+        market_probs: Optional[Any] = None,
     ) -> dict:
         if not isinstance(candidate_ids, (list, tuple)):
             return {
@@ -714,6 +749,30 @@ class BayesianTrackerEngine:
                 },
             }
 
+        dir_norm: Dict[str, str] = {}
+        if candidate_directions is not None:
+            if not isinstance(candidate_directions, dict):
+                return {
+                    "status": "error",
+                    "error": {
+                        "error_code": "INVALID_CANDIDATE_DIRECTIONS",
+                        "received": candidate_directions,
+                        "message": "candidate_directions must be a dict mapping candidate_id -> direction string.",
+                    },
+                }
+            for k, v in candidate_directions.items():
+                nk = cls.normalize_entity_id(k) or clean_str(k)
+                if nk:
+                    dv = re.sub(r"[（(][^）)]*[）)]$", "", clean_str(v)).strip()
+                    dir_norm[nk] = dv
+
+        market_favorite_prob: Optional[float] = None
+        if market_probs is not None:
+            norm_mp, mp_err = normalize_probs(market_probs, context="market_probs")
+            if mp_err is not None or norm_mp is None:
+                return {"status": "error", "error": mp_err}
+            market_favorite_prob = max(norm_mp)
+
         lpath, l_err = cls.resolve_ledger_path(ledger_path)
         if l_err is not None:
             return {"status": "error", "error": l_err}
@@ -729,6 +788,11 @@ class BayesianTrackerEngine:
             league_tier=league_tier, ah_tier_and_refund=ah_tier_and_refund,
         )
 
+        okf_map: Dict[str, Dict[str, Any]] = {}
+        if isinstance(wiki_root, str) and wiki_root.strip():
+            okf_as_of: Any = clean_str(as_of) or cutoff_dt
+            okf_map = scan_wiki_metadata(wiki_root.strip(), as_of=okf_as_of)
+
         valid_ids: List[str] = []
         seen_ids = set()
         skipped: List[str] = []
@@ -740,14 +804,24 @@ class BayesianTrackerEngine:
                 seen_ids.add(nid)
                 valid_ids.append(nid)
 
-        sorted_valid = sorted(valid_ids)
-        seed_input = f"{norm_bucket}|{cutoff_dt.strftime('%Y-%m-%dT%H:%M:%SZ')}|{','.join(sorted_valid)}|{seed_key or ''}"
+        active_ids: List[str] = []
+        deprecated_redirects: Dict[str, Optional[str]] = {}
+        for nid in valid_ids:
+            om = okf_map.get(nid)
+            if om is not None and om.get("status") == "deprecated":
+                deprecated_redirects[nid] = om.get("superseded_by")
+            else:
+                active_ids.append(nid)
+
+        sorted_active = sorted(active_ids)
+        seed_input = f"{norm_bucket}|{cutoff_dt.strftime('%Y-%m-%dT%H:%M:%SZ')}|{','.join(sorted_active)}|{seed_key or ''}"
         seed_digest = hashlib.sha256(seed_input.encode("utf-8")).hexdigest()
         rng = random.Random(int(seed_digest[:16], 16))
-        by_eid = cls._group_by_entity_id(causal_rows, target_ids=seen_ids)
+        by_eid = cls._group_by_entity_id(causal_rows, target_ids=set(active_ids))
 
         eval_map: Dict[str, Dict[str, Any]] = {}
-        for eid in sorted_valid:
+        primary_feedback_map: Dict[str, Dict[str, Any]] = {}
+        for eid in sorted_active:
             etype = cls.infer_entity_type(eid)
             erows = by_eid.get(eid, [])
             g_eval = cls.evaluate_entity(eid, etype, erows, prior_strength=prior_strength, decay_gamma=decay_gamma)
@@ -769,7 +843,117 @@ class BayesianTrackerEngine:
             drift_pen = 0.15 if g_status == "DRIFT_ALERT" else (0.05 if g_status == "DRIFT_WATCH" else 0.0)
             exploit_score = round((c_eval["posterior_mean"] - c_eval["p_0c_anchor"]) - drift_pen, 6)
             ucb_excess = round(c_eval["ucb_excess"], 6)
-            sampled_excess = round(rng.betavariate(c_eval["a_c"], c_eval["b_c"]) - c_eval["p_0c_anchor"], 6) if sel_mode == "contextual_ts" else ucb_excess
+            sampled_excess = (
+                round(rng.betavariate(c_eval["a_c"], c_eval["b_c"]) - c_eval["p_0c_anchor"], 6)
+                if sel_mode == "contextual_ts"
+                else ucb_excess
+            )
+
+            # Separate single-outcome 1X2 posterior vs double-chance observations
+            single_rows = [r for r in erows if clean_str(r.get("direction")) in cls._SINGLE_1X2_DIRS]
+            dc_rows = [r for r in erows if clean_str(r.get("direction")) in cls._DOUBLE_CHANCE_DIRS]
+            single_ctx_rows = (
+                [r for r in single_rows if clean_str(r.get("context_bucket")).lower() == norm_bucket]
+                if norm_bucket in VALID_CONTEXT_BUCKETS
+                else []
+            )
+            dc_ctx_rows = (
+                [r for r in dc_rows if clean_str(r.get("context_bucket")).lower() == norm_bucket]
+                if norm_bucket in VALID_CONTEXT_BUCKETS
+                else []
+            )
+            g_single = cls.evaluate_entity(eid, etype, single_rows, prior_strength=prior_strength, decay_gamma=decay_gamma)
+            c_single: Optional[Dict[str, Any]] = None
+            if single_rows:
+                c_single = _evaluate_context_from_stats(
+                    single_ctx_rows,
+                    n_global=g_single["n_obs"],
+                    hits_global=g_single["hits"],
+                    mean_p0_global=g_single["mean_p_baseline"],
+                    prior_strength=prior_strength,
+                    ctx_strength=ctx_strength,
+                    ucb_quantile=ucb_quantile,
+                )
+                single_1x2_posterior: Dict[str, Any] = {
+                    "n_global": g_single["n_obs"],
+                    "hits_global": g_single["hits"],
+                    "n_context": c_single["n_obs"],
+                    "hits_context": c_single["hits"],
+                    "p_0c_anchor": c_single["p_0c_anchor"],
+                    "posterior_mean_c": c_single["posterior_mean"],
+                    "p_beat_market": c_single["p_beat_market"],
+                    "p_beat_market_global": g_single["p_beat_market"],
+                    "e_pos": g_single["e_pos"],
+                    "advisory_status": g_single["advisory_status"],
+                }
+            else:
+                single_1x2_posterior = {
+                    "n_global": 0,
+                    "hits_global": 0,
+                    "n_context": 0,
+                    "hits_context": 0,
+                    "p_0c_anchor": None,
+                    "posterior_mean_c": None,
+                    "p_beat_market": None,
+                    "p_beat_market_global": None,
+                    "e_pos": 1.0,
+                    "advisory_status": g_single["advisory_status"],
+                }
+
+            cand_dir = dir_norm.get(eid, "")
+            cand_is_dc = cand_dir in cls._DOUBLE_CHANCE_DIRS
+            double_chance_only = bool(
+                cand_is_dc
+                or (len(single_ctx_rows) == 0 and len(dc_ctx_rows) > 0)
+                or (len(single_rows) == 0 and len(dc_rows) > 0)
+            )
+            single_hot = bool(c_single is not None and c_single["n_obs"] >= min_ctx_exploit)
+            beats_market_favorite = bool(
+                not cand_is_dc
+                and not double_chance_only
+                and single_hot
+                and market_favorite_prob is not None
+                and c_single is not None
+                and c_single["posterior_mean"] > market_favorite_prob
+            )
+
+            if (
+                single_hot
+                and not double_chance_only
+                and not cand_is_dc
+                and g_status == "HEALTHY"
+                and g_single["advisory_status"] == "HEALTHY"
+                and c_single is not None
+                and c_single["p_beat_market"] >= 0.90
+                and g_single["e_pos"] >= 5.0
+                and beats_market_favorite
+            ):
+                feedback_strength = "strong"
+            elif c_eval["n_obs"] >= min_ctx_exploit and g_status == "HEALTHY" and exploit_score > 0.0:
+                feedback_strength = "moderate"
+            else:
+                feedback_strength = "cold_or_neutral"
+
+            om = okf_map.get(eid)
+            okf_status = om["status"] if om is not None else ("draft" if etype == "draft" else "stable")
+            okf_trust_tier = om["trust_tier"] if om is not None else "unverified"
+            okf_stale = bool(om["stale"]) if om is not None else False
+            superseded_by = om.get("superseded_by") if om is not None else None
+            gen_dt = parse_okf_timestamp(om.get("generated_at")) if om is not None else None
+            okf_trust_rank = TRUST_TIER_RANK.get(okf_trust_tier, 2)
+            okf_stale_rank = 1 if okf_stale else 0
+            okf_gen_sort = -gen_dt.timestamp() if gen_dt is not None else float("inf")
+
+            primary_feedback_map[eid] = {
+                "okf_status": okf_status,
+                "okf_trust_tier": okf_trust_tier,
+                "okf_stale": okf_stale,
+                "superseded_by": superseded_by,
+                "single_1x2_posterior": single_1x2_posterior,
+                "double_chance_only": double_chance_only,
+                "beats_market_favorite": beats_market_favorite,
+                "feedback_strength": feedback_strength,
+            }
 
             eval_map[eid] = {
                 "entity_id": eid,
@@ -785,11 +969,16 @@ class BayesianTrackerEngine:
                 "exploit_score": exploit_score,
                 "advisory_status_global": g_status,
                 "_tie_p_beat": float(g_eval["p_beat_market"] or 0.0),
+                "_okf_status": okf_status,
+                "_okf_trust_rank": okf_trust_rank,
+                "_okf_stale_rank": okf_stale_rank,
+                "_okf_gen_sort": okf_gen_sort,
             }
 
-        candidates_out = [{k: v for k, v in eval_map[eid].items() if k != "_tie_p_beat"} for eid in valid_ids]
+        candidates_out = [{k: v for k, v in eval_map[eid].items() if not k.startswith("_")} for eid in active_ids]
+        drift_alert_ids = sorted(eid for eid in active_ids if eval_map[eid]["advisory_status_global"] == "DRIFT_ALERT")
 
-        caller_rank = {eid: idx for idx, eid in enumerate(valid_ids)}
+        caller_rank = {eid: idx for idx, eid in enumerate(active_ids)}
         primary_seat: Optional[str] = None
         residual_seat: Optional[str] = None
         shadow_candidates: List[str] = []
@@ -798,23 +987,38 @@ class BayesianTrackerEngine:
         cold_bucket = True
         score_key = "sampled_excess" if sel_mode == "contextual_ts" else "ucb_excess"
         if eval_map:
-            ordered_items = [eval_map[eid] for eid in valid_ids]
+            ordered_items = [eval_map[eid] for eid in active_ids]
 
             def _prefer(pool: List[Dict[str, Any]], pred: Any) -> List[Dict[str, Any]]:
                 return [x for x in pool if pred(x)] or pool
 
             def _prefer_playable(pool: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-                return _prefer(_prefer(pool, lambda x: x["entity_type"] != "draft"), lambda x: x["entity_type"] == "playbook")
+                return _prefer(
+                    _prefer(pool, lambda x: x["entity_type"] != "draft" and x["_okf_status"] != "draft"),
+                    lambda x: x["entity_type"] == "playbook",
+                )
 
             primary_pool = _prefer_playable(ordered_items)
 
+            def _cold_tie_key(x: Dict[str, Any]) -> Tuple[int, int, int]:
+                return (x["_okf_trust_rank"], x["_okf_stale_rank"], caller_rank[x["entity_id"]])
+
+            def _warm_tie_key(x: Dict[str, Any]) -> Tuple[int, int, float, int]:
+                gen_key = x["_okf_gen_sort"] if x["n_context"] >= min_ctx_exploit else 0.0
+                return (x["_okf_trust_rank"], x["_okf_stale_rank"], gen_key, caller_rank[x["entity_id"]])
+
             def _select_best_with_tie(
-                cand_pool: List[Dict[str, Any]], score_fn: Any
+                cand_pool: List[Dict[str, Any]],
+                score_fn: Any,
+                tie_key_fn: Any,
             ) -> Tuple[Dict[str, Any], bool]:
-                chosen = min(cand_pool, key=lambda x: (score_fn(x), caller_rank[x["entity_id"]]))
-                best_sc = score_fn(chosen)
-                is_tie = sum(1 for x in cand_pool if score_fn(x) == best_sc) > 1
-                return chosen, is_tie
+                best_raw = min(score_fn(x) for x in cand_pool)
+                tied = [
+                    x for x in cand_pool
+                    if all(abs(a - b) <= 1e-9 for a, b in zip(score_fn(x), best_raw))
+                ]
+                chosen = min(tied, key=tie_key_fn)
+                return chosen, len(tied) > 1
 
             def _p_score(x: Dict[str, Any]) -> Tuple[float, float]:
                 return (-round(x["exploit_score"], 9), -round(x["_tie_p_beat"], 9))
@@ -832,23 +1036,24 @@ class BayesianTrackerEngine:
             max_ctx_obs = max((x["n_context"] for x in primary_candidates), default=0)
             cold_bucket = bool(max_ctx_obs < min_ctx_exploit)
             if cold_bucket and non_alert_primary:
-                best_primary = min(non_alert_primary, key=lambda x: caller_rank[x["entity_id"]])
+                best_primary = min(non_alert_primary, key=_cold_tie_key)
                 tie_break_primary = sum(1 for x in non_alert_primary if _p_score(x) == _p_score(best_primary)) > 1
             elif not cold_bucket:
-                best_primary, tie_break_primary = _select_best_with_tie(primary_candidates, _warm_p_score)
+                best_primary, tie_break_primary = _select_best_with_tie(primary_candidates, _warm_p_score, _warm_tie_key)
             else:
-                best_primary, tie_break_primary = _select_best_with_tie(primary_pool, _p_score)
+                best_primary, tie_break_primary = _select_best_with_tie(primary_pool, _p_score, _warm_tie_key)
             primary_seat = best_primary["entity_id"]
 
+            res_tie_key = _cold_tie_key if cold_bucket else _warm_tie_key
             rem = [x for x in ordered_items if x["entity_id"] != primary_seat]
             if rem:
                 residual_pool = _prefer_playable(rem)
                 residual_candidates = _prefer(residual_pool, lambda x: x["advisory_status_global"] != "DRIFT_ALERT")
-                best_residual, tie_break_residual = _select_best_with_tie(residual_candidates, _r_score)
+                best_residual, tie_break_residual = _select_best_with_tie(residual_candidates, _r_score, res_tie_key)
                 residual_seat = best_residual["entity_id"]
 
             shadow_items = [x for x in rem if x["entity_id"] != residual_seat]
-            shadow_items.sort(key=lambda x: (_r_score(x), caller_rank[x["entity_id"]]))
+            shadow_items.sort(key=lambda x: (_r_score(x), res_tie_key(x)))
             shadow_candidates = [x["entity_id"] for x in shadow_items]
 
         return {
@@ -858,14 +1063,17 @@ class BayesianTrackerEngine:
             "context_bucket": norm_bucket,
             "cold_bucket": cold_bucket,
             "causal_rows": len(causal_rows),
-            "exploration_triggered": len(valid_ids) >= 3,
+            "exploration_triggered": sel_mode != "advisory_lookup" and len(active_ids) >= 3,
             "primary_seat": primary_seat,
             "residual_seat": residual_seat,
             "shadow_candidates": shadow_candidates,
-            "tie_break_policy": "caller_order",
+            "tie_break_policy": "okf_then_caller_order" if okf_map else "caller_order",
             "tie_break_applied": {"primary": tie_break_primary, "residual": tie_break_residual},
             "seed_digest": seed_digest,
-            "sampled_scores": {eid: eval_map[eid]["sampled_excess"] for eid in sorted_valid},
+            "sampled_scores": {eid: eval_map[eid]["sampled_excess"] for eid in sorted_active},
+            "drift_alert_ids": drift_alert_ids,
+            "deprecated_redirects": deprecated_redirects,
+            "primary_feedback": {eid: primary_feedback_map[eid] for eid in active_ids},
             "skipped": skipped,
             "candidates": candidates_out,
         }

@@ -3,46 +3,53 @@ type: Playbook
 title: 深盘假摔驱赶冷平通杀型（Winkelmann 脉冲升盘满水 & 高平赔情绪驱赶雷达）
 description: 【本地策略】强队初让半球/半一，中盘脉冲式跳档强升深盘并挂 >=1.05 超高满水造势，同时欧指平赔极端顶高（>=3.80~4.30）将散户驱赶至胜负两头，最终 0:0 闷平全盘通杀。
 tags:
-  - pulse-surge
-  - high-draw-eviction
-  - zero-zero-sweep
-  - full-water-bait
+- pulse-surge
+- high-draw-eviction
+- zero-zero-sweep
+- full-water-bait
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-06T02:45:00Z"}
+stale_after: '2026-12-15T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-06T02:45:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
 sources:
-  - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v2
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: dimitriadis_2021_corp
-    resource: https://doi.org/10.1073/pnas.2016191118
-    title: "Dimitriadis, Gneiting & Jordan — Stable reliability diagrams for probabilistic classifiers"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-  - id: macri_2025_dynamic
-    resource: https://arxiv.org/abs/2508.05891
-    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
+- id: winkelmann_2026_anomaly
+  resource: https://arxiv.org/abs/2605.30209v2
+  title: 'Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football'
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: dimitriadis_2021_corp
+  resource: https://doi.org/10.1073/pnas.2016191118
+  title: Dimitriadis, Gneiting & Jordan — Stable reliability diagrams for probabilistic classifiers
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: macri_2025_dynamic
+  resource: https://arxiv.org/abs/2508.05891
+  title: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 7
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  from: '2026-11-26T12:39:22Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】强队升盘后临盘平博与皇冠将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
-    why: 【本地策略】做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。
-    instead: 【本地策略】复核低水深盘设防这一竞争解释，经三端对质后再确定方向（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
-  - term: 【本地策略】单纯因为欧指平赔 >=3.90 就机械排除平局
-    why: 【本地策略】高平赔是报价信号。仅凭报价无法得知平局端注额，仍需对照大小球、欧亚时序和受让方防守证据。
-    instead: 【本地策略】当跳档升盘挂 >=1.05 满水悬空且下盘密防硬朗时，将冷平纳入三端对质，按支持证据与反证评估（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）。
-  - term: 【本地策略】将单场冷平未打出（或打出）直接当成修改战法阈值的样本内证据
-    why: 【本地策略】单场结果不足以估计概率校准或修改规则。
-    instead: 【本地策略】严格执行 CORP 三项分解与滚动样本外验证规约（参见 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- term: 【本地策略】强队升盘后临盘平博与皇冠将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
+  why: 【本地策略】做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。
+  instead: 【本地策略】复核低水深盘设防这一竞争解释，经三端对质后再确定方向（参见 [tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）。
+- term: 【本地策略】单纯因为欧指平赔 >=3.90 就机械排除平局
+  why: 【本地策略】高平赔是报价信号。仅凭报价无法得知平局端注额，仍需对照大小球、欧亚时序和受让方防守证据。
+  instead: 【本地策略】当跳档升盘挂 >=1.05 满水悬空且下盘密防硬朗时，将冷平纳入三端对质，按支持证据与反证评估（参见 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md) 与 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)）。
+- term: 【本地策略】将单场冷平未打出（或打出）直接当成修改战法阈值的样本内证据
+  why: 【本地策略】单场结果不足以估计概率校准或修改规则。
+  instead: 【本地策略】严格执行 CORP 三项分解与滚动样本外验证规约（参见 [scoring-and-bias-firewall](../evaluation/scoring-and-bias-firewall.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
 ---
 
 # 战法 11：深盘假摔驱赶冷平通杀型（脉冲升盘满水 & 高平赔情绪驱赶）

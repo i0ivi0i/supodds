@@ -94,8 +94,10 @@ def conformal_predict_1x2(
     alpha: float = 0.20,
     window_size: int = 150,
     ledger_path: Optional[str] = None,
+    market_features: Optional[Dict[str, Any]] = None,
+    residual_state_path: Optional[str] = None,
 ) -> dict:
-    """Compute causal 1X2 conformal set (LAC), Mondrian draw alert, ACI alpha_t, and Venn-Abers intervals.
+    """Compute causal 1X2 conformal set (LAC), Mondrian draw alert, ACI alpha_t, Venn-Abers intervals, and optional cross-market residual probabilities.
 
     Args:
         probs: 3-element [p_home, p_draw, p_away] probabilities (list or {"H","D","A"}/{"home","draw","away"} dict).
@@ -104,6 +106,8 @@ def conformal_predict_1x2(
         alpha: Target miscoverage rate (default 0.20).
         window_size: Rolling causal calibration window (default 150).
         ledger_path: Absolute path to data/conformal_calibration.jsonl.
+        market_features: Optional tri-market physical features dict for zero-extra-roundtrip cross-market residual inference.
+        residual_state_path: Optional absolute path to data/residual_model_state.json (defaults to sibling of ledger_path).
     """
     return ConformalEngine.predict_1x2(
         probs=probs,
@@ -112,6 +116,8 @@ def conformal_predict_1x2(
         alpha=alpha,
         window_size=window_size,
         ledger_path=ledger_path,
+        market_features=market_features,
+        residual_state_path=residual_state_path,
     )
 
 
@@ -172,8 +178,9 @@ def bayesian_health_report(
     decay_gamma: float = 0.95,
     context_bucket: Optional[str] = None,
     include_contexts: bool = False,
+    wiki_root: Optional[str] = None,
 ) -> dict:
-    """Evaluate global & 12-bucket contextual Beta posteriors, e-processes, role_counts, context_counts, and Page-CUSUM drift alerts.
+    """Evaluate global & 12-bucket contextual Beta posteriors, e-processes, role_counts, context_counts, stale_playbooks, and Page-CUSUM drift alerts.
 
     Args:
         ledger_path: Absolute path to data/bayesian_tracker.jsonl.
@@ -185,6 +192,7 @@ def bayesian_health_report(
         decay_gamma: Exponential forgetting factor (default 0.95).
         context_bucket: Optional 12-bucket filter ('top5:mid', etc.; auto-enables contexts for that bucket).
         include_contexts: Attach per-entity contexts map (default False for compact output).
+        wiki_root: Optional path to skills/deep-analysis/wiki for OKF stale_playbooks & metadata discovery.
     """
     return BayesianTrackerEngine.health_report(
         ledger_path=ledger_path,
@@ -196,6 +204,7 @@ def bayesian_health_report(
         decay_gamma=decay_gamma,
         context_bucket=context_bucket,
         include_contexts=include_contexts,
+        wiki_root=wiki_root,
     )
 
 
@@ -211,8 +220,12 @@ def bayesian_select_playbooks(
     mode: str = "bayes_ucb",
     seed_key: Optional[str] = None,
     ucb_quantile: float = 0.90,
+    wiki_root: Optional[str] = None,
+    as_of: Optional[str] = None,
+    candidate_directions: Optional[Dict[str, str]] = None,
+    market_probs: Optional[Union[List[float], Dict[str, float]]] = None,
 ) -> dict:
-    """Select exploitation primary_seat and Bayes-UCB / deterministic seeded CTS residual_seat under causal cutoff (caller_order tie-break).
+    """Select exploitation primary_seat, residual_seat, and split single-1X2 vs double-chance primary_feedback with OKF v0.3 awareness.
 
     Args:
         candidate_ids: Candidate playbook/feature/draft IDs to rank (order breaks equal-score ties).
@@ -222,9 +235,13 @@ def bayesian_select_playbooks(
         ah_tier_and_refund: AH regime string from Step 1 regime.
         cutoff_time: Strict ISO-8601 causal cutoff timestamp (enforces kickoff_at <= cutoff_time - 3h).
         ledger_path: Absolute path to data/bayesian_tracker.jsonl.
-        mode: 'bayes_ucb' (default deterministic UCB) or 'contextual_ts' (SHA-256 seeded CTS).
+        mode: 'bayes_ucb' (default deterministic UCB), 'contextual_ts' (SHA-256 seeded CTS), or 'advisory_lookup' (matched=1..2 panel).
         seed_key: Optional per-match salt (e.g. match_id) for contextual_ts RNG isolation.
         ucb_quantile: Beta quantile for Bayes-UCB residual scoring (default 0.90).
+        wiki_root: Optional path to skills/deep-analysis/wiki for OKF v0.3 filtering and exact-tie trust/freshness ordering.
+        as_of: Optional ISO-8601 timestamp for OKF stale_after evaluation (defaults to cutoff_time).
+        candidate_directions: Optional map {candidate_id: direction} for single-1X2 vs double-chance primary feedback.
+        market_probs: Optional 3-element [p_home, p_draw, p_away] or H/D/A dict for market-favorite dominance check.
     """
     return BayesianTrackerEngine.select_playbooks(
         candidate_ids=candidate_ids,
@@ -237,6 +254,10 @@ def bayesian_select_playbooks(
         mode=mode,
         seed_key=seed_key,
         ucb_quantile=ucb_quantile,
+        wiki_root=wiki_root,
+        as_of=as_of,
+        candidate_directions=candidate_directions,
+        market_probs=market_probs,
     )
 
 

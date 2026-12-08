@@ -3,52 +3,62 @@ type: Playbook
 title: 体彩单固逼平通杀与本土哨兵共振辨析型（普通胜平负关闭风控与 88% vs 97.5% 断层审计）
 description: 【本地策略】中国体彩关闭基础胜平负（普通胜平负未开售）防低赔稳胆穿仓，以及本土特许哨兵（体彩 / 马会）与平博同向共振真防 vs 逆向剪刀差诱买的定量辨析。
 tags:
-  - sporttery-sentinel
-  - 普通胜平负-closed
-  - hkjc
-  - pinnacle-scissors
+- sporttery-sentinel
+- 普通胜平负-closed
+- hkjc
+- pinnacle-scissors
 status: stable
-stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:24:30Z"}
+stale_after: '2026-12-29T04:36:31Z'
+generated:
+  by: codex/gpt-6.1-sol
+  at: '2026-11-22T09:24:30Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-28T03:37:00Z"
-    method: "五大联赛实盘赛后归因核对（1场隔离零售剪刀差降信心与冷平提示验证，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-28T03:37:00Z'
+  method: 五大联赛实盘赛后归因核对（1场隔离零售剪刀差降信心与冷平提示验证，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-08T04:36:31Z'
+  method: 样本外采纳台账历史回填核对（改写后采纳样本 11 场，累计采纳 11 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-  - id: goto_2026_oo_epc
-    resource: https://arxiv.org/abs/2604.17194
-    title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
-  - id: mandadapu_2024_ml_odds
-    resource: https://arxiv.org/abs/2403.16282
-    title: "Mandadapu — The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation"
-  - id: kaunitz_2017_mispricing
-    resource: https://arxiv.org/abs/1710.02824
-    title: "Kaunitz, Zhong & Kreiner — Beating the bookies with their own numbers - and how the online sports betting market is rigged"
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: goto_2026_oo_epc
+  resource: https://arxiv.org/abs/2604.17194
+  title: 'Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models'
+- id: mandadapu_2024_ml_odds
+  resource: https://arxiv.org/abs/2403.16282
+  title: 'Mandadapu — The Evolution of Football Betting: A Machine Learning Approach to Match Outcome Forecasting and Bookmaker Odds Estimation'
+- id: kaunitz_2017_mispricing
+  resource: https://arxiv.org/abs/1710.02824
+  title: Kaunitz, Zhong & Kreiner — Beating the bookies with their own numbers - and how the online sports betting market is rigged
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 11
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-26T12:39:22Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】将中国体彩计入国际主流做市商设防家数统计
-    why: 【本地策略】零售和外围机构各自定价。把零售报价等权混入外围共识会改变比较基准。
-    instead: 【本地策略】体彩仅作国内散户追热雷达，主流设防计数仅在 主流国际/亚系机构中统计（参见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
-  - term: 【本地策略】体彩/马会单边降赔但平博全周期（t_0 -> t_latest）逆势净升水或必发走弱、亚盘临场抬满水时跟从特许池
-    why: 【本地策略】严禁截取平博日内脉冲高点（t_ext）与终盘对比来伪造“同向降赔（C_i=+1）”；若平博终盘较初盘 t_0 去水概率净下跌、必发热门赔率拉升且皇冠/易胜博亚盘临场抬升至 >=0.98 满水，特许池低赔可作为顺热或掩护出货的复核线索，资金意图仍属假设。
-    instead: 【本地策略】若全周期数据确认热门端反向剪刀差，且亚盘退至 0.0 或终盘上盘贴水达到 1.02，优先将体制 III 列为排险解释；对照胜平负三端、多机构、大小球及恢复热门的竞争解释后再定首选与次选。
-  - term: 【本地策略】未经去水剥离抽水断层直接拿体彩表面赔率与平博表面赔率做差比较
-    why: 【假设数值算例】若理论返还率分别为 88% 和 97.5%，倒数账面总概率约为 113.64% 和 102.56%，差约 11.07 个百分点。
-    instead: 【本地策略】商业机构与高抽水零售市场分别按 OO-EPC 去水后比较概率差，避免把返还率断层误当方向分歧；零售市场不混入商业共识基准（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
-  - term: 【本地策略】去水剪刀差处于 3.2 与 3.5 个百分点之间，或平博上盘贴水处于 0.90 与 1.02 之间
-    why: 【本地策略】该过渡区间不满足体制 II 或体制 III 的对应界线；单一报价不能确定资金流向。
-    instead: 【本地策略】将三端去水概率、全周期赔率方向、亚盘主盘与大小球并列对质，给出证据较强的首选和次选；注明竞争解释，不仅凭区间归类。
+- term: 【本地策略】将中国体彩计入国际主流做市商设防家数统计
+  why: 【本地策略】零售和外围机构各自定价。把零售报价等权混入外围共识会改变比较基准。
+  instead: 【本地策略】体彩仅作国内散户追热雷达，主流设防计数仅在 主流国际/亚系机构中统计（参见 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+- term: 【本地策略】体彩/马会单边降赔但平博全周期（t_0 -> t_latest）逆势净升水或必发走弱、亚盘临场抬满水时跟从特许池
+  why: 【本地策略】严禁截取平博日内脉冲高点（t_ext）与终盘对比来伪造“同向降赔（C_i=+1）”；若平博终盘较初盘 t_0 去水概率净下跌、必发热门赔率拉升且皇冠/易胜博亚盘临场抬升至 >=0.98 满水，特许池低赔可作为顺热或掩护出货的复核线索，资金意图仍属假设。
+  instead: 【本地策略】若全周期数据确认热门端反向剪刀差，且亚盘退至 0.0 或终盘上盘贴水达到 1.02，优先将体制 III 列为排险解释；对照胜平负三端、多机构、大小球及恢复热门的竞争解释后再定首选与次选。
+- term: 【本地策略】未经去水剥离抽水断层直接拿体彩表面赔率与平博表面赔率做差比较
+  why: 【假设数值算例】若理论返还率分别为 88% 和 97.5%，倒数账面总概率约为 113.64% 和 102.56%，差约 11.07 个百分点。
+  instead: 【本地策略】商业机构与高抽水零售市场分别按 OO-EPC 去水后比较概率差，避免把返还率断层误当方向分歧；零售市场不混入商业共识基准（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md)）。
+- term: 【本地策略】去水剪刀差处于 3.2 与 3.5 个百分点之间，或平博上盘贴水处于 0.90 与 1.02 之间
+  why: 【本地策略】该过渡区间不满足体制 II 或体制 III 的对应界线；单一报价不能确定资金流向。
+  instead: 【本地策略】将三端去水概率、全周期赔率方向、亚盘主盘与大小球并列对质，给出证据较强的首选和次选；注明竞争解释，不仅凭区间归类。
 ---
 
 # 战法 09：体彩单固逼平通杀与本土哨兵共振辨析型

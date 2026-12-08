@@ -42,7 +42,7 @@ CLASSES: Tuple[str, str, str] = ("H", "D", "A")
 CN_TO_CLASS = {"胜": "H", "主胜": "H", "平": "D", "平局": "D", "负": "A", "客胜": "A"}
 VALID_1X2_SHADOW_DIRS = frozenset(CN_TO_CLASS) | {"主不败", "客不败"}
 VALID_BANDIT_MODES = frozenset({"bayes_ucb", "contextual_ts"})
-_DRAFT_ID_RE = re.compile(r"^H\d+$")
+_DRAFT_ID_RE = re.compile(r"^(?:drafts/)?(H\d+)(?:\.md)?$", flags=re.IGNORECASE)
 VALID_RESIDUAL_CATEGORIES = frozenset({"Noise", "Gap-1", "Gap-2", "Gap-3"})
 REQUIRED_FIVE_DIMS = (
     "levitt_bias",
@@ -764,15 +764,21 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
         and _clean_str(wiki_scan.get("residual_selected"))
         and shadows_structured
     )
-    bandit_status = "na" if not needs_bandit else ("ok" if bandit_wired else "missing")
+    if needs_bandit:
+        bandit_status = "ok" if bandit_wired else "missing"
+    elif ws_matched in (1, 2) and exp_mode == "advisory_lookup" and _clean_str(wiki_scan.get("context_bucket")):
+        bandit_status = "advisory"
+    else:
+        bandit_status = "na"
     shadow_items = [x for x in raw_shadows if isinstance(x, dict)] if has_shadow_list else []
     draft_shadow_set: set[str] = set()
     for sh in shadow_items:
-        pg = _clean_str(sh.get("page"))
-        if _DRAFT_ID_RE.match(pg):
+        pg_norm = _normalize_wiki_page(sh.get("page"))
+        m_draft = _DRAFT_ID_RE.match(pg_norm)
+        if m_draft:
             sh_dir = re.sub(r"[（(][^）)]*[）)]$", "", _clean_str(sh.get("direction"))).strip()
             if sh_dir in VALID_1X2_SHADOW_DIRS:
-                draft_shadow_set.add(pg)
+                draft_shadow_set.add(m_draft.group(1).upper())
     va_status = _clean_str(conf.get("venn_abers_status")).lower()
     conf_va = conf.get("venn_abers_overlap")
     ca_va = ca.get("venn_abers_overlap")
@@ -784,6 +790,12 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
     else:
         missing_va_overlap = False
         va_overlap = conf_va if conf_va_ok else (ca_va if ca_va_ok else None)
+    conf_va_rev = conf.get("va_top1_reversal")
+    ca_va_rev = ca.get("va_top1_reversal")
+    va_top1_reversal: Optional[bool] = (
+        conf_va_rev if isinstance(conf_va_rev, bool) else (ca_va_rev if isinstance(ca_va_rev, bool) else None)
+    )
+    pfa_str = _clean_str(wiki_scan.get("primary_feedback_applied"))
 
     return {
         "match_id": _clean_str(ident.get("matchId") or wr.get("matchId") or card_path.stem),
@@ -815,11 +827,13 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
             "alpha_t": conf.get("alpha_t"),
             "venn_abers_overlap": va_overlap,
             "missing_va_overlap": missing_va_overlap,
+            "va_top1_reversal": va_top1_reversal,
         },
         "governance": {
             "bandit_status": bandit_status,
             "shadow_count": len(shadow_items),
             "draft_shadow_ids": sorted(draft_shadow_set),
+            "primary_feedback_applied": pfa_str,
         },
         "falsifiers": falsifiers,
     }
@@ -874,6 +888,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         compact_cards = []
         conservation_issues: List[Dict[str, Any]] = []
         matched_ge3_count = bandit_wired_count = shadow_total = va_overlap_count = missing_va_overlap_count = 0
+        va_rev_cnt = pf_cov_cnt = 0
         missing_bandit_ids: List[str] = []
         all_draft_shadows: set[str] = set()
         for mid in ordered_ids:
@@ -882,12 +897,14 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             if not c["conservation_ok"]:
                 conservation_issues.append({"match_id": mid, "issues": c["conservation_issues"]})
             gov = c["governance"]
-            if gov["bandit_status"] != "na":
+            if gov["bandit_status"] in ("ok", "missing"):
                 matched_ge3_count += 1
                 if gov["bandit_status"] == "ok":
                     bandit_wired_count += 1
                 else:
                     missing_bandit_ids.append(mid)
+            if gov.get("primary_feedback_applied") or gov["bandit_status"] == "advisory":
+                pf_cov_cnt += 1
             shadow_total += gov["shadow_count"]
             all_draft_shadows.update(gov["draft_shadow_ids"])
             va_ov = c["conformal"]["venn_abers_overlap"]
@@ -895,6 +912,9 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 va_overlap_count += 1
             if c["conformal"]["missing_va_overlap"]:
                 missing_va_overlap_count += 1
+            va_rev = c["conformal"].get("va_top1_reversal")
+            if va_rev is True:
+                va_rev_cnt += 1
             card_row: Dict[str, Any] = {
                 "code": sr.get("code", ""),
                 "id": mid,
@@ -913,6 +933,8 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             }
             if va_ov is not None:
                 card_row["va_ov"] = va_ov
+            if va_rev is True:
+                card_row["va_rev"] = True
             compact_cards.append(card_row)
         return {
             "status": "ok",
@@ -932,6 +954,8 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 "draft_shadow_ids": sorted(all_draft_shadows),
                 "va_overlap_count": va_overlap_count,
                 "missing_va_overlap_count": missing_va_overlap_count,
+                "va_rev_cnt": va_rev_cnt,
+                "pf_cov": f"{pf_cov_cnt}/{len(compact_cards)}",
             },
             "missing_cards": [{"code": m["code"], "id": m["match_id"], "lg": m["league"], "m": f"{m['home']} vs {m['away']}", "tag": m["tag"]} for m in missing_cards],
             "cards": compact_cards,
@@ -945,6 +969,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     score_provenance_gate: List[str] = []
 
     p_hits = dual_hits = eval_cnt = ah_denom = ah_pushes = sp_hcap_denom = sp_hcap_hits = sp_goals_denom = sp_goals_hits = ou_pub_denom = ou_card_strict_denom = ou_card_cov_hits = 0
+    ab_n = ab_disc = ab_raw_hits = ab_act_hits = 0
     ah_credit = ou_pub_credit = ou_card_strict_hits = 0.0
     brier_vals: List[float] = []
     ign_vals: List[float] = []
@@ -1033,6 +1058,16 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 conf_cov = outcome in [str(x).upper() for x in pset]
                 conf_raw_tot += 1
                 conf_raw_cov += int(conf_cov)
+            act_cls = CN_TO_CLASS.get(pri_cn)
+            if act_cls in CLASSES:
+                raw_top_cls = CLASSES[max(range(3), key=lambda k: probs[k])]
+                ab_n += 1
+                if act_cls != raw_top_cls:
+                    ab_disc += 1
+                if raw_top_cls == outcome:
+                    ab_raw_hits += 1
+                if act_cls == outcome:
+                    ab_act_hits += 1
 
         miss_type: Optional[str] = None
         if (not pri_hit) and ah_missed:
@@ -1193,6 +1228,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "mean_ign": round(mean_ign_4, 3) if mean_ign_4 is not None else None, "mean_ign_exact": mean_ign_4,
             "conformal_raw_covered": conf_raw_cov, "conformal_raw_total": conf_raw_tot, "conformal_raw_rate": _fmt_pct(conf_raw_cov, conf_raw_tot),
         },
+        "same_day_ab": {"n": ab_n, "disc": ab_disc, "raw_hits": ab_raw_hits, "act_hits": ab_act_hits},
         "deep_review_cards": deep_review_cards,
         "untraded_matches": missing_cards,
         "pending_matches": pending_matches,
@@ -1232,6 +1268,7 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "source_mode": bundle["source_mode"],
         "score_provenance_gate": bundle["score_provenance_gate"],
         "daily_summary": bundle["daily_summary"],
+        "same_day_ab": bundle["same_day_ab"],
         "deep_review_cards": bundle["deep_review_cards"],
         "untraded_matches": [{"code": u["code"], "id": u["match_id"], "lg": u["league"], "m": f"{u['home']} {u.get('full_time', '—')} {u['away']}", "ht": u.get("half_time", "N/A"), "tag": u["tag"]} for u in bundle["untraded_matches"]],
         "pending_matches": bundle["pending_matches"],

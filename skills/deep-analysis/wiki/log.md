@@ -2,6 +2,11 @@
 
 ## 2026-12-08
 
+- **OKF 历史台账抗洗白诚实回填（`backfill-from-ledger`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`4` 张：`playbooks/crushing-vig-suppression.md`、`playbooks/ou-handicap-divergence.md`、`playbooks/price-over-handicap.md`、`playbooks/reverse-inducement.md`）；仅刷计量不洗白信任（`6` 张：`playbooks/deep-water-resistance.md`(post_edit_adopted=1<3)、`playbooks/draw-compression-lock.md`(post_edit_adopted=2<3)、`playbooks/false-favorite-trap.md`(post_edit_adopted=2<3)、`playbooks/head-fake.md`(health=DRIFT_WATCH;post_edit_adopted=0<3)、`playbooks/multi-book-consensus-collapse.md`(post_edit_adopted=0<3)、`playbooks/tiered-defense-mismatch.md`(health=DRIFT_WATCH)）；0 观测或无关战法原样保留（`1` 张）；严禁自动写 `human:`。
+- **Unit U4 · `H1–H9` 迁移至原生 OKF v0.3 `drafts/` 草稿层与 `sync_day_ledgers` 双轨 A/B + 阻尼残差重训升级**：
+  - **OKF 原生草稿迁移**：将 [wiki/index](index.md) 第四节 `H1–H9` 无损迁移为 9 份独立 `status: draft` 概念卡（[drafts/H1.md](drafts/H1.md)–[drafts/H9.md](drafts/H9.md)）与无 frontmatter 目录索引 [drafts/index.md](drafts/index.md)；全部采用合法 OKF v0.3 frontmatter（`x-entity-id` / `x-host-concepts` / `x-acceptance-mode` / `x-shadow-directions`、`https://` 原典 URL 零 `W116`、零 7 位 `matchId`/比分/队名泄漏），官方 `scan.py` 原生识别 `draft >= 9`。
+  - **`sync_day_ledgers` 真闭环升级**：优先经 `okf_meta.scan_wiki_metadata` 加载 `drafts/` 与 `playbooks/` 元数据（无 `drafts/` 目录时兼容回退 `index.md` 正则）并向 `health.alerts` 透传 `stale_playbooks`；在 `conformal_calibration.jsonl` 新行附带 `context_bucket` 与双轨 A/B 元数据，统一输出全量 `N` 场主账 `primary_ab_eval`（Choe-Ramdas `e_ab_pos` + 原始/VA/残差三组 Brier & Log-Loss）与只读 `high_conviction_track` 辅账；同步只读读取当日 `.db` 提取 10 维三盘特征幂等落盘 `residual_features.jsonl`、执行 `tri_market_features` 报价漂移抽核并触发阻尼在线重训输出紧凑 `residual_health`（未执行 Git 提交）。
+
 - **2026-12-07 全量 5 场赛后复盘结算（`DRIFT_ALERT` 全面清零 · 捕获两处执行纪律偏离）**：
   - **全量战绩落账**：5/5 全量完场结算（零漏推）——胜平负首选 **`3/5 (60.0%)`**（`002 佛罗伦萨 3:1` / `004 塞维利亚 6:1` / `005 艾华卡 4:2` 全中）、双选覆盖 **`4/5 (80.0%)`**、共形覆盖 **`5/5 (100%)`**、Mean Brier `0.375`；体彩让球 `0/5`、总进球 `1/5`（`001` 命中）受三大高比分穿盘局单日方差冲击；唯一博高赔 2 串 1（`9.81` 倍）未中，新账 2 串 1 累计 ROI 维持 **`+74.7%`**（博高赔栏 **`+118.3%`**）。
   - **数学账本与漂移状态**：`sync_day_ledgers` 幂等同步 `conformal_calibration.jsonl`（`123` 行，`alpha_t=0.17`，覆盖 `81.82%`）与 `bayesian_tracker.jsonl`（`372` 行）；**全仓 `DRIFT_ALERT` 全面清零（`0` 项）**，`portfolio:1x2_primary`（`63/123`）与 `multi-book-consensus-collapse`（`23/44`）双双回归 `HEALTHY`，仅 `head-fake`/`tiered-defense-mismatch` 留 `DRIFT_WATCH`。

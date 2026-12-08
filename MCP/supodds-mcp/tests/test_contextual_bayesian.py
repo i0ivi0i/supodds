@@ -1138,6 +1138,411 @@ class TestContextualBayesianExploration(unittest.TestCase):
             )
             self.assertEqual(bad_bool["status"], "error")
 
+    def test_u2_okf_meta_stdlib_and_yaml_parity(self) -> None:
+        from engines.okf_meta import (
+            evaluate_okf_metadata,
+            parse_frontmatter,
+            scan_wiki_metadata,
+        )
+
+        # Verify pure-stdlib parser handles all OKF §5.2-§5.5 constructs identically to PyYAML
+        samples = {
+            "human_fresh.md": (
+                "---\n"
+                "type: Playbook\n"
+                "status: stable  # active\n"
+                'stale_after: "2026-12-30"\n'
+                'generated: { by: "antigravity/u2", at: "2026-12-01T10:00:00Z" }\n'
+                "verified:\n"
+                '  - { by: "process:post-review-okf-audit", at: "2026-12-02T00:00:00Z" }\n'
+                '  - { by: "human:i0ivi0i", at: "2026-12-03T00:00:00Z" }\n'
+                "---\n# Body\n"
+            ),
+            "decayed_to_machine.md": (
+                "---\n"
+                "type: Playbook\n"
+                "generated:\n"
+                "  by: antigravity/u2\n"
+                '  at: "2026-12-05T00:00:00Z"\n'
+                "verified:\n"
+                "  - by: human:i0ivi0i\n"
+                "    at: 2026-11-20T00:00:00Z\n"
+                '    method: "before rewrite"\n'
+                "  - by: process:post-review-okf-audit\n"
+                '    at: "2026-12-06T00:00:00Z"\n'
+                "    method: 'post-rewrite audit'\n"
+                "stale_after: 2026-12-04T00:00:00Z\n"
+                "---\n# Body\n"
+            ),
+            "bare_verified_deprecated.md": (
+                "---\n"
+                "type: Playbook\n"
+                "status: deprecated\n"
+                "superseded_by: /playbooks/human_fresh.md\n"
+                'generated: { by: "agent/v1", at: "2026-12-07T00:00:00Z" }\n'
+                'verified: { by: "human:i0ivi0i", at: "2026-12-01T00:00:00Z" }\n'
+                "stale_after: not-a-timestamp\n"
+                "---\n"
+            ),
+            "pyyaml_zero_indent_verified.md": (
+                "---\n"
+                "type: Playbook\n"
+                "status: stable\n"
+                "generated:\n"
+                "  by: codex/gpt-6.1-sol\n"
+                "  at: '2026-11-22T09:24:30Z'\n"
+                "verified:\n"
+                "- by: process:okf-v0.2-refactor-audit\n"
+                "  at: '2026-11-15T17:54:50.284Z'\n"
+                "- by: process:post-review-okf-audit\n"
+                "  at: '2026-12-08T04:36:31Z'\n"
+                "stale_after: '2026-12-29T04:36:31Z'\n"
+                "---\n# Body\n"
+            ),
+        }
+        as_of = "2026-12-08T00:00:00Z"
+        for name, md in samples.items():
+            fm_std = parse_frontmatter(md, use_yaml=False)
+            fm_yml = parse_frontmatter(md, use_yaml=True)
+            ev_std = evaluate_okf_metadata(fm_std, as_of=as_of)
+            ev_yml = evaluate_okf_metadata(fm_yml, as_of=as_of)
+            self.assertEqual(ev_std, ev_yml, f"stdlib vs PyYAML mismatch on {name}")
+
+        ev_human = evaluate_okf_metadata(parse_frontmatter(samples["human_fresh.md"], use_yaml=False), as_of=as_of)
+        self.assertEqual(ev_human["status"], "stable")
+        self.assertEqual(ev_human["trust_tier"], "human-reviewed")
+        self.assertFalse(ev_human["stale"])
+        self.assertEqual(ev_human["stale_after"], "2026-12-30T00:00:00Z")
+
+        ev_decayed = evaluate_okf_metadata(parse_frontmatter(samples["decayed_to_machine.md"], use_yaml=False), as_of=as_of)
+        self.assertEqual(ev_decayed["status"], "stable")
+        # Old human verification prior to generated.at must NOT grant human-reviewed
+        self.assertEqual(ev_decayed["trust_tier"], "machine-confirmed")
+        self.assertTrue(ev_decayed["stale"])
+
+        ev_dep = evaluate_okf_metadata(parse_frontmatter(samples["bare_verified_deprecated.md"], use_yaml=False), as_of=as_of)
+        self.assertEqual(ev_dep["status"], "deprecated")
+        self.assertEqual(ev_dep["superseded_by"], "/playbooks/human_fresh.md")
+        # Verified before generated.at -> unverified; malformed stale_after -> stale per OKF §5.5
+        self.assertEqual(ev_dep["trust_tier"], "unverified")
+        self.assertTrue(ev_dep["stale"])
+        self.assertTrue(ev_dep["stale_after_malformed"])
+
+        # Real workspace wiki parity check (stdlib vs PyYAML)
+        real_wiki = pathlib.Path(__file__).resolve().parents[3] / "skills" / "deep-analysis" / "wiki"
+        if real_wiki.is_dir():
+            scan_std = scan_wiki_metadata(real_wiki, as_of=as_of, use_yaml=False)
+            scan_yml = scan_wiki_metadata(real_wiki, as_of=as_of, use_yaml=True)
+            self.assertEqual(scan_std, scan_yml)
+            self.assertGreaterEqual(len(scan_std), 10)
+
+    def test_u2_single_vs_double_chance_separation_and_strong_dominance(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "u2_split.jsonl"
+            base_dt = datetime(2026, 10, 1, 20, 0, tzinfo=timezone(timedelta(hours=8)))
+
+            def _make_dir_obs(entity_id: str, direction: str, hits: list[int], p0: float, start_id: int) -> list[dict]:
+                out = []
+                for idx, h in enumerate(hits):
+                    ko = base_dt + timedelta(days=idx)
+                    out.append({
+                        "match_id": str(start_id + idx),
+                        "sales_date": ko.strftime("%Y-%m-%d"),
+                        "kickoff_at": ko.isoformat(),
+                        "cutoff_time": (ko - timedelta(hours=3)).isoformat(),
+                        "entity_id": entity_id,
+                        "direction": direction,
+                        "p_baseline": p0,
+                        "hit": h,
+                        "context_bucket": "top5:even_shallow",
+                    })
+                return out
+
+            # AE2: Card A hits 7/8 ONLY via double-chance ('主不败') at p0=0.68 -> high full exploit_score, 0 single-1X2 obs
+            recs = _make_dir_obs("playbooks/a.md", "主不败", [1, 1, 1, 1, 1, 1, 1, 0], 0.68, 4100000)
+            # Card B: Strong single-1X2 '平' dominance (8/10 at p0=0.30 -> posterior ~0.657 > 0.43, HEALTHY, e_pos >> 5.0)
+            recs += _make_dir_obs("playbooks/draw-king.md", "平", [1, 1, 1, 0, 1, 1, 1, 0, 1, 1], 0.30, 4100100)
+            # Card C: Positive-EV single-1X2 '平' (5/10 at p0=0.25 -> posterior ~0.4286 <= 0.45 market favorite)
+            recs += _make_dir_obs("playbooks/draw-ev.md", "平", [1, 0, 1, 0, 1, 0, 1, 0, 1, 0], 0.25, 4100200)
+            res_rec = _MOD.bayesian_record_outcomes(recs, ledger_path=str(ledger))
+            self.assertEqual(res_rec["status"], "ok")
+            self.assertEqual(res_rec["added_count"], 28)
+
+            # 1) AE2 advisory_lookup (matched == 2): double-chance-only must NOT yield strong primary feedback
+            sel_dc = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/a.md", "playbooks/draw-ev.md"],
+                context_bucket="top5:even_shallow",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                mode="advisory_lookup",
+                candidate_directions={"playbooks/a.md": "平", "playbooks/draw-ev.md": "平"},
+                market_probs=[0.43, 0.30, 0.27],
+            )
+            self.assertEqual(sel_dc["status"], "ok")
+            self.assertEqual(sel_dc["mode"], "advisory_lookup")
+            self.assertFalse(sel_dc["exploration_triggered"])
+            self.assertEqual(sel_dc["drift_alert_ids"], [])
+            self.assertEqual(sel_dc["deprecated_redirects"], {})
+
+            pf_a = sel_dc["primary_feedback"]["playbooks/a.md"]
+            self.assertTrue(pf_a["double_chance_only"])
+            self.assertFalse(pf_a["beats_market_favorite"])
+            self.assertNotEqual(pf_a["feedback_strength"], "strong")
+            self.assertEqual(pf_a["feedback_strength"], "moderate")
+            self.assertEqual(pf_a["single_1x2_posterior"]["n_context"], 0)
+            self.assertIsNone(pf_a["single_1x2_posterior"]["posterior_mean_c"])
+
+            # Positive-EV single-1X2 that fails to beat market favorite (0.4286 <= 0.43) -> moderate, not strong
+            pf_ev = sel_dc["primary_feedback"]["playbooks/draw-ev.md"]
+            self.assertFalse(pf_ev["double_chance_only"])
+            self.assertFalse(pf_ev["beats_market_favorite"])
+            self.assertEqual(pf_ev["feedback_strength"], "moderate")
+
+            # 2) Strong single-1X2 dominance in advisory_lookup (matched == 1)
+            sel_strong = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/draw-king.md"],
+                context_bucket="top5:even_shallow",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                mode="advisory_lookup",
+                candidate_directions={"playbooks/draw-king.md": "平"},
+                market_probs=[0.43, 0.30, 0.27],
+            )
+            self.assertEqual(sel_strong["status"], "ok")
+            self.assertEqual(sel_strong["primary_seat"], "playbooks/draw-king.md")
+            self.assertIsNone(sel_strong["residual_seat"])
+            pf_king = sel_strong["primary_feedback"]["playbooks/draw-king.md"]
+            self.assertFalse(pf_king["double_chance_only"])
+            self.assertTrue(pf_king["beats_market_favorite"])
+            self.assertEqual(pf_king["feedback_strength"], "strong")
+            self.assertGreater(pf_king["single_1x2_posterior"]["posterior_mean_c"], 0.43)
+            self.assertGreaterEqual(pf_king["single_1x2_posterior"]["e_pos"], 5.0)
+            self.assertGreaterEqual(pf_king["single_1x2_posterior"]["p_beat_market"], 0.90)
+
+            # 3) If candidate itself recommends double-chance for this match, cannot be strong
+            sel_king_dc = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/draw-king.md"],
+                context_bucket="top5:even_shallow",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                mode="advisory_lookup",
+                candidate_directions={"playbooks/draw-king.md": "主不败"},
+                market_probs=[0.43, 0.30, 0.27],
+            )
+            pf_kdc = sel_king_dc["primary_feedback"]["playbooks/draw-king.md"]
+            self.assertTrue(pf_kdc["double_chance_only"])
+            self.assertFalse(pf_kdc["beats_market_favorite"])
+            self.assertNotEqual(pf_kdc["feedback_strength"], "strong")
+
+            # 4) Validation sad paths for new optional params
+            err_dir = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/a.md"],
+                context_bucket="top5:even_shallow",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                candidate_directions=["平"],  # type: ignore[arg-type]
+            )
+            self.assertEqual(err_dir["error"]["error_code"], "INVALID_CANDIDATE_DIRECTIONS")
+            err_mp = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/a.md"],
+                context_bucket="top5:even_shallow",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                market_probs=[0.5, 0.5],
+            )
+            self.assertEqual(err_mp["error"]["error_code"], "INVALID_PROBS_LENGTH")
+
+    def test_u2_okf_filtering_exact_tie_precedence_and_drift_alert_ids(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            wiki = root / "wiki"
+            pb_dir = wiki / "playbooks"
+            pb_dir.mkdir(parents=True)
+
+            (pb_dir / "old-dep.md").write_text(
+                "---\ntype: Playbook\nstatus: deprecated\nsuperseded_by: /playbooks/human-card.md\n---\n",
+                encoding="utf-8",
+            )
+            (pb_dir / "unverified-older.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\ngenerated: {by: "a/1", at: "2026-11-01T00:00:00Z"}\nstale_after: "2026-12-30T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (pb_dir / "unverified-newer.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\ngenerated: {by: "a/1", at: "2026-12-05T00:00:00Z"}\nstale_after: "2026-12-30T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (pb_dir / "machine-stale.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\ngenerated: {by: "a/1", at: "2026-12-01T00:00:00Z"}\n'
+                'verified: [{by: "process:audit", at: "2026-12-02T00:00:00Z"}]\nstale_after: "2026-11-25T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (pb_dir / "machine-fresh.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\ngenerated: {by: "a/1", at: "2026-11-15T00:00:00Z"}\n'
+                'verified: [{by: "process:audit", at: "2026-11-16T00:00:00Z"}]\nstale_after: "2026-12-30T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (pb_dir / "human-card.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\ngenerated: {by: "a/1", at: "2026-11-01T00:00:00Z"}\n'
+                'verified: [{by: "human:i0ivi0i", at: "2026-11-02T00:00:00Z"}]\nstale_after: "2026-12-30T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+
+            ledger = root / "bayes_okf.jsonl"
+            # 1) Cold bucket: different generated.at on same trust/freshness MUST preserve caller_rank!
+            cold_res = _MOD.bayesian_select_playbooks(
+                candidate_ids=[
+                    "playbooks/old-dep.md",
+                    "playbooks/unverified-older.md",
+                    "playbooks/unverified-newer.md",
+                ],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                wiki_root=str(wiki),
+                as_of="2026-12-01T12:00:00+08:00",
+            )
+            self.assertEqual(cold_res["status"], "ok")
+            self.assertTrue(cold_res["cold_bucket"])
+            self.assertEqual(cold_res["deprecated_redirects"], {"playbooks/old-dep.md": "/playbooks/human-card.md"})
+            self.assertNotIn("playbooks/old-dep.md", [c["entity_id"] for c in cold_res["candidates"]])
+            self.assertEqual(cold_res["primary_seat"], "playbooks/unverified-older.md")
+            self.assertEqual(cold_res["residual_seat"], "playbooks/unverified-newer.md")
+
+            # 2) Warm bucket exact score ties: human-reviewed > machine-confirmed (fresh) > machine-confirmed (stale) > unverified (newer) > unverified (older)
+            tied_cards = [
+                "playbooks/unverified-older.md",
+                "playbooks/unverified-newer.md",
+                "playbooks/machine-stale.md",
+                "playbooks/machine-fresh.md",
+                "playbooks/human-card.md",
+            ]
+            tie_rows = []
+            for idx, cid in enumerate(tied_cards):
+                tie_rows.extend(
+                    self._make_ctx_obs(cid, [1, 1, 1, 1, 0], p_baseline=0.50, start_id=4200000 + idx * 20, context_bucket="top5:mid")
+                )
+            _MOD.bayesian_record_outcomes(tie_rows, ledger_path=str(ledger))
+
+            warm_human = _MOD.bayesian_select_playbooks(
+                candidate_ids=tied_cards,
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                wiki_root=str(wiki),
+                as_of="2026-12-01T12:00:00+08:00",
+            )
+            self.assertFalse(warm_human["cold_bucket"])
+            self.assertEqual(warm_human["primary_seat"], "playbooks/human-card.md")
+            self.assertEqual(warm_human["residual_seat"], "playbooks/machine-fresh.md")
+            self.assertEqual(warm_human["primary_feedback"]["playbooks/human-card.md"]["okf_trust_tier"], "human-reviewed")
+            self.assertTrue(warm_human["primary_feedback"]["playbooks/machine-stale.md"]["okf_stale"])
+
+            # Fresh machine-confirmed beats stale machine-confirmed on exact tie
+            warm_stale = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/machine-stale.md", "playbooks/machine-fresh.md"],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                wiki_root=str(wiki),
+                as_of="2026-12-01T12:00:00+08:00",
+            )
+            self.assertEqual(warm_stale["primary_seat"], "playbooks/machine-fresh.md")
+
+            # Newer generated.at beats older generated.at on exact warm tie when trust & freshness match
+            warm_gen = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/unverified-older.md", "playbooks/unverified-newer.md"],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+                wiki_root=str(wiki),
+                as_of="2026-12-01T12:00:00+08:00",
+            )
+            self.assertEqual(warm_gen["primary_seat"], "playbooks/unverified-newer.md")
+
+            # 3) Top-level deterministic drift_alert_ids list (sorted, invariant to candidate order)
+            _MOD.bayesian_record_outcomes(
+                self._make_ctx_obs("playbooks/drift-z.md", [0] * 10, p_baseline=0.70, start_id=4201000, context_bucket="top5:mid")
+                + self._make_ctx_obs("playbooks/drift-a.md", [0] * 10, p_baseline=0.70, start_id=4201100, context_bucket="top5:mid"),
+                ledger_path=str(ledger),
+            )
+            sel_drift1 = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/drift-z.md", "playbooks/human-card.md", "playbooks/drift-a.md"],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            sel_drift2 = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/drift-a.md", "playbooks/drift-z.md", "playbooks/human-card.md"],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-01T12:00:00+08:00",
+                ledger_path=str(ledger),
+            )
+            self.assertEqual(sel_drift1["drift_alert_ids"], ["playbooks/drift-a.md", "playbooks/drift-z.md"])
+            self.assertEqual(sel_drift1["drift_alert_ids"], sel_drift2["drift_alert_ids"])
+            self.assertEqual(sel_drift1["primary_seat"], "playbooks/human-card.md")
+
+    def test_u2_stale_playbooks_health_report_and_draft_path_normalization(self) -> None:
+        # 1) Draft path normalization
+        norm = _MOD.BayesianTrackerEngine.normalize_entity_id
+        self.assertEqual(norm("drafts/H1.md"), "H1")
+        self.assertEqual(norm("wiki/drafts/H2.md"), "H2")
+        self.assertEqual(norm("skills/deep-analysis/wiki/drafts/H9.md"), "H9")
+        self.assertEqual(norm("/drafts/h12.md#section"), "H12")
+
+        # 2) health_report stale_playbooks covering n_obs == 0 without overwriting statistical states
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            wiki = root / "wiki"
+            (wiki / "playbooks").mkdir(parents=True)
+            (wiki / "drafts").mkdir(parents=True)
+
+            (wiki / "playbooks" / "zero-stale.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\nstale_after: "2026-11-15T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (wiki / "playbooks" / "drift-stale.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\nstale_after: "2026-11-20T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (wiki / "playbooks" / "fresh-card.md").write_text(
+                '---\ntype: Playbook\nstatus: stable\nstale_after: "2026-12-30T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (wiki / "playbooks" / "retired-stale.md").write_text(
+                '---\ntype: Playbook\nstatus: deprecated\nsuperseded_by: /playbooks/fresh-card.md\nstale_after: "2026-11-01T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+            (wiki / "drafts" / "H1.md").write_text(
+                '---\ntype: Playbook\nstatus: draft\nx-entity-id: H1\nstale_after: "2026-11-10T00:00:00Z"\n---\n',
+                encoding="utf-8",
+            )
+
+            ledger = root / "bayes_stale.jsonl"
+            _MOD.bayesian_record_outcomes(
+                self._make_ctx_obs("playbooks/drift-stale.md", [0] * 10, p_baseline=0.70, start_id=4300000),
+                ledger_path=str(ledger),
+            )
+            rep = _MOD.bayesian_health_report(
+                ledger_path=str(ledger),
+                wiki_root=str(wiki),
+                as_of="2026-12-08T00:00:00Z",
+            )
+            self.assertEqual(rep["status"], "ok")
+            by_id = {e["entity_id"]: e for e in rep["entities"]}
+            # Statistical states preserved (never overwritten by staleness!)
+            self.assertEqual(by_id["playbooks/zero-stale.md"]["n_obs"], 0)
+            self.assertEqual(by_id["playbooks/zero-stale.md"]["advisory_status"], "HEALTHY")
+            self.assertEqual(by_id["playbooks/drift-stale.md"]["advisory_status"], "DRIFT_ALERT")
+            self.assertEqual(by_id["H1"]["advisory_status"], "STALE_REVIEW")
+
+            # Independent stale_playbooks alert catches both 0-obs and DRIFT_ALERT stable playbooks, excludes fresh/deprecated/draft
+            self.assertEqual(
+                rep["alerts"]["stale_playbooks"],
+                ["playbooks/drift-stale.md", "playbooks/zero-stale.md"],
+            )
+            self.assertEqual(rep["alerts"]["drift_alerts"], ["playbooks/drift-stale.md"])
+            self.assertEqual(rep["alerts"]["stale_reviews"], ["H1"])
+
 
 if __name__ == "__main__":
     unittest.main()

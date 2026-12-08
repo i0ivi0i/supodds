@@ -3,55 +3,62 @@ type: Playbook
 title: 深盘高水派发出货与对攻穿盘解构型（Levitt 客场热门陷阱 & Feng 进球几何互锁）
 description: 【本地策略】名气豪门（尤以客场深让 <=-1.0 为甚）升盘挂 >=1.00 满水派发筹码，临盘 6h 平博欧指滞涨反弹，配合 >=3.5 超大球释放受让方进球期望解构穿盘。
 tags:
-  - away-favorite
-  - high-water-distribution
-  - over-goals-shootout
-  - late-rebound
+- away-favorite
+- high-water-distribution
+- over-goals-shootout
+- late-rebound
 status: stable
-stale_after: "2026-12-17T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-06T03:00:00Z"}
+stale_after: '2026-12-17T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-06T03:00:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-25T02:38:00Z"
-    method: "洲际杯赛实盘赛后归因核对（5场树命中4/5、失手1/5，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-26T02:05:00Z"
-    method: "洲际杯赛实盘赛后归因核对（5场方向命中3/5、失手2/5，含1例Gap-3全周期欧指未走弱越界解绑；1场not排伪；machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-25T02:38:00Z'
+  method: 洲际杯赛实盘赛后归因核对（5场树命中4/5、失手1/5，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-26T02:05:00Z'
+  method: 洲际杯赛实盘赛后归因核对（5场方向命中3/5、失手2/5，含1例Gap-3全周期欧指未走弱越界解绑；1场not排伪；machine-confirmed，非人工审核）
 sources:
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: feng_2017_goals
-    resource: https://arxiv.org/abs/1604.03614v5
-    title: "Feng, Polson & Xu — The Market for English Premier League (EPL) Odds"
-  - id: macri_2025_dynamic
-    resource: https://arxiv.org/abs/2508.05891
-    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
-  - id: andrikogiannopoulou_2011_bias
-    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
-    title: "Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-  - id: dmochowski_2026_profit_bias
-    resource: https://arxiv.org/abs/2609.06739v1
-    title: "Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public's prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)"
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: feng_2017_goals
+  resource: https://arxiv.org/abs/1604.03614v5
+  title: Feng, Polson & Xu — The Market for English Premier League (EPL) Odds
+- id: macri_2025_dynamic
+  resource: https://arxiv.org/abs/2508.05891
+  title: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction
+- id: andrikogiannopoulou_2011_bias
+  resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
+  title: Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: dmochowski_2026_profit_bias
+  resource: https://arxiv.org/abs/2609.06739v1
+  title: 'Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public''s prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)'
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 10
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  from: '2026-11-24T12:18:16Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
-    why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
-    instead: 【本地策略】将假摔回踩与深盘真防列为竞争解释，经三端对质后再作判断（参见 [head-fake](head-fake.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
-  - term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低（未触发高水退盘压缩弃守共振时）
-    why: 【本地策略】常规小球仅限制“对攻穿盘”子支路；但若同时满足深盘 `|h|>=1.0` + 核心（平博/易胜博/皇冠/Bet365 任一）破 `>=1.05` 超满水 + 主流 `>=5/7` 站 `>=1.00` + 同盘热门低水 `0` 家（已跨档退浅机构计退档走弱、不计原盘低水） + 非体彩欧指全周期升热（`>=60%` 且 `delta_p_pin < 0`） + 大小球退盘或平赔下压，则直接放行主树高位弃守，不受本条否决。
-    instead: 【本地策略】常规小球情景核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）；触发上述弃守共振则按 §四放行冷平或受让端居首选。
-  - term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水，或仅有热门名气倾向 λ 而无实质调水偏移 θ
-    why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间；且 Dmochowski (2026, Eq. 10) 证明仅有公众倾向 λ 而无对应调水 θ 时超额杀盘毛利归零，并非做市商高位满水派发弃守。
-    instead: 【本地策略】比较全周期方向、同场动态公允贴水与跨机构调水位移，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md) 与 [做市商产业组织](../features/bookmaker-io-and-biases.md)。
+- term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
+  why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
+  instead: 【本地策略】将假摔回踩与深盘真防列为竞争解释，经三端对质后再作判断（参见 [head-fake](head-fake.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- term: 【本地策略】大小球收敛在 2.5/2.75 常规防守盘位且受让方预期进球极低（未触发高水退盘压缩弃守共振时）
+  why: 【本地策略】常规小球仅限制“对攻穿盘”子支路；但若同时满足深盘 `|h|>=1.0` + 核心（平博/易胜博/皇冠/Bet365 任一）破 `>=1.05` 超满水 + 主流 `>=5/7` 站 `>=1.00` + 同盘热门低水 `0` 家（已跨档退浅机构计退档走弱、不计原盘低水） + 非体彩欧指全周期升热（`>=60%` 且 `delta_p_pin < 0`） + 大小球退盘或平赔下压，则直接放行主树高位弃守，不受本条否决。
+  instead: 【本地策略】常规小球情景核查大小球卡口与净胜 1 球让平边界（参见 [ou-handicap-divergence](ou-handicap-divergence.md) 与 [goal-processes-skellam](../features/goal-processes-skellam.md)）；触发上述弃守共振则按 §四放行冷平或受让端居首选。
+- term: 【本地策略】初盘散户情绪溢价释放（De-bubbling）但亚盘主盘未退档且贴水 <=0.94 中低水，或仅有热门名气倾向 λ 而无实质调水偏移 θ
+  why: 【本地策略】欧指小幅回升仅在挤出早盘散户名气泡沫并回归公允折算区间；且 Dmochowski (2026, Eq. 10) 证明仅有公众倾向 λ 而无对应调水 θ 时超额杀盘毛利归零，并非做市商高位满水派发弃守。
+  instead: 【本地策略】比较全周期方向、同场动态公允贴水与跨机构调水位移，保留优势方独赢候选。参见 [欧亚折算](../features/asian-handicap-euro-mapping.md) 与 [做市商产业组织](../features/bookmaker-io-and-biases.md)。
 ---
 
 # 战法 07：深盘高水派发出货与对攻穿盘解构型

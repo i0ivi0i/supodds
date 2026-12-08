@@ -3,54 +3,61 @@ type: Playbook
 title: 低水深盘超额设防型（伤停逆势死卡门槛）
 description: 【本地策略】优势方面临已公开利空时，观察平博与其他机构是否仍守深盘并将上盘贴水维持在约 0.85 或以下，再结合三端证据评估防守解释。
 tags:
-  - anti-injury-bait
-  - low-water-defense
-  - step-defense
-  - sharp-consensus
-  - spike-and-slab
-  - time-weighted-bayes
+- anti-injury-bait
+- low-water-defense
+- step-defense
+- sharp-consensus
+- spike-and-slab
+- time-weighted-bayes
 status: stable
-stale_after: "2026-12-17T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-11-26T08:05:00Z"}
+stale_after: '2026-12-17T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-11-26T08:05:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-25T02:38:00Z"
-    method: "洲际杯赛实盘赛后归因核对（4场树命中4/4，machine-confirmed，非人工审核）"
-  - by: process:post-review-okf-audit
-    at: "2026-11-26T02:05:00Z"
-    method: "洲际杯赛实盘赛后归因核对（2场1X2方向命中2/2，1场降信心，1场残差压制主胜导致Gap-3失手，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-25T02:38:00Z'
+  method: 洲际杯赛实盘赛后归因核对（4场树命中4/4，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-11-26T02:05:00Z'
+  method: 洲际杯赛实盘赛后归因核对（2场1X2方向命中2/2，1场降信心，1场残差压制主胜导致Gap-3失手，machine-confirmed，非人工审核）
 sources:
-  - id: macri_2025_dynamic
-    resource: https://arxiv.org/abs/2508.05891
-    title: "Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction"
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v2
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
-  - id: liang_2026_auditable_llm
-    resource: https://arxiv.org/abs/2608.05030v1
-    title: "Liang (2026) — From Score Matrices to Football-Aware Match-State Simulation: An Auditable LLM Harness for Exact-Score Reranking (arXiv:2608.05030v1, pp. 1–9)"
+- id: macri_2025_dynamic
+  resource: https://arxiv.org/abs/2508.05891
+  title: Macrì-Demartino, Egidi & Torelli — Bayesian weighted discrete-time dynamic models for association football prediction
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: winkelmann_2026_anomaly
+  resource: https://arxiv.org/abs/2605.30209v2
+  title: 'Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football'
+- id: liang_2026_auditable_llm
+  resource: https://arxiv.org/abs/2608.05030v1
+  title: 'Liang (2026) — From Score Matrices to Football-Aware Match-State Simulation: An Auditable LLM Harness for Exact-Score Reranking (arXiv:2608.05030v1, pp. 1–9)'
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 14
+  last_modified: '2026-12-05T11:31:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  from: '2026-11-24T12:18:16Z'
+  to: '2026-12-05T11:31:00Z'
 not:
-  - term: 【本地策略】临盘平博与皇冠退盘降档且贴水升至 >=1.00
-    why: 【本地策略】退档与升水是与持续低水设防相反的线索；须先确认机构、时点和主盘口一致，再检查其他赛果解释。
-    instead: "【本地策略】核对相同机构与主盘的时序，再比较胜平负三项概率、亚盘净胜球结算和大小球情景；只有三端证据共同支持走弱时，才把受让方候选提高优先级（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。"
-  - term: 【本地策略】严重伤停线索与升深盘、>=1.00 高水同时出现
-    why: 【本地策略】升深盘与高水并存时，盘口升档不能单独证明优势方受保护；伤停人数只是需核对的背景信息。
-    instead: "【本地策略】同时检查主流机构时序、平博胜平负去水概率、大小球和亚盘结算；证据冲突时保留优势方胜、平局与受让方胜的竞争解释（参见 [false-favorite-trap](false-favorite-trap.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。"
-  - term: 【本地策略】仅凭伤停人数推断实力，或仅凭临盘低水断定优势方必胜
-    why: 【本地策略】Macrì 等人的 spike-and-slab 设定调整球队攻防能力动态先验的精度参数，不是伤停名单的因果效应定理，也不识别博彩公司意图。“伤停不背锅律”是本地核验策略。
-    instead: "【本地策略】核对伤停发布时间、位置影响与首发，再与同口径赔率时序、胜平负概率、亚盘结算和大小球共同对质；低水只是一条市场证据。若方向冲突，保留不确定性，不把伤停或低水单独当作结论（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。"
-  - term: 【论文边界】把已为盘赔消化的公开伤停再作主观重复扣分，或把同一伤停/对位从主客两端各扣一次（Double Counting）
-    why: Liang (2026, p. 8) 因果归属账本（Causal-Ownership Ledger）要求同一伤停/战术机制仅归唯一归属方记账一次，避免先按盘赔位移计一次、再按伤停叙事重复扣分将概率推离公允终盘。
-    instead: "【本地策略】先核对消息首次可见时点与盘赔位移确认是否已消化，同一伤停机制只计归属方一次，再以三端盘赔对质裁决（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。"
+- term: 【本地策略】临盘平博与皇冠退盘降档且贴水升至 >=1.00
+  why: 【本地策略】退档与升水是与持续低水设防相反的线索；须先确认机构、时点和主盘口一致，再检查其他赛果解释。
+  instead: 【本地策略】核对相同机构与主盘的时序，再比较胜平负三项概率、亚盘净胜球结算和大小球情景；只有三端证据共同支持走弱时，才把受让方候选提高优先级（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)）。
+- term: 【本地策略】严重伤停线索与升深盘、>=1.00 高水同时出现
+  why: 【本地策略】升深盘与高水并存时，盘口升档不能单独证明优势方受保护；伤停人数只是需核对的背景信息。
+  instead: 【本地策略】同时检查主流机构时序、平博胜平负去水概率、大小球和亚盘结算；证据冲突时保留优势方胜、平局与受让方胜的竞争解释（参见 [false-favorite-trap](false-favorite-trap.md) 与 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- term: 【本地策略】仅凭伤停人数推断实力，或仅凭临盘低水断定优势方必胜
+  why: 【本地策略】Macrì 等人的 spike-and-slab 设定调整球队攻防能力动态先验的精度参数，不是伤停名单的因果效应定理，也不识别博彩公司意图。“伤停不背锅律”是本地核验策略。
+  instead: 【本地策略】核对伤停发布时间、位置影响与首发，再与同口径赔率时序、胜平负概率、亚盘结算和大小球共同对质；低水只是一条市场证据。若方向冲突，保留不确定性，不把伤停或低水单独当作结论（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。
+- term: 【论文边界】把已为盘赔消化的公开伤停再作主观重复扣分，或把同一伤停/对位从主客两端各扣一次（Double Counting）
+  why: Liang (2026, p. 8) 因果归属账本（Causal-Ownership Ledger）要求同一伤停/战术机制仅归唯一归属方记账一次，避免先按盘赔位移计一次、再按伤停叙事重复扣分将概率推离公允终盘。
+  instead: 【本地策略】先核对消息首次可见时点与盘赔位移确认是否已消化，同一伤停机制只计归属方一次，再以三端盘赔对质裁决（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
 ---
 
 # 战法 04：低水深盘超额设防型（伤停逆势死卡门槛）

@@ -3,60 +3,67 @@ type: Playbook
 title: 浅盘平半真防锁平型（抽水最大化与双态概率主权）
 description: 【本地策略】均势对决中亚盘退守或死卡平半（-0.25）且五巨头压低平赔（<=3.35）、平博去水平率达到27.5%时，作为平局风险候选；须核算动态公允水并完成胜平负三端对质。
 tags:
-  - quarter-ball
-  - draw-lock
-  - big-five-draw
-  - probability-dominance
-  - oo-epc
-  - skellam-zero-mass
+- quarter-ball
+- draw-lock
+- big-five-draw
+- probability-dominance
+- oo-epc
+- skellam-zero-mass
 status: stable
-stale_after: "2026-12-19T00:00:00Z"
-generated: {by: "antigravity/ce-work", at: "2026-12-07T10:35:00Z"}
+stale_after: '2026-12-19T00:00:00Z'
+generated:
+  by: antigravity/ce-work
+  at: '2026-12-07T10:35:00Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
-  - by: process:post-review-okf-audit
-    at: "2026-11-28T03:37:00Z"
-    method: "五大联赛实盘赛后归因核对（1场满锁平共振残差胜出命中1/1，machine-confirmed，非人工审核）"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-11-28T03:37:00Z'
+  method: 五大联赛实盘赛后归因核对（1场满锁平共振残差胜出命中1/1，machine-confirmed，非人工审核）
 sources:
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: goto_2026_oo_epc
-    resource: https://arxiv.org/abs/2604.17194
-    title: "Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models"
-  - id: hegarty_whelan_2023
-    resource: https://mpra.ub.uni-muenchen.de/116925/
-    title: "Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets"
-  - id: egidi_2018_poisson_odds
-    resource: https://arxiv.org/abs/1802.08848
-    title: "Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores"
-  - id: andrikogiannopoulou_2011_bias
-    resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
-    title: "Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market"
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: goto_2026_oo_epc
+  resource: https://arxiv.org/abs/2604.17194
+  title: 'Goto, Takeishi & Yairi — Forecast Sports Outcomes under Efficient Market Hypothesis: Theoretical and Experimental Analysis of Odds-Only and Generalised Linear Models'
+- id: hegarty_whelan_2023
+  resource: https://mpra.ub.uni-muenchen.de/116925/
+  title: 'Hegarty & Whelan — Forecasting Soccer Matches With Betting Odds: A Tale of Two Markets'
+- id: egidi_2018_poisson_odds
+  resource: https://arxiv.org/abs/1802.08848
+  title: Egidi, Pauli & Torelli — Combining historical data and bookmakers’ odds in modelling football scores
+- id: andrikogiannopoulou_2011_bias
+  resource: https://crete.aueb.gr/2012/papers/papers%20more%20recent/Andrikogiannopoulou.pdf
+  title: Andrikogiannopoulou & Papakonstantinou — Market Efficiency and Behavioral Biases in the Sports Betting Market
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 6
+  last_modified: '2026-12-07T12:54:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-10T06:00:00Z"
+  from: '2026-11-27T14:12:01Z'
+  to: '2026-12-07T12:54:00Z'
 not:
-  - term: 【本地策略】让球方 OO-EPC 去水胜率稳居全场第一（>=40.5%）、亚盘稳守或由平手升入 -0.25 且实盘贴水符合本文落槌段的动态公允值（|w_actual - w_fair(-0.25)| <= 0.05），受让方未获 >=0.25 断崖暴砸（但若触发下方「平半锁平 + Venn-Abers 平局反超/重叠解绑例外」则豁免本条禁平封锁）
-    why: 【假设数值算例】让球胜、平、受让胜取 41.5%、28.0%、30.5%，则平半公允贴水为 (0.305 + 0.5 × 0.28) / 0.415 ≈ 1.072。常规下实盘贴水贴近公允值不能单判弃守；但当平半盘同时亮起五巨头压平（<=3.35）+ 8 核平率普涨 + 亚盘热门低水 0/7 且后台站受让端 + 大小球锁低（<=2.25 或 2.5 小球 <=0.85）+ mondrian_draw_alert=true 且 Venn-Abers 平局区间反超/覆盖热门下界（VA_overlap=true 且 VA_D_hi > VA_fav_lo）时，静态 w_actual <= w_fair 本质正是平半打平吃半水的高留存甜点，严禁再以此锁死窄优热门首选。
-    instead: "【本地策略】常规未满上述共振时，将去水概率排序与公允贴水纳入三端对质（参见 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）；一旦同时满足上述五项「平半锁平 + Venn-Abers 反超共振」，直接豁免本条封锁并按 §三 #1 解绑扶正【平】为 1x2_primary、热门退次选。"
-  - term: 【本地策略】欧洲五巨头平赔临盘全线反弹 >=3.50（平博去水平率 <23%）且亚盘升回 -0.5 半球低水生死盘（无退本）
-    why: 【本地策略】做市商撤回平半输半缓冲池并压低生死盘贴水，锁平吃半水前提已瓦解。
-    instead: "【本地策略】将半球生死盘真实设防列入竞争解释，经三端对质后评估优势方独赢（参见 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。"
-  - term: 【本地策略】受让方独赢获平博/澳彩断崖暴砸且受让方 OO-EPC 去水胜率高于平局去水概率
-    why: 【本地策略】报价方向支持受让方独赢这一竞争解释。是否强于平局取决于三端对质。
-    instead: "【本地策略】经三端对质，若证据相对占优，可将受让方独赢列为首选候选、平局列为次选候选（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 去水胜率主权与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。"
-  - term: 【本地策略】浅盘平手（0.0）或平半（-0.25）下大小球高开 >=3.0 低水且平赔高挂 >=3.60
-    why: 【本地策略】大小球与平赔同时偏向开放走势时，本卡需要检验胜负分流。盘口不是总进球上限；但若第 3 步大小球大球升至满水（>=1.00）压低小球（首选转向小球），则不再适用大球分流排除平局。
-    instead: "【本地策略】将开放对攻作为竞争解释，与平局分支一并对质（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）；若大球满水压小且欧指出现相对压平，转入次选平局三端对质。"
-  - term: 【本地策略】平赔处于 3.35 与 3.50 之间、平博去水平率处于 23% 与 27.5% 之间，或让球方去水胜率处于 39.5% 与 40.5% 之间
-    why: 【本地策略】这些区间未达到本卡相应的锁平支持线或受让方夺权线；数值处于边界区不能单独判为任一状态。
-    instead: 【本地策略】对照平博及五巨头完整三项赔率、同场动态公允贴水、大小球和初终盘，比较主胜、平、客胜后给出有条件的首选与次选并说明竞争解释。
+- term: 【本地策略】让球方 OO-EPC 去水胜率稳居全场第一（>=40.5%）、亚盘稳守或由平手升入 -0.25 且实盘贴水符合本文落槌段的动态公允值（|w_actual - w_fair(-0.25)| <= 0.05），受让方未获 >=0.25 断崖暴砸（但若触发下方「平半锁平 + Venn-Abers 平局反超/重叠解绑例外」则豁免本条禁平封锁）
+  why: 【假设数值算例】让球胜、平、受让胜取 41.5%、28.0%、30.5%，则平半公允贴水为 (0.305 + 0.5 × 0.28) / 0.415 ≈ 1.072。常规下实盘贴水贴近公允值不能单判弃守；但当平半盘同时亮起五巨头压平（<=3.35）+ 8 核平率普涨 + 亚盘热门低水 0/7 且后台站受让端 + 大小球锁低（<=2.25 或 2.5 小球 <=0.85）+ mondrian_draw_alert=true 且 Venn-Abers 平局区间反超/覆盖热门下界（VA_overlap=true 且 VA_D_hi > VA_fav_lo）时，静态 w_actual <= w_fair 本质正是平半打平吃半水的高留存甜点，严禁再以此锁死窄优热门首选。
+  instead: '【本地策略】常规未满上述共振时，将去水概率排序与公允贴水纳入三端对质（参见 [multi-book-consensus-collapse](multi-book-consensus-collapse.md)）；一旦同时满足上述五项「平半锁平 + Venn-Abers 反超共振」，直接豁免本条封锁并按 §三 #1 解绑扶正【平】为 1x2_primary、热门退次选。'
+- term: 【本地策略】欧洲五巨头平赔临盘全线反弹 >=3.50（平博去水平率 <23%）且亚盘升回 -0.5 半球低水生死盘（无退本）
+  why: 【本地策略】做市商撤回平半输半缓冲池并压低生死盘贴水，锁平吃半水前提已瓦解。
+  instead: 【本地策略】将半球生死盘真实设防列入竞争解释，经三端对质后评估优势方独赢（参见 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md) 与 [tiered-defense-mismatch](tiered-defense-mismatch.md)）。
+- term: 【本地策略】受让方独赢获平博/澳彩断崖暴砸且受让方 OO-EPC 去水胜率高于平局去水概率
+  why: 【本地策略】报价方向支持受让方独赢这一竞争解释。是否强于平局取决于三端对质。
+  instead: 【本地策略】经三端对质，若证据相对占优，可将受让方独赢列为首选候选、平局列为次选候选（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 去水胜率主权与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）。
+- term: 【本地策略】浅盘平手（0.0）或平半（-0.25）下大小球高开 >=3.0 低水且平赔高挂 >=3.60
+  why: 【本地策略】大小球与平赔同时偏向开放走势时，本卡需要检验胜负分流。盘口不是总进球上限；但若第 3 步大小球大球升至满水（>=1.00）压低小球（首选转向小球），则不再适用大球分流排除平局。
+  instead: 【本地策略】将开放对攻作为竞争解释，与平局分支一并对质（参见 [goal-processes-skellam](../features/goal-processes-skellam.md)）；若大球满水压小且欧指出现相对压平，转入次选平局三端对质。
+- term: 【本地策略】平赔处于 3.35 与 3.50 之间、平博去水平率处于 23% 与 27.5% 之间，或让球方去水胜率处于 39.5% 与 40.5% 之间
+  why: 【本地策略】这些区间未达到本卡相应的锁平支持线或受让方夺权线；数值处于边界区不能单独判为任一状态。
+  instead: 【本地策略】对照平博及五巨头完整三项赔率、同场动态公允贴水、大小球和初终盘，比较主胜、平、客胜后给出有条件的首选与次选并说明竞争解释。
 ---
 
 # 战法 05：浅盘平半真防锁平型（抽水最大化与双态概率主权）

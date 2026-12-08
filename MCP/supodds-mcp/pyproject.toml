@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "supodds-mcp"
-version = "1.5.1"
+version = "1.6.0"
 description = "FastMCP actuarial & statistical computation server for sports betting: Goto (2026) OO-EPC single/batch de-vigging, conformal calibration (LAC/Mondrian/ACI/Venn-Abers), Bayesian/e-process lifecycle tracking, 12-bucket contextual hierarchical bandit routing (Bayes-UCB & seeded Thompson Sampling), and flat day-ledger sync."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 bootstrap = ["pyyaml>=6.0"]
+ml = ["numpy>=2.0", "scipy>=1.14", "scikit-learn>=1.5"]
 
 [project.urls]
 Homepage = "https://github.com/i0ivi0i/supodds/tree/main/MCP/supodds-mcp"

@@ -79,6 +79,19 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
                 "revert_ratio": "105.6% | delta_w_late: +0.19 | delta_over_late: +0.03",
                 "ah_euro_gap": "-0.052",
             },
+            "tri_market_features": {
+                "ou_line": 2.25,
+                "ou_under_water": 0.84,
+                "draw_odds_top5": 3.14,
+                "ah_line_latest": -0.25,
+                "ah_line_open": -0.25,
+                "ah_fav_low_water_count": 0,
+                "ah_fair_water_gap": -0.052,
+                "delta_p_fav_full": -0.012,
+                "delta_p_fav_3h": -0.008,
+                "lead_lag_gap": 0.005,
+                "euro_dispersion_pp": 1.1,
+            },
         },
         "wiki_scan": {
             "table": "index.md#三",
@@ -942,6 +955,244 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         p_tg_bad["decision"]["tri_goals"] = {"market_baseline_prob": 1.2}
         _, _, _, errs_tg_bad = _PACK.pack_payload(p_tg_bad, repo_root=_REPO_ROOT)
         self.assertIn("INVALID_TRI_GOALS_BASELINE", {e["code"] for e in errs_tg_bad})
+
+
+class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
+    def test_precondition_channel0_draw_lock_blocks_high_ou_and_missing_features_passes_valid_and_ch1b_ch2(self) -> None:
+        # AE7a-1: 001-like synthetic fixture (O/U=2.5@0.95 under Channel 0 draw lock) -> blocked via CLI & API
+        p_bad = _make_valid_payload()
+        p_bad["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 0 满锁平共振翻盘"
+        p_bad["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+        p_bad["market_vector"]["tri_market_features"]["ou_under_water"] = 0.95
+        _, _, _, errs_bad = _PACK.pack_payload(p_bad, repo_root=_REPO_ROOT)
+        self.assertIn("PLAYBOOK_PRECONDITION_VIOLATION", {e["code"] for e in errs_bad})
+
+        # Verify CLI non-zero exit with structured JSON error
+        with tempfile.TemporaryDirectory() as td:
+            out_card = pathlib.Path(td) / "2981563.yaml"
+            out_card.write_text(json.dumps(p_bad, ensure_ascii=False), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(_PACK_PATH), "--pack-inplace", str(out_card), "--repo-root", str(_REPO_ROOT)],
+                capture_output=True, text=True, encoding="utf-8", check=False, timeout=15,
+            )
+            self.assertNotEqual(proc.returncode, 0)
+            out_json = json.loads(proc.stdout.strip())
+            self.assertIn("PLAYBOOK_PRECONDITION_VIOLATION", {e["code"] for e in out_json["errors"]})
+
+        # AE7a-2: Omitting tri_market_features cannot bypass Gate 6b
+        p_omit = _make_valid_payload()
+        del p_omit["market_vector"]["tri_market_features"]
+        _, _, _, errs_omit = _PACK.pack_payload(p_omit, repo_root=_REPO_ROOT)
+        self.assertIn("PLAYBOOK_PRECONDITION_VIOLATION", {e["code"] for e in errs_omit})
+
+        # AE7a-3: O/U=2.5@0.83 passes cleanly
+        p_ok_25 = _make_valid_payload()
+        p_ok_25["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 0 满锁平共振"
+        p_ok_25["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+        p_ok_25["market_vector"]["tri_market_features"]["ou_under_water"] = 0.83
+        rcpt_25, _, _, errs_25 = _PACK.pack_payload(p_ok_25, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_25, [])
+        self.assertIsNotNone(rcpt_25)
+
+        # AE7a-4: Valid non-low-O/U Channel 1B (ah_fav_low_water_count == 0) passes; ah_fav_low_water_count == 2 blocked
+        p_ch1b = _make_valid_payload()
+        p_ch1b["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 1B 半球临界失守去热自洽"
+        p_ch1b["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+        p_ch1b["market_vector"]["tri_market_features"]["ou_under_water"] = 0.95
+        p_ch1b["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
+        rcpt_1b, _, _, errs_1b = _PACK.pack_payload(p_ch1b, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_1b, [])
+        self.assertIsNotNone(rcpt_1b)
+
+        p_ch1b_bad = _make_valid_payload()
+        p_ch1b_bad["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 1B"
+        p_ch1b_bad["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+        p_ch1b_bad["market_vector"]["tri_market_features"]["ou_under_water"] = 0.95
+        p_ch1b_bad["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 2
+        _, _, _, errs_1b_bad = _PACK.pack_payload(p_ch1b_bad, repo_root=_REPO_ROOT)
+        self.assertIn("PLAYBOOK_PRECONDITION_VIOLATION", {e["code"] for e in errs_1b_bad})
+
+        # AE7a-5: Valid Channel 2 with high-water abandonment passes
+        p_ch2 = _make_valid_payload()
+        p_ch2["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 2 满水弃守锁平"
+        p_ch2["market_vector"]["tri_market_features"]["ou_line"] = 2.75
+        p_ch2["market_vector"]["tri_market_features"]["ou_under_water"] = 0.95
+        p_ch2["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
+        p_ch2["market_vector"]["tri_market_features"]["ah_fair_water_gap"] = 0.08
+        p_ch2["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
+        rcpt_2, _, _, errs_2 = _PACK.pack_payload(p_ch2, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_2, [])
+        self.assertIsNotNone(rcpt_2)
+
+    def test_precondition_favorite_dropped_blocks_without_unbind_proof_passes_abandonment_and_dual_gate(self) -> None:
+        def _make_003_payload() -> dict:
+            p = _make_valid_payload()
+            # 40.2% away favorite excluded from 1x2_primary="胜" / 1x2_secondary="平"
+            p["decision"]["probabilities"] = {"home": 0.300, "draw": 0.298, "away": 0.402, "source": "平博177最新 OO-EPC去水"}
+            p["picks"]["1x2_primary"] = "胜"
+            p["picks"]["1x2_secondary"] = "平"
+            p["picks"]["ah"] = "拉脱维亚 +0.25"
+            return p
+
+        # AE7b-1: Missing tri_market_features -> blocked
+        p_no_tri = _make_003_payload()
+        del p_no_tri["market_vector"]["tri_market_features"]
+        _, _, _, errs_no_tri = _PACK.pack_payload(p_no_tri, repo_root=_REPO_ROOT)
+        self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_no_tri})
+
+        # AE7b-2: Has tri_market_features but no abandonment & no unbind path -> blocked
+        p_no_proof = _make_003_payload()
+        p_no_proof["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 3
+        p_no_proof["market_vector"]["tri_market_features"]["delta_p_fav_full"] = 0.015
+        p_no_proof["market_vector"]["tri_market_features"]["delta_p_fav_3h"] = 0.005
+        p_no_proof["wiki_scan"]["primary_feedback_applied"] = "none"
+        _, _, _, errs_np = _PACK.pack_payload(p_no_proof, repo_root=_REPO_ROOT)
+        self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_np})
+
+        # AE7b-3: Physical abandonment present, but primary_feedback_applied missing -> blocked
+        p_no_pfa = _make_003_payload()
+        p_no_pfa["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
+        p_no_pfa["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
+        _, _, _, errs_no_pfa = _PACK.pack_payload(p_no_pfa, repo_root=_REPO_ROOT)
+        self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_no_pfa})
+
+        # AE7b-4: Valid physical abandonment unbind + reversed_to_residual -> passes
+        p_phys_ok = _make_003_payload()
+        p_phys_ok["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
+        p_phys_ok["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
+        p_phys_ok["wiki_scan"]["primary_feedback_applied"] = "reversed_to_residual"
+        rcpt_phys, _, _, errs_phys = _PACK.pack_payload(p_phys_ok, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_phys, [])
+        self.assertIsNotNone(rcpt_phys)
+
+        # AE7b-5: Valid dual math-gate resonance + reversed_to_va_bayesian -> passes
+        p_dual_ok = _make_003_payload()
+        p_dual_ok["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 2
+        p_dual_ok["market_vector"]["tri_market_features"]["delta_p_fav_full"] = 0.01
+        p_dual_ok["market_vector"]["tri_market_features"]["delta_p_fav_3h"] = 0.005
+        p_dual_ok["decision"]["conformal"]["va_primary_feedback_eligible"] = True
+        p_dual_ok["decision"]["conformal"]["residual_feedback_eligible"] = True
+        p_dual_ok["wiki_scan"]["primary_feedback_applied"] = "reversed_to_va_bayesian"
+        rcpt_dual, _, _, errs_dual = _PACK.pack_payload(p_dual_ok, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_dual, [])
+        self.assertIsNotNone(rcpt_dual)
+
+    def test_precondition_drift_alert_override_forbidden(self) -> None:
+        # AE7c-1: DRIFT_ALERT playbook holding role='primary' (full path or slug) -> blocked
+        for drift_id in ("playbooks/draw-compression-lock.md", "draw-compression-lock"):
+            p = _make_valid_payload()
+            p["wiki_scan"]["drift_alert_ids"] = [drift_id]
+            _, _, _, errs = _PACK.pack_payload(p, repo_root=_REPO_ROOT)
+            self.assertIn("DRIFT_ALERT_OVERRIDE_FORBIDDEN", {e["code"] for e in errs}, f"failed for {drift_id}")
+
+        # AE7c-2: DRIFT_ALERT residual playbook winning conflict_winner over healthy primary -> blocked
+        p_cw = _make_valid_payload()
+        p_cw["wiki_scan"]["drift_alert_ids"] = ["playbooks/head-fake.md"]
+        p_cw["wiki_scan"]["conflict_winner"] = "residual"
+        _, _, _, errs_cw = _PACK.pack_payload(p_cw, repo_root=_REPO_ROOT)
+        self.assertIn("DRIFT_ALERT_OVERRIDE_FORBIDDEN", {e["code"] for e in errs_cw})
+
+        p_cw2 = _make_valid_payload()
+        p_cw2["wiki_scan"]["drift_alert_ids"] = ["playbooks/head-fake.md"]
+        p_cw2["wiki_scan"]["conflict_winner"] = "head-fake"
+        _, _, _, errs_cw2 = _PACK.pack_payload(p_cw2, repo_root=_REPO_ROOT)
+        self.assertIn("DRIFT_ALERT_OVERRIDE_FORBIDDEN", {e["code"] for e in errs_cw2})
+
+        # AE7c-3: DRIFT_ALERT playbook kept strictly as non-winning residual while healthy primary wins -> passes
+        p_ok = _make_valid_payload()
+        p_ok["wiki_scan"]["drift_alert_ids"] = ["playbooks/head-fake.md"]
+        p_ok["wiki_scan"]["conflict_winner"] = "primary"
+        rcpt_ok, yaml_ok, _, errs_ok = _PACK.pack_payload(p_ok, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ok, [])
+        self.assertIsNotNone(rcpt_ok)
+        doc_ok = yaml.safe_load(yaml_ok or "")
+        self.assertEqual(doc_ok["announce"]["memory_summary"]["wiki_scan"]["drift_alert_ids"], ["playbooks/head-fake.md"])
+
+    def test_precondition_gate6_advisory_lookup_and_gate7_va_residual_consistency(self) -> None:
+        # 1. matched=2 + advisory_lookup + valid context_bucket passes
+        p_adv = _make_valid_payload()
+        p_adv["wiki_scan"] = {
+            "table": "index.md#三",
+            "rows": 9,
+            "matched": 2,
+            "conflict_winner": "primary",
+            "conflict_reason": "满锁平共振",
+            "context_bucket": "national_team:even_shallow",
+            "exploration_mode": "advisory_lookup",
+            "primary_feedback_applied": "reinforced",
+            "drift_alert_ids": [],
+        }
+        rcpt_adv, yaml_adv, _, errs_adv = _PACK.pack_payload(p_adv, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_adv, [])
+        self.assertIsNotNone(rcpt_adv)
+        doc_adv = yaml.safe_load(yaml_adv or "")
+        self.assertEqual(doc_adv["announce"]["memory_summary"]["wiki_scan"]["exploration_mode"], "advisory_lookup")
+        self.assertEqual(doc_adv["announce"]["memory_summary"]["wiki_scan"]["primary_feedback_applied"], "reinforced")
+
+        # 2. matched=2 + advisory_lookup missing context_bucket -> blocked
+        p_adv_bad_cb = _make_valid_payload()
+        p_adv_bad_cb["wiki_scan"] = {
+            "table": "index.md#三",
+            "rows": 9,
+            "matched": 2,
+            "conflict_winner": "primary",
+            "conflict_reason": "满锁平共振",
+            "exploration_mode": "advisory_lookup",
+        }
+        _, _, _, errs_bad_cb = _PACK.pack_payload(p_adv_bad_cb, repo_root=_REPO_ROOT)
+        self.assertIn("INVALID_CONTEXT_BUCKET", {e["code"] for e in errs_bad_cb})
+
+        # 3. matched>=3 rejects advisory_lookup (VALID_BANDIT_MODES strictly unchanged!)
+        self.assertEqual(_PACK.VALID_BANDIT_MODES, frozenset({"bayes_ucb", "contextual_ts"}))
+        p_m4_adv = _make_valid_payload()
+        p_m4_adv["wiki_scan"]["exploration_mode"] = "advisory_lookup"
+        _, _, _, errs_m4 = _PACK.pack_payload(p_m4_adv, repo_root=_REPO_ROOT)
+        self.assertIn("MISSING_BANDIT_FIELD", {e["code"] for e in errs_m4})
+
+        # 4. Gate 7 VA & residual fields valid roundtrip + mirror va_top1_reversal to comprehensive_assessment
+        p_g7 = _make_valid_payload()
+        p_g7["decision"]["conformal"].update({
+            "va_calibrated_probs": [0.28, 0.39, 0.33],
+            "va_top1_class": "D",
+            "va_top1_reversal": True,  # raw argmax is 'A' (0.393465), so 'D' != 'A' -> True!
+            "va_primary_feedback_eligible": True,
+            "residual_probs": [0.29, 0.37, 0.34],
+            "residual_top1_class": "D",
+            "residual_feedback_eligible": True,
+            "residual_health_state": "CONVERGED_HEALTHY",
+        })
+        rcpt_g7, yaml_g7, _, errs_g7 = _PACK.pack_payload(p_g7, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_g7, [])
+        self.assertIsNotNone(rcpt_g7)
+        doc_g7 = yaml.safe_load(yaml_g7 or "")
+        self.assertIs(doc_g7["announce"]["comprehensive_assessment"]["va_top1_reversal"], True)
+        conf_g7 = doc_g7["announce"]["memory_summary"]["decision"]["conformal"]
+        self.assertEqual(conf_g7["va_calibrated_probs"], [0.28, 0.39, 0.33])
+        self.assertEqual(conf_g7["va_top1_class"], "D")
+        self.assertIs(conf_g7["va_top1_reversal"], True)
+        self.assertIs(conf_g7["va_primary_feedback_eligible"], True)
+        self.assertEqual(conf_g7["residual_probs"], [0.29, 0.37, 0.34])
+        self.assertEqual(conf_g7["residual_top1_class"], "D")
+        self.assertIs(conf_g7["residual_feedback_eligible"], True)
+        self.assertEqual(conf_g7["residual_health_state"], "CONVERGED_HEALTHY")
+
+        # 5. Gate 7 negative checks: va_top1_reversal mismatch & bad probability sums
+        p_g7_bad = _make_valid_payload()
+        p_g7_bad["decision"]["conformal"].update({
+            "va_calibrated_probs": [0.4, 0.4, 0.4],
+            "va_top1_class": "D",
+            "va_top1_reversal": False,  # conflicts with D != A
+            "residual_probs": [0.2, 0.2, 0.2],
+        })
+        p_g7_bad["wiki_scan"]["primary_feedback_applied"] = "bogus_enum"
+        _, _, _, errs_g7_bad = _PACK.pack_payload(p_g7_bad, repo_root=_REPO_ROOT)
+        codes_g7_bad = {e["code"] for e in errs_g7_bad}
+        self.assertTrue({
+            "INVALID_VA_CALIBRATED_PROBS",
+            "VA_TOP1_REVERSAL_MISMATCH",
+            "INVALID_RESIDUAL_PROBS",
+            "INVALID_PRIMARY_FEEDBACK_APPLIED",
+        } <= codes_g7_bad, codes_g7_bad)
 
 
 if __name__ == "__main__":
