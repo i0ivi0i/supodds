@@ -1,0 +1,251 @@
+worker_receipt: { state: "completed", matchId: "2993887", evo_task_id: "task_1451bf1c4a324bbda271a8b7aa6efb27", ontology_version: "ontology_v10", db_path: "data/2026-12-07/2993887.db", db_sha256: "3f9e604cd5ee7562c60574e0def46a547caca17147c43605796f1e5e2cda8c4b" }
+announce:
+  comprehensive_assessment:
+    match_header: 周一002 | 2993887 | 佛罗伦萨 vs 卡利亚里 | 开球 2026-12-08 03:45 | 分析 2026-12-07 21:10
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 平
+      ah: '[-1] 让负'
+      total_goals: 2球 / 3球
+      ou: 首选小2.75; 次选2球/3球
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 55.7% / 平 24.4% / 负 19.9%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 前台1X2守胜/平(覆盖80.1%，与共形H/D完全一致)，后台体彩让球转[-1]让负对应外围卡利亚里+0.75，总进球锁2球/3球，信心封「中」。
+    - 7表零截断->OO-EPC(55.7/24.4/19.9)->共形DUAL_NEEDED(H/D)+VA无重叠->Bandit两树(主ou-handicap/次false-favorite)->三盘反演2/3球(rmse=0.0024)->…
+    doubts:
+    - Bandit初选reverse-inducement因冷门降>=0.30被not#1证伪，multi-book-consensus-collapse触DRIFT_ALERT禁用；另一竞争解释为卡利亚里双中卫伤停导致下半场崩盘2:0/3:0。
+    contradictions:
+    - 欧亚同步吻合(-0.75下沿)，但半一高满水与2.75大球1.05走冷对大穿构成张力；引Constantinou与Dmochowski纠偏。
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    risks:
+    - 六问：见18升主赔与满水走冷；错在2:0穿盘或0:1冷负；客胜最弱；欧亚与大小球张力已对冲；不缺证不停线；压力测试守胜平+[-1]让负。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '2993887'
+      league: 意甲
+      homeTeam: 佛罗伦萨
+      awayTeam: 卡利亚里
+      kickoffTime: 2026-12-08 03:45
+      analysisTime: 2026-12-07 21:10
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 中盘(-0.75) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: Bandit初选reverse-inducement被not#1(冷门降>=0.30+亚盘压受让水)证伪，按规由ou-handicap-divergence补主树、跳过DRIFT_ALERT的multi-book-consensus-collapse由false-favorite-trap补次席
+      context_bucket: top5:mid
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/false-favorite-trap.md
+      shadow_candidates:
+      - page: playbooks/multi-book-consensus-collapse.md
+        direction: 主胜
+      - page: playbooks/reverse-inducement.md
+        direction: 平
+    wiki_hits:
+    - role: primary
+      page: playbooks/ou-handicap-divergence.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 未升2.75/3.0低水(反升1.05高水并曾退2.5)；不凭高平单挑，已三端对质
+      trigger: 半一-0.75满水(0.94-1.00)+五巨头平3.60-3.92+2.75大球1.03-1.05走冷
+      effect: 否定[-1]让胜穿盘，前台主胜配平局对冲，总进球锁2球/3球
+    - role: residual
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 非临盘杀水封口(平博升1.77/水1.00)；非<=0.94去泡沫；OU走冷限对攻支
+      trigger: 平博-1.0退-0.75满水1.00+非体彩欧指0降18升+平博去水-5.18%
+      effect: '|h|=0.75未达首选解绑线保留胜首选，但后台让球转[-1]让负防穿'
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主胜
+      not_check: 已标定-0.75半退本结构，用Eq.27-31联合1X2解净胜球未直接倒数和
+      trigger: 平博1.77(55.7%)对-0.75@1.00/0.93，解得P(D>=2)=29.9%、P(D=1)=25.8%
+      effect: 证实欧亚同步落至半一下沿，支撑主胜首选且证伪[-1]让胜大穿
+    market_vector:
+      ah_line_water: 平博47 1.0@1.02/0.79->0.75@0.82/1.04->1.02/0.88->1.00/0.93；皇冠3 0.75@0.80/1.08->0.98/0.91；澳彩1 0.75@0.81/1.03->0.95/0.89
+      euro_1x2: 平博177 1.60/4.14/5.08->1.79/3.84/4.69->1.77/3.92/4.77；皇冠545 1.64/4.30/4.90->1.75/3.90/4.70；澳彩80 1.51/4.15/4.75->1.73/3.60/3.85
+      ou_line_water: 平博47 2.75@0.86/0.94->2.5@0.84/1.03->2.75@1.05/0.86；皇冠3 2.75@0.89/0.97->1.03/0.85
+      tier_divergence: 尖锐(177主55.7%/47满水1.00)与交易所(2主55.7%/平4.00)同步看衰；亚洲(80主54.6%)跟涨；体彩1129压1.53(-0.24剪刀差)
+      tension_scalars:
+        delta_p_pin: -5.18%
+        revert_ratio: '10.5% | delta_w_late: +0.01 | delta_over_late: +0.05'
+        ah_euro_gap: +0.3%
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_1451bf1c4a324bbda271a8b7aa6efb27
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-07/2993887.db
+      db_sha256: 3f9e604cd5ee7562c60574e0def46a547caca17147c43605796f1e5e2cda8c4b
+      odds_cutoff: '2026-12-07T20:54:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "q1_2993887", count_event_id: "q1_2993887", result: "ok; truncated=false" }
+        - { dimension: "欧指静态与全周期视图(21 CID)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_2993887", count_event_id: "q2_2993887", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗M4变盘(1x2d.js)", table: "欧指变盘", expected_rows: 77, observed_rows: 77, state: "present", event_id: "q7_2993887", count_event_id: "q2_2993887", result: "ok; truncated=false" }
+        - { dimension: "亚盘7 CID外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_2993887", count_event_id: "q3_2993887", result: "ok; truncated=false" }
+        - { dimension: "亚盘7 CID变盘关键帧全序列", table: "亚盘变盘", expected_rows: 35, observed_rows: 35, state: "present", event_id: "q5_2993887", count_event_id: "q3_2993887", result: "ok; truncated=false" }
+        - { dimension: "大小球7 CID外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_2993887", count_event_id: "q4_2993887", result: "ok; truncated=false" }
+        - { dimension: "大小球7 CID变盘关键帧全序列", table: "大小球变盘", expected_rows: 29, observed_rows: 29, state: "present", event_id: "q6_2993887", count_event_id: "q4_2993887", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 2993887+2026-12-07 21:10
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21全覆、亚盘大小球7/7全覆；最新报价12-07 20:46-20:48(距开球约7.0h)
+        injury_source: 球队基本情况9行(比赛信息1+实质缺阵主4客4；阵容未发布0行)
+    decision:
+      context:
+        injury_verification: 主客各实质缺阵4人(主失2中卫1左卫,客失2中卫1边锋1中前卫),阵容0行未发布;属【定价已消化】
+        motivation: 意甲常规对决，佛罗伦萨主场半一占优但后防减员，卡利亚里残阵防线力争客场抢分
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 平
+      three_dimensions:
+        winner: 胜首选(平博55.7%/8核共识56.0%)；平次选(24.4%/共形DUAL_NEEDED+Mondrian预警)
+        margin: 外围卡利亚里+0.75受让低水(6/6活跃庄0.88-0.93)，映射体彩[-1]让负(44.3%)
+        total_goals: 2球 / 3球(无条件46.8%与AH条件后验47.6%一致首推，小2.75占优)
+      probabilities:
+        home: 0.5568
+        draw: 0.2445
+        away: 0.1987
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.16
+        n_cal: 118
+        prediction_set:
+        - H
+        - D
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7608
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.529,0.579]/D[0.306,0.346]/A[0.103,0.128]
+        venn_abers_overlap: false
+      tri_goals:
+        market_baseline_prob: 0.4677
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 2球 / 3球
+        implied_total: 2.8145
+        fit_rmse: 0.0024
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]中盘(-0.75)半退本；平博1.0退0.75并由0.82升1.00满水，活跃6家全压客低水(主低1/7)，折合吻合半一下沿。'
+      evidence: q3/q5_2993887:47平博11-23 1@1.02->11-25 0.75@0.82->19:34 1.02->20:13 0.99->20:46 1.00/0.93(delta_w_late=+0.01,rebound=same_line_trough_found)
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆、非体彩20/20主低；全周期0降18升、平博-5.18%至55.7%、8核反抽水共识56.0%，近3h客胜12家小幅回升。'
+      evidence: q2/q7_2993887:177 1.60->1.79->1.77(revert10.5%);2必发1.64->1.79(平4.00);80澳彩1.51->1.73/3.60/3.85;1129压1.53
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7全覆主盘2.75；19:34三家一度退2.5，重回2.75后6家活跃庄大球顶至0.97-1.05、小球低水0.83-0.86显著走冷。'
+      evidence: q4/q6_2993887:47平博2.75@0.86->19:34 2.5@0.84->19:48 2.75@1.00->20:46 1.05/0.86(delta_over_late=+0.05)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 意甲中盘主场定位，佛罗伦萨实力名气占优但防线受损；按Tversky/Gilovich与Mandadapu不外推名气热手，盘赔主权优先。
+      evidence: q1_2993887:意甲周一002佛罗伦萨vs卡利亚里,开球12-08 03:45,欧指20/20主低客高但全周期普涨
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]；实质缺阵主4vs客4(差0)，标【定价已消化】。'
+      evidence: q1_2993887:主缺33/5中卫+65左卫+70影锋(4人);客缺22/26中卫+17左边锋+27中前卫(4人);全周期升主赔已计价
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧亚同步吻合(-0.75下沿)，但半一高满水与2.75大球1.05走冷对大穿构成张力；引Constantinou与Dmochowski纠偏。'
+      evidence: Eq.27-31解得P(D>=2)=29.9%,P(D=1)=25.8%,P(D<=0)=44.3%;调水theta显著支持防穿但不盲反主胜首选
+    - step: 8
+      name: 变动
+      answer: 尖锐177/47与交易所2领涨主赔并同步压低受让水，亚洲80/545与商业281/82跟进；19:34三市场同步触极值后近1h小幅盘整。
+      evidence: q2/q5/q6/q7_2993887:12-07 19:34平博欧1.79+亚1.02+大2.5三端共振,20:46收至1.77/1.00/2.75@1.05
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]主胜55.7%及VA[0.529,0.579]稳居首；平24.4%且VA严格压制客胜+Mondrian平预警锁次选；让球转[-1]让负，总球2/3。'
+      evidence: devig_oo_epc+conformal(DUAL_NEEDED H/D)+tri_goals(2/3球46.8%/47.6%);1129压1.53留evo_block
+    - step: 10
+      name: 风险
+      answer: 六问：见18升主赔与满水走冷；错在2:0穿盘或0:1冷负；客胜最弱；欧亚与大小球张力已对冲；不缺证不停线；压力测试守胜平+[-1]让负。
+      evidence: F1平博临盘杀回<=1.65且亚盘<=0.88;F2平博破>=1.88且退-0.5低客水;信心定「中」
+    mechanism:
+      graph_genes: '[大小球卡口三大微观形态, Zero-EV Net Water Formulas, 指纹3高赔与注码, H2四分盘满水+高平+小球卡口] | 演绎链：-0.75满水+欧指18升+2.75走冷->否定让胜穿盘->前台胜/平+后台[-1]让负'
+      contract_card:
+        selection_and_exclusion: 胜55.7%(VA0.529-0.579)具1球缓冲守首选；平24.4%获VA严格压制客胜(0.306-0.346>0.103-0.128)与Mondrian预警居次选；客胜仅19.9%且近3h12家反弹最弱。让球[-1]让负44.3%>让胜29.9%>让平25.8%。
+        key_decision: 前台1X2守胜/平(覆盖80.1%，与共形H/D完全一致)，后台体彩让球转[-1]让负对应外围卡利亚里+0.75，总进球锁2球/3球，信心封「中」。
+        bookmaker_hypothesis: 【假设】在无实盘注码账本下，假设散户顺体彩1.53低赔与主场名气集中押主胜及穿盘；外围通过半一1.00满水与2.75大球1.05走冷压缩穿盘赔付并引导上盘接盘。
+        competing_explanation: Bandit初选reverse-inducement因冷门降>=0.30被not#1证伪，multi-book-consensus-collapse触DRIFT_ALERT禁用；另一竞争解释为卡利亚里双中卫伤停导致下半场崩盘2:0/3:0。
+        net_payout_logic: 按Levitt净赔付框架(假设注码集中主胜穿盘)，1:1平局通杀主胜与-0.75上盘，1:0/2:1小胜仅让-0.75赢半且杀体彩[-1]让胜，均显著降低庄家穿仓敞口。
+        evo_block: 21项severity:block约束【无违背·全量通过】；1129体彩1.53/3.65/4.72(87.76%)较平博177 1.77/3.92/4.77(97.11%)存在-0.24标称压低主胜剪刀差，已隔离不混入去水均值。
+        derivation_chain: 7表零截断->OO-EPC(55.7/24.4/19.9)->共形DUAL_NEEDED(H/D)+VA无重叠->Bandit两树(主ou-handicap/次false-favorite)->三盘反演2/3球(rmse=0.0024)->定稿。
+    falsifiers:
+    - id: F1
+      statement: 临盘资金大举回流主队杀水封口，推翻卡利亚里受让防穿判断
+      metric: 平博177主胜赔率与47亚盘主水
+      trigger: 开球前1h内平博177主胜跌破<=1.65且47亚盘-0.75主水压回<=0.88、2.75大球压低<=0.90
+      deadline: 2026-12-08 02:45
+      source: 欧指变盘/亚盘变盘/大小球变盘
+    - id: F2
+      statement: 临盘彻底退盘弃守触发中浅盘解绑，需改推客不败/平居首选
+      metric: 平博47盘口与177主胜去水
+      trigger: 开球前1h内主流>=5/7退至-0.5且平博177主胜涨破>=1.88(去水<=50.5%)
+      deadline: 2026-12-08 02:45
+      source: 欧指变盘/亚盘变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为双方同失主力中卫且赛前阵容未发布，临盘卡利亚里残阵防线失衡遭佛罗伦萨早段破门打穿2:0/3:0，或主队防线缺3人反被客队高效反击爆冷客胜。
