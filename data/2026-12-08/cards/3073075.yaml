@@ -1,0 +1,283 @@
+worker_receipt: { state: "completed", matchId: "3073075", evo_task_id: "task_3b9365f0cfc14cb2802927f2eaf24ba8", ontology_version: "ontology_v10", db_path: "data/2026-12-08/3073075.db", db_sha256: "bf9eb6d998ddff509c70e97d4953f7ea46e3c7bcbe608e1f4bc28d305153c6a4" }
+announce:
+  comprehensive_assessment:
+    match_header: 周二006 | 3073075 | 巴塞罗那 vs 曼彻斯特城 | 开球 2026-12-09 04:00 | 分析 2026-12-09 01:50
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 胜
+      ah: '[-1] 让负'
+      total_goals: 2球 / 3球
+      ou: 首选小3.5; 次选大3.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 47.8% / 平 22.5% / 负 29.8%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 后台[-1]让负(52.24%)与前台首选负完全自洽；拒绝借近3h微小回水(RR=7.7%)或体彩/马会顺热低赔强保巴萨首选；总进球取AH条件最优2球/3球(39.2%)。
+    - q1巴萨9缺(核心中前场)->q2/q7尖锐177(-7.66pp)与2(-5.85pp)领跌->q3/q5退-0.5且7/7满水(主低0/7)->q4/q6大球4.25退3.5->Bandit主席crushing-vig-suppress…
+    doubts:
+    - 竞争解释为head-fake假摔护主与高平4.27冷平(2:2)：但head-fake因RR=7.7%<30%且主低0/7已证伪，而平局仅22.5%且VA上界0.310<客胜0.333，故次选留47.8%主胜优于留平。
+    contradictions:
+    - 欧-亚同步走弱但马会体彩背离；亚-大/欧-大指向退攻后开放客反；引Levitt/Constantinou/Dmochowski纠偏。
+    confidence: 中
+    conformal_tier: DUAL_NEEDED
+    conformal_set_size: 2
+    venn_abers_overlap: false
+    va_top1_reversal: false
+    risks:
+    - 未发首发且缺阵差6人致波动高；六问：见7/7满水弃主/怕主队残阵主场爆发或2:2高平/平局22.5%最弱/特许背离/不需停线/双选覆77.5%。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3073075'
+      league: 欧冠杯
+      homeTeam: 巴塞罗那
+      awayTeam: 曼彻斯特城
+      kickoffTime: 2026-12-09 04:00
+      analysisTime: 2026-12-09 01:50
+      sporttery_goal_line: '-1'
+    regime:
+      league_tier: 洲际杯赛
+      ah_tier_and_refund: 中盘(-0.5) ; no_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: Bandit主席crushing-vig-suppression(体制III)与顺位残差late-whipsaw-wash及false-favorite-trap(§四②)同向指向客不败，原残差head-fake触not:#1(回吐7.7%/满水1.07)与not:#4(主低0/7)证伪淘汰
+      context_bucket: continental_cup:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/late-whipsaw-wash.md
+      shadow_candidates:
+      - page: playbooks/deep-water-resistance.md
+        direction: 客不败
+      - page: H4
+        direction: 客不败
+      - page: H8
+        direction: 客不败
+      primary_feedback_applied: none
+      drift_alert_ids: []
+    wiki_hits:
+    - role: primary
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 未将1129混入共识；已核全周期平博-7.66pp/必发-5.85pp且亚盘7/7满水1.00-1.17，触体制III排险
+      trigger: 432逆压主1.76(+5.46pp)且1129压主1.93/平3.70，与尖锐177/2全周期弃守形成反向剪刀差
+      effect: 剥离特许池顺热诱买噪音，确立受让端防线优先
+    - role: residual
+      page: playbooks/late-whipsaw-wash.md
+      status: stable
+      trust_tier: unverified
+      direction: 客不败
+      not_check: 5/7亚盘在-0.25/-0.5多次往返摇水且主盘无>1.25衍生副盘误读；主欧持续走弱故仅作降信心辅助
+      trigger: 皇冠/Bet365/188Bet/平博/澳彩12-06至12-09于0/0.5与0.5反复切换，马会挂1.17高水
+      effect: 顺位替代证伪的head-fake，锁定信心上限中并防双边洗盘
+    - role: residual
+      page: playbooks/false-favorite-trap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客不败
+      not_check: 无临盘杀水至<=0.85(not#1不成立)，OU=3.5开放大球(not#2不成立)，全网7/7满水非去泡沫(not#3不成立)
+      trigger: 终盘-0.5热门47.8%<=50.5%+非体彩19/20升主+177/2双弱+7/7满水+主低0/7，满§四②中浅盘全共识解绑
+      effect: 解除argmax P锁死，按前后台自洽扶正受让端最强项客胜为首选、主胜退次选
+    market_vector:
+      ah_line_water: 初盘-0.75@0.93/0.88(47)/0.99/0.83(3)->中盘退-0.25@0.83/1.05->最新-0.5@1.07/0.86(47)/1.04/0.85(3)/1.02/0.82(1)
+      euro_1x2: 177:1.75/4.57/3.67->2.09/4.25/3.14->2.06/4.27/3.26; 545:1.84/4.85/3.45->2.04/4.20/3.20; 115:1.80/4.00/3.50->2.00/3.90/3.10
+      ou_line_water: 47:4.25@0.99/0.79->3.5@0.85/1.02->3.5@0.88/1.03; 3:4.0@0.93/0.87->3.5@0.82/1.06
+      tier_divergence: 尖锐177(47.8%/22.5%/29.8%)与必发2(47.9%)重挫主胜(-7.66pp/-5.85pp)，亚盘7/7全满水(1.00-1.17)；反观马会432逆压主1.76(53.2%,+5.46pp)、体彩1129主1.93/平3.70形成特许反向剪刀差
+      tension_scalars:
+        delta_p_pin: -7.66%
+        revert_ratio: '7.7% | delta_w_late: 0.00(47)/+0.01(3) | delta_over_late: +0.02(47)/-0.02(3)'
+        ah_euro_gap: -2.4%
+      tri_market_features:
+        ou_line: 3.5
+        ou_under_water: 1.03
+        draw_odds_top5: 4.11
+        ah_line_latest: -0.5
+        ah_line_open: -0.75
+        ah_fav_low_water_count: 0
+        ah_fair_water_gap: -0.024
+        delta_p_fav_full: -0.0766
+        delta_p_fav_3h: 0.002
+        lead_lag_gap: -0.005
+        euro_dispersion_pp: 6.82
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_3b9365f0cfc14cb2802927f2eaf24ba8
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 12
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-08/3073075.db
+      db_sha256: bf9eb6d998ddff509c70e97d4953f7ea46e3c7bcbe608e1f4bc28d305153c6a4
+      odds_cutoff: '2026-12-09T01:50:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 14, observed_rows: 14, state: "present", event_id: "q1_3073075", count_event_id: "q1_3073075", result: "ok; truncated=false (阵容0行valid_empty)" }
+        - { dimension: "欧指静态+全周期前10CID", table: "欧指", expected_rows: 10, observed_rows: 10, state: "present", event_id: "q2_part1_3073075", count_event_id: "q2_part1_3073075", result: "ok; truncated=false (因全表超时拆2批)" }
+        - { dimension: "欧指静态+全周期后11CID", table: "欧指", expected_rows: 11, observed_rows: 11, state: "present", event_id: "q2_part2_3073075", count_event_id: "q2_part2_3073075", result: "ok; truncated=false (合21/21 FULL)" }
+        - { dimension: "亚盘7CID外骨架+24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073075", count_event_id: "q3_3073075", result: "ok; truncated=false" }
+        - { dimension: "大小球7CID外骨架+24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073075", count_event_id: "q4_3073075", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘7CID关键帧", table: "亚盘变盘", expected_rows: 66, observed_rows: 66, state: "present", event_id: "q5_3073075", count_event_id: "q5_3073075", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘7CID关键帧", table: "大小球变盘", expected_rows: 72, observed_rows: 72, state: "present", event_id: "q6_3073075", count_event_id: "q6_3073075", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家M4关键帧", table: "欧指变盘", expected_rows: 69, observed_rows: 69, state: "present", event_id: "q7_3073075", count_event_id: "q7_3073075", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3073075+2026-12-09 01:50
+        analysis_phase: prematch
+        odds_companies_time: 欧指21/21(FULL)+亚/大7/7，最新盘2026-12-09 01:42(距开球2.3h)，快照2026-12-09T01:46:52+08:00
+        injury_source: Query#1:主实质缺阵9(亚马尔/佩德里/德容等)+待定1，客实质缺阵3；阵容0行未发布
+    decision:
+      context:
+        injury_verification: 主队实质缺阵9人(亚马尔/佩德里/F.德容/克里斯滕森等)+待定1人，客队实质缺阵3人(努内斯/塞梅尼奥/科瓦契奇)；阵容0行未发布
+        motivation: 欧冠杯豪门正面强强对话，主队残阵让球承压，客队客战受让反击战意明确
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 胜
+      three_dimensions:
+        winner: 首选曼彻斯特城客胜(§四②全共识解绑)，次选巴塞罗那主胜(保47.8%基本盘并覆LAC集合H/A)
+        margin: 曼彻斯特城+0.5低水护盘(7/7客低水0.68-0.87)，映射体彩[-1]让负(客不败52.24%)
+        total_goals: 首选2球/3球(AH条件后验39.2%，小3.5条件51.0%)，次防大3.5对攻尾险
+      probabilities:
+        home: 0.4776
+        draw: 0.2247
+        away: 0.2977
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.17
+        n_cal: 123
+        prediction_set:
+        - H
+        - A
+        set_size: 2
+        tier: DUAL_NEEDED
+        q_hat_lac: 0.7577
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.500,0.556]/D[0.267,0.310]/A[0.250,0.333]
+        venn_abers_overlap: false
+        va_calibrated_probs:
+        - 0.4821
+        - 0.2555
+        - 0.2625
+        va_top1_class: H
+        va_top1_reversal: false
+        va_primary_feedback_eligible: false
+        residual_probs:
+        - 0.3068
+        - 0.1991
+        - 0.4941
+        residual_top1_class: A
+        residual_feedback_eligible: false
+        residual_health_state: UNDERFITTING_SIGNAL
+      tri_goals:
+        market_baseline_prob: 0.3784
+        unconditional_top1: 3球 / 4球
+        conditional_top1: 2球 / 3球
+        implied_total: 3.7637
+        fit_rmse: 0.00157
+        shifted_by_ah: true
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]初盘中盘-0.75退至-0.5(no_refund)，全网7/7满水主低0/7，客+0.5全面占优。'
+      evidence: q3/q5:47由11-26 -0.75@0.93退12-08 -0.25@0.84再回-0.5@1.09->1.07(RR=7.7%,dw=0.00);3/8/12/1/42全1.00-1.04;w_fair(-0.5)=1.094因主弱被动抬升
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆盖，19/20非体彩升主18/20降客，平博-7.66pp必发-5.85pp共振弃主。'
+      evidence: q2_part1/2+q7:177由1.75/4.57/3.67->2.09->2.06/4.27/3.26(47.8/22.5/29.8%);2由1.82->2.08;80客33.0%;432逆压1.76(+5.46pp);近3h微回12降/3升
+    - step: 3
+      name: 大小球
+      answer: '[W2]初盘4.0/4.25大退0.5-0.75球至3.5低水大球，仍属开放对攻盘但巴萨火力预期已削。'
+      evidence: q4/q6:47由4.25@0.99退3.5@0.85->0.88/1.03(do=+0.02);3由4.0@0.93退3.5@0.82/1.06(do=-0.02);6/7在3.5大球0.82-0.88
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 欧冠豪门强强对话，主队名气易引发散户热手追捧，均势化局面下须由盘赔主权接管(Ren & Susnjak)。
+      evidence: q1:3073075欧冠杯巴塞罗那vs曼彻斯特城(12-09 04:00);Tversky小数定律与Gilovich热手纠偏禁凭主场名气盲捧残阵巴萨
+    - step: 6
+      name: 伤停
+      answer: '[W4]主实质缺阵9+待定1对客实质缺阵3，阵容0行未发布；盘赔同步崩退贴【真弃守出货】，信心封顶中。'
+      evidence: q1:主缺亚马尔/佩德里/F.德容/克里斯滕森等9人(伯纳尔待定),客缺努内斯/塞梅尼奥/科瓦契奇;[阵容未发布:0行;当前批次标记缺口,收到新阵容数据后可随时复核]
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚同步走弱但马会体彩背离；亚-大/欧-大指向退攻后开放客反；引Levitt/Constantinou/Dmochowski纠偏。'
+      evidence: 47/177主低0/7+欧主-7.66pp构成实调水θ(Dmochowski)，1129/432顺热剪刀差(Levitt敞口)，-0.5生死盘后台受让底线优位(Constantinou)
+    - step: 8
+      name: 变动
+      answer: 12-06与12-08 17:41两波跨市场同步抛主：亚盘退-0.25/-0.5满水、欧主破2.06、大球破3.5共振。
+      evidence: q5/q6/q7:177于12-06 22:33跳2.06、12-08 17:41破2.09;同期47亚退0/0.5后回0.5@1.09，大球19:07退3.5，尖锐领先商业跟进
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]中盘-0.5满§四②全共识解绑，三端对质客胜29.8%强于平22.5%且LAC={H,A}，扶正客胜防主胜。'
+      evidence: 客不败52.24%+主低0/7+19/20升主+177/2双弱;客胜较平+7.3pp且OU=3.5稀释平局、VA_A上界0.333>D0.310;残差A49.4%仅作诊断;蒙德里安平警已核
+    - step: 10
+      name: 风险
+      answer: 未发首发且缺阵差6人致波动高；六问：见7/7满水弃主/怕主队残阵主场爆发或2:2高平/平局22.5%最弱/特许背离/不需停线/双选覆77.5%。
+      evidence: F1临盘主水回压<=0.90且177<1.92;F2平赔压破3.85且大球退<=3.25;双选负+胜覆盖LAC集合{H,A}、留平局22.5%风险敞口
+    mechanism:
+      graph_genes: '[H8:深盘退0.25欧指全升主低0/7大球退盘, 战法07:false-favorite-trap, 伤停不背锅律] | 演绎链：巴萨9人核心缺阵->-0.75退-0.5全满水+19/20升主+大球4.0退3.5->特许432/1129顺热掩护->§四②解绑客胜防主胜'
+      contract_card:
+        selection_and_exclusion: 扶正客胜(负)次选主胜(胜)，排除平局为主次选外第三项：7/7亚盘主满水+19/20升主+177/2双弱满足§四②解绑，客胜29.8%领先平22.5%达7.3pp、澳彩客33.0%、OU=3.5稀释平局且LAC={H,A}，仅保主胜47.8%对冲主场底气。
+        key_decision: 后台[-1]让负(52.24%)与前台首选负完全自洽；拒绝借近3h微小回水(RR=7.7%)或体彩/马会顺热低赔强保巴萨首选；总进球取AH条件最优2球/3球(39.2%)。
+        bookmaker_hypothesis: 【假设】巴萨主场名气吸引散户筹码集中主胜与特许低赔端，尖锐/亚系借-0.5满水1.07与客+0.5低水0.82-0.86分流下盘并防客不败(尤客胜反击)穿仓；无注额账本此为假设。
+        competing_explanation: 竞争解释为head-fake假摔护主与高平4.27冷平(2:2)：但head-fake因RR=7.7%<30%且主低0/7已证伪，而平局仅22.5%且VA上界0.310<客胜0.333，故次选留47.8%主胜优于留平。
+        net_payout_logic: 【假设】半球生死盘无走水缓冲，若散户主胜/上盘占比高，巴萨赢球赔付最重但盘赔已全线抬水1.07并降客赔；曼城客胜或平局均可收割上盘主筹码，3.5大球退盘后2-3球客不败为做市低赔付甜点。
+        evo_block: 【无违背·全量通过】21项resolve block约束全核销(skipped=[])；1129(1.93/3.70/2.85,87.8%) vs 177(2.06/4.27/3.26,97.4%)平赔压0.57、主赔低0.13已隔离仅作剪刀差雷达。
+        derivation_chain: q1巴萨9缺(核心中前场)->q2/q7尖锐177(-7.66pp)与2(-5.85pp)领跌->q3/q5退-0.5且7/7满水(主低0/7)->q4/q6大球4.25退3.5->Bandit主席crushing-vig-suppression+§四②解绑->负/胜+[-1]让负+2球/3球
+    falsifiers:
+    - id: F1
+      statement: 临盘发布首发后巴萨核心意外复出引发真实资金回流杀水护主
+      metric: 平博47(-0.5)主水与177主胜赔率
+      trigger: 开球前1h平博47主水回压<=0.90且177主胜跌破1.92
+      deadline: 2026-12-09 03:30
+      source: 亚盘变盘(47)/欧指变盘(177)
+    - id: F2
+      statement: 临盘大球继续退档且欧指全线压平转向高赔闷平剧本
+      metric: 主流大小球盘口与平博177平赔
+      trigger: 开球前1h大小球退至<=3.25高水且177平赔压破3.85
+      deadline: 2026-12-09 03:30
+      source: 大小球变盘(47/3)/欧指变盘(177)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为未公布的首发中巴萨替补锋线在诺坎普主场打出超预期效率，或双方开放对攻打出2:2高比分平局落入双选{负,胜}之外的22.5%平局盲区。
