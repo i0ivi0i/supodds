@@ -1907,10 +1907,11 @@ def run_status_summary(
         "playbooks_machine_confirmed_count": len(playbooks_machine_confirmed),
         "playbook_trust_by_path": playbook_trust_by_path,
         "anti_laundering_eligible_playbooks": eligible_playbooks,
-        "anti_laundering_parity": {
-            p for p, t in playbook_trust_by_path.items() if t in ("machine-confirmed", "human-reviewed")
-        }
-        == set(eligible_playbooks),
+        "anti_laundering_parity": (
+            forged_count == 0
+            and {p for p, t in playbook_trust_by_path.items() if t == "machine-confirmed"}
+            == set(eligible_playbooks)
+        ),
         "stale_playbooks": stale_playbooks,
         "scan_summary": summary,
     }

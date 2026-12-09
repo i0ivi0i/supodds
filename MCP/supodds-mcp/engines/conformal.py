@@ -468,6 +468,8 @@ class ConformalEngine:
                         "class_cov": {c: None for c in cls.CLASSES},
                         "draw_under_coverage_z": None,
                         "draw_under_coverage_alert": False,
+                        "q_hat_draw": None,
+                        "mondrian_draw_repaired": False,
                     },
                     "venn_abers": cls._unready_venn_abers(
                         min_venn_abers,
@@ -485,9 +487,6 @@ class ConformalEngine:
         assert norm_probs is not None
         scores = [1.0 - float(r["probs"][cls.CLASSES.index(r["outcome"])]) for r in causal_rows]
         q_hat = round(cls.finite_sample_quantile(scores, alpha_t), 6)
-        pred_set = cls.lac_set(norm_probs, q_hat)
-        set_size = len(pred_set)
-        tier = {1: "HIGH_CONVICTION", 2: "DUAL_NEEDED", 3: "HIGH_ENTROPY_NO_PARLAY"}[set_size]
 
         cls_hits = {c: 0 for c in cls.CLASSES}
         for r, sc in zip(causal_rows, scores):
@@ -500,6 +499,7 @@ class ConformalEngine:
         p0_draw = 1.0 - alpha_t
         draw_z: Optional[float] = None
         draw_alert = False
+        q_hat_draw: Optional[float] = None
         if (
             cls_counts["D"] >= min_class_cal
             and cls_counts["D"] > 0
@@ -510,6 +510,21 @@ class ConformalEngine:
             z_raw = (raw_cov_d - p0_draw) / se_draw
             draw_z = round(z_raw, 4)
             draw_alert = bool(z_raw <= -1.644854)
+            draw_scores = [sc for r, sc in zip(causal_rows, scores) if r["outcome"] == "D"]
+            q_hat_draw = round(cls.finite_sample_quantile(draw_scores, alpha_t), 6)
+
+        pred_set = cls.lac_set(norm_probs, q_hat)
+        mondrian_draw_repaired = False
+        if (
+            draw_alert
+            and q_hat_draw is not None
+            and "D" not in pred_set
+            and (1.0 - norm_probs[1]) <= max(q_hat, q_hat_draw) + 1e-12
+        ):
+            pred_set = [c for c in cls.CLASSES if c in pred_set or c == "D"]
+            mondrian_draw_repaired = True
+        set_size = len(pred_set)
+        tier = {1: "HIGH_CONVICTION", 2: "DUAL_NEEDED", 3: "HIGH_ENTROPY_NO_PARLAY"}[set_size]
 
         if n_cal >= min_venn_abers:
             intervals: Dict[str, List[float]] = {}
@@ -619,6 +634,8 @@ class ConformalEngine:
                     "class_cov": cls_cov,
                     "draw_under_coverage_z": draw_z,
                     "draw_under_coverage_alert": draw_alert,
+                    "q_hat_draw": q_hat_draw,
+                    "mondrian_draw_repaired": mondrian_draw_repaired,
                 },
                 "venn_abers": va_block,
             },

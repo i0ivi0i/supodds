@@ -1,5 +1,13 @@
 # OKF Log
 
+## 2026-12-09
+
+- **OKF 提案审批收口（`drafts/proposal-false-favorite-trap-shallow-unbind-draw-preservation-and-primary-gap-guard.md` -> `/playbooks/false-favorite-trap.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 3 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-09T02:53:17Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
+- **OKF 提案审批收口（`drafts/proposal-head-fake-head-fake-late-euro-rebound-and-missing-lineup-gate.md` -> `/playbooks/head-fake.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 3 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-09T02:53:16Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
+- **OKF 修订提案（`created` · `drafts/proposal-false-favorite-trap-shallow-unbind-draw-preservation-and-primary-gap-guard.md`）**：目标 `playbooks/false-favorite-trap.md`（四、落槌与次选防线 (§四② 中浅盘全共识解绑)），机理键 `shallow-unbind-draw-preservation-and-primary-gap-guard`，触发 `Gap-3`，已核验 3 篇原典并更新 `drafts/index.md`（未改 `stable` 正文）。
+- **OKF 修订提案（`created` · `drafts/proposal-head-fake-head-fake-late-euro-rebound-and-missing-lineup-gate.md`）**：目标 `playbooks/head-fake.md`（frontmatter.not & 四、反证警戒线），机理键 `head-fake-late-euro-rebound-and-missing-lineup-gate`，触发 `DRIFT_ALERT`，已核验 3 篇原典并更新 `drafts/index.md`（未改 `stable` 正文）。
+- **OKF 生命周期同步（`sync-day 2026-12-08`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`4` 张：`playbooks/crushing-vig-suppression.md`、`playbooks/false-favorite-trap.md`、`playbooks/multi-book-consensus-collapse.md`、`playbooks/price-over-handicap.md`）；仅刷计量不洗白信任（`2` 张：`playbooks/head-fake.md`(health=DRIFT_ALERT)、`playbooks/late-whipsaw-wash.md`(post_edit_adopted=1<3)）；0 观测或无关战法原样保留（`5` 张）；严禁自动写 `human:`。
+
 ## 2026-12-08
 
 - **OKF 历史台账抗洗白诚实回填（`backfill-from-ledger`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`4` 张：`playbooks/crushing-vig-suppression.md`、`playbooks/ou-handicap-divergence.md`、`playbooks/price-over-handicap.md`、`playbooks/reverse-inducement.md`）；仅刷计量不洗白信任（`6` 张：`playbooks/deep-water-resistance.md`(post_edit_adopted=1<3)、`playbooks/draw-compression-lock.md`(post_edit_adopted=2<3)、`playbooks/false-favorite-trap.md`(post_edit_adopted=2<3)、`playbooks/head-fake.md`(health=DRIFT_WATCH;post_edit_adopted=0<3)、`playbooks/multi-book-consensus-collapse.md`(post_edit_adopted=0<3)、`playbooks/tiered-defense-mismatch.md`(health=DRIFT_WATCH)）；0 观测或无关战法原样保留（`1` 张）；严禁自动写 `human:`。

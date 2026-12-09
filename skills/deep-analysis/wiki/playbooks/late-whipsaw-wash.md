@@ -3,46 +3,53 @@ type: Playbook
 title: 临盘剧烈摇水洗盘与极端超高水降级型（Volatility Wash & Extreme Outlier）
 description: 【本地策略】盘口在相邻两档间频繁跳动或单侧出现 >1.25 极端超高水噪音，做市商通过双向震仓分流筹码，推演须锚定三端大盘，降低信心并保留不同次选。
 tags:
-  - volatility-wash
-  - extreme-water
-  - alternative-line
-  - risk-downgrade
+- volatility-wash
+- extreme-water
+- alternative-line
+- risk-downgrade
 status: stable
-stale_after: "2026-12-15T00:00:00Z"
-generated: {by: "codex/gpt-6.1-sol", at: "2026-11-22T09:26:40Z"}
+stale_after: '2026-12-15T00:00:00Z'
+generated:
+  by: codex/gpt-6.1-sol
+  at: '2026-11-22T09:26:40Z'
 verified:
-  - by: process:okf-v0.2-refactor-audit
-    at: 2026-11-15T17:54:50.284Z
-    method: "迁移内容保真、YAML与互链核验；非预测盲测或人工审核"
+- by: process:okf-v0.2-refactor-audit
+  at: '2026-11-15T17:54:50.284Z'
+  method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
 sources:
-  - id: winkelmann_2026_anomaly
-    resource: https://arxiv.org/abs/2605.30209v2
-    title: "Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football"
-  - id: wilkens_2026_bundesliga
-    resource: https://doi.org/10.1177/22150218261416681
-    title: "Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga"
-  - id: levitt_2004_bookmaker
-    resource: https://www.nber.org/papers/w9422
-    title: "Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)"
-  - id: bundesliga_2025_odds_info
-    resource: https://arxiv.org/abs/2505.21275v1
-    title: "Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga"
-  - id: constantinou_2022_ah_1x2
-    resource: https://arxiv.org/abs/2003.09384
-    title: "Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks"
+- id: winkelmann_2026_anomaly
+  resource: https://arxiv.org/abs/2605.30209v2
+  title: 'Winkelmann, Vienken, Deutscher & Langrock — Integrity at Stake: Statistical Detection of Anomalous In-Play Betting in Football'
+- id: wilkens_2026_bundesliga
+  resource: https://doi.org/10.1177/22150218261416681
+  title: Wilkens — Can simple models predict football — and beat the odds? Lessons from the German Bundesliga
+- id: levitt_2004_bookmaker
+  resource: https://www.nber.org/papers/w9422
+  title: Steven D. Levitt — How Do Markets Function? An Empirical Analysis of Gambling on the National Football League (NBER Working Paper 9422, December 2002)
+- id: bundesliga_2025_odds_info
+  resource: https://arxiv.org/abs/2505.21275v1
+  title: Winkelmann & Deutscher — Do Betting Markets Sense a Goal Coming? Evidence from the German Bundesliga
+- id: constantinou_2022_ah_1x2
+  resource: https://arxiv.org/abs/2003.09384
+  title: Constantinou — Investigating the efficiency of the Asian handicap football betting market with ratings and Bayesian networks
+- id: local_bayesian_ledger
+  resource: settled observations in data/bayesian_tracker.jsonl
+  title: 本地赛前契约卡与贝叶斯样本外台账
+  usage_count: 1
+  last_modified: '2026-12-08T17:50:00Z'
 usage_window:
-  from: "2026-10-10T00:00:00Z"
-  to: "2026-11-08T00:00:00Z"
+  from: '2026-12-08T17:50:00Z'
+  to: '2026-12-08T17:50:00Z'
 not:
-  - term: 【本地策略】将衍生深副盘（Alternative Line）的 >1.25 贴水直接解释为主盘口弃守
-    why: 【本地策略】副盘和主盘的盘口、结算及公允价格不同；副盘的高贴水不能直接转成主盘方向结论。
-    instead: 【本地策略】先匹配机构、时点、主盘标记、盘口和让球方向，再比较胜平负概率、亚盘结算与大小球情景；>1.25 仅是需核查的本地异常提示（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
-  - term: 【本地策略】主流欧指与平博亚盘持续同向走弱（无往返摇摆）
-    why: 【本地策略】跨机构持续走弱削弱了单家短时回摆的解释。原因须结合实际消息和同档报价核查。
-    instead: 【本地策略】降低“短时摇摆”解释权重，核对胜平负、主盘口结算及大小球；三端共同支持持续走弱时，再把弃守或欧亚背离作为竞争解释（参见 [price-over-handicap](price-over-handicap.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
-  - term: 【本地策略】将孤立商业机构的微幅摇水神化为内幕进球预感或绝杀信号
-    why: 【本地策略】德甲滚球首球研究只报告其样本中未见显著的提前反应。无法据此给单场赛前摇水归因。
-    instead: 【本地策略】同步各机构主盘报价的时间、档位与方向，区分单家回摆和跨机构持续位移。参见 [盘口时序](../features/odds-timeseries-dynamics.md)。
+- term: 【本地策略】将衍生深副盘（Alternative Line）的 >1.25 贴水直接解释为主盘口弃守
+  why: 【本地策略】副盘和主盘的盘口、结算及公允价格不同；副盘的高贴水不能直接转成主盘方向结论。
+  instead: 【本地策略】先匹配机构、时点、主盘标记、盘口和让球方向，再比较胜平负概率、亚盘结算与大小球情景；>1.25 仅是需核查的本地异常提示（参见 [asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md) 与 [handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)）。
+- term: 【本地策略】主流欧指与平博亚盘持续同向走弱（无往返摇摆）
+  why: 【本地策略】跨机构持续走弱削弱了单家短时回摆的解释。原因须结合实际消息和同档报价核查。
+  instead: 【本地策略】降低“短时摇摆”解释权重，核对胜平负、主盘口结算及大小球；三端共同支持持续走弱时，再把弃守或欧亚背离作为竞争解释（参见 [price-over-handicap](price-over-handicap.md) 与 [consensus-and-mispricing-arbitrage](../features/consensus-and-mispricing-arbitrage.md)）。
+- term: 【本地策略】将孤立商业机构的微幅摇水神化为内幕进球预感或绝杀信号
+  why: 【本地策略】德甲滚球首球研究只报告其样本中未见显著的提前反应。无法据此给单场赛前摇水归因。
+  instead: 【本地策略】同步各机构主盘报价的时间、档位与方向，区分单家回摆和跨机构持续位移。参见 [盘口时序](../features/odds-timeseries-dynamics.md)。
 ---
 
 # 战法 08：临盘剧烈摇水洗盘与极端超高水降级型

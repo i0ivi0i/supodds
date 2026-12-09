@@ -10,10 +10,10 @@ tags:
 - state-space-model
 - kalman-filter
 status: stable
-stale_after: '2026-12-19T00:00:00Z'
+stale_after: '2026-12-30T02:53:16Z'
 generated:
   by: antigravity/ce-work
-  at: '2026-12-07T10:35:00Z'
+  at: '2026-12-09T02:53:16Z'
 verified:
 - by: process:okf-v0.2-refactor-audit
   at: '2026-11-15T17:54:50.284Z'
@@ -27,6 +27,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-11-28T03:37:00Z'
   method: 五大联赛与次级联赛实盘赛后归因核对（1场回吐护主命中1/1及3场not:#1排伪验证，machine-confirmed，非人工审核）
+- by: human:i0ivi0i
+  at: '2026-12-09T02:53:16Z'
+  method: 人工审批并签署盲测与全仓Walk-Forward零回归回执（冻结样本 3 场，delta_brier=0.000000，delta_log_loss=0.000000，human-reviewed）
 sources:
 - id: winkelmann_2026_anomaly
   resource: https://arxiv.org/abs/2605.30209v2
@@ -40,11 +43,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 15
-  last_modified: '2026-12-06T12:46:47Z'
+  usage_count: 18
+  last_modified: '2026-12-08T17:50:00Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-06T12:46:47Z'
+  to: '2026-12-08T17:50:00Z'
 not:
 - term: 【本地策略】Revert Ratio < 0.30 且终盘贴水 >= 1.02，或临盘末段反抽并使终盘贴水高于初盘
   why: 【本地策略】低回吐、终盘高水与临盘反抽共同构成不利于“假摔收网”解释的线索；单个条件不决定真假，也不直接推出赛果方向。
@@ -61,6 +64,9 @@ not:
 - term: 【本地策略】处于贝叶斯 DRIFT_ALERT（或同桶负超额）状态且终盘热门低水 0/7、全网平局普涨/临盘倒戈时，仍凭中盘短暂升水震仓叙事强保热门独赢
   why: 【本地策略】中盘回吐若未在终盘压出己方真实低水防线（<=0.90 且 >=2/7 低水），反与全网平局上涨及后台受让不败冲突，强行套用假摔护热会持续扩大漂移亏损。
   instead: 【本地策略】撤出本树主据地位（仅记竞争解释），移交 [draw-compression-lock](draw-compression-lock.md) 与 [false-favorite-trap](false-favorite-trap.md) §四完成三端对质。
+- term: 【本地策略】处于 DRIFT_ALERT 状态且近 3 小时非体彩欧指多数升热（未回压初盘），或优势方存在 >=5 人伤停含核心中轴且缺正式首发时，仍凭亚盘退档后留低水强行判定假摔护热并抢占 1X2 首选
+  why: 【本地策略】临盘 3 小时跨机构欧指持续升热或重度伤停叠加无首发时，退档后的亚盘低水常为滞后消化而非洗盘回踩，强行套用假摔护热易叠加进球升级偏误低估平局风险（参见 Macrì-Demartino et al. 2025 与 Liang 2026）。
+  instead: 【本地策略】将本树降权为竞争解释，严禁凭此压过受让端或平局反证，移交三端对质并结合近 3 小时欧指共识重新排序。
 ---
 
 # 战法 01：假摔震仓做阻型（暂时偏移与持续位移）
@@ -153,6 +159,7 @@ $$\Delta_{\text{surge}} = w_{\text{fav}}(t_{\text{ext1}}) - w_{\text{fav}}(t_0),
   1. 【本地策略】若临盘至开球前水位仍 $\ge 1.02$ 且未回踩初盘，或平博同步退盘并高水定格，将其列为不利于短时回吐解释的证据；须再核对胜平负三项、亚盘结算和大小球，才判断是否转向真实走弱。
   2. 【本地策略】若中盘退档后复位、但 W4/W5 多家同步反抽（例如水位升至 $\ge 0.98$）、平博终盘去水热门概率低于初盘且必发热门赔率走高，则这些共同迹象削弱假摔解释。若三端进一步共同支持受让方，再列受让方候选；不自动触发反打。
 - 【本地策略】**大小球同步走弱线索**：若亚盘退档挂水伴随大小球从 `2.75` 退至 `2.25` 且未回升，可将较低进球预期列入竞争解释，并复核 `0:0 / 1:1` 等平局路径；此信号仍须与胜平负和亚盘结算一起判断（参见 [goal-processes-skellam](../features/goal-processes-skellam.md) 与 [ou-handicap-divergence](ou-handicap-divergence.md)）。
+- 【本地策略】**DRIFT_ALERT 临盘欧指反抽与重伤无首发熔断**：当本战法处于贝叶斯 `DRIFT_ALERT` 状态，且同时出现近 3 小时非体彩欧指多数升热（升多降少、未回压初盘）或优势方存在 $\ge 5$ 人伤停含核心中轴且缺正式首发时，禁止仅凭亚盘退档后留低水判定假摔护热并抢占 1X2 首选，须降权为竞争解释并交由三端对质（防伤停未消化与进球升级偏误漏杀平局）。
 - 【本地策略】**欧指平赔与受让端暗降证伪**：若商业庄在中盘将上盘退半档或推满水的同时，平博与澳彩的平赔或受让独赢赔率出现单调实质性下调（去水概率净增 $\Delta \pi_D^* \ge +2.0\%$ 或 $\Delta \pi_{\text{dog}}^* \ge +2.5\%$），且临盘未回吐，则降低短时扰动解释的权重，并复核受让方不败。缺少注额时，资金变化是待核假设。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[tiered-defense-mismatch](tiered-defense-mismatch.md)、[late-whipsaw-wash](late-whipsaw-wash.md)。
 

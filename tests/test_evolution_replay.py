@@ -377,10 +377,15 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
         "euro_dispersion_pp": 0.85,
     }
 
-    # 1. Verify full default 123-row ledger integration with bootstrapped residual_model_state.json
+    # 1. Verify full default ledger integration with bootstrapped residual_model_state.json
+    # Derive cutoff dynamically past state["max_kickoff_at"] + 4h so newly settled match days never trip causal guard
+    from datetime import datetime, timedelta
+    _max_ko = datetime.fromisoformat(state["max_kickoff_at"])
+    _live_cutoff = (_max_ko + timedelta(hours=4)).isoformat()
+
     full_pred = conformal_predict_1x2(
         probs=[0.46, 0.28, 0.26],
-        cutoff_time="2026-12-08T12:00:00+08:00",
+        cutoff_time=_live_cutoff,
         ledger_path=str(CONFORMAL_LEDGER),
         market_features=sample_features,
         residual_state_path=str(state_out),
@@ -394,7 +399,7 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
     t0 = time.perf_counter()
     pred = conformal_predict_1x2(
         probs=[0.46, 0.28, 0.26],
-        cutoff_time="2026-12-08T12:00:00+08:00",
+        cutoff_time=_live_cutoff,
         window_size=50,
         ledger_path=str(CONFORMAL_LEDGER),
         market_features=sample_features,

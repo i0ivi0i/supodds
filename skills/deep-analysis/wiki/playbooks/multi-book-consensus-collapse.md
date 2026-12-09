@@ -8,7 +8,7 @@ tags:
 - sporttery-isolation
 - anti-witch-hunt
 status: stable
-stale_after: '2026-12-19T00:00:00Z'
+stale_after: '2026-12-30T02:45:47Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-07T10:35:00Z'
@@ -25,6 +25,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-11-28T03:37:00Z'
   method: 五大联赛与次级联赛实盘赛后归因核对（5场参与：主树方向命中2/4、2场Noise次选覆、1场临界让位残差，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-09T02:45:47Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 3 场，累计采纳 34 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: constantinou_2022_ah_1x2
   resource: https://arxiv.org/abs/2003.09384
@@ -44,11 +47,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 31
-  last_modified: '2026-12-06T12:47:42Z'
+  usage_count: 34
+  last_modified: '2026-12-08T17:50:00Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-06T12:47:42Z'
+  to: '2026-12-08T17:50:00Z'
 not:
 - term: 【本地策略】仅凭终盘平手与热门胜率低于 39.5%，或仅凭平半贴水残差 +0.08，判为共识走弱
   why: 【本地策略】仅有 h=0.0 且 π_fav<39.5% 不得触发共识走弱；必须同时核对临盘丢失己方低水优势（w_actual>=w_opp、w_actual>=1.00 或 w_actual>w_fair(0.0)），或确认赛前 24h 内新退至 0.0。早盘已落定 0.0、主水<客水且 w_actual<=w_fair(0.0) 属早盘去泡沫平衡护主。残差 Δ_AH-1X2 = w_actual - w_fair(-0.25) 达到 +0.08 仍只触发报价、去水与结算假设复核，不单独证明弃守；单一机构全周期 delta_p_pin 位移也不能越过跨派系核对。

@@ -10,7 +10,7 @@ tags:
 - cross-market-arbitrage
 - quarter-line-split
 status: stable
-stale_after: '2026-12-29T04:36:31Z'
+stale_after: '2026-12-30T02:45:47Z'
 generated:
   by: antigravity/ce-work
   at: '2026-11-30T03:00:00Z'
@@ -27,6 +27,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-08T04:36:31Z'
   method: 样本外采纳台账历史回填核对（改写后采纳样本 7 场，累计采纳 12 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-09T02:45:47Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 9 场，累计采纳 14 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: constantinou_2022_ah_1x2
   resource: https://arxiv.org/abs/2003.09384
@@ -40,11 +43,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 12
-  last_modified: '2026-12-07T12:54:00Z'
+  usage_count: 14
+  last_modified: '2026-12-08T17:50:00Z'
 usage_window:
   from: '2026-11-27T13:00:48Z'
-  to: '2026-12-07T12:54:00Z'
+  to: '2026-12-08T17:50:00Z'
 not:
 - term: 【本地策略】在初盘让球方低水或早盘借伤退0.0洗盘后恢复-0.25且大小球>=2.25的平半盘（-0.25）中，将1.00~1.06的公允高水误判为欧亚背离出货
   why: 【假设数值算例】若让球胜、平、受让胜是 41.5%、28.0%、30.5%，则平半公允贴水约 1.072。实盘贴水须与当前同场公允值比较。

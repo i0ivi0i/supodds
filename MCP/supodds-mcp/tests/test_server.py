@@ -203,6 +203,9 @@ class TestConformalEngine(unittest.TestCase):
             self.assertEqual(res["status"], "ok")
             self.assertEqual(res["mondrian"]["class_counts"]["D"], 15)
             self.assertTrue(res["mondrian"]["draw_under_coverage_alert"])
+            self.assertAlmostEqual(res["mondrian"]["q_hat_draw"], 0.84, places=4)
+            self.assertTrue(res["mondrian"]["mondrian_draw_repaired"])
+            self.assertIn("D", res["prediction_set"])
 
     def test_idempotent_recording_replay_guard_and_aci_floor(self) -> None:
         with tempfile.TemporaryDirectory() as td:
