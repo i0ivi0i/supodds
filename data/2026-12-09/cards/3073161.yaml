@@ -1,0 +1,284 @@
+worker_receipt: { state: "completed", matchId: "3073161", evo_task_id: "task_7317062c752b41af9f493781ae5c4171", ontology_version: "ontology_v10", db_path: "data/2026-12-09/3073161.db", db_sha256: "11da02fc0eb95b7eb6cbbffbe29162f331bd5277c8ef7f33e25157d5fb8f550b" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三002 | 3073161 | 皇家贝蒂斯 vs 科莫 | 开球 2026-12-10 01:45 | 分析 2026-12-09 20:32
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 胜
+      ah: '[+1] 让胜'
+      total_goals: 2球 / 3球
+      ou: 首选小3.25; 次选大3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 35.7% / 平 25.3% / 负 39.0%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 识破早盘借科莫5人伤停抬客水诱主后中盘全网V型砸回0.81-0.88真防客队,隔离体彩3.15压平剪刀差;体彩主+1高门槛取[+1]让胜(61.0%)与前台负/胜双选形成跨盘覆盖
+    - q1(客5伤停/0首发)->q5/q7(早盘抬客1.00->中盘砸回0.85/客10降3升)->devig(177客39.0%,公允0.914>0.88)->conformal(|C|=3封顶中…
+    doubts:
+    - 主队主场抢攻+科莫缺锋线致进攻受阻打成2-2高比分平局(契合Mondrian平局欠覆盖预警与体彩3.15压平)或贝蒂斯主场一球小胜;因draw-compression-lock被not#4证伪,平局留作方差风险
+    contradictions:
+    - 欧-亚吻合(客水0.88<0.914),欧-大/亚-大自洽(3.25配3.82高平),仅体彩3.15孤立压平矛盾;引Levitt与Goto隔离零售
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    va_top1_reversal: false
+    risks:
+    - 无正式首发+客5人伤停+平手3.25开放局高比分平局(2-2)方差+体彩3.15低平异常;设F1/F2并过六问(敢停不串)
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3073161'
+      league: 欧冠杯
+      homeTeam: 皇家贝蒂斯
+      awayTeam: 科莫
+      kickoffTime: 2026-12-10 01:45
+      analysisTime: 2026-12-09 20:32
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 洲际杯赛
+      ah_tier_and_refund: 平手(0.0) ; full_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 4
+      conflict_winner: primary
+      conflict_reason: primary_seat(draw-compression-lock)被not#4(0.0平手配3.25大球及3.82高平)证伪出局;顺位主树crushing-vig-suppression(HEALTHY)与补位次席multi-book-consensus-collapse(HEALTHY,同桶+0.099)共振护客,隔离体彩3.15剪刀差;head-fake属DRIFT_ALERT禁任主次席
+      context_bucket: continental_cup:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/multi-book-consensus-collapse.md
+      shadow_candidates:
+      - page: playbooks/draw-compression-lock.md
+        direction: 平
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+      - page: playbooks/head-fake.md
+        direction: 客胜
+      primary_feedback_applied: none
+      drift_alert_ids:
+      - playbooks/head-fake.md
+    wiki_hits:
+    - role: primary
+      page: playbooks/crushing-vig-suppression.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 未将1129混入外围共识,剥离87.8%vs97.5%抽水后核实C_A=-1属体彩孤立压平抬客背离
+      trigger: 1129平赔3.60->3.15(-0.45)且客胜2.10->2.41,同期177客升+1.39pp且马会48客水压至0.81
+      effect: 隔离体彩孤立低平干扰,采信平博与外围亚盘7/7低水护客底线
+    - role: residual
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 0.0平手早盘定盘且7/7客低水0.81-0.88均低于公允0.914,无24h退档或失低水
+      trigger: 8核反抽水共识客38.9%第一,非体彩19/20客低主高,47实水0.88<公允0.914
+      effect: 确立早盘平手低水护客均衡,支持客胜居首并界定体彩+1高门槛防线
+    - role: feature
+      page: features/asian-handicap-euro-mapping.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 按§2.5己方概率作分母核验0.0全退本公允水,排除倒算误差与同步走弱假象
+      trigger: w_fair(0.0,客)=0.3567/0.3904=0.914,7家实水0.81-0.88全面更紧
+      effect: 量化亚盘相对1X2紧水护客(-0.034至-0.104),锚定净胜球预期
+    market_vector:
+      ah_line_water: t0 0@0.93/0.88(47) -> t_ext 0@0.91/1.00(12-09 13:21) -> t_latest 0@1.05/0.88(47),0@1.03/0.86(3),0@0.98/0.86(1)
+      euro_1x2: t0 2.59/3.61/2.53(177) -> t_ext 2.53/3.93/2.62(06:05) -> t_latest 2.74/3.82/2.51(177),2.68/3.85/2.44(545),2.50/3.50/2.45(115)
+      ou_line_water: t0 3.0@0.83/0.98(47) -> t_ext 3.25@1.06/0.83(18:26) -> t_latest 3.25@1.01/0.86(47),3.25@1.04/0.84(3)
+      tier_divergence: 尖锐(177客39.0%/47客0.88)与亚系(545/80/432客39.8%,马会客0.81)及交易所(2客38.6%)同护客;体彩1129孤立压平3.15抬客2.41形成剪刀差
+      tension_scalars:
+        delta_p_pin: +1.39%(客) / -1.04%(主) / -0.35%(平)
+        revert_ratio: '80%(客水1.00->0.85->0.88) | delta_w_late: +0.03(47)/+0.01(3)/-0.02(1) | delta_over_late: -0.03(47)/-0.01(3)'
+        ah_euro_gap: -0.034(47实水0.88 < 公允0.914)
+      tri_market_features:
+        ou_line: 3.25
+        ou_under_water: 0.86
+        draw_odds_top5: 3.82
+        ah_line_latest: 0.0
+        ah_line_open: 0.0
+        ah_fav_low_water_count: 7
+        ah_fair_water_gap: -0.034
+        delta_p_fav_full: 0.0139
+        delta_p_fav_3h: 0.006
+        lead_lag_gap: 0.0025
+        euro_dispersion_pp: 2.84
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_7317062c752b41af9f493781ae5c4171
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-09/3073161.db
+      db_sha256: 11da02fc0eb95b7eb6cbbffbe29162f331bd5277c8ef7f33e25157d5fb8f550b
+      odds_cutoff: '2026-12-09T20:24:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 8, observed_rows: 8, state: "present", event_id: "q1_3073161", count_event_id: "q1_3073161", result: "ok; truncated=false" }
+        - { dimension: "欧指21家静态与聚合", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073161", count_event_id: "q2_3073161", result: "ok; truncated=false" }
+        - { dimension: "欧指核心5家五窗关键帧", table: "欧指变盘", expected_rows: 83, observed_rows: 83, state: "present", event_id: "q7_3073161", count_event_id: "q7_3073161", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家外骨架与24h谷点", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073161", count_event_id: "q3_3073161", result: "ok; truncated=false" }
+        - { dimension: "亚盘7家关键帧序列", table: "亚盘变盘", expected_rows: 33, observed_rows: 33, state: "present", event_id: "q5_3073161", count_event_id: "q5_3073161", result: "ok; truncated=false" }
+        - { dimension: "大小球7家外骨架与24h谷点", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073161", count_event_id: "q4_3073161", result: "ok; truncated=false" }
+        - { dimension: "大小球7家关键帧序列", table: "大小球变盘", expected_rows: 42, observed_rows: 42, state: "present", event_id: "q6_3073161", count_event_id: "q6_3073161", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3073161+2026-12-09 20:32
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21),亚盘7/7,大小球7/7;最新2026-12-09 20:15(距开球5.5h)
+        injury_source: '球队基本情况(q1):比赛1行,伤停7行(主2/客5均实质缺阵),阵容0行[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+    decision:
+      context:
+        injury_verification: 主队皇家贝蒂斯实质缺阵2人(贝莱林/洛塞尔索),客队科莫实质缺阵5人(莫伊斯·基恩/A.迪奥/罗德里格斯/米拉/卡萨诺);阵容0行未发布,触发高危伤停信心封顶中
+        motivation: 欧冠杯均势对攻遭遇战,外围大小球高开3.25且平赔高挂3.82,两队无明显保守保平迹象
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 胜
+      three_dimensions:
+        winner: 首选负(客胜科莫39.0%,亚盘7/7客低水<公允0.914);次选胜(主胜35.7%领先平10.4pp且VA严格支配平局)
+        margin: 外围0.0平手盘看科莫低水微优(反演净胜球仅客+0.08球),体彩主+1门槛下[+1]让胜覆盖61.0%主不败空间
+        total_goals: 三盘联合反演无条件与[+1]让胜条件后验一致首推2球 / 3球(43.0%/43.3%),3.25盘口高门槛偏小3.25
+      probabilities:
+        home: 0.3567
+        draw: 0.2529
+        away: 0.3904
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.18
+        n_cal: 132
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.76
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.3448,0.3793]/D[0.3077,0.3333]/A[0.3750,0.3871]
+        venn_abers_overlap: true
+        va_calibrated_probs:
+        - 0.344
+        - 0.3066
+        - 0.3493
+        va_top1_class: A
+        va_top1_reversal: false
+        va_primary_feedback_eligible: false
+        residual_probs:
+        - 0.3279
+        - 0.2481
+        - 0.424
+        residual_top1_class: A
+        residual_feedback_eligible: false
+        residual_health_state: UNDERFITTING_SIGNAL
+      tri_goals:
+        market_baseline_prob: 0.4299
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 2球 / 3球
+        implied_total: 3.3352
+        fit_rmse: 0.00056
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]均势平手(0.0,full_refund),早盘抬客水至1.00后中盘全网砸回0.81-0.88,7/7低水护客低于公允0.914'
+      evidence: q3/q5:47由0.88->1.00(13:21)->0.85(17:08)->0.88(delta_w_late=+0.03,same_line_trough_found);主低客高0/7;马会48由-0.25退0砸至0.81
+    - step: 2
+      name: 欧指
+      answer: '[W2]21家全覆FULL,19/20非体彩客低主高,近3h客胜10降/3升呈V型回杀,平博与8核共识均以客胜39.0%居首'
+      evidence: q2/q7:177由2.59/3.61/2.53->2.53/3.93/2.62(06:05)->2.74/3.82/2.51(客+1.39pp);8核反抽水36.1/25.0/38.9%;2必发2.78/3.90/2.58
+    - step: 3
+      name: 大小球
+      answer: '[W2]6/7主流由3.0升至3.25大球高水(0.99-1.04)配小球低水(0.80-0.86),马会3.5,开放对攻但高门槛小球具半赢缓冲'
+      evidence: q4/q6:47由3.0@0.83/0.98->3.25@1.06/0.83(18:26)->1.01/0.86(delta_over_late=-0.03);三盘反演总球3.34,2球/3球43.0%第一
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 欧冠杯均势遭遇战(平手盘),遵循Ren&Susnjak均势局基本面弱化律与Tversky防主观叙事,全交盘赔主权定价
+      evidence: q1:皇家贝蒂斯vs科莫(欧冠杯2026-12-10 01:45),盘口0.0平手且去水主客仅差3.3pp,不以联赛名气替代盘赔
+    - step: 6
+      name: 伤停
+      answer: '[W4]主实质缺阵2人vs客实质缺阵5人,阵容0行未发布;中盘客水逆势砸低贴【做市借伤恐吓阻上】,高危伤停信心封顶中'
+      evidence: 'q1:主缺贝莱林/洛塞尔索;客缺基恩/A.迪奥/罗德里格斯/米拉/卡萨诺;阵容0行[阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]'
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚吻合(客水0.88<0.914),欧-大/亚-大自洽(3.25配3.82高平),仅体彩3.15孤立压平矛盾;引Levitt与Goto隔离零售'
+      evidence: q2/q3/q4:1129平3.60->3.15与外围3.75-3.90背离;按Goto剥离87.8%抽水断层,按Levitt识破封闭池压平不改外围护客
+    - step: 8
+      name: 变动
+      answer: 早盘(05:30-14:54)借伤全网抬客诱主,中盘(17:08-20:10)平博/皇冠/365/马会同步V型砸客低水并推升大小球至3.25
+      evidence: q5/q6/q7:47于17:08先砸客水0.85并压177客赔至2.48,随后3/8/42/48齐降客水,18:26起全网稳站3.25盘
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜获7/7亚盘低水与欧指共识首选负;次选经平vs主胜复核,主胜+10.4pp且VA严格支配平局取胜;高熵叠VA重叠信心封顶中'
+      evidence: conformal:|C|=3 HIGH_ENTROPY,VA_overlap=true,H[0.345,0.379]>D[0.308,0.333]严格支配;体彩+1下[+1]让胜61.0%与次选胜自洽
+    - step: 10
+      name: 风险
+      answer: 无正式首发+客5人伤停+平手3.25开放局高比分平局(2-2)方差+体彩3.15低平异常;设F1/F2并过六问(敢停不串)
+      evidence: 六问:见7/7客低水与3.25升盘;错在客锋线缺阵致2-2闷平或主抢攻;平弱于主胜10.4pp;矛盾在体彩3.15;不进2串1;次选胜+让胜对冲
+    mechanism:
+      graph_genes: '[crushing-vig-suppression.md, head-fake.md, tiered-defense-mismatch.md, handicap-tier-taxonomy.md] | 演绎链：客5人伤停触发早盘诱主->中盘7/7亚盘反砸客低水低于0.0公允->体彩3.15孤立剪刀差隔离->3.25超大球配3.82高平排除锁平分流胜负'
+      contract_card:
+        selection_and_exclusion: 首选负(177客39.0%/8核38.9%/7家亚盘客0.81-0.88均紧于公允0.914);次选胜(35.7%领先平10.4pp且VA严格支配D);排除平首选因3.25超大球配3.82高平且平率仅25.3%,仅体彩3.15孤立无外围共振
+        key_decision: 识破早盘借科莫5人伤停抬客水诱主后中盘全网V型砸回0.81-0.88真防客队,隔离体彩3.15压平剪刀差;体彩主+1高门槛取[+1]让胜(61.0%)与前台负/胜双选形成跨盘覆盖
+        bookmaker_hypothesis: 【假设】外围做市商早盘利用科莫莫伊斯·基恩等5人伤停题材抬客水吸纳主队贝蒂斯筹码,中盘收水0.85严控客胜赔付,同时以3.25大球与3.82高平分流散户走两头;体彩封闭池压平3.15仅属本土防串关自保
+        competing_explanation: 主队主场抢攻+科莫缺锋线致进攻受阻打成2-2高比分平局(契合Mondrian平局欠覆盖预警与体彩3.15压平)或贝蒂斯主场一球小胜;因draw-compression-lock被not#4证伪,平局留作方差风险
+        net_payout_logic: 【假设】0.0平手盘打平走水零交割,外围7/7把客水压至0.81-0.88且客欧赔全线压低旨在限制科莫赢球赔付;3.25大球挂高水1.01-1.04则可在3球格局(2-1/1-2)实现亚盘小球赢半控制大球穿仓
+        evo_block: 【无违背·全量通过】21项resolve severity:block约束全过,7表零截断;1129(2.46/3.15/2.41,87.8%)vs177(2.74/3.82/2.51,97.5%)剪刀差达平+2.6pp/客-2.6pp,已按规约隔离不入共识
+        derivation_chain: q1(客5伤停/0首发)->q5/q7(早盘抬客1.00->中盘砸回0.85/客10降3升)->devig(177客39.0%,公允0.914>0.88)->conformal(|C|=3封顶中,VA主严格支配平)->tri_goals(2球/3球43.0%)->负/胜+[+1]让胜
+    falsifiers:
+    - id: F1
+      statement: 临盘外围亚盘放弃客低水优势且欧指客胜反弹
+      metric: 平博47客水与177客胜赔率
+      trigger: 47客水回升>=0.98(超公允0.914且失低水)或177客胜升破>=2.65
+      deadline: '2026-12-10T01:40:00+08:00'
+      source: 亚盘变盘/欧指变盘
+    - id: F2
+      statement: 临盘外围平赔集体砸低且大小球退守触发锁平反转
+      metric: 五巨头平赔均值与主流大小球盘口
+      trigger: 平博/皇冠/365平赔同步跌破<=3.40且大小球退至<=2.75小球低水
+      deadline: '2026-12-10T01:40:00+08:00'
+      source: 欧指变盘/大小球变盘
+    premortem:
+      failed_because: 这场比赛最后输了，是因为科莫5名中前场实质缺阵（含中锋莫伊斯·基恩）在无正式首发确认下确实削弱客队终结效率，且两队在开放节奏下打成2-2高比分平局，恰好兑现了Mondrian平局欠覆盖预警与体彩3.15压平信号，击穿了负/胜双选防线。

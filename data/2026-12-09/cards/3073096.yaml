@@ -1,0 +1,284 @@
+worker_receipt: { state: "completed", matchId: "3073096", evo_task_id: "task_3a0dfd2794a249658eadfbc4edb48043", ontology_version: "ontology_v10", db_path: "data/2026-12-09/3073096.db", db_sha256: "7f99cb91a45da506ae09d1dd033cd98d10491b28b890dae95d47786e304eaf2c" }
+announce:
+  comprehensive_assessment:
+    match_header: 周三009 | 3073096 | 多特蒙德 vs 国际米兰 | 开球 2026-12-10 04:00 | 分析 2026-12-09 20:50
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 胜
+      ah: '[+1] 让胜'
+      total_goals: 2球 / 3球
+      ou: 首选小3.25; 次选大3.25
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 34.4% / 平 25.8% / 负 39.7%（平博177 OO-EPC）
+    coverage: FULL(21/21)
+    key_points:
+    - 外围0.0客低水确立首选负、次选胜；体彩强开+1等效客让1球生死，依三盘反演主不败概率60.2%远高于客穿2球，落点映射[+1]让胜，总进球锁定2球 / 3球(43.6%)。
+    - 伤停10v4落地->16:30-17:00欧指16家砸客->0.0客水0.83<w_fair0.866欧亚对齐->大球3.25满水1.02降温->首选负/次选胜/[+1]让胜/2球3球/信心封顶中。
+    doubts:
+    - 竞争解释为高比分平局(1:1/2:2，受Mondrian平警z=-3.21、平博平率25.8%及体彩压平3.45支持)或16:53脉冲砸客过度诱客致多特主场反弹。
+    contradictions:
+    - 欧-亚高度一致(0.0客水0.83<公允0.87)；亚-大与欧-大微矛盾(3.25高盘但大球满水1.02降温)；引Constantinou与Levitt纠偏
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    va_top1_reversal: false
+    risks:
+    - 无首发+主10实缺+高熵|C|=3禁串关；六问:见欧亚护客/错在1:1平或主反扑/平弱于胜/大球满水/敢封中不盲冲/15%压测负胜双选
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3073096'
+      league: 欧冠杯
+      homeTeam: 多特蒙德
+      awayTeam: 国际米兰
+      kickoffTime: 2026-12-10 04:00
+      analysisTime: 2026-12-09 20:50
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 洲际杯赛
+      ah_tier_and_refund: 平手(0.0) ; full_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 5
+      conflict_winner: primary
+      conflict_reason: draw-compression-lock触not:#4/#5(平赔3.78大球3.25)证伪;price-over-handicap被0.0客水0.83<公允0.87排伪;multi-book-consensus-collapse(HEALTHY)护客胜出
+      context_bucket: continental_cup:even_shallow
+      exploration_mode: contextual_ts
+      residual_selected: playbooks/price-over-handicap.md
+      shadow_candidates:
+      - page: playbooks/draw-compression-lock.md
+        direction: 平
+      - page: playbooks/head-fake.md
+        direction: 客胜
+      - page: playbooks/tiered-defense-mismatch.md
+        direction: 客胜
+      primary_feedback_applied: none
+      drift_alert_ids:
+      - playbooks/head-fake.md
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 0.0客水0.83<公允0.87且6/7客低水，无失低水或24h退档，体彩1129已隔离
+      trigger: 8核三流派齐涨客胜(反抽水共识40.1%)，亚盘6/7平手客低水紧于公允
+      effect: 确立客胜为首选基准，隔离体彩低返杀水防反向猎巫
+    - role: residual
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 主不败
+      not_check: 平博0.0客水0.83低于公允0.866(残差-0.036)，属欧亚对齐非背离出货
+      trigger: 欧指16/20降客胜而6/7亚盘停0.0未稳站-0.25，触发欧亚对齐与次选核对
+      effect: 排伪高位出货假说；沿§三均势特护比较两头74.2%与带平65.6%
+    - role: feature
+      page: features/handicap-tier-taxonomy.md
+      status: stable
+      trust_tier: unverified
+      direction: 仅降信心
+      not_check: 平手0.0打平全退本，未套深盘低赔必出逻辑，严格执行(T,D)奇偶锁
+      trigger: 主流6/7定格0.0全退本均势盘配3.25大球，需盘型与净胜球映射边界
+      effect: 锁定平手均势双选防线与体彩+1跨档守让胜逻辑
+    market_vector:
+      ah_line_water: 平博47:0@0.89/0.93->0@0.87/1.05->-0.25@0.79/1.10->0@1.11/0.83;皇冠3:0@0.99/0.83->-0.25@0.80/1.09;澳彩1:0@0.93/0.91->0@1.04/0.80
+      euro_1x2: 平博177:2.53/3.67/2.57->2.48/3.88/2.71->2.84/3.79/2.42->2.84/3.75/2.47;皇冠545:2.66/3.90/2.43->2.80/3.85/2.35;威廉115:2.63/3.30/2.40->2.63/3.50/2.40
+      ou_line_water: 平博47:3.25@0.86/0.91->3.5@1.02/0.85->3.25@1.02/0.89;皇冠3:3.25@1.01/0.79->3.25@0.84/1.04->3.25@1.01/0.87
+      tier_divergence: 尖锐(177/2客39.8%)、商业(281/115/82客39.9%)与亚洲(545/80/432客40.8%)高度收敛；体彩1129(2.56/3.45/2.18,87.8%)封闭杀水隔离
+      tension_scalars:
+        delta_p_pin: +2.67%
+        revert_ratio: '17% | delta_w_late: +0.01 | delta_over_late: +0.13'
+        ah_euro_gap: -3.6%
+      tri_market_features:
+        ou_line: 3.25
+        ou_under_water: 0.89
+        draw_odds_top5: 3.78
+        ah_line_latest: 0.0
+        ah_line_open: 0.0
+        ah_fav_low_water_count: 6
+        ah_fair_water_gap: -0.036
+        delta_p_fav_full: 0.0267
+        delta_p_fav_3h: -0.0016
+        lead_lag_gap: -0.0009
+        euro_dispersion_pp: 2.19
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_3a0dfd2794a249658eadfbc4edb48043
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 11
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-09/3073096.db
+      db_sha256: 7f99cb91a45da506ae09d1dd033cd98d10491b28b890dae95d47786e304eaf2c
+      odds_cutoff: '2026-12-09T20:24:00+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 16, observed_rows: 16, state: "present", event_id: "q1_3073096", count_event_id: "q1_3073096", result: "ok; truncated=false; 比赛1+伤停15+阵容0(valid_empty)" }
+        - { dimension: "欧指(21CID静态+全周期)", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3073096", count_event_id: "q2_3073096", result: "ok; truncated=false; FULL(21/21)" }
+        - { dimension: "欧指变盘(核心5家M4关键帧)", table: "欧指变盘", expected_rows: 71, observed_rows: 71, state: "present", event_id: "q7_3073096", count_event_id: "q7_3073096", result: "ok; truncated=false; 5核心家M4全窗" }
+        - { dimension: "亚盘(7CID静态+24h谷点)", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q3_3073096", count_event_id: "q3_3073096", result: "ok; truncated=false; 7/7全到" }
+        - { dimension: "亚盘变盘(7CID关键帧)", table: "亚盘变盘", expected_rows: 38, observed_rows: 38, state: "present", event_id: "q5_3073096", count_event_id: "q5_3073096", result: "ok; truncated=false; 38关键帧" }
+        - { dimension: "大小球(7CID静态+24h谷点)", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3073096", count_event_id: "q4_3073096", result: "ok; truncated=false; 7/7全到" }
+        - { dimension: "大小球变盘(7CID关键帧)", table: "大小球变盘", expected_rows: 38, observed_rows: 38, state: "present", event_id: "q6_3073096", count_event_id: "q6_3073096", result: "ok; truncated=false; 38关键帧" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed (finish_ontology_task verified)
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3073096+2026-12-09 20:50
+        analysis_phase: prematch
+        odds_companies_time: FULL(21/21)欧指+7/7亚盘+7/7大小球，最新截至2026-12-09 20:21
+        injury_source: 'Query#1: 主10实缺1待定/客4实缺，阵容0行(未发布)'
+    decision:
+      context:
+        injury_verification: 主多特10实质缺阵(拜尔/W·安东生病,詹/斯文松等)+1待定;客国米4实缺(恰尔汗/巴斯托尼/比塞克/奥古斯托);阵容0行未发布
+        motivation: 欧冠杯强强对话，均势盘口由庄家赔率主权主导
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 胜
+      three_dimensions:
+        winner: 首选客胜(国际米兰,39.7%)，次选主胜(多特蒙德,34.4%)；两头覆率74.2%
+        margin: 外围亚盘0.0客低水(国际米兰0.0)，体彩跨档+1映射[+1]让胜(主不败60.2%，防国米无力穿2球)
+        total_goals: 三盘联合反演无条件(43.2%)与AH条件(43.6%)一致指向2球 / 3球，配合大球满水降温看小3.25
+      probabilities:
+        home: 0.3443
+        draw: 0.2583
+        away: 0.3974
+        source: 平博177 OO-EPC
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.18
+        n_cal: 132
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.76
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.345,0.379]/D[0.325,0.350]/A[0.355,0.387]
+        venn_abers_overlap: true
+        va_calibrated_probs:
+        - 0.3378
+        - 0.3153
+        - 0.3468
+        va_top1_class: A
+        va_top1_reversal: false
+        va_primary_feedback_eligible: false
+        residual_probs:
+        - 0.3371
+        - 0.2496
+        - 0.4133
+        residual_top1_class: A
+        residual_feedback_eligible: false
+        residual_health_state: UNDERFITTING_SIGNAL
+      tri_goals:
+        market_baseline_prob: 0.4317
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 2球 / 3球
+        implied_total: 3.35
+        fit_rmse: 0.0006
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]均势平手(0.0全退本)；6/7客低水(0.79-0.83)紧于公允0.866(残差-0.036)，皇冠升-0.25@1.09；无失低水'
+      evidence: q3/q5:平博47 t0 0@0.89/0.93->t_ext1 12-08 0@0.87/1.05->t_ext2 12-09 16:53 -0.25@0.79/1.10->t_lat 18:58 0@1.11/0.83(same_line_trough_found,delta_w_late+0.01,谷距1.4h,主低客高1/7)
+    - step: 2
+      name: 欧指
+      answer: '[W2]21/21全覆，0/20主低客高；全周期16降客/17升主，近3h 14降客/18升主；8核共识客40.1%离散2.19pp，三流派齐挺客'
+      evidence: q2/q7:平博177 2.53/3.67/2.57->2.48/3.88/2.71->16:53 2.84/3.79/2.42->20:11 2.84/3.75/2.47(客+2.67%);必发t_liq 2.54/4.10/2.52->2.92/3.85/2.50
+    - step: 3
+      name: 大小球
+      answer: '[W2]7/7定格3.25开放大球但临盘显著降温，6/6活跃机构大球全升满水0.95-1.02压低小球0.83-0.89，首选小3.25'
+      evidence: q4/q6:平博47 3.25@0.86/0.91->12-06 3.5@1.02/0.85->12-08谷0.89->20:11 3.25@1.02/0.89(same_line_trough_found,delta_over_late+0.13,谷距21.9h)
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 欧冠杯强强对话均势盘口，基本面权重在平手高难局失效(Ren 2022)，防Tversky/Gilovich追主场名气，服从盘赔主权
+      evidence: q1_3073096:多特蒙德vs国际米兰(欧冠杯,2026-12-10 04:00)，两队名气相当，初盘全网0.0平手定调
+    - step: 6
+      name: 伤停
+      answer: '[W4][阵容未发布: 0行；当前批次标记缺口，收到新阵容数据后可随时复核]主10实缺1待定/客4实缺；【定价已消化】，信心封顶中'
+      evidence: q1_3073096:主拜尔/W·安东生病,詹/斯文松等10实质缺阵+耶尔森待定;客恰尔汗/巴斯托尼/比塞克/奥古斯托4实缺;16:30-17:00盘赔已暴动消化
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚高度一致(0.0客水0.83<公允0.87)；亚-大与欧-大微矛盾(3.25高盘但大球满水1.02降温)；引Constantinou与Levitt纠偏'
+      evidence: 平博177/47三盘反演RMSE仅0.0006；大小球满水降温限制客队大胜穿盘但未动摇0.0客低水结构；体彩1129杀水按抽水差隔离
+    - step: 8
+      name: 变动
+      answer: 12-09 16:30-17:00窗口平博/皇冠/Bet365/必发同步拉主砸客，平博脉冲-0.25回稳0.0低水；全天大小球大水单调上行共振
+      evidence: q5/q6/q7:皇冠16:36升-0.25,平博16:53砸客2.42并试探-0.25后17:35回0@0.82-0.83;大球自12-08 22:19起连升+0.11~+0.14
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]客胜39.7%+6/7低水紧于公允锁首选负；主胜34.4%高出平25.8%达8.6pp定次选胜；体彩+1守让胜(60.2%)；2球/3球'
+      evidence: VA/残差Top1均指A；两头74.2%>带平65.6%；|C|=3+VA重叠+Mondrian平警+无首发高伤停封顶中，标高比分平局(1:1/2:2)方差
+    - step: 10
+      name: 风险
+      answer: 无首发+主10实缺+高熵|C|=3禁串关；六问:见欧亚护客/错在1:1平或主反扑/平弱于胜/大球满水/敢封中不盲冲/15%压测负胜双选
+      evidence: conformal set=[H,D,A](|C|=3), VA重叠true, Mondrian平警z=-3.21; 若临盘平博0.0客水升破0.96或平赔跌破3.40立即触发F1/F2复核
+    mechanism:
+      graph_genes: '[反证边界(not)：禁在平手盘(0.0全退本)套用深盘低赔连降必出逻辑, 欧亚双盘理论折算与去泡沫/弃守辨析, 伤停>=8人交叉核查阵容贝叶斯动态] | 演绎链：主10实缺落地触发欧亚同步护客->0.0客水0.83紧于公允0.87排伪背离->大球满水降温压制穿盘->首选负防胜、体彩+1守让胜'
+      contract_card:
+        selection_and_exclusion: 客胜39.7%获8核齐涨与6/7亚盘0.0低水紧于公允0.87锁定首选；主胜34.4%较平25.8%高8.6pp且VA下界占优(0.345>0.325)，两头74.2%压过带平65.6%，留平局方差于风险。
+        key_decision: 外围0.0客低水确立首选负、次选胜；体彩强开+1等效客让1球生死，依三盘反演主不败概率60.2%远高于客穿2球，落点映射[+1]让胜，总进球锁定2球 / 3球(43.6%)。
+        bookmaker_hypothesis: 【假设】做市商在多特10人实质缺阵消息于16:30落地后，通过0.0客低水0.83控盘消化客胜资金，同时借3.25大球满水1.02压低预期，防范双向缺防演变极端大胜，假设净赔付甜点落1:2或1:1。
+        competing_explanation: 竞争解释为高比分平局(1:1/2:2，受Mondrian平警z=-3.21、平博平率25.8%及体彩压平3.45支持)或16:53脉冲砸客过度诱客致多特主场反弹。
+        net_payout_logic: 0.0平手盘打平全额走水(亚盘零交割)，做市商将客胜筹码留在低水0.80-0.83压缩赔付，同时抬高主水至1.03-1.11平衡主场散户资金；体彩+1借高门槛吸纳客胜追热资金。
+        evo_block: 【无违背·全量通过】21/21 block约束全核销；平博177(97.7%)客39.7% vs 体彩1129(87.8%)2.56/3.45/2.18低返杀平客水仅作雷达隔离不混入去水池。
+        derivation_chain: 伤停10v4落地->16:30-17:00欧指16家砸客->0.0客水0.83<w_fair0.866欧亚对齐->大球3.25满水1.02降温->首选负/次选胜/[+1]让胜/2球3球/信心封顶中。
+    falsifiers:
+    - id: F1
+      statement: 临盘客队平手低水防线瓦解并倒挂公允水
+      metric: 平博47 0.0客水与w_fair差
+      trigger: 平博47 0.0客水升破>=0.96且>w_fair(0.0)，或澳彩/皇冠倒向主低水
+      deadline: 2026-12-10 03:30
+      source: 亚盘变盘(CID 47/1/3)
+    - id: F2
+      statement: 首发确认多特主力中卫/拜尔复出或欧指剧烈压平
+      metric: 平博177客胜/平局赔率及22人首发
+      trigger: 平博177客胜反弹>=2.70或五巨头平赔跌破<=3.40
+      deadline: 2026-12-10 03:30
+      source: 欧指变盘(1x2d.js)&球队基本情况(阵容)
+    premortem:
+      failed_because: 这场比赛最后输了，是因为双方后防核心大面积缺阵导致节奏失控，且市场对多特10人伤停(尤其无首发确认前)过度反应，最终演变为1:1或2:2高比分平局(命中Mondrian平局覆盖预警)，未能分出胜负。
