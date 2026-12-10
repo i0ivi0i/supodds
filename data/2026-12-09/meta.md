@@ -14,16 +14,16 @@
 
 | 场次编号 | 比赛 ID | 联赛 | 主队 | 客队 | 开球时间 | 状态 | 数据状态 | Polymarket | 体彩让球 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 周三001 | 3119696 | 世俱洲际杯 | 帕尔梅拉斯 | 托卢卡 | 2026-12-10 01:00 | 未开赛 | [待进货] | [待核验] | -1 |
-| 周三002 | 3073161 | 欧冠杯 | 皇家贝蒂斯 | 科莫 | 2026-12-10 01:45 | 未开赛 | [已推演] | [皇家贝蒂斯 vs 科莫](https://polymarket.com/event/ucl-bet-com-2026-12-09) | +1 |
-| 周三003 | 3008389 | 英冠 | 林肯城 | 斯托克城 | 2026-12-10 03:45 | 未开赛 | [待进货] | [待核验] | +1 |
-| 周三004 | 3073108 | 欧冠杯 | 埃因霍温 | 马德里竞技 | 2026-12-10 04:00 | 未开赛 | [已推演] | [埃因霍温 vs 马德里竞技](https://polymarket.com/event/ucl-psv-atm-2026-12-09) | +1 |
-| 周三005 | 3073198 | 欧冠杯 | LASK林茨 | 费内巴切 | 2026-12-10 04:00 | 未开赛 | [已推演] | [LASK林茨 vs 费内巴切](https://polymarket.com/event/ucl-lin2-fen-2026-12-09) | +1 |
-| 周三006 | 3073194 | 欧冠杯 | 朗斯 | 博德闪耀 | 2026-12-10 04:00 | 未开赛 | [已推演] | [朗斯 vs 博德闪耀](https://polymarket.com/event/ucl-rcl-bog-2026-12-09) | -1 |
-| 周三007 | 3073206 | 欧冠杯 | 斯图加特 | 里尔 | 2026-12-10 04:00 | 未开赛 | [已推演] | [斯图加特 vs 里尔](https://polymarket.com/event/ucl-stu-lil-2026-12-09) | -1 |
-| 周三008 | 3073117 | 欧冠杯 | 利物浦 | 波尔图 | 2026-12-10 04:00 | 未开赛 | [已推演] | [利物浦 vs 波尔图](https://polymarket.com/event/ucl-liv-por-2026-12-09) | -1 |
-| 周三009 | 3073096 | 欧冠杯 | 多特蒙德 | 国际米兰 | 2026-12-10 04:00 | 未开赛 | [已推演] | [多特蒙德 vs 国际米兰](https://polymarket.com/event/ucl-bvb-int-2026-12-09) | +1 |
-| 周三010 | 3008391 | 英冠 | 南安普敦 | 伯恩利 | 2026-12-10 04:00 | 未开赛 | [待进货] | [待核验] | -1 |
+| 周三001 | 3119696 | 世俱洲际杯 | 帕尔梅拉斯 | 托卢卡 | 2026-12-10 01:00 | 已完场 (2:1, 半1:1) | [待进货] | [待核验] | -1 |
+| 周三002 | 3073161 | 欧冠杯 | 皇家贝蒂斯 | 科莫 | 2026-12-10 01:45 | 已完场 (0:0, 半0:0) | [已推演] | [皇家贝蒂斯 vs 科莫](https://polymarket.com/event/ucl-bet-com-2026-12-09) | +1 |
+| 周三003 | 3008389 | 英冠 | 林肯城 | 斯托克城 | 2026-12-10 03:45 | 已完场 (2:0, 半2:0) | [待进货] | [待核验] | +1 |
+| 周三004 | 3073108 | 欧冠杯 | 埃因霍温 | 马德里竞技 | 2026-12-10 04:00 | 已完场 (1:1, 半0:1) | [已推演] | [埃因霍温 vs 马德里竞技](https://polymarket.com/event/ucl-psv-atm-2026-12-09) | +1 |
+| 周三005 | 3073198 | 欧冠杯 | LASK林茨 | 费内巴切 | 2026-12-10 04:00 | 已完场 (2:2, 半0:1) | [已推演] | [LASK林茨 vs 费内巴切](https://polymarket.com/event/ucl-lin2-fen-2026-12-09) | +1 |
+| 周三006 | 3073194 | 欧冠杯 | 朗斯 | 博德闪耀 | 2026-12-10 04:00 | 已完场 (4:0, 半2:0) | [已推演] | [朗斯 vs 博德闪耀](https://polymarket.com/event/ucl-rcl-bog-2026-12-09) | -1 |
+| 周三007 | 3073206 | 欧冠杯 | 斯图加特 | 里尔 | 2026-12-10 04:00 | 已完场 (0:1, 半0:1) | [已推演] | [斯图加特 vs 里尔](https://polymarket.com/event/ucl-stu-lil-2026-12-09) | -1 |
+| 周三008 | 3073117 | 欧冠杯 | 利物浦 | 波尔图 | 2026-12-10 04:00 | 已完场 (1:2, 半0:0) | [已推演] | [利物浦 vs 波尔图](https://polymarket.com/event/ucl-liv-por-2026-12-09) | -1 |
+| 周三009 | 3073096 | 欧冠杯 | 多特蒙德 | 国际米兰 | 2026-12-10 04:00 | 已完场 (2:1, 半0:1) | [已推演] | [多特蒙德 vs 国际米兰](https://polymarket.com/event/ucl-bvb-int-2026-12-09) | +1 |
+| 周三010 | 3008391 | 英冠 | 南安普敦 | 伯恩利 | 2026-12-10 04:00 | 已完场 (1:1, 半0:0) | [待进货] | [待核验] | -1 |
 <!-- SCRAPER:SCHEDULE:END -->
 
 ## 深度分析索引
@@ -65,3 +65,159 @@
 - **批次标识**：`2026-12-09_ucl_7m`（`paper-application-v2`，纯赛前交付，截点 `2026-12-09T20:24:00+08:00`）
 - **去水与校准基座**：全量 7 场均走 `supodds-mcp` `devig_oo_epc_batch`（平博 177 基准）、`conformal_predict_1x2`（Venn-Abers 区间 + Mondrian 平局欠覆盖监控）、`bayesian_select_playbooks`（Contextual Thompson Sampling）、`infer_total_goals_tri_market`（三盘联合反演）；独立泊松按规暂停。
 - **高置信核心首选账本（`HIGH_CONVICTION` & 无高危标记）**：本批 **0 场**（`3073117` 虽 `|C|=1` 但挂 `[⚡领先盘背离]` 且主队 6 伤停无首发，按规排除出核心高置信胆池）。
+
+
+## 赛后复盘
+
+处理状态：已完成（已推演 7 场全量结算；未推演 3 场标 `[赛前未推演/不可评分]` 排除分母）
+方法证据：完整（Aiyer 零比分盲审前置完成；`settle_day.py` 确定性结算 + 防敷衍质量门禁通过）；待办：无
+统计写入：已入账；入账键及旧/新贡献：`2026-12-09` 7 场——总推荐 `371→378`、总命中 `211→212`（`56.1%`）；亚盘 `315→315` / `137.5→137.5`（`43.7%`）；串关 `92→93` / `26→26`（`28.0%`）。
+投递状态：已投递；回执：deterministically rendered via settle_day.py
+
+---
+
+📋 **2026-12-09 复盘报告**
+
+> [!CAUTION] 🚨 赛前推演漏场红线报警：发现当期开售场次 周三001 帕尔梅拉斯 vs 托卢卡 (ID: 3119696)、周三003 林肯城 vs 斯托克城 (ID: 3008389)、周三010 南安普敦 vs 伯恩利 (ID: 3008391) 赛前未推演！锁定漏场责任，标 `[赛前未推演/不可评分]`，严禁赛后反向脑补！
+
+> **`[SCORE-PROVENANCE-GATE]` 一手物理存证核验**：
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:18 match_id=3073161 full_time=0:0 half_time=0:0`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:20 match_id=3073108 full_time=1:1 half_time=0:1`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:21 match_id=3073198 full_time=2:2 half_time=0:1`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:22 match_id=3073194 full_time=4:0 half_time=2:0`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:23 match_id=3073206 full_time=0:1 half_time=0:1`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:24 match_id=3073117 full_time=1:2 half_time=0:0`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:25 match_id=3073096 full_time=2:1 half_time=0:1`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:17 match_id=3119696 full_time=2:1 half_time=1:1 (untraded)`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:19 match_id=3008389 full_time=2:0 half_time=2:0 (untraded)`
+> - `[SCORE-PROVENANCE-GATE] source=data/2026-12-09/meta.md:26 match_id=3008391 full_time=1:1 half_time=0:0 (untraded)`
+> **步骤 1.5 结果偏见防火墙（Aiyer 2023）**：Aiyer赛前盲审7/7张欧冠契约卡全部完整封签(completed)，四守恒全过、Bandit四键与VA重叠字段7/7齐全，全部7场在20:24截点均未触发预设反证F1/F2且无过程违规；同日另3场非欧冠(周三001/003/010)未纳入本批工单，依法标[赛前未推演/不可评分]不入分母。
+
+### 📊 赛前推演与赛果全对账总表（标准 8 列 · 胜负平+让球+总进球三对账）
+
+| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 总进球数 | 胜/平/负点概率（OO-EPC去水） | 庄家诱盘破译 | Polymarket 真实链接 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 周三002 12-10 01:45 | 皇家贝蒂斯 **0:0** 科莫 | 首选：**负**｜次选：**胜** ❌ 未中（双选未覆） | [+1] 让胜 ✅ 命中 | 2球 / 3球 ❌ 未中 | 胜 35.7% / 平 25.3% / 负 39.0% | 早盘借科莫5人伤停诱主，中盘平博皇冠等外围升主赔降客赔，7家亚盘平手全线砸客低水0.81-0.88紧于公允，体彩孤立压平3.15形成剪刀差，首选客胜防主胜，体彩+1守让胜。 | [皇家贝蒂斯 vs 科莫](https://polymarket.com/event/ucl-bet-com-2026-12-09) |
+| 周三004 12-10 04:00 | 埃因霍温 **1:1** 马德里竞技 | 首选：**负**｜次选：**平** ❌ 首选未中（次选平覆✅） | [+1] 让负 ❌ 未中 | 3球 / 4球 ❌ 未中 | 胜 24.4% / 平 23.2% / 负 52.4% | 双方11人伤停无首发，平博与皇冠早盘假摔抬客后联手压客胜至0.82-0.88低水护马竞，体彩1.51属被动杀水，4.14高平真空须防2:2，首选客胜补平，让球看让负。 | [埃因霍温 vs 马德里竞技](https://polymarket.com/event/ucl-psv-atm-2026-12-09) |
+| 周三005 12-10 04:00 | LASK林茨 **2:2** 费内巴切 | 首选：**负**｜次选：**胜** ❌ 未中（双选未覆） | [+1] 让胜 ✅ 命中 | 2球 / 3球 ❌ 未中 | 胜 32.6% / 平 24.9% / 负 42.5% | 全周期平博降主赔、亚盘7家主低水去泡沫后，近3h全网小幅压客但客水仍挂满水1.03，隔离体彩1.85低赔噪音，3.25大球走两头首选客胜防主胜，体彩受让一球守让胜。 | [LASK林茨 vs 费内巴切](https://polymarket.com/event/ucl-lin2-fen-2026-12-09) |
+| 周三006 12-10 04:00 | 朗斯 **4:0** 博德闪耀 | 首选：**胜**｜次选：**负** ✅ 首选中 | [-1] 让负 ❌ 未中 | 2球 / 3球 ❌ 未中 | 胜 38.4% / 平 24.9% / 负 36.8% | 平博皇冠早盘升主赔并退平手去泡沫，但20家欧指仍主低客高且6家亚盘守平手主低水紧贴公允，体彩倒挂压客2.11属散户追热，3.25大球对攻首选主胜防客胜，[-1]守让负。 | [朗斯 vs 博德闪耀](https://polymarket.com/event/ucl-rcl-bog-2026-12-09) |
+| 周三007 12-10 04:00 | 斯图加特 **0:1** 里尔 | 首选：**胜**｜次选：**平** ❌ 未中（双选未覆） | [-1] 让负 ✅ 命中 | 2球 / 3球 ❌ 未中 | 胜 47.1% / 平 25.0% / 负 27.9% | 平博皇冠等20家外围全线升主赔降平客，亚盘半一退半球全网挂超满水1.02-1.09且大球满水压小，唯体彩1.66逆势压主+9.4pp剪刀差出货，前台守胜防平、后台站让负。 | [斯图加特 vs 里尔](https://polymarket.com/event/ucl-stu-lil-2026-12-09) |
+| 周三008 12-10 04:00 | 利物浦 **1:2** 波尔图 | 首选：**胜**｜次选：**平** ❌ 未中（双选未覆） | [-1] 让胜 ❌ 未中 | 3球 / 4球 ✅ 命中 | 胜 64.8% / 平 20.0% / 负 15.2% | [⚡领先盘背离][🕒临盘纯倍率复核候选]利物浦6人伤停无首发，平博必发升主降平且6家亚盘一球球半退一球低水，体彩商业逆势压热造主胜，大小球3.0降水，保主胜补平看让胜。 | [利物浦 vs 波尔图](https://polymarket.com/event/ucl-liv-por-2026-12-09) |
+| 周三009 12-10 04:00 | 多特蒙德 **2:1** 国际米兰 | 首选：**负**｜次选：**胜** ❌ 首选未中（次选胜覆✅） | [+1] 让胜 ✅ 命中 | 2球 / 3球 ✅ 命中 | 胜 34.4% / 平 25.8% / 负 39.7% | 多特10人实质缺阵落地，平博及16家外围升主赔降客赔，6家亚盘平手客低水0.80-0.83紧于公允护国米，大球3.25满水降温，首选客胜防主胜，体彩+1跨档守让胜。 | [多特蒙德 vs 国际米兰](https://polymarket.com/event/ucl-bvb-int-2026-12-09) |
+| 周三001 12-10 01:00 | 帕尔梅拉斯 **2:1** 托卢卡 | [赛前未推演/不可评分] | [赛前未推演/不可评分] | [赛前未推演/不可评分] | — | 赛前未推演，排除分母。 | [待核验] |
+| 周三003 12-10 03:45 | 林肯城 **2:0** 斯托克城 | [赛前未推演/不可评分] | [赛前未推演/不可评分] | [赛前未推演/不可评分] | — | 赛前未推演，排除分母。 | [待核验] |
+| 周三010 12-10 04:00 | 南安普敦 **1:1** 伯恩利 | [赛前未推演/不可评分] | [赛前未推演/不可评分] | [赛前未推演/不可评分] | — | 赛前未推演，排除分母。 | [待核验] |
+
+---
+
+✅ **命中（1 / 7 胜平负首选命中；4 / 7 体彩让球命中）**：
+- **[欧冠杯] 朗斯 4:0 博德闪耀（周三006，半场 2:0）** | 推荐：首选 胜 / 次选 负 → ✅ 首选中（亚盘 [-1] 让负 ❌ 未中；卡内大小球 严❌/覆✅）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073194.htm
+  - ⚖️ 反证判定：【未触发】截点20:24时47主水0.92<0.98且6/7主低水企稳，欧亚去泡沫护主流程完备。 ｜ 📋 庄家操盘验证：朗斯4:0博德闪耀(半2:0)精准印证早盘去泡沫护主逻辑：全网在开球前>24h早盘退至平手0.0后稳守6/7主低水(平博0.92<公允0.96)，近3h欧指客胜9升主止跌，成功隔离体彩1129倒挂2.11追客热的封闭池噪音，主队半场两球领先顺风大胜兑现首选。
+  - ⚠️ 亚盘失手复核：亚盘/让球失手复核：朗斯4:0大胜使体彩[-1]让负未中。外围定格平手0.0时，体彩跨档[-1]看似将客不败理论抬至61.5%而被机械映射让负；但忽视了3.25高大球对攻格局下，平手低水护主方一旦先破门极易打穿客队脆弱防线形成大胜，后续平手盘转体彩让球须防开放大球顺风击穿方差。
+
+---
+
+❌ **未中（6 场首选未中深度抓包）**：
+- **[欧冠杯] 皇家贝蒂斯 0:0 科莫（周三002，半场 0:0）** | 推荐：首选 负 / 次选 胜 → ❌ 未中（双选未覆）（亚盘 [+1] 让胜 ✅ 命中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073161.htm
+  - 关键判断回顾：赛前识别7/7平手客低水并拿住[+1]让胜，但因3.25大球配3.82高平直接放弃平局走负/胜两头，结果全场闷战0:0致双选全失。
+  - 📐 三端有向残差与归因：`e = (e_主 -0.36, e_平 +0.75, e_客 -0.39)` | `Brier=0.838, IGN=1.983` | MZ三问：1)尖锐位移：平博177客升+1.39pp却伴随平赔高企3.82，正交残差e_平=+0.747暴露平局低估；2)极值回吐：早盘抬客1.00后中盘回砸0.88属80%回吐，但平手走水结构未排除0:0；3)欧亚差：平博47客水0.88<公允0.914指向客不败，然3.25大球挂满水1.01-1.04配小球低水0.80-0.86与客锋线5伤停的降温信号未被引入次选防平。 | 归因：**`Gap-1`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47客水0.88<0.98、177客胜2.51<2.65、五巨头平赔3.82>3.40，赛前流程完整，但距开球5.5h缺首发。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：外围3.25大球与3.82高平诱导散户博分胜负两头，体彩1129则逆势将平赔从3.60压至3.15提前防平，形成鲜明剪刀差。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：中盘17:08砸客水0.85与18:26推3.25大球满水同步出现，属于诱大球分流而非真实对攻格局，晚段无进一步压低客赔动能。
+  - ③ 跨市场张力 (Constantinou 2022)：平手0.0打平全额退本，亚盘低水仅保客不败不保客独赢；3.25大球满水压低小球0.80-0.86，与体彩3.15低平共同指向低比分闷平。
+  - ④ 庄家净赔付最小化落点：0:0使1X2主客两头筹码全军覆没、3.25大球全杀、平手亚盘零交割，精准击中做市商净赔付最小化的高赔平局甜点。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表零截断已记录科莫5人实质缺阵(含中锋莫伊斯·基恩/迪奥)且阵容0行未发，锋线失血削弱客队破门能力却未压低主客分胜负权重。
+  - 📚 适用论文穿透诊断：`liang_2026_auditable_llm`（Liang (2026) [arXiv:2608.05030v1](https://arxiv.org/abs/2608.05030v1)；**主宿主：[12](rolling-validation-anti-leakage.md)**；协同：[09](../features/lineup-bayesian-dynamics.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md)）— PDF p. 1 · *"Large language models (LLMs) can reason about such concepts, yet are not calibrated probability engines. We combine both components through an auditable information harness."*；`dimitriadis_2021_corp`（Dimitriadis, Gneiting & Jordan (2021) [doi:10.1073/pnas.2016191118](https://doi.org/10.1073/pnas.2016191118)；**主宿主：[10](corp-calibration-decomposition.md)**；协同：[01](../features/de-vigging-oo-epc.md), [05](scoring-and-bias-firewall.md); [pb/02](../playbooks/reverse-inducement.md)）— PDF p. 1 · *"CORP is based on nonparametric isotonic regression and implemented via the pool-adjacent-violators (PAV) algorithm—essentially, the CORP reliability diagram shows the graph of the PAV-(re)calibrated forecast probabilities."*。诊断：依据Liang(2026)揭示的LLM进球升级偏误与Dimitriadis(2021)CORP校准分解，模型看到3.25盘面便轻率扩大进球预期、漏杀0:0零球平局，且忽视了Mondrian平局欠覆盖与小球低水降温的联合预警。
+- **[欧冠杯] 埃因霍温 1:1 马德里竞技（周三004，半场 0:1）** | 推荐：首选 负 / 次选 平 → ❌ 首选未中（次选平覆✅）（亚盘 [+1] 让负 ❌ 未中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073108.htm
+  - 关键判断回顾：马竞客让-0.5低水护航且半场已0:1领先，下半场遭埃因霍温扳平1:1；我方次选成功抓到4.14高平真空覆中，但[+1]让负追穿落空。
+  - 📐 三端有向残差与归因：`e = (e_主 -0.24, e_平 +0.77, e_客 -0.52)` | `Brier=0.925, IGN=2.110` | MZ三问：1)尖锐位移：平博177客胜全周期+2.35pp至52.4%且皇冠平赔降0.40，我方已吸收降平信号置平于次选，e_平=+0.768系52.4%热门未打出的正常方差；2)极值回吐：12-07假摔1.03后12-09 15:26冲-0.75回-0.5@0.88属真护客非假摔；3)欧亚差：47客水0.88<公允0.908欧亚高度一致，仅体彩+1跨档追客穿2球在双方11伤停下门槛过高。 | 归因：**`Noise`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47客水0.88<0.96且3.25大球水0.95<1.02，赛前已因双方11人伤停无首发封顶中信心并禁入稳胆。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：体彩1129压客1.51叠加马会升-0.75集聚马竞热门筹码，但外围6/7紧压0.82-0.88未现满水派发，平赔高挂4.14留出防平通道。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：12-09 15:26尖锐与亚系共振压客后晚间横盘微吐+0.03，属于稳健控盘而非出货反转，半场0:1走势亦印证客队占优。
+  - ③ 跨市场张力 (Constantinou 2022)：外围客让-0.5低水与欧指52.4%自洽，但体彩[+1]等价客让1球深出0.5档，在双方主力残缺格局下高估了客队净胜>=2球概率。
+  - ④ 庄家净赔付最小化落点：1:1平局击中4.14高平真空位，通杀客胜热门与体彩[+1]让负穿盘筹码，也印证我方赛前用平局作次选对冲的价值。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表完整披露主6客5共11人实质缺阵(含索尔洛特/罗梅罗/佩里西奇等)且0首发，赛前已依此封顶中信心并禁入稳健2串1。
+  - 📚 适用论文穿透诊断：`dimitriadis_2021_corp`（Dimitriadis, Gneiting & Jordan (2021) [doi:10.1073/pnas.2016191118](https://doi.org/10.1073/pnas.2016191118)；**主宿主：[10](corp-calibration-decomposition.md)**；协同：[01](../features/de-vigging-oo-epc.md), [05](scoring-and-bias-firewall.md); [pb/02](../playbooks/reverse-inducement.md)）— PDF p. 1 · *"CORP is based on nonparametric isotonic regression and implemented via the pool-adjacent-violators (PAV) algorithm—essentially, the CORP reliability diagram shows the graph of the PAV-(re)calibrated forecast probabilities."*；`macri_2025_dynamic`（Macrì-Demartino, Egidi & Torelli (2025) [arXiv:2508.05891](https://arxiv.org/abs/2508.05891)；**主宿主：[09](../features/lineup-bayesian-dynamics.md)**；协同：[02](../features/odds-timeseries-dynamics.md), [04](../features/handicap-tier-taxonomy.md); [pb/01](../playbooks/head-fake.md), [04](../playbooks/tiered-defense-mismatch.md), [10](../playbooks/multi-book-consensus-collapse.md)）— PDF p. 1 · *"Our approach assigns separate, time-varying precisions for each ability and period, controlled via spike-and-slab hyperpriors."*。诊断：依据Dimitriadis(2021)CORP校准原则，52.4%热门有近半数概率不胜，半场领先被扳平属正常随机方差不否定方法；但结合Macri(2025)动态先验，双边大面积伤停无首发时应收缩体彩跨档追穿敞口。
+- **[欧冠杯] LASK林茨 2:2 费内巴切（周三005，半场 0:1）** | 推荐：首选 负 / 次选 胜 → ❌ 未中（双选未覆）（亚盘 [+1] 让胜 ✅ 命中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073198.htm
+  - 关键判断回顾：后台凭7/7主低水与体彩+1高门槛拿住[+1]让胜，但前台1X2在客让平半0/7低水+全周期-5.5pp走弱下仍首推客胜且走两头漏掉2:2平局。
+  - 📐 三端有向残差与归因：`e = (e_主 -0.33, e_平 +0.75, e_客 -0.42)` | `Brier=0.851, IGN=2.006` | MZ三问：1)尖锐位移：平博177全周期客胜暴跌-5.51pp(2.01->2.31)而我方偏信近3h小幅回调，e_平=+0.751暴露未顺全周期主趋势；2)极值回吐：客让从-0.5退0再回-0.25挂1.03满水(0/7低水)，并非真低水护客；3)欧亚差：虽1.03略低于公允1.06触发price-over-handicap not:#1排伪，但0/7热门低水叠加3.25大球+必发4.00高平真空下，半退本盘面2:2平局恰吃上盘半水，前台走两头丢平属逻辑越界。 | 归因：**`Gap-3`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47客让-0.25@1.03<1.08且177主胜2.99>2.85，赛前守规封顶中信心。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：体彩1129压客1.85制造+5.1pp剪刀差吸引散户追客胜，外围则维持客让平半满水1.03并全线给主队0.81-0.90低水吸纳上盘。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：全周期客胜单边走弱-5.5pp才是主导位移，近3h欧亚小幅压客但仍死守满水1.03，属诱客补仓而非反转护客。
+  - ③ 跨市场张力 (Constantinou 2022)：客让-0.25半退本盘配7/7主低水已明示下盘防线(后台[+1]让胜命中)，但前台受not:#1与3.25大球惯性束缚，未将平局纳入双选防线。
+  - ④ 庄家净赔付最小化落点：半场0:1后全场2:2，客让平半盘吃掉半数上盘筹码、1X2通杀体彩1.85客胜与走两头资金，精准落入3.88高平真空甜点。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表零截断完整记录主2客1伤停与0首发，核心问题不在数据缺失而在战法对满水浅盘走弱的排除条款过宽。
+  - 📚 适用论文穿透诊断：`constantinou_2022_ah_1x2`（Constantinou (2022) [arXiv:2003.09384](https://arxiv.org/abs/2003.09384)；**主宿主：[03](../features/asian-handicap-euro-mapping.md), [04](../features/handicap-tier-taxonomy.md)**；协同：[pb/03](../playbooks/price-over-handicap.md), [05](../playbooks/draw-compression-lock.md), [10](../playbooks/multi-book-consensus-collapse.md)）— PDF p. 1 · *"The results are based on 13 English Premier League seasons and are compared to the traditional market, where the bets are for win, lose or draw."*；`hegarty_whelan_2023`（Hegarty & Whelan (2023) [MPRA 116925](https://mpra.ub.uni-muenchen.de/116925/)；**主宿主：[03](../features/asian-handicap-euro-mapping.md)**；协同：[pb/03](../playbooks/price-over-handicap.md), [07](../playbooks/false-favorite-trap.md), [10](../playbooks/multi-book-consensus-collapse.md), [11](../playbooks/deep-water-resistance.md)）— PDF p. 2 · *"Conversely, we document how a betting market that has emerged in recent years, the Asian handicap market, can generate efficient forecasts for the same set of matches using a new methodology for mapping its odds into probabilities."*。诊断：依据Constantinou(2022)与Hegarty & Whelan(2023)对四分之一球盘半退本结构的映射，客让-0.25全网0/7低水且全周期走弱-5.5pp时，下盘(含平局赢半)具备强防护，不能因3.25大球就武断将平局排除出双选。
+- **[欧冠杯] 斯图加特 0:1 里尔（周三007，半场 0:1）** | 推荐：首选 胜 / 次选 平 → ❌ 未中（双选未覆）（亚盘 [-1] 让负 ✅ 命中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073206.htm
+  - 关键判断回顾：后台凭20/20升主+7/7退半球超满水精准拿住[-1]让负，但前台被12pp静态落差护栏锁死胜/平，错失0:1里尔客胜爆冷。
+  - 📐 三端有向残差与归因：`e = (e_主 -0.47, e_平 -0.25, e_客 +0.72)` | `Brier=0.805, IGN=1.843` | MZ三问：1)尖锐位移：平博177主胜全周期暴跌-10.4pp(澳彩-14.5pp)、20/20非体彩齐升主赔降客赔且残差模型直指客胜40.8%Top1，正交残差e_客=+0.721证明前台严重信息吸收不足；2)极值回吐：主水从-0.75@0.86一路退-0.5飙至1.09超满水(delta_w_late=+0.16~+0.20, 0%回吐)，属教科书级单边弃守；3)欧亚差：主流虽暂止步退0.25档(马会已连退-0.25)，但6/6全线1.02-1.09超满水与大球3.25升1.07压小已完全否定主胜，12pp护栏机械死锁主胜属适用越界。 | 归因：**`Gap-3`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47主水1.09且仅马会率先退-0.25未达5/7退档阈值，赛前后台已果断站[-1]让负。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：德甲主场名气叠加体彩1129逆势死锁1.66(+9.4pp剪刀差)疯狂吸纳主胜筹码，外围则全线开闸放水派发主胜。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：从12-07至12-09 20:11连续阶梯式抬主水至1.09且0%回吐，马会19:29率先连退-0.25，是典型持久弃守而非瞬态假摔。
+  - ③ 跨市场张力 (Constantinou 2022)：后台亚盘6/6受让超低水0.80-0.85配大球3.25超满水降温完美指向客不败小比分(0:1)，但前台被静态19.2pp落差护栏强行拉回胜/平造成前后台割裂。
+  - ④ 庄家净赔付最小化落点：里尔半场即0:1领先并守住胜果，一举通杀体彩1.66稳胆、主让半球与主胜/平双选，完美击中做市商出货最大收益位。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表零截断清晰抓出斯图加特后防3大主力缺阵(查沃特/杰尔奇/米特尔斯塔特)且无首发，防线残缺已在盘赔暴跌中充分兑现。
+  - 📚 适用论文穿透诊断：`dmochowski_2026_profit_bias`（Dmochowski (2026) [arXiv:2609.06739v1](https://arxiv.org/abs/2609.06739v1)；**主宿主：[06](../features/bookmaker-io-and-biases.md)**；协同：[02](../features/odds-timeseries-dynamics.md), [表卡](dmochowski-clegg-liang-grady-ren-tables.md)）— PDF p. 1 · *"The identity resolves the book's margin into exactly three channels: its hold, the product of its price shading and the public's lean, and the covariance between bet share and outcome. A lean is thus worthless without shading, and shading is worthless without a lean."*；`constantinou_2022_ah_1x2`（Constantinou (2022) [arXiv:2003.09384](https://arxiv.org/abs/2003.09384)；**主宿主：[03](../features/asian-handicap-euro-mapping.md), [04](../features/handicap-tier-taxonomy.md)**；协同：[pb/03](../playbooks/price-over-handicap.md), [05](../playbooks/draw-compression-lock.md), [10](../playbooks/multi-book-consensus-collapse.md)）— PDF p. 1 · *"The results are based on 13 English Premier League seasons and are compared to the traditional market, where the bets are for win, lose or draw."*。诊断：依据Dmochowski(2026)利润偏误恒等式，本场同时具备极强零售倾向(体彩+9.4pp)与全网剧烈调水(欧-10.4pp/亚+0.16超满水/标杆连退-0.25)，满足强弃守充要条件；现行单步退档12pp静态护栏未区分温和降盘与极限满水崩盘，导致误拦受让客胜。
+- **[欧冠杯] 利物浦 1:2 波尔图（周三008，半场 0:0）** | 推荐：首选 胜 / 次选 平 → ❌ 未中（双选未覆）（亚盘 [-1] 让胜 ❌ 未中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073117.htm
+  - 关键判断回顾：赛前已捕获[⚡领先盘背离]+主6伤停无首发+亚盘-1.25退-1.0及3.0大球降水(总3球命中)，但未作临盘1h复核且守主胜+让胜致1:2冷负全失。
+  - 📐 三端有向残差与归因：`e = (e_主 -0.65, e_平 -0.20, e_客 +0.85)` | `Brier=1.180, IGN=2.719` | MZ三问：1)尖锐位移：平博177(-2.58pp)与必发2(-1.77pp)提前走弱、近3h欧指12升主赔，而商业庄与体彩1.29逆势降主造热，e_客=+0.848凸显早盘低估领先池失血；2)极值回吐：亚盘-1.25飙1.09满水退-1.0@0.83后距开球仍有7.7h，本批未抓临盘1h首发与终盘变动，错过F1/F2触发检验；3)欧亚差：让球退档配大球3.0降水(亚-大背离)已明示客队反击有球，却仍按退后低水推[-1]让胜穿盘，忽视无首发下6核心缺阵的防线崩塌尾部风险。 | 归因：**`Gap-1`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47一球主水0.83<0.98且177主胜1.52<1.60；但已挂临盘纯倍率复核候选而本批未作赛前1h首发二次复核。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：豪门主场名气配合商业庄降主与体彩1.29(+3.2pp剪刀差)将大量筹码推向利物浦主胜与穿盘，形成典型热门拥挤。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：16:40-18:31平博欧亚毫秒级同步退-1.0升主赔，但我们在距开球7.7h封板且挂了临盘复核标记却未复核临盘首发与终盘延续走势。
+  - ③ 跨市场张力 (Constantinou 2022)：亚盘从-1.25退-1.0(d降)同时大小球3.0降水/平博升3.25(M升)直接导出波尔图客场高进球预期，继续站[-1]让胜穿盘与跨盘警告背离。
+  - ④ 庄家净赔付最小化落点：半场0:0后波尔图客场1:2爆出平博5.99(体彩6.50)超级大冷，通杀利物浦独赢、-1.0亚盘与[-1]让胜，做市商吃干豪门筹码。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表明确列出利物浦6人实质缺阵(加克波/埃基蒂克/赫拉芬贝赫/布拉德利等)且0首发，赛前未等到22人首发即封板放大了阵容不确定性冲击。
+  - 📚 适用论文穿透诊断：`macri_2025_dynamic`（Macrì-Demartino, Egidi & Torelli (2025) [arXiv:2508.05891](https://arxiv.org/abs/2508.05891)；**主宿主：[09](../features/lineup-bayesian-dynamics.md)**；协同：[02](../features/odds-timeseries-dynamics.md), [04](../features/handicap-tier-taxonomy.md); [pb/01](../playbooks/head-fake.md), [04](../playbooks/tiered-defense-mismatch.md), [10](../playbooks/multi-book-consensus-collapse.md)）— PDF p. 1 · *"Our approach assigns separate, time-varying precisions for each ability and period, controlled via spike-and-slab hyperpriors."*；`kaunitz_2017_mispricing`（Kaunitz, Zhong & Kreiner (2017) [arXiv:1710.02824](https://arxiv.org/abs/1710.02824)；**主宿主：[07](../features/consensus-and-mispricing-arbitrage.md)**；协同：[01](../features/de-vigging-oo-epc.md), [03](../features/asian-handicap-euro-mapping.md); [pb/10](../playbooks/multi-book-consensus-collapse.md)）— PDF p. 2 · *"Instead of building a forecasting model to compete with bookmakers predictions, we exploited the probability information implicit in the odds publicly available in the marketplace to find bets with mispriced odds."*。诊断：依据Macri(2025)动态先验与Kaunitz(2017)跨机构定价分化，当豪门出现>=5人实质缺阵无首发且领先池(平博/必发)与商业池反向背离+亚盘退档大球降水时，深盘穿盘[-1]让胜极易失真，且挂有临盘复核标记场次若未在首发公布后二次复核则存在显著信息滞后。
+- **[欧冠杯] 多特蒙德 2:1 国际米兰（周三009，半场 0:1）** | 推荐：首选 负 / 次选 胜 → ❌ 首选未中（次选胜覆✅）（亚盘 [+1] 让胜 ✅ 命中）
+  - 🔗 https://m.titan007.com/analy/Analysis/3073096.htm
+  - 关键判断回顾：国米凭多特10人伤停获6/7平手客低水且半场0:1领先，下半场遭多特主场2:1逆转；我方次选主胜、[+1]让胜与2/3球三线全红兑现防线。
+  - 📐 三端有向残差与归因：`e = (e_主 +0.66, e_平 -0.26, e_客 -0.40)` | `Brier=0.655, IGN=1.538` | MZ三问：1)尖锐位移：16:30多特10人缺阵落地后16家欧指齐砸客胜至39.7%，e_主=+0.656属均势平手局(客39.7% vs 主34.4%)的正常胜负方差；2)极值回吐：平博脉冲-0.25后回稳0.0@0.83(回吐17%)并未翻水弃客，半场0:1走势亦符合盘赔；3)欧亚差：47客水0.83<公允0.87欧亚高度吻合，大球3.25满水1.02降温亦配合总3球落点，体彩+1跨档守让胜与次选主胜完美闭环。 | 归因：**`Noise`**
+  - ⚖️ 反证触发判定：【未触发】截点20:24时47平手客水0.83<0.96且177客胜2.47<2.70，赛前完整执行七表与双选防线。
+  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：多特10人伤停消息驱动市场向国米倾斜，体彩1129压客2.18同步杀水，但平手盘面下外围仍给主胜留出34.4%实质反击空间。
+  - ② 时序假摔与震仓 (Winkelmann 2026)：16:30-17:00伤停消化脉冲后盘口在0.0客低水横盘企稳，无尾盘出货异常，下半场逆转属临场竞技波动。
+  - ③ 跨市场张力 (Constantinou 2022)：外围0.0平手盘与欧指客39.7%/主34.4%严密自洽，体彩跨档+1映射[+1]让胜(60.2%)叠加大小球降温锁定2/3球，三盘协同精准命中次选、让球与总进球。
+  - ④ 庄家净赔付最小化落点：2:1比分使追捧国米客胜的资金落空，多特主场2.84次优赔率兑现，恰被我方负/胜双选与[+1]让胜完整覆盖。
+  - ⑤ 微观七表复核 (Macrì 2025)：七表完整抓获主10实缺/客4实缺(含恰尔汗/巴斯托尼等后防中轴)，客队自身防线残缺亦是半场领先后下半场连丢两球被逆转的物理根因。
+  - 📚 适用论文穿透诊断：`ren_2022_kelly_index`（Ren & Susnjak (2022) [arXiv:2211.15734v1](https://arxiv.org/abs/2211.15734v1)；**主宿主：[07](../features/consensus-and-mispricing-arbitrage.md)**；协同：[表卡](dmochowski-clegg-liang-grady-ren-tables.md)）— PDF p. 1 · *"The novelty of this research lies in the utilisation of the Kelly Index to first classify matches into categories where each one denotes the different levels of predictive difficulty."*；`dimitriadis_2021_corp`（Dimitriadis, Gneiting & Jordan (2021) [doi:10.1073/pnas.2016191118](https://doi.org/10.1073/pnas.2016191118)；**主宿主：[10](corp-calibration-decomposition.md)**；协同：[01](../features/de-vigging-oo-epc.md), [05](scoring-and-bias-firewall.md); [pb/02](../playbooks/reverse-inducement.md)）— PDF p. 1 · *"CORP is based on nonparametric isotonic regression and implemented via the pool-adjacent-violators (PAV) algorithm—essentially, the CORP reliability diagram shows the graph of the PAV-(re)calibrated forecast probabilities."*。诊断：依据Ren & Susnjak(2022)高难均势局分层与Dimitriadis(2021)概率校准原理，平手盘去水39.7% vs 34.4%本就高度接近，半场0:1遭逆转2:1属典型高熵方差(Noise)，赛前负/胜双选+[+1]让胜+2/3球成功实现立体对冲。
+
+---
+
+🔄 **反事实分析（赛前平博真实对账）**：
+- `3073161` 皇家贝蒂斯 0:0 科莫：推荐负/胜→实际0:0平局。赛前平博177平局赔率3.82，若在小球低水+客锋5伤停+体彩降平0.45下保留平局次选，不仅双选覆盖且单点博平可收3.82高赔，规避走两头被闷平通杀的代价。
+- `3073108` 埃因霍温 1:1 马德里竞技：推荐负/平及[+1]让负→实际1:1平局(次选命中)。赛前平博177平局赔率4.14，次选防平已成功避开高平真空杀伤，若体彩让球取[+1]让胜而非追穿亦可同步兑现受让价值。
+- `3073198` LASK林茨 2:2 费内巴切：推荐负/胜→实际2:2平局。赛前平博177平局赔率3.88(主胜2.99)，后台[+1]让胜已兑现受让防线，若前台在0/7客低水与Mondrian平警下留平局对冲，即可覆中3.88高赔避免被2:2双杀。
+- `3073206` 斯图加特 0:1 里尔：推荐胜/平→实际0:1客胜。赛前平博177客胜赔率3.48(后台[-1]让负已命中)，若在欧指暴跌>=10pp+全网超满水>=1.05+标杆连退时放开解绑取负/平，可直接捕获3.48高赔冷负。
+- `3073117` 利物浦 1:2 波尔图：推荐胜/平及[-1]让胜→实际1:2客胜。赛前平博177客胜赔率高达5.99(受让+1.0港水1.07)，面对豪门6伤停无首发+领先盘背离+亚大背离，至少应回避[-1]让胜穿盘并在首发公布后重验退盘走势。
+- `3073096` 多特蒙德 2:1 国际米兰：推荐负/胜、[+1]让胜及2/3球→实际2:1主胜(次选+让球+总进球三线命中)。赛前平博177主胜赔率2.84，平手均势局保留主胜次选与受让一球防线有效对冲了伤停过热下的主队反弹风险。
+
+💡 **今日教训**：1) 单边欧指暴跌>=10pp且亚盘全网超满水(1.05-1.09)+标杆率先连退0.5时，12pp静态落差护栏会误拦前台爆冷客胜(斯图加特0:1里尔)；2) 3.25高大球盘不能一刀切排除平局，当叠加锋线重伤+小球低水/体彩压平(贝蒂斯0:0)或客让平半0/7低水全周期走弱(林茨2:2)时，两头负/胜易漏平局。
+🛡️ **贝叶斯与待验证体检**：sync_day_ledgers已幂等入账7场(conformal累计139场/覆盖率79.13%/alpha_t=0.19; bayesian累计483行)。全量N场主账原始argmax 48.92% vs 我方首选48.20%(delta=-0.72pp)，高把握辅账n=4(25.0%)；残差模型报UNDERFITTING_SIGNAL(lambda=100, dsc_delta=-0.00046)，无market_vector漂移。H1-H8均处COLLECTING；multi-book-consensus-collapse新入DRIFT_WATCH(cusum=5.54)，head-fake(370.36)、tiered-defense-mismatch(12.63)与portfolio:1x2_primary(28.89)处DRIFT_ALERT。
+🧬 **EvoOntology 进化门禁**：evolution_status检查完成：ontology_v10运行稳定(7/7场21项block约束全核销零截断)，当前累计245条新轨迹且距上次checkpoint已17.6天，满足evolution_due=true门槛，待主人确认后启动70/30感知层迭代。
+📈 **概率打分**：均布莱尔 **0.833**（均 IGN `1.94` bit）；原始 OO-EPC 共形覆盖 **`5/7`（71.4%）** vs 我方首选 **`1/7`（14.3%）** / 双选覆盖 **`3/7`（42.9%）**。
+📈 **当日战绩**：胜平负 **1/7（14.3%）**，双选 **3/7（42.9%）**；体彩让球 **4/7（57.1%）**；体彩总进球 **2/7（28.6%）**；串关 **0/1**。
+📈 **串关复盘**：
+  - **博高赔混投 2 串 1（1 组精锐）（2 串 1）［博高赔 2 串 1］**：**斯图加特 vs 里尔 平局（3.86） × LASK林茨 vs 费内巴切 胜（2.99）**｜联合概率 **8.15%**（两场均具备显式反热门异动：0/7 热门低水 + 零售逆向剪刀差 `+9.4pp / +5.1pp` + 后台让球站受让端；其余 4 场属外围真护热门物理剔除，利物浦虽挂背离但退盘后 6/7 一球低水护主，故择最优 1 组）。 → ❌ 未中（未中：**斯图加特 vs 里尔 平局 / LASK林茨 vs 费内巴切 胜）［报价 11.54x，实收 0.00u］
+🔧 **策略观察**：欧冠7场首选1/7(14.3%)、双选3/7(42.9%)、体彩让球4/7(57.1%)、总进球2/7(28.6%)，当日Brier=0.833偏高。4场双选未中全落于两类结构盲区：一是高熵平手/平半配3.25大球盲走两头丢平(0:0与2:2)，二是强弃守/领先盘背离场次前台死守主胜与过早封板缺临盘1h首发复核；反观后台让球4/7命中且3场稳抓受让方，说明方向识别仍在但前台1X2转化滞后。
+
+*署名：足球庄家倍率精算师*
+
+### 样本数据（仅记录本次已计算字段，不新增抓取）
+
+| matchId | 联赛 | 主队 vs 客队 | 比分 | 胜平负命中（首选/覆盖分列） | 亚盘命中 | 大小球严格(首选) | 大小球覆盖(首或次) | 三端有向残差 (e_主,e_平,e_客) | 残差分类 |
+| ------ | ---- | ----------- | ---- | --------------------- | -------- | --------------- | ------------------ | ------------------------- | -------- |
+| 3073161 | 欧冠杯 | 皇家贝蒂斯 vs 科莫 | 0:0 | 首选❌；覆盖❌ | ✅ | ✅（卡内） | ✅（卡内） | (-0.36,+0.75,-0.39) | Gap-1 |
+| 3073108 | 欧冠杯 | 埃因霍温 vs 马德里竞技 | 1:1 | 首选❌；覆盖✅ | ❌ | ❌（卡内） | ✅（卡内） | (-0.24,+0.77,-0.52) | Noise |
+| 3073198 | 欧冠杯 | LASK林茨 vs 费内巴切 | 2:2 | 首选❌；覆盖❌ | ✅ | ✅（卡内） | ✅（卡内） | (-0.33,+0.75,-0.42) | Gap-3 |
+| 3073194 | 欧冠杯 | 朗斯 vs 博德闪耀 | 4:0 | 首选✅；覆盖✅ | ❌ | ❌（卡内） | ✅（卡内） | (+0.62,-0.25,-0.37) | 命中免标 |
+| 3073206 | 欧冠杯 | 斯图加特 vs 里尔 | 0:1 | 首选❌；覆盖❌ | ✅ | ✅（卡内） | ✅（卡内） | (-0.47,-0.25,+0.72) | Gap-3 |
+| 3073117 | 欧冠杯 | 利物浦 vs 波尔图 | 1:2 | 首选❌；覆盖❌ | ❌ | 走水（卡内） | ❌（卡内） | (-0.65,-0.20,+0.85) | Gap-1 |
+| 3073096 | 欧冠杯 | 多特蒙德 vs 国际米兰 | 2:1 | 首选❌；覆盖✅ | ✅ | 赢半（卡内） | ✅（卡内） | (+0.66,-0.26,-0.40) | Noise |
+| 3119696 | 世俱洲际杯 | 帕尔梅拉斯 vs 托卢卡 | 2:1 | 不可评分（赛前未推演） | 不可评分 | 不可评分 | — | 无概率 | 非工单跳过 |
+| 3008389 | 英冠 | 林肯城 vs 斯托克城 | 2:0 | 不可评分（赛前未推演） | 不可评分 | 不可评分 | — | 无概率 | 非工单跳过 |
+| 3008391 | 英冠 | 南安普敦 vs 伯恩利 | 1:1 | 不可评分（赛前未推演） | 不可评分 | 不可评分 | — | 无概率 | 非工单跳过 |
