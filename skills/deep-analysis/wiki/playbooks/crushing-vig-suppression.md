@@ -8,7 +8,7 @@ tags:
 - hkjc
 - pinnacle-scissors
 status: stable
-stale_after: '2026-12-30T02:45:47Z'
+stale_after: '2026-12-31T02:09:03Z'
 generated:
   by: codex/gpt-6.1-sol
   at: '2026-11-22T09:24:30Z'
@@ -25,6 +25,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-09T02:45:47Z'
   method: 样本外采纳台账赛后同步核对（改写后采纳样本 15 场，累计采纳 15 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-10T02:09:03Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 18 场，累计采纳 18 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: levitt_2004_bookmaker
   resource: https://www.nber.org/papers/w9422
@@ -44,11 +47,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 15
-  last_modified: '2026-12-08T17:50:00Z'
+  usage_count: 18
+  last_modified: '2026-12-09T12:24:00Z'
 usage_window:
   from: '2026-11-26T12:39:22Z'
-  to: '2026-12-08T17:50:00Z'
+  to: '2026-12-09T12:24:00Z'
 not:
 - term: 【本地策略】将中国体彩计入国际主流做市商设防家数统计
   why: 【本地策略】零售和外围机构各自定价。把零售报价等权混入外围共识会改变比较基准。

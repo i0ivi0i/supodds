@@ -1877,6 +1877,7 @@ def run_status_summary(
     ledger_rows = load_ledger_rows(ledger_path)
     grouped = _group_ledger_by_entity(ledger_rows, max_cutoff_dt=as_of_dt)
     eligible_playbooks: List[str] = []
+    historical_watch_playbooks: List[str] = []
     playbooks_dir = wiki_root / "playbooks"
     if playbooks_dir.is_dir():
         for pb in sorted(playbooks_dir.glob("*.md")):
@@ -1894,10 +1895,15 @@ def run_status_summary(
             gen_at = _get_generated_at(meta)
             post_edit = _post_edit_rows(adopted, gen_at)
             health = evaluate_entity_health(rel, entity_rows, entity_type="playbook")
-            if health["advisory_status"] == "HEALTHY" and len(post_edit) >= MIN_POST_EDIT_ADOPTED:
-                eligible_playbooks.append(rel)
+            if len(post_edit) >= MIN_POST_EDIT_ADOPTED:
+                if health["advisory_status"] == "HEALTHY":
+                    eligible_playbooks.append(rel)
+                elif health["advisory_status"] == "DRIFT_WATCH":
+                    historical_watch_playbooks.append(rel)
 
     forged_count = _count_auto_forged_human_reviews(wiki_root)
+    mc_set = {p for p, t in playbook_trust_by_path.items() if t == "machine-confirmed"}
+    hr_set = {p for p, t in playbook_trust_by_path.items() if t == "human-reviewed"}
     return {
         "status": "ok",
         "command": "status-summary",
@@ -1909,8 +1915,8 @@ def run_status_summary(
         "anti_laundering_eligible_playbooks": eligible_playbooks,
         "anti_laundering_parity": (
             forged_count == 0
-            and {p for p, t in playbook_trust_by_path.items() if t == "machine-confirmed"}
-            == set(eligible_playbooks)
+            and set(eligible_playbooks).issubset(mc_set | hr_set)
+            and mc_set.issubset(set(eligible_playbooks) | set(historical_watch_playbooks))
         ),
         "stale_playbooks": stale_playbooks,
         "scan_summary": summary,

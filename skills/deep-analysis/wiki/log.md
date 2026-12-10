@@ -1,5 +1,15 @@
 # OKF Log
 
+## 2026-12-10
+
+- **OKF 提案审批收口（`drafts/proposal-draw-compression-lock-channel-2-dead-line-zero-fav-low-water-brave-draw-primary.md` -> `/playbooks/draw-compression-lock.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 3 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-10T03:50:07Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
+- **OKF 修订提案（`created` · `drafts/proposal-draw-compression-lock-channel-2-dead-line-zero-fav-low-water-brave-draw-primary.md`）**：目标 `playbooks/draw-compression-lock.md`（三、落槌与次选防线（新增 通道 2：不限大小球之死盘满水卡平勇敢首选平）），机理键 `channel-2-dead-line-zero-fav-low-water-brave-draw-primary`，触发 `Gap-3`，已核验 4 篇原典并更新 `drafts/index.md`（未改 `stable` 正文）。
+- **OKF 提案审批收口（`drafts/proposal-price-over-handicap-high-ou-shallow-line-draw-protection-against-blind-two-way.md` -> `/playbooks/price-over-handicap.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 5 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-10T02:43:30Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
+- **OKF 提案审批收口（`drafts/proposal-false-favorite-trap-extreme-super-high-water-collapse-exempts-primary-gap-guard.md` -> `/playbooks/false-favorite-trap.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 5 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-10T02:43:28Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
+- **OKF 修订提案（`created` · `drafts/proposal-price-over-handicap-high-ou-shallow-line-draw-protection-against-blind-two-way.md`）**：目标 `playbooks/price-over-handicap.md`（三、落槌与次选防线（次选防线、后台受让与大小球交集核对）），机理键 `high-ou-shallow-line-draw-protection-against-blind-two-way`，触发 `Gap-1`，已核验 4 篇原典并更新 `drafts/index.md`（未改 `stable` 正文）。
+- **OKF 修订提案（`created` · `drafts/proposal-false-favorite-trap-extreme-super-high-water-collapse-exempts-primary-gap-guard.md`）**：目标 `playbooks/false-favorite-trap.md`（四、落槌与次选防线（§四③ 深盘连退弃守双覆对质）），机理键 `extreme-super-high-water-collapse-exempts-primary-gap-guard`，触发 `Gap-3`，已核验 3 篇原典并更新 `drafts/index.md`（未改 `stable` 正文）。
+- **OKF 生命周期同步（`sync-day 2026-12-09`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`3` 张：`playbooks/crushing-vig-suppression.md`、`playbooks/price-over-handicap.md`、`playbooks/reverse-inducement.md`）；仅刷计量不洗白信任（`2` 张：`playbooks/false-favorite-trap.md`(post_edit_adopted=2<3)、`playbooks/multi-book-consensus-collapse.md`(health=DRIFT_WATCH)）；0 观测或无关战法原样保留（`6` 张）；严禁自动写 `human:`。
+
 ## 2026-12-09
 
 - **OKF 提案审批收口（`drafts/proposal-false-favorite-trap-shallow-unbind-draw-preservation-and-primary-gap-guard.md` -> `/playbooks/false-favorite-trap.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 3 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-09T02:53:17Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。

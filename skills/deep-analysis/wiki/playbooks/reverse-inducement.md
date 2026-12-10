@@ -10,7 +10,7 @@ tags:
 - behavioral-bias
 - corp-reliability
 status: stable
-stale_after: '2026-12-29T04:36:31Z'
+stale_after: '2026-12-31T02:09:03Z'
 generated:
   by: antigravity/ce-work
   at: '2026-11-29T02:56:00Z'
@@ -21,6 +21,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-08T04:36:31Z'
   method: 样本外采纳台账历史回填核对（改写后采纳样本 5 场，累计采纳 6 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-10T02:09:03Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 6 场，累计采纳 7 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: levitt_2004_bookmaker
   resource: https://www.nber.org/papers/w9422
@@ -43,11 +46,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 6
-  last_modified: '2026-12-06T12:46:47Z'
+  usage_count: 7
+  last_modified: '2026-12-09T12:24:00Z'
 usage_window:
   from: '2026-11-28T12:24:24Z'
-  to: '2026-12-06T12:46:47Z'
+  to: '2026-12-09T12:24:00Z'
 not:
 - term: 【本地策略】临盘平赔或冷门端下降约 0.30 或更多，且亚盘同步退档并压低受让水位
   why: 冷门端重新定价，原筹码真空解释需要重审。资金来源须有注码记录才能确认。

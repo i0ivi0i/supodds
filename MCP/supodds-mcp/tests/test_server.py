@@ -1715,6 +1715,56 @@ class TestSyncDayLedgers(unittest.TestCase):
             self.assertLess(state2["damping_eta"], 1.0)
             self.assertGreaterEqual(state2["param_drift_l2"], 0.0)
 
+    def test_residual_canonical_fav_draw_dog_frame_avoids_home_away_cancellation(self) -> None:
+        from engines.residual_model import fit_residual_model, is_ml_available, predict_residual_1x2
+
+        if not is_ml_available():
+            self.skipTest("optional [ml] dependencies not installed")
+
+        # Construct 100 matches alternating Home-fav and Away-fav where delta_p_fav_full = -0.10
+        # always predicts the underdog wins (would cancel out in fixed H/D/A coordinates).
+        probs_list = []
+        vecs = []
+        outcomes = []
+        for i in range(100):
+            home_fav = (i % 2 == 0)
+            abandon = (i % 3 == 0)
+            p = [0.52, 0.25, 0.23] if home_fav else [0.23, 0.25, 0.52]
+            dp = -0.10 if abandon else 0.04
+            vec = [dp, dp * 0.5, 0.0, -0.25 if abandon else 0.0, 0.08 if abandon else -0.04, 0.0 if abandon else 0.85, 0.0, 2.0]
+            if abandon:
+                y = "A" if home_fav else "H"
+            else:
+                y = "H" if home_fav else "A"
+            probs_list.append(p)
+            vecs.append(vec)
+            outcomes.append(y)
+
+        state = fit_residual_model(probs_list, vecs, outcomes)
+        self.assertEqual(state["version"], 2)
+        self.assertEqual(state["coordinate_frame"], "fav_draw_dog")
+        self.assertEqual(state["active_dim"], 8)
+        self.assertLess(state["selected_lambda"], 100.0)
+
+        # Verify abandonment pushes probability toward DOG regardless of whether favorite is Home or Away
+        mf_abandon = {
+            "delta_p_fav_full": -0.10,
+            "delta_p_fav_3h": -0.05,
+            "lead_lag_gap": 0.0,
+            "ah_line_shift": -0.25,
+            "ah_fair_water_gap": 0.08,
+            "ah_fav_low_water_ratio": 0.0,
+            "ou_line_shift": 0.0,
+            "euro_dispersion_pp": 2.0,
+        }
+        pred_hfav = predict_residual_1x2([0.52, 0.25, 0.23], mf_abandon, state)
+        pred_afav = predict_residual_1x2([0.23, 0.25, 0.52], mf_abandon, state)
+        self.assertEqual(pred_hfav["status"], "ok")
+        self.assertEqual(pred_afav["status"], "ok")
+        # Underdog probability must jump sharply above 0.23 in BOTH Home-fav and Away-fav matches
+        self.assertGreater(pred_hfav["residual_probs"][2], 0.45)
+        self.assertGreater(pred_afav["residual_probs"][0], 0.45)
+
 
 if __name__ == "__main__":
     unittest.main()

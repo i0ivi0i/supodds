@@ -40,12 +40,48 @@ except ImportError:  # pragma: no cover - optional [ml] dependency graceful fall
     ML_AVAILABLE = False
 
 PRIOR_EPS: float = 1e-12
+COORDINATE_FRAME_CANONICAL: str = "fav_draw_dog"
 LAMBDA_GRID: Tuple[float, ...] = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0)
 WEAK_REF_LAMBDA: float = 0.1
 MIN_TRAIN_DIM8: int = 80
 MIN_TRAIN_DIM10: int = 200
 DAMPING_C: float = 2.0
 DAMPING_ETA_CAP: float = 0.5
+
+
+def _is_home_favorite(probs: Sequence[float]) -> bool:
+    """Return True if Home win probability >= Away win probability."""
+    return float(probs[0]) >= float(probs[2])
+
+
+def _to_canonical_probs(probs: Sequence[float]) -> Tuple[List[float], bool]:
+    """Map (H, D, A) probabilities into canonical (FAV, DRAW, DOG) frame."""
+    fav_is_home = _is_home_favorite(probs)
+    if fav_is_home:
+        return [float(probs[0]), float(probs[1]), float(probs[2])], True
+    return [float(probs[2]), float(probs[1]), float(probs[0])], False
+
+
+def _from_canonical_probs(can_probs: Sequence[float], fav_is_home: bool) -> List[float]:
+    """Map canonical (FAV, DRAW, DOG) probabilities back to (H, D, A)."""
+    if fav_is_home:
+        return [float(can_probs[0]), float(can_probs[1]), float(can_probs[2])]
+    return [float(can_probs[2]), float(can_probs[1]), float(can_probs[0])]
+
+
+def _from_canonical_batch(can_probs_arr: Any, fav_is_home_mask: Any) -> Any:
+    """Vectorized inverse map from canonical (FAV, DRAW, DOG) array to (H, D, A)."""
+    out = np.asarray(can_probs_arr, dtype=np.float64).copy()
+    away_fav = ~np.asarray(fav_is_home_mask, dtype=bool)
+    if np.any(away_fav):
+        out[away_fav, 0] = can_probs_arr[away_fav, 2]
+        out[away_fav, 2] = can_probs_arr[away_fav, 0]
+    return out
+
+
+def _to_canonical_outcome(y_idx: int, fav_is_home: bool) -> int:
+    """Map (H=0, D=1, A=2) outcome index to canonical (FAV=0, DRAW=1, DOG=2)."""
+    return int(y_idx) if fav_is_home else int(2 - y_idx)
 
 
 def is_ml_available() -> bool:
@@ -92,11 +128,14 @@ def offset_multinomial_loss_and_grad(
     X_std: Any,
     y_onehot: Any,
     lam: float,
+    fit_intercept: bool = False,
 ) -> Tuple[float, Any]:
     """Exact objective value and analytical gradient for Symmetric Prior-Anchored Offset Multinomial Logit."""
     _require_ml()
     n, d = X_std.shape
     alpha, beta = _unpack_theta(theta, d)
+    if not fit_intercept:
+        alpha = np.zeros(3, dtype=np.float64)
 
     logits = log_prior + alpha[None, :] + X_std @ beta.T
     max_l = np.max(logits, axis=1, keepdims=True)
@@ -110,7 +149,7 @@ def offset_multinomial_loss_and_grad(
     loss = nll + reg
 
     diff = (probs - y_onehot) / float(n)  # (n, 3)
-    grad_alpha = np.sum(diff, axis=0) + float(lam) * alpha  # (3,)
+    grad_alpha = (np.sum(diff, axis=0) + float(lam) * alpha) if fit_intercept else np.zeros(3, dtype=np.float64)
     grad_beta = (diff.T @ X_std) + float(lam) * beta  # (3, d)
     grad = _pack_theta(grad_alpha, grad_beta)
     return loss, grad
@@ -122,6 +161,7 @@ def fit_offset_multinomial_logit(
     y_idx: Any,
     lam: float,
     x0: Optional[Any] = None,
+    fit_intercept: bool = False,
 ) -> Tuple[Any, Any, Dict[str, Any]]:
     """Fit symmetric prior-anchored offset multinomial logit via L-BFGS-B with analytical gradient."""
     _require_ml()
@@ -140,15 +180,19 @@ def fit_offset_multinomial_logit(
     log_prior = np.log(np.clip(p_arr, 0.0, 1.0) + PRIOR_EPS)
 
     init = np.zeros(3 * (d + 1), dtype=np.float64) if x0 is None else np.asarray(x0, dtype=np.float64).copy()
+    if not fit_intercept:
+        init[:3] = 0.0
     res = scipy_minimize(
         offset_multinomial_loss_and_grad,
         init,
-        args=(log_prior, X_arr, y_onehot, float(lam)),
+        args=(log_prior, X_arr, y_onehot, float(lam), bool(fit_intercept)),
         method="L-BFGS-B",
         jac=True,
         options={"ftol": 1e-13, "gtol": 1e-10, "maxiter": 500},
     )
     alpha, beta = _unpack_theta(res.x, d)
+    if not fit_intercept:
+        alpha = np.zeros(3, dtype=np.float64)
     return alpha, beta, {
         "success": bool(res.success),
         "fun": float(res.fun),
@@ -204,12 +248,17 @@ def _parse_outcomes(outcomes: Sequence[Union[str, int]]) -> List[int]:
 
 def _align_prev_raw_params(
     prev_state: Optional[Dict[str, Any]],
-    target_dim: int,
+    target_model_dim: int,
 ) -> Optional[Tuple[Any, Any]]:
-    """Extract previous raw-feature-space weights aligned to target_dim (zero-padding 8->10 upgrades)."""
+    """Extract previous raw-feature-space weights aligned to target_model_dim (zero-padding 8->10 upgrades).
+
+    Returns None when upgrading from legacy H/D/A coordinate frame so incompatible weights are never blended.
+    """
     if not isinstance(prev_state, dict):
         return None
     if prev_state.get("health_state") == "COLD_START":
+        return None
+    if prev_state.get("coordinate_frame") != COORDINATE_FRAME_CANONICAL:
         return None
     raw_a = prev_state.get("alpha_raw")
     raw_b = prev_state.get("beta_raw")
@@ -221,15 +270,19 @@ def _align_prev_raw_params(
 
     alpha_prev = np.asarray(raw_a, dtype=np.float64)
     beta_prev = np.asarray(raw_b, dtype=np.float64)
-    if prev_dim == target_dim:
+    if prev_dim == target_model_dim:
         return alpha_prev, beta_prev
-    if prev_dim < target_dim:
-        # Seamless zero-padding when upgrading d=8 -> d=10
-        padded = np.zeros((3, target_dim), dtype=np.float64)
-        padded[:, :prev_dim] = beta_prev
+    if prev_dim < target_model_dim:
+        # Seamless zero-padding when upgrading active_dim 8 -> 10 (keeping trailing is_home_fav weight aligned)
+        padded = np.zeros((3, target_model_dim), dtype=np.float64)
+        if prev_dim == 9 and target_model_dim == 11:
+            padded[:, :8] = beta_prev[:, :8]
+            padded[:, 10] = beta_prev[:, 8]
+        else:
+            padded[:, :prev_dim] = beta_prev
         return alpha_prev, padded
     # Defensive truncation if dimension ever shrinks
-    return alpha_prev, beta_prev[:, :target_dim]
+    return alpha_prev, beta_prev[:, :target_model_dim]
 
 
 def _compute_damping_eta(n_new: int, n_total: int) -> float:
@@ -287,18 +340,36 @@ def fit_residual_model(
             },
         }
 
-    # Normalize inputs into clean numpy arrays of shape (n_train, 3) and (n_train, active_dim)
-    p_rows: List[List[float]] = []
+    # Normalize inputs into clean numpy arrays and transform into canonical (FAV, DRAW, DOG) frame
+    p_hda_rows: List[List[float]] = []
+    p_can_rows: List[List[float]] = []
+    fav_home_flags: List[bool] = []
     for i, raw_p in enumerate(market_probs_list):
         norm_p, err = normalize_probs(list(raw_p), context=f"market_probs[{i}]")
         if err is not None or norm_p is None:
             raise ValueError(f"Invalid market_probs[{i}]: {err}")
-        p_rows.append(norm_p)
-    p_arr = np.asarray(p_rows, dtype=np.float64)
-    X_raw = np.asarray([list(v)[:active_dim] for v in feature_vectors], dtype=np.float64)
-    if X_raw.shape != (n_train, active_dim):
-        raise ValueError(f"Expected feature matrix shape ({n_train}, {active_dim}), got {X_raw.shape}")
-    y_arr = np.asarray(_parse_outcomes(outcomes), dtype=np.int64)
+        p_hda_rows.append(norm_p)
+        can_p, f_home = _to_canonical_probs(norm_p)
+        p_can_rows.append(can_p)
+        fav_home_flags.append(f_home)
+
+    p_hda_arr = np.asarray(p_hda_rows, dtype=np.float64)
+    p_arr = np.asarray(p_can_rows, dtype=np.float64)
+    fav_home_arr = np.asarray(fav_home_flags, dtype=bool)
+    is_home_fav_col = np.where(fav_home_arr, 1.0, -1.0).reshape(n_train, 1)
+
+    X_base = np.asarray([list(v)[:active_dim] for v in feature_vectors], dtype=np.float64)
+    if X_base.shape != (n_train, active_dim):
+        raise ValueError(f"Expected feature matrix shape ({n_train}, {active_dim}), got {X_base.shape}")
+    # Append is_home_fav (+1 home favorite / -1 away favorite) for Dmochowski (2026) stratification
+    X_raw = np.hstack([X_base, is_home_fav_col])
+    model_dim = active_dim + 1
+
+    y_hda_arr = np.asarray(_parse_outcomes(outcomes), dtype=np.int64)
+    y_arr = np.asarray(
+        [_to_canonical_outcome(int(y_hda_arr[i]), fav_home_flags[i]) for i in range(n_train)],
+        dtype=np.int64,
+    )
 
     # 1. Nested TimeSeriesSplit CV (3..5 folds depending on n_train)
     n_splits = 3 if n_train < 140 else (4 if n_train < 200 else 5)
@@ -319,10 +390,11 @@ def fit_residual_model(
             X_tr_std = _transform_scaler(X_raw[tr_idx], mu_f, sig_f)
             a_f, b_f, _ = fit_offset_multinomial_logit(p_arr[tr_idx], X_tr_std, y_arr[tr_idx], lam=lam)
             a_raw_f, b_raw_f = _std_to_raw_params(a_f, b_f, mu_f, sig_f)
-            va_preds = _predict_batch_raw(p_arr[va_idx], X_raw[va_idx], a_raw_f, b_raw_f)
-            val_model_probs.extend(va_preds.tolist())
-            val_mkt_probs.extend(p_arr[va_idx].tolist())
-            val_outcomes.extend(int(v) for v in y_arr[va_idx])
+            va_preds_can = _predict_batch_raw(p_arr[va_idx], X_raw[va_idx], a_raw_f, b_raw_f)
+            va_preds_hda = _from_canonical_batch(va_preds_can, fav_home_arr[va_idx])
+            val_model_probs.extend(va_preds_hda.tolist())
+            val_mkt_probs.extend(p_hda_arr[va_idx].tolist())
+            val_outcomes.extend(int(v) for v in y_hda_arr[va_idx])
 
         cv_ll = _multiclass_logloss_batch(np.asarray(val_model_probs, dtype=np.float64), np.asarray(val_outcomes, dtype=np.int64))
         cv_scores[lam] = cv_ll
@@ -353,8 +425,12 @@ def fit_residual_model(
     beta_norm_weak_ref = float(np.linalg.norm(beta_std_weak))
 
     # 3. Raw-feature-space trust-region damping across updates (with 8->10 zero-padding alignment)
-    prev_aligned = _align_prev_raw_params(prev_state, target_dim=active_dim)
-    drift_history = [float(x) for x in ((prev_state or {}).get("param_drift_history") or [])]
+    prev_aligned = _align_prev_raw_params(prev_state, target_model_dim=model_dim)
+    drift_history = (
+        [float(x) for x in ((prev_state or {}).get("param_drift_history") or [])]
+        if isinstance(prev_state, dict) and prev_state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
+        else []
+    )
 
     if prev_aligned is None:
         # t=1 activation: theta_1 = theta_1* (no cold shrinkage toward zero)
@@ -371,8 +447,11 @@ def fit_residual_model(
         theta_prev = _pack_theta(alpha_prev, beta_prev)
         theta_star = _pack_theta(alpha_raw_star, beta_raw_star)
         theta_t = (1.0 - eta_t) * theta_prev + eta_t * theta_star
-        param_drift_l2 = float(np.linalg.norm(theta_t - theta_prev))
-        alpha_raw_t, beta_raw_t = _unpack_theta(theta_t, active_dim)
+        alpha_raw_t, beta_raw_t = _unpack_theta(theta_t, model_dim)
+        # Scale-invariant L2 drift in standardized logit-effect units (avoids 1/sigma blow-up on small-unit features)
+        delta_alpha = alpha_raw_t - alpha_prev
+        delta_beta_std = (beta_raw_t - beta_prev) * sig_full[None, :]
+        param_drift_l2 = float(math.sqrt(float(np.sum(delta_alpha * delta_alpha) + np.sum(delta_beta_std * delta_beta_std))))
         drift_history.append(round(param_drift_l2, 6))
 
     # 4. Ternary anti-degradation health diagnostics on strict time-series OOS predictions
@@ -391,7 +470,11 @@ def fit_residual_model(
 
     health_state = diag["health_state"]
     eligible = bool(diag["residual_feedback_eligible"])
-    prev_stable = (prev_state or {}).get("last_stable_weights")
+    prev_stable = (
+        (prev_state or {}).get("last_stable_weights")
+        if isinstance(prev_state, dict) and prev_state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
+        else None
+    )
 
     # Rollback active weights on PARAM_OSCILLATION_ALERT while keeping diagnostic lock
     final_alpha_raw = alpha_raw_t.tolist()
@@ -403,7 +486,7 @@ def fit_residual_model(
         if isinstance(prev_stable, dict) and prev_stable.get("alpha_raw") and prev_stable.get("beta_raw"):
             final_alpha_raw = prev_stable["alpha_raw"]
             final_beta_raw = prev_stable["beta_raw"]
-            final_active_dim = int(prev_stable.get("active_dim", len(final_beta_raw[0])))
+            final_active_dim = int(prev_stable.get("active_dim", active_dim))
             rolled_back = True
         elif prev_aligned is not None:
             final_alpha_raw = prev_aligned[0].tolist()
@@ -415,16 +498,18 @@ def fit_residual_model(
     if health_state == "CONVERGED_HEALTHY":
         last_stable_weights = {
             "active_dim": int(final_active_dim),
+            "coordinate_frame": COORDINATE_FRAME_CANONICAL,
             "selected_lambda": float(selected_lambda),
             "alpha_raw": [[round(v, 10) for v in row] for row in [final_alpha_raw]][0],
             "beta_raw": [[round(v, 10) for v in row] for row in final_beta_raw],
             "n_train": int(n_train),
         }
 
-    feature_names = list(FEATURE_NAMES_8 if final_active_dim == 8 else FEATURE_NAMES_10)
+    feature_names = list(FEATURE_NAMES_8 if final_active_dim == 8 else FEATURE_NAMES_10) + ["is_home_fav"]
 
     return {
-        "version": 1,
+        "version": 2,
+        "coordinate_frame": COORDINATE_FRAME_CANONICAL,
         "health_state": health_state,
         "residual_feedback_eligible": eligible,
         "rolled_back": rolled_back,
@@ -531,9 +616,13 @@ def predict_residual_1x2(
             },
         }
 
+    is_canonical = state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
+    beta_cols = len(beta_raw[0]) if beta_raw and isinstance(beta_raw[0], list) else 0
+    expected_cols = (active_dim + 1) if (is_canonical and beta_cols == active_dim + 1) else active_dim
+
     if (
         active_dim not in (8, 10)
-        or any(len(row) != active_dim for row in beta_raw)
+        or any(len(row) != expected_cols for row in beta_raw)
         or any(not math.isfinite(v) for v in alpha_raw)
         or any(not math.isfinite(v) for row in beta_raw for v in row)
     ):
@@ -546,10 +635,18 @@ def predict_residual_1x2(
         }
 
     x_vec = vectorize_market_features(market_features, active_dim=active_dim, probs=norm_p)
+    if is_canonical:
+        prior_vec, fav_is_home = _to_canonical_probs(norm_p)
+        if expected_cols == active_dim + 1:
+            x_vec = list(x_vec) + [1.0 if fav_is_home else -1.0]
+    else:
+        prior_vec = norm_p
+        fav_is_home = True
+
     logits: List[float] = []
     for k in range(3):
-        dot = sum(beta_raw[k][j] * x_vec[j] for j in range(active_dim))
-        val = math.log(norm_p[k] + PRIOR_EPS) + alpha_raw[k] + dot
+        dot = sum(beta_raw[k][j] * x_vec[j] for j in range(expected_cols))
+        val = math.log(prior_vec[k] + PRIOR_EPS) + alpha_raw[k] + dot
         if not math.isfinite(val):
             return {
                 "status": "error",
@@ -563,7 +660,8 @@ def predict_residual_1x2(
     max_l = max(logits)
     exps = [math.exp(l - max_l) for l in logits]
     tot = sum(exps) or 1.0
-    res_probs = [e / tot for e in exps]
+    res_raw_probs = [e / tot for e in exps]
+    res_probs = _from_canonical_probs(res_raw_probs, fav_is_home) if is_canonical else res_raw_probs
 
     max_rp = max(res_probs)
     top_candidates = [k for k in range(3) if max_rp - res_probs[k] <= 1e-9]
