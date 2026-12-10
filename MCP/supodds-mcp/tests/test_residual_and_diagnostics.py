@@ -360,18 +360,20 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
     def test_converged_healthy_dimension_jump_d8_to_d10_and_oscillation_rollback(self) -> None:
         mkt_p, X, y_str = _generate_synthetic_dataset(260, seed=2025, signal_strength=1.2, dim=10)
 
-        # Round 1 (t=1): n=150 -> d=8, no cold shrinkage (eta=1.0), CONVERGED_HEALTHY
+        # Round 1 (t=1): n=150 -> d=8 (+1 is_home_fav = 9 cols in canonical v2 frame), no cold shrinkage (eta=1.0), CONVERGED_HEALTHY
         state_r1 = fit_residual_model(mkt_p[:150], X[:150], y_str[:150])
         self.assertEqual(state_r1["active_dim"], 8)
+        self.assertEqual(len(state_r1["beta_raw"][0]), 9)
         self.assertEqual(state_r1["damping_eta"], 1.0)
         self.assertEqual(state_r1["health_state"], "CONVERGED_HEALTHY")
         self.assertTrue(state_r1["residual_feedback_eligible"])
         self.assertIsNotNone(state_r1["last_stable_weights"])
 
-        # Round 2 (t=2): n=220 -> dimension upgrades cleanly d=8 -> d=10 via zero-padding, damped eta
+        # Round 2 (t=2): n=220 -> dimension upgrades cleanly d=8 -> d=10 (+1 is_home_fav = 11 cols) via zero-padding, damped eta
         state_r2 = fit_residual_model(mkt_p[:220], X[:220], y_str[:220], prev_state=state_r1)
         self.assertEqual(state_r2["active_dim"], 10)
-        self.assertEqual(len(state_r2["beta_raw"][0]), 10)
+        self.assertEqual(len(state_r2["beta_raw"][0]), 11)
+        self.assertEqual(len(state_r2["feature_names"]), 11)
         expected_eta = min(0.5, ((220 - 150) / 220.0) * 2.0)
         self.assertAlmostEqual(state_r2["damping_eta"], expected_eta, places=5)
         self.assertGreater(state_r2["param_drift_l2"], 0.0)
@@ -383,7 +385,7 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
         prev_osc["param_drift_history"] = [0.02, 0.06]
         # Force a large weight jump by supplying an artificially perturbed prev alpha/beta while keeping last_stable_weights
         prev_osc["alpha_raw"] = [0.6, -0.3, -0.3]
-        prev_osc["beta_raw"] = [[0.5] * 10, [-0.25] * 10, [-0.25] * 10]
+        prev_osc["beta_raw"] = [[0.5] * 11, [-0.25] * 11, [-0.25] * 11]
         state_osc = fit_residual_model(
             mkt_p[:260],
             X[:260],
