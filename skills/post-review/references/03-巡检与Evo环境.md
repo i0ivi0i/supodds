@@ -74,6 +74,7 @@ RETURN_TO: 执行步骤 8.5
 - **严禁 `data/.evo/current.db` 等可变硬链接/软链接**：同 inode 写入会污染历史原件并绕过 `source_key` 防串门校验。
 
 ### 2. 赛前 M1 单写者查重、批量单次验身与并发边界
+进入本节首轮前先过[可靠性协议 §2 的能力核对](../../deep-analysis/references/04-Worker可靠性协议.md#2-派单前核验去重与看数异常处理)。
 - **单写者批前必检与批内标记**：M1 改写 `.evoontology` 全局指针与 `project.json` 仅由唯一主会话顺序执行。**每次新批开始（写入 `[进行中]` 或调用 `configure_ontology_project` 前）必须无条件单次调用** `ontology_workflow_status(workspace)`（仅 1 次，禁轮询）核查是否存在其他并发会话或心跳残留的 `running` Task（全新检出仓若因 `.evoontology/project.json` 未落盘返回 `Missing EvoOntology project context`，视同空初始态 `running_tasks == []`）；若发现活跃未知 `running` Task 或归属冲突，立即停线汇报 `host_failure` 且**不写入** `[进行中]` 占位行，严禁强抢。
 - **批前只读先验，第 2 轮起再写 `configure_ontology_project`（消除写前读竞态 + 流水线交叠预建）**：每个批次/销售日首轮**仅允许并发展开两项只读调用**：`ontology_workflow_status(workspace="{CURRENT_WORKSPACE}/.evoontology")` + `validate_semantics(workspace="{CURRENT_WORKSPACE}/.evoontology")`（无需按 N 场重复调用 `validate_semantics`）；确认无未知 `running` Task 后，再于**第 2 轮**起向 `data/{销售日}/meta.md`（`<!-- SCRAPER:SCHEDULE:END -->` 下方）写入本批 `[进行中]` 占位行（写完批即清除或替换为索引）并调第 1 场 `configure_ontology_project`。由于官方 `start_ontology_task` 会在启动瞬间把当前 `project.json` 的 `data_source` 与 `ontology_version` **值拷贝快照**进该 `task_id` 对象，故第 $k$ 场 `start_ontology_task` 返回后，**下一轮即可同轮并发执行第 $k$ 场 `ev_m1_probe` 与第 $k+1$ 场 `configure_ontology_project(replace=true)`**（不会覆盖已启动旧 `task_id` 的绑定源，节省 $N+1$ 轮串行等待）；全部签发后再派发阶段 2 并行只读（禁轮询），按工单锁死 `db_sha256`，临盘重抓前必先结束旧 Task。
 

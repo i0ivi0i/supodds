@@ -1,10 +1,14 @@
 """Production receipt binding, isolated MCP transport, and read-only pre-seal checks."""
+from contextlib import asynccontextmanager
 from copy import deepcopy
 import json
 import os
 import subprocess
 import sys
 
+import anyio
+import jsonschema
+from mcp import ClientSession, StdioServerParameters, stdio_client, types
 import pytest
 import yaml
 
@@ -13,6 +17,126 @@ from test_pack_card import (
     _attach_arbiter, _make_valid_payload,
 )
 from engines import arbiter, common
+
+
+async def _find_arbiter(session):
+    """Only a complete listing proves absence. Leave failed walks inconclusive."""
+    seen = set()
+    page = await session.list_tools()
+    while True:
+        for tool in page.tools:
+            if tool.name == 'arbitrate_primary_1x2':
+                return tool
+        cursor = page.model_dump(by_alias=True).get('nextCursor')
+        if cursor is None:
+            return None
+        if cursor in seen:
+            raise RuntimeError('incomplete listing: repeated cursor')
+        seen.add(cursor)
+        page = await session.list_tools(params=types.PaginatedRequestParams(cursor=cursor))
+
+
+@asynccontextmanager
+async def _discovery_session(on_list_tools, message_handler=None):
+    """Protocol peer supplied by the official SDK, not a simulated client."""
+    from mcp.server.lowlevel import Server
+    from mcp.server.lowlevel.server import NotificationOptions
+    from mcp.shared.memory import create_client_server_memory_streams
+
+    server = Server('discovery-fixture', on_list_tools=on_list_tools)
+    options = server.create_initialization_options(NotificationOptions(tools_changed=True))
+    async with create_client_server_memory_streams() as (client_streams, server_streams):
+        async with anyio.create_task_group() as group:
+            group.start_soon(server.run, *server_streams, options)
+            try:
+                async with ClientSession(*client_streams, message_handler=message_handler) as session:
+                    initialized = await session.initialize()
+                    assert initialized.capabilities.tools.list_changed
+                    yield session
+            finally:
+                group.cancel_scope.cancel()
+
+
+def test_real_stdio_discovery_schema_accepts_existing_arbiter_request(tmp_path):
+    async def check():
+        params = StdioServerParameters(
+            command=sys.executable, args=['-B', str(_SUPODDS_MCP_DIR / 'server.py')],
+            cwd=str(tmp_path), env={**os.environ, 'PYTHONUTF8': '1',
+                                     'SPORTS_MATH_RESIDUAL_STATE': str(tmp_path / 'absent.json')})
+        with anyio.fail_after(30):
+            async with stdio_client(params) as streams:
+                async with ClientSession(*streams) as session:
+                    initialized = await session.initialize()
+                    assert initialized.model_dump(by_alias=True)['serverInfo']['name'] == 'supodds-mcp'
+                    assert initialized.capabilities.tools is not None
+                    return await _find_arbiter(session)
+
+    tool = anyio.run(check)
+    assert tool is not None, 'arbiter missing from complete server directory'
+    schema = tool.model_dump(by_alias=True)['inputSchema']
+    args = _arbiter_arguments(_make_valid_payload())
+    jsonschema.validate(args, schema)
+    assert set(schema['properties']) == set(schema['required']) == set(args)
+
+
+@pytest.mark.parametrize('ending', ['found', 'missing', 'interrupted', 'loop'])
+def test_sdk_tools_list_preserves_pagination_and_incomplete_evidence(ending):
+    """Exercise wire evidence only; no production discovery/scheduling implementation exists here."""
+    from mcp.shared.exceptions import MCPError
+
+    cursors = []
+
+    async def listing(ctx, params):
+        cursors.append(params.cursor)
+        if params.cursor is None:
+            return types.ListToolsResult(tools=[], next_cursor='page-2')
+        assert params.cursor == 'page-2'
+        if ending == 'interrupted':
+            return types.ErrorData(code=-32603, message='fixture page unavailable')
+        tools = ([types.Tool(name='arbitrate_primary_1x2', input_schema={'type': 'object'})]
+                 if ending == 'found' else [])
+        return types.ListToolsResult(tools=tools, next_cursor='page-2' if ending == 'loop' else None)
+
+    async def check():
+        with anyio.fail_after(10):
+            async with _discovery_session(listing) as session:
+                if ending == 'interrupted':
+                    with pytest.raises(MCPError, match='fixture page unavailable'):
+                        await _find_arbiter(session)
+                elif ending == 'loop':
+                    with pytest.raises(RuntimeError, match='repeated cursor'):
+                        await _find_arbiter(session)
+                else:
+                    tool = await _find_arbiter(session)
+                    assert (tool is not None) == (ending == 'found')
+        assert cursors == [None, 'page-2']
+
+    anyio.run(check)
+
+
+def test_sdk_tools_list_changed_notification_allows_refresh():
+    async def check():
+        changed = anyio.Event()
+        contexts = []
+        available = []
+
+        async def listing(ctx, params):
+            contexts.append(ctx)
+            return types.ListToolsResult(tools=list(available))
+
+        async def notified(message):
+            if isinstance(message, types.ToolListChangedNotification):
+                changed.set()
+
+        with anyio.fail_after(10):
+            async with _discovery_session(listing, notified) as session:
+                assert await _find_arbiter(session) is None
+                available.append(types.Tool(name='arbitrate_primary_1x2', input_schema={'type': 'object'}))
+                await contexts[0].session.send_tool_list_changed()
+                await changed.wait()
+                assert (await _find_arbiter(session)).name == 'arbitrate_primary_1x2'
+
+    anyio.run(check)
 
 
 def _pack(payload):
