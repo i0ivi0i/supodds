@@ -95,7 +95,55 @@
       ],
       "recorded_at": "2026-12-12T13:26:25.124215+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_11ab715ca0dc8a6d",
+      "question": "读取比赛 3013797 七表本批阶段数据与信息截止内变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3013797.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-12T14:18:17.429629+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_80d11b5daa8b6d04",
+      "question": "读取比赛 2993896 七表本批阶段数据与信息截止内变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/2993896.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-12T14:18:18.274151+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-12T13:26:25.124254+00:00"
+  "updated_at": "2026-12-12T14:18:18.274179+00:00"
 }

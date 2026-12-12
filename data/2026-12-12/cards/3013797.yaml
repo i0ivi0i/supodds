@@ -1,0 +1,275 @@
+worker_receipt: { state: "completed", matchId: "3013797", evo_task_id: "task_4b14061ade5449d88f41353deb5e3463", ontology_version: "ontology_v10", db_path: "data/2026-12-12/3013797.db", db_sha256: "5AA9512EE3250A83630C5BBA089CB54274254B7485BFAC72E27FF0B236CAAC4B" }
+announce:
+  comprehensive_assessment:
+    match_header: 周六006 | 3013797 | 莱万特 vs 阿拉维斯 | 开球 2026-12-12 21:00 | 分析 2026-12-12 22:28
+    picks:
+      1x2_primary: 胜
+      1x2_secondary: 负
+      ah: 主 +0.00
+      total_goals: 2球 / 3球
+      ou: 首选大2.5，次选小2.5
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 36.8% / 平 28.2% / 负 35.0%（pinnacle_177）
+    coverage: FULL(21/21)
+    key_points:
+    - 三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。
+    - 平手全程未升档。平博主水0.90→1.06→0.88→0.92，皇冠收0.88，6/7家主低，易胜博客低。平博2.63/3.31/2.66→2.66/3.44/2.79。主胜去水+0.66个百分点…
+    doubts:
+    - 主队未形成让步，客队胜率很接近，可能反客为主。
+    contradictions:
+    - 欧-亚主向一致，亚-大均势与大球低水可以并存，欧-大高平赔与分胜负相符。
+    confidence: 低
+    conformal_tier: insufficient_calibration
+    conformal_set_size: null
+    venn_abers_overlap: null
+    risks:
+    - 胜平负首选胜、次选负，主 +0.00，低信心。开球后发布，仅按早于开球的报价复演。此前已知赛中信息，非盲测，不计赛前战绩。
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3013797'
+      league: 西甲
+      homeTeam: 莱万特
+      awayTeam: 阿拉维斯
+      kickoffTime: 2026-12-12 21:00
+      analysisTime: 2026-12-12 22:28
+    regime:
+      league_tier: 五大联赛
+      ah_tier_and_refund: 平手盘(0.0) ; full_refund
+      ou_tier: 标准(2.5)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 2
+      conflict_winner: primary
+      conflict_reason: 三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。
+      context_bucket: top5:even_shallow
+      exploration_mode: advisory_lookup
+      residual_selected: playbooks/price-over-handicap.md
+      shadow_candidates: []
+      primary_feedback_applied: none
+      drift_alert_ids: []
+    wiki_hits:
+    - role: primary
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: human-reviewed
+      direction: 主胜
+      not_check: 主水回落但谷后反抽0.04，末水高于初值，完整震仓条件未满足。
+      trigger: 平手全程未升档。平博主水0.90→1.06→0.88→0.92，皇冠收0.88，6/7家主低，易胜博客低。
+      effect: 仅核对主盘回落，未用形态标签覆盖八核首位
+    - role: residual
+      page: playbooks/price-over-handicap.md
+      status: stable
+      trust_tier: human-reviewed
+      direction: 客胜
+      not_check: 平手有六家主低，未升档不构成深盘出货。
+      trigger: 平博2.63/3.31/2.66→2.66/3.44/2.79。主胜去水+0.66个百分点。全期主7降7升，末段主15降4升、客0降19升。
+      effect: 保留次选，限制信心
+    market_vector:
+      ah_line_water: 平手全程未升档。平博主水0.90→1.06→0.88→0.92，皇冠收0.88，6/7家主低，易胜博客低。
+      euro_1x2: 平博2.63/3.31/2.66→2.66/3.44/2.79。主胜去水+0.66个百分点。全期主7降7升，末段主15降4升、客0降19升。
+      ou_line_water: 7家收2.5且大球低水，平博大0.89、小1.02，皇冠大0.90。
+      tier_divergence: 欧-亚主向一致，亚-大均势与大球低水可以并存，欧-大高平赔与分胜负相符。
+      tension_scalars:
+        delta_p_pin: +0.66pp 主
+        revert_ratio: '87.5% | delta_w_late: +0.04 | delta_over_late: +0.06'
+        ah_euro_gap: 平手主公允0.952，平博0.92差−0.032，主水中位0.89差−0.062。
+      tri_market_features:
+        n_ah_books: 7
+        n_ah_paired: 7
+        n_ou_books: 7
+        n_euro_core: 8
+        ah_line_latest: 0
+        ah_line_open: 0
+        ou_line: 2.5
+        ou_line_open: 2.5
+        ah_fav_water_latest: 0.89
+        ah_fair_water: 0.952065944984833
+        ah_fair_water_gap: -0.06206594498483298
+        ah_fav_low_water_count: 6
+        ah_fav_low_water_ratio: 0.8571428571428571
+        ou_under_water: 0.98
+        draw_odds_top5: 3.48
+        ah_unchanged: true
+        paired_delta_p_fav: 0.0052389467477195195
+        delta_p_fav_full: 0.0052389467477195195
+        delta_p_draw_full: 0.00013045484298969748
+        delta_p_fav_3h: null
+        euro_dispersion_pp: 1.64
+        ah_line_shift: 0
+        ou_line_shift: 0
+        fav_side: home
+        missing_features:
+        - delta_p_fav_3h
+        - lead_lag_gap
+        - sporttery_scissors_gap
+        - ou_water_cooling
+    data_ref:
+      ontology_version: ontology_v10
+      evo_task_id: task_4b14061ade5449d88f41353deb5e3463
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 21
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 19
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2026-12-12/3013797.db
+      db_sha256: 5AA9512EE3250A83630C5BBA089CB54274254B7485BFAC72E27FF0B236CAAC4B
+      odds_cutoff: '2026-12-12T22:17:35+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "比赛信息", table: "球队基本情况", expected_rows: 1, observed_rows: 1, state: "present", event_id: "ev_preonly_q1", count_event_id: "ev_preonly_q1", result: "ok; truncated=false" }
+        - { dimension: "伤停", table: "球队基本情况", expected_rows: 9, observed_rows: 9, state: "present", event_id: "ev_preonly_q1", count_event_id: "ev_preonly_q1", result: "ok; truncated=false" }
+        - { dimension: "阵容", table: "球队基本情况", expected_rows: 45, observed_rows: 45, state: "present", event_id: "ev_preonly_q1", count_event_id: "ev_preonly_q1", result: "ok; truncated=false" }
+        - { dimension: "欧指全名册", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "ev_preonly_q2", count_event_id: "ev_preonly_q2", result: "ok; truncated=false" }
+        - { dimension: "全机构开球前变盘", table: "欧指变盘", expected_rows: 890, observed_rows: 890, state: "present", event_id: "ev_preonly_q2", count_event_id: "ev_preonly_q2", result: "ok; truncated=false" }
+        - { dimension: "主盘外骨架，静态更新超出时间范围不作报价", table: "亚盘", expected_rows: 7, observed_rows: 7, state: "present", event_id: "ev_preonly_q3", count_event_id: "ev_preonly_q3", result: "ok; truncated=false" }
+        - { dimension: "时序", table: "亚盘变盘", expected_rows: 322, observed_rows: 322, state: "present", event_id: "ev_preonly_q3", count_event_id: "ev_preonly_q3", result: "ok; truncated=false" }
+        - { dimension: "关键帧", table: "亚盘变盘", expected_rows: 32, observed_rows: 32, state: "present", event_id: "ev_preonly_q5", count_event_id: "ev_preonly_q5", result: "ok; truncated=false" }
+        - { dimension: "主盘外骨架，静态更新超出时间范围不作报价", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "ev_preonly_q4", count_event_id: "ev_preonly_q4", result: "ok; truncated=false" }
+        - { dimension: "时序", table: "大小球变盘", expected_rows: 279, observed_rows: 279, state: "present", event_id: "ev_preonly_q4", count_event_id: "ev_preonly_q4", result: "ok; truncated=false" }
+        - { dimension: "关键帧", table: "大小球变盘", expected_rows: 52, observed_rows: 52, state: "present", event_id: "ev_preonly_q6", count_event_id: "ev_preonly_q6", result: "ok; truncated=false" }
+        - { dimension: "核心五家五窗关键帧", table: "欧指变盘", expected_rows: 93, observed_rows: 93, state: "present", event_id: "ev_preonly_q7", count_event_id: "ev_preonly_q7", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: completed
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3013797+2026-12-12 22:28
+        analysis_phase: live
+        odds_companies_time: 开球后发布，仅按早于开球的报价复演。此前已知赛中信息，非盲测，不计赛前战绩。欧21亚7大小7，平博欧赔末笔 20:59，进货回执 2026-12-12T22:16:21+08:00。
+        injury_source: Q1 双方各11名首发，双方各3人实质缺阵，客队3人复出不计。缺赛前时点证明，不用于定向。
+    decision:
+      context:
+        injury_verification: Q1 双方各11名首发，双方各3人实质缺阵，客队3人复出不计。缺赛前时点证明，不用于定向。
+        motivation: 常规联赛，战意未独立证实
+        not_collected: 按设计不采集
+      primary: 胜
+      secondary: 负
+      three_dimensions:
+        winner: 胜 / 负
+        margin: 主 +0.00
+        total_goals: 2球 / 3球
+      probabilities:
+        home: 0.367803
+        draw: 0.282023
+        away: 0.350173
+        source: pinnacle_177
+      confidence: 低
+      conformal:
+        status: insufficient_calibration
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.2
+        n_cal: 0
+        prediction_set: null
+        set_size: null
+        tier: null
+        q_hat_lac: null
+        mondrian_draw_alert: false
+        venn_abers_status: unready
+        venn_abers_p_range: null
+        venn_abers_overlap: null
+        va_primary_feedback_eligible: false
+        residual_feedback_eligible: false
+        residual_health_state: CAUSAL_CUTOFF_EXCEEDED
+      tri_goals:
+        market_baseline_prob: 0.4764
+        unconditional_top1: 2球 / 3球
+        implied_total: 2.7408
+        fit_rmse: 0.00048
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7] 均势平手盘。平手全程未升档。平博主水0.90→1.06→0.88→0.92，皇冠收0.88，6/7家主低，易胜博客低。'
+      evidence: 11-30 06:04开，12-12 00:10高、20:48谷、20:59末。Δ_surge +0.16，Δ_revert -0.14，delta_w_late +0.04，same_line_trough_found。平手主公允0.952，平博0.92差−0.032，主水中位0.89差−0.062。
+    - step: 2
+      name: 欧指
+      answer: '[W2] 平博2.63/3.31/2.66→2.66/3.44/2.79。主胜去水+0.66个百分点。全期主7降7升，末段主15降4升、客0降19升。'
+      evidence: 平博客赔11-30开2.66，12-12 12:16低2.53，20:45高2.85，20:59收2.79。必发2.72→2.84，皇冠2.71→2.70。8核均值37.07%/27.14%/35.79%。体彩2.44/3.13/2.44→2.38/3.02/2.58。平博全期升主赔升平赔，体彩降主赔降平赔。
+    - step: 3
+      name: 大小球
+      answer: '[W2] 7家收2.5且大球低水，平博大0.89、小1.02，皇冠大0.90。'
+      evidence: 平博11-30大2.5水0.88，12-12 12:15升2.75，14:19回2.5大0.83，20:57大0.89。delta_over_late +0.06，same_line_trough_found，跨档不算同盘回弹。
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 常规联赛，未根据名气或积分倒推。
+      evidence: 先审欧亚与进球分布，战意不作单向调整。
+    - step: 6
+      name: 伤停
+      answer: '[W4] Q1 双方各11名首发，双方各3人实质缺阵，客队3人复出不计。缺赛前时点证明，不用于定向。'
+      evidence: 主队首发 P·拉特科夫、瑞安、巴德利、曼迪、佩雷斯、桑托斯、德拉芬特、桑切斯、罗杰布鲁格、奥拉萨加斯蒂、伊万·罗梅罗。缺阵奥里奥雷、托利安、M.桑切斯。客队首发西韦拉、安东尼奥·马丁内兹、特纳利亚、维勒·科斯基、尼古拉斯·瓦伦蒂尼、优素福、苏亚雷斯、古耶瓦拉、佩雷斯、A.布兰科、马里亚诺。缺阵M·罗德里格斯、皮尼洛斯、加尔塞斯。
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6] 欧-亚主向一致，亚-大均势与大球低水可以并存，欧-大高平赔与分胜负相符。'
+      evidence: 按Constantinou平手盘平局退本，水位比较两端，不能单独排除平局。平手主公允0.952，平博0.92差−0.032，主水中位0.89差−0.062。
+    - step: 8
+      name: 变动
+      answer: 比较三盘反转及其他解释。主水回落但谷后反抽0.04，末水高于初值，完整震仓条件未满足。平手有六家主低，未升档不构成深盘出货。
+      evidence: 平博客赔11-30开2.66，12-12 12:16低2.53，20:45高2.85，20:59收2.79。必发2.72→2.84，皇冠2.71→2.70。8核均值37.07%/27.14%/35.79%。7家收2.5且大球低水，平博大0.89、小1.02，皇冠大0.90。
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7] 均势盘。三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。'
+      evidence: 平手主公允0.952，平博0.92差−0.032，主水中位0.89差−0.062。主队未形成让步，客队胜率很接近，可能反客为主。
+    - step: 10
+      name: 风险
+      answer: 胜平负首选胜、次选负，主 +0.00，低信心。开球后发布，仅按早于开球的报价复演。此前已知赛中信息，非盲测，不计赛前战绩。
+      evidence: 三盘联合反演相邻档 2球 / 3球，无条件概率 0.4764。平手条件后验缺失，未补造。
+    mechanism:
+      graph_genes: '[欧亚背离高位出货型] | 演绎链：平手有六家主低，未升档不构成深盘出货。'
+      contract_card:
+        selection_and_exclusion: 三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。
+        key_decision: 三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。
+        bookmaker_hypothesis: '[W5] 假设，缺注额账本。主水回落后小幅反抽，可能在均势盘分散对主队的押注。'
+        competing_explanation: 主队未形成让步，客队胜率很接近，可能反客为主。
+        net_payout_logic: 净负担由赔率与筹码集中度共同决定，平手走水不证明平局最省赔付。
+        evo_block: 体彩2.44/3.13/2.44→2.38/3.02/2.58。平博全期升主赔升平赔，体彩降主赔降平赔。仅外围八家去水，校准样本为零，残差越界未启用。
+        derivation_chain: 平手全程未升档。平博主水0.90→1.06→0.88→0.92，皇冠收0.88，6/7家主低，易胜博客低。平博2.63/3.31/2.66→2.66/3.44/2.79。主胜去水+0.66个百分点。全期主7降7升，末段主15降4升、客0降19升。7家收2.5且大球低水，平博大0.89、小1.02，皇冠大0.90。三组欧指主胜居首，六家平手主低支持主胜。主客差仅1.76个百分点，末段回水使客胜仍有竞争力。五家平赔均值3.48且大球低水，平局排第三。
+    falsifiers:
+    - id: F1
+      statement: 平手水位优势不持续
+      metric: 同档低水家数
+      trigger: 开球前最后报价多数转为对侧低水
+      deadline: 2026-12-12 21:00前
+      source: Q3/Q5
+    - id: F2
+      statement: 欧指未获同向支持
+      metric: 八核去水均值
+      trigger: 同一取价范围的均值由对侧独赢居首
+      deadline: 2026-12-12 21:00前
+      source: Q2/Q7 + OO-EPC
+    premortem:
+      failed_because: 这场比赛最后输了，是因为主队未形成让步，客队胜率很接近，可能反客为主。

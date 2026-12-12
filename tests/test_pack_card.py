@@ -756,7 +756,7 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
 
         conn = _build_synthetic_seven_table_db()
         try:
-            # Verify exact column names + pinned golden values for prematch and live
+            # Publishing after kickoff must still use only pre-kickoff quotes.
             for phase, cutoff in (("prematch", "2026-11-15T21:21:00+08:00"), ("live", "2026-11-15T22:30:00+08:00")):
                 cur_results = []
                 for idx, sql in enumerate(blocks):
@@ -799,14 +799,18 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     self.assertGreater(len(q7_177), 5)
                     self.assertLess(len(q7_177), 34)
                 else:
-                    # Live phase picks up '滚' rows & >= 22:00 euro rows
-                    q3_live = {r[0]: dict(zip(cur_results[2][0], r)) for r in cur_results[2][1]}
-                    self.assertEqual(q3_live[47]["当前阶段变盘次数"], 1)
-                    self.assertEqual(q3_live[47]["最新距开球h"], -0.2)
+                    # Keep the last pre-kickoff quote and exclude in-play records in all markets.
+                    self.assertEqual(next(r for r in cur_results[1][1] if r[1] == 177)[7:10], (3.25, 3.12, 2.45))
+                    for idx, col in ((2, 19), (3, 17), (4, 2), (5, 2), (6, 3)):
+                        times = [r[col] for r in cur_results[idx][1] if r[col]]
+                        self.assertTrue(times, f"Q{idx + 1} dropped all pre-kickoff rows")
+                        self.assertLess(max(times), "2026-11-15 22:00")
+                    self.assertEqual(next(r for r in cur_results[2][1] if r[0] == 47)[21:23], (0.81, 1.10))
 
                 if len(old_blocks) == 7:
                     for idx, old_sql in enumerate(old_blocks):
-                        oq = old_sql.replace("{evidence_cutoff_at}", cutoff).replace("{analysis_phase}", phase)
+                        # The reference path for both delivery times is the pre-match filter.
+                        oq = old_sql.replace("{evidence_cutoff_at}", cutoff).replace("{analysis_phase}", "prematch")
                         ocur = conn.execute(oq)
                         ocols = [d[0] for d in ocur.description]
                         orows = ocur.fetchall()
