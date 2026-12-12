@@ -6,7 +6,7 @@ metadata: { "emoji": "📋" }
 
 # 赛后复盘与 Evo 环境总控（post-review）
 
-> **工位定位**：独揽 **M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件负责模式分流、闭环门禁与九步路由；算子与模板按需单次读取 `references/01`、`02`、`03`、`04`（无人工确认口令门禁）。
+> **工位定位**：独揽 **M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件负责模式分流、闭环门禁与九步路由；算子与模板按需单次读取 `references/01`、`02`、`03`、`04`。常规复盘自动执行，稳定战法正文修订走步骤 8.5.1 审批。
 
 **术语**：`OO-EPC` = Goto (2026) 欧指等利润去水概率；`CORP` = Dimitriadis 校准/可靠性分解（`Brier = MCB - DSC + UNC`）；`认知契约卡` = 赛前冻结的 `data/{销售日}/cards/{matchId}.yaml`（`<=2026-11-24` 历史旧日只读兼容 `journal.md ## 深度分析`）；`三端` = 胜/平/负；`探针` = EvoOntology 只读身份查询。
 
@@ -15,7 +15,7 @@ metadata: { "emoji": "📋" }
 | 模式 / 阶段 | 做什么 | 按需参考册 | 失败 / 禁令动作 |
 |---|---|---|---|
 | **M1：赛前 Evo 环境** | 阶段 1→2 单写者 `meta.md` 查重、批前 `1x validate_semantics`、直连 `data/{销售日}/{matchId}.db`、跑 `ev_m1_probe`、签发 `task_id` | `references/03-巡检与Evo环境.md` | 探针未过严禁进入 `deep-analysis`；不读推演、不写推荐 |
-| **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、贝叶斯/e-进程体检 + 21 天日落 | `references/01-论文与庄家复盘.md` | 缺卡或无官方轨迹 → 置顶 `🚨 赛前推演漏场红线报警`，标 `[赛前未推演/不可评分]`；未中首选缺带 `source_location` 论文原句拒收 |
+| **M2：步骤 1～4.6** | Aiyer 先审过程与反证、消费 Mode 3 赛果、盘口结算、CORP 分解、庄家 4a–4d 起底、反事实、贝叶斯/e-进程体检 + 21 天日落 | `references/01-论文与庄家复盘.md` | 漏场按步骤 1 报警，缺证、冲突按步骤 5 分列。未中首选缺带 `source_location` 论文原句拒收 |
 | **M2：步骤 5～8** | 当日与累计差量统计、满 20 场策略观察、置顶法定 8 列表报告、单写者更新 `meta.md` 业务区与 `04` 总表 | `references/02-报告与记忆.md` + `references/04-累计战绩与复盘总表.md` | 表头单向引用 `skills/recommendation/SKILL.md §2`；严禁增设表二或重复加账 |
 | **M2：步骤 8.5 & 巡检** | Wiki OKF v0.3 沉淀、Graphify 图谱同步、Trajectory 验真、`evolution_status` 自进化门禁、三大心跳巡检补漏 | `references/03-巡检与Evo环境.md` | 严守 Eye & Camera Invariant；禁止将胜负战法或死尺子写入 `.evoontology` |
 
@@ -39,16 +39,16 @@ metadata: { "emoji": "📋" }
 ### 步骤 1：读取推荐记录与全量 1:1 漏场红线拦截
 
 1. 读取 `data/{销售日}/meta.md` 的 `## 推荐` / `## 推荐（*）`（`<=2026-11-24` 历史旧日若 `meta.md` 无业务段则只读回退 `journal.md`）与 `data/{销售日}/cards/{matchId}.yaml`（历史旧日无 `cards/` 时退回 `journal.md ## 深度分析`），并纳入前 3 天 `### 待复盘` 场次（补复盘计入原推荐日并替换旧贡献，严禁重复入账）。
-2. **当日及前 3 天均无推荐**：告知主人无需复盘，在 `data/{销售日}/meta.md` 末尾（`<!-- SCRAPER:SCHEDULE:END -->` 下方）写入 `## 赛后复盘\n{日期} 无推荐记录，无需复盘。` 后结束。
+2. **当日及前 3 天均无推荐、无待复盘且当期无应对账场次**：告知主人无需复盘，在 `data/{销售日}/meta.md` 末尾（`<!-- SCRAPER:SCHEDULE:END -->` 下方）写入 `## 赛后复盘\n{日期} 无推荐记录，无需复盘。` 后结束。
 3. **全量 N 场 1:1 对账与红线报警（无免责候补池）**：
-   - 当期开售全部 N 场 100% 纳入【胜负平】+【让球】+【总进球数】三列对账及累计分母。
+   - 当期开售 N 场逐场展示【胜负平】【让球】【总进球数】。覆盖、可评分与同场配对分母按 [步骤 5](references/02-报告与记忆.md) 分列。
    - 若 `meta.md` 存在但缺失赛前契约卡或缺少官方 Evo/Graphify 工具轨迹，**置顶红色高危警报**：
      `> [!CAUTION] 🚨 赛前推演漏场红线报警：发现当期开售场次 {编号} {主队} vs {客队} (ID: {matchId}) 赛前未推演或缺失官方工具调用轨迹！`
-     表格标 `[赛前未推演/不可评分]`（不计入推荐分母），严禁赛后脑补预测冒领命中！
+     未推演标 `[赛前未推演/不可评分]`。有卡缺轨迹单列方法证据缺口，按步骤 5 核实原交付。严禁赛后补造预测。
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 读取 `references/01-论文与庄家复盘.md`，执行四步无损极速正道：① **1.5** 跑 `settle_day.py --phase audit`（`<5.5 KB` 严格零 `.db` 零比分盲审）+ `evolution_status`；② **2–3.6 & 4.6** 跑 `ingest_spider.py --mode scores --quiet` → `settle_day.py --phase settle`（`<8 KB` 严守零 `.db`，含半场与当日分歧快报）+ 扁平单调 `mcp/supodds-mcp` `sync_day_ledgers`（1 调完成 Conformal + Bayesian + `.db` 10 维三盘特征入库与 `market_vector_drift_warnings` 抽核 + 阻尼残差重训 + 全量 `N` 场双轨 A/B 主账与 `high_conviction_track` 只读辅账 + CORP `MCB/DSC` 三元防劣化健康体检）；③ **4a–4.5** 精读全部 `deep_review_cards[]`（**1X2 或亚盘任一未中场**）完整卡 + 完整直读 `nineteen-papers-execution-matrix.md` 完成 MZ 三问/庄家五维/反事实深度诊断；④ **5–8** 将纯博弈诊断 JSON 喂给 `settle_day.py --phase render --diagnosis-stdin --apply`，过**防敷衍硬门禁**后自动贴原句并两阶段原子落盘 `meta.md` + `04` 总表。
+- 按 [论文与庄家复盘](references/01-论文与庄家复盘.md) 先跑 `settle_day.py --phase audit` 与 `evolution_status`，再取比分、`--phase settle` 核实实际交付。单次 `sync_day_ledgers` 后按 [步骤 5](references/02-报告与记忆.md) 只读回验当日三账，按 [步骤 8.5.1](references/03-巡检与Evo环境.md) 核对资格与风险。精读全部 `deep_review_cards[]` 完整卡与 `nineteen-papers-execution-matrix.md`，完成 MZ 三问、庄家五维及反事实诊断。
 
 ### 步骤 5～8：差量统计、8 列表报告与单写者落盘（归属 `references/02` & `04`）
 
@@ -60,7 +60,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 9：交互与定时推送
 
-- **交互**：首屏直出带【胜负平 + 让球 + 总进球数】三对账的标准 8 列表格，随后附精炼错因剖析与累计统计（文末签名 `足球庄家倍率精算师`）。
+- **交互**：首屏直出带【胜负平 + 让球 + 总进球数】三对账的标准 8 列表格，随后列核实覆盖、同场市场对照、次选与核心、改选净增、各层资格及告警，再附精炼错因与累计统计（文末签名 `足球庄家倍率精算师`）。
 - **定时**：只输出最终报告交调度器投递，有回执标已投递；失败首行输出 `[CRON_FAILURE]` 并列位置与待办。
 
 ## 3. 特殊场景、心跳巡检与单写者边界

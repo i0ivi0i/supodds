@@ -96,12 +96,185 @@ class TestConformalEngine(unittest.TestCase):
                 "sales_date": dt.strftime("%Y-%m-%d"),
                 "kickoff_at": dt.isoformat(),
                 "cutoff_time": (dt - timedelta(hours=3)).isoformat(),
+                "result_available_at": (dt + timedelta(hours=2)).isoformat(),
                 "league": "测试甲",
                 "probs": probs,
                 "outcome": outcome,
                 "source_card": f"data/{dt.strftime('%Y-%m-%d')}/cards/{3000000 + i}.yaml",
             })
         return recs
+
+    @classmethod
+    def _oos_rows(cls, n=70, source="residual"):
+        rows = cls._make_records(n, probs_fn=lambda i: [0.43, 0.34, 0.23], outcome_fn=lambda i: "DDDHA"[i % 5])
+        for row in rows:
+            row.update(score_source=source, strategy_version="v1", eligible=False, oos=True,
+                       train_until="2026-09-30T12:00:00+08:00" if source == "residual" else None)
+        return rows
+
+    def test_va_oos_separates_sources_and_versions_and_freezes_inner_fit(self) -> None:
+        candidate = _MOD.ConformalEngine.calibration_candidate
+        cutoff = "2026-12-01T12:00:00+08:00"
+        probs = [0.43, 0.34, 0.23]
+        rows = self._oos_rows()
+        market = [dict(r, outcome="H") for r in self._oos_rows(source="market")]
+        result = candidate(probs, rows, cutoff, "residual", "v1")
+        self.assertTrue(result["available"], result)
+        self.assertEqual(result["source"], "residual")
+        self.assertEqual(result["n_cal"], 70)
+        shift = result["va_mondrian_logit_shift"]
+        self.assertAlmostEqual(sum(shift), 0.0)
+        self.assertGreater(shift[1], 0)
+        self.assertLess(shift[0], 0)
+        self.assertLessEqual(max(map(abs, shift)), result["frozen_params"]["shift_cap"] + 1e-12)
+        self.assertEqual(result["frozen_params"]["n_rolling_eval"], 20)
+        self.assertEqual(result["diagnostics"]["eligible_count"], 0)
+        other = [dict(r, strategy_version="v2", outcome="A") for r in rows]
+        dirty = list(reversed(rows + rows + market + other))
+        self.assertEqual(result, candidate(probs, dirty, cutoff, "residual", "v1"))
+        alt = candidate([0.62, 0.24, 0.14], rows, cutoff, "residual", "v1")
+        self.assertEqual(alt["frozen_params"], result["frozen_params"])
+        self.assertNotEqual(alt["va_mondrian_logit_shift"], shift)
+        market_only = candidate(probs, dirty, cutoff, "market", "v1")
+        self.assertTrue(market_only["available"])
+        self.assertGreater(market_only["va_mondrian_logit_shift"][0], 0)
+        self.assertEqual(market_only, candidate(probs, market, cutoff, "market", "v1"))
+
+    def test_va_oos_rejects_mismatched_unproven_and_late_records(self) -> None:
+        candidate = _MOD.ConformalEngine.calibration_candidate
+        rows = self._oos_rows()
+        cutoff = "2026-12-01T12:00:00+08:00"
+        probs = [0.43, 0.34, 0.23]
+        for patch in ({"oos": False}, {"oos": "true"}, {"eligible": None}, {"score_source": "market"},
+                      {"known_answer_replay": True}, {"strategy_version": "v2"}, {"train_until": None},
+                      {"train_until": "2026-11-30T00:00:00+08:00"}, {"cutoff_time": None},
+                      {"result_available_at": None}, {"result_available_at": "2026-12-01T09:00:01+08:00"}):
+            with self.subTest(patch=patch):
+                bad = [dict(r, **patch) for r in rows]
+                result = candidate(probs, bad, cutoff, "residual", "v1")
+                self.assertFalse(result["available"])
+                self.assertEqual(result["n_cal"], 0)
+                self.assertTrue(result["reason"])
+                self.assertEqual(result["va_mondrian_logit_shift"], [0.0] * 3)
+        short = candidate(probs, rows[:55], cutoff, "residual", "v1")
+        self.assertFalse(short["available"])
+        self.assertIsNotNone(short["diagnostics"]["intervals_1x2"])
+        self.assertEqual(short["va_mondrian_logit_shift"], [0.0] * 3)
+        self.assertFalse(candidate([math.inf, 0.4, 0.6], rows, cutoff, "residual", "v1")["available"])
+        future = dict(rows[0], match_id="late", result_available_at="2026-12-01T09:00:01+08:00")
+        baseline = candidate(probs, rows, cutoff, "residual", "v1")
+        for outcome in "HDA":
+            self.assertEqual(baseline, candidate(probs, rows + [dict(future, outcome=outcome)], cutoff, "residual", "v1"))
+
+    def test_unhelpful_inner_calibration_stays_zero_despite_historical_grants(self) -> None:
+        rows = [dict(r, eligible=True, outcome="D" if i < 50 else "H")
+                for i, r in enumerate(self._oos_rows())]
+        result = _MOD.ConformalEngine.calibration_candidate(
+            rows[0]["probs"], rows, "2026-12-01T12:00:00+08:00", "residual", "v1")
+        self.assertEqual(result["diagnostics"]["eligible_count"], len(rows))
+        self.assertFalse(result["available"])
+        self.assertEqual(result["reason"], "ZERO_CALIBRATION_WEIGHT")
+        self.assertEqual(result["frozen_params"]["reliability"], 0.0)
+        self.assertEqual(result["va_mondrian_logit_shift"], [0.0] * 3)
+
+    def test_va_inner_folds_use_prediction_cutoff_and_first_known_result(self) -> None:
+        rows = self._oos_rows(60)
+        rows[49]["result_available_at"] = "2026-10-26T12:00:01+08:00"
+        self.assertEqual(_MOD.ConformalEngine._rolling_va_causal_eval(rows, 50), (9, None, None))
+        rows[49]["result_available_at"] = "2026-10-26T04:00:00Z"
+        self.assertEqual(_MOD.ConformalEngine._rolling_va_causal_eval(rows, 50)[0], 10)
+        rows[50]["cutoff_time"] = "2026-10-26T14:59:59+08:00"
+        self.assertEqual(_MOD.ConformalEngine._rolling_va_causal_eval(rows, 50), (9, None, None))
+
+    def test_ledger_preserves_source_and_first_available_time_and_isolates_aci(self) -> None:
+        engine = _MOD.ConformalEngine
+        rows = self._oos_rows(23, "market")
+        rows[20].update(result_available_at="2026-12-01T09:00:01+08:00", frozen_prediction_set=["H"])
+        rows[21]["result_available_at"] = None
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "cal.jsonl"
+            engine.record_outcomes(rows + self._oos_rows(23), str(ledger))
+            rerun = dict(rows[20], result_available_at="2026-10-11T20:00:00+08:00")
+            self.assertEqual(engine.record_outcomes([rerun], str(ledger))["added_count"], 0)
+            stored, err = engine.load_ledger(ledger)
+            self.assertIsNone(err)
+            self.assertEqual(len(stored), 46)
+            market = [r for r in stored if r["score_source"] == "market"]
+            for key in ("cutoff_time", "result_available_at", "strategy_version", "oos", "eligible", "train_until"):
+                self.assertEqual(market[20][key], rows[20][key])
+            self.assertEqual(market[22]["alpha_used"], 0.2)
+            result = engine.predict_1x2([0.43, 0.34, 0.23], "2026-12-01T12:00:00+08:00", ledger_path=str(ledger))
+            self.assertEqual(result["n_cal"], 21)
+            self.assertFalse(result["venn_abers"]["va_primary_feedback_eligible"])
+
+    def test_bootstrap_preserves_clocks_and_oos_streams(self) -> None:
+        from unittest.mock import patch
+
+        engine = _MOD.ConformalEngine
+        records = self._make_records(2)
+        first = records[0]
+        frozen = self._oos_rows(1)[0]
+        cards = [(r["match_id"], r["sales_date"], datetime.fromisoformat(r["kickoff_at"]),
+                  datetime.fromisoformat(r["cutoff_time"]), {"league": r["league"]}, {},
+                  {"data_ref": {"odds_cutoff": r["cutoff_time"]}}, r["probs"], r["outcome"]) for r in records]
+        with tempfile.TemporaryDirectory() as td, patch.object(engine, "_iter_settled_prematch_cards", return_value=cards):
+            ledger = pathlib.Path(td) / "cal.jsonl"
+            engine.record_outcomes([first, frozen], str(ledger))
+            self.assertEqual(engine.bootstrap_from_repo(td, str(ledger))[0], 3)
+            rows, err = engine.load_ledger(ledger)
+            self.assertIsNone(err)
+            by_key = {engine._record_key(r): r for r in rows}
+            self.assertEqual(by_key[engine._record_key(frozen)]["probs"], frozen["probs"])
+            self.assertEqual(by_key[engine._record_key(first)]["result_available_at"], first["result_available_at"])
+            new = by_key[engine._record_key(records[1])]
+            self.assertEqual(new["cutoff_time"], records[1]["cutoff_time"])
+            self.assertNotIn("oos", new)
+            self.assertIsNone(new["result_available_at"])
+            engine.bootstrap_from_repo(td, str(ledger))
+            self.assertEqual(engine.load_ledger(ledger)[0], rows)
+
+    def test_new_version_cannot_backdate_a_known_label(self) -> None:
+        engine = _MOD.ConformalEngine
+        record = self._oos_rows(1)[0]
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "cal.jsonl"
+            engine.record_outcomes([record], str(ledger))
+            early = dict(record, strategy_version="v2", result_available_at=record["kickoff_at"])
+            engine.record_outcomes([early], str(ledger))
+            rows, err = engine.load_ledger(ledger)
+            self.assertIsNone(err)
+            self.assertEqual([r["result_available_at"] for r in rows], [record["result_available_at"]] * 2)
+
+    def test_diagnostic_state_checks_result_clock_and_never_self_authorizes(self) -> None:
+        engine = _MOD.ConformalEngine
+        p = [0.430000111, 0.339999889, 0.23]
+        cutoff = "2026-12-01T12:00:00+08:00"
+        with tempfile.TemporaryDirectory() as td:
+            ledger = str(pathlib.Path(td) / "cal.jsonl")
+            self.assertEqual(engine.predict_1x2(p, cutoff_sales_date="2026-12-01", ledger_path=ledger)
+                             ["error"]["error_code"], "MISSING_CUTOFF")
+            state = pathlib.Path(td) / "state.json"
+            for result_at in (None, "2026-12-01T09:00:01+08:00", "2026-12-01T06:59:59+08:00"):
+                with self.subTest(result_at=result_at):
+                    state.write_text(json.dumps({"max_kickoff_at": "2026-12-01T07:00:00+08:00",
+                                                 "max_result_available_at": result_at,
+                                                 "residual_feedback_eligible": True}), encoding="utf-8")
+                    model = engine.predict_1x2(p, cutoff, ledger_path=ledger, market_features={},
+                                               residual_state_path=str(state))["residual_model"]
+                    self.assertEqual(model["status"], "causal_cutoff_fallback")
+                    self.assertFalse(model["residual_feedback_eligible"])
+                    self.assertEqual(model["residual_probs"], p)
+
+    def test_versioned_scores_require_explicit_source_and_version(self) -> None:
+        engine = _MOD.ConformalEngine
+        rows = self._oos_rows(3)
+        del rows[0]["score_source"]
+        rows[1]["strategy_version"] = 1
+        rows[2]["strategy_version"] = " "
+        with tempfile.TemporaryDirectory() as td:
+            result = engine.record_outcomes(rows, str(pathlib.Path(td) / "cal.jsonl"))
+            self.assertEqual(result["added_count"], 0)
+            self.assertEqual([r["reason"] for r in result["skipped"]], ["INVALID_OOS_SCORE"] * 3)
 
     def test_happy_path_sets_and_venn_abers_bounds(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -140,6 +313,8 @@ class TestConformalEngine(unittest.TestCase):
                 "match_id": "3999001",
                 "sales_date": "2026-10-20",
                 "kickoff_at": "2026-10-20T20:00:00+08:00",
+                "cutoff_time": "2026-10-20T17:00:00+08:00",
+                "result_available_at": "2026-10-20T22:00:00+08:00",
                 "league": "测试甲",
                 "probs": [0.90, 0.06, 0.04],
                 "outcome": "A",
@@ -229,6 +404,7 @@ class TestConformalEngine(unittest.TestCase):
                 m["sales_date"] = dt.strftime("%Y-%m-%d")
                 m["kickoff_at"] = dt.isoformat()
                 m["cutoff_time"] = (dt - timedelta(hours=3)).isoformat()
+                m["result_available_at"] = (dt + timedelta(hours=2)).isoformat()
                 m["probs"] = [0.85, 0.10, 0.05]
                 m["prediction_set"] = ["H"]
             res_miss = _MOD.conformal_record_outcomes(list(reversed(misses)), ledger_path=str(ledger))
@@ -574,7 +750,7 @@ class TestConformalEngine(unittest.TestCase):
                 lo, hi = va["intervals_1x2"][c]
                 self.assertTrue(0.0 < lo <= hi < 1.0)
 
-    def test_va_unsmoothed_happy_path_reversal_and_self_gate_ae1(self) -> None:
+    def test_va_unsmoothed_reversal_is_diagnostic_only(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             ledger = pathlib.Path(td) / "reversal.jsonl"
             # Systematically overestimates H (0.43) and underestimates D (0.34): realized 20% H, 60% D, 20% A
@@ -601,7 +777,7 @@ class TestConformalEngine(unittest.TestCase):
             self.assertLessEqual(va["va_rolling_brier_delta"], 0.0)
             self.assertLessEqual(va["va_rolling_logloss_delta"], 0.0)
             self.assertTrue(va["va_strict_top1_dominance"])
-            self.assertTrue(va["va_primary_feedback_eligible"])
+            self.assertFalse(va["va_primary_feedback_eligible"])  # Only the published evaluation can authorize.
 
     def test_va_self_gate_protective_lock_brier_and_logloss_degradation(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -710,6 +886,7 @@ class TestConformalEngine(unittest.TestCase):
                 recs_simul[idx]["sales_date"] = same_ko.strftime("%Y-%m-%d")
                 recs_simul[idx]["kickoff_at"] = same_ko.isoformat()
                 recs_simul[idx]["cutoff_time"] = (same_ko - timedelta(hours=3)).isoformat()
+                recs_simul[idx]["result_available_at"] = (same_ko + timedelta(hours=2)).isoformat()
             _MOD.conformal_record_outcomes(recs_simul, ledger_path=str(ledger_simul))
             res_simul = _MOD.conformal_predict_1x2(
                 [0.43, 0.34, 0.23],
@@ -784,6 +961,7 @@ class TestBayesianTrackerEngine(unittest.TestCase):
                 "sales_date": dt.strftime("%Y-%m-%d"),
                 "kickoff_at": dt.isoformat(),
                 "cutoff_time": (dt - timedelta(hours=3)).isoformat(),
+                "result_available_at": (dt + timedelta(hours=2)).isoformat(),
                 "entity_id": entity_id,
                 "direction": "主胜",
                 "p_baseline": p_baseline,
@@ -794,6 +972,13 @@ class TestBayesianTrackerEngine(unittest.TestCase):
                 rec["entity_type"] = entity_type
             rows.append(rec)
         return rows
+
+    def test_exploration_scope_reaches_tracker(self) -> None:
+        from unittest.mock import patch
+        with patch.object(_MOD.BayesianTrackerEngine, 'select_playbooks', return_value={}) as select:
+            _MOD.bayesian_select_playbooks(['H8'], mode='contextual_ts', confidence='LOW', high_conviction_eligible=False)
+            self.assertEqual(select.call_args.kwargs['confidence'], 'LOW')
+            self.assertIs(select.call_args.kwargs['high_conviction_eligible'], False)
 
     def test_beta_math_closed_forms(self) -> None:
         self.assertAlmostEqual(_MOD.regularized_incomplete_beta(0.3, 1.0, 5.0), 1.0 - (0.7 ** 5), places=9)
@@ -1095,6 +1280,16 @@ class TestBayesianTrackerEngine(unittest.TestCase):
                 }
                 self.assertTrue(expected_keys.issubset(ent.keys()))
                 self.assertEqual(ent["advisory_status"], "PROMOTE_RECOMMENDED")
+
+                from arbiter_samples import request
+                from engines.arbiter import verify_receipt
+                args = request()
+                call = _rpc({'jsonrpc':'2.0', 'id':5, 'method':'tools/call',
+                             'params':{'name':'arbitrate_primary_1x2', 'arguments':args}}, expect_id=5)
+                result = json.loads(call['result']['content'][0]['text'])
+                self.assertEqual(verify_receipt(result, **args), [])
+                self.assertEqual(result['recommended_primary'], 'H')
+                self.assertTrue(verify_receipt(result, **dict(args, db_sha256='b'*64)))
             finally:
                 if proc.stdin:
                     proc.stdin.close()
@@ -1546,14 +1741,17 @@ class TestSyncDayLedgers(unittest.TestCase):
             self.assertIsNotNone(ab["va_calibrated_logloss"])
             self.assertIsNotNone(ab["residual_brier"])
             self.assertIsNotNone(ab["residual_logloss"])
-            self.assertLess(ab["delta_brier"], 0.0)
-            self.assertLess(ab["delta_logloss"], 0.0)
+            # Historical probabilities are diagnostic only, with no frozen fusion or new core grant.
+            self.assertIsNone(ab["delta_brier"])
+            self.assertIsNone(ab["delta_logloss"])
+            self.assertEqual(ab["verified"], 0)
+            self.assertEqual(ab["flip_net_gain"], 1)
 
             hc = ab["high_conviction_track"]
-            self.assertEqual(hc["n_hc"], 2)
-            self.assertAlmostEqual(hc["coverage_ratio"], round(2 / 3, 4), places=4)
-            self.assertEqual(hc["hc_primary_hit_rate"], 1.0)
-            self.assertIsNotNone(hc["hc_brier"])
+            self.assertEqual(hc["n_hc"], 0)
+            self.assertEqual(hc["coverage_ratio"], 0)
+            self.assertIsNone(hc["hc_primary_hit_rate"])
+            self.assertIsNone(hc["hc_brier"])
 
             # Verify conformal ledger rows persisted enrichment fields cleanly
             c_rows, _ = _MOD.ConformalEngine.load_ledger(root / "data" / "conformal_calibration.jsonl")
@@ -1561,11 +1759,12 @@ class TestSyncDayLedgers(unittest.TestCase):
             self.assertEqual(by_mid["4010001"]["actual_1x2_primary"], "D")
             self.assertFalse(by_mid["4010001"]["high_conviction"])
             self.assertEqual(by_mid["4010001"]["context_bucket"], "top5:even_shallow")
-            self.assertTrue(by_mid["4010002"]["high_conviction"])
-            self.assertTrue(by_mid["4010003"]["high_conviction"])
+            self.assertFalse(by_mid["4010002"]["high_conviction"])
+            self.assertFalse(by_mid["4010003"]["high_conviction"])
+            self.assertEqual({r['settlement_status'] for r in c_rows}, {'legacy_unverified'})
             self.assertEqual(by_mid["4010001"]["residual_probs"], [0.3, 0.5, 0.2])
 
-    def test_sync_day_ledgers_db_drift_check_and_damped_residual_retrain(self) -> None:
+    def test_sync_day_ledgers_db_drift_and_legacy_quarantine(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = pathlib.Path(td)
             self._build_fixture_repo(root)
@@ -1604,7 +1803,7 @@ class TestSyncDayLedgers(unittest.TestCase):
                 ou_line="2.5",
             )
 
-            # Seed 80 historical residual_features rows in isolated tmp root so active_dim == 8 activates
+            # 80 old rows lack verified evidence. They cannot activate a new strategy.
             rf_path = root / "data" / "residual_features.jsonl"
             rs_path = root / "data" / "residual_model_state.json"
             base_dt = datetime(2026, 9, 1, 18, 0, tzinfo=timezone(timedelta(hours=8)))
@@ -1652,20 +1851,12 @@ class TestSyncDayLedgers(unittest.TestCase):
             self.assertEqual(len(rf_rows), 82)
             self.assertTrue(rs_path.is_file())
             state1 = json.loads(rs_path.read_text(encoding="utf-8"))
-            self.assertEqual(state1["n_train"], 82)
-            self.assertEqual(state1["active_dim"], 8)
-            self.assertEqual(state1["damping_eta"], 1.0)
-
-            rh = r1["residual_health"]
-            self.assertEqual(rh["active_dim"], 8)
-            self.assertIsNotNone(rh["selected_lambda"])
-            self.assertIn(
-                rh["health_state"],
-                ("CONVERGED_HEALTHY", "OVERFITTING_SIGNAL", "UNDERFITTING_SIGNAL", "PARAM_OSCILLATION_ALERT"),
-            )
-            self.assertIsNotNone(rh["mcb_dsc_summary"])
-            self.assertIn("mcb_delta", rh["mcb_dsc_summary"])
-            self.assertIn("dsc_delta", rh["mcb_dsc_summary"])
+            self.assertEqual(state1['n_train'],0)
+            self.assertEqual(state1['publication']['n_wf'], 2)
+            self.assertEqual(state1['active_dim'],0)
+            self.assertEqual(sum(state1['publication']['coverage']['rejected'].values()),82)
+            self.assertEqual(r1['residual_health']['health_state'],'INSUFFICIENT_EVIDENCE')
+            self.assertFalse(state1['residual_feedback_eligible'])
 
             # Repeat call on same day is idempotent (no duplicate features, no spurious damping)
             r1_dup = _MOD.sync_day_ledgers("2026-11-26", str(root), as_of="2026-11-27T04:00:00Z")
@@ -1673,9 +1864,9 @@ class TestSyncDayLedgers(unittest.TestCase):
             rf_rows_dup = [json.loads(l) for l in rf_path.read_text(encoding="utf-8").splitlines() if l.strip()]
             self.assertEqual(len(rf_rows_dup), 82)
             state1_dup = json.loads(rs_path.read_text(encoding="utf-8"))
-            self.assertEqual(state1_dup["damping_eta"], 1.0)
+            self.assertEqual(state1_dup['publication']['generation'],state1['publication']['generation'])
 
-            # Next day adds 1 new .db -> triggers damped online update (damping_eta < 1.0)
+            # Another historical row increases diagnostic coverage only.
             day2 = root / "data" / "2026-11-27"
             cards2 = day2 / "cards"
             cards2.mkdir(parents=True)
@@ -1711,9 +1902,10 @@ class TestSyncDayLedgers(unittest.TestCase):
             r2 = _MOD.sync_day_ledgers("2026-11-27", str(root), as_of="2026-11-28T04:00:00Z")
             self.assertEqual(r2["status"], "ok")
             state2 = json.loads(rs_path.read_text(encoding="utf-8"))
-            self.assertEqual(state2["n_train"], 83)
-            self.assertLess(state2["damping_eta"], 1.0)
-            self.assertGreaterEqual(state2["param_drift_l2"], 0.0)
+            self.assertEqual(state2['n_train'],0)
+            self.assertEqual(state2['publication']['n_wf'], 3)
+            self.assertEqual(sum(state2['publication']['coverage']['rejected'].values()),83)
+            self.assertFalse(state2['residual_feedback_eligible'])
 
     def test_residual_canonical_fav_draw_dog_frame_avoids_home_away_cancellation(self) -> None:
         from engines.residual_model import fit_residual_model, is_ml_available, predict_residual_1x2

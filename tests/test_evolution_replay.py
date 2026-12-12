@@ -8,13 +8,14 @@ Strict isolation invariants:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import pathlib
 import subprocess
 import sys
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any, Dict, List, Tuple
 
 import pytest
@@ -25,9 +26,11 @@ if str(SUPODDS_ROOT) not in sys.path:
     sys.path.insert(0, str(SUPODDS_ROOT))
 
 from engines.bayesian import BayesianTrackerEngine  # noqa: E402
-from engines.common import CLASSES, load_ledger, parse_timestamp  # noqa: E402
+from engines.common import CLASSES, atomic_write_ledger, instant, load_ledger, parse_timestamp  # noqa: E402
 from engines.conformal import ConformalEngine  # noqa: E402
-from engines.diagnostics import HEALTH_STATES  # noqa: E402
+from engines import qualification as q  # noqa: E402
+sys.path.insert(0, str(SUPODDS_ROOT / 'tests'))
+from arbiter_samples import samples  # noqa: E402
 from engines.residual_model import load_residual_state, predict_residual_1x2  # noqa: E402
 from engines.walkforward import (  # noqa: E402
     bootstrap_residual_state,
@@ -51,8 +54,8 @@ def _multiclass_logloss(probs: List[float], outcome: str) -> float:
     return -math.log(max(float(probs[y_idx]), 1e-15))
 
 
-def _snapshot_db_files(data_root: pathlib.Path) -> Tuple[Dict[str, Tuple[int, int]], List[str]]:
-    stats: Dict[str, Tuple[int, int]] = {}
+def _snapshot_db_files(data_root: pathlib.Path) -> Tuple[Dict[str, Tuple[int, int, str]], List[str]]:
+    stats: Dict[str, Tuple[int, int, str]] = {}
     sidecars: List[str] = []
     for p in sorted(data_root.rglob("*.db*")):
         rel = p.relative_to(data_root).as_posix()
@@ -60,7 +63,8 @@ def _snapshot_db_files(data_root: pathlib.Path) -> Tuple[Dict[str, Tuple[int, in
             sidecars.append(rel)
         elif p.suffix == ".db":
             st = p.stat()
-            stats[rel] = (st.st_mtime_ns, st.st_size)
+            with p.open('rb') as db:
+                stats[rel] = (st.st_mtime_ns, st.st_size, hashlib.file_digest(db, 'sha256').hexdigest())
     return stats, sidecars
 
 
@@ -87,7 +91,24 @@ def _walkforward_bundle() -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-def test_causal_123_replay_brier_logloss_and_no_leak() -> None:
+@pytest.fixture
+def calibration_ledger(tmp_path):
+    rows = []
+    for i in range(120):
+        ko = datetime.fromisoformat('2026-10-01T18:00:00+08:00') + timedelta(hours=i*8)
+        side = i % 3
+        probs = [.1, .1, .1]
+        probs[side] = .8
+        rows.append(dict(match_id=str(4000000+i), sales_date=ko.date().isoformat(), kickoff_at=ko.isoformat(),
+                         cutoff_time=(ko-timedelta(hours=4)).isoformat(), result_available_at=(ko+timedelta(hours=2)).isoformat(),
+                         score_source='market', strategy_version='v1', eligible=False, oos=True, train_until=None,
+                         probs=probs, outcome=CLASSES[(side + int(i % 7 == 0)) % 3]))
+    path = tmp_path / 'calibration.jsonl'
+    atomic_write_ledger(path, rows)
+    return str(path)
+
+
+def test_causal_123_replay_brier_logloss_and_no_leak(calibration_ledger) -> None:
     """Replay real conformal (>=123) & bayesian (>=372) ledgers causally; verify zero leak & Brier/LogLoss guard."""
     c_rows, c_err = load_ledger(CONFORMAL_LEDGER)
     assert c_err is None
@@ -105,11 +126,11 @@ def test_causal_123_replay_brier_logloss_and_no_leak() -> None:
         assert ct < ko, f"Bayesian row {br.get('match_id')} violates cutoff_time < kickoff_at"
 
     # Spot-check Bayesian select_playbooks causal isolation on an interior cutoff
-    mid_row = c_rows[len(c_rows) // 2]
+    mid_row = b_rows[len(b_rows) // 2]
     sel = BayesianTrackerEngine.select_playbooks(
         candidate_ids=["playbooks/price-over-handicap.md", "playbooks/reverse-inducement.md"],
         context_bucket="top5:mid",
-        cutoff_time=str(mid_row["kickoff_at"]),
+        cutoff_time=str(mid_row["cutoff_time"]),
         ledger_path=str(BAYESIAN_LEDGER),
         mode="advisory_lookup",
     )
@@ -119,9 +140,9 @@ def test_causal_123_replay_brier_logloss_and_no_leak() -> None:
     extreme_res = ConformalEngine.predict_1x2(
         probs=[0.015, 0.055, 0.93],
         cutoff_time="2026-12-08T12:00:00+08:00",
-        ledger_path=str(CONFORMAL_LEDGER),
+        ledger_path=calibration_ledger,
     )
-    assert extreme_res["status"] == "ok"
+    assert extreme_res["status"] == "ok" and extreme_res['n_cal'] == 120
     va_ext = extreme_res["venn_abers"]
     assert va_ext["status"] == "ok"
     assert va_ext["va_calibrated_probs"] is not None
@@ -137,26 +158,34 @@ def test_causal_123_replay_brier_logloss_and_no_leak() -> None:
     gated_ll_sum = 0.0
     n_scored = 0
     n_va_ready = 0
+    n_sufficient = 0
+    n_missing_cutoff = 0
 
     for row in ordered:
-        ko_str = str(row["kickoff_at"])
-        ko_dt = parse_timestamp(ko_str)
-        assert ko_dt is not None
-
-        # Explicit zero-future-leakage check on causal calibration slice
-        priors = ConformalEngine._filter_causal(ordered, ko_dt, None)
-        deadline = ko_dt - timedelta(hours=3)
+        if row.get('score_source', 'market') != 'market':
+            continue
+        stamp = row.get('evidence_cutoff_at') or row.get('cutoff_time')
+        cutoff = instant(stamp)
+        if not cutoff:
+            n_missing_cutoff += 1
+            assert not ConformalEngine._filter_causal([row], instant(mid_row['cutoff_time']), None)
+            continue
+        assert cutoff < instant(row['kickoff_at'])
+        priors = ConformalEngine._filter_causal(ordered, cutoff, None)
+        deadline = cutoff - timedelta(hours=3)
         for pr in priors:
             p_ko = parse_timestamp(pr.get("kickoff_at"))
-            assert p_ko is not None and p_ko <= deadline
+            assert p_ko is not None and p_ko <= instant(pr['result_available_at']) <= deadline
             assert pr["match_id"] != row["match_id"]
 
         res = ConformalEngine.predict_1x2(
             probs=row["probs"],
-            cutoff_time=ko_str,
+            cutoff_time=stamp,
             ledger_path=str(CONFORMAL_LEDGER),
         )
-        assert res["status"] in ("ok", "insufficient_calibration")
+        assert res['n_cal'] <= min(150, len(priors))
+        assert res['status'] == ('ok' if res['n_cal'] >= 20 else 'insufficient_calibration')
+        n_sufficient += int(res['n_cal'] >= 50)
 
         raw_p = [float(x) for x in row["probs"]]
         raw_tot = sum(raw_p)
@@ -180,8 +209,27 @@ def test_causal_123_replay_brier_logloss_and_no_leak() -> None:
         gated_ll_sum += _multiclass_logloss(gated_p, outcome)
         n_scored += 1
 
-    assert n_scored >= 123
-    assert n_va_ready >= 50
+    assert n_scored + n_missing_cutoff == sum(r.get('score_source', 'market') == 'market' for r in ordered)
+    assert n_scored + n_missing_cutoff >= 123
+    assert n_va_ready == n_sufficient
+    if not n_scored:
+        # The historical ledger is diagnostic only. Exercise the same scoring guard on timestamped rows.
+        timed, err = load_ledger(pathlib.Path(calibration_ledger))
+        assert not err
+        for row in timed:
+            res = ConformalEngine.predict_1x2(row['probs'], cutoff_time=row['cutoff_time'], ledger_path=calibration_ledger)
+            # At 8h intervals the previous result is only 2h old at cutoff.
+            assert res['n_cal'] == max(0, n_scored - 1)
+            va = res['venn_abers']
+            n_va_ready += int(va['status'] == 'ok')
+            raw = row['probs']
+            gated = va['va_calibrated_probs'] if va.get('va_primary_feedback_eligible') else raw
+            raw_brier_sum += _multiclass_brier(raw, row['outcome'])
+            raw_ll_sum += _multiclass_logloss(raw, row['outcome'])
+            gated_brier_sum += _multiclass_brier(gated, row['outcome'])
+            gated_ll_sum += _multiclass_logloss(gated, row['outcome'])
+            n_scored += 1
+        assert n_va_ready >= 50
 
     raw_oo_epc_brier = raw_brier_sum / n_scored
     raw_oo_epc_log_loss = raw_ll_sum / n_scored
@@ -252,20 +300,22 @@ def test_walkforward_full_corpus_readonly_and_leak_free(_walkforward_bundle: Dic
     report = _walkforward_bundle["report"]
     assert report["status"] == "ok"
     assert report["n_db_total"] >= 251
-    assert report["n_wf"] >= 200
+    assert report["n_wf"] >= 240
+    assert report['n_wf'] == len({r['match_id'] for r in _walkforward_bundle['discovery']['samples']})
+    assert report['n_score_matched'] >= report['n_wf'] >= report['n_verified']
+    assert report['n_real_cutoff'] >= report['n_verified']
+    assert report['n_db_total'] == report['n_wf'] + sum(report['skipped_counts'].values())
     assert report["n_sales_dates"] >= 25
     assert report["all_folds_causal"] is True
 
     folds = report["folds"]
-    assert len(folds) == report["n_sales_dates"]
+    assert sum(f['n_test'] for f in folds) == report['n_verified']
     for fold in folds:
         assert fold["causal_ok"] is True
         if fold["n_train"] > 0:
-            tr_max = parse_timestamp(fold["train_max_kickoff"])
-            te_min = parse_timestamp(fold["test_min_kickoff"])
-            assert tr_max is not None and te_min is not None
-            assert tr_max <= te_min - timedelta(hours=3)
-            assert fold["gap_hours"] is not None and fold["gap_hours"] >= 3.0 - 1e-6
+            upper = parse_timestamp(fold['train_until'])
+            cutoff = parse_timestamp(fold['evidence_cutoff_at'])
+            assert upper <= cutoff - timedelta(hours=3)
 
     # Read-only SQLite integrity: zero -wal/-shm sidecars and zero mtime/size changes across all .db files
     assert _walkforward_bundle["before_sidecars"] == []
@@ -274,48 +324,29 @@ def test_walkforward_full_corpus_readonly_and_leak_free(_walkforward_bundle: Dic
 
 
 def test_walkforward_full_slate_dual_guard_and_high_conviction(_walkforward_bundle: Dict[str, Any]) -> None:
-    """Verify full-slate gated Brier/LogLoss non-degradation, CORP MCB/DSC identity, health state & HC track."""
-    report = _walkforward_bundle["report"]
-    assert report["walkforward_gate_passed"] is True
-
-    mkt = report["market"]
-    res_raw = report["residual_raw"]
-    res_gated = report["residual_gated"]
-    va_gated = report["va_gated"]
-
-    # Hard KD5 full-slate dual guard
-    assert res_gated["brier"] <= mkt["brier"] + 1e-12
-    assert res_gated["log_loss"] <= mkt["log_loss"] + 1e-12
-    assert va_gated["brier"] <= mkt["brier"] + 1e-12
-    assert va_gated["log_loss"] <= mkt["log_loss"] + 1e-12
-
-    # Honest raw metrics also present and finite
-    assert 0.0 < res_raw["brier"] < 2.0
-    assert 0.0 < res_raw["log_loss"] < 3.0
-    assert isinstance(res_raw["n_discordant"], int)
-    assert res_raw["e_ab_pos"] > 0.0
-
-    # Valid summed 3-class CORP MCB/DSC/UNC decomposition
-    for key in ("market", "residual_raw", "residual_gated"):
-        corp = report["corp_mcb_dsc"][key]
-        assert corp["identity_error"] < 1e-9
-        assert corp["mcb"] >= 0.0
-        assert corp["dsc"] >= 0.0
-        assert corp["unc"] > 0.0
-        assert abs(corp["brier"] - (corp["mcb"] - corp["dsc"] + corp["unc"])) < 1e-5
-
-    # Ternary health state, d=8 -> d=10 transition, and parameter drift history
-    assert report["health_state"] in HEALTH_STATES
-    assert report["dim_transition_8_to_10"] is True
-    assert report["param_drift_l2_last"] is not None
-    assert len(report["param_drift_history"]) >= 1
-
-    # Read-only high-conviction auxiliary track
-    hc = report["high_conviction_track"]
-    assert hc["n_hc"] > 0
-    assert 0.0 < hc["coverage_ratio"] < 1.0
-    assert hc["market_hit_rate"] is not None
-    assert hc["residual_gated_hit_rate"] is not None
+    """Historical market coverage cannot qualify a new decision or supply missing picks."""
+    report = _walkforward_bundle['report']
+    assert report['tracks']['core']['n_evaluable'] <= report['tracks']['actual']['n_evaluable']
+    assert report['n_verified'] + sum(report['coverage']['rejected'].values()) == report['n_wf']
+    corp = report['market_diagnostic']
+    assert corp['identity_error'] < 1e-9 and 0 < corp['brier'] < 2 and 0 < corp['log_loss'] < 3
+    assert corp['mcb'] >= 0 and corp['dsc'] >= 0 and corp['unc'] > 0
+    assert abs(corp['brier'] - (corp['mcb'] - corp['dsc'] + corp['unc'])) < 1e-9
+    for name, grade in report['qualification'].items():
+        metrics = report['tracks'][name]
+        assert metrics['flip_net_gain'] == metrics['hits'] - metrics['market_hits']
+        if not metrics['n_evaluable']:
+            assert metrics['brier_delta'] is metrics['logloss_delta'] is None
+            assert grade == 'INSUFFICIENT_EVIDENCE'
+        if grade == 'ACTIVE_ELIGIBLE':
+            assert metrics['brier_delta'] <= 0 and metrics['logloss_delta'] <= 0
+            assert metrics['ablation_gain'] > 0 and metrics['flip_net_gain'] > 0
+    if not report['schedule']:
+        assert report['gate']=='INSUFFICIENT_EVIDENCE' and report['enabled']==[]
+        assert report['walkforward_gate_passed'] is False
+    for row in _walkforward_bundle['discovery']['samples']:
+        if row.get('cutoff_time') is None:
+            assert row['settlement_status']=='unverified' and 'inputs' not in row
 
 
 def test_walkforward_bootstrap_and_prematch_inference_latency(
@@ -332,33 +363,29 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
         state_output_path=state_out,
     )
     assert boot_res["status"] == "ok"
-    assert boot_res["walkforward_gate_passed"] is True
+    assert boot_res['gate'] == _walkforward_bundle['report']['gate']
+    assert boot_res['qualification'] == _walkforward_bundle['report']['qualification']
     assert feat_out.is_file()
     assert state_out.is_file()
 
     # Verify persisted residual_features.jsonl has >= 200 rows, sorted, zero scorelines/team names
     feat_rows, f_err = load_ledger(feat_out)
     assert f_err is None
-    assert len(feat_rows) >= 200
-    allowed_keys = {
-        "match_id",
-        "sales_date",
-        "kickoff_at",
-        "cutoff_time",
-        "market_probs",
-        "outcome",
-        "vector_10",
-        "source_db",
-    }
+    assert len(feat_rows) == boot_res['n_wf']
     for row in feat_rows:
-        assert set(row.keys()) == allowed_keys
-        assert len(row["vector_10"]) == 10
-        assert row["outcome"] in CLASSES
+        assert not {'home_team','away_team','full_time','score'} & row.keys()
+        assert len(row['vector_14']) == 14 and len(row['vector_10'])==10
+        assert row['outcome'] in CLASSES
+    state = load_residual_state(state_out)
+    assert state['n_train'] <= boot_res['n_verified']
+    assert state['health_state'] == boot_res['gate']
+    assert state['residual_feedback_eligible'] == ('residual' in boot_res['enabled'])
 
-    state = json.loads(state_out.read_text(encoding="utf-8"))
-    assert state["n_train"] >= 200
-    assert state["active_dim"] == 10
-    assert state["health_state"] in HEALTH_STATES
+
+def test_validated_inner_folds_inference_latency(tmp_path, calibration_ledger):
+    state_out = tmp_path / 'model.json'
+    state = q.refresh_state(samples(84), state_out, tmp_path/'features.jsonl', as_of='2027-02-22T01:00:00+08:00')
+    assert state['fit_status']=='ok' and state['active_dim']==14
     assert isinstance(state["alpha_raw"], list) and len(state["alpha_raw"]) == 3
     assert isinstance(state["beta_raw"], list) and len(state["beta_raw"]) == 3
 
@@ -377,16 +404,14 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
         "euro_dispersion_pp": 0.85,
     }
 
-    # 1. Verify full default ledger integration with bootstrapped residual_model_state.json
+    # Integrate a timestamped calibration stream with the bootstrapped state.
     # Derive cutoff dynamically past state["max_kickoff_at"] + 4h so newly settled match days never trip causal guard
-    from datetime import datetime, timedelta
-    _max_ko = datetime.fromisoformat(state["max_kickoff_at"])
-    _live_cutoff = (_max_ko + timedelta(hours=4)).isoformat()
+    _live_cutoff = (datetime.fromisoformat(state['publication']['as_of']) + timedelta(hours=4)).isoformat()
 
     full_pred = conformal_predict_1x2(
         probs=[0.46, 0.28, 0.26],
         cutoff_time=_live_cutoff,
-        ledger_path=str(CONFORMAL_LEDGER),
+        ledger_path=calibration_ledger,
         market_features=sample_features,
         residual_state_path=str(state_out),
     )
@@ -401,7 +426,7 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
         probs=[0.46, 0.28, 0.26],
         cutoff_time=_live_cutoff,
         window_size=50,
-        ledger_path=str(CONFORMAL_LEDGER),
+        ledger_path=calibration_ledger,
         market_features=sample_features,
         residual_state_path=str(state_out),
     )
@@ -413,7 +438,7 @@ def test_walkforward_bootstrap_and_prematch_inference_latency(
     assert len(rm["residual_probs"]) == 3
     assert abs(sum(rm["residual_probs"]) - 1.0) < 1e-4
     assert rm["residual_top1_class"] in CLASSES
-    assert rm["residual_health_state"] in HEALTH_STATES
+    assert not rm['residual_feedback_eligible']
     assert elapsed_ms < 50.0, f"Prematch conformal_predict_1x2 took {elapsed_ms:.2f} ms (>= 50 ms SLA)"
 
     # 3. Verify direct residual state load + inference stays ultra-fast (< 10 ms)

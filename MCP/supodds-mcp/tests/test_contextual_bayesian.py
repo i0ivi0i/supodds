@@ -42,6 +42,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 "match_id": str(start_id + i),
                 "sales_date": ko.strftime("%Y-%m-%d"),
                 "kickoff_at": ko.isoformat(),
+                "result_available_at": (ko + timedelta(hours=2)).isoformat(),
                 "cutoff_time": (ko - timedelta(hours=cutoff_before_ko_hours)).isoformat(),
                 "entity_id": entity_id,
                 "p_baseline": p_baseline,
@@ -57,6 +58,159 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 rec["ah_tier_and_refund"] = ah_tier_and_refund
             recs.append(rec)
         return recs
+
+    def test_bma_healthy_only_centered_with_frozen_inner_window(self) -> None:
+        from engines import BayesianTrackerEngine as engine
+        cutoff = "2026-12-01T12:00:00+08:00"
+        trees = [dict(entity_id=f"playbooks/{name}.md", direction="D", applicable=True,
+                      falsified=False, evidence_ref=name, version="v1", context_bucket="top5:mid")
+                 for name in ("alpha", "beta", "watch", "alert", "unseen")]
+        rows = []
+        for tree, hits in zip(trees, ([1] * 8 + [0, 1], [1] * 5, [0] * 6, [0] * 14)):
+            rows.extend(dict(row, direction="平", strategy_version="s1", playbook_version="v1")
+                        for row in self._make_ctx_obs(tree["entity_id"], hits, p_baseline=0.5,
+                                                      context_bucket="top5:mid"))
+        candidate = engine.bma_candidate(trees, rows, cutoff, "s1")
+        self.assertTrue(candidate["available"])
+        shifts = candidate["bma_log_odds_shift"]
+        self.assertAlmostEqual(sum(shifts), 0)
+        self.assertGreater(shifts[1], 0)
+        self.assertLessEqual(max(map(abs, shifts)), candidate["frozen_params"]["max_abs_shift"])
+        for diag in candidate["diagnostics"][:2]:
+            n_eff = diag["n_eff"]
+            self.assertAlmostEqual(diag["weight"], n_eff / (n_eff + candidate["frozen_params"]["m_shrink"]))
+        self.assertEqual([d["reason"] for d in candidate["diagnostics"][2:]],
+                         ["DRIFT_WATCH", "DRIFT_ALERT", "NO_HISTORY"])
+        blocked = trees[2:] + [dict(trees[0], falsified=True), dict(trees[1], direction="主不败"),
+                               dict(trees[0], applicable=False), dict(trees[1], version="v2"),
+                               dict(trees[1], entity_id="engine:residual")]
+        denied = engine.bma_candidate(blocked, rows, cutoff, "s1")
+        self.assertEqual(denied["bma_log_odds_shift"], [0., 0., 0.])
+        self.assertFalse(denied["available"])
+        self.assertEqual(denied["reason_counts"]["FALSIFIED"], 1)
+        self.assertFalse(engine.bma_candidate(trees, rows, cutoff, "s2")["available"])
+        self.assertFalse(engine.bma_candidate(trees, [dict(r, direction="主不败") for r in rows], cutoff, "s1")["available"])
+        self.assertFalse(engine.bma_candidate(trees, [], cutoff, "s1")["available"])
+        shared = engine.bma_candidate([trees[0], dict(trees[1], evidence_ref="alpha")], rows, cutoff, "s1")
+        self.assertEqual(sum(d["weight"] > 0 for d in shared["diagnostics"]), 1)
+        late = [dict(r, result_available_at="2026-12-01T09:00:00.000001+08:00", hit=1 - r["hit"]) for r in rows]
+        self.assertEqual(candidate, engine.bma_candidate(trees, late + rows[::-1], cutoff, "s1"))
+        stale = [dict(r, playbook_version="obsolete", match_id="old-" + r["match_id"], hit=0) for r in rows]
+        self.assertEqual(candidate, engine.bma_candidate(trees, [*rows, *stale], cutoff, "s1"))
+        invalid = [None, {}, dict(rows[0], p_baseline=float("nan")), dict(rows[0], hit="1")]
+        self.assertFalse(engine.bma_candidate(trees, invalid, cutoff, "s1")["available"])
+        self.assertFalse(engine.bma_candidate([dict(trees[0], evidence_ref={})], rows, cutoff, "s1")["available"])
+
+    def test_bma_embargo_requires_result_clock(self) -> None:
+        from engines import BayesianTrackerEngine as engine
+        cutoff = datetime.fromisoformat("2026-12-01T12:00:00+08:00")
+        valid = self._make_ctx_obs("playbooks/alpha.md", [1])[0]
+        valid["result_available_at"] = (cutoff - timedelta(hours=3)).isoformat()
+        invalid = [dict(valid, result_available_at=t) for t in
+                   (None, "", "2026-12-01", "2026-12-01T09:00:00.000001+08:00", valid["cutoff_time"])]
+        invalid.extend([dict(valid, known_answer_replay=True), dict(valid, cutoff_time=valid["kickoff_at"])])
+        self.assertEqual(engine._filter_causal_rows(invalid + [valid], cutoff), [valid])
+
+    def test_bma_ts_is_explicitly_low_and_noncore(self) -> None:
+        from engines import BayesianTrackerEngine as engine
+        with tempfile.TemporaryDirectory() as td:
+            args = dict(candidate_ids=["playbooks/a.md", "playbooks/b.md", "engine:residual", "portfolio:1x2_primary"],
+                        cutoff_time="2026-12-01T12:00:00+08:00", ledger_path=str(pathlib.Path(td) / "bayes.jsonl"),
+                        context_bucket="top5:mid", mode="contextual_ts", seed_key="one")
+            for confidence, core in ((None, None), ("HIGH", False), ("LOW", True), ("LOW", None), ("MID", False)):
+                result = engine.select_playbooks(**args, confidence=confidence, high_conviction_eligible=core)
+                self.assertFalse(result["exploration_triggered"])
+                self.assertEqual(result["exploration_candidates"], [])
+            result = engine.select_playbooks(**args, confidence="LOW", high_conviction_eligible=False)
+            self.assertTrue(result["exploration_triggered"])
+            self.assertEqual(result["exploration_candidates"], ["playbooks/b.md"])
+            self.assertEqual(set(result["sampled_scores"]), set(result["exploration_candidates"]))
+
+    def test_bma_engine_ledger_whitelist_no_phantom_hit(self) -> None:
+        from engines import BayesianTrackerEngine as engine
+        with tempfile.TemporaryDirectory() as td:
+            path = str(pathlib.Path(td) / "bayes.jsonl")
+            row = dict(self._make_ctx_obs("engine:residual", [1])[0], entity_type="engine", direction=None,
+                       hit=None, p_baseline=None, strategy_version="s1", candidate_top1=None, available=False,
+                       authorized=False, contributed=False, changed_primary=False, blocked=True, without_primary="H")
+            invalid = [dict(row, entity_id="portfolio:bogus"), dict(row, entity_id="engine:residual#other"),
+                       dict(row, entity_type="playbook"), dict(row, hit=1)]
+            result = engine.record_outcomes(invalid + [row], ledger_path=path)
+            self.assertEqual(result["added_count"], 1)
+            self.assertEqual(result["engine_telemetry"]["written"], 1)
+            duplicate = engine.record_outcomes([dict(row, result_available_at=row["kickoff_at"])], ledger_path=path)
+            self.assertEqual(duplicate["engine_telemetry"]["deduplicated"], 1)
+            contradictory = [dict(row, available=True), dict(row, changed_primary=True), dict(row, blocked=False)]
+            conflict = engine.record_outcomes(contradictory, ledger_path=path)
+            self.assertEqual(conflict["engine_telemetry"], {"expected": 3, "written": 0, "deduplicated": 0,
+                "rejected": 3, "rejection_reasons": {"INCONSISTENT_ENGINE_FLAGS": 2, "ENGINE_OBSERVATION_CONFLICT": 1}})
+            rows, err = engine.load_ledger(pathlib.Path(path))
+            self.assertIsNone(err)
+            for key in ("strategy_version", "result_available_at", "candidate_top1", "hit", "direction", "p_baseline", "blocked"):
+                self.assertEqual(rows[0][key], row[key])
+            self.assertTrue(engine.verify_ledger_file(path, min_rows=1)[0])
+            report = engine.health_report(ledger_path=path, entity_type="engine", include_contexts=True)
+            self.assertEqual(report["entities"][0]["n_obs"], 0)
+            self.assertEqual(report["entities"][0]["contexts"], {})
+            newer_entity = dict(row, entity_id="engine:va_mondrian", result_available_at=row["kickoff_at"])
+            self.assertEqual(engine.record_outcomes([newer_entity], ledger_path=path)["added_count"], 1)
+            self.assertEqual(engine.load_ledger(pathlib.Path(path))[0][1]["result_available_at"], row["result_available_at"])
+            rejected = engine.record_outcomes([dict(row, entity_id="engine:unknown")], ledger_path=path)
+            self.assertEqual(rejected["engine_telemetry"], {"expected": 1, "written": 0, "deduplicated": 0,
+                "rejected": 1, "rejection_reasons": {"INVALID_ENTITY_ID": 1}})
+
+    def test_bma_card_rebuild_preserves_receipt_and_result_clock(self) -> None:
+        from unittest.mock import patch
+        from engines import BayesianTrackerEngine as engine
+        from arbiter_samples import request
+        from engines.arbiter import decide
+        ko = datetime.fromisoformat("2026-11-15T20:00:00+08:00")
+        cutoff = ko - timedelta(hours=2)
+        available = (ko + timedelta(hours=2)).isoformat()
+        x = request(mid="3980012", kickoff=ko.isoformat(), cutoff=cutoff.isoformat())
+        tree = dict(entity_id="playbooks/alpha.md", direction="D", version="v1", applicable=True,
+                    falsified=False, context_bucket="top5:even_shallow", evidence_ref="3980012/ou/7",
+                    as_of=cutoff.isoformat(), not_check="未观察到反向变动")
+        x["playbooks"] = [tree]
+        candidate = {"residual": {"available": True, "shift": [-0.2, 0.2, 0.]}}
+        receipt = decide(x, candidate, {}, purpose="production")
+        self.assertTrue(receipt["high_conviction_eligible"], receipt)
+        decision = dict(primary="胜", secondary="平", primary_arbiter=receipt, arbiter_call_id="sample",
+                        tri_goals={"market_baseline_prob": 0.55})
+        identity = dict(matchId=x["matchId"], kickoffTime=ko.isoformat())
+        ms = dict(decision=decision, identity=identity,
+                  data_ref=dict(db_sha256=x["db_sha256"], odds_cutoff=cutoff.isoformat(), research={"analysis_phase": "prematch"}),
+                  primary_delivery=dict(call_id="sample", result_sha256=receipt["result_sha256"], primary="胜", secondary="平"))
+        picks = {"total_goals": "1球 / 2球", "1x2_primary": "胜", "1x2_secondary": "平"}
+        card = (x["matchId"], "2026-11-15", ko, cutoff, identity, decision, ms, [0.5, 0.3, 0.2], "H", picks, (1, 0))
+        with tempfile.TemporaryDirectory() as td, patch("engines.bayesian.iter_settled_prematch_cards", return_value=[card]):
+            path = pathlib.Path(td) / "bayes.jsonl"
+            records = engine.records_for_card(*card, result_available_at=available)
+            result = engine.record_outcomes(records, ledger_path=str(path))
+            self.assertEqual(result["added_count"], 8, result)
+            self.assertEqual(result["engine_telemetry"]["written"], 4)
+            written, _ = engine.load_ledger(path)
+            by_id = {r["entity_id"]: r for r in written}
+            core = by_id["portfolio:high_conviction_primary"]
+            self.assertEqual(core["hit"], 1)
+            invalid = [dict(core, high_conviction_eligible=False), dict(core, flipped_from_market=True),
+                       dict(core, settlement_status="legacy_unverified"), dict(core, direction="客胜"),
+                       dict(core, entity_id="portfolio:sporttery_goals"),
+                       dict(core, entity_id="portfolio:sporttery_goals", direction="1球 / 3球")]
+            accepted, rejected, _ = engine._validate_records(invalid, [])
+            self.assertEqual(accepted, [])
+            self.assertEqual(len(rejected), len(invalid))
+            self.assertEqual(by_id["portfolio:1x2_primary"]["p_baseline"], x["market_probs"][0])
+            self.assertFalse(by_id["engine:residual"]["authorized"])
+            self.assertFalse(by_id["engine:residual"]["contributed"])
+            self.assertEqual(by_id["engine:residual"]["direction"], "D")
+            self.assertEqual(by_id["engine:residual"]["hit"], 0)
+            self.assertIsNone(by_id["engine:va_mondrian"]["hit"])
+            self.assertEqual(by_id[tree["entity_id"]]["playbook_version"], "v1")
+            self.assertEqual(engine.bootstrap_from_repo(td, str(path))[0], 8)
+            self.assertEqual(engine.load_ledger(path)[0], written)
+            ms["primary_delivery"]["result_sha256"] = "corrupt"
+            self.assertEqual([r["entity_id"] for r in engine.records_for_card(*card)], ["portfolio:sporttery_goals"])
 
     def test_modular_exports_and_version(self) -> None:
         from engines import (
@@ -111,7 +265,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
         dt = parse_timestamp("2026-11-26T04:00:00.123456Z")
         self.assertIsNotNone(dt)
         assert dt is not None
-        self.assertEqual(dt, datetime(2026, 11, 26, 4, 0, 0, tzinfo=timezone.utc))
+        self.assertEqual(dt, datetime(2026, 11, 26, 4, 0, 0, 123456, tzinfo=timezone.utc))
         self.assertIsNone(parse_timestamp("2026-02-30T12:00:00Z"))
         self.assertEqual(clean_str(None), "")
 
@@ -182,7 +336,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
             )
             # Healthy challenger with LOWER ucb_excess than DRIFT_ALERT tree-c
             _MOD.bayesian_record_outcomes(
-                self._make_ctx_obs("playbooks/tree-b.md", [1] * 8 + [0] * 7, p_baseline=0.50, start_id=3920050),
+                self._make_ctx_obs("playbooks/tree-b.md", [1, 0] * 7 + [1], p_baseline=0.50, start_id=3920050),
                 ledger_path=str(ledger),
             )
             # DRIFT_ALERT challenger: 25 wins then 10 losses -> higher ucb_excess than tree-b, MUST still be excluded!
@@ -200,6 +354,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
             self.assertEqual(sel["status"], "ok")
             by_id = {c["entity_id"]: c for c in sel["candidates"]}
             self.assertEqual(by_id["playbooks/tree-c.md"]["advisory_status_global"], "DRIFT_ALERT")
+            self.assertEqual(by_id["playbooks/tree-b.md"]["advisory_status_global"], "HEALTHY")
             self.assertGreater(by_id["playbooks/tree-c.md"]["ucb_excess"], by_id["playbooks/tree-b.md"]["ucb_excess"])
             self.assertEqual(sel["primary_seat"], "playbooks/tree-a.md")
             # Draft H1 must NOT hijack residual_seat when healthy non-draft playbooks exist!
@@ -219,7 +374,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
             self.assertEqual(sel_no_h1["residual_seat"], "playbooks/tree-b.md")
             self.assertEqual(sel_no_h1["shadow_candidates"], ["playbooks/tree-c.md"])
 
-            # Fallback when only DRIFT_ALERT challenger remains
+            # Drifted challengers remain diagnostic-only even without a healthy alternative.
             sel_fallback = _MOD.bayesian_select_playbooks(
                 candidate_ids=["playbooks/tree-a.md", "playbooks/tree-c.md"],
                 context_bucket="top5:mid",
@@ -227,7 +382,8 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 ledger_path=str(ledger),
                 mode="bayes_ucb",
             )
-            self.assertEqual(sel_fallback["residual_seat"], "playbooks/tree-c.md")
+            self.assertIsNone(sel_fallback["residual_seat"])
+            self.assertEqual(sel_fallback["shadow_candidates"], ["playbooks/tree-c.md"])
             self.assertFalse(sel_fallback["exploration_triggered"])
 
     def test_ae3_seeded_contextual_ts_determinism_and_input_validation(self) -> None:
@@ -242,7 +398,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
             )
             s1 = _MOD.bayesian_select_playbooks(**args1)
             s2 = _MOD.bayesian_select_playbooks(**args1)
@@ -251,7 +407,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
             )
             self.assertEqual(s1["mode"], "contextual_ts")
             self.assertEqual(s1["residual_seat"], s2["residual_seat"])
@@ -285,7 +441,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
     def test_ae4_causal_cutoff_role_counts_and_health_replay_filter(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             ledger = pathlib.Path(td) / "bayes.jsonl"
-            cutoff = "2026-11-26T00:35:28+08:00"
+            cutoff = "2026-11-26T01:35:28+08:00"
             rows = []
             rows.extend(
                 self._make_ctx_obs(
@@ -485,11 +641,13 @@ class TestContextualBayesianExploration(unittest.TestCase):
             conf_row = {
                 "match_id": "3960001", "sales_date": "2026-10-01",
                 "kickoff_at": "2026-10-01T20:00:00+08:00", "cutoff_time": "2026-10-01T17:00:00+08:00",
+                "result_available_at": "2026-10-01T22:00:00+08:00",
                 "league": "英超", "probs": [0.50, 0.25, 0.25], "outcome": "H", "source_card": "c1",
             }
             bayes_row = {
                 "match_id": "3960001", "sales_date": "2026-10-01",
                 "kickoff_at": "2026-10-01T20:00:00+08:00", "cutoff_time": "2026-10-01T17:00:00+08:00",
+                "result_available_at": "2026-10-01T22:00:00+08:00",
                 "entity_id": "playbooks/tree-z.md", "entity_type": "playbook", "direction": "主胜",
                 "p_baseline": 0.50, "hit": 1, "source_card": "c1",
                 "league_tier": "top5", "ah_tier": "mid", "context_bucket": "top5:mid", "observation_role": "primary",
@@ -545,14 +703,23 @@ class TestContextualBayesianExploration(unittest.TestCase):
             self.assertEqual(s_o2["shadow_candidates"], [order2[2]])
             cts1 = _MOD.bayesian_select_playbooks(
                 candidate_ids=order1, context_bucket="national_team:even_shallow",
-                cutoff_time="2026-11-15T21:21:00+08:00", ledger_path=str(empty_ledger), mode="contextual_ts", seed_key="2981563",
+                cutoff_time="2026-11-15T21:21:00+08:00", ledger_path=str(empty_ledger), mode="contextual_ts", confidence="LOW", high_conviction_eligible=False, seed_key="2981563",
             )
             cts2 = _MOD.bayesian_select_playbooks(
                 candidate_ids=order2, context_bucket="national_team:even_shallow",
-                cutoff_time="2026-11-15T21:21:00+08:00", ledger_path=str(empty_ledger), mode="contextual_ts", seed_key="2981563",
+                cutoff_time="2026-11-15T21:21:00+08:00", ledger_path=str(empty_ledger), mode="contextual_ts", confidence="LOW", high_conviction_eligible=False, seed_key="2981563",
             )
             self.assertEqual(cts1["seed_digest"], cts2["seed_digest"])
-            self.assertEqual(cts1["sampled_scores"], cts2["sampled_scores"])
+            for order, result in ((order1, cts1), (order2, cts2)):
+                self.assertEqual(result["primary_seat"], order[0])
+                self.assertEqual(set(result["sampled_scores"]), set(order[1:]))
+            self.assertEqual(cts1["sampled_scores"][order1[1]], cts2["sampled_scores"][order1[1]])
+            cts_repeat = _MOD.bayesian_select_playbooks(
+                candidate_ids=[order1[0], order1[2], order1[1]], context_bucket="national_team:even_shallow",
+                cutoff_time="2026-11-15T21:21:00+08:00", ledger_path=str(empty_ledger), mode="contextual_ts",
+                confidence="LOW", high_conviction_eligible=False, seed_key="2981563",
+            )
+            self.assertEqual(cts1["sampled_scores"], cts_repeat["sampled_scores"])
 
             # Non-tie statistical win beats caller order
             _MOD.bayesian_record_outcomes(
@@ -672,9 +839,9 @@ class TestContextualBayesianExploration(unittest.TestCase):
             miss_rec = _MOD.bayesian_record_outcomes(
                 ledger_path=str(dc_live_miss),
                 records=[
-                    {"match_id": "3960403", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/crushing-vig-suppression.md", "direction": "主不败", "p_baseline": 0.65, "hit": 0, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
-                    {"match_id": "3960404", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/price-over-handicap.md", "direction": "客不败", "p_baseline": 0.55, "hit": 0, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
-                    {"match_id": "3960405", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/draw-compression-lock.md", "direction": "平局", "p_baseline": 0.30, "hit": 1, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
+                    {"match_id": "3960403", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "result_available_at": "2026-11-21T22:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/crushing-vig-suppression.md", "direction": "主不败", "p_baseline": 0.65, "hit": 0, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
+                    {"match_id": "3960404", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "result_available_at": "2026-11-21T22:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/price-over-handicap.md", "direction": "客不败", "p_baseline": 0.55, "hit": 0, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
+                    {"match_id": "3960405", "sales_date": "2026-11-21", "kickoff_at": "2026-11-21T20:00:00+08:00", "result_available_at": "2026-11-21T22:00:00+08:00", "cutoff_time": "2026-11-21T16:00:00+08:00", "entity_id": "playbooks/draw-compression-lock.md", "direction": "平局", "p_baseline": 0.30, "hit": 1, "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "平手"},
                 ],
             )
             self.assertEqual(miss_rec["added_count"], 3)
@@ -686,7 +853,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 dt = f"2026-11-{10 + idx:02d}"
                 alert_rows.append({
                     "match_id": f"39605{idx:02d}", "sales_date": dt,
-                    "kickoff_at": f"{dt}T20:00:00+08:00", "cutoff_time": f"{dt}T16:00:00+08:00",
+                    "kickoff_at": f"{dt}T20:00:00+08:00", "result_available_at": f"{dt}T22:00:00+08:00", "cutoff_time": f"{dt}T16:00:00+08:00",
                     "entity_id": "playbooks/head-fake.md", "direction": "主胜", "p_baseline": 0.70, "hit": 0,
                     "league": "英超", "league_tier": "top5", "ah_tier_and_refund": "主让(-0.75)",
                 })
@@ -903,7 +1070,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3018884",
             )
             self.assertEqual(res_cold["status"], "ok")
@@ -928,7 +1095,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3018884",
             )
             self.assertTrue(res_cold_unequal["cold_bucket"])
@@ -941,7 +1108,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:even_shallow",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3013777",
             )
             det2 = _MOD.bayesian_select_playbooks(
@@ -949,7 +1116,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:even_shallow",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3013777",
             )
             self.assertEqual(det1["primary_seat"], det2["primary_seat"])
@@ -963,6 +1130,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                     "match_id": f"39801{i:02d}",
                     "sales_date": f"2026-11-{10 + i:02d}",
                     "kickoff_at": f"2026-11-{10 + i:02d}T20:00:00+08:00",
+                    "result_available_at": f"2026-11-{10 + i:02d}T22:00:00+08:00",
                     "cutoff_time": f"2026-11-{10 + i:02d}T16:00:00+08:00",
                     "entity_id": "playbooks/head-fake.md",
                     "direction": "主胜",
@@ -982,18 +1150,19 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3018884",
             )
             self.assertTrue(res_skip_alert["cold_bucket"])
             self.assertEqual(res_skip_alert["primary_seat"], "playbooks/deep-water-resistance.md")
 
-            # All-DRIFT_ALERT fallback uses _select_best_with_tie(primary_pool, _p_score)
+            # No drift-only fallback into the primary or residual seat.
             alert_b_rows = [
                 {
                     "match_id": f"39802{i:02d}",
                     "sales_date": f"2026-11-{10 + i:02d}",
                     "kickoff_at": f"2026-11-{10 + i:02d}T20:00:00+08:00",
+                    "result_available_at": f"2026-11-{10 + i:02d}T22:00:00+08:00",
                     "cutoff_time": f"2026-11-{10 + i:02d}T16:00:00+08:00",
                     "entity_id": "playbooks/false-favorite-trap.md",
                     "direction": "主胜",
@@ -1012,7 +1181,9 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 mode="bayes_ucb",
             )
             self.assertEqual(res_all_alert["status"], "ok")
-            self.assertEqual(res_all_alert["primary_seat"], "playbooks/head-fake.md")
+            self.assertIsNone(res_all_alert["primary_seat"])
+            self.assertIsNone(res_all_alert["residual_seat"])
+            self.assertCountEqual(res_all_alert["drift_alert_ids"], ["playbooks/head-fake.md", "playbooks/false-favorite-trap.md"])
 
             # 3. Warm bucket takeover once healthy candidate reaches n_context >= 3
             _MOD.bayesian_record_outcomes(
@@ -1041,7 +1212,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:even_shallow",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3013777",
             )
             self.assertFalse(res_warm["cold_bucket"])
@@ -1076,7 +1247,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger_warm_guard),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3018884",
             )
             self.assertFalse(res_no_hijack["cold_bucket"])
@@ -1096,6 +1267,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                         "match_id": f"39807{i:02d}",
                         "sales_date": f"2026-11-{15 + (i % 10):02d}",
                         "kickoff_at": f"2026-11-{15 + (i % 10):02d}T20:00:00+08:00",
+                        "result_available_at": f"2026-11-{15 + (i % 10):02d}T22:00:00+08:00",
                         "cutoff_time": f"2026-11-{15 + (i % 10):02d}T16:00:00+08:00",
                         "entity_id": "playbooks/out-of-bucket-giant.md",
                         "direction": "主胜",
@@ -1115,7 +1287,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 context_bucket="top5:mid",
                 cutoff_time="2026-12-01T12:00:00+08:00",
                 ledger_path=str(ledger_warm_guard),
-                mode="contextual_ts",
+                mode="contextual_ts", confidence="LOW", high_conviction_eligible=False,
                 seed_key="3018884",
             )
             self.assertEqual(res_warm_alert["primary_seat"], "playbooks/caller-top.md")
@@ -1249,6 +1421,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
                         "match_id": str(start_id + idx),
                         "sales_date": ko.strftime("%Y-%m-%d"),
                         "kickoff_at": ko.isoformat(),
+                        "result_available_at": (ko + timedelta(hours=2)).isoformat(),
                         "cutoff_time": (ko - timedelta(hours=3)).isoformat(),
                         "entity_id": entity_id,
                         "direction": direction,

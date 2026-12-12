@@ -6,6 +6,7 @@ import hashlib
 import math
 import os
 import pathlib
+from bisect import insort
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -18,6 +19,9 @@ from .common import (
     _is_truthy_flag,
     atomic_write_ledger as _atomic_write_ledger,
     clean_str,
+    first_result_times,
+    history_visible,
+    instant,
     is_valid_sales_date,
     iter_settled_prematch_cards,
     load_ledger as _load_ledger,
@@ -54,11 +58,35 @@ class ConformalEngine:
     def atomic_write_ledger(path: pathlib.Path, rows: List[Dict[str, Any]]) -> None:
         _atomic_write_ledger(path, rows, prefix=".conformal_")
 
+    @staticmethod
+    def _cutoff(row: dict) -> Optional[datetime]:
+        return instant(row.get("evidence_cutoff_at", row.get("cutoff_time")))
+
+    @staticmethod
+    def _stream(row: dict) -> Tuple[str, str]:
+        return clean_str(row.get("score_source", "market")), clean_str(row.get("strategy_version"))
+
     @classmethod
-    def sort_key(cls, row: Dict[str, Any]) -> Tuple[str, str, str]:
-        dt = cls.parse_timestamp(row.get("kickoff_at"))
-        ko_iso = dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else "9999-99-99T99:99:99Z"
-        return (str(row.get("sales_date", "")), ko_iso, str(row.get("match_id", "")))
+    def _record_key(cls, row: dict) -> Tuple[str, str, str]:
+        return (clean_str(row.get("match_id")), *cls._stream(row))
+
+    @classmethod
+    def sort_key(cls, row: Dict[str, Any]) -> tuple:
+        dt = cls._cutoff(row)
+        return (dt.isoformat(timespec="microseconds") if dt else "~", *cls._record_key(row))
+
+    @classmethod
+    def _valid_score(cls, row: dict) -> bool:
+        """A historical grant describes the original run. It never authorizes this candidate."""
+        if (row.get("oos") is not True or not isinstance(row.get("eligible"), bool)
+                or row.get("score_source") not in ("market", "residual")
+                or not isinstance(row.get("strategy_version"), str) or not row["strategy_version"].strip()
+                or not clean_str(row.get("match_id")) or "train_until" not in row):
+            return False
+        if row["train_until"] is None:
+            return row.get("score_source") == "market"  # No fitted model on the raw market stream.
+        trained, cutoff = instant(row["train_until"]), cls._cutoff(row)
+        return bool(trained and cutoff and trained <= cutoff - timedelta(hours=3))
 
     @classmethod
     def _filter_causal(
@@ -67,30 +95,24 @@ class ConformalEngine:
         cutoff_dt: Optional[datetime],
         cutoff_sales_date: Optional[str],
     ) -> List[Dict[str, Any]]:
-        cutoff_bj_date = cutoff_dt.astimezone(cls.BJ_TZ).strftime("%Y-%m-%d") if cutoff_dt else cutoff_sales_date
-        out: List[Dict[str, Any]] = []
-        for r in rows:
-            if _is_truthy_flag(r.get("known_answer_replay")):
+        # A sales date is not an observation clock. Keep the parameter for old clients.
+        if cutoff_dt is None:
+            return []
+        unique, conflicts = {}, set()
+        for row in rows:
+            if not isinstance(row, dict) or not history_visible(row, cutoff_dt):
                 continue
-            outcome = r.get("outcome")
-            if outcome not in cls.CLASSES:
+            if row.get("outcome") not in cls.CLASSES:
                 continue
-            probs = r.get("probs")
-            if not isinstance(probs, list) or len(probs) != 3:
+            probs, err = cls.normalize_probs(row.get("probs"))
+            if err:
                 continue
-            ko_dt = cls.parse_timestamp(r.get("kickoff_at"))
-            row_sd = str(r.get("sales_date", ""))
-            if cutoff_dt is not None:
-                if ko_dt is not None:
-                    if ko_dt > cutoff_dt - timedelta(hours=3):
-                        continue
-                elif not row_sd or not cutoff_bj_date or row_sd >= cutoff_bj_date:
-                    continue
-            elif cutoff_sales_date and (not row_sd or row_sd >= cutoff_sales_date):
-                continue
-            out.append(r)
-        out.sort(key=cls.sort_key)
-        return out
+            key = cls._record_key(row)
+            normalized = dict(row, probs=probs)
+            if key in unique and unique[key] != normalized:
+                conflicts.add(key)  # Conflicting snapshots cannot be resolved by input order.
+            unique[key] = normalized
+        return sorted((r for k, r in unique.items() if k not in conflicts), key=cls.sort_key)
 
     @staticmethod
     def finite_sample_quantile(scores: List[float], alpha: float) -> float:
@@ -219,68 +241,150 @@ class ConformalEngine:
         return -math.log(max(float(probs[outcome_idx]), 1e-15))
 
     @classmethod
+    def _rolling_priors(cls, rows: List[dict], window_size: Optional[int] = None):
+        """Advance by result time while keeping each stream ordered by prediction cutoff."""
+        pending = sorted(((t, row) for row in rows if (t := instant(row.get("result_available_at")))),
+                         key=lambda item: item[0])
+        streams: dict[tuple, list] = {}
+        cursor = 0
+        for row in sorted(rows, key=cls.sort_key):
+            cutoff = cls._cutoff(row)
+            if not cutoff:
+                yield row, []
+                continue
+            while cursor < len(pending) and pending[cursor][0] <= cutoff - timedelta(hours=3):
+                prior = pending[cursor][1]
+                stream = cls._stream(prior)
+                if history_visible(prior, cutoff) and (stream == ("market", "") or cls._valid_score(prior)):
+                    history = streams.setdefault(stream, [])
+                    insort(history, prior, key=cls.sort_key)
+                    if window_size and len(history) > window_size:
+                        history.pop(0)
+                cursor += 1
+            yield row, streams.get(cls._stream(row), [])
+
+    @classmethod
+    def _rolling_va_predictions(cls, causal_rows: List[dict], min_venn_abers: int):
+        for row, priors in cls._rolling_priors(causal_rows):
+            if len(priors) < min_venn_abers:
+                continue
+            raw = row["probs"]
+            y = cls.CLASSES.index(row["outcome"])
+            calibrated, intervals = cls._va_multiclass_raw(priors, raw)
+            scores = [1 - p["probs"][y] for p in priors if p["outcome"] == row["outcome"]]
+            covered = 1 - raw[y] <= cls.finite_sample_quantile(scores, cls._ALPHA) if scores else None
+            yield raw, y, calibrated, intervals, covered
+
+    @classmethod
     def _rolling_va_causal_eval(
         cls,
         causal_rows: List[Dict[str, Any]],
         min_venn_abers: int,
     ) -> Tuple[int, Optional[float], Optional[float]]:
-        """Evaluate unsmoothed multiclass VA causally over causal_rows having >= min_venn_abers strict priors."""
-        meta: List[Tuple[Optional[datetime], str, str, Dict[str, Any]]] = []
-        for r in causal_rows:
-            ko_dt = cls.parse_timestamp(r.get("kickoff_at"))
-            row_sd = str(r.get("sales_date", ""))
-            cutoff_bj = ko_dt.astimezone(cls.BJ_TZ).strftime("%Y-%m-%d") if ko_dt else row_sd
-            meta.append((ko_dt, row_sd, cutoff_bj, r))
-
-        va_brier_sum = 0.0
-        raw_brier_sum = 0.0
-        va_logloss_sum = 0.0
-        raw_logloss_sum = 0.0
+        """Evaluate VA relative to the score actually supplied at each earlier cutoff."""
+        va_brier_sum = raw_brier_sum = va_logloss_sum = raw_logloss_sum = 0.0
         n_eval = 0
-
-        for idx, (ko_dt, row_sd, cutoff_bj, row) in enumerate(meta):
-            deadline = (ko_dt - timedelta(hours=3)) if ko_dt is not None else None
-            priors: List[Dict[str, Any]] = []
-            for j, (p_ko, p_sd, _p_bj, p_row) in enumerate(meta):
-                if j == idx:
-                    continue
-                if ko_dt is not None:
-                    assert deadline is not None
-                    if p_ko is not None:
-                        if p_ko > deadline:
-                            continue
-                    elif not p_sd or not cutoff_bj or p_sd >= cutoff_bj:
-                        continue
-                elif row_sd:
-                    if not p_sd or p_sd >= row_sd:
-                        continue
-                else:
-                    continue
-                priors.append(p_row)
-
-            if len(priors) < min_venn_abers:
-                continue
-
-            raw_p = [float(x) for x in row["probs"]]
-            raw_sum = sum(raw_p)
-            if raw_sum <= 0.0:
-                continue
-            raw_p = [x / raw_sum for x in raw_p]
-            y_idx = cls.CLASSES.index(row["outcome"])
-
-            va_p, _ = cls._va_multiclass_raw(priors, raw_p)
+        for raw_p, y_idx, va_p, _, _ in cls._rolling_va_predictions(causal_rows, min_venn_abers):
             va_brier_sum += cls._multiclass_brier(va_p, y_idx)
             raw_brier_sum += cls._multiclass_brier(raw_p, y_idx)
             va_logloss_sum += cls._multiclass_logloss(va_p, y_idx)
             raw_logloss_sum += cls._multiclass_logloss(raw_p, y_idx)
             n_eval += 1
 
-        if n_eval < 10:
+        if n_eval < cls._MIN_EVAL:
             return n_eval, None, None
 
         brier_delta = (va_brier_sum - raw_brier_sum) / n_eval
         logloss_delta = (va_logloss_sum - raw_logloss_sum) / n_eval
         return n_eval, brier_delta, logloss_delta
+
+    # Same calibration support and target as the diagnostic VA and rolling loss estimates.
+    _MIN_VA, _MIN_EVAL, _ALPHA = 50, 10, 0.20
+
+    @staticmethod
+    def _va_shift(raw, calibrated, intervals, coverage_gap) -> List[float]:
+        """Reliability declines with marginal interval width and Mondrian coverage error."""
+        delta = [(math.log(q) - math.log(p)) * (1 - (hi - lo)) * (1 - abs(gap))
+                 for p, q, (lo, hi), gap in zip(raw, calibrated, intervals, coverage_gap)]
+        mean = math.fsum(delta) / len(delta)
+        return [x - mean for x in delta]
+
+    @classmethod
+    def _fit_reliability(cls, folds: list) -> dict:
+        """Estimate the scale, class coverage and a common L-infinity cap on inner folds only."""
+        gaps = []
+        for k in range(3):
+            hits = [covered for _, y, _, _, covered in folds if y == k and covered is not None]
+            gaps.append(sum(hits) / len(hits) - (1 - cls._ALPHA) if hits else 0.0)
+        shifts = [cls._va_shift(p, q, intervals, gaps) for p, _, q, intervals, _ in folds]
+        norms = [max(map(abs, shift)) for shift in shifts]
+        cap = math.sqrt(math.fsum(x * x for x in norms) / len(norms))
+        # Constrain the whole vector together so centering and the direction are preserved.
+        bounded = [[d * min(1.0, cap / norm) if norm else 0.0 for d in shift]
+                   for shift, norm in zip(shifts, norms)]
+
+        # Convex log loss along the proposed offset. Solve its monotone derivative in [0,1].
+        def derivative(weight):
+            slope = 0.0
+            for (p, y, *_), d in zip(folds, bounded):
+                logits = [math.log(pk) + weight * dk for pk, dk in zip(p, d)]
+                peak = max(logits)
+                terms = [math.exp(x - peak) for x in logits]
+                slope += math.fsum(t * dk for t, dk in zip(terms, d)) / sum(terms) - d[y]
+            return slope
+
+        if derivative(0.0) >= 0:
+            scale = 0.0
+        elif derivative(1.0) <= 0:
+            scale = 1.0
+        else:
+            lo, hi = 0.0, 1.0
+            while hi - lo > math.ulp(1.0):
+                mid = (lo + hi) / 2
+                if derivative(mid) < 0:
+                    lo = mid
+                else:
+                    hi = mid
+            scale = (lo + hi) / 2
+        return {"n_rolling_eval": len(folds), "shift_cap": cap, "coverage_gap": gaps,
+                "alpha": cls._ALPHA, "reliability": scale}
+
+    @classmethod
+    def calibration_candidate(cls, probs, rows, cutoff_time, source, strategy_version) -> dict:
+        """Score one frozen market or residual stream. No publication or online grant here."""
+        diagnostics = {"intervals_1x2": None, "eligible_count": 0}
+        result = {"source": source, "strategy_version": strategy_version, "available": False,
+                  "reason": "INVALID_CALIBRATION_INPUT", "va_mondrian_logit_shift": [0.0] * 3,
+                  "n_cal": 0, "train_until": None, "diagnostics": diagnostics, "frozen_params": None}
+        raw, err = cls.normalize_probs(probs)
+        cutoff = instant(cutoff_time)
+        if (err or not cutoff or source not in ("market", "residual") or not isinstance(strategy_version, str)
+                or not strategy_version.strip() or not isinstance(rows, (list, tuple))):
+            return result
+        matched = [r for r in rows if isinstance(r, dict) and r.get("score_source") == source
+                   and r.get("strategy_version") == strategy_version and cls._valid_score(r)]
+        history = cls._filter_causal(matched, cutoff, None)
+        result["n_cal"] = len(history)
+        result["reason"] = "NO_MATCHING_OOS_HISTORY"
+        if not history:
+            return result
+        result["train_until"] = max(instant(r["result_available_at"]) for r in history).isoformat()
+        calibrated, intervals = cls._va_multiclass_raw(history, raw)
+        diagnostics.update(intervals_1x2={c: list(pair) for c, pair in zip(cls.CLASSES, intervals)},
+                           va_calibrated_probs=calibrated, eligible_count=sum(r["eligible"] for r in history))
+        folds = list(cls._rolling_va_predictions(history, cls._MIN_VA))
+        if len(folds) < cls._MIN_EVAL:
+            result["reason"] = "INSUFFICIENT_INNER_HISTORY"
+            diagnostics["n_rolling_eval"] = len(folds)
+            return result
+        params = cls._fit_reliability(folds)
+        result["frozen_params"] = params
+        delta = cls._va_shift(raw, calibrated, intervals, params["coverage_gap"])
+        norm = max(map(abs, delta))
+        scale = params["reliability"] * min(1.0, params["shift_cap"] / norm) if norm else 0.0
+        result.update(available=scale > 0, reason="OK" if scale > 0 else "ZERO_CALIBRATION_WEIGHT",
+                      va_mondrian_logit_shift=[x * scale for x in delta])
+        return result
 
     @staticmethod
     def _unready_venn_abers(min_required: int, note: str) -> Dict[str, Any]:
@@ -317,8 +421,7 @@ class ConformalEngine:
         ledger_path: pathlib.Path,
         market_features: Optional[Dict[str, Any]],
         residual_state_path: Optional[str],
-        cutoff_dt: Optional[datetime] = None,
-        cutoff_sales_date: Optional[str] = None,
+        cutoff_dt: datetime,
     ) -> Dict[str, Any]:
         if market_features is None:
             return result
@@ -331,21 +434,15 @@ class ConformalEngine:
         else:
             rpath = ledger_path.parent / "residual_model_state.json"
         state = load_residual_state(rpath)
-        if isinstance(state, dict) and state.get("max_kickoff_at"):
-            state_ko_dt = _parse_timestamp(state.get("max_kickoff_at"))
-            violated = False
-            if state_ko_dt is not None and cutoff_dt is not None:
-                if state_ko_dt > cutoff_dt - timedelta(hours=3):
-                    violated = True
-            elif state_ko_dt is not None and cutoff_sales_date:
-                state_date = state_ko_dt.astimezone(BJ_TZ).strftime("%Y-%m-%d")
-                if state_date >= cutoff_sales_date:
-                    violated = True
-            if violated:
+        if isinstance(state, dict) and ("max_kickoff_at" in state or "max_result_available_at" in state):
+            state_ko_dt = instant(state.get("max_kickoff_at"))
+            state_result_dt = instant(state.get("max_result_available_at"))
+            if not (cutoff_dt and state_ko_dt and state_result_dt
+                    and state_ko_dt <= state_result_dt <= cutoff_dt - timedelta(hours=3)):
                 raw_top1_idx = max(range(3), key=lambda k: (norm_probs[k], -k))
                 result["residual_model"] = {
                     "status": "causal_cutoff_fallback",
-                    "residual_probs": [round(p, 6) for p in norm_probs],
+                    "residual_probs": norm_probs,
                     "residual_top1_class": cls.CLASSES[raw_top1_idx],
                     "residual_vs_raw_reversal": False,
                     "residual_feedback_eligible": False,
@@ -355,10 +452,12 @@ class ConformalEngine:
                     "n_train": int(state.get("n_train", 0)),
                     "param_drift_l2": state.get("param_drift_l2"),
                     "state_max_kickoff_at": state.get("max_kickoff_at"),
+                    "state_max_result_available_at": state.get("max_result_available_at"),
                     "state_path": str(rpath),
                 }
                 return result
         res_block = predict_residual_1x2(norm_probs, market_features, state)
+        res_block["residual_feedback_eligible"] = False
         res_block["state_path"] = str(rpath)
         result["residual_model"] = res_block
         return result
@@ -382,29 +481,27 @@ class ConformalEngine:
         if p_err is not None:
             return {"status": "error", "algorithm": "LAC-Mondrian-ACI-VA", "error": p_err}
 
-        if not cutoff_time and not cutoff_sales_date:
+        if not cutoff_time:
             return {
                 "status": "error",
                 "algorithm": "LAC-Mondrian-ACI-VA",
                 "error": {
                     "error_code": "MISSING_CUTOFF",
-                    "message": "Provide cutoff_time (ISO-8601) or cutoff_sales_date (YYYY-MM-DD) to enforce causal zero-leakage filtering.",
+                    "message": "An actual cutoff_time is required. A sales date alone cannot establish visibility.",
                 },
             }
 
-        cutoff_dt: Optional[datetime] = None
-        if cutoff_time:
-            cutoff_dt = cls.parse_timestamp(cutoff_time)
-            if cutoff_dt is None:
-                return {
-                    "status": "error",
-                    "algorithm": "LAC-Mondrian-ACI-VA",
-                    "error": {
-                        "error_code": "INVALID_CUTOFF_TIME",
-                        "received": cutoff_time,
-                        "message": f"Unable to parse cutoff_time={cutoff_time!r}.",
-                    },
-                }
+        cutoff_dt = instant(cutoff_time)
+        if cutoff_dt is None:
+            return {
+                "status": "error",
+                "algorithm": "LAC-Mondrian-ACI-VA",
+                "error": {
+                    "error_code": "INVALID_CUTOFF_TIME",
+                    "received": cutoff_time,
+                    "message": f"Unable to parse cutoff_time={cutoff_time!r}.",
+                },
+            }
 
         if cutoff_sales_date and not is_valid_sales_date(cutoff_sales_date):
             return {
@@ -428,7 +525,13 @@ class ConformalEngine:
         if read_err is not None:
             return {"status": "error", "algorithm": "LAC-Mondrian-ACI-VA", "error": read_err}
 
-        causal_all = cls._filter_causal(all_rows, cutoff_dt, cutoff_sales_date)
+        # Legacy callers supply the market score. Never pool residuals or combine model versions.
+        market_rows = [r for r in all_rows if cls._stream(r)[0] == "market"
+                       and (not cls._stream(r)[1] or cls._valid_score(r))]
+        causal_all = cls._filter_causal(market_rows, cutoff_dt, cutoff_sales_date)
+        if causal_all:
+            stream = cls._stream(causal_all[-1])
+            causal_all = [r for r in causal_all if cls._stream(r) == stream]
         causal_rows = causal_all[-win_cap:]
         n_cal = len(causal_rows)
 
@@ -481,7 +584,6 @@ class ConformalEngine:
                 market_features=market_features,
                 residual_state_path=residual_state_path,
                 cutoff_dt=cutoff_dt,
-                cutoff_sales_date=cutoff_sales_date,
             )
 
         assert norm_probs is not None
@@ -576,15 +678,7 @@ class ConformalEngine:
             )
             va_rolling_brier_delta = round(raw_brier_delta, 6) if raw_brier_delta is not None else None
             va_rolling_logloss_delta = round(raw_logloss_delta, 6) if raw_logloss_delta is not None else None
-            va_primary_feedback_eligible = bool(
-                n_cal >= max(50, min_venn_abers)
-                and n_rolling_eval >= 10
-                and raw_brier_delta is not None
-                and raw_logloss_delta is not None
-                and raw_brier_delta <= 0.0
-                and raw_logloss_delta <= 0.0
-                and va_strict_top1_dom
-            )
+            # Positive diagnostics do not constitute a published qualification.
 
             va_block: Dict[str, Any] = {
                 "status": "ok",
@@ -608,7 +702,7 @@ class ConformalEngine:
                 "n_rolling_eval": n_rolling_eval,
                 "va_rolling_brier_delta": va_rolling_brier_delta,
                 "va_rolling_logloss_delta": va_rolling_logloss_delta,
-                "va_primary_feedback_eligible": va_primary_feedback_eligible,
+                "va_primary_feedback_eligible": False,
             }
         else:
             va_block = cls._unready_venn_abers(
@@ -644,7 +738,6 @@ class ConformalEngine:
             market_features=market_features,
             residual_state_path=residual_state_path,
             cutoff_dt=cutoff_dt,
-            cutoff_sales_date=cutoff_sales_date,
         )
 
     @classmethod
@@ -657,17 +750,13 @@ class ConformalEngine:
         window_size: int = 150,
     ) -> List[Dict[str, Any]]:
         """Sort rows chronologically and deterministically compute/preserve LAC & ACI fields."""
-        sorted_rows = sorted(rows, key=cls.sort_key)
-        alpha_curr = max(0.10, min(0.40, float(alpha_target)))
-        out: List[Dict[str, Any]] = []
-        prior_meta: List[Tuple[bool, Optional[datetime], str, float]] = []
-
-        for raw in sorted_rows:
+        valid = []
+        for raw in rows:
             row = dict(raw)
             norm_p, err = cls.normalize_probs(row.get("probs"), context="probs")
             if err is not None or norm_p is None:
                 continue
-            row["probs"] = [round(x, 6) for x in norm_p]
+            row["probs"] = norm_p
             outcome = row.get("outcome")
             if outcome not in cls.CLASSES:
                 continue
@@ -675,26 +764,13 @@ class ConformalEngine:
             row["lac_score"] = lac_sc
             row["alpha_target"] = round(float(row.get("alpha_target") or alpha_target), 6)
 
-            ko_dt = cls.parse_timestamp(row.get("kickoff_at"))
-            row_sd = str(row.get("sales_date", ""))
-            cutoff_bj_date = ko_dt.astimezone(cls.BJ_TZ).strftime("%Y-%m-%d") if ko_dt else row_sd
-            deadline = (ko_dt - timedelta(hours=3)) if ko_dt is not None else None
+            valid.append(row)
 
-            prior_scores: List[float] = []
-            for is_replay, p_ko, p_sd, p_score in prior_meta:
-                if is_replay:
-                    continue
-                if ko_dt is not None:
-                    assert deadline is not None
-                    if p_ko is not None:
-                        if p_ko > deadline:
-                            continue
-                    elif not p_sd or not cutoff_bj_date or p_sd >= cutoff_bj_date:
-                        continue
-                elif row_sd and (not p_sd or p_sd >= row_sd):
-                    continue
-                prior_scores.append(p_score)
-            prior_scores = prior_scores[-window_size:]
+        out: List[Dict[str, Any]] = []
+        for row, priors in cls._rolling_priors(valid, window_size):
+            outcome = row["outcome"]
+            prior_scores = [p["lac_score"] for p in priors]
+            alpha_curr = priors[-1]["alpha_next"] if priors else alpha_target
 
             if len(prior_scores) < min_cal:
                 row["covered_lac"] = None
@@ -715,10 +791,8 @@ class ConformalEngine:
                 row["covered_lac"] = covered
                 row["alpha_used"] = round(alpha_used, 6)
                 row["alpha_next"] = round(alpha_next, 6)
-                alpha_curr = alpha_next
 
             out.append(row)
-            prior_meta.append((_is_truthy_flag(row.get("known_answer_replay")), ko_dt, row_sd, lac_sc))
         return out
 
     @classmethod
@@ -742,7 +816,8 @@ class ConformalEngine:
         if read_err is not None:
             return {"status": "error", "error": read_err}
 
-        existing_ids = {str(r.get("match_id")) for r in existing if r.get("match_id") is not None}
+        existing_ids = {cls._record_key(r) for r in existing}
+        first_seen = first_result_times(existing)
         skipped: List[Dict[str, str]] = []
         valid_candidates: List[Dict[str, Any]] = []
 
@@ -757,7 +832,8 @@ class ConformalEngine:
             if _is_truthy_flag(rec.get("known_answer_replay")):
                 skipped.append({"match_id": mid, "reason": "KNOWN_ANSWER_REPLAY_REJECTED"})
                 continue
-            if mid in existing_ids:
+            record_key = cls._record_key(rec)
+            if record_key in existing_ids:
                 skipped.append({"match_id": mid, "reason": "DUPLICATE_MATCH_ID"})
                 continue
             outcome = str(rec.get("outcome", "")).strip().upper()
@@ -769,7 +845,7 @@ class ConformalEngine:
                 skipped.append({"match_id": mid, "reason": p_err["error_code"] if p_err else "INVALID_PROBS"})
                 continue
             ko_str = str(rec.get("kickoff_at", "")).strip()
-            ko_dt = cls.parse_timestamp(ko_str)
+            ko_dt = instant(ko_str)
             if ko_dt is None:
                 skipped.append({"match_id": mid, "reason": "INVALID_KICKOFF_AT"})
                 continue
@@ -777,8 +853,8 @@ class ConformalEngine:
             if not is_valid_sales_date(sd_str):
                 skipped.append({"match_id": mid, "reason": "INVALID_SALES_DATE"})
                 continue
-            ct_dt = cls.parse_timestamp(rec.get("cutoff_time"))
-            if ct_dt is None:
+            ct_dt = cls._cutoff(rec)
+            if ct_dt is None or ("cutoff_time" in rec and instant(rec["cutoff_time"]) != ct_dt):
                 skipped.append({"match_id": mid, "reason": "MISSING_OR_INVALID_CUTOFF"})
                 continue
             if ct_dt >= ko_dt:
@@ -788,21 +864,41 @@ class ConformalEngine:
                 skipped.append({"match_id": mid, "reason": "INVALID_ALPHA_T"})
                 continue
 
+            result_at = rec.get("result_available_at")
+            if result_at is not None:
+                result_dt = instant(result_at)
+                if not result_dt or result_dt < ko_dt:
+                    skipped.append({"match_id": mid, "reason": "INVALID_RESULT_AVAILABLE_AT"})
+                    continue
+                if mid in first_seen and result_dt < instant(first_seen[mid]):
+                    result_at = first_seen[mid]
+            versioned = any(k in rec for k in ("strategy_version", "train_until", "oos", "eligible"))
+            if (rec.get("score_source", "market") not in ("market", "residual")
+                    or ((record_key[1] == "residual" or versioned) and not cls._valid_score(rec))):
+                skipped.append({"match_id": mid, "reason": "INVALID_OOS_SCORE"})
+                continue
             row_obj: Dict[str, Any] = {
                 "match_id": mid,
                 "sales_date": sd_str,
                 "kickoff_at": ko_str,
+                "cutoff_time": rec.get("cutoff_time", rec.get("evidence_cutoff_at")),
+                "result_available_at": result_at,
                 "league": clean_str(rec.get("league")),
-                "probs": [round(x, 6) for x in norm_p],
+                "probs": norm_p,
                 "outcome": outcome,
                 "source_card": clean_str(rec.get("source_card")),
             }
+            for field in ("score_source", "strategy_version", "train_until", "oos", "eligible", "evidence_cutoff_at",
+                          "settlement_status", "actual_1x2_primary", "context_bucket", "high_conviction", "primary_source",
+                          "fused_probs", "va_calibrated_probs", "residual_probs", "input_sha256", "result_sha256"):
+                if field in rec:
+                    row_obj[field] = rec[field]
             if isinstance(rec.get("prediction_set"), list):
                 row_obj["frozen_prediction_set"] = [str(x).upper() for x in rec["prediction_set"] if str(x).upper() in cls.CLASSES]
             if _is_strict_finite_number(rec.get("alpha_t")):
                 row_obj["frozen_alpha_t"] = round(float(rec["alpha_t"]), 6)
 
-            existing_ids.add(mid)
+            existing_ids.add(record_key)
             valid_candidates.append(row_obj)
 
         if not valid_candidates:
@@ -819,8 +915,8 @@ class ConformalEngine:
         replayed = cls._replay_aci_rows(existing + valid_candidates, alpha_target=alpha_target, gamma=gamma, min_cal=min_cal)
         cls.atomic_write_ledger(lpath, replayed)
 
-        added_ids = {r["match_id"] for r in valid_candidates}
-        accepted = [r for r in replayed if r["match_id"] in added_ids]
+        added_ids = {cls._record_key(r) for r in valid_candidates}
+        accepted = [r for r in replayed if cls._record_key(r) in added_ids]
         scored_rows = [r for r in replayed if r.get("covered_lac") is not None]
         cov_rate = round(sum(1 for r in scored_rows if r["covered_lac"]) / len(scored_rows), 4) if scored_rows else None
         latest_alpha = replayed[-1].get("alpha_next", alpha_target) if replayed else alpha_target
@@ -845,12 +941,13 @@ class ConformalEngine:
         if len(rows) < min_rows:
             return False, f"ERR row_count={len(rows)} < min_rows={min_rows}"
         seen_ids = set()
-        prev_key: Optional[Tuple[str, str, str]] = None
+        prev_key: Optional[tuple] = None
         for idx, r in enumerate(rows):
             mid = str(r.get("match_id", ""))
-            if not mid or mid in seen_ids:
+            record_key = cls._record_key(r)
+            if not record_key[0] or record_key in seen_ids:
                 return False, f"ERR duplicate_or_empty_match_id at row {idx}: {mid!r}"
-            seen_ids.add(mid)
+            seen_ids.add(record_key)
             if r.get("outcome") not in cls.CLASSES:
                 return False, f"ERR invalid outcome at {mid}: {r.get('outcome')!r}"
             _, p_err = cls.normalize_probs(r.get("probs"), context=mid)
@@ -867,21 +964,33 @@ class ConformalEngine:
 
     @classmethod
     def bootstrap_from_repo(cls, repo_root: str, output_path: str) -> Tuple[int, str]:
-        """Deterministically build conformal calibration JSONL from pre-match YAML cards + meta/journal scores."""
-        records: List[Dict[str, Any]] = []
-        for mid, sales_date, ko_dt, _oc_dt, ident, _dec, _ms, norm_p, outcome in iter_settled_prematch_cards(repo_root):
+        """Rebuild legacy market diagnostics while retaining independently frozen OOS forecasts."""
+        out_p = pathlib.Path(output_path)
+        existing, err = cls.load_ledger(out_p)
+        if err:
+            raise RuntimeError(f"Cannot recover prior calibration clocks: {err}")
+        first_seen = first_result_times(existing)
+        legacy = {r["match_id"]: r for r in existing if cls._stream(r) == ("market", "")}
+        records = [r for r in existing if cls._stream(r) != ("market", "")]
+        market_ids = {r["match_id"] for r in records if cls._stream(r)[0] == "market"}
+        for mid, sales_date, ko_dt, oc_dt, ident, _dec, ms, norm_p, outcome in cls._iter_settled_prematch_cards(repo_root):
+            if mid in market_ids:
+                continue
+            cutoff = instant(ms["data_ref"].get("odds_cutoff"))
             records.append({
+                **legacy.get(mid, {}),
                 "match_id": mid,
                 "sales_date": sales_date,
                 "kickoff_at": ko_dt.astimezone(cls.BJ_TZ).isoformat(),
+                "cutoff_time": cutoff.astimezone(cls.BJ_TZ).isoformat() if cutoff == oc_dt else None,
+                "result_available_at": first_seen.get(mid),
                 "league": str(ident.get("league", "")).strip(),
-                "probs": [round(x, 6) for x in norm_p],
+                "probs": norm_p,
                 "outcome": outcome,
                 "source_card": f"data/{sales_date}/cards/{mid}.yaml",
             })
 
         replayed = cls._replay_aci_rows(records, alpha_target=0.20, gamma=0.05, min_cal=20)
-        out_p = pathlib.Path(output_path)
         cls.atomic_write_ledger(out_p, replayed)
         ok, msg = cls.verify_ledger_file(str(out_p), min_rows=0)
         if not ok:

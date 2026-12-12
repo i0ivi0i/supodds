@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Stage-2 card packer & pre-seal validator (stdlib + PyYAML, zero .db reads)."""
+"""Deterministic Stage-2 card packer and read-only pre-seal validator (zero .db reads)."""
 
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ except ImportError as exc:
         "Missing PyYAML. Run with py -3.13 (or install PyYAML into active interpreter).\n"
     )
     raise SystemExit(2) from exc
+
+# Load the same offline verifier as settlement, even when --repo-root points to isolated data.
+_ENGINE_ROOT = str(pathlib.Path(__file__).resolve().parents[3] / "MCP" / "supodds-mcp")
+if _ENGINE_ROOT not in sys.path:
+    sys.path.insert(0, _ENGINE_ROOT)
+from engines import arbiter
 
 BJ_TZ = timezone(timedelta(hours=8))
 VALID_1X2 = frozenset({"胜", "平", "负"})
@@ -172,8 +178,14 @@ def _parse_ts(val: Any, require_tz: bool = False) -> Optional[datetime]:
     return dt.astimezone(timezone.utc)
 
 
-def _normalize_probs(raw: Any) -> Optional[Tuple[float, float, float]]:
+def _normalize_probs(raw: Any, *, prematch: bool) -> Optional[Tuple[float, float, float]]:
     if not isinstance(raw, dict):
+        return None
+    if prematch:
+        # Match the exact OO-EPC input, including near ties. Only display values are rounded.
+        triple = (raw.get("home"), raw.get("draw"), raw.get("away"))
+        if all(_is_finite_num(p) and 0 < p <= 1 for p in triple) and abs(sum(triple) - 1) <= 1e-9:
+            return triple
         return None
     try:
         vals = [float(raw["home"]), float(raw["draw"]), float(raw["away"])]
@@ -472,6 +484,38 @@ def _get_tri_int(tri: Optional[Dict[str, Any]], key: str) -> Optional[int]:
     return None
 
 
+def _authority_errors(decision, picks, market_vector, ah_tier, match_id, db_sha, cutoff, kickoff, devig):
+    """Bind the arbiter's own validation to both card projections and the unrounded market."""
+    receipt = decision.get("primary_arbiter")
+    call_id = decision.get("arbiter_call_id")
+    if not isinstance(call_id, str) or not re.fullmatch(r"[^\s|<>*]+", call_id):
+        return ["INVALID_ARBITER_CALL_ID"]
+    if not re.fullmatch(r"[0-9]{7}", match_id) or devig != "OO-EPC":
+        return ["INVALID_ARBITER_MARKET_IDENTITY"]
+    probs = decision.get("probabilities")
+    prior = _normalize_probs(probs, prematch=True)
+    if prior is None:
+        return ["INVALID_ARBITER_PRIOR"]
+    errors = arbiter.verify_receipt(
+        receipt, matchId=match_id, db_sha256=db_sha, evidence_cutoff_at=cutoff, kickoff_at=kickoff,
+        market_probs=list(prior), market_source=probs.get("source"),
+        market_features=market_vector.get("tri_market_features"), ah_tier=ah_tier,
+    )
+    if errors:
+        return errors
+    for name in ("primary", "secondary"):
+        expected = _CLASS_TO_CN[receipt[f"recommended_{name}"]]
+        if picks.get(f"1x2_{name}") != expected or decision.get(name, expected) != expected:
+            return ["ARBITER_PICKS_MISMATCH"]
+    return []
+
+
+def _arbiter_pointer(decision):
+    result = decision["primary_arbiter"]
+    return {"call_id": decision["arbiter_call_id"], "input_sha256": result["input_sha256"],
+            "result_sha256": result["result_sha256"]}
+
+
 def enforce_playbook_preconditions(
     picks_1x2_primary: str,
     picks_1x2_secondary: str,
@@ -480,7 +524,7 @@ def enforce_playbook_preconditions(
     wiki_scan: Dict[str, Any],
     wiki_hits: List[Dict[str, Any]],
     contract_card: Dict[str, Any],
-    conformal_in: Dict[str, Any],
+    verified_arbiter: Optional[Dict[str, Any]],
     drift_alert_ids: List[str],
     add_err: Any,
 ) -> None:
@@ -497,7 +541,9 @@ def enforce_playbook_preconditions(
 
     # Check 1: draw-compression-lock Channel 0 / 满锁平共振 draw-flip O/U precondition
     hit_texts: List[str] = []
-    has_dcl_hit = False
+    cited = verified_arbiter["inputs"]["playbooks"] if verified_arbiter else []
+    has_dcl_hit = any(_normalize_playbook_id(book["entity_id"]) == "draw-compression-lock"
+                      and book.get("applicable") is True for book in cited)
     for h in wiki_hits:
         if _normalize_playbook_id(h.get("page")) == "draw-compression-lock":
             has_dcl_hit = True
@@ -551,50 +597,32 @@ def enforce_playbook_preconditions(
                     "market_vector.tri_market_features",
                     "PLAYBOOK_PRECONDITION_VIOLATION",
                     f"Draw-flip primary ('平' vs raw argmax '{raw_argmax_cn}') citing draw-compression-lock Channel 0 fails O/U precondition: {detail}.",
-                    "Provide tri_market_features with (ou_line <= 2.25) or (ou_line == 2.5 and ou_under_water <= 0.85), or cite valid Channel 1B (ah_fav_low_water_count=0) / Channel 2 abandonment, or keep raw OO-EPC argmax as 1x2_primary.",
+                    "Provide tri_market_features with (ou_line <= 2.25) or (ou_line == 2.5 and ou_under_water <= 0.85), or substantiate a valid Channel 1B (ah_fav_low_water_count=0) / Channel 2 abandonment.",
                 )
 
     # Check 2: Favorite >= 40% dropped from BOTH 1x2_primary and 1x2_secondary requires unbind proof
     if (
         norm_p is not None
-        and max_prob >= 0.40 - 1e-9
+        and max_prob >= 0.40
+        and verified_arbiter is None
         and picks_1x2_primary in VALID_1X2
         and picks_1x2_secondary in VALID_1X2
         and raw_argmax_cn not in (picks_1x2_primary, picks_1x2_secondary)
     ):
-        ah_low_cnt = _get_tri_int(tri, "ah_fav_low_water_count")
-        dp_full = _get_tri_float(tri, "delta_p_fav_full")
-        dp_3h = _get_tri_float(tri, "delta_p_fav_3h")
-        physical_abandonment = (
-            tri is not None
-            and ah_low_cnt == 0
-            and ((dp_full is not None and dp_full < 0.0) or (dp_3h is not None and dp_3h < 0.0))
+        add_err(
+            "picks.1x2_primary", "FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF",
+            f"Both picks exclude market favorite '{raw_argmax_cn}' ({max_prob:.1%}) without verified support.",
+            "Supply the matching production decision with independent evidence and verified flip justification.",
         )
-        dual_math_resonance = (
-            conformal_in.get("va_primary_feedback_eligible") is True
-            and conformal_in.get("residual_feedback_eligible") is True
-        )
-        pfa = _clean_str(wiki_scan.get("primary_feedback_applied"))
-        has_unbind_path = pfa in {"reversed_to_va_bayesian", "reversed_to_residual"}
-        if not (tri is not None and has_unbind_path and (physical_abandonment or dual_math_resonance)):
-            reasons: List[str] = []
-            if tri is None:
-                reasons.append("missing tri_market_features")
-            if not has_unbind_path:
-                reasons.append(f"primary_feedback_applied={pfa!r} not in reversed_to_va_bayesian|reversed_to_residual")
-            if not (physical_abandonment or dual_math_resonance):
-                reasons.append("missing physical abandonment (ah_fav_low_water_count=0 & adverse Euro shift) and dual math-gate resonance")
-            add_err(
-                "picks.1x2_primary",
-                "FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF",
-                f"Market favorite '{raw_argmax_cn}' ({max_prob * 100:.1f}% >= 40%) excluded from both 1x2_primary ('{picks_1x2_primary}') and 1x2_secondary ('{picks_1x2_secondary}'): {'; '.join(reasons)}.",
-                "Retain the >=40% favorite in 1x2_primary/1x2_secondary, or supply tri_market_features + primary_feedback_applied in {reversed_to_va_bayesian, reversed_to_residual} with physical abandonment or dual VA+residual gate resonance.",
-            )
 
     # Check 3: DRIFT_ALERT playbooks cannot hold role=='primary' or win conflict_winner over healthy playbooks
     drift_norm_set = {_normalize_playbook_id(x) for x in drift_alert_ids if _normalize_playbook_id(x)}
     if drift_norm_set:
         offending: List[str] = []
+        if verified_arbiter:
+            for reason in verified_arbiter["flip_reason_codes"]:
+                if _normalize_playbook_id(reason) in drift_norm_set:
+                    offending.append(f"primary_arbiter={reason}")
         healthy_pages: List[str] = []
         residual_pages: List[str] = []
         for h in wiki_hits:
@@ -780,8 +808,8 @@ def pack_payload(
     away = _clean_str(meta.get("awayTeam"))
     ko_str = _clean_str(meta.get("kickoffTime"))
     at_str = _clean_str(meta.get("analysisTime"))
-    phase = _clean_str(meta.get("analysis_phase") or "prematch").lower()
-    known_replay = bool(meta.get("known_answer_replay") is True)
+    phase = _clean_str(meta.get("analysis_phase")).lower()
+    known_replay = any(obj.get("known_answer_replay", False) is not False for obj in (meta, payload))
     evo_task_id = _clean_str(meta.get("evo_task_id"))
     onto_ver = _clean_str(meta.get("ontology_version"))
     db_path = _clean_str(meta.get("db_path"))
@@ -885,7 +913,7 @@ def pack_payload(
         if "|" in pval:
             _err(pfield, "UNESCAPED_PIPE", f"ASCII pipe '|' in {pfield} breaks Stage-3 Markdown table columns.", "Replace ASCII '|' with full-width '｜' or ';' inside table-rendered fields.")
 
-    norm_p = _normalize_probs(dec.get("probabilities"))
+    norm_p = _normalize_probs(dec.get("probabilities"), prematch=phase == "prematch")
     if norm_p is None:
         _err("decision.probabilities", "INVALID_PROBABILITIES", "decision.probabilities must contain positive home/draw/away summing to ~1.0.", "Supply normalized OO-EPC probabilities from devig_oo_epc_batch.")
     if ah_pick:
@@ -1286,7 +1314,21 @@ def pack_payload(
         else:
             res_hs_clean = _clean_str(raw_res_hs)
 
-    # Gate 6b: Deterministic playbook precondition guard (zero .db reads)
+    # Gate 6b: A receipt can be verified locally. The independent host record is required before sealing.
+    verified_arbiter = None
+    if phase == "prematch":
+        authority_errors = _authority_errors(dec, picks, mv, ah_bucket, match_id, db_sha, odds_cutoff,
+                                             ko_str, dref.get("devig"))
+        if known_replay:
+            authority_errors.append("INVALID_ARBITER_REPLAY")
+        for error in authority_errors:
+            _err("decision.primary_arbiter", error, "Prematch authority is missing or inconsistent.",
+                 "Reconcile the actual arbitrate_primary_1x2 result, call ID, market evidence and both picks.")
+        if not authority_errors:
+            verified_arbiter = dec["primary_arbiter"]
+    elif "primary_arbiter" in dec or "arbiter_call_id" in dec:
+        _err("decision.primary_arbiter", "INVALID_ARBITER_SCOPE", "Only prematch cards use production authority.",
+             "Keep live and replay records separate from prematch calls.")
     enforce_playbook_preconditions(
         picks_1x2_primary=p1,
         picks_1x2_secondary=p2,
@@ -1295,7 +1337,7 @@ def pack_payload(
         wiki_scan=ws,
         wiki_hits=wiki_hits_list,
         contract_card=cc,
-        conformal_in=conf_in,
+        verified_arbiter=verified_arbiter,
         drift_alert_ids=drift_alert_ids,
         add_err=_err,
     )
@@ -1495,6 +1537,8 @@ def pack_payload(
                     },
                     "primary": p1,
                     "secondary": p2,
+                    **({"primary_arbiter": verified_arbiter, "arbiter_call_id": dec["arbiter_call_id"]}
+                       if verified_arbiter else {}),
                     "three_dimensions": {
                         "winner": _clean_str(td_in.get("winner") or f"首选{p1} / 次选{p2}"),
                         "margin": _clean_str(td_in.get("margin") or ah_pick),
@@ -1565,6 +1609,7 @@ def pack_payload(
     if card_bytes > CARD_ADVISORY_MAX_BYTES:
         sec_sizes = sorted(
             (
+                ("primary_arbiter", len(yaml.safe_dump(verified_arbiter, allow_unicode=True, sort_keys=False).encode("utf-8"))),
                 ("ten_steps", len(yaml.safe_dump(ordered_steps, allow_unicode=True, sort_keys=False).encode("utf-8"))),
                 ("contract_card", len(yaml.safe_dump(cc, allow_unicode=True, sort_keys=False).encode("utf-8"))),
                 ("wiki_hits", len(yaml.safe_dump(wiki_hits_list, allow_unicode=True, sort_keys=False).encode("utf-8"))),
@@ -1581,8 +1626,12 @@ def pack_payload(
     target_path = output_override or (repo_root / "data" / sales_date / "cards" / f"{match_id}.yaml")
     ko_short = re.sub(r"^\d{4}-", "", ko_str)
     meta_index_row = f"| {code} | {match_id} | {home} vs {away} | {p1} / {p2} | {ah_pick} | {tg_pick} | {conf_level} | [cards/{match_id}.yaml](cards/{match_id}.yaml) |"
+    col3 = f"**{p1}** / {p2}"
+    if verified_arbiter:
+        col3 += f" <!-- primary:{match_id} {dec['arbiter_call_id']} {verified_arbiter['result_sha256']} -->"
     receipt: Dict[str, Any] = {
         "status": "ok",
+        **({"arbiter_pointer": _arbiter_pointer(dec)} if verified_arbiter else {}),
         "card_path": str(target_path),
         "card_bytes": card_bytes,
         "advisory_warnings": advisory_warnings,
@@ -1592,7 +1641,7 @@ def pack_payload(
         "eight_col_base": {
             "col1_time": f"{code} {ko_short}",
             "col2_teams": f"{home} vs {away}",
-            "col3_1x2": f"首选：**{p1}**｜次选：**{p2}**",
+            "col3_1x2": col3,
             "col4_ah": ah_pick,
             "col5_goals": tg_pick,
             "col6_probs": f"胜 {norm_p[0] * 100:.1f}% / 平 {norm_p[1] * 100:.1f}% / 负 {norm_p[2] * 100:.1f}%",
@@ -1607,6 +1656,50 @@ def pack_payload(
     return receipt, yaml_text, target_path, []
 
 
+def worker_handoff(receipt: dict) -> dict:
+    """Keep all four handoff fields intact. Column three already carries the call and result pointer."""
+    return {key: receipt[key] for key in ("worker_receipt", "final_answer", "meta_index_row", "eight_col_base")}
+
+
+def verify_handoff(doc: dict, record: dict) -> dict:
+    """Compare an unsealed card with the host's independent MCP trace. Never seal or write."""
+    rejected = {"status": "unverified"}
+    try:
+        wr = doc["worker_receipt"]
+        ms = doc["announce"]["memory_summary"]
+        picks = doc["announce"]["comprehensive_assessment"]["picks"]
+        ident, ref, decision = ms["identity"], ms["data_ref"], ms["decision"]
+        if (doc.get("known_answer_replay", False) is not False or ms["card_version"] != 3
+                or ref["research"]["analysis_phase"] != "prematch"
+                or wr["state"] != "ready_to_seal" or wr["matchId"] != ident["matchId"]
+                or ref["task_completion"] != {"status": "ready_to_seal", "verified_by": "pending_finish_ontology_task"}
+                or any(not wr[key] or wr[key] != ref[key]
+                       for key in ("db_sha256", "db_path", "evo_task_id", "ontology_version"))):
+            return rejected
+        result = decision["primary_arbiter"]
+        if (record["tool"] != "arbitrate_primary_1x2" or record["call_id"] != decision["arbiter_call_id"]
+                or arbiter.digest(record["arguments"]) != result["input_sha256"]
+                or arbiter.digest(record["result"]) != arbiter.digest(result)):
+            return rejected
+        _, tier = _extract_numeric_ah_bucket(ms["regime"]["ah_tier_and_refund"])
+        errors = _authority_errors(decision, picks, ms["market_vector"], tier, ident["matchId"],
+                                   ref["db_sha256"], ref["odds_cutoff"], ident["kickoffTime"], ref["devig"])
+        if errors:
+            return {**rejected, "errors": errors}
+        scan = ms["wiki_scan"]
+        enforce_playbook_preconditions(
+            decision["primary"], decision["secondary"], _normalize_probs(decision["probabilities"], prematch=True),
+            ms["market_vector"], scan, ms["wiki_hits"], ms["mechanism"]["contract_card"], result,
+            scan.get("drift_alert_ids", []), lambda field, code, message, hint: errors.append(code),
+        )
+        if errors:
+            return {**rejected, "errors": errors}
+        return {"status": "verified", "matchId": ident["matchId"], "primary": decision["primary"],
+                "secondary": decision["secondary"], **_arbiter_pointer(decision)}
+    except (KeyError, AttributeError, TypeError, ValueError, OverflowError, RecursionError):
+        return rejected
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     if hasattr(sys.stdin, "reconfigure"):
         sys.stdin.reconfigure(encoding="utf-8-sig")
@@ -1616,13 +1709,30 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Deterministic Stage-2 card packer & validator (zero .db reads).")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--pack-inplace", type=str, help="Read compact UTF-8 JSON from target card path, validate, and atomically rewrite canonical YAML in place.")
+    mode.add_argument("--verify-handoff", type=str, help="Read card YAML and independently obtained MCP call JSON on stdin. Never writes.")
     mode.add_argument("--stdin", action="store_true", help="Read compact UTF-8 JSON from stdin (requires --write).")
     parser.add_argument("--write", action="store_true", help="Write canonical YAML when using --stdin.")
+    parser.add_argument("--worker-handoff", action="store_true", help="Emit the cross-session pointer under 2048 UTF-8 bytes.")
     parser.add_argument("--output", type=str, default=None, help="Override output YAML path (with --stdin --write).")
     parser.add_argument("--repo-root", type=str, default=None, help="Repository root containing .evoontology/versions/ (default: auto-detected).")
     args = parser.parse_args(argv)
 
     repo_root = pathlib.Path(args.repo_root).resolve() if args.repo_root else pathlib.Path(__file__).resolve().parents[3]
+
+    if args.verify_handoff is not None:
+        checked = {"status": "unverified"}
+        try:
+            card = pathlib.Path(args.verify_handoff)
+            raw = card.read_text(encoding="utf-8-sig")
+            if not args.write and not args.output and raw.startswith('worker_receipt: { state: "ready_to_seal"'):
+                doc = yaml.safe_load(raw)
+                checked = verify_handoff(doc, json.load(sys.stdin))
+                if checked["status"] == "verified" and card.stem.isdigit() and card.stem != checked["matchId"]:
+                    checked = {"status": "unverified"}
+        except (OSError, ValueError, yaml.YAMLError, RecursionError):
+            checked = {"status": "unverified"}
+        print(json.dumps(checked, ensure_ascii=False, separators=(",", ":")))
+        return 0 if checked["status"] == "verified" else 1
 
     if args.stdin and not args.write:
         sys.stdout.write(json.dumps({
@@ -1651,8 +1761,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         sys.stdout.write(json.dumps({"status": "error", "error_count": len(errors), "errors": errors}, ensure_ascii=False) + "\n")
         return 1
 
+    output = worker_handoff(receipt) if args.worker_handoff else receipt
+    encoded = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+    if args.worker_handoff and len(encoded.encode("utf-8")) >= 2048:
+        print(json.dumps({"status": "error", "error_count": 1, "errors": [{
+            "field": "worker_handoff", "code": "HANDOFF_TOO_LARGE",
+            "message": "Worker handoff must be under 2048 UTF-8 bytes.",
+            "fix_hint": "Shorten display text in col6_decode. Preserve all source evidence and pointers."}]}))
+        return 1
     _atomic_write_text(target_path, yaml_text)
-    sys.stdout.write(json.dumps(receipt, ensure_ascii=False, separators=(",", ":")) + "\n")
+    sys.stdout.write(encoded + "\n")
     return 0
 
 

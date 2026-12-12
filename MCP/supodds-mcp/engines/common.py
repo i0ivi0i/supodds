@@ -13,6 +13,9 @@ from typing import Any, Dict, List, Optional, Tuple
 
 CLASSES: Tuple[str, str, str] = ("H", "D", "A")
 BJ_TZ = timezone(timedelta(hours=8))
+HISTORY_EMBARGO = timedelta(hours=3)
+# Last pre-migration sealed batch. A new document cannot opt into the legacy path.
+LAST_LEGACY_BATCH = '2026-12-09'
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _TS_RE = re.compile(
     r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::(\d{2}))?(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?"
@@ -144,26 +147,52 @@ def parse_timestamp(value: Any) -> Optional[datetime]:
     if not value:
         return None
     match = _TS_RE.search(str(value).strip())
-    if not match:
+    return _timestamp_from_match(match) if match else None
+
+
+def _timestamp_from_match(match) -> Optional[datetime]:
+    tz_part = match.group(4)
+    if tz_part and tz_part != 'Z' and int(tz_part[-2:]) >= 60:
         return None
-    date_part, hm_part, sec_part, tz_part = match.groups()
-    hm_part = hm_part or "00:00"
-    sec_part = sec_part or "00"
     try:
-        base = datetime.strptime(f"{date_part} {hm_part}:{sec_part}", "%Y-%m-%d %H:%M:%S")
-    except ValueError:
+        base = datetime.fromisoformat(match.group().replace('Z', '+00:00'))
+        return base.replace(tzinfo=base.tzinfo or BJ_TZ).astimezone(timezone.utc)
+    except (ValueError, OverflowError):
         return None
-    if not tz_part:
-        tz = BJ_TZ
-    elif tz_part == "Z":
-        tz = timezone.utc
-    else:
-        tz_clean = tz_part.replace(":", "")
-        sign = 1 if tz_clean[0] == "+" else -1
-        hrs = int(tz_clean[1:3])
-        mins = int(tz_clean[3:5]) if len(tz_clean) >= 5 else 0
-        tz = timezone(timedelta(hours=sign * hrs, minutes=sign * mins))
-    return base.replace(tzinfo=tz).astimezone(timezone.utc)
+
+
+def instant(value: Any) -> Optional[datetime]:
+    """A verified clock needs an actual time. Never infer midnight from a sales date."""
+    text = clean_str(value)
+    match = _TS_RE.fullmatch(text)
+    return _timestamp_from_match(match) if match and match.group(2) else None
+
+
+def first_result_times(*ledgers) -> Dict[str, str]:
+    """Reuse the earliest recorded observation, never a time inferred from kickoff."""
+    first = {}
+    for rows in ledgers:
+        for row in rows:
+            if not isinstance(row, dict) or _is_truthy_flag(row.get('known_answer_replay')):
+                continue
+            mid = clean_str(row.get('match_id'))
+            kickoff = instant(row.get('kickoff_at'))
+            seen = instant(row.get('result_available_at'))
+            if mid and kickoff and seen and kickoff <= seen and (mid not in first or seen < first[mid][0]):
+                first[mid] = seen, row['result_available_at']
+    return {mid: stamp for mid, (_, stamp) in first.items()}
+
+
+def history_visible(row: Dict[str, Any], cutoff_dt: datetime) -> bool:
+    """Shared train/calibration/posterior embargo. The result must itself be observable."""
+    if not cutoff_dt or cutoff_dt.tzinfo is None or _is_truthy_flag(row.get('known_answer_replay')):
+        return False
+    cutoff = instant(row.get('evidence_cutoff_at', row.get('cutoff_time')))
+    if 'evidence_cutoff_at' in row and 'cutoff_time' in row and cutoff != instant(row['cutoff_time']):
+        return False
+    kickoff = instant(row.get('kickoff_at'))
+    result = instant(row.get('result_available_at'))
+    return bool(cutoff and kickoff and result and cutoff < kickoff <= result <= cutoff_dt - HISTORY_EMBARGO)
 
 
 def normalize_probs(probs: Any, context: str = "probs") -> Tuple[Optional[List[float]], Optional[dict]]:
@@ -298,6 +327,65 @@ def atomic_write_ledger(path: pathlib.Path, rows: List[Dict[str, Any]], prefix: 
         raise
 
 
+def deliveries(text):
+    """Read actual third-column picks and the inline pointer in that same eight-column row."""
+    found, seen, active = {}, set(), False
+    for line in text.splitlines():
+        if line.startswith('## '):
+            active = line.startswith('## 推荐')
+        if not active or not line.startswith('|'):
+            continue
+        cells = line.strip().strip('|').split('|')
+        if len(cells) != 8:
+            continue
+        pointer = re.fullmatch(r'\s*([胜平负])\s*/\s*([胜平负])\s*<!-- primary:(\d{7}) ([^\s|<>]+) ([a-f0-9]{64}) -->\s*',
+                               cells[2].replace('**', ''))
+        if not pointer:
+            continue
+        first, second, mid, call, sha = pointer.groups()
+        if mid in seen or first == second:
+            found.pop(mid, None)
+        else:
+            found[mid] = dict(primary=first, secondary=second, call_id=call, result_sha256=sha)
+        seen.add(mid)
+    return found
+
+
+def settlement_context(doc, mid, sales_date, published):
+    """Attach only independent delivery evidence. Never trust a card's own delivery claim."""
+    ms = dict(doc['announce']['memory_summary'])
+    ms.pop('primary_delivery', None)
+    ms['_require_arbiter'] = sales_date > LAST_LEGACY_BATCH or mid in published
+    wr = doc.get('worker_receipt') or {}
+    tc = (ms.get('data_ref') or {}).get('task_completion') or {}
+    if (wr.get('state') == tc.get('status') == 'completed' and str(wr.get('matchId')) == mid
+            and wr.get('db_sha256') == ms['data_ref'].get('db_sha256') and mid in published):
+        ms['primary_delivery'] = published[mid]
+    return ms
+
+
+def finished_scores(day_dir):
+    """Read explicit full-time evidence only. Kickoff, half-time and tip columns never supply labels."""
+    scores, published = {}, {}
+    for name in ('meta.md', 'journal.md'):
+        path = day_dir / name
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding='utf-8-sig')
+        if name == 'meta.md':
+            published = deliveries(text)
+        for line in text.splitlines():
+            if not (line.startswith('|') or '[SCORE-PROVENANCE-GATE]' in line):
+                continue
+            mid = re.search(r'\b(\d{7})\b', line)
+            score = re.search(r'(?:full_time=|完场\s*[（(]?\s*)(\d{1,2})\s*:\s*(\d{1,2})(?!\d)', line)
+            if mid and score:
+                key, value = mid[1], tuple(map(int, score.groups()))
+                if scores.setdefault(key, value) != value:
+                    raise ValueError(f'Conflicting final scores for {key}')
+    return scores, published
+
+
 def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None, include_goals: bool = False):
     """Yield validated settled prematch card tuples shared by ConformalEngine, BayesianTrackerEngine, and sync_day_ledgers."""
     try:
@@ -322,33 +410,7 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
         if not cards_dir.is_dir():
             continue
         sales_date = day_dir.name
-        scores_map: Dict[str, Tuple[int, int]] = {}
-        for src_name in ("meta.md", "journal.md"):
-            src_file = day_dir / src_name
-            try:
-                txt = src_file.read_text(encoding="utf-8-sig", errors="ignore")
-            except OSError:
-                continue
-            for line in txt.splitlines():
-                if not (line.startswith("|") or "[SCORE-PROVENANCE-GATE]" in line):
-                    continue
-                m_id = re.search(r"\b(\d{7})\b", line)
-                if not m_id:
-                    continue
-                mid = m_id.group(1)
-                if mid in scores_map:
-                    continue
-                m_ft = re.search(r"full_time=(\d{1,2}):(\d{1,2})", line)
-                if m_ft:
-                    scores_map[mid] = (int(m_ft.group(1)), int(m_ft.group(2)))
-                    continue
-                if any(k in line for k in ("完场", "✅", "❌")):
-                    for m_sc in re.finditer(r"(?<!\d)(\d{1,2}):(\d{1,2})(?!\d)", line):
-                        h, a = int(m_sc.group(1)), int(m_sc.group(2))
-                        before = line[max(0, m_sc.start() - 6):m_sc.start()]
-                        if h <= 12 and a <= 12 and not re.search(r"\d{2}-\d{2}\s*$", before):
-                            scores_map[mid] = (h, a)
-                            break
+        scores_map, published = finished_scores(day_dir)
 
         for card_path in sorted(cards_dir.glob("*.yaml")):
             mid = card_path.stem
@@ -359,7 +421,9 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
                 continue
             ann = doc.get("announce") or {}
             ca = ann.get("comprehensive_assessment") or {}
-            ms = ann.get("memory_summary") or {}
+            if not isinstance(ann.get('memory_summary'), dict):
+                continue
+            ms = settlement_context(doc, mid, sales_date, published)
             ident = ms.get("identity") or {}
             dref = ms.get("data_ref") or {}
             dec = ms.get("decision") or {}
@@ -375,8 +439,10 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
             if phase not in ("", "prematch"):
                 continue
 
-            ko_dt = parse_timestamp(str(ident.get("kickoffTime", "")).strip())
-            oc_dt = parse_timestamp(str(dref.get("odds_cutoff", "")).strip())
+            if str(ident.get('matchId', mid)) != mid:
+                continue
+            ko_dt = instant(ident.get('kickoffTime'))
+            oc_dt = instant(dref.get('odds_cutoff'))
             if ko_dt is None or oc_dt is None or oc_dt >= ko_dt:
                 continue
 

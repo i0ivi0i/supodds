@@ -1,4 +1,4 @@
-"""Deterministic, strictly causal 10-feature tri-market extractor (.db offline & online isomorphic).
+"""Deterministic, strictly causal tri-market extractor (.db offline & online isomorphic).
 
 Extracts pure physical tri-market (1X2 + Asian Handicap + Over/Under) features with:
 - Zero team names, zero match IDs, zero Sporttery (cid=1129) contamination.
@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 from urllib.parse import quote
 
-from .common import _is_strict_finite_number, normalize_probs, parse_timestamp
+from .common import _is_strict_finite_number, instant, normalize_probs
 from .devig import OoEpcCalculator
 from .tri_goals import _build_score_matrix, _matrix_1x2, _quarter_line_win_share
 
@@ -38,6 +38,10 @@ FEATURE_NAMES_8: Tuple[str, ...] = (
 FEATURE_NAMES_10: Tuple[str, ...] = FEATURE_NAMES_8 + (
     "shallow_draw_lock_interaction",
     "ah_ou_sync_interaction",
+)
+
+FEATURE_NAMES_14 = FEATURE_NAMES_10 + (
+    "dead_line_draw_trap", "delta_p_draw_full", "ou_water_cooling", "sporttery_scissors_gap",
 )
 
 # Canonical bookmaker pools (strictly excluding 1129 China Sports Lottery)
@@ -268,8 +272,8 @@ def _compute_ah_ou_sync_interaction(
 def extract_feature_dict(
     market_features: Optional[Dict[str, Any]],
     probs: Optional[Sequence[float]] = None,
-) -> Dict[str, float]:
-    """Deterministically derive the exact 10 named physical features from a raw market_features dict.
+) -> Dict[str, Optional[float]]:
+    """Derive the named physical features from a raw market_features dict.
 
     100% isomorphic between offline `.db` extraction and online prematch Stage 2 payloads.
     """
@@ -383,7 +387,24 @@ def extract_feature_dict(
             euro_dispersion_pp=euro_dispersion_pp,
         )
 
+    # A flat median can hide opposing moves or a round trip. Require continuous
+    # flatness and paired opening/latest observations at each covered AH book.
+    trap = None
+    weakening = _to_finite_float(mf.get("paired_delta_p_fav"))
+    low = _to_finite_float(mf.get("ah_fav_low_water_count"))
+    flat = mf.get("ah_unchanged")
+    if (isinstance(flat, bool) and low is not None and weakening is not None
+            and ah_line_latest is not None and mf.get("n_ah_paired") == len(AH_OU_7_CIDS)):
+        trap = max(-weakening, 0.0) if flat and abs(ah_line_latest) <= 0.5 and low == 0 else 0.0
+    cooling = _to_finite_float(mf.get("ou_water_cooling"))
+    over = _to_finite_float(mf.get("ou_over_water"))
+    if cooling is None and ou_line is not None and over is not None and ou_under_water is not None:
+        cooling = over - ou_under_water
     return {
+        "dead_line_draw_trap": trap,
+        "delta_p_draw_full": _to_finite_float(mf.get("delta_p_draw_full")),
+        "ou_water_cooling": cooling,
+        "sporttery_scissors_gap": _to_finite_float(mf.get("sporttery_scissors_gap")),
         "delta_p_fav_full": round(float(delta_p_fav_full), 6),
         "delta_p_fav_3h": round(float(delta_p_fav_3h), 6),
         "lead_lag_gap": round(float(lead_lag_gap), 6),
@@ -401,29 +422,49 @@ def vectorize_market_features(
     market_features: Optional[Dict[str, Any]],
     active_dim: int = 10,
     probs: Optional[Sequence[float]] = None,
-) -> List[float]:
-    """Convert an online or offline market_features dict into an ordered float vector of length active_dim."""
-    if active_dim not in (8, 10):
-        raise ValueError(f"active_dim must be 8 or 10, got {active_dim!r}")
+) -> List[Optional[float]]:
+    """Only legacy vectors use the historical zero fills. Impute v14 inside training folds."""
+    if active_dim not in (8, 10, 14):
+        raise ValueError(f"active_dim must be 8, 10 or 14, got {active_dim!r}")
+    raw = market_features or {}
+    # Named vectors already carry their mask, including a precomputed flat-line feature.
+    if active_dim == 14 and all(k in raw for k in FEATURE_NAMES_14):
+        return [_to_finite_float(raw[k]) for k in FEATURE_NAMES_14]
     fdict = extract_feature_dict(market_features, probs=probs)
-    names = FEATURE_NAMES_8 if active_dim == 8 else FEATURE_NAMES_10
-    return [float(fdict[name]) for name in names]
+    if active_dim == 14:
+        dependencies = {
+            'ah_line_shift': ('ah_line_latest', 'ah_line_open'),
+            'ou_line_shift': ('ou_line', 'ou_line_open'),
+            'ah_fair_water_gap': ('ah_line_latest', 'ah_fav_water_latest') if probs is not None else (),
+            'ah_fav_low_water_ratio': ('ah_fav_low_water_count',),
+            'shallow_draw_lock_interaction': ('ah_line_latest', 'ou_line', 'draw_odds_top5', 'ou_under_water'),
+            'ah_ou_sync_interaction': ('ah_line_shift', 'ou_line_shift', 'ah_fair_water_gap', 'euro_dispersion_pp'),
+        }
+        for name in FEATURE_NAMES_10:
+            required = dependencies.get(name)
+            if _to_finite_float(raw.get(name)) is None and (
+                not required or any(_to_finite_float(raw.get(k)) is None for k in required)
+            ):
+                fdict[name] = None
+        for name in raw.get('missing_features', ()):
+            fdict[name] = None
+    return [fdict[name] for name in FEATURE_NAMES_14[:active_dim]]
 
 
 def _resolve_market_probs(
     euro_latest_by_cid: Dict[int, Tuple[float, float, float]],
-) -> Optional[List[float]]:
-    """Compute canonical non-Sporttery OO-EPC market prior probabilities (Pinnacle 177 primary, else core consensus)."""
+) -> Tuple[Optional[List[float]], Optional[str]]:
+    """Return the OO-EPC prior and its source together. Never use Sporttery for this prior."""
     if 177 in euro_latest_by_cid:
         probs = OoEpcCalculator.calculate(list(euro_latest_by_cid[177]))
-        return [round(p, 6) for p in probs]
+        return list(probs), 'pinnacle_177'
 
     # Fallback: inverse-margin weighted mean across available core 8 non-Sporttery books, then any non-Sporttery
     pool = [cid for cid in CORE_EURO_8_CIDS if cid in euro_latest_by_cid]
     if not pool:
         pool = [cid for cid in sorted(euro_latest_by_cid) if cid != SPORTTERY_CID]
     if not pool:
-        return None
+        return None, None
 
     acc = [0.0, 0.0, 0.0]
     w_sum = 0.0
@@ -436,17 +477,17 @@ def _resolve_market_probs(
             acc[k] += w * p[k]
         w_sum += w
     if w_sum <= 0.0:
-        return None
+        return None, None
     norm = [x / w_sum for x in acc]
     tot = sum(norm) or 1.0
-    return [round(x / tot, 6) for x in norm]
+    return [x / tot for x in norm], 'non_sporttery_consensus'
 
 
 def extract_features_from_db(
     db_path: Union[str, pathlib.Path],
     cutoff_time: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Extract strictly pre-match 10-feature vector and raw tri-market features from a match SQLite `.db`.
+    """Extract strictly pre-match feature vectors and raw tri-market features from a match SQLite `.db`.
 
     Opens the database strictly read-only (`?mode=ro`) so zero `-wal`/`-shm` sidecars or mtime writes occur.
     Enforces strict pre-match filtering: `变盘时间 < 开球时间` (and `<= cutoff_time` when provided) and `状态 != '滚'`.
@@ -456,8 +497,8 @@ def extract_features_from_db(
         raise FileNotFoundError(f"Match database not found: {p}")
 
     cutoff_dt: Optional[datetime] = None
-    if cutoff_time:
-        cutoff_dt = parse_timestamp(cutoff_time)
+    if cutoff_time is not None:
+        cutoff_dt = instant(cutoff_time)
         if cutoff_dt is None:
             raise ValueError(f"Unable to parse cutoff_time={cutoff_time!r}")
 
@@ -475,9 +516,12 @@ def extract_features_from_db(
         kickoff_raw = info_row[0] if info_row else None
         match_id = str(info_row[1] or p.stem) if info_row else p.stem
         sales_date = str(info_row[2] or "") if info_row else ""
-        ko_dt = parse_timestamp(kickoff_raw)
+        ko_dt = instant(kickoff_raw)
         if ko_dt is None:
             raise ValueError(f"Missing or unparseable 开球时间 in {p}: {kickoff_raw!r}")
+
+        if cutoff_dt is not None and cutoff_dt >= ko_dt:
+            raise ValueError('cutoff_time must precede kickoff')
 
         def _is_valid_prematch(ts: Optional[datetime]) -> bool:
             if ts is None:
@@ -488,19 +532,27 @@ def extract_features_from_db(
                 return False
             return True
 
-        # 2. Euro movement history (欧指变盘, 来源端点='1x2d.js', excluding Sporttery cid=1129)
+        def _remove_stale_quotes(series, invalid):
+            # A later incomplete quote supersedes the old one. Never resurrect its water.
+            for book, end in invalid.items():
+                if book in series and series[book][-1][:2] <= end:
+                    del series[book]
+
+        invalid_euro, invalid_ah, invalid_ou = {}, {}, {}
+        # 2. Remove Sporttery from the series before computing any market statistic.
         cur.execute(
             'SELECT rowid, "机构编号", "变盘时间", "主胜赔率", "平局赔率", "客胜赔率" '
-            'FROM "欧指变盘" WHERE "来源端点" = ? AND "机构编号" != ?',
-            ("1x2d.js", SPORTTERY_CID),
+            'FROM "欧指变盘" WHERE "来源端点" = ?',
+            ("1x2d.js",),
         )
         euro_series: Dict[int, List[Tuple[datetime, int, float, float, float]]] = {}
         for rowid, cid, tm, h, d, a in cur.fetchall():
-            ts = parse_timestamp(tm)
+            ts = instant(tm)
             if not _is_valid_prematch(ts):
                 continue
             fh, fd, fa = _to_finite_float(h), _to_finite_float(d), _to_finite_float(a)
             if fh is None or fd is None or fa is None or fh < 1.0 or fd < 1.0 or fa < 1.0:
+                invalid_euro[int(cid)] = max((ts, rowid), invalid_euro.get(int(cid), (ts, rowid)))
                 continue
             assert ts is not None
             euro_series.setdefault(int(cid), []).append((ts, int(rowid), fh, fd, fa))
@@ -508,10 +560,12 @@ def extract_features_from_db(
         for cid in euro_series:
             euro_series[cid].sort(key=lambda x: (x[0], x[1]))
 
+        _remove_stale_quotes(euro_series, invalid_euro)
+        sporttery = euro_series.pop(SPORTTERY_CID, [])
         euro_latest_odds: Dict[int, Tuple[float, float, float]] = {
             cid: (rows[-1][2], rows[-1][3], rows[-1][4]) for cid, rows in euro_series.items() if rows
         }
-        market_probs = _resolve_market_probs(euro_latest_odds)
+        market_probs, market_source = _resolve_market_probs(euro_latest_odds)
         if market_probs is None:
             raise ValueError(f"No valid pre-match non-Sporttery Euro odds found in {p}")
 
@@ -520,7 +574,11 @@ def extract_features_from_db(
         fav_sign = -1.0 if fav_idx == 0 else 1.0
 
         # Compute Euro shifts, 3h momentum, lead-lag gap, dispersion, and top-5 draw odds
-        core_full_deltas: List[float] = []
+        sporttery_gap = None
+        if sporttery and market_source == 'pinnacle_177':
+            sporttery_gap = OoEpcCalculator.calculate(list(sporttery[-1][2:]))[fav_idx] - market_probs[fav_idx]
+        paired_fav: List[float] = []
+        paired_draw: List[float] = []
         core_3h_deltas: List[float] = []
         lead_deltas: List[float] = []
         lag_deltas: List[float] = []
@@ -547,11 +605,12 @@ def extract_features_from_db(
                     liquid = [r for r in rows[:-1] if (1.0 / r[2] + 1.0 / r[3] + 1.0 / r[4]) <= _BETFAIR_MAX_BOOKSUM]
                     open_row = liquid[0] if liquid else None
 
-            if open_row is not None:
+            if open_row is not None and open_row[0] < lat_ts:
                 open_p = OoEpcCalculator.calculate([open_row[2], open_row[3], open_row[4]])
                 full_delta = p_fav_latest - open_p[fav_idx]
                 if cid in CORE_EURO_8_CIDS:
-                    core_full_deltas.append(full_delta)
+                    paired_fav.append(full_delta)
+                    paired_draw.append(lat_p[1] - open_p[1])
                 if cid in LEADING_EURO_CIDS:
                     lead_deltas.append(full_delta)
                 elif cid in LAGGING_EURO_CIDS:
@@ -565,10 +624,8 @@ def extract_features_from_db(
                 # For Betfair cid=2, skip illiquid reference
                 if cid == 2 and (1.0 / ref_row[2] + 1.0 / ref_row[3] + 1.0 / ref_row[4]) > _BETFAIR_MAX_BOOKSUM:
                     ref_row = None
-            elif len(rows) >= 2:
-                ref_row = open_row
             else:
-                ref_row = rows[-1]
+                ref_row = None
 
             if ref_row is not None:
                 ref_p = OoEpcCalculator.calculate([ref_row[2], ref_row[3], ref_row[4]])
@@ -578,9 +635,9 @@ def extract_features_from_db(
 
         # Fallback top-5 draw odds if fewer than 2 of top-5 present
         if len(top5_draw_odds) < 2:
-            top5_draw_odds = [odds[1] for cid, odds in euro_latest_odds.items() if cid != SPORTTERY_CID]
+            top5_draw_odds = [odds[1] for odds in euro_latest_odds.values()]
 
-        delta_p_fav_full = (sum(core_full_deltas) / len(core_full_deltas)) if core_full_deltas else 0.0
+        delta_p_fav_full = statistics.fmean(paired_fav) if paired_fav else 0.0
         delta_p_fav_3h = (sum(core_3h_deltas) / len(core_3h_deltas)) if core_3h_deltas else 0.0
         if lead_deltas and lag_deltas:
             lead_lag_gap = (sum(lead_deltas) / len(lead_deltas)) - (sum(lag_deltas) / len(lag_deltas))
@@ -597,12 +654,13 @@ def extract_features_from_db(
         )
         ah_series: Dict[int, List[Tuple[datetime, int, float, float, float]]] = {}
         for rowid, cid, _status, tm, hw, ln, aw in cur.fetchall():
-            ts = parse_timestamp(tm)
+            ts = instant(tm)
             if not _is_valid_prematch(ts):
                 continue
             fhw, faw = _to_finite_float(hw), _to_finite_float(aw)
             titan_ln = parse_line_value(ln)
             if fhw is None or faw is None or titan_ln is None or fhw <= 0.0 or faw <= 0.0:
+                invalid_ah[int(cid)] = max((ts, rowid), invalid_ah.get(int(cid), (ts, rowid)))
                 continue
             assert ts is not None
             # Convert Titan007 sign (+ = home gives goals) to standard home-perspective (- = home gives goals)
@@ -612,6 +670,7 @@ def extract_features_from_db(
         for cid in ah_series:
             ah_series[cid].sort(key=lambda x: (x[0], x[1]))
 
+        _remove_stale_quotes(ah_series, invalid_ah)
         ah_open_lines: List[float] = []
         ah_latest_lines: List[float] = []
         ah_book_shifts: List[float] = []
@@ -626,13 +685,16 @@ def extract_features_from_db(
             lat_hw, lat_ln, lat_aw = rows[-1][2], rows[-1][3], rows[-1][4]
             ah_open_lines.append(open_ln)
             ah_latest_lines.append(lat_ln)
-            ah_book_shifts.append(fav_sign * (lat_ln - open_ln))
+            if rows[0][0] < rows[-1][0]:
+                ah_book_shifts.append(fav_sign * (lat_ln - open_ln))
             w_fav = lat_hw if fav_idx == 0 else lat_aw
             w_opp = lat_aw if fav_idx == 0 else lat_hw
             ah_fav_waters.append((lat_ln, w_fav))
             if w_fav < w_opp - 1e-9:
                 ah_fav_low_water_count += 1
 
+        paired_ah = [rows for rows in ah_series.values() if rows[0][0] < rows[-1][0]]
+        flat_ah = all(all(r[3] == rows[0][3] for r in rows) for rows in paired_ah)
         ah_line_open = _median_or_none(ah_open_lines)
         ah_line_latest = _median_or_none(ah_latest_lines)
         ah_line_shift = _median_or_none(ah_book_shifts)
@@ -653,12 +715,13 @@ def extract_features_from_db(
         )
         ou_series: Dict[int, List[Tuple[datetime, int, float, float, float]]] = {}
         for rowid, cid, _status, tm, ov, ln, un in cur.fetchall():
-            ts = parse_timestamp(tm)
+            ts = instant(tm)
             if not _is_valid_prematch(ts):
                 continue
             fov, fun = _to_finite_float(ov), _to_finite_float(un)
             ou_ln = parse_line_value(ln)
             if fov is None or fun is None or ou_ln is None or fov <= 0.0 or fun <= 0.0 or ou_ln <= 0.0:
+                invalid_ou[int(cid)] = max((ts, rowid), invalid_ou.get(int(cid), (ts, rowid)))
                 continue
             assert ts is not None
             ou_series.setdefault(int(cid), []).append((ts, int(rowid), fov, ou_ln, fun))
@@ -666,6 +729,7 @@ def extract_features_from_db(
         for cid in ou_series:
             ou_series[cid].sort(key=lambda x: (x[0], x[1]))
 
+        _remove_stale_quotes(ou_series, invalid_ou)
         ou_open_lines: List[float] = []
         ou_latest_lines: List[float] = []
         ou_book_shifts: List[float] = []
@@ -679,7 +743,8 @@ def extract_features_from_db(
             lat_ou, lat_un = rows[-1][3], rows[-1][4]
             ou_open_lines.append(open_ou)
             ou_latest_lines.append(lat_ou)
-            ou_book_shifts.append(lat_ou - open_ou)
+            if rows[0][0] < rows[-1][0]:
+                ou_book_shifts.append(lat_ou - open_ou)
             ou_under_waters.append((lat_ou, lat_un))
 
         ou_line_open = _median_or_none(ou_open_lines)
@@ -693,6 +758,10 @@ def extract_features_from_db(
             same_ou_u = [u for ln_v, u in ou_under_waters if abs(ln_v - ou_line_latest) <= 1e-6]
             ou_under_water = _median_or_none(same_ou_u if same_ou_u else [u for _, u in ou_under_waters])
 
+        # Subtract both sides at the same book, line and timestamp before aggregation.
+        ou_gaps = [rows[-1][2] - rows[-1][4] for rows in ou_series.values()
+                   if rows[-1][3] == ou_line_latest]
+
         # 5. Compute Euro-implied fair AH water and gap (w_actual - w_fair)
         ah_fair_water: Optional[float] = None
         ah_fair_water_gap = 0.0
@@ -700,7 +769,31 @@ def extract_features_from_db(
             ah_fair_water = _estimate_fair_ah_water(market_probs, ah_line_latest, ou_line=ou_line_latest)
             ah_fair_water_gap = max(-0.80, min(0.80, ah_fav_water_latest - ah_fair_water))
 
+        missing = set()
+        if not paired_fav:
+            missing.add('delta_p_fav_full')
+        if not core_3h_deltas:
+            missing.add('delta_p_fav_3h')
+        if not (lead_deltas and lag_deltas):
+            missing.add('lead_lag_gap')
+        if len(core_latest_fav_probs) < 2:
+            missing.update(('euro_dispersion_pp', 'ah_ou_sync_interaction'))
+        if not paired_ah:
+            missing.update(('ah_line_shift', 'ah_ou_sync_interaction'))
+        if not ah_latest_lines:
+            missing.update(('ah_fair_water_gap', 'ah_fav_low_water_ratio', 'shallow_draw_lock_interaction'))
+        if not ou_book_shifts:
+            missing.update(('ou_line_shift', 'ah_ou_sync_interaction'))
+        if not ou_gaps:
+            missing.add('shallow_draw_lock_interaction')
         raw_tri_market_features: Dict[str, Any] = {
+            'missing_features': sorted(missing),
+            'n_ah_paired': len(paired_ah),
+            'ah_unchanged': flat_ah if paired_ah else None,
+            'paired_delta_p_fav': delta_p_fav_full if paired_fav else None,
+            'delta_p_draw_full': statistics.fmean(paired_draw) if paired_draw else None,
+            'sporttery_scissors_gap': sporttery_gap,
+            'ou_water_cooling': _median_or_none(ou_gaps),
             "ou_line": round(ou_line_latest, 4) if ou_line_latest is not None else None,
             "ou_line_open": round(ou_line_open, 4) if ou_line_open is not None else None,
             "ou_under_water": round(ou_under_water, 4) if ou_under_water is not None else None,
@@ -711,7 +804,8 @@ def extract_features_from_db(
             "ah_line_shift": round(ah_line_shift, 6),
             "ah_fav_water_latest": round(ah_fav_water_latest, 4) if ah_fav_water_latest is not None else None,
             "ah_fair_water": round(ah_fair_water, 4) if ah_fair_water is not None else None,
-            "ah_fav_low_water_count": int(ah_fav_low_water_count),
+            "ah_fav_low_water_count": ah_fav_low_water_count if ah_latest_lines else None,
+            "ah_fav_low_water_ratio": ah_fav_low_water_count / len(ah_latest_lines) if ah_latest_lines else None,
             "ah_fair_water_gap": round(ah_fair_water_gap, 6),
             "delta_p_fav_full": round(delta_p_fav_full, 6),
             "delta_p_fav_3h": round(delta_p_fav_3h, 6),
@@ -724,15 +818,18 @@ def extract_features_from_db(
         }
 
         # Derive features_dict and vector_10 via the exact same online vectorization path (100% isomorphism)
-        features_dict = extract_feature_dict(raw_tri_market_features, probs=market_probs)
-        vector_10 = [float(features_dict[k]) for k in FEATURE_NAMES_10]
+        vector_14 = vectorize_market_features(raw_tri_market_features, 14, market_probs)
+        features_dict = dict(zip(FEATURE_NAMES_14, vector_14))
+        vector_10 = vectorize_market_features(raw_tri_market_features, 10, market_probs)
 
         return {
             "match_id": match_id,
             "sales_date": sales_date,
             "kickoff_at": ko_dt.isoformat(),
             "market_probs": market_probs,
+            "market_source": market_source,
             "features_dict": features_dict,
+            "vector_14": vector_14,
             "vector_10": vector_10,
             "raw_tri_market_features": raw_tri_market_features,
         }

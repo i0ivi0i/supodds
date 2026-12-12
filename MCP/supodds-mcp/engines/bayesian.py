@@ -6,7 +6,9 @@ import hashlib
 import pathlib
 import random
 import re
-from datetime import datetime, timedelta
+from collections import Counter
+from datetime import datetime
+from statistics import median
 from typing import Any, Dict, List, Optional, Tuple
 
 from .common import (
@@ -17,7 +19,11 @@ from .common import (
     beta_ppf,
     clamp_prob,
     clean_str,
+    first_result_times,
+    history_visible,
+    instant,
     is_valid_sales_date,
+    logit,
     iter_settled_prematch_cards,
     load_ledger as _load_ledger,
     normalize_probs,
@@ -57,17 +63,22 @@ class BayesianTrackerEngine:
     DEFAULT_CTX_STRENGTH: float = DEFAULT_CTX_STRENGTH
     DEFAULT_DECAY_GAMMA: float = DEFAULT_DECAY_GAMMA
     DEFAULT_UCB_QUANTILE: float = DEFAULT_UCB_QUANTILE
-    VALID_ENTITY_TYPES = ("draft", "playbook", "feature", "portfolio")
+    ENGINE_IDS = ("engine:residual", "engine:va_mondrian", "engine:bma_playbooks", "engine:arbiter_flips")
+    PORTFOLIO_IDS = ("portfolio:1x2_primary", "portfolio:high_conviction_primary", "portfolio:sporttery_goals")
+    ENGINE_FLAGS = ("available", "authorized", "contributed", "changed_primary", "blocked")
+    VALID_ENTITY_TYPES = ("draft", "playbook", "feature", "portfolio", "engine")
     VALID_SELECTION_MODES = ("bayes_ucb", "contextual_ts", "advisory_lookup")
-    _SINGLE_1X2_DIRS = frozenset({"主胜", "胜", "平", "平局", "客胜", "负"})
+    _SINGLE_1X2_DIRS = frozenset({"主胜", "胜", "平", "平局", "客胜", "负", "H", "D", "A"})
     _DOUBLE_CHANCE_DIRS = frozenset({"主不败", "客不败"})
     _ENTITY_PATTERNS = (
         re.compile(r"^playbooks/[a-z0-9][a-z0-9-]*\.md$"),
         re.compile(r"^features/[a-z0-9][a-z0-9-]*\.md$"),
         re.compile(r"^H\d+$"),
-        re.compile(r"^portfolio:[a-z0-9_]+$"),
     )
     _DIR_1X2_MAP: Dict[str, Tuple[Tuple[int, ...], Tuple[str, ...]]] = {
+        "H": ((0,), ("H",)),
+        "D": ((1,), ("D",)),
+        "A": ((2,), ("A",)),
         "主胜": ((0,), ("H",)),
         "胜": ((0,), ("H",)),
         "平": ((1,), ("D",)),
@@ -100,6 +111,8 @@ class BayesianTrackerEngine:
     def normalize_entity_id(cls, raw: Any) -> Optional[str]:
         if not isinstance(raw, str):
             return None
+        if raw in cls.ENGINE_IDS or raw in cls.PORTFOLIO_IDS:
+            return raw
         s = re.split(r"[#\s§]", raw.strip(), maxsplit=1)[0].lstrip("./")
         for prefix in ("skills/deep-analysis/wiki/", "deep-analysis/wiki/", "wiki/"):
             if s.startswith(prefix):
@@ -118,16 +131,18 @@ class BayesianTrackerEngine:
 
     @classmethod
     def infer_entity_type(cls, entity_id: str, explicit_type: Optional[str] = None) -> str:
+        if entity_id in cls.ENGINE_IDS:
+            return "engine"
+        if entity_id in cls.PORTFOLIO_IDS:
+            return "portfolio"
         if isinstance(explicit_type, str) and explicit_type.strip():
             et = {"hypothesis": "draft", "stable": "playbook"}.get(explicit_type.strip().lower(), explicit_type.strip().lower())
-            if et in cls.VALID_ENTITY_TYPES:
+            if et in ("draft", "feature", "playbook"):
                 return et
         if entity_id.startswith("H"):
             return "draft"
         if entity_id.startswith("features/"):
             return "feature"
-        if entity_id.startswith("portfolio:"):
-            return "portfolio"
         return "playbook"
 
     @classmethod
@@ -155,23 +170,14 @@ class BayesianTrackerEngine:
         for r in rows:
             if _is_truthy_flag(r.get("known_answer_replay")):
                 continue
-            norm = cls.normalize_entity_id(r.get("entity_id")) or clean_str(r.get("entity_id"))
+            norm = cls.normalize_entity_id(r.get("entity_id"))
             if norm and (target_ids is None or norm in target_ids):
                 grouped.setdefault(norm, []).append(r)
         return grouped
 
     @classmethod
     def _filter_causal_rows(cls, rows: List[Dict[str, Any]], cutoff_dt: datetime) -> List[Dict[str, Any]]:
-        out: List[Dict[str, Any]] = []
-        deadline = cutoff_dt - timedelta(hours=3)
-        for r in rows:
-            if _is_truthy_flag(r.get("known_answer_replay")):
-                continue
-            ct_dt = cls.parse_timestamp(r.get("cutoff_time"))
-            ko_dt = cls.parse_timestamp(r.get("kickoff_at"))
-            if ct_dt is not None and ko_dt is not None and ct_dt < ko_dt and ko_dt <= deadline:
-                out.append(r)
-        return out
+        return [row for row in rows if isinstance(row, dict) and history_visible(row, cutoff_dt)]
 
     @classmethod
     def _validate_optional_context_bucket(
@@ -234,9 +240,9 @@ class BayesianTrackerEngine:
         cutoff_time: str,
         entity_id: str,
         entity_type: str,
-        direction: str,
-        p_baseline: float,
-        hit: int,
+        direction: Optional[str],
+        p_baseline: Optional[float],
+        hit: Optional[int],
         source_card: str,
         league_tier: str,
         ah_tier: str,
@@ -272,6 +278,8 @@ class BayesianTrackerEngine:
         as_of: Optional[str] = None,
         already_sorted: bool = False,
     ) -> Dict[str, Any]:
+        if entity_type == "engine":
+            rows = [row for row in rows if row.get("hit") is not None]
         sorted_rows = rows if already_sorted else sorted(rows, key=cls.sort_key)
         n_obs = len(sorted_rows)
         stale_dt = cls.parse_timestamp(stale_after) if stale_after else None
@@ -369,6 +377,137 @@ class BayesianTrackerEngine:
         }
 
     @classmethod
+    def bma_candidate(cls, playbooks: List[dict], rows: List[dict], cutoff_time: str, strategy_version: str) -> dict:
+        """Freeze historical reliability before looking at the active evidence or target outcome."""
+        cutoff = instant(cutoff_time)
+        groups: Dict[Tuple[str, str, str], List[dict]] = {}
+        playbooks = playbooks if isinstance(playbooks, (list, tuple)) else []
+        versions = {(cls.normalize_entity_id(p.get("entity_id")), p["version"].strip()) for p in playbooks
+                    if isinstance(p, dict) and isinstance(p.get("version"), str)}
+        seen = set()
+        if (cutoff and isinstance(strategy_version, str) and strategy_version.strip()
+                and versions and isinstance(rows, (list, tuple))):
+            for row in cls._filter_causal_rows(rows, cutoff):
+                eid = cls.normalize_entity_id(row.get("entity_id"))
+                version = clean_str(row.get("playbook_version"))
+                direction = clean_str(row.get("direction"))
+                key = (clean_str(row.get("match_id")), eid)
+                if (not eid or not eid.startswith("playbooks/") or row.get("entity_type", "playbook") != "playbook"
+                        or not version or (eid, version) not in versions or row.get("strategy_version") != strategy_version
+                        or row.get("applicable", True) is not True or row.get("falsified", False) is not False
+                        or row.get("settlement_status", "verified") != "verified"
+                        or direction not in cls._SINGLE_1X2_DIRS or not key[0] or key in seen
+                        or type(row.get("hit")) is not int or row["hit"] not in (0, 1)
+                        or cls.clamp_baseline(row.get("p_baseline"))[1]):
+                    continue
+                seen.add(key)
+                side = cls._DIR_1X2_MAP[direction][1][0]
+                groups.setdefault((eid, version, side), []).append(row)
+
+        # Robust estimates from prior rows of these versions, before scoring current evidence.
+        stats = {}
+        sizes, limits = [], []
+        for key, group in groups.items():
+            group.sort(key=lambda r: (instant(r["kickoff_at"]), clean_str(r["match_id"])))
+            g = cls.evaluate_entity(key[0], "playbook", group, already_sorted=True)
+            stats[key] = g
+            if g["advisory_status"] == "HEALTHY":
+                sizes.append(g["decayed_n_eff"])
+                limits.append(abs(logit(g["posterior_mean"]) - logit(g["mean_p_baseline"])))
+        shrink = median(sizes) if sizes else 0.0
+        limit = median(limits) if limits else 0.0
+        frozen = {"strategy_version": strategy_version, "cutoff_time": cutoff_time,
+                  "m_shrink": shrink, "max_abs_shift": limit, "n_rows": len(seen),
+                  "training_upper_bound": max((instant(r["result_available_at"]).isoformat()
+                                               for group in groups.values() for r in group), default=None)}
+        votes = [0., 0., 0.]
+        diagnostics = []
+        used_entities, used_evidence = set(), set()
+        for raw in playbooks:
+            item = raw if isinstance(raw, dict) else {}
+            eid = cls.normalize_entity_id(item.get("entity_id"))
+            side, version = clean_str(item.get("direction")), clean_str(item.get("version"))
+            evidence = item["evidence_ref"].strip() if isinstance(item.get("evidence_ref"), str) else ""
+            bucket = clean_str(item.get("context_bucket")).lower()
+            key = (eid, version, side)
+            diag = {"entity_id": eid, "direction": side, "weight": 0., "n_eff": 0., "evidence_ref": evidence}
+            diagnostics.append(diag)
+            if not eid or not eid.startswith("playbooks/"):
+                diag["reason"] = "INVALID_ENTITY"
+            elif item.get("falsified") is True:
+                diag["reason"] = "FALSIFIED"
+            elif item.get("applicable") is not True or item.get("falsified") is not False:
+                diag["reason"] = "NOT_APPLICABLE_OR_UNKNOWN"
+            elif side not in ("H", "D", "A"):
+                diag["reason"] = "NOT_SINGLE_1X2"
+            elif not isinstance(item.get("version"), str) or not version or not evidence or bucket not in VALID_CONTEXT_BUCKETS:
+                diag["reason"] = "MISSING_EVIDENCE"
+            elif key not in stats:
+                diag["reason"] = "NO_HISTORY"
+            elif stats[key]["advisory_status"] != "HEALTHY":
+                diag["reason"] = stats[key]["advisory_status"]
+            elif eid in used_entities or evidence in used_evidence:
+                diag["reason"] = "DUPLICATE_EVIDENCE"
+            else:
+                g = stats[key]
+                inside = [r for r in groups[key] if clean_str(r.get("context_bucket")).lower() == bucket]
+                c = _evaluate_context_from_stats(inside, g["n_obs"], g["hits"], g["mean_p_baseline"])
+                n_eff = g["decayed_n_eff"]
+                weight = n_eff / (n_eff + shrink)
+                delta = logit(c["posterior_mean"]) - logit(c["p_0c_anchor"])
+                votes["HDA".index(side)] += weight * delta
+                diag.update(reason="HEALTHY", weight=weight, n_eff=n_eff, log_odds_delta=delta,
+                            n_context=c["n_obs"], posterior_mean=c["posterior_mean"], baseline=c["p_0c_anchor"])
+                used_entities.add(eid)
+                used_evidence.add(evidence)
+        # Average over independent evidence, including the shrinkage mass assigned to the market.
+        shifts = [(v - sum(votes) / 3) / max(1, len(used_entities)) for v in votes]
+        peak = max(map(abs, shifts))
+        if peak > limit:
+            shifts = [v * (limit / peak) for v in shifts]
+        available = bool(used_entities and any(shifts))
+        return {"available": available, "reason": "OK" if available else "NO_ELIGIBLE_SHIFT",
+                "bma_log_odds_shift": shifts, "frozen_params": frozen, "diagnostics": diagnostics,
+                "reason_counts": dict(Counter(d["reason"] for d in diagnostics))}
+
+    @classmethod
+    def _engine_error(cls, row: dict) -> Optional[str]:
+        direction = row.get("direction")
+        if (direction not in (None, "H", "D", "A") or row.get("candidate_top1") != direction
+                or row.get("without_primary") not in (None, "H", "D", "A")
+                or any(type(row.get(k)) is not bool for k in cls.ENGINE_FLAGS)
+                or not clean_str(row.get("strategy_version"))):
+            return "INVALID_ENGINE_TELEMETRY"
+        if direction is None and (row.get("hit") is not None or row.get("p_baseline") is not None):
+            return "DIRECTIONLESS_ENGINE_SCORE"
+        if (row["available"] != (direction is not None)
+                or (row["authorized"] and not row["available"])
+                or (row["contributed"] and not row["authorized"])
+                or (row["changed_primary"] and not row["contributed"])):
+            return "INCONSISTENT_ENGINE_FLAGS"
+        return None
+
+    @classmethod
+    def _portfolio_error(cls, eid: str, row: dict) -> Optional[str]:
+        from .tri_goals import parse_sporttery_total_goals
+
+        direction = clean_str(row.get("direction"))
+        if eid == "portfolio:sporttery_goals":
+            if not cls._GOALS_DIR_RE.fullmatch(direction) or not parse_sporttery_total_goals(direction):
+                return "INVALID_GOALS_DIRECTION"
+            return None
+        if direction not in cls._SINGLE_1X2_DIRS:
+            return "INVALID_PRIMARY_DIRECTION"
+        side = cls._DIR_1X2_MAP[direction][1][0]
+        if row.get("settlement_status") == "verified" and side != row.get("recommended_primary"):
+            return "PRIMARY_DIRECTION_MISMATCH"
+        if eid == "portfolio:high_conviction_primary" and (
+                row.get("settlement_status") != "verified" or row.get("high_conviction_eligible") is not True
+                or row.get("flipped_from_market") is not False or side != row.get("market_top1")):
+            return "INELIGIBLE_HIGH_CONVICTION"
+        return None
+
+    @classmethod
     def record_outcomes(
         cls,
         records: Any,
@@ -391,51 +530,86 @@ class BayesianTrackerEngine:
         if read_err is not None:
             return {"status": "error", "error": read_err}
 
-        existing_keys = {
-            (clean_str(r.get("match_id")), cls.normalize_entity_id(r.get("entity_id")) or clean_str(r.get("entity_id")))
+        accepted, skipped, telemetry = cls._validate_records(records, existing)
+        touched_entities = {r["entity_id"] for r in accepted}
+        combined = sorted(existing + accepted, key=cls.sort_key)
+        if accepted:
+            cls.atomic_write_ledger(lpath, combined)
+        by_eid = cls._group_by_entity_id(combined, target_ids=touched_entities)
+        updated_summaries = [
+            cls.evaluate_entity(eid, cls.infer_entity_type(eid, by_eid[eid][-1].get("entity_type")),
+                                by_eid[eid], prior_strength=prior_strength, decay_gamma=decay_gamma,
+                                already_sorted=True)
+            for eid in sorted(touched_entities)
+        ]
+        return {"status": "ok", "ledger_path": str(lpath), "added_count": len(accepted),
+                "skipped": skipped, "total_rows": len(combined), "updated_entities": updated_summaries,
+                "engine_telemetry": telemetry}
+
+    @classmethod
+    def _validate_records(cls, records: List[dict], existing: List[dict]) -> Tuple[List[dict], List[dict], dict]:
+        observations = {
+            (clean_str(r.get("match_id")), cls.normalize_entity_id(r.get("entity_id")) or clean_str(r.get("entity_id"))): r
             for r in existing
         }
+        first_seen = first_result_times(existing)
         accepted: List[Dict[str, Any]] = []
         skipped: List[Dict[str, str]] = []
-        touched_entities = set()
-
         for idx, rec in enumerate(records):
             if not isinstance(rec, dict):
                 skipped.append({"index": str(idx), "reason": "INVALID_RECORD_TYPE"})
                 continue
+            raw_id = clean_str(rec.get("entity_id"))
             mid = clean_str(rec.get("match_id"))
             if not mid:
-                skipped.append({"index": str(idx), "reason": "MISSING_MATCH_ID"})
+                skipped.append({"index": str(idx), "entity_id": raw_id, "reason": "MISSING_MATCH_ID"})
                 continue
             if _is_truthy_flag(rec.get("known_answer_replay")):
-                skipped.append({"match_id": mid, "reason": "KNOWN_ANSWER_REPLAY_REJECTED"})
+                skipped.append({"match_id": mid, "entity_id": raw_id, "reason": "KNOWN_ANSWER_REPLAY_REJECTED"})
                 continue
             norm_eid = cls.normalize_entity_id(rec.get("entity_id"))
             if norm_eid is None:
-                skipped.append({"match_id": mid, "reason": "INVALID_ENTITY_ID"})
+                skipped.append({"match_id": mid, "entity_id": raw_id, "reason": "INVALID_ENTITY_ID"})
                 continue
-            if (mid, norm_eid) in existing_keys:
-                skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "DUPLICATE_OBSERVATION"})
+            expected_type = cls.infer_entity_type(norm_eid)
+            explicit_type = clean_str(rec.get("entity_type")).lower()
+            if (explicit_type and explicit_type != expected_type and
+                    (explicit_type in ("engine", "portfolio") or expected_type in ("engine", "portfolio"))):
+                skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "ENTITY_TYPE_MISMATCH"})
                 continue
 
             sd_str = clean_str(rec.get("sales_date"))
             if not is_valid_sales_date(sd_str):
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "INVALID_SALES_DATE"})
                 continue
-            ko_dt = cls.parse_timestamp(rec.get("kickoff_at"))
+            ko_dt = instant(rec.get("kickoff_at"))
             if ko_dt is None:
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "INVALID_KICKOFF_AT"})
                 continue
-            ct_dt = cls.parse_timestamp(rec.get("cutoff_time"))
-            if ct_dt is None:
+            ct_dt = instant(rec.get("evidence_cutoff_at", rec.get("cutoff_time")))
+            if ct_dt is None or ("cutoff_time" in rec and instant(rec["cutoff_time"]) != ct_dt):
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "MISSING_OR_INVALID_CUTOFF"})
                 continue
             if ct_dt >= ko_dt:
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "NON_PREMATCH_CUTOFF"})
                 continue
 
+            result = instant(rec.get("result_available_at"))
+            if rec.get("result_available_at") is not None and (not result or result < ko_dt):
+                skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "INVALID_RESULT_AVAILABLE_AT"})
+                continue
+            if result and mid in first_seen and result < instant(first_seen[mid]):
+                result = instant(first_seen[mid])
+            if expected_type in ("engine", "portfolio"):
+                error = cls._engine_error(rec) if expected_type == "engine" else cls._portfolio_error(norm_eid, rec)
+                if error:
+                    skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": error})
+                    continue
+            directionless = expected_type == "engine" and rec.get("direction") is None
             raw_hit = rec.get("hit")
-            if isinstance(raw_hit, bool):
+            if directionless:
+                hit_val = None
+            elif isinstance(raw_hit, bool):
                 hit_val = 1 if raw_hit else 0
             elif isinstance(raw_hit, int) and raw_hit in (0, 1):
                 hit_val = int(raw_hit)
@@ -444,7 +618,7 @@ class BayesianTrackerEngine:
                 continue
 
             clamped_p0, p_err = cls.clamp_baseline(rec.get("p_baseline"))
-            if p_err is not None or clamped_p0 is None:
+            if not directionless and (p_err is not None or clamped_p0 is None):
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": p_err or "INVALID_P_BASELINE"})
                 continue
 
@@ -472,7 +646,7 @@ class BayesianTrackerEngine:
                 cutoff_time=ct_dt.astimezone(BJ_TZ).isoformat(),
                 entity_id=norm_eid,
                 entity_type=cls.infer_entity_type(norm_eid, rec.get("entity_type")),
-                direction=direction_val,
+                direction=None if directionless else direction_val,
                 p_baseline=clamped_p0,
                 hit=hit_val,
                 source_card=clean_str(rec.get("source_card")),
@@ -481,44 +655,33 @@ class BayesianTrackerEngine:
                 context_bucket=cb,
                 observation_role=obs_role,
             )
-            existing_keys.add((mid, norm_eid))
+            row_obj["result_available_at"] = result.astimezone(BJ_TZ).isoformat() if result else None
+            metadata = ("strategy_version", "playbook_version", "evidence_ref", "applicable", "falsified",
+                        "settlement_status", "market_top1", "primary_source", "flipped_from_market",
+                        "high_conviction_eligible", "market_probs", "fused_probs", "recommended_primary")
+            if expected_type == "engine":
+                metadata += cls.ENGINE_FLAGS + ("candidate_top1", "without_primary")
+            row_obj.update({k: rec[k] for k in metadata if k in rec})
+            prior = observations.get((mid, norm_eid))
+            if prior is not None:
+                reason = "DUPLICATE_OBSERVATION"
+                # A retry can observe the same outcome later. All other frozen fields must agree.
+                if expected_type == "engine" and any(prior.get(k) != row_obj.get(k)
+                        for k in prior.keys() | row_obj.keys() if k != "result_available_at"):
+                    reason = "ENGINE_OBSERVATION_CONFLICT"
+                skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": reason})
+                continue
+            if result:
+                first_seen.setdefault(mid, row_obj["result_available_at"])
+            observations[mid, norm_eid] = row_obj
             accepted.append(row_obj)
-            touched_entities.add(norm_eid)
 
-        if not accepted:
-            return {
-                "status": "ok",
-                "ledger_path": str(lpath),
-                "added_count": 0,
-                "skipped": skipped,
-                "total_rows": len(existing),
-                "updated_entities": [],
-            }
-
-        combined = sorted(existing + accepted, key=cls.sort_key)
-        cls.atomic_write_ledger(lpath, combined)
-        by_eid = cls._group_by_entity_id(combined, target_ids=touched_entities)
-
-        updated_summaries = [
-            cls.evaluate_entity(
-                eid,
-                cls.infer_entity_type(eid, by_eid[eid][-1].get("entity_type")),
-                by_eid[eid],
-                prior_strength=prior_strength,
-                decay_gamma=decay_gamma,
-                already_sorted=True,
-            )
-            for eid in sorted(touched_entities)
-        ]
-
-        return {
-            "status": "ok",
-            "ledger_path": str(lpath),
-            "added_count": len(accepted),
-            "skipped": skipped,
-            "total_rows": len(combined),
-            "updated_entities": updated_summaries,
-        }
+        written = sum(r["entity_type"] == "engine" for r in accepted)
+        rejected = Counter(r["reason"] for r in skipped if r.get("entity_id", "").startswith("engine:"))
+        duplicates = rejected.pop("DUPLICATE_OBSERVATION", 0)
+        telemetry = {"expected": written + duplicates + sum(rejected.values()), "written": written,
+                     "deduplicated": duplicates, "rejected": sum(rejected.values()), "rejection_reasons": dict(rejected)}
+        return accepted, skipped, telemetry
 
     @classmethod
     def health_report(
@@ -621,6 +784,8 @@ class BayesianTrackerEngine:
             if show_contexts:
                 by_ctx: Dict[str, List[Dict[str, Any]]] = {}
                 for r in erows:
+                    if r.get("hit") is None:
+                        continue
                     b = clean_str(r.get("context_bucket")).lower()
                     if filter_ctx:
                         if b == filter_ctx:
@@ -697,6 +862,8 @@ class BayesianTrackerEngine:
         as_of: Optional[str] = None,
         candidate_directions: Optional[Dict[str, str]] = None,
         market_probs: Optional[Any] = None,
+        confidence: Optional[str] = None,
+        high_conviction_eligible: Optional[bool] = None,
     ) -> dict:
         if not isinstance(candidate_ids, (list, tuple)):
             return {
@@ -738,7 +905,7 @@ class BayesianTrackerEngine:
                 },
             }
 
-        cutoff_dt = cls.parse_timestamp(cutoff_time)
+        cutoff_dt = instant(cutoff_time)
         if cutoff_dt is None:
             return {
                 "status": "error",
@@ -782,7 +949,9 @@ class BayesianTrackerEngine:
         if read_err is not None:
             return {"status": "error", "error": read_err}
 
-        causal_rows = cls._filter_causal_rows(all_rows, cutoff_dt)
+        causal_rows = [r for r in cls._filter_causal_rows(all_rows, cutoff_dt)
+                       if r.get("entity_type") not in ("engine", "portfolio")
+                       and r.get("entity_id") not in cls.ENGINE_IDS + cls.PORTFOLIO_IDS]
         norm_bucket = normalize_context_bucket(
             context_bucket=context_bucket, league=league,
             league_tier=league_tier, ah_tier_and_refund=ah_tier_and_refund,
@@ -798,7 +967,7 @@ class BayesianTrackerEngine:
         skipped: List[str] = []
         for raw_id in candidate_ids:
             nid = cls.normalize_entity_id(raw_id)
-            if nid is None:
+            if nid is None or nid in cls.ENGINE_IDS or nid in cls.PORTFOLIO_IDS:
                 skipped.append(str(raw_id))
             elif nid not in seen_ids:
                 seen_ids.add(nid)
@@ -814,9 +983,10 @@ class BayesianTrackerEngine:
                 active_ids.append(nid)
 
         sorted_active = sorted(active_ids)
-        seed_input = f"{norm_bucket}|{cutoff_dt.strftime('%Y-%m-%dT%H:%M:%SZ')}|{','.join(sorted_active)}|{seed_key or ''}"
-        seed_digest = hashlib.sha256(seed_input.encode("utf-8")).hexdigest()
-        rng = random.Random(int(seed_digest[:16], 16))
+        exploration_candidates: List[str] = []
+        seed_digest = None
+        allow_ts = (sel_mode == "contextual_ts" and clean_str(confidence).upper() == "LOW"
+                    and high_conviction_eligible is False)
         by_eid = cls._group_by_entity_id(causal_rows, target_ids=set(active_ids))
 
         eval_map: Dict[str, Dict[str, Any]] = {}
@@ -843,11 +1013,7 @@ class BayesianTrackerEngine:
             drift_pen = 0.15 if g_status == "DRIFT_ALERT" else (0.05 if g_status == "DRIFT_WATCH" else 0.0)
             exploit_score = round((c_eval["posterior_mean"] - c_eval["p_0c_anchor"]) - drift_pen, 6)
             ucb_excess = round(c_eval["ucb_excess"], 6)
-            sampled_excess = (
-                round(rng.betavariate(c_eval["a_c"], c_eval["b_c"]) - c_eval["p_0c_anchor"], 6)
-                if sel_mode == "contextual_ts"
-                else ucb_excess
-            )
+
 
             # Separate single-outcome 1X2 posterior vs double-chance observations
             single_rows = [r for r in erows if clean_str(r.get("direction")) in cls._SINGLE_1X2_DIRS]
@@ -965,7 +1131,8 @@ class BayesianTrackerEngine:
                 "posterior_mean_c": c_eval["posterior_mean"],
                 "ucb_c": c_eval["ucb_c"],
                 "ucb_excess": ucb_excess,
-                "sampled_excess": sampled_excess,
+                "sampled_excess": ucb_excess,
+                "_beta": (c_eval["a_c"], c_eval["b_c"]),
                 "exploit_score": exploit_score,
                 "advisory_status_global": g_status,
                 "_tie_p_beat": float(g_eval["p_beat_market"] or 0.0),
@@ -975,7 +1142,6 @@ class BayesianTrackerEngine:
                 "_okf_gen_sort": okf_gen_sort,
             }
 
-        candidates_out = [{k: v for k, v in eval_map[eid].items() if not k.startswith("_")} for eid in active_ids]
         drift_alert_ids = sorted(eid for eid in active_ids if eval_map[eid]["advisory_status_global"] == "DRIFT_ALERT")
 
         caller_rank = {eid: idx for idx, eid in enumerate(active_ids)}
@@ -985,7 +1151,8 @@ class BayesianTrackerEngine:
         tie_break_primary = False
         tie_break_residual = False
         cold_bucket = True
-        score_key = "sampled_excess" if sel_mode == "contextual_ts" else "ucb_excess"
+        score_key = "sampled_excess" if allow_ts else "ucb_excess"
+        eligible = []
         if eval_map:
             ordered_items = [eval_map[eid] for eid in active_ids]
 
@@ -998,7 +1165,8 @@ class BayesianTrackerEngine:
                     lambda x: x["entity_type"] == "playbook",
                 )
 
-            primary_pool = _prefer_playable(ordered_items)
+            eligible = [x for x in ordered_items if x["advisory_status_global"] not in ("DRIFT_WATCH", "DRIFT_ALERT")]
+            primary_pool = _prefer_playable(eligible)
 
             def _cold_tie_key(x: Dict[str, Any]) -> Tuple[int, int, int]:
                 return (x["_okf_trust_rank"], x["_okf_stale_rank"], caller_rank[x["entity_id"]])
@@ -1031,24 +1199,28 @@ class BayesianTrackerEngine:
                     return (-round(x["exploit_score"], 9), -round(x["_tie_p_beat"], 9))
                 return (0.0, 0.0)
 
-            non_alert_primary = [x for x in primary_pool if x["advisory_status_global"] != "DRIFT_ALERT"]
-            primary_candidates = non_alert_primary or primary_pool
-            max_ctx_obs = max((x["n_context"] for x in primary_candidates), default=0)
-            cold_bucket = bool(max_ctx_obs < min_ctx_exploit)
-            if cold_bucket and non_alert_primary:
-                best_primary = min(non_alert_primary, key=_cold_tie_key)
-                tie_break_primary = sum(1 for x in non_alert_primary if _p_score(x) == _p_score(best_primary)) > 1
-            elif not cold_bucket:
-                best_primary, tie_break_primary = _select_best_with_tie(primary_candidates, _warm_p_score, _warm_tie_key)
-            else:
-                best_primary, tie_break_primary = _select_best_with_tie(primary_pool, _p_score, _warm_tie_key)
-            primary_seat = best_primary["entity_id"]
+            cold_bucket = max((x["n_context"] for x in primary_pool), default=0) < min_ctx_exploit
+            if primary_pool:
+                if cold_bucket:
+                    best_primary = min(primary_pool, key=_cold_tie_key)
+                    tie_break_primary = sum(1 for x in primary_pool if _p_score(x) == _p_score(best_primary)) > 1
+                else:
+                    best_primary, tie_break_primary = _select_best_with_tie(primary_pool, _warm_p_score, _warm_tie_key)
+                primary_seat = best_primary["entity_id"]
 
             res_tie_key = _cold_tie_key if cold_bucket else _warm_tie_key
             rem = [x for x in ordered_items if x["entity_id"] != primary_seat]
-            if rem:
-                residual_pool = _prefer_playable(rem)
-                residual_candidates = _prefer(residual_pool, lambda x: x["advisory_status_global"] != "DRIFT_ALERT")
+            residual_candidates = _prefer_playable([x for x in eligible if x["entity_id"] != primary_seat])
+            if residual_candidates:
+                if allow_ts:
+                    exploration_candidates = sorted(x["entity_id"] for x in residual_candidates)
+                    seed_input = f"ts-v2|{norm_bucket}|{cutoff_dt.isoformat()}|{','.join(sorted_active)}|{seed_key or ''}"
+                    seed_digest = hashlib.sha256(seed_input.encode("utf-8")).hexdigest()
+                    # A caller-order tie can change the primary. Shared challengers retain their draw.
+                    for eid in exploration_candidates:
+                        rng = random.Random(f"{seed_digest}|{eid}")
+                        entry = eval_map[eid]
+                        entry["sampled_excess"] = round(rng.betavariate(*entry["_beta"]) - entry["p_0c_anchor"], 6)
                 best_residual, tie_break_residual = _select_best_with_tie(residual_candidates, _r_score, res_tie_key)
                 residual_seat = best_residual["entity_id"]
 
@@ -1063,19 +1235,21 @@ class BayesianTrackerEngine:
             "context_bucket": norm_bucket,
             "cold_bucket": cold_bucket,
             "causal_rows": len(causal_rows),
-            "exploration_triggered": sel_mode != "advisory_lookup" and len(active_ids) >= 3,
+            "exploration_triggered": bool(exploration_candidates) or (sel_mode == "bayes_ucb" and len(eligible) >= 3),
+            "exploration_candidates": exploration_candidates,
+            "sampling_version": "ts-v2" if exploration_candidates else None,
             "primary_seat": primary_seat,
             "residual_seat": residual_seat,
             "shadow_candidates": shadow_candidates,
             "tie_break_policy": "okf_then_caller_order" if okf_map else "caller_order",
             "tie_break_applied": {"primary": tie_break_primary, "residual": tie_break_residual},
             "seed_digest": seed_digest,
-            "sampled_scores": {eid: eval_map[eid]["sampled_excess"] for eid in sorted_active},
+            "sampled_scores": {eid: eval_map[eid]["sampled_excess"] for eid in exploration_candidates},
             "drift_alert_ids": drift_alert_ids,
             "deprecated_redirects": deprecated_redirects,
             "primary_feedback": {eid: primary_feedback_map[eid] for eid in active_ids},
             "skipped": skipped,
-            "candidates": candidates_out,
+            "candidates": [{k: v for k, v in eval_map[eid].items() if not k.startswith("_")} for eid in active_ids],
         }
 
     @classmethod
@@ -1097,13 +1271,24 @@ class BayesianTrackerEngine:
             seen_keys.add((mid, eid))
             if cls.normalize_entity_id(eid) != eid:
                 return False, f"ERR non_canonical_entity_id at {mid}: {eid!r}"
+            is_engine = eid in cls.ENGINE_IDS
+            if (is_engine or eid in cls.PORTFOLIO_IDS or r.get("entity_type") in ("engine", "portfolio")) and r.get("entity_type") != cls.infer_entity_type(eid):
+                return False, f"ERR entity_type_mismatch at {(mid, eid)}"
+            if is_engine and cls._engine_error(r):
+                return False, f"ERR invalid engine at {(mid, eid)}"
+            if eid in cls.PORTFOLIO_IDS and cls._portfolio_error(eid, r):
+                return False, f"ERR invalid portfolio at {(mid, eid)}"
+            directionless = is_engine and r.get("direction") is None
             raw_hit = r.get("hit")
-            if isinstance(raw_hit, bool) or raw_hit not in (0, 1):
+            if not directionless and (isinstance(raw_hit, bool) or raw_hit not in (0, 1)):
                 return False, f"ERR invalid hit at {(mid, eid)}: {raw_hit!r}"
             pb = r.get("p_baseline")
-            if not _is_strict_finite_number(pb) or float(pb) < cls.P_MIN - 1e-9 or float(pb) > cls.P_MAX + 1e-9:
+            if not directionless and (not _is_strict_finite_number(pb) or float(pb) < cls.P_MIN - 1e-9 or float(pb) > cls.P_MAX + 1e-9):
                 return False, f"ERR out_of_bounds p_baseline at {(mid, eid)}: {pb!r}"
-            ko_dt, ct_dt = cls.parse_timestamp(r.get("kickoff_at")), cls.parse_timestamp(r.get("cutoff_time"))
+            ko_dt, ct_dt = instant(r.get("kickoff_at")), instant(r.get("cutoff_time"))
+            result = instant(r.get("result_available_at"))
+            if r.get("result_available_at") is not None and (not result or not ko_dt or result < ko_dt):
+                return False, f"ERR invalid result_available_at at {(mid, eid)}"
             if ko_dt is None or ct_dt is None or ct_dt >= ko_dt:
                 return False, f"ERR invalid temporal gate at {(mid, eid)}"
             if "observation_role" in r and r["observation_role"] not in VALID_OBSERVATION_ROLES:
@@ -1116,84 +1301,102 @@ class BayesianTrackerEngine:
         return True, f"BAYES_LEDGER_OK {len(rows)} sha256={digest}"
 
     @classmethod
-    def bootstrap_from_repo(cls, repo_root: str, output_path: str) -> Tuple[int, str]:
-        """Deterministically build Bayesian observation JSONL from settled prematch cards with 12-bucket contexts."""
-        rows: List[Dict[str, Any]] = []
-        seen_keys = set()
+    def records_for_card(cls, mid: str, card_sd: str, ko_dt: datetime, oc_dt: datetime, ident: dict,
+                         dec: dict, ms: dict, norm_p: list, outcome: str, ca_picks: dict, score_pair: tuple,
+                         *, result_available_at: Optional[str] = None) -> List[dict]:
+        """Build the same frozen observations for daily settlement and historical reconstruction."""
+        from .arbiter import settlement_decision
+        from .tri_goals import parse_sporttery_total_goals
 
-        for mid, sales_date, ko_dt, oc_dt, ident, dec, ms, norm_p, outcome in iter_settled_prematch_cards(repo_root):
-            ko_iso = ko_dt.astimezone(BJ_TZ).isoformat()
-            ct_iso = oc_dt.astimezone(BJ_TZ).isoformat()
-            src_card = f"data/{sales_date}/cards/{mid}.yaml"
+        fact = settlement_decision(mid, ms, ca_picks)
+        receipt = fact["receipt"] if fact["status"] == "verified" else {}
+        regime = ms.get("regime") if isinstance(ms.get("regime"), dict) else {}
+        ws = ms.get("wiki_scan") if isinstance(ms.get("wiki_scan"), dict) else {}
+        td = dec.get("three_dimensions") if isinstance(dec.get("three_dimensions"), dict) else {}
+        base = dict(match_id=mid, sales_date=card_sd, kickoff_at=ko_dt.astimezone(BJ_TZ).isoformat(),
+                    cutoff_time=oc_dt.astimezone(BJ_TZ).isoformat(), result_available_at=result_available_at,
+                    source_card=f"data/{card_sd}/cards/{mid}.yaml", observation_role="primary",
+                    league=ident.get("league"), league_tier=regime.get("league_tier"),
+                    ah_tier_and_refund=enrich_ah_regime(clean_str(regime.get("ah_tier_and_refund")),
+                                                        clean_str(td.get("margin"))),
+                    context_bucket=ws.get("context_bucket"), settlement_status=fact["status"])
+        if receipt:
+            base.update({k: receipt.get(k) for k in ("strategy_version", "market_probs", "market_top1", "fused_probs",
+                                                    "flipped_from_market", "primary_source", "high_conviction_eligible")})
+            base["recommended_primary"] = fact["primary"]
+            norm_p, error = normalize_probs(receipt.get("market_probs"))
+            if error or norm_p is None:
+                raise ValueError(f"Invalid verified market for {mid}")
 
-            regime = ms.get("regime") if isinstance(ms.get("regime"), dict) else {}
-            ws = ms.get("wiki_scan") if isinstance(ms.get("wiki_scan"), dict) else {}
-            td = dec.get("three_dimensions") if isinstance(dec.get("three_dimensions"), dict) else {}
-            ah_pick = clean_str(td.get("margin")) if td.get("margin") else ""
-            ah_regime = enrich_ah_regime(clean_str(regime.get("ah_tier_and_refund")), ah_pick)
-            lt, at, cb = resolve_context_parts(
-                context_bucket=ws.get("context_bucket"),
-                league=ident.get("league", ""),
-                league_tier=regime.get("league_tier", ""),
-                ah_tier_and_refund=ah_regime,
-            )
+        records: Dict[str, dict] = {}
 
-            def _append_1x2_obs(
-                eid: str,
-                etype: str,
-                dir_key: str,
-                stored_dir: str,
-                obs_role: str,
-            ) -> None:
-                if dir_key not in cls._DIR_1X2_MAP or (mid, eid) in seen_keys:
-                    return
-                indices, wins = cls._DIR_1X2_MAP[dir_key]
-                raw_p = sum(norm_p[i] for i in indices)
-                p0, _ = cls.clamp_baseline(min(raw_p, 1.0 - 1e-6))
-                assert p0 is not None
-                seen_keys.add((mid, eid))
-                rows.append(
-                    cls._build_observation_row(
-                        match_id=mid, sales_date=sales_date, kickoff_at=ko_iso, cutoff_time=ct_iso,
-                        entity_id=eid, entity_type=etype, direction=stored_dir, p_baseline=p0,
-                        hit=1 if outcome in wins else 0, source_card=src_card,
-                        league_tier=lt, ah_tier=at, context_bucket=cb, observation_role=obs_role,
-                    )
-                )
+        def add(eid: str, direction: Optional[str], role: str = "primary", **metadata: Any) -> None:
+            row = dict(base, entity_id=eid, entity_type=cls.infer_entity_type(eid), direction=direction,
+                       observation_role=role, p_baseline=None, hit=None)
+            if direction in cls._DIR_1X2_MAP:
+                indices, wins = cls._DIR_1X2_MAP[direction]
+                row.update(p_baseline=clamp_prob(sum(norm_p[i] for i in indices), cls.P_MIN, cls.P_MAX),
+                           hit=int(outcome in wins))
+            elif eid not in cls.ENGINE_IDS:
+                return
+            row.update(metadata)
+            records[eid] = row
 
-            primary = clean_str(dec.get("primary"))
-            if primary in cls._PRIMARY_DIR_LABELS:
-                _append_1x2_obs(
-                    "portfolio:1x2_primary",
-                    "portfolio",
-                    primary,
-                    cls._PRIMARY_DIR_LABELS[primary],
-                    "primary",
-                )
+        primary = fact.get("primary")
+        if primary in ("H", "D", "A") and fact["status"] in ("verified", "legacy_unverified"):
+            label = {"H": "主胜", "D": "平", "A": "客胜"}[primary]
+            add("portfolio:1x2_primary", label)
+            if receipt.get("high_conviction_eligible") is True:
+                add("portfolio:high_conviction_primary", label)
 
-            def _append_candidate(item: Any, role_override: Optional[str]) -> None:
+        for items, shadow in ((ms.get("wiki_hits"), False), (ws.get("shadow_candidates"), True)):
+            for item in items or []:
                 if not isinstance(item, dict):
-                    return
+                    continue
                 eid = cls.normalize_entity_id(item.get("page"))
-                if not eid or not (eid.startswith("playbooks/") or eid.startswith("H")):
-                    return
-                direction = re.sub(r"[（(][^）)]*[）)]$", "", clean_str(item.get("direction"))).strip()
-                if role_override is not None:
-                    obs_role = role_override
-                else:
-                    raw_role = clean_str(item.get("role")).lower()
-                    if raw_role not in ("primary", "residual"):
-                        return
-                    obs_role = raw_role
-                _append_1x2_obs(eid, cls.infer_entity_type(eid), direction, direction, obs_role)
+                role = "shadow" if shadow else clean_str(item.get("role")).lower()
+                if (eid and eid.startswith(("playbooks/", "H")) and eid not in records
+                        and role in (("shadow",) if shadow else ("primary", "residual"))):
+                    add(eid, re.sub(r"[（(][^）)]*[）)]$", "", clean_str(item.get("direction"))).strip(), role)
 
-            for h in (ms.get("wiki_hits") or []):
-                _append_candidate(h, None)
-            for s_item in (ws.get("shadow_candidates") or []):
-                _append_candidate(s_item, "shadow")
+        if receipt:
+            for item in receipt["inputs"].get("playbooks", []):
+                eid = cls.normalize_entity_id(item.get("entity_id"))
+                if not eid or not eid.startswith("playbooks/"):
+                    continue
+                role = records.get(eid, {}).get("observation_role", "shadow")
+                add(eid, item.get("direction"), role, context_bucket=item.get("context_bucket"),
+                    playbook_version=item.get("version"), evidence_ref=item.get("evidence_ref"),
+                    applicable=item.get("applicable"), falsified=item.get("falsified"))
+            for eid in cls.ENGINE_IDS:
+                layer = receipt["layers"][eid.split(":")[1]]
+                fields = {k: layer.get(k) for k in cls.ENGINE_FLAGS + ("candidate_top1", "without_primary")}
+                add(eid, fields["candidate_top1"], **fields)
 
-        rows.sort(key=cls.sort_key)
+        goals = parse_sporttery_total_goals(clean_str(ca_picks.get("total_goals")))
+        tri_goals = dec.get("tri_goals")
+        baseline = tri_goals.get("market_baseline_prob") if isinstance(tri_goals, dict) else None
+        if goals and cls.clamp_baseline(baseline)[1] is None:
+            a, b, label = goals
+            records["portfolio:sporttery_goals"] = dict(base, entity_id="portfolio:sporttery_goals",
+                entity_type="portfolio", direction=label, p_baseline=baseline, hit=int(min(sum(score_pair), 7) in (a, b)))
+        return list(records.values())
+
+    @classmethod
+    def bootstrap_from_repo(cls, repo_root: str, output_path: str) -> Tuple[int, str]:
+        """Rebuild without inferring a historical availability clock from the kickoff or score."""
         out_p = pathlib.Path(output_path)
+        historical, error = cls.load_ledger(out_p)
+        if error:
+            raise RuntimeError(f"Cannot recover original Bayesian availability clocks: {error}")
+        clocks = first_result_times(historical)
+        records = []
+        for card in iter_settled_prematch_cards(repo_root, include_goals=True):
+            records.extend(cls.records_for_card(*card, result_available_at=clocks.get(card[0])))
+        rows, skipped, _ = cls._validate_records(records, [])
+        if skipped:
+            raise ValueError(f"Rejected Bayesian bootstrap records: {skipped[:3]}")
+        rows.sort(key=cls.sort_key)
         cls.atomic_write_ledger(out_p, rows)
         ok, msg = cls.verify_ledger_file(str(out_p), min_rows=0)
         if not ok:

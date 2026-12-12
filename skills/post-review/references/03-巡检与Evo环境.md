@@ -19,12 +19,18 @@ RETURN_TO: 执行步骤 8.5
         `py -3.13 skills/post-review/scripts/okf_lifecycle.py --sync-day {D}`（历史库首次抗洗白回填或全量重算用 `--backfill-from-ledger`）。
         - **诚实计量与抗洗白门禁**：基于真实完场赛前契约卡与 `data/bayesian_tracker.jsonl` 刷新 OKF §5.1 合规来源 `local_bayesian_ledger`（`usage_count` + 顶层 `usage_window`）；仅对当日有真实采纳（`primary`/`residual`，排除纯影子）、`cutoff_time >= generated.at`、`HEALTHY` 且改写后采纳样本 `>= 3` 的战法追加 `by: "process:post-review-okf-audit"` 与 21 天 `stale_after`；0 样本、失手或漂移告警卡仅记 `wiki/log.md` 不洗白；**严禁自动写 `human:`**。
         - **原子写盘、官方严格校验与防泄漏审计**：仅重建 frontmatter 并字节级保留正文与未知键，倒序追加 `wiki/log.md`（无 frontmatter），写盘后自动跑官方 `validate.py --strict`（`--validate`），失败全量回滚；可用 `--status-summary`（直调官方 `scan.py --json`）与 `--audit-leaks`（剥离 DOI/URL 后拦截 `playbooks/` 与 `drafts/` 元数据及 `verified[].method` 内 7 位 `matchId`/比分/队名）随时审计。
-     2. **同步核查 `sync_day_ledgers` 三项治理告警**：核对 `health.alerts.stale_playbooks`（到期战法复核清单）、`market_vector_drift_warnings`（`.db` 赛前报价 vs 卡内 `tri_market_features` 容差 `<= 0.05` 抽核异常）以及 `residual_health` 的 CORP `MCB/DSC` 与三元状态（`OVERFITTING_SIGNAL` / `PARAM_OSCILLATION_ALERT` 保持诊断锁定不覆盖；`UNDERFITTING_SIGNAL` 禁止归咎噪音，须进入下方提案闭环）；同时记录 `primary_ab_eval` 的全量 `N` 场 1:1 主账与 `high_conviction_track` 只读辅账（KD5，辅账绝不替代主账门禁）。
+     2. **日更资格与风险**。`sync_day_ledgers.primary_ab_eval` 及其 `high_conviction_track` 是全库配对诊断，按 `by_status` 分看新旧卡。当日回验只用 [步骤 5](02-报告与记忆.md)。核心领先、物理依据带来的收益或全库汇总均不能证明数学层获准或全量提准。
+        - **资格**。按 `qualification` 分报残差、VA/Mondrian、BMA 及组合的评估状态，结合 `residual_health.health_state` 核对整体状态与是否过期。日更后的资格仅影响后续批次，不回填赛前权限。缺回执标未核验。核查 `health.alerts.stale_playbooks`、`market_vector_drift_warnings` 与训练状态，疑似过拟合、欠拟合或漂移须追查原因。仅凭健康摘要不能填 CORP 或认定获准。
+        - **使用与休眠**。`primary_accounting.engines` 列当日逐层可用、获准、非零贡献、改变方向、被拦。`primary_accounting.alerts` 截至该销售日，`engine_activity` 反映全库。当前策略只计已核实、非已知答案且该层可用的批次，按销售日去重。连续两个可评批次同一项 `authorized` 或 `changed_primary` 均为零，报 `ENGINE_DORMANT_ALERT` 并列层、批次和归零项。无机会记 `N/A`，重跑不累加。后续可评批次重算，条件消失解除。只提示复核数据、资格与反证，不自动改权或为消警强行改选。
      3. **战法正文演化提案与审批收口闭环（严禁算法自动改写 `stable` 正文）**：
+        - **稳定战法边界**。`draw-compression-lock`、`false-favorite-trap` 只说明适用条件、因果解释和 `not:` 反证。按赛前引用分别核查采纳、反证排除与缺证，记录来源。不另设首选权重，不因模型获准移除反证。正文禁写场次标识、队名或比分。未通过下列提案、验证与审批的调整仅记待验证项，保留原文。
         - **建卡 / 同源归并（`--propose-delta`）**：当贝叶斯/e-进程触发 `PROMOTE_RECOMMENDED` / `STRONG_EVIDENCE` / `DEPRECATE_RECOMMENDED` / `DRIFT_ALERT`、三元诊断报 `UNDERFITTING_SIGNAL` 或跨 `>= 3` 个不同销售日 `meta.md` 复现同机理 `Gap-1/2/3` 时，复盘代理经标准输入运行 `py -3.13 skills/post-review/scripts/okf_lifecycle.py --propose-delta --proposal-stdin`：脚本校验论文 ID 存在于 `nineteen-papers-execution-matrix.md` 及触发凭证后，在 `skills/deep-analysis/wiki/drafts/` 生成或同源归并 `status: draft` 提案卡（不改原 `stable` 正文）并刷新 `drafts/index.md` 与 `wiki/log.md`。
         - **盲测 + Walk-Forward 门禁与审批收口（`--finalize-proposal`）**：仅当产出合规零回归盲测 + 全仓严格时间序列 Walk-Forward 回测回执 JSON（须含 `frozen_match_ids >= 3`、`pre_post_primary_non_regression: true`、`delta_brier <= 0`、`delta_log_loss <= 0`、`blind_cutoff_verified: true`、`walkforward_gate_passed: true`）并获主人明确审批后，代理先用 `edit_file` 对目标 `stable` 正文作最小增量修订，再执行：
           `py -3.13 skills/post-review/scripts/okf_lifecycle.py --finalize-proposal <proposal_path> --blind-test-receipt <receipt_path> [--human-approver i0ivi0i]`
           脚本核验回执后递增目标卡 `generated.at`（显式传 `--human-approver i0ivi0i` 升格 `human-reviewed`，未传依 OKF §5.3 回落 `unverified`）、将原提案卡保留在 `drafts/` 并转 `status: deprecated` + 带前导 `/` 的 `superseded_by: "/playbooks/<slug>.md"`、倒序写 `wiki/log.md`、过官方 `--validate` 并输出 `graphify_sync_required: true`，随后按下项触发官方 Graphify 增量同步。
+     4. **四场行为盲测**。主会话预先锁定两场潜在纠偏与两场热门保护，不择优替换。独立新上下文只收本册 M1 核准的原始赛前快照与截止，隔离赛果、旧结论、组别与后验战法。按 M1 核实绑定原件的 `fetched_at`、`db_sha256` 与截止，走官方 EvoOntology 只读取证。逐场先冻结选择及依据，再揭晓并核对任务终态、宿主轨迹与禁读项命中数 `FORBIDDEN=0`。仅实际中止的任务按 M1 标 `interrupted`。
+        - **分组核验**。逐场对照新旧首选、支持证据、是否改选、拦截原因和得失。浅盘不动、热门零低水且欧指热门走弱时，若独立证据支持平局或冷门且获准修正满足裁决条件，应能纠偏。热门低水防守仍在、欧指同向且有独立依据时应保留，只有低赔则未核实。条件未触发报未覆盖，不强翻，不按答案调参。
+        - **结论边界**。缺真实采集凭证、信息隔离失效或已知答案只记普通复演。四场任一缺项均不报盲测通过。不封正式卡、不写生产账、不入训练。盲测只检验行为，不代替全库 Walk-Forward、独立晋升或全量增益验证。
    - **单向收尾**：知识、候选池与受影响索引／日志一次核对后，按下项同步图谱；实际未发生的样本、盲测、来源更新或人工审核均不写。知识库保存领域知识和状态，不回抄本操作手册。
 2. **图谱维护（Graphify 官方流程，唯一更新入口）**：核心规约、Skill、`wiki/` 或论文修改收尾时，调用官方完整提取入口 `graphify extract .`，由 Graphify 复用增量清单与缓存、调度已配置模型后端并生成图谱；不等 Git 提交，也不逐文件重复触发。需要宿主模型时使用已安装的官方 Graphify Skill 增量入口（Codex 为 `$graphify . --update`），完整遵循其流程并如实说明所用方式。范围遵循 `.graphifyignore`，排除比赛快照与运行态文件。
    - **触发边界**：`graphify update` 与 Git hooks 只更新代码结构；官方 Watch 对文档只写 `needs_update` 标记，不能替代语义提取。不新增常驻脚本或定时任务。
@@ -56,7 +62,7 @@ RETURN_TO: 执行步骤 8.5
   - 经 EvoOntology 语义通道重跑 6 个标准 SQL 并结合原契约卡复核，输出【维持原判】、【微调修正】或【物理熔断】；抓取或校验失败置顶报警并记待办，绝不伪造记录。
 
 #### ③ 赛后复盘补漏清单
-- **触发**：发现真实赛果可用且尚未复盘；定时巡检只是保底，不是复盘门槛。
+- **触发**：真实赛果可用且尚未复盘，或 [步骤 5](02-报告与记忆.md) 留有当日三账未核实项。按原销售日回验，定时巡检仅作补漏。
 - **补漏**：无复盘启动 `post-review`；状态不明核实一次待办与投递回执；失败仅可补部分重试一次，不循环轮询；部分不可评分保留缺失说明；投递不明补标或重发报告，不重复加账；补完销账原日待办。
 
 ## EvoOntology 环境绑定、Task 级真实路径快照与探针（唯一 Owner）

@@ -28,7 +28,7 @@ import pathlib
 import re
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
@@ -37,8 +37,11 @@ except ImportError as exc:  # pragma: no cover
     raise SystemExit(f"PyYAML is required for settle_day.py: {exc}") from exc
 
 
-BJ_TZ = timezone(timedelta(hours=8))
-CLASSES: Tuple[str, str, str] = ("H", "D", "A")
+_MCP_ROOT = str(pathlib.Path(__file__).resolve().parents[3] / "MCP" / "supodds-mcp")
+if _MCP_ROOT not in sys.path:
+    sys.path.insert(0, _MCP_ROOT)
+from engines import arbiter, common, sync
+from engines.common import CLASSES, instant as parse_timestamp
 CN_TO_CLASS = {"胜": "H", "主胜": "H", "平": "D", "平局": "D", "负": "A", "客胜": "A"}
 VALID_1X2_SHADOW_DIRS = frozenset(CN_TO_CLASS) | {"主不败", "客不败"}
 VALID_BANDIT_MODES = frozenset({"bayes_ucb", "contextual_ts"})
@@ -52,9 +55,6 @@ REQUIRED_FIVE_DIMS = (
     "macri_seven_tables",
 )
 LAZY_PHRASES = frozenset({"符合赛前判断", "符合判断", "命中", "无", "同上", "...", "略"})
-_TS_RE = re.compile(
-    r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::(\d{2}))?(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?"
-)
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _CHINESE_LINES: Tuple[Tuple[str, float], ...] = (
     ("三球半", 3.5),
@@ -88,14 +88,6 @@ def _normalize_wiki_page(raw: Any) -> str:
     return s
 
 
-def _is_truthy(val: Any) -> bool:
-    if val is True:
-        return True
-    if isinstance(val, str) and val.strip().lower() in ("true", "1", "yes"):
-        return True
-    return False
-
-
 def _atomic_write_text(path: pathlib.Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=".settle_", suffix=".tmp", dir=str(path.parent))
@@ -111,60 +103,8 @@ def _atomic_write_text(path: pathlib.Path, content: str) -> None:
         raise
 
 
-def parse_timestamp(value: Any) -> Optional[datetime]:
-    if not value:
-        return None
-    m = _TS_RE.search(str(value).strip())
-    if not m:
-        return None
-    d_part, hm_part, sec_part, tz_part = m.groups()
-    hm_part = hm_part or "00:00"
-    sec_part = sec_part or "00"
-    try:
-        base = datetime.strptime(f"{d_part} {hm_part}:{sec_part}", "%Y-%m-%d %H:%M:%S")
-    except ValueError:
-        return None
-    if not tz_part:
-        tz = BJ_TZ
-    elif tz_part == "Z":
-        tz = timezone.utc
-    else:
-        t = tz_part.replace(":", "")
-        sign = 1 if t[0] == "+" else -1
-        hrs = int(t[1:3])
-        mins = int(t[3:5]) if len(t) >= 5 else 0
-        tz = timezone(timedelta(hours=sign * hrs, minutes=sign * mins))
-    return base.replace(tzinfo=tz)
-
-
 def normalize_probs(probs_raw: Any) -> Optional[List[float]]:
-    seq: Any = probs_raw
-    if isinstance(probs_raw, dict):
-        low = {str(k).strip().lower(): v for k, v in probs_raw.items()}
-        if set(low.keys()) >= {"home", "draw", "away"}:
-            seq = [low["home"], low["draw"], low["away"]]
-        elif set(low.keys()) >= {"h", "d", "a"}:
-            seq = [low["h"], low["d"], low["a"]]
-        else:
-            return None
-    if not isinstance(seq, (list, tuple)) or len(seq) != 3:
-        return None
-    vals: List[float] = []
-    for x in seq:
-        try:
-            fv = float(x)
-        except (TypeError, ValueError):
-            return None
-        if not math.isfinite(fv) or fv <= 0.0:
-            return None
-        vals.append(fv)
-    total = sum(vals)
-    if total > 2.0:
-        vals = [v / 100.0 for v in vals]
-        total = sum(vals)
-    if total < 0.85 or total > 1.15:
-        return None
-    return [round(v / total, 6) for v in vals]
+    return common.normalize_probs(probs_raw)[0]
 
 
 def parse_number_or_split(text: str) -> Optional[float]:
@@ -358,6 +298,7 @@ def settle_ou(ou_text: str, hg: int, ag: int, published_in_recommend: bool) -> D
 def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
     text = meta_path.read_text(encoding="utf-8-sig", errors="replace")
     lines = text.splitlines()
+    scores, published = ({}, None) if mask_scores else common.finished_scores(meta_path.parent)
     schedule: List[Dict[str, Any]] = []
     recommend_rows: Dict[str, Dict[str, Any]] = {}
     parlays: List[Dict[str, Any]] = []
@@ -406,13 +347,10 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
                 if mask_scores:
                     entry["status"] = "hidden_in_audit"
                 else:
-                    m_ft = re.search(
-                        r"完场\s*[（(]\s*(\d{1,2})\s*:\s*(\d{1,2})(?:\s*[,，]\s*半\s*(\d{1,2})\s*:\s*(\d{1,2}))?\s*[）)]",
-                        status_cell,
-                    )
-                    if m_ft:
-                        hg, ag = int(m_ft.group(1)), int(m_ft.group(2))
-                        ht_str = f"{int(m_ft.group(3))}:{int(m_ft.group(4))}" if m_ft.group(3) is not None else "N/A"
+                    if mid in scores and "完场" in status_cell:
+                        hg, ag = scores[mid]
+                        ht = re.search(r"半\s*(\d{1,2})\s*:\s*(\d{1,2})", status_cell)
+                        ht_str = f"{int(ht[1])}:{int(ht[2])}" if ht else "N/A"
                         entry.update({"status": "completed", "home_goals": hg, "away_goals": ag, "full_time": f"{hg}:{ag}", "half_time": ht_str})
                     elif any(k in status_cell for k in ("取消", "延期", "腰斩")):
                         entry["status"] = "cancelled"
@@ -452,6 +390,7 @@ def parse_meta_md(meta_path: pathlib.Path, mask_scores: bool) -> Dict[str, Any]:
     return {
         "schedule": schedule,
         "recommend_rows": recommend_rows,
+        "deliveries": published,
         "parlays": parlays,
         "published_ou": published_ou,
         "already_posted_in_meta": already_posted,
@@ -674,8 +613,11 @@ def load_paper_matrix(repo_root: pathlib.Path) -> Dict[str, Dict[str, str]]:
     return out
 
 
-def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
-    doc = yaml.safe_load(card_path.read_text(encoding="utf-8-sig", errors="replace"))
+def _extract_card(card_path: pathlib.Path, published=None) -> Dict[str, Any]:
+    try:
+        doc = yaml.safe_load(card_path.read_text(encoding="utf-8-sig", errors="replace"))
+    except yaml.YAMLError:
+        return {"parse_error": "Invalid YAML"}
     if not isinstance(doc, dict):
         return {"parse_error": "YAML root is not a mapping"}
     wr = doc.get("worker_receipt") if isinstance(doc.get("worker_receipt"), dict) else {}
@@ -702,12 +644,30 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
             probs = normalize_probs([float(m_oo.group(1)), float(m_oo.group(2)), float(m_oo.group(3))])
 
     w_tags = sorted(set(re.findall(r"\[W[1-7]\]", " ".join(_clean_str(s.get("answer")) for s in steps if isinstance(s, dict)))))
-    known_replay = _is_truthy(doc.get("known_answer_replay")) or _is_truthy(ms.get("known_answer_replay")) or _is_truthy(dref.get("known_answer_replay"))
+    known_replay = any(common._is_truthy_flag(obj.get("known_answer_replay")) for obj in (doc, ms, dref))
     phase = _clean_str(research.get("analysis_phase") or "prematch").lower()
     ko_str = _clean_str(ident.get("kickoffTime"))
     oc_str = _clean_str(dref.get("odds_cutoff"))
     ko_dt, oc_dt = parse_timestamp(ko_str), parse_timestamp(oc_str)
-    prematch_valid = bool((not known_replay) and phase in ("", "prematch") and ko_dt is not None and oc_dt is not None and oc_dt < ko_dt)
+    mid = card_path.stem
+    prematch_valid = bool(not known_replay and phase in ("", "prematch") and ko_dt and oc_dt and oc_dt < ko_dt
+                          and str(ident.get("matchId", mid)) == mid)
+    fact, gap = {}, None
+    if published is not None:
+        if not prematch_valid:
+            gap = "invalid_prematch"
+        else:
+            try:
+                context = common.settlement_context(doc, mid, card_path.parent.parent.name, published)
+                fact = arbiter.settlement_decision(mid, context, picks)
+            except (AttributeError, TypeError, KeyError):
+                return {"parse_error": "Malformed settlement context"}
+            if fact["status"] == "unverified":
+                gap = _evidence_gap(dec, picks, context.get("primary_delivery"))
+            if fact["receipt"]:
+                probs = fact["receipt"]["market_probs"]
+    vector = ms.get("market_vector") if isinstance(ms.get("market_vector"), dict) else {}
+    market_source = (fact.get("receipt") or {}).get("market_source") or dec.get("market_source") or vector.get("market_source")
 
     falsifiers = [
         [_clean_str(f.get("id")), (_clean_str(f.get("trigger")) or _clean_str(f.get("statement"))[:90])[:110]]
@@ -798,7 +758,8 @@ def _extract_card(card_path: pathlib.Path) -> Dict[str, Any]:
     pfa_str = _clean_str(wiki_scan.get("primary_feedback_applied"))
 
     return {
-        "match_id": _clean_str(ident.get("matchId") or wr.get("matchId") or card_path.stem),
+        "match_id": mid, "fact": fact, "gap": gap,
+        "market_source": market_source if market_source in (arbiter.MARKET, "non_sporttery_consensus") else "unknown",
         "league": _clean_str(ident.get("league")),
         "home": _clean_str(ident.get("homeTeam")),
         "away": _clean_str(ident.get("awayTeam")),
@@ -847,6 +808,143 @@ def _fmt_rate_text(val: Optional[float], none_text: str = "—") -> str:
     return f"{val}%" if val is not None else none_text
 
 
+_GAP_TAGS = {
+    "invalid_prematch": "[赛前时点或身份无效/不可评分]",
+    "missing_evidence": "[缺少凭证/不可评分]",
+    "conflict": "[交付冲突/不可评分]",
+}
+
+
+def _evidence_gap(dec, picks, delivery):
+    """Classify a rejection for display only. Never recover a pick from a failed check."""
+    receipt = dec.get("primary_arbiter")
+    delivery = delivery or {}
+    for key in ("primary", "secondary"):
+        sides = {arbiter._side(value) for value in (dec.get(key), picks.get("1x2_" + key), delivery.get(key))}
+        if len(sides - {None}) > 1:
+            return "conflict"
+    if isinstance(receipt, dict) and delivery and dec.get("arbiter_call_id"):
+        return "conflict"
+    return "missing_evidence"
+
+
+def _paired(matches):
+    pairs = [m for m in matches if m["decision"]["market_top1"] is not None]
+    return dict(n=len(pairs), disc=sum(m["decision"]["flip_delta"] is not None for m in pairs),
+                raw_hits=sum(m["decision"]["market_top1"] == m["outcome"] for m in pairs),
+                act_hits=sum(m["1x2"]["primary_hit"] for m in pairs))
+
+
+def _same_probs(left, right):
+    a, b = normalize_probs(left), normalize_probs(right)
+    return bool(a and b and all(math.isclose(p, q, abs_tol=1e-14, rel_tol=1e-14) for p, q in zip(a, b)))
+
+
+def _readback(data, sd, expected, matches):
+    """Check each independent observation, including missing and unexpected rows, without syncing."""
+    ledgers, errors = [], {}
+    for name in ("conformal_calibration", "bayesian_tracker", "residual_features"):
+        rows, error = common.load_ledger(data / f"{name}.jsonl")
+        if error:
+            errors[name] = error["error_code"]
+        ledgers.append([r for r in rows if r.get("match_id") and not common._is_truthy_flag(r.get("known_answer_replay"))])
+    cr, br, rr = ([r for r in rows if r.get("sales_date") == sd] for rows in ledgers)
+    clocks = common.first_result_times(cr, br, rr)
+    for m in matches:
+        m["decision"]["result_available_at"] = clocks.get(m["match_id"])
+    # A rerun of an older day must not expose a later day's opportunities.
+    history = [r for r in ledgers[1] if r.get("sales_date") and r["sales_date"] <= sd]
+    alerts = sync.engine_activity(history)["alerts"]
+    primary, core = "portfolio:1x2_primary", "portfolio:high_conviction_primary"
+    engine_ids = sync.Bayesian.ENGINE_IDS
+    mismatches = set()
+    actual = {}
+    for stream, rows in (("market", cr), ("feature", rr), ("bayes", br)):
+        for r in rows:
+            mid = r["match_id"]
+            key = r.get("entity_id") if stream == "bayes" else stream
+            if stream == "market":
+                key = r.get("score_source", "market")
+                if key not in ("market", "residual"):
+                    mismatches.add(mid)
+                    continue
+            if stream == "bayes" and key not in (primary, core, *engine_ids):
+                continue
+            if (mid, key) in actual or mid not in expected:
+                mismatches.add(mid)
+            actual[mid, key] = r
+    expected_engines = 0
+    for mid, e in expected.items():
+        side, y = e["actual_1x2_primary"], e["outcome"]
+        needed = {"market", "feature"}
+        if "residual_probs" in e:
+            needed.add("residual")
+        if side:
+            needed.add(primary)
+        if e["high_conviction"]:
+            needed.add(core)
+        if e["settlement_status"] == "verified":
+            needed.update(engine_ids)
+            expected_engines += len(engine_ids)
+        if needed != {key for found, key in actual if found == mid}:
+            mismatches.add(mid)
+        for key in needed:
+            row = actual.get((mid, key), {})
+            if (row.get("settlement_status") != e["settlement_status"] or not clocks.get(mid)
+                    or any(parse_timestamp(row.get(k)) != parse_timestamp(e[k]) for k in ("kickoff_at", "cutoff_time"))
+                    or parse_timestamp(row.get("result_available_at")) != parse_timestamp(clocks.get(mid))):
+                mismatches.add(mid)
+            if key in ("market", "residual", "feature"):
+                probs = e["residual_probs"] if key == "residual" else e["probs"]
+                if (any(row.get(k) != e.get(k) for k in ("actual_1x2_primary", "outcome", "input_sha256", "result_sha256", "fused_probs", "strategy_version"))
+                        or not _same_probs(row.get("probs"), probs)
+                        or (key != "feature" and row.get("high_conviction") is not e["high_conviction"])):
+                    mismatches.add(mid)
+                if key == "residual" and (row.get("eligible") is not e["layers"]["residual"]["authorized"]
+                                           or parse_timestamp(row.get("train_until")) != parse_timestamp(e["train_until"])):
+                    mismatches.add(mid)
+            elif key in (primary, core):
+                if arbiter._side(row.get("direction")) != side or row.get("hit") != int(side == y):
+                    mismatches.add(mid)
+            else:
+                layer = e["layers"][key.split(":")[1]]
+                if (row.get("recommended_primary") != side or row.get("strategy_version") != e["strategy_version"]
+                        or any(row.get(k) != layer.get(k) for k in (*sync.Bayesian.ENGINE_FLAGS, "candidate_top1", "without_primary"))):
+                    mismatches.add(mid)
+    scored = sync._compute_primary_ab_eval(cr, br)
+    status = "mismatch" if mismatches else "matched"
+    if not actual and expected:
+        status = "pending"
+    result = dict(status="error" if errors else status, paired=scored["n_total"],
+                  portfolio=sum(r.get("entity_id") == primary for r in br), core=sum(r.get("entity_id") == core for r in br),
+                  engine_rows=sum(r.get("entity_id") in engine_ids for r in br), expected_engine_rows=expected_engines,
+                  mismatched_ids=sorted(mismatches))
+    if errors:
+        result["errors"] = errors
+    return result, sync.engine_activity(br)["counts"], alerts
+
+
+def _primary_accounting(data, sd, meta, expected, matches, gaps, missing):
+    readback, engines, alerts = _readback(data, sd, expected, matches)
+    verified = [m for m in matches if m["decision"]["status"] == "verified"]
+    core = [m for m in verified if m["decision"]["high_conviction"]]
+    scored = sync._compute_primary_ab_eval(list(expected.values()), [])
+    scheduled = len(meta["schedule"])
+    return dict(
+        coverage=dict(scheduled=scheduled, results=sum(r["status"] == "completed" for r in meta["schedule"]),
+                      evaluated=len(matches), verified=len(verified), verified_hits=sum(m["1x2"]["primary_hit"] for m in verified),
+                      verified_rate=_fmt_pct(len(verified), scheduled), legacy_unverified=len(matches) - len(verified),
+                      unverified=len(gaps), untraded=len(missing), reasons=dict(Counter(g["reason"] for g in gaps))),
+        secondary=dict(n=sum(bool(m["decision"]["secondary"]) for m in matches), hits=sum(m["1x2"]["secondary_hit"] for m in matches)),
+        paired={source: _paired(m for m in matches if m["decision"]["market_source"] == source)
+                for source in (arbiter.MARKET, "non_sporttery_consensus", "unknown")},
+        core=dict(n=len(core), hits=sum(m["1x2"]["primary_hit"] for m in core)),
+        flips={k: scored[k] for k in ("flip_wins", "flip_losses_to_market", "flip_both_wrong", "flip_net_gain")},
+        losses={k: scored[k] for k in ("fused_brier", "fused_logloss", "delta_brier", "delta_logloss")},
+        engines=engines, alerts=alerts, readback=readback,
+    )
+
+
 def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: bool) -> Dict[str, Any]:
     if not _DATE_RE.match(sales_date):
         return {"status": "error", "error": f"Invalid sales_date={sales_date!r}; expected YYYY-MM-DD."}
@@ -856,8 +954,13 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     if not meta_path.is_file():
         return {"status": "error", "error": f"Missing {meta_path}"}
 
-    meta = parse_meta_md(meta_path, mask_scores=mask_scores)
+    try:
+        meta = parse_meta_md(meta_path, mask_scores=mask_scores)
+    except (ValueError, OSError) as exc:
+        return {"status": "error", "error": str(exc)}
     sched_by_id = {row["match_id"]: row for row in meta["schedule"]}
+    if len(sched_by_id) != len(meta["schedule"]):
+        return {"status": "error", "error": "Duplicate match ID in schedule"}
     card_files = sorted(cards_dir.glob("*.yaml")) if cards_dir.is_dir() else []
     source_mode = "cards_yaml"
     if not card_files and (day_dir / "journal.md").is_file():
@@ -865,9 +968,9 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
 
     cards_by_id: Dict[str, Dict[str, Any]] = {}
     for cp in card_files:
-        c = _extract_card(cp)
+        c = _extract_card(cp, meta["deliveries"])
         c["card_file"] = f"data/{sales_date}/cards/{cp.name}"
-        cards_by_id[c["match_id"]] = c
+        cards_by_id[cp.stem] = c
 
     ordered_ids = [r["match_id"] for r in meta["schedule"] if r["match_id"] in cards_by_id]
     ordered_ids.extend(mid for mid in cards_by_id if mid not in set(ordered_ids))
@@ -894,6 +997,10 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         for mid in ordered_ids:
             c = cards_by_id[mid]
             sr = sched_by_id.get(mid, {})
+            if c.get("parse_error"):
+                conservation_issues.append({"match_id": mid, "issues": [c["parse_error"]]})
+                compact_cards.append({"id": mid, "ok": False})
+                continue
             if not c["conservation_ok"]:
                 conservation_issues.append({"match_id": mid, "issues": c["conservation_issues"]})
             gov = c["governance"]
@@ -969,7 +1076,8 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     score_provenance_gate: List[str] = []
 
     p_hits = dual_hits = eval_cnt = ah_denom = ah_pushes = sp_hcap_denom = sp_hcap_hits = sp_goals_denom = sp_goals_hits = ou_pub_denom = ou_card_strict_denom = ou_card_cov_hits = 0
-    ab_n = ab_disc = ab_raw_hits = ab_act_hits = 0
+    unverified_matches = []
+    expected = {}
     ah_credit = ou_pub_credit = ou_card_strict_hits = 0.0
     brier_vals: List[float] = []
     ign_vals: List[float] = []
@@ -981,12 +1089,12 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         sr = sched_by_id.get(mid, {})
         code = sr.get("code", "")
         rec_row = meta["recommend_rows"].get(code, {})
-        league = c["league"] or sr.get("league", "")
-        home = c["home"] or sr.get("home", "")
-        away = c["away"] or sr.get("away", "")
+        league = c.get("league") or sr.get("league", "")
+        home = c.get("home") or sr.get("home", "")
+        away = c.get("away") or sr.get("away", "")
         m_status = sr.get("status", "unknown")
         poly = rec_row.get("col7_polymarket") or sr.get("polymarket") or "[官方未开盘]"
-        kickoff_disp = (c["kickoff_time"] or sr.get("kickoff", "")).replace("2026-", "")
+        kickoff_disp = (c.get("kickoff_time") or sr.get("kickoff", "")).replace("2026-", "")
 
         if m_status == "cancelled":
             cancelled_matches.append({"code": code, "match_id": mid, "home": home, "away": away, "status": m_status})
@@ -999,12 +1107,34 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         ft, ht = f"{hg}:{ag}", sr.get("half_time", "N/A")
         score_provenance_gate.append(f"[SCORE-PROVENANCE-GATE] source=data/{sales_date}/meta.md:{sr['line_no']} match_id={mid} full_time={ft} half_time={ht}")
         outcome = "H" if hg > ag else ("D" if hg == ag else "A")
+        fact = c.get("fact") or {}
+        receipt = fact.get("receipt") or {}
+        probs = c.get("probabilities")
+        if fact and probs:
+            expected[mid] = dict(match_id=mid, sales_date=sales_date, kickoff_at=c["kickoff_time"],
+                                 cutoff_time=c["odds_cutoff"], probs=probs, outcome=outcome,
+                                 settlement_status=fact["status"], actual_1x2_primary=fact["primary"],
+                                 high_conviction=receipt.get("high_conviction_eligible") is True,
+                                 **{k: receipt[k] for k in ("strategy_version", "input_sha256", "result_sha256", "fused_probs", "layers") if k in receipt})
+            residual = receipt.get("candidates", {}).get("residual", {})
+            if residual.get("available") and receipt.get("train_until"):
+                expected[mid].update(residual_probs=residual.get("probs"), train_until=receipt["train_until"])
+        reason = "missing_evidence" if c.get("parse_error") else c["gap"]
+        if reason:
+            unverified_matches.append(dict(sr, reason=reason, tag=_GAP_TAGS[reason], status="unverified"))
+            continue
         y_idx = CLASSES.index(outcome)
         y_vec = [1.0 if i == y_idx else 0.0 for i in range(3)]
 
-        pri_cn, sec_cn = c["picks"]["1x2_primary"], c["picks"]["1x2_secondary"]
-        pri_hit = CN_TO_CLASS.get(pri_cn) == outcome
-        sec_hit = CN_TO_CLASS.get(sec_cn) == outcome
+        primary, secondary = fact["primary"], fact["secondary"]
+        pri_cn, sec_cn = arbiter.CN[primary], arbiter.CN.get(secondary, "—")
+        pri_hit, sec_hit = primary == outcome, secondary == outcome and secondary != primary
+        market_top = arbiter._top(probs) if probs else None
+        decision = dict(status=fact["status"], primary=primary, secondary=secondary,
+                        primary_source=receipt.get("primary_source", "legacy"), market_source=c["market_source"],
+                        market_top1=market_top, high_conviction=receipt.get("high_conviction_eligible") is True,
+                        blocked_reasons=receipt.get("blocked_reasons", []),
+                        flip_delta=int(pri_hit) - int(market_top == outcome) if market_top and market_top != primary else None)
         dual_hit = pri_hit or sec_hit
         verdict_1x2 = "✅ 首选中" if pri_hit else (f"❌ 首选未中（次选{sec_cn}覆✅）" if sec_hit else "❌ 未中（双选未覆）")
 
@@ -1045,7 +1175,6 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         if ou_res.get("coverage_hit"):
             ou_card_cov_hits += 1
 
-        probs = c["probabilities"]
         residual_e = brier = ign = conf_cov = None
         if probs is not None:
             residual_e = [round(y_vec[i] - probs[i], 4) for i in range(3)]
@@ -1058,16 +1187,6 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 conf_cov = outcome in [str(x).upper() for x in pset]
                 conf_raw_tot += 1
                 conf_raw_cov += int(conf_cov)
-            act_cls = CN_TO_CLASS.get(pri_cn)
-            if act_cls in CLASSES:
-                raw_top_cls = CLASSES[max(range(3), key=lambda k: probs[k])]
-                ab_n += 1
-                if act_cls != raw_top_cls:
-                    ab_disc += 1
-                if raw_top_cls == outcome:
-                    ab_raw_hits += 1
-                if act_cls == outcome:
-                    ab_act_hits += 1
 
         miss_type: Optional[str] = None
         if (not pri_hit) and ah_missed:
@@ -1086,7 +1205,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "probs_display": rec_row.get("col5_probs") or c["oo_epc_display"],
             "residual_e": residual_e, "brier": brier, "ign": ign, "conformal_covered": conf_cov,
             "confidence": c["confidence"], "polymarket": poly, "pre_decode_col6": rec_row.get("col6_decode", ""),
-            "card_file": c["card_file"], "miss_type": miss_type,
+            "card_file": c["card_file"], "miss_type": miss_type, "decision": decision,
         }
         settled_matches.append(m_entry)
         if miss_type is not None:
@@ -1228,7 +1347,9 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "mean_ign": round(mean_ign_4, 3) if mean_ign_4 is not None else None, "mean_ign_exact": mean_ign_4,
             "conformal_raw_covered": conf_raw_cov, "conformal_raw_total": conf_raw_tot, "conformal_raw_rate": _fmt_pct(conf_raw_cov, conf_raw_tot),
         },
-        "same_day_ab": {"n": ab_n, "disc": ab_disc, "raw_hits": ab_raw_hits, "act_hits": ab_act_hits},
+        "same_day_ab": _paired(settled_matches),
+        "primary_accounting": _primary_accounting(day_dir.parent, sales_date, meta, expected, settled_matches, unverified_matches, missing_cards),
+        "unverified_matches": unverified_matches,
         "deep_review_cards": deep_review_cards,
         "untraded_matches": missing_cards,
         "pending_matches": pending_matches,
@@ -1258,6 +1379,7 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
             "e": [round(x, 2) for x in m["residual_e"]] if m["residual_e"] else None,
             "b": round(m["brier"], 3) if m["brier"] is not None else None,
             "miss": m["miss_type"],
+            **({"decision": m["decision"]} if m["decision"]["status"] == "verified" else {}),
         }
         for m in bundle["matches"]
     ]
@@ -1269,6 +1391,9 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "score_provenance_gate": bundle["score_provenance_gate"],
         "daily_summary": bundle["daily_summary"],
         "same_day_ab": bundle["same_day_ab"],
+        "primary_accounting": bundle["primary_accounting"],
+        "unverified_matches": [{"id": u["match_id"], "code": u["code"], "reason": u["reason"], "tag": u["tag"],
+                                "m": f"{u['home']} {u['full_time']} {u['away']}"} for u in bundle["unverified_matches"]],
         "deep_review_cards": bundle["deep_review_cards"],
         "untraded_matches": [{"code": u["code"], "id": u["match_id"], "lg": u["league"], "m": f"{u['home']} {u.get('full_time', '—')} {u['away']}", "ht": u.get("half_time", "N/A"), "tag": u["tag"]} for u in bundle["untraded_matches"]],
         "pending_matches": bundle["pending_matches"],
@@ -1282,7 +1407,10 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
             for p in bundle["parlays"]
         ],
         "matches": compact_matches,
-        "ledger_04_projection": bundle["ledger_04_projection"],
+        # Only the daily delta belongs in the compact report. The complete before/after
+        # projection stays in the bundle used for review and atomic ledger writes.
+        "ledger_04_projection": {k: v for k, v in bundle["ledger_04_projection"].items()
+                                 if k not in ("before_summary", "projected_after")},
     }
 
 
@@ -1372,6 +1500,30 @@ def validate_diagnosis(
     return violations
 
 
+def _accounting_lines(accounting):
+    c, sec, core, flips, rb = (accounting[k] for k in ("coverage", "secondary", "core", "flips", "readback"))
+    yield f"首选核实 {c['verified_hits']}/{c['verified']}，覆盖 {c['verified']}/{c['scheduled']}（{_fmt_rate_text(c['verified_rate'])}）。旧卡明确首选 {c['legacy_unverified']}，缺证或冲突 {c['unverified']}，未推演 {c['untraded']}。"
+    yield f"次选命中 {sec['hits']}/{sec['n']}，核心首选 {core['hits']}/{core['n']}。改对 {flips['flip_wins']}，改错 {flips['flip_losses_to_market']}，双方均错 {flips['flip_both_wrong']}，净增 {flips['flip_net_gain']:+d}。"
+    for source, title in ((arbiter.MARKET, "平博"), ("non_sporttery_consensus", "非体彩共识"), ("unknown", "来源未记载")):
+        p = accounting["paired"][source]
+        if p["n"] or source == arbiter.MARKET:
+            yield f"{title}同场 {p['n']}，市场命中 {p['raw_hits']}，首选命中 {p['act_hits']}，改选 {p['disc']}。"
+    yield f"日更三账核对 `{rb['status']}`，配对 {rb['paired']}，首选 {rb['portfolio']}，核心 {rb['core']}，引擎 {rb['engine_rows']}/{rb['expected_engine_rows']}。"
+    if rb["mismatched_ids"]:
+        yield "待核对场次 " + "、".join(rb["mismatched_ids"])
+    if rb.get("errors"):
+        yield "读取失败 " + "、".join(f"{k} {v}" for k, v in rb["errors"].items())
+    if accounting["engines"]:
+        yield ""
+        yield "| 引擎 | 可用 | 获准 | 贡献 | 改选 | 被拦 |"
+        yield "| --- | ---: | ---: | ---: | ---: | ---: |"
+        for eid, counts in accounting["engines"].items():
+            yield f"| {eid} | " + " | ".join(str(counts[k]) for k in sync.Bayesian.ENGINE_FLAGS) + " |"
+    for alert in accounting["alerts"]:
+        yield f"⚠️ `{alert['code']}` {alert['entity_id']} 在 {'、'.join(alert['batches'])} 的 {'、'.join(alert['zero'])} 均为零，待复核。"
+    yield ""
+
+
 def _build_post_review_markdown(
     bundle: Dict[str, Any],
     diagnosis: Dict[str, Any],
@@ -1379,7 +1531,7 @@ def _build_post_review_markdown(
     ledger_status: str,
     delivery_status: str,
 ) -> Tuple[str, str]:
-    """Deterministically assemble full-fidelity `## 赛后复盘` markdown + standalone 7-col table."""
+    """Deterministically assemble full-fidelity `## 赛后复盘` markdown + standalone 8-col table."""
     sd = bundle["sales_date"]
     ds = bundle["daily_summary"]
     col6_updates = diagnosis.get("col6_updates") if isinstance(diagnosis.get("col6_updates"), dict) else {}
@@ -1426,9 +1578,19 @@ def _build_post_review_markdown(
         )
         t10_lines.append(f"| {u['match_id']} | {u['league']} | {u['home']} vs {u['away']} | {ft_u} | 不可评分（赛前未推演） | 不可评分 | 不可评分 | — | 无概率 | 非工单跳过 |")
 
+    for u in bundle["unverified_matches"]:
+        ko = re.sub(r"^\d{4}-", "", u["kickoff"])
+        tag = u["tag"]
+        t8_lines.append(f"| {u['code']} {ko} | {u['home']} **{u['full_time']}** {u['away']} | {tag} | {tag} | {tag} | — | 排除分母 | {u['polymarket']} |")
+        t10_lines.append(f"| {u['match_id']} | {u['league']} | {u['home']} vs {u['away']} | {u['full_time']} | {tag} | 不可评分 | 不可评分 | — | — | 不计错题 |")
+
     table_8_str = "\n".join(t8_lines)
     out: List[str] = ["## 赛后复盘", ""]
-    out.append(f"处理状态：已完成（已推演 {ds['evaluated_count']} 场全量结算；未推演 {len(bundle['untraded_matches'])} 场标 `[赛前未推演/不可评分]` 排除分母）")
+    if bundle["untraded_matches"]:
+        un_txt = "、".join(f"{u['code']} {u['home']} vs {u['away']} (ID: {u['match_id']})" for u in bundle["untraded_matches"])
+        out.extend([f"> [!CAUTION] 🚨 赛前推演漏场红线报警，{un_txt} 标 `[赛前未推演/不可评分]` 并排除分母。", ""])
+    out.extend([table_8_str, "", *_accounting_lines(bundle["primary_accounting"])])
+    out.append(f"本次可评分 {ds['evaluated_count']} 场，未核实 {len(bundle['unverified_matches'])} 场，未推演 {len(bundle['untraded_matches'])} 场。")
     todo_parts: List[str] = []
     if bundle.get("pending_matches"):
         todo_parts.append("未完场补录：" + "、".join(f"{p['code']}({p['match_id']})" for p in bundle["pending_matches"]))
@@ -1452,16 +1614,11 @@ def _build_post_review_markdown(
     out.append(f"投递状态：{delivery_status}；回执：deterministically rendered via settle_day.py")
     out.extend(["", "---", "", f"📋 **{sd} 复盘报告**", ""])
 
-    if bundle["untraded_matches"]:
-        un_txt = "、".join(f"{u['code']} {u['home']} vs {u['away']} (ID: {u['match_id']})" for u in bundle["untraded_matches"])
-        out.append(f"> [!CAUTION] 🚨 赛前推演漏场红线报警：发现当期开售场次 {un_txt} 赛前未推演！锁定漏场责任，标 `[赛前未推演/不可评分]`，严禁赛后反向脑补！")
-        out.append("")
-
     out.append("> **`[SCORE-PROVENANCE-GATE]` 一手物理存证核验**：")
     for line in bundle["score_provenance_gate"]:
         out.append(f"> - `{line}`")
     out.append(f"> **步骤 1.5 结果偏见防火墙（Aiyer 2023）**：{diagnosis['blind_audit_summary']}")
-    out.extend(["", "### 📊 赛前推演与赛果全对账总表（标准 8 列 · 胜负平+让球+总进球三对账）", "", table_8_str, "", "---", ""])
+    out.extend(["", "---", ""])
 
     hcap_parts: List[str] = []
     if ds.get("sporttery_hcap_denom", 0) > 0:

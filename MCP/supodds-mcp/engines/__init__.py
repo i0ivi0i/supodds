@@ -1,5 +1,6 @@
 """Pure-stdlib quantitative engines for supodds-mcp MCP Server."""
 
+from .arbiter import arbitrate_primary_1x2
 from .bayesian import BayesianTrackerEngine, select_playbooks
 from .common import (
     BJ_TZ,
@@ -64,6 +65,7 @@ __all__ = [
     "_betacf",
     "_is_strict_finite_number",
     "_is_truthy_flag",
+    "arbitrate_primary_1x2",
     "atomic_write_ledger",
     "beta_ppf",
     "clamp_prob",

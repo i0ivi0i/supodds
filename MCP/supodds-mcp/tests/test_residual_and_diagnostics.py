@@ -11,8 +11,10 @@ import tempfile
 import time
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 import numpy as np
+from scipy.optimize import minimize
 
 _MCP_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(_MCP_ROOT) not in sys.path:
@@ -22,6 +24,7 @@ from engines.diagnostics import compute_corp_mcb_dsc, evaluate_ternary_health
 from engines.feature_extractor import (
     FEATURE_NAMES_8,
     FEATURE_NAMES_10,
+    FEATURE_NAMES_14,
     extract_features_from_db,
     parse_line_value,
     vectorize_market_features,
@@ -88,6 +91,11 @@ def _generate_synthetic_dataset(
         y = int(rng.choice(3, p=true_probs[i]))
         outcomes.append(("H", "D", "A")[y])
     return mkt_probs.tolist(), X.tolist(), outcomes
+
+
+def _folds(n: int):
+    # Each synthetic group was observed and settled before the next group.
+    return [(range(i), range(i, min(i + 40, n))) for i in range(80, n, 40)]
 
 
 def _build_synthetic_match_db(path: pathlib.Path, inject_live_rows: bool = False) -> None:
@@ -330,8 +338,11 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
     def test_cold_start_below_80_samples(self) -> None:
         mkt_p, X, y_str = _generate_synthetic_dataset(60, seed=5, signal_strength=0.5, dim=10)
         state = fit_residual_model(mkt_p, X, y_str)
-        self.assertEqual(state["health_state"], "COLD_START")
-        self.assertFalse(state["residual_feedback_eligible"])
+        self.assertEqual(state["fit_status"], "cold_start")
+        self.assertNotIn("health_state", state)
+        self.assertNotIn("residual_feedback_eligible", state)
+        self.assertNotIn("health_state", state["diagnostics"])
+        self.assertNotIn("residual_feedback_eligible", state["diagnostics"])
         self.assertEqual(state["active_dim"], 0)
         pred = predict_residual_1x2([0.50, 0.28, 0.22], {"delta_p_fav_full": 0.05}, state)
         self.assertEqual(pred["status"], "cold_start")
@@ -341,9 +352,9 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
     def test_overfitting_signal_on_pure_noise_features(self) -> None:
         # Pure random noise features with weak regularization -> OOS Brier/LogLoss worse than market
         mkt_p, X, y_str = _generate_synthetic_dataset(180, seed=101, signal_strength=0.0, dim=10)
-        state = fit_residual_model(mkt_p, X, y_str, fixed_lambda=0.1)
-        self.assertEqual(state["health_state"], "OVERFITTING_SIGNAL")
-        self.assertFalse(state["residual_feedback_eligible"])
+        state = fit_residual_model(mkt_p, X, y_str, fixed_lambda=0.1, folds=_folds(180))
+        self.assertEqual(state["diagnostics"]["diagnostic_state"], "OVERFITTING_SIGNAL")
+        self.assertNotIn("residual_feedback_eligible", state)
         self.assertGreater(state["diagnostics"]["logloss_delta"], 0.0)
 
     def test_underfitting_signal_when_strong_signal_squashed_by_huge_lambda(self) -> None:
@@ -351,41 +362,35 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
         mkt_p, X, y_str = _generate_synthetic_dataset(
             260, seed=314, signal_strength=1.1, dim=10, miscalibrate_market=True
         )
-        state = fit_residual_model(mkt_p, X, y_str, fixed_lambda=1e6)
-        self.assertEqual(state["health_state"], "UNDERFITTING_SIGNAL")
-        self.assertFalse(state["residual_feedback_eligible"])
+        state = fit_residual_model(mkt_p, X, y_str, fixed_lambda=1e6, folds=_folds(260))
+        for fold in state["fold_diagnostics"]:
+            for candidate in fold["candidates"]:
+                self.assertTrue(candidate["success"], candidate)
+        self.assertEqual(state["fit_status"], "ok", state.get("optimizer"))
+        self.assertEqual(state["diagnostics"]["diagnostic_state"], "UNDERFITTING_SIGNAL")
+        self.assertNotIn("residual_feedback_eligible", state)
         self.assertLess(state["diagnostics"]["shrinkage_ratio"], 0.05)
         self.assertGreater(state["diagnostics"]["corp_market"]["mcb"], 0.0)
 
-    def test_converged_healthy_dimension_jump_d8_to_d10_and_oscillation_rollback(self) -> None:
+    def test_legacy_dimensions_and_drift_diagnostic_do_not_manage_production_state(self) -> None:
         mkt_p, X, y_str = _generate_synthetic_dataset(260, seed=2025, signal_strength=1.2, dim=10)
 
-        # Round 1 (t=1): n=150 -> d=8 (+1 is_home_fav = 9 cols in canonical v2 frame), no cold shrinkage (eta=1.0), CONVERGED_HEALTHY
-        state_r1 = fit_residual_model(mkt_p[:150], X[:150], y_str[:150])
+        state_r1 = fit_residual_model(mkt_p[:150], X[:150], y_str[:150], folds=_folds(150))
         self.assertEqual(state_r1["active_dim"], 8)
-        self.assertEqual(len(state_r1["beta_raw"][0]), 9)
         self.assertEqual(state_r1["damping_eta"], 1.0)
-        self.assertEqual(state_r1["health_state"], "CONVERGED_HEALTHY")
-        self.assertTrue(state_r1["residual_feedback_eligible"])
-        self.assertIsNotNone(state_r1["last_stable_weights"])
+        self.assertNotIn("health_state", state_r1)
+        self.assertNotIn("residual_feedback_eligible", state_r1)
 
-        # Round 2 (t=2): n=220 -> dimension upgrades cleanly d=8 -> d=10 (+1 is_home_fav = 11 cols) via zero-padding, damped eta
-        state_r2 = fit_residual_model(mkt_p[:220], X[:220], y_str[:220], prev_state=state_r1)
+        state_r2 = fit_residual_model(mkt_p[:220], X[:220], y_str[:220], prev_state=state_r1, folds=_folds(220))
         self.assertEqual(state_r2["active_dim"], 10)
-        self.assertEqual(len(state_r2["beta_raw"][0]), 11)
-        self.assertEqual(len(state_r2["feature_names"]), 11)
-        expected_eta = min(0.5, ((220 - 150) / 220.0) * 2.0)
-        self.assertAlmostEqual(state_r2["damping_eta"], expected_eta, places=5)
-        self.assertGreater(state_r2["param_drift_l2"], 0.0)
-        self.assertEqual(state_r2["health_state"], "CONVERGED_HEALTHY")
-        self.assertTrue(state_r2["residual_feedback_eligible"])
+        self.assertEqual(state_r2["feature_names"], list(FEATURE_NAMES_10))
+        self.assertEqual(state_r2["damping_eta"], 1.0)  # new feature version
 
-        # Simulate 2 consecutive rounds of expanding parameter drift above threshold -> PARAM_OSCILLATION_ALERT + rollback
+        # A same-version retrain records drift, leaving any rollback to U4.
         prev_osc = dict(state_r2)
         prev_osc["param_drift_history"] = [0.02, 0.06]
-        # Force a large weight jump by supplying an artificially perturbed prev alpha/beta while keeping last_stable_weights
         prev_osc["alpha_raw"] = [0.6, -0.3, -0.3]
-        prev_osc["beta_raw"] = [[0.5] * 11, [-0.25] * 11, [-0.25] * 11]
+        prev_osc["beta_raw"] = [[0.5] * 10, [-0.25] * 10, [-0.25] * 10]
         state_osc = fit_residual_model(
             mkt_p[:260],
             X[:260],
@@ -393,12 +398,13 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
             prev_state=prev_osc,
             n_new=60,
             drift_alert_threshold=0.05,
+            folds=_folds(260),
         )
-        self.assertEqual(state_osc["health_state"], "PARAM_OSCILLATION_ALERT")
-        self.assertFalse(state_osc["residual_feedback_eligible"])
-        self.assertTrue(state_osc["rolled_back"])
-        self.assertEqual(state_osc["alpha_raw"], state_r2["last_stable_weights"]["alpha_raw"])
-        self.assertEqual(state_osc["beta_raw"], state_r2["last_stable_weights"]["beta_raw"])
+        self.assertAlmostEqual(state_osc["damping_eta"], 120 / 260, places=5)
+        self.assertTrue(state_osc["diagnostics"]["drift_expanding_2_rounds"])
+        self.assertNotIn("health_state", state_osc)
+        self.assertNotIn("residual_feedback_eligible", state_osc)
+        self.assertNotIn("last_stable_weights", state_osc)
 
         # Fast inference latency check (< 5 ms)
         t0 = time.perf_counter()
@@ -420,9 +426,9 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
         self.assertLess(diag["logloss_delta"], 0.0)
         self.assertLessEqual(diag["mcb_delta"], 0.045)
         self.assertGreater(diag["trailing_30_brier_delta"], 0.0)
-        self.assertEqual(diag["health_state"], "PARAM_OSCILLATION_ALERT")
-        self.assertTrue(diag["rollback_to_prev_stable"])
-        self.assertFalse(diag["residual_feedback_eligible"])
+        self.assertEqual(diag["diagnostic_state"], "PARAM_OSCILLATION_ALERT")
+        self.assertNotIn("health_state", diag)
+        self.assertNotIn("residual_feedback_eligible", diag)
 
         # 2. Direct MCB excess > 0.045 trigger -> OVERFITTING_SIGNAL
         # Market is well-calibrated constant (MCB = 0); model makes overconfident miscalibrated predictions (high MCB)
@@ -432,8 +438,176 @@ class TestCorpDiagnosticsAndTernaryStateMachine(unittest.TestCase):
         diag2 = evaluate_ternary_health(mod2, mkt2, outcomes2, n_train=150)
         self.assertGreater(diag2["mcb_delta"], 0.045)
         self.assertIn("MCB_EXCESS_OVER_MARKET", diag2["reasons"])
-        self.assertEqual(diag2["health_state"], "OVERFITTING_SIGNAL")
-        self.assertFalse(diag2["residual_feedback_eligible"])
+        self.assertEqual(diag2["diagnostic_state"], "OVERFITTING_SIGNAL")
+        self.assertNotIn("residual_feedback_eligible", diag2)
+
+
+class TestResidualCandidate(unittest.TestCase):
+    @staticmethod
+    def signal():
+        # In canonical coordinates positive cooling differences favour DOG.
+        p = [[.52, .25, .23], [.23, .25, .52]] * 80
+        x = [[0.0] * 12 + [value, None] for value in (.1, .1, -.1, -.1)] * 40
+        return p, x, ["A", "H", "H", "A"] * 40
+
+    def test_strong_signal_and_home_away_symmetry_without_authorization(self):
+        p, x, y = self.signal()
+        state = fit_residual_model(p, x, y, folds=_folds(160))
+        self.assertEqual(state["fit_status"], "ok")
+        self.assertEqual(state["active_dim"], 14)
+        self.assertNotIn("health_state", state)
+        self.assertNotIn("residual_feedback_eligible", state)
+        self.assertNotIn("health_state", state["diagnostics"])
+        self.assertNotIn("residual_feedback_eligible", state["diagnostics"])
+        self.assertLess(state["diagnostics"]["logloss_delta"], 0)
+        self.assertLess(state["diagnostics"]["corp_model"]["identity_error"], 1e-9)
+        observed = {"ou_water_cooling": .1}
+        home = predict_residual_1x2(p[0], observed, state)
+        away = predict_residual_1x2(p[1], observed, state)
+        self.assertGreater(home["residual_probs"][2], .52)
+        self.assertEqual(home["residual_probs"], away["residual_probs"][::-1])
+        self.assertFalse(home["residual_feedback_eligible"])
+        # A disqualified production version can still be scored as a shadow.
+        shadow = predict_residual_1x2(p[0], observed, dict(state, health_state="COLD_START"))
+        self.assertEqual(shadow, home)
+        self.assertEqual(len(state["oos_predictions"]), 80)
+        self.assertEqual(state["oos_predictions"][0]["index"], 80)
+        self.assertGreater(state["oos_predictions"][0]["probs"][2], .52)
+        for fold in state["fold_diagnostics"]:
+            self.assertGreaterEqual(fold["n_train"], 80)
+            self.assertEqual({c["l1_ratio"] > 0 for c in fold["candidates"]}, {True, False})
+            self.assertGreater(fold["beta_norm_selected"], 0)
+            self.assertGreater(fold["beta_norm_weak_ref"], 0)
+            self.assertLess(fold["log_loss"], -math.log(.23))
+
+    def test_conflicting_holdout_selects_sparse_zero_without_rescoring_the_past(self):
+        p, x, y = self.signal()
+        # The held-out rows have no usable directional signal. The earlier
+        # prediction must still reflect only the strong first 80 rows.
+        y[80:] = ["H", "A", "A", "H"] * 20
+        state = fit_residual_model(p, x, y, folds=[(range(80), range(80, 160))])
+        self.assertGreater(state["selected_l1_ratio"], 0)
+        self.assertEqual(state["beta_norm_selected"], 0)
+        self.assertGreater(state["oos_predictions"][0]["probs"][2], .52)
+        self.assertEqual(predict_residual_1x2(p[0], {"ou_water_cooling": .1}, state)["residual_probs"], p[0])
+        self.assertNotIn("residual_feedback_eligible", state)
+
+    def test_training_only_imputation_and_unobserved_columns(self):
+        p, x, y = self.signal()
+        x = [row.copy() for row in x]
+        for i, row in enumerate(x):
+            row[12] = row[12] + .4 if i < 80 else None
+            row[13] = None if i < 120 else 9.0
+        state = fit_residual_model(p, x, y, folds=_folds(160), fixed_lambda=.1)
+        # If the fold treated missing as zero, these rows would be extreme favourites.
+        self.assertTrue(np.allclose(state["oos_predictions"][0]["probs"], p[0], atol=1e-9))
+        self.assertAlmostEqual(state["scaler_mean"][12], .4)
+        self.assertAlmostEqual(state["scaler_mean"][13], 9.0)
+        self.assertEqual(predict_residual_1x2(p[0], {}, state)["residual_probs"], p[0])
+        swapped = dict(state, feature_names=state["feature_names"][::-1])
+        self.assertEqual(predict_residual_1x2(p[0], {}, swapped)["status"], "error")
+
+    def test_earlier_probabilities_unchanged_when_later_features_or_targets_change(self):
+        p, x, y = self.signal()
+        earlier = fit_residual_model(p[:120], x[:120], y[:120], folds=_folds(120))
+        x[120:] = [[100.0] * 14] * 40
+        y[120:] = ["D"] * 40
+        later = fit_residual_model(p, x, y, folds=_folds(160))
+        self.assertEqual(later["oos_predictions"][:40], earlier["oos_predictions"])
+        self.assertEqual(later["fold_diagnostics"][0], earlier["fold_diagnostics"][0])
+
+    def test_unsettled_previous_holdout_cannot_influence_next_penalty(self):
+        p, x, y = self.signal()
+        folds = [(range(80), range(80, 120)), (range(80), range(120, 160))]
+        baseline = fit_residual_model(p, x, y, folds=folds)
+        y[80:120] = ["H", "A", "A", "H"] * 10
+        changed = fit_residual_model(p, x, y, folds=folds)
+        self.assertNotEqual(baseline["fold_diagnostics"][0]["log_loss"], changed["fold_diagnostics"][0]["log_loss"])
+        self.assertEqual(baseline["fold_diagnostics"][1], changed["fold_diagnostics"][1])
+        self.assertEqual(baseline["oos_predictions"], changed["oos_predictions"])
+
+    def test_folds_enforce_minimum_train_and_nonoverlap(self):
+        p, x, y = self.signal()
+        for folds in (None, [], iter(())):
+            cold = fit_residual_model(p, x, y, folds=folds)
+            self.assertEqual(cold["fit_status"], "cold_start")
+            self.assertEqual(cold["diagnostics"]["diagnostic_state"], "COLD_START")
+        for bad in (
+            [(range(79), range(80, 100))], [(range(81), range(80, 100))],
+            [(range(80), [100, 100])], [(range(80), [160])],
+            [(range(80), [81]), (range(80), [81])],
+            [(range(80), [81]), (range(3, 83), [84])],
+        ):
+            with self.subTest(folds=bad), self.assertRaisesRegex(ValueError, "fold"):
+                fit_residual_model(p, x, y, folds=bad)
+
+    def test_failed_optimizer_cannot_return_usable_parameters_or_probabilities(self):
+        p, x, y = self.signal()
+
+        def stop_early(*args, **kwargs):
+            return minimize(*args, **dict(kwargs, options={"maxiter": 0}))
+
+        with patch("engines.residual_model.scipy_minimize", stop_early):
+            state = fit_residual_model(p, x, y, folds=_folds(160), fixed_lambda=.1)
+        self.assertEqual(state["fit_status"], "not_converged")
+        self.assertEqual(state["diagnostics"]["diagnostic_state"], "NOT_CONVERGED")
+        self.assertTrue(state["diagnostics"]["reasons"])
+        self.assertTrue(state["fold_diagnostics"][0]["candidates"][0]["message"])
+        self.assertIsNone(state["beta_raw"])
+        self.assertEqual(state["oos_predictions"], [])
+        self.assertEqual(predict_residual_1x2(p[0], {}, state)["status"], "cold_start")
+
+    def test_unrounded_candidate_ranks_even_a_sub_nanopoint_lead(self):
+        prior = [.375, .375, .25]
+        state = {"active_dim": 8, "alpha_raw": [0, 1e-10, 0], "beta_raw": [[0] * 8] * 3}
+        pred = predict_residual_1x2(prior, {}, state)
+        self.assertEqual(pred["residual_top1_class"], "D")
+        self.assertTrue(pred["residual_vs_raw_reversal"])
+        self.assertGreater(pred["residual_probs"][1], pred["residual_probs"][0])
+        self.assertLess(pred["residual_probs"][1] - pred["residual_probs"][0], 1e-9)
+
+    def test_exact_tie_after_canonical_inversion_uses_hda_order(self):
+        prior = [.25, .25, .50]
+        state = {"active_dim": 8, "coordinate_frame": "fav_draw_dog",
+                 "alpha_raw": [-math.log(p) for p in prior[::-1]], "beta_raw": [[0] * 8] * 3}
+        pred = predict_residual_1x2(prior, {}, state)
+        self.assertEqual(pred["residual_probs"], [1 / 3] * 3)
+        self.assertEqual(pred["residual_top1_class"], "H")
+        self.assertTrue(pred["residual_vs_raw_reversal"])
+
+    def test_zero_shift_and_cold_start_keep_full_prior_precision(self):
+        prior = [.375 - 2 ** -30, .25, .375 + 2 ** -30]
+        state = {"active_dim": 8, "coordinate_frame": "fav_draw_dog",
+                 "alpha_raw": [0] * 3, "beta_raw": [[0] * 8] * 3}
+        for model in (state, None):
+            with self.subTest(model=bool(model)):
+                pred = predict_residual_1x2(prior, {}, model)
+                self.assertEqual(pred["residual_probs"], prior)
+                self.assertEqual(pred["residual_top1_class"], "A")
+        fitted = fit_residual_model([prior] * 100, [[0.0] * 14] * 100, ["D"] * 100,
+                                    folds=[(range(80), range(80, 100))], fixed_lambda=.1)
+        self.assertEqual(fitted["oos_predictions"][0]["probs"], prior)
+
+    def test_invalid_class_count_refuses_malformed_weights(self):
+        state = {"active_dim": 8, "alpha_raw": [0] * 3, "beta_raw": [[0] * 8] * 3}
+        for key in ("alpha_raw", "beta_raw"):
+            for n in (2, 4):
+                with self.subTest(key=key, n=n):
+                    malformed = {**state, key: [state[key][0]] * n}
+                    result = predict_residual_1x2([.25, .25, .5], {}, malformed)
+                    self.assertEqual(result["status"], "error")
+                    self.assertEqual(result["error"]["error_code"], "INVALID_RESIDUAL_STATE")
+
+    def test_legacy_weights_are_readable_without_restoring_legacy_authority(self):
+        for dim, extra in ((8, 0), (10, 1)):
+            state = {"active_dim": dim, "alpha_raw": [0, 0, 1], "beta_raw": [[0] * (dim + extra)] * 3,
+                     "coordinate_frame": "fav_draw_dog", "health_state": "CONVERGED_HEALTHY",
+                     "residual_feedback_eligible": True}
+            pred = predict_residual_1x2([.23, .25, .52], {}, state)
+            self.assertEqual(pred["status"], "ok")
+            self.assertGreater(pred["residual_probs"][0], .23)
+            self.assertEqual(pred["residual_health_state"], "UNVERIFIED")
+            self.assertFalse(pred["residual_feedback_eligible"])
 
 
 class TestFeatureExtractorCausalAndRealDb(unittest.TestCase):
@@ -508,7 +682,7 @@ class TestFeatureExtractorCausalAndRealDb(unittest.TestCase):
         self.assertTrue(0.50 <= probs[0] <= 0.62)
         self.assertEqual(len(res["vector_10"]), 10)
         self.assertTrue(all(math.isfinite(v) for v in res["vector_10"]))
-        self.assertEqual(set(res["features_dict"].keys()), set(FEATURE_NAMES_10))
+        self.assertEqual(set(res["features_dict"].keys()), set(FEATURE_NAMES_14))
 
         raw = res["raw_tri_market_features"]
         self.assertAlmostEqual(raw["ah_line_latest"], -0.75, places=2)
@@ -529,6 +703,7 @@ class TestConformalResidualMcpIntegration(unittest.TestCase):
             dt = base + timedelta(days=i // 2, hours=(i % 2) * 3)
             recs.append({
                 "match_id": str(4100000 + i),
+                "result_available_at": (dt + timedelta(hours=2)).isoformat(),
                 "sales_date": dt.strftime("%Y-%m-%d"),
                 "kickoff_at": dt.isoformat(),
                 "cutoff_time": (dt - timedelta(hours=3)).isoformat(),
@@ -581,9 +756,9 @@ class TestConformalResidualMcpIntegration(unittest.TestCase):
             self.assertFalse(cold_res["residual_model"]["residual_feedback_eligible"])
             self.assertEqual(cold_res["residual_model"]["residual_probs"], [0.55, 0.26, 0.19])
 
-            # 3. Train and atomically save a healthy state, then call conformal_predict_1x2 -> zero extra round-trips
+            # 3. A fitted candidate remains unverified after serialization and inference.
             mkt_p, X, y_str = _generate_synthetic_dataset(220, seed=42, signal_strength=1.1, dim=10)
-            trained = fit_residual_model(mkt_p, X, y_str)
+            trained = fit_residual_model(mkt_p, X, y_str, folds=_folds(220))
             save_residual_state(trained, state_path)
             loaded = load_residual_state(state_path)
             self.assertIsNotNone(loaded)
@@ -602,8 +777,8 @@ class TestConformalResidualMcpIntegration(unittest.TestCase):
             self.assertIn(rm["residual_top1_class"], ("H", "D", "A"))
             self.assertEqual(rm["active_dim"], 10)
             self.assertIn(rm["selected_lambda"], LAMBDA_GRID)
-            self.assertEqual(rm["residual_health_state"], "CONVERGED_HEALTHY")
-            self.assertTrue(rm["residual_feedback_eligible"])
+            self.assertEqual(rm["residual_health_state"], "UNVERIFIED")
+            self.assertFalse(rm["residual_feedback_eligible"])
 
 
 if __name__ == "__main__":

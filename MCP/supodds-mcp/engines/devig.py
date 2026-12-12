@@ -73,6 +73,7 @@ class OoEpcCalculator:
         return {
             "algorithm": "Goto-OO-EPC",
             "odds": odds,
+            "unrounded_probs": probs,
             "probabilities": [round(p, 6) for p in probs],
             "percentages": [f"{h_pct:.2f}%", f"{d_pct:.2f}%", f"{a_pct:.2f}%"],
             "display_text": f"{h_pct:.1f}% / {d_pct:.1f}% / {a_pct:.1f}%",
@@ -134,7 +135,7 @@ class OoEpcCalculator:
                 assert parsed_triple is not None
                 solved = cls.solve_triple(parsed_triple)
                 solved_phases[phase_key] = solved
-                row_out[phase_key] = {k: solved[k] for k in ("odds", "prob_1x2", "percentages_1x2", "display_text", "margin_pct")}
+                row_out[phase_key] = {k: solved[k] for k in ("odds", "unrounded_probs", "prob_1x2", "percentages_1x2", "display_text", "margin_pct")}
             if phase_failed:
                 continue
 

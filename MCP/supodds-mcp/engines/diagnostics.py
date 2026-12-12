@@ -215,11 +215,7 @@ def evaluate_ternary_health(
     min_eval_underfit: int = DEFAULT_MIN_EVAL_UNDERFIT,
     min_train_active: int = DEFAULT_MIN_TRAIN_ACTIVE,
 ) -> Dict[str, Any]:
-    """Evaluate ternary anti-degradation health state machine (Overfit / Oscillation / Underfit / Healthy / Cold).
-
-    Exact states:
-      `CONVERGED_HEALTHY | OVERFITTING_SIGNAL | UNDERFITTING_SIGNAL | PARAM_OSCILLATION_ALERT | COLD_START`
-    """
+    """Report diagnostic signals only. Production eligibility belongs to the evaluation pipeline."""
     n_eval = len(oos_outcomes)
     if len(oos_model_probs) != n_eval or len(oos_market_probs) != n_eval:
         raise ValueError("oos_model_probs, oos_market_probs, and oos_outcomes must have identical length.")
@@ -229,9 +225,7 @@ def evaluate_ternary_health(
 
     if n_train < min_train_active or n_eval == 0:
         return {
-            "health_state": "COLD_START",
-            "residual_feedback_eligible": False,
-            "rollback_to_prev_stable": False,
+            "diagnostic_state": "COLD_START",
             "reasons": ["INSUFFICIENT_TRAIN_OR_EVAL_SAMPLES"],
             "n_train": int(n_train),
             "n_eval": int(n_eval),
@@ -301,29 +295,21 @@ def evaluate_ternary_health(
     if trailing_30_brier_delta is not None and trailing_30_brier_delta > score_tol:
         oscillation_reasons.append("TRAILING_30_OOS_BRIER_WORSE_THAN_MARKET")
 
-    rollback = False
     if overfit_reasons:
-        health_state = "OVERFITTING_SIGNAL"
-        eligible = False
+        signal = "OVERFITTING_SIGNAL"
         reasons = overfit_reasons
     elif oscillation_reasons:
-        health_state = "PARAM_OSCILLATION_ALERT"
-        eligible = False
-        rollback = True
+        signal = "PARAM_OSCILLATION_ALERT"
         reasons = oscillation_reasons
     elif is_squashed_underfit:
-        health_state = "UNDERFITTING_SIGNAL"
-        eligible = False
+        signal = "UNDERFITTING_SIGNAL"
         reasons = ["LOW_DSC_AND_HEAVY_SHRINKAGE_WITH_UNEXPLAINED_MARKET_MCB"]
     else:
-        health_state = "CONVERGED_HEALTHY"
-        eligible = True
+        signal = "CONVERGED_HEALTHY"
         reasons = ["ALL_TERNARY_GUARDS_PASSED"]
 
     return {
-        "health_state": health_state,
-        "residual_feedback_eligible": eligible,
-        "rollback_to_prev_stable": rollback,
+        "diagnostic_state": signal,
         "reasons": reasons,
         "n_train": int(n_train),
         "n_eval": int(n_eval),

@@ -22,6 +22,7 @@ from engines import (  # noqa: E402
     _betacf,
     _is_strict_finite_number,
     _is_truthy_flag,
+    arbitrate_primary_1x2 as _arbitrate,
     beta_ppf,
     evaluate_context,
     normalize_ah_tier,
@@ -45,6 +46,23 @@ mcp = FastMCP(
     description="Mathematical computation engine for sports betting odds devigging, score probability modeling, conformal calibration, and contextual Bayesian/e-process playbook selection.",
     version="1.6.0",
 )
+
+
+@mcp.tool()
+def arbitrate_primary_1x2(
+    matchId: str, db_sha256: str, evidence_cutoff_at: str, kickoff_at: str,
+    market_probs: List[float], market_source: str, market_features: Dict[str, Any],
+    ah_tier: str, evidence: Dict[str, Any], playbooks: List[Dict[str, Any]], risk: Dict[str, Any],
+) -> dict:
+    """Verify frozen prematch three-way evidence and issue a production-only decision receipt.
+
+    Supply the unrounded Pinnacle OO-EPC H/D/A prior, timestamped sources, independently
+    ordered cases, playbook counterchecks and risk flags. Model grants are loaded internally.
+    """
+    return _arbitrate(matchId=matchId, db_sha256=db_sha256, evidence_cutoff_at=evidence_cutoff_at,
+                      kickoff_at=kickoff_at, market_probs=market_probs, market_source=market_source,
+                      market_features=market_features, ah_tier=ah_tier, evidence=evidence,
+                      playbooks=playbooks, risk=risk)
 
 
 @mcp.tool()
@@ -102,7 +120,7 @@ def conformal_predict_1x2(
     Args:
         probs: 3-element [p_home, p_draw, p_away] probabilities (list or {"H","D","A"}/{"home","draw","away"} dict).
         cutoff_time: ISO-8601 causal cutoff timestamp.
-        cutoff_sales_date: YYYY-MM-DD fallback cutoff.
+        cutoff_sales_date: Legacy diagnostic label only. Supply cutoff_time for causal history.
         alpha: Target miscoverage rate (default 0.20).
         window_size: Rolling causal calibration window (default 150).
         ledger_path: Absolute path to data/conformal_calibration.jsonl.
@@ -131,7 +149,9 @@ def conformal_record_outcomes(
     """Idempotently append settled pre-match 1X2 outcomes to conformal_calibration.jsonl.
 
     Args:
-        records: List of settled match dicts (match_id, sales_date, kickoff_at, cutoff_time, league, probs as [p_home, p_draw, p_away] list or {"H","D","A"}/{"home","draw","away"} dict, outcome, source_card, known_answer_replay).
+        records: Settled matches with match_id, sales_date, kickoff_at, cutoff_time, result_available_at,
+            league, probs, outcome and source_card. OOS rows additionally retain score_source, strategy_version,
+            train_until, oos and eligible. Exclude known_answer_replay.
         ledger_path: Absolute path to data/conformal_calibration.jsonl.
         alpha_target: Target miscoverage rate (default 0.20).
         gamma: ACI step size (default 0.05).
@@ -154,7 +174,7 @@ def bayesian_record_outcomes(
     """Idempotently append settled pre-match contextual Bayesian observations (primary/residual/shadow).
 
     Args:
-        records: List of settled dicts (match_id, sales_date, kickoff_at, cutoff_time, entity_id, p_baseline, hit, source_card, optional direction in 1X2 single/double-chance 主胜/平/客胜/主不败/客不败, league, league_tier, ah_tier_and_refund, context_bucket, observation_role='primary'|'residual'|'shadow').
+        records: List of settled dicts (match_id, sales_date, kickoff_at, cutoff_time, result_available_at, entity_id, p_baseline, hit, source_card, optional direction in 1X2 single/double-chance 主胜/平/客胜/主不败/客不败, league, league_tier, ah_tier_and_refund, context_bucket, observation_role='primary'|'residual'|'shadow').
         ledger_path: Absolute path to data/bayesian_tracker.jsonl.
         prior_strength: Global shrinkage pseudo-count M_0 (default 4.0).
         decay_gamma: Exponential forgetting factor (default 0.95).
@@ -224,6 +244,8 @@ def bayesian_select_playbooks(
     as_of: Optional[str] = None,
     candidate_directions: Optional[Dict[str, str]] = None,
     market_probs: Optional[Union[List[float], Dict[str, float]]] = None,
+    confidence: Optional[str] = None,
+    high_conviction_eligible: Optional[bool] = None,
 ) -> dict:
     """Select exploitation primary_seat, residual_seat, and split single-1X2 vs double-chance primary_feedback with OKF v0.3 awareness.
 
@@ -233,10 +255,12 @@ def bayesian_select_playbooks(
         league: League display name (used when context_bucket is omitted).
         league_tier: League tier string from Step 1 regime.
         ah_tier_and_refund: AH regime string from Step 1 regime.
-        cutoff_time: Strict ISO-8601 causal cutoff timestamp (enforces kickoff_at <= cutoff_time - 3h).
+        cutoff_time: ISO-8601 decision time. Both kickoff and result availability must precede it by at least 3h.
         ledger_path: Absolute path to data/bayesian_tracker.jsonl.
         mode: 'bayes_ucb' (default deterministic UCB), 'contextual_ts' (SHA-256 seeded CTS), or 'advisory_lookup' (matched=1..2 panel).
-        seed_key: Optional per-match salt (e.g. match_id) for contextual_ts RNG isolation.
+        seed_key: Per-match seed for reproducible contextual_ts draws.
+        confidence: Only LOW permits exploration.
+        high_conviction_eligible: Must be explicitly false for exploration.
         ucb_quantile: Beta quantile for Bayes-UCB residual scoring (default 0.90).
         wiki_root: Optional path to skills/deep-analysis/wiki for OKF v0.3 filtering and exact-tie trust/freshness ordering.
         as_of: Optional ISO-8601 timestamp for OKF stale_after evaluation (defaults to cutoff_time).
@@ -258,6 +282,8 @@ def bayesian_select_playbooks(
         as_of=as_of,
         candidate_directions=candidate_directions,
         market_probs=market_probs,
+        confidence=confidence,
+        high_conviction_eligible=high_conviction_eligible,
     )
 
 

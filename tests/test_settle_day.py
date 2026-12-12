@@ -1367,5 +1367,225 @@ class TestU8AuditDraftNormSameDayAbAndZeroDb(unittest.TestCase):
                 self.assertLess(st_bytes, 8000, f"settle exceeded 8000 B on {sdate}: {st_bytes} B")
 
 
+class TestDeliveredPrimaryAccounting(unittest.TestCase):
+    """Synthetic cards only. Compare the actual read-only report with the persisted daily writer."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name)
+        self.sd = "2026-12-10"
+        package = _REPO_ROOT / "MCP" / "supodds-mcp"
+        sys.path[:0] = [str(package), str(package / "tests")]
+        try:
+            from arbiter_samples import request
+            from engines import arbiter, common, qualification, sync
+        finally:
+            del sys.path[:2]
+        self.request = request
+        self.arbiter, self.common, self.q, self.sync = arbiter, common, qualification, sync
+
+    def _day(self, cases, sd=None, policy=None):
+        sd = sd or self.sd
+        cards = self.root / "data" / sd / "cards"
+        cards.mkdir(parents=True)
+        schedule = ["<!-- SCRAPER:SCHEDULE:START -->"]
+        deliveries = ["<!-- SCRAPER:SCHEDULE:END -->", "## 推荐",
+                      "| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 总进球数 | 概率 | 破译 | Polymarket |"]
+        for i, (mid, order, score, kind) in enumerate(cases, 1):
+            code = f"周四{i:03}"
+            kickoff = f"{sd} 20:00"
+            schedule.append(f"| {code} | {mid} | 测试 | 甲 | 乙 | {kickoff} | 已完场 ({score}) | 已抓取 | — |")
+            if kind == "absent":
+                continue
+            x = self.request(mid=mid, cutoff=f"{sd}T12:00:00+08:00", kickoff=kickoff, order=order)
+            if kind == "risk":
+                x["risk"]["lineup_capped"] = True
+            candidate = {"residual": {"available": True, "shift": [-.06, .06, 0.], "probs": [.37, .39, .24]}}
+            receipt = self.arbiter.decide(x, candidate, policy or {}, purpose="production")
+            self.assertEqual(self.arbiter.verify_receipt(receipt), [])
+            pri, sec = [self.arbiter.CN[receipt[f"recommended_{k}"]] for k in ("primary", "secondary")]
+            decision = dict(primary=pri, secondary=sec, primary_arbiter=receipt, arbiter_call_id="call1",
+                            probabilities=dict(home=.4, draw=.36, away=.24), conformal=dict(tier="HIGH_CONVICTION"))
+            ms = dict(identity=dict(matchId=mid, league="测试", homeTeam="甲", awayTeam="乙", kickoffTime=kickoff),
+                      data_ref=dict(db_sha256=x["db_sha256"], odds_cutoff=x["evidence_cutoff_at"],
+                                    task_completion=dict(status="completed"), research=dict(analysis_phase="prematch")),
+                      decision=decision)
+            wr = dict(state="completed", matchId=mid, db_sha256=x["db_sha256"])
+            picks = {"1x2_primary": pri, "1x2_secondary": sec, "total_goals": "1球 / 2球"}
+            if kind == "missing":
+                ms["primary_delivery"] = dict(call_id="call1", primary=pri, secondary=sec, result_sha256=receipt["result_sha256"])
+            elif kind == "replay":
+                ms["known_answer_replay"] = True
+            elif kind == "late":
+                ms["data_ref"]["odds_cutoff"] = kickoff
+            elif kind == "no_receipt":
+                del decision["primary_arbiter"]
+            elif kind == "conflict":
+                pri, sec = sec, pri
+            elif kind == "legacy" or kind == "no_pick":
+                del decision["primary_arbiter"], decision["arbiter_call_id"]
+                decision["market_source"] = "non_sporttery_consensus"
+                if kind == "no_pick":
+                    del decision["primary"], picks["1x2_primary"]
+            if kind not in {"missing", "legacy", "no_pick"}:
+                ptr = f"<!-- primary:{mid} call1 {receipt['result_sha256']} -->"
+                deliveries.append(f"| {code} 20:00 | 甲 vs 乙 | {pri} / {sec} {ptr} | — | — | — | — | — |")
+            doc = dict(worker_receipt=wr, announce=dict(memory_summary=ms, comprehensive_assessment=dict(picks=picks)))
+            (cards / f"{mid}.yaml").write_text(_MOD.yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
+        (cards.parent / "meta.md").write_text("\n".join(schedule + deliveries), encoding="utf-8")
+
+    def _sync(self, sd=None):
+        result = self.sync.sync_day_ledgers(sd or self.sd, str(self.root))
+        self.assertEqual(result.get("status"), "ok", result)
+        return result
+
+    def test_verified_primary_secondary_core_and_three_flip_outcomes_match_daily_writer(self):
+        self._day([("4100011", "DHA", "1:1", "ok"), ("4100012", "DHA", "2:0", "ok"),
+                   ("4100013", "ADH", "0:0", "ok"), ("4100014", "HDA", "1:0", "ok"),
+                   ("4100015", "HDA", "0:1", "risk")])
+        daily = self._sync()
+        report = _MOD.run_day(self.root, self.sd, "settle")
+        accounting = report["primary_accounting"]
+        self.assertEqual(report["same_day_ab"], dict(n=5, disc=3, raw_hits=2, act_hits=2))
+        self.assertEqual(accounting["coverage"]["verified"], 5)
+        self.assertEqual(accounting["secondary"], dict(n=5, hits=2))
+        self.assertEqual(accounting["core"], dict(n=1, hits=1))
+        self.assertEqual(accounting["paired"]["pinnacle_177"], report["same_day_ab"])
+        self.assertEqual(accounting["flips"], {k: daily["primary_ab_eval"][k] for k in (
+            "flip_wins", "flip_losses_to_market", "flip_both_wrong", "flip_net_gain")})
+        self.assertEqual(accounting["flips"]["flip_both_wrong"], 1)
+        rows = [m["decision"] for m in report["matches"]]
+        self.assertEqual([m["primary"] for m in rows], list("DDAHH"))
+        self.assertEqual([m["flip_delta"] for m in rows], [1, -1, 0, None, None])
+        self.assertEqual(accounting["engines"]["engine:residual"]["authorized"], 0)
+        self.assertEqual(accounting["readback"]["status"], "matched")
+        self.assertEqual(accounting["readback"]["engine_rows"], 20)
+        self.assertEqual(accounting["alerts"], [])
+        cr, _ = self.common.load_ledger(self.root / "data/conformal_calibration.jsonl")
+        written = {r["match_id"]: r for r in cr}
+        for m in report["matches"]:
+            self.assertEqual(m["decision"]["primary"], written[m["id"]]["actual_1x2_primary"])
+            self.assertEqual(m["decision"]["result_available_at"], written[m["id"]]["result_available_at"])
+
+    def test_blocked_candidate_is_scored_only_as_a_frozen_probability(self):
+        # A synthetic registered window authorizes the residual layer, but its
+        # tiny post-fusion draw lead is below the development-period margin.
+        history = []
+        for i in range(8):
+            day = "2026-12-06" if i < 4 else "2026-12-07"
+            x = self.request(str(4200000 + i), f"{day} 11:00", f"{day} 15:00")
+            first = "D" if i == 7 else "H"
+            history.append(dict(match_id=x["matchId"], sales_date=day, outcome="D", actual_1x2_primary=first,
+                                inputs=x, input_sha256=self.arbiter.digest(x), result_sha256=self.arbiter.digest([x, first]),
+                                cutoff_time=x["evidence_cutoff_at"], kickoff_at=x["kickoff_at"], result_available_at=f"{day} 18:00",
+                                strategy_version=self.arbiter.STRATEGY, settlement_status="verified", fused_probs=x["market_probs"]))
+        schedule = self.q.register(history, as_of="2026-12-08 00:00", detectable_gain=.7)
+        metrics = dict(n_wf_at_close=self.q.MIN_COVERAGE, n_evaluable=4, paired=4, contributions=4,
+                       flip_net_gain=1, ablation_gain=1, brier_delta=-.01, logloss_delta=-.01,
+                       oos_primary_hit_rate=.75, market_fav_hit_rate=.5)
+        fixture = dict(enabled=["residual"], schedule=schedule, n_wf=self.q.MIN_COVERAGE, tracks={"residual": metrics})
+        policy = self.q._grant(fixture, "2026-12-09 18:00", "2026-12-10 00:00", self.arbiter.digest(fixture))
+        self._day([("4100051", "HDA", "1:1", "ok")], policy=policy)
+        daily = self._sync()["primary_ab_eval"]
+        report = _MOD.run_day(self.root, self.sd, "settle")
+        decision = report["matches"][0]["decision"]
+        self.assertEqual((decision["primary"], decision["secondary"], decision["blocked_reasons"]), ("H", "D", ["TIER_MARGIN"]))
+        accounting = report["primary_accounting"]
+        self.assertEqual(report["same_day_ab"], dict(n=1, disc=0, raw_hits=0, act_hits=0))
+        self.assertEqual(accounting["secondary"], dict(n=1, hits=1))
+        self.assertEqual(accounting["core"]["n"], 0)
+        self.assertEqual(accounting["losses"], {k: daily[k] for k in accounting["losses"]})
+        self.assertLess(accounting["losses"]["delta_brier"], 0)
+        layer = accounting["engines"]["engine:residual"]
+        self.assertEqual([layer[k] for k in ("authorized", "contributed", "changed_primary", "blocked")], [1, 1, 0, 1])
+        self.assertEqual(accounting["engines"]["engine:va_mondrian"]["authorized"], 0)
+        self.assertEqual(accounting["readback"]["status"], "matched")
+        path = self.root / "data/conformal_calibration.jsonl"
+        rows, _ = self.common.load_ledger(path)
+        self.assertEqual({r["score_source"] for r in rows}, {"market", "residual"})
+        self.common.atomic_write_ledger(path, [r for r in rows if r["score_source"] == "market"])
+        broken = _MOD.run_day(self.root, self.sd, "settle")["primary_accounting"]["readback"]
+        self.assertEqual(broken["status"], "mismatch")
+        self.assertEqual(broken["mismatched_ids"], ["4100051"])
+
+    def test_conflicting_scores_are_rejected_before_accounting_but_hidden_in_audit(self):
+        self._day([("4100052", "HDA", "1:0", "ok")])
+        path = self.root / "data" / self.sd / "meta.md"
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write("\n[SCORE-PROVENANCE-GATE] match_id=4100052 full_time=1:1\n")
+        self.assertTrue(_MOD.run_day(self.root, self.sd, "audit")["scores_masked"])
+        result = _MOD.run_day(self.root, self.sd, "settle")
+        self.assertEqual(result["status"], "error")
+        self.assertIn("4100052", result["error"])
+
+    def test_no_delivery_no_rescue_and_no_retroactive_misses(self):
+        self._day([("4100021", "HDA", "2:1", "missing"), ("4100022", "HDA", "1:1", "conflict"),
+                   ("4100023", "HDA", "2:1", "absent"), ("4100024", "HDA", "2:1", "replay"),
+                   ("4100025", "HDA", "2:1", "late"), ("4100026", "HDA", "2:1", "no_receipt")])
+        daily = self._sync()
+        self.assertEqual(daily["primary_ab_eval"]["n_total"], 0)
+        report = _MOD.run_day(self.root, self.sd, "settle")
+        self.assertEqual(report["daily_summary"]["evaluated_count"], 0)
+        self.assertEqual(report["deep_review_cards"], [])
+        self.assertEqual([r["id"] for r in report["untraded_matches"]], ["4100023"])
+        self.assertEqual([r["reason"] for r in report["unverified_matches"]],
+                         ["missing_evidence", "conflict", "invalid_prematch", "invalid_prematch", "missing_evidence"])
+        self.assertEqual(report["primary_accounting"]["coverage"]["scheduled"], 6)
+        self.assertEqual(report["primary_accounting"]["coverage"]["unverified"], 5)
+        self.assertEqual(report["primary_accounting"]["readback"]["status"], "matched")
+        diagnosis = TestRenderAntiSlopGateAndTwoPhaseSandbox._valid_diagnosis()
+        preview = _MOD.run_render(self.root, self.sd, diagnosis)
+        self.assertEqual(preview["status"], "ok", preview)
+        self.assertIn("[交付冲突/不可评分]", preview["table_8col"])
+        self.assertEqual(len(preview["table_8col"].splitlines()), 8)
+        from unittest.mock import patch
+        with patch.object(self.common, "load_ledger", side_effect=AssertionError("audit read result ledger")):
+            audit = _MOD.run_day(self.root, self.sd, "audit")
+        self.assertNotIn("result_available_at", json.dumps(audit))
+
+    def test_legacy_explicit_picks_score_without_core_and_consensus_is_separate(self):
+        self.sd = "2026-12-09"
+        self._day([("4100031", "DHA", "1:1", "legacy"), ("4100032", "HDA", "1:0", "no_pick")])
+        daily = self._sync()
+        bundle = _MOD._compute_day_bundle(self.root, self.sd, False)
+        self.assertEqual(bundle["daily_summary"]["evaluated_count"], daily["primary_ab_eval"]["n_total"])
+        self.assertEqual(bundle["daily_summary"]["1x2_primary_hits"], 1)
+        accounting = bundle["primary_accounting"]
+        self.assertEqual(accounting["coverage"]["legacy_unverified"], 1)
+        self.assertEqual(accounting["core"]["n"], 0)
+        self.assertEqual(accounting["paired"]["non_sporttery_consensus"]["n"], 1)
+        self.assertEqual(accounting["paired"]["pinnacle_177"]["n"], 0)
+        self.assertEqual(accounting["readback"]["status"], "matched")
+
+    def test_daily_reruns_preserve_result_clock_and_do_not_duplicate_engine_opportunities(self):
+        self._day([("4100041", "HDA", "2:0", "ok")])
+        pending = _MOD.run_day(self.root, self.sd, "settle")
+        self.assertIsNone(pending["matches"][0]["decision"]["result_available_at"])
+        self.assertEqual(pending["primary_accounting"]["readback"]["status"], "pending")
+        self._sync()
+        first = _MOD.run_day(self.root, self.sd, "settle")
+        self._sync()
+        self.assertEqual(first, _MOD.run_day(self.root, self.sd, "settle"))
+        self.assertFalse(first["primary_accounting"]["alerts"])
+        other = "2026-12-11"
+        self._day([("4100042", "HDA", "1:0", "ok")], other)
+        self._sync(other)
+        second = _MOD.run_day(self.root, other, "settle")["primary_accounting"]
+        self.assertEqual(second["engines"]["engine:residual"]["available"], 1)
+        self.assertIn("engine:residual", [a["entity_id"] for a in second["alerts"]])
+        self.assertFalse(_MOD.run_day(self.root, self.sd, "settle")["primary_accounting"]["alerts"])
+        path = self.root / "data/bayesian_tracker.jsonl"
+        rows, _ = self.common.load_ledger(path)
+        for row in rows:
+            if row["sales_date"] == other and row["entity_id"] == "portfolio:1x2_primary":
+                row["direction"] = "客胜"
+        self.common.atomic_write_ledger(path, [r for r in rows if r["entity_id"] != "engine:residual"])
+        broken = _MOD.run_day(self.root, other, "settle")["primary_accounting"]["readback"]
+        self.assertEqual(broken["status"], "mismatch")
+        self.assertIn("4100042", broken["mismatched_ids"])
+        self.assertEqual(broken["engine_rows"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()

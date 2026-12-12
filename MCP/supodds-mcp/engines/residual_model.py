@@ -1,17 +1,8 @@
-"""Symmetric Prior-Anchored Offset Multinomial Logit Cross-Market Residual Engine.
+"""Market-offset multinomial logit candidates in (FAV, DRAW, DOG) coordinates.
 
-Model specification (KTD8 / R11 / R12):
-  eta_k(x) = log(p_mkt_k + eps) + alpha_k + beta_k^T phi(x),   k in {H, D, A}
-  L(alpha, beta) = -(1/n) * sum_i log P_res(y_i | x_i) + (lam / 2) * (||alpha||_2^2 + ||beta||_F^2)
-
-Properties:
-- Symmetric L2 regularization across all 3 classes (zero reference-class asymmetry; zero-sum at optimum).
-- Strictly convex with exact analytical gradient, solved to global optimum via scipy L-BFGS-B.
-- Prior-anchored safety: as lam -> inf, (alpha, beta) -> (0, 0) and P_res(x) -> p_mkt.
-- Nested TimeSeriesSplit CV over LAMBDA_GRID minimizing OOS multiclass Log-Loss.
-- Sample-size dimension ladder: n < 80 COLD_START, 80 <= n < 200 d=8, n >= 200 d=10.
-- Raw-feature-space trust-region damping across daily retrains (with 8->10 zero-padding alignment).
-- Ultra-fast pure-stdlib online inference (`predict_residual_1x2`, < 5 ms) directly from saved state JSON.
+The evaluation pipeline supplies time-validated expanding folds. Each fold fits its
+own imputer and scaler and compares L2 with Elastic-Net on a common holdout.
+Fitted parameters and diagnostics never authorize a production correction.
 """
 
 from __future__ import annotations
@@ -21,22 +12,20 @@ import math
 import os
 import pathlib
 import tempfile
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 from .common import CLASSES, normalize_probs
 from .diagnostics import DEFAULT_DRIFT_ALERT_THRESHOLD, evaluate_ternary_health
-from .feature_extractor import FEATURE_NAMES_8, FEATURE_NAMES_10, vectorize_market_features
+from .feature_extractor import FEATURE_NAMES_14, vectorize_market_features
 
 try:
     import numpy as np
     from scipy.optimize import minimize as scipy_minimize
-    from sklearn.model_selection import TimeSeriesSplit
 
     ML_AVAILABLE = True
 except ImportError:  # pragma: no cover - optional [ml] dependency graceful fallback
     np = None  # type: ignore[assignment]
     scipy_minimize = None  # type: ignore[assignment]
-    TimeSeriesSplit = None  # type: ignore[assignment]
     ML_AVAILABLE = False
 
 PRIOR_EPS: float = 1e-12
@@ -85,14 +74,14 @@ def _to_canonical_outcome(y_idx: int, fav_is_home: bool) -> int:
 
 
 def is_ml_available() -> bool:
-    """Return True if optional [ml] dependencies (numpy, scipy, scikit-learn) are installed."""
+    """Return True if the training dependencies are available."""
     return bool(ML_AVAILABLE)
 
 
 def _require_ml() -> None:
-    if not ML_AVAILABLE or np is None or scipy_minimize is None or TimeSeriesSplit is None:
+    if not ML_AVAILABLE or np is None or scipy_minimize is None:
         raise RuntimeError(
-            "Optional [ml] dependencies (numpy, scipy, scikit-learn) are required for residual model training. "
+            "Optional [ml] dependencies (numpy, scipy) are required for residual model training. "
             "Install via `pip install 'supodds-mcp[ml]'`."
         )
 
@@ -162,8 +151,9 @@ def fit_offset_multinomial_logit(
     lam: float,
     x0: Optional[Any] = None,
     fit_intercept: bool = False,
+    l1_ratio: float = 0.0,
 ) -> Tuple[Any, Any, Dict[str, Any]]:
-    """Fit symmetric prior-anchored offset multinomial logit via L-BFGS-B with analytical gradient."""
+    """Fit the market-offset model with an exact L1 penalty via nonnegative variable splitting."""
     _require_ml()
     p_arr = np.asarray(market_probs, dtype=np.float64)
     X_arr = np.asarray(X_std, dtype=np.float64)
@@ -177,39 +167,52 @@ def fit_offset_multinomial_logit(
 
     y_onehot = np.zeros((n, 3), dtype=np.float64)
     y_onehot[np.arange(n), y_arr] = 1.0
-    log_prior = np.log(np.clip(p_arr, 0.0, 1.0) + PRIOR_EPS)
+    log_prior = np.log(np.where(p_arr > 0, p_arr, PRIOR_EPS))
 
     init = np.zeros(3 * (d + 1), dtype=np.float64) if x0 is None else np.asarray(x0, dtype=np.float64).copy()
     if not fit_intercept:
         init[:3] = 0.0
+    # theta = positive - negative. At optimum no pair can be simultaneously
+    # positive, so the sum of the parts is exactly the L1 norm.
+    args = (log_prior, X_arr, y_onehot, lam * (1.0 - l1_ratio), fit_intercept)
+
+    def objective(params):
+        if not l1_ratio:
+            return offset_multinomial_loss_and_grad(params, *args)
+        positive, negative = np.split(params, 2)
+        loss, grad = offset_multinomial_loss_and_grad(positive - negative, *args)
+        penalty = lam * l1_ratio
+        return loss + penalty * params.sum(), np.concatenate([grad, -grad]) + penalty
+
+    if l1_ratio:
+        init = np.concatenate([np.maximum(init, 0), np.maximum(-init, 0)])
     res = scipy_minimize(
-        offset_multinomial_loss_and_grad,
-        init,
-        args=(log_prior, X_arr, y_onehot, float(lam), bool(fit_intercept)),
-        method="L-BFGS-B",
-        jac=True,
-        options={"ftol": 1e-13, "gtol": 1e-10, "maxiter": 500},
+        objective, init, method="L-BFGS-B", jac=True,
+        bounds=[(0, None)] * len(init) if l1_ratio else None,
+        # Strong L2 curvature can exhaust the default 20 line-search steps.
+        options={"ftol": 1e-13, "gtol": 1e-10, "maxiter": 500, "maxls": 50},
     )
-    alpha, beta = _unpack_theta(res.x, d)
+    weights = np.subtract(*np.split(res.x, 2)) if l1_ratio else res.x
+    alpha, beta = _unpack_theta(weights, d)
     if not fit_intercept:
         alpha = np.zeros(3, dtype=np.float64)
     return alpha, beta, {
-        "success": bool(res.success),
-        "fun": float(res.fun),
+        "success": bool(res.success and np.isfinite(res.fun) and np.isfinite(weights).all()),
+        "fun": float(res.fun) if np.isfinite(res.fun) else None,
         "nit": int(getattr(res, "nit", 0)),
         "message": str(getattr(res, "message", "")),
     }
 
 
-def _fit_scaler(X: Any) -> Tuple[Any, Any]:
-    mu = np.mean(X, axis=0)
-    sigma = np.std(X, axis=0)
+def _fit_scaler(X: Any) -> Tuple[Any, Any, Any]:
+    # Mean imputation centres missing entries exactly at the prior. Entirely
+    # unobserved columns stay inert (zero coefficient) on this fold.
+    counts = np.sum(~np.isnan(X), axis=0)
+    mu = np.nansum(X, axis=0) / np.maximum(counts, 1)
+    centered = np.where(np.isnan(X), 0.0, X - mu)
+    sigma = np.std(centered, axis=0)
     sigma = np.where(sigma < 1e-6, 1.0, sigma)
-    return mu, sigma
-
-
-def _transform_scaler(X: Any, mu: Any, sigma: Any) -> Any:
-    return (X - mu[None, :]) / sigma[None, :]
+    return centered / sigma, mu, sigma
 
 
 def _std_to_raw_params(alpha_std: Any, beta_std: Any, mu: Any, sigma: Any) -> Tuple[Any, Any]:
@@ -220,9 +223,14 @@ def _std_to_raw_params(alpha_std: Any, beta_std: Any, mu: Any, sigma: Any) -> Tu
 
 
 def _predict_batch_raw(market_probs: Any, X_raw: Any, alpha_raw: Any, beta_raw: Any) -> Any:
-    log_prior = np.log(np.clip(market_probs, 0.0, 1.0) + PRIOR_EPS)
-    logits = log_prior + alpha_raw[None, :] + X_raw @ beta_raw.T
-    return _softmax_rows(logits)
+    shifts = alpha_raw[None, :] + X_raw @ beta_raw.T
+    # A common logit shift cancels exactly. Preserve the validated prior bit for bit.
+    unchanged = np.all(shifts == shifts[:, :1], axis=1)
+    probs = market_probs.copy()
+    changed = ~unchanged
+    if np.any(changed):
+        probs[changed] = _softmax_rows(np.log(market_probs[changed]) + shifts[changed])
+    return probs
 
 
 def _multiclass_logloss_batch(probs: Any, y_idx: Any) -> float:
@@ -246,43 +254,82 @@ def _parse_outcomes(outcomes: Sequence[Union[str, int]]) -> List[int]:
     return out
 
 
-def _align_prev_raw_params(
-    prev_state: Optional[Dict[str, Any]],
-    target_model_dim: int,
-) -> Optional[Tuple[Any, Any]]:
-    """Extract previous raw-feature-space weights aligned to target_model_dim (zero-padding 8->10 upgrades).
+def _validated_folds(folds, n):
+    """Check the structure of U4's cutoff-ordered, time-buffered index pairs."""
+    previous_train = set()
+    last_test = -1
+    for train, test in folds:
+        tr, va = np.asarray(train), np.asarray(test)
+        if any(idx.ndim != 1 or not len(idx) or idx.dtype.kind not in 'iu'
+               or idx[0] < 0 or idx[-1] >= n or np.any(idx[1:] <= idx[:-1])
+               for idx in (tr, va)):
+            raise ValueError("fold indices must be unique, ascending and in range")
+        if (len(tr) < MIN_TRAIN_DIM8 or tr[-1] >= va[0] or va[0] <= last_test
+                or not previous_train.issubset(tr)):
+            raise ValueError("fold requires 80+ expanding training rows before disjoint validation groups")
+        previous_train, last_test = set(tr), va[-1]
+        yield tr, va
 
-    Returns None when upgrading from legacy H/D/A coordinate frame so incompatible weights are never blended.
-    """
-    if not isinstance(prev_state, dict):
-        return None
-    if prev_state.get("health_state") == "COLD_START":
-        return None
-    if prev_state.get("coordinate_frame") != COORDINATE_FRAME_CANONICAL:
-        return None
-    raw_a = prev_state.get("alpha_raw")
-    raw_b = prev_state.get("beta_raw")
-    if not isinstance(raw_a, list) or len(raw_a) != 3 or not isinstance(raw_b, list) or len(raw_b) != 3:
-        return None
-    prev_dim = len(raw_b[0]) if isinstance(raw_b[0], list) else 0
-    if prev_dim <= 0 or any(not isinstance(row, list) or len(row) != prev_dim for row in raw_b):
-        return None
 
-    alpha_prev = np.asarray(raw_a, dtype=np.float64)
-    beta_prev = np.asarray(raw_b, dtype=np.float64)
-    if prev_dim == target_model_dim:
-        return alpha_prev, beta_prev
-    if prev_dim < target_model_dim:
-        # Seamless zero-padding when upgrading active_dim 8 -> 10 (keeping trailing is_home_fav weight aligned)
-        padded = np.zeros((3, target_model_dim), dtype=np.float64)
-        if prev_dim == 9 and target_model_dim == 11:
-            padded[:, :8] = beta_prev[:, :8]
-            padded[:, 10] = beta_prev[:, 8]
-        else:
-            padded[:, :prev_dim] = beta_prev
-        return alpha_prev, padded
-    # Defensive truncation if dimension ever shrinks
-    return alpha_prev, beta_prev[:, :target_model_dim]
+def _select_penalty(grid, history, available):
+    """Select on earlier, settled holdouts only, never on the fold being predicted."""
+    settled = [(size, losses) for indices, size, losses in history if indices <= available]
+    if not settled:
+        # A priori L2 reference until the first held-out result becomes available.
+        return grid[0]
+    # Failed optimizations must not win by dropping their hardest validation folds.
+    scores = {key: sum(size * losses[key] for size, losses in settled)
+              for key in grid if all(key in losses for _, losses in settled)}
+    if not scores:
+        return None
+    best = min(scores.values())
+    return max(key for key, loss in scores.items() if loss <= best + 1e-12)
+
+
+def _fit_dim(width, count):
+    return width if width == 14 else min(width, resolve_active_dim(count))
+
+
+def _score_fold(p, x, y, fav_home, train, test, grid, selected):
+    """Fit all penalties on identical training data. Score only after choosing a candidate."""
+    d = _fit_dim(x.shape[1], len(train))
+    p_train, y_train, p_test, y_test = p[train], y[train], p[test], y[test]
+    standardized, mean, scale = _fit_scaler(x[train, :d])
+    holdout = x[test, :d]
+    holdout = np.where(np.isnan(holdout), mean, holdout)
+    scores, norms, candidates = {}, {}, []
+    predictions = []
+    for lam, ratio in grid:
+        key = (lam, ratio)
+        alpha, beta, result = fit_offset_multinomial_logit(
+            p_train, standardized, y_train, lam=lam, l1_ratio=ratio,
+        )
+        candidate = {"lambda": lam, "l1_ratio": ratio, **result}
+        candidates.append(candidate)
+        if not result["success"]:
+            continue
+        raw_a, raw_b = _std_to_raw_params(alpha, beta, mean, scale)
+        probs = _predict_batch_raw(p_test, holdout, raw_a, raw_b)
+        scores[key] = _multiclass_logloss_batch(probs, y_test)
+        norms[key] = float(np.linalg.norm(beta))
+        candidate.update(log_loss=scores[key], beta_norm=norms[key])
+        if key == selected:
+            hda = _from_canonical_batch(probs, fav_home[test])
+            predictions = [{"index": int(i), "probs": row} for i, row in zip(test, hda.tolist())]
+
+    weak = (WEAK_REF_LAMBDA, 0.0)
+    if weak not in grid:
+        _, beta_ref, ref = fit_offset_multinomial_logit(p_train, standardized, y_train, lam=weak[0])
+        if ref["success"]:
+            norms[weak] = float(np.linalg.norm(beta_ref))
+    report = {
+        "n_train": len(train), "n_test": len(test), "active_dim": d,
+        "selected_lambda": selected[0] if selected else None,
+        "selected_l1_ratio": selected[1] if selected else None,
+        "log_loss": scores.get(selected), "beta_norm_selected": norms.get(selected),
+        "beta_norm_weak_ref": norms.get(weak), "candidates": candidates,
+    }
+    return report, scores, predictions
 
 
 def _compute_damping_eta(n_new: int, n_total: int) -> float:
@@ -293,52 +340,50 @@ def _compute_damping_eta(n_new: int, n_total: int) -> float:
 
 def fit_residual_model(
     market_probs_list: Sequence[Sequence[float]],
-    feature_vectors: Sequence[Sequence[float]],
+    feature_vectors: Sequence[Sequence[Optional[float]]],
     outcomes: Sequence[Union[str, int]],
     prev_state: Optional[Dict[str, Any]] = None,
     n_new: Optional[int] = None,
     lambda_grid: Sequence[float] = LAMBDA_GRID,
     fixed_lambda: Optional[float] = None,
     drift_alert_threshold: float = DEFAULT_DRIFT_ALERT_THRESHOLD,
+    *,
+    folds: Optional[Iterable[Tuple[Sequence[int], Sequence[int]]]] = None,
 ) -> Dict[str, Any]:
-    """Train prior-anchored cross-market residual model with nested TimeSeriesSplit CV, damping, and ternary health gate.
+    """Fit a candidate on history eligible at one outer cutoff.
 
-    Input samples MUST be ordered chronologically (kickoff_at ASC) to guarantee zero future leakage.
+    U4 supplies ascending row indices for expanding inner folds. It owns cutoff
+    groups and the three-hour kickoff/result embargo for both inner and outer
+    history. No sequence of row numbers is used to infer timestamps. Legacy
+    8/10-vector calls without folds can fit a fixed L2 reference only.
     """
     _require_ml()
     n_train = len(outcomes)
     if len(market_probs_list) != n_train or len(feature_vectors) != n_train:
         raise ValueError("market_probs_list, feature_vectors, and outcomes must have the same length.")
 
-    active_dim = resolve_active_dim(n_train)
-    if active_dim == 0:
+    width = len(feature_vectors[0]) if n_train else 0
+    version = 3 if width == 14 else 2
+    reports, predictions = [], []
+
+    def unavailable(status, reason):
         return {
-            "version": 1,
-            "health_state": "COLD_START",
-            "residual_feedback_eligible": False,
-            "n_train": int(n_train),
-            "active_dim": 0,
-            "feature_names": [],
-            "selected_lambda": None,
-            "cv_logloss_by_lambda": {},
-            "alpha_raw": None,
-            "beta_raw": None,
-            "alpha_std": None,
-            "beta_std": None,
-            "scaler_mean": None,
-            "scaler_std": None,
-            "damping_eta": None,
-            "param_drift_l2": None,
-            "param_drift_history": list((prev_state or {}).get("param_drift_history") or []),
-            "last_stable_weights": (prev_state or {}).get("last_stable_weights"),
+            "version": version, "fit_status": status, "n_train": n_train,
+            "active_dim": 0, "feature_names": [], "selected_lambda": None,
+            "alpha_raw": None, "beta_raw": None, "fold_diagnostics": reports,
+            "oos_predictions": predictions,
             "diagnostics": {
-                "health_state": "COLD_START",
-                "residual_feedback_eligible": False,
-                "reasons": ["INSUFFICIENT_TRAIN_SAMPLES"],
-                "n_train": int(n_train),
-                "n_eval": 0,
+                "diagnostic_state": status.upper(), "reasons": [reason],
+                "n_train": n_train, "n_eval": len(predictions),
             },
         }
+
+    if n_train < MIN_TRAIN_DIM8:
+        return unavailable("cold_start", "INSUFFICIENT_TRAIN_SAMPLES")
+    if width not in (8, 10, 14) or any(len(row) != width for row in feature_vectors):
+        raise ValueError("Expected uniform 8, 10 or 14 dimensional features")
+    active_dim = _fit_dim(width, n_train)
+    feature_names = list(FEATURE_NAMES_14[:active_dim])
 
     # Normalize inputs into clean numpy arrays and transform into canonical (FAV, DRAW, DOG) frame
     p_hda_rows: List[List[float]] = []
@@ -356,14 +401,10 @@ def fit_residual_model(
     p_hda_arr = np.asarray(p_hda_rows, dtype=np.float64)
     p_arr = np.asarray(p_can_rows, dtype=np.float64)
     fav_home_arr = np.asarray(fav_home_flags, dtype=bool)
-    is_home_fav_col = np.where(fav_home_arr, 1.0, -1.0).reshape(n_train, 1)
-
-    X_base = np.asarray([list(v)[:active_dim] for v in feature_vectors], dtype=np.float64)
-    if X_base.shape != (n_train, active_dim):
-        raise ValueError(f"Expected feature matrix shape ({n_train}, {active_dim}), got {X_base.shape}")
-    # Append is_home_fav (+1 home favorite / -1 away favorite) for Dmochowski (2026) stratification
-    X_raw = np.hstack([X_base, is_home_fav_col])
-    model_dim = active_dim + 1
+    # No signed home indicator: swapping H/A must leave the canonical logits unchanged.
+    X_raw = np.asarray(feature_vectors, dtype=np.float64)[:, :active_dim]
+    if np.isinf(X_raw).any():
+        raise ValueError("Feature values must be finite or missing")
 
     y_hda_arr = np.asarray(_parse_outcomes(outcomes), dtype=np.int64)
     y_arr = np.asarray(
@@ -371,95 +412,65 @@ def fit_residual_model(
         dtype=np.int64,
     )
 
-    # 1. Nested TimeSeriesSplit CV (3..5 folds depending on n_train)
-    n_splits = 3 if n_train < 140 else (4 if n_train < 200 else 5)
-    tscv = TimeSeriesSplit(n_splits=n_splits)
-    folds = list(tscv.split(X_raw))
+    grid = ([(float(fixed_lambda), 0.0)] if fixed_lambda is not None else
+            [(float(lam), ratio) for lam in lambda_grid for ratio in (0.0, 0.5)])
+    if not grid or any(lam <= 0 or not math.isfinite(lam) for lam, _ in grid):
+        raise ValueError("Regularization must be finite and positive")
+    history = []
+    for train, test in _validated_folds(folds if folds is not None else (), n_train):
+        penalty = _select_penalty(grid, history, set(train))
+        report, scores, oos = _score_fold(p_arr, X_raw, y_arr, fav_home_arr, train, test, grid, penalty)
+        reports.append(report)
+        predictions.extend(oos)
+        history.append((set(test), len(test), scores))
 
-    cv_grid = [float(fixed_lambda)] if fixed_lambda is not None else [float(l) for l in lambda_grid]
-    cv_scores: Dict[float, float] = {}
-    oos_preds_by_lam: Dict[float, Tuple[List[List[float]], List[List[float]], List[int]]] = {}
-
-    for lam in cv_grid:
-        val_model_probs: List[List[float]] = []
-        val_mkt_probs: List[List[float]] = []
-        val_outcomes: List[int] = []
-
-        for tr_idx, va_idx in folds:
-            mu_f, sig_f = _fit_scaler(X_raw[tr_idx])
-            X_tr_std = _transform_scaler(X_raw[tr_idx], mu_f, sig_f)
-            a_f, b_f, _ = fit_offset_multinomial_logit(p_arr[tr_idx], X_tr_std, y_arr[tr_idx], lam=lam)
-            a_raw_f, b_raw_f = _std_to_raw_params(a_f, b_f, mu_f, sig_f)
-            va_preds_can = _predict_batch_raw(p_arr[va_idx], X_raw[va_idx], a_raw_f, b_raw_f)
-            va_preds_hda = _from_canonical_batch(va_preds_can, fav_home_arr[va_idx])
-            val_model_probs.extend(va_preds_hda.tolist())
-            val_mkt_probs.extend(p_hda_arr[va_idx].tolist())
-            val_outcomes.extend(int(v) for v in y_hda_arr[va_idx])
-
-        cv_ll = _multiclass_logloss_batch(np.asarray(val_model_probs, dtype=np.float64), np.asarray(val_outcomes, dtype=np.int64))
-        cv_scores[lam] = cv_ll
-        oos_preds_by_lam[lam] = (val_model_probs, val_mkt_probs, val_outcomes)
-
-    # Select lambda minimizing OOS multiclass Log-Loss (ties within 1e-12 prefer larger lambda for stability)
-    min_cv_ll = min(cv_scores.values())
-    best_candidates = [lam for lam, sc in cv_scores.items() if sc <= min_cv_ll + 1e-12]
-    selected_lambda = max(best_candidates)
-
-    # 2. Fit full-sample solution theta_t* at selected_lambda and weak reference at WEAK_REF_LAMBDA (0.1)
-    mu_full, sig_full = _fit_scaler(X_raw)
-    X_full_std = _transform_scaler(X_raw, mu_full, sig_full)
+    if width == 14 and not history:
+        return unavailable("cold_start", "NO_VALIDATED_INNER_FOLDS")
+    selected = _select_penalty(grid, history, set(range(n_train)))
+    if selected is None:
+        return unavailable("not_converged", "NO_CONVERGED_PENALTY_ON_ALL_FOLDS")
+    selected_lambda, selected_l1_ratio = selected
+    X_full_std, mu_full, sig_full = _fit_scaler(X_raw)
     alpha_std_star, beta_std_star, opt_info = fit_offset_multinomial_logit(
-        p_arr, X_full_std, y_arr, lam=selected_lambda
+        p_arr, X_full_std, y_arr, lam=selected_lambda, l1_ratio=selected_l1_ratio,
     )
+    if not opt_info["success"]:
+        return {**unavailable("not_converged", "FINAL_OPTIMIZER_FAILED"), "optimizer": opt_info}
     alpha_raw_star, beta_raw_star = _std_to_raw_params(alpha_std_star, beta_std_star, mu_full, sig_full)
-
-    train_preds = _predict_batch_raw(p_arr, X_raw, alpha_raw_star, beta_raw_star)
+    train_preds = _predict_batch_raw(p_arr, X_full_std, alpha_std_star, beta_std_star)
     train_log_loss = _multiclass_logloss_batch(train_preds, y_arr)
 
-    if abs(selected_lambda - WEAK_REF_LAMBDA) <= 1e-12:
-        beta_std_weak = beta_std_star
-    else:
-        _, beta_std_weak, _ = fit_offset_multinomial_logit(p_arr, X_full_std, y_arr, lam=WEAK_REF_LAMBDA)
-
     beta_norm_selected = float(np.linalg.norm(beta_std_star))
-    beta_norm_weak_ref = float(np.linalg.norm(beta_std_weak))
+    beta_norm_weak_ref = beta_norm_selected
+    if selected != (WEAK_REF_LAMBDA, 0.0):
+        _, beta_std_weak, ref = fit_offset_multinomial_logit(p_arr, X_full_std, y_arr, lam=WEAK_REF_LAMBDA)
+        beta_norm_weak_ref = float(np.linalg.norm(beta_std_weak)) if ref["success"] else None
 
-    # 3. Raw-feature-space trust-region damping across updates (with 8->10 zero-padding alignment)
-    prev_aligned = _align_prev_raw_params(prev_state, target_model_dim=model_dim)
-    drift_history = (
-        [float(x) for x in ((prev_state or {}).get("param_drift_history") or [])]
-        if isinstance(prev_state, dict) and prev_state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
-        else []
-    )
-
-    if prev_aligned is None:
-        # t=1 activation: theta_1 = theta_1* (no cold shrinkage toward zero)
-        alpha_raw_t = alpha_raw_star
-        beta_raw_t = beta_raw_star
-        eta_t = 1.0
-        param_drift_l2 = 0.0
-    else:
-        alpha_prev, beta_prev = prev_aligned
-        prev_n = int((prev_state or {}).get("n_train", 0))
-        inferred_new = n_new if n_new is not None else max(1, n_train - prev_n)
+    # Damping is restricted to compatible feature versions and cannot feed back
+    # into historical folds. Old home-indicator states remain inference-only.
+    drift_history = []
+    eta_t, param_drift_l2 = 1.0, 0.0
+    alpha_raw_t, beta_raw_t = alpha_raw_star, beta_raw_star
+    if (prev_state and prev_state.get("fit_status") == "ok" and prev_state.get("version") == version
+            and prev_state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
+            and prev_state.get("feature_names") == feature_names):
+        alpha_prev = np.asarray(prev_state["alpha_raw"])
+        beta_prev = np.asarray(prev_state["beta_raw"])
+        inferred_new = n_new if n_new is not None else n_train - prev_state["n_train"]
         eta_t = _compute_damping_eta(n_new=inferred_new, n_total=n_train)
+        beta_raw_t = (1.0 - eta_t) * beta_prev + eta_t * beta_raw_star
+        # New sparse zeros and unavailable columns must stay inactive after smoothing.
+        beta_raw_t[beta_raw_star == 0] = 0
+        alpha_raw_t = alpha_std_star - beta_raw_t @ mu_full
+        delta = _pack_theta(alpha_raw_t - alpha_prev, (beta_raw_t - beta_prev) * sig_full)
+        param_drift_l2 = float(np.linalg.norm(delta))
+        drift_history = [*prev_state.get("param_drift_history", []), round(param_drift_l2, 6)]
 
-        theta_prev = _pack_theta(alpha_prev, beta_prev)
-        theta_star = _pack_theta(alpha_raw_star, beta_raw_star)
-        theta_t = (1.0 - eta_t) * theta_prev + eta_t * theta_star
-        alpha_raw_t, beta_raw_t = _unpack_theta(theta_t, model_dim)
-        # Scale-invariant L2 drift in standardized logit-effect units (avoids 1/sigma blow-up on small-unit features)
-        delta_alpha = alpha_raw_t - alpha_prev
-        delta_beta_std = (beta_raw_t - beta_prev) * sig_full[None, :]
-        param_drift_l2 = float(math.sqrt(float(np.sum(delta_alpha * delta_alpha) + np.sum(delta_beta_std * delta_beta_std))))
-        drift_history.append(round(param_drift_l2, 6))
-
-    # 4. Ternary anti-degradation health diagnostics on strict time-series OOS predictions
-    oos_mod_p, oos_mkt_p, oos_y = oos_preds_by_lam[selected_lambda]
+    indices = [item["index"] for item in predictions]
     diag = evaluate_ternary_health(
-        oos_model_probs=oos_mod_p,
-        oos_market_probs=oos_mkt_p,
-        oos_outcomes=oos_y,
+        oos_model_probs=[item["probs"] for item in predictions],
+        oos_market_probs=p_hda_arr[indices].tolist(),
+        oos_outcomes=y_hda_arr[indices].tolist(),
         n_train=n_train,
         train_log_loss=train_log_loss,
         beta_norm_selected=beta_norm_selected,
@@ -468,68 +479,20 @@ def fit_residual_model(
         drift_alert_threshold=drift_alert_threshold,
     )
 
-    health_state = diag["health_state"]
-    eligible = bool(diag["residual_feedback_eligible"])
-    prev_stable = (
-        (prev_state or {}).get("last_stable_weights")
-        if isinstance(prev_state, dict) and prev_state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
-        else None
-    )
-
-    # Rollback active weights on PARAM_OSCILLATION_ALERT while keeping diagnostic lock
-    final_alpha_raw = alpha_raw_t.tolist()
-    final_beta_raw = beta_raw_t.tolist()
-    final_active_dim = active_dim
-    rolled_back = False
-
-    if diag.get("rollback_to_prev_stable"):
-        if isinstance(prev_stable, dict) and prev_stable.get("alpha_raw") and prev_stable.get("beta_raw"):
-            final_alpha_raw = prev_stable["alpha_raw"]
-            final_beta_raw = prev_stable["beta_raw"]
-            final_active_dim = int(prev_stable.get("active_dim", active_dim))
-            rolled_back = True
-        elif prev_aligned is not None:
-            final_alpha_raw = prev_aligned[0].tolist()
-            final_beta_raw = prev_aligned[1].tolist()
-            final_active_dim = active_dim
-            rolled_back = True
-
-    last_stable_weights = prev_stable
-    if health_state == "CONVERGED_HEALTHY":
-        last_stable_weights = {
-            "active_dim": int(final_active_dim),
-            "coordinate_frame": COORDINATE_FRAME_CANONICAL,
-            "selected_lambda": float(selected_lambda),
-            "alpha_raw": [[round(v, 10) for v in row] for row in [final_alpha_raw]][0],
-            "beta_raw": [[round(v, 10) for v in row] for row in final_beta_raw],
-            "n_train": int(n_train),
-        }
-
-    feature_names = list(FEATURE_NAMES_8 if final_active_dim == 8 else FEATURE_NAMES_10) + ["is_home_fav"]
-
     return {
-        "version": 2,
+        "version": version, "fit_status": "ok",
         "coordinate_frame": COORDINATE_FRAME_CANONICAL,
-        "health_state": health_state,
-        "residual_feedback_eligible": eligible,
-        "rolled_back": rolled_back,
-        "n_train": int(n_train),
-        "active_dim": int(final_active_dim),
-        "feature_names": feature_names,
-        "selected_lambda": float(selected_lambda),
-        "cv_logloss_by_lambda": {str(k): round(float(v), 6) for k, v in cv_scores.items()},
-        "alpha_raw": [round(float(v), 10) for v in final_alpha_raw],
-        "beta_raw": [[round(float(v), 10) for v in row] for row in final_beta_raw],
-        "alpha_std": [round(float(v), 10) for v in alpha_std_star.tolist()],
-        "beta_std": [[round(float(v), 10) for v in row] for row in beta_std_star.tolist()],
-        "scaler_mean": [round(float(v), 10) for v in mu_full.tolist()],
-        "scaler_std": [round(float(v), 10) for v in sig_full.tolist()],
-        "beta_norm_selected": round(beta_norm_selected, 6),
-        "beta_norm_weak_ref": round(beta_norm_weak_ref, 6),
+        "n_train": n_train, "active_dim": active_dim, "feature_names": feature_names,
+        "selected_lambda": selected_lambda, "selected_l1_ratio": selected_l1_ratio,
+        "fold_diagnostics": reports, "oos_predictions": predictions,
+        "alpha_raw": alpha_raw_t.tolist(), "beta_raw": beta_raw_t.tolist(),
+        "alpha_std": alpha_std_star.tolist(), "beta_std": beta_std_star.tolist(),
+        "scaler_mean": mu_full.tolist(), "scaler_std": sig_full.tolist(),
+        "beta_norm_selected": beta_norm_selected,
+        "beta_norm_weak_ref": beta_norm_weak_ref,
         "damping_eta": round(float(eta_t), 6),
         "param_drift_l2": round(float(param_drift_l2), 6),
         "param_drift_history": drift_history[-20:],
-        "last_stable_weights": last_stable_weights,
         "optimizer": opt_info,
         "diagnostics": diag,
     }
@@ -571,7 +534,7 @@ def predict_residual_1x2(
     market_features: Optional[Dict[str, Any]],
     state: Optional[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """Fast (< 5 ms, pure-stdlib safe) prematch inference for cross-market residual 1X2 probabilities."""
+    """Predict a shadow candidate only. Ignore any eligibility flags in saved state."""
     norm_p, err = normalize_probs(probs, context="probs")
     if err is not None or norm_p is None:
         return {"status": "error", "error": err}
@@ -581,19 +544,18 @@ def predict_residual_1x2(
 
     if (
         not isinstance(state, dict)
-        or state.get("health_state") == "COLD_START"
+        or ("fit_status" not in state and state.get("health_state") == "COLD_START")
+        or state.get("fit_status", "ok") != "ok"
         or not isinstance(state.get("alpha_raw"), list)
         or not isinstance(state.get("beta_raw"), list)
-        or len(state["alpha_raw"]) != 3
-        or len(state["beta_raw"]) != 3
     ):
         return {
             "status": "cold_start",
-            "residual_probs": [round(p, 6) for p in norm_p],
+            "residual_probs": norm_p,
             "residual_top1_class": raw_top1_cls,
             "residual_vs_raw_reversal": False,
             "residual_feedback_eligible": False,
-            "residual_health_state": str((state or {}).get("health_state", "COLD_START")),
+            "residual_health_state": "COLD_START",
             "active_dim": 0,
             "selected_lambda": None,
             "n_train": int((state or {}).get("n_train", 0)),
@@ -601,12 +563,15 @@ def predict_residual_1x2(
         }
 
     try:
+        if len(state["alpha_raw"]) != 3 or len(state["beta_raw"]) != 3:
+            raise ValueError("Residual parameters require exactly three classes")
         alpha_raw = [float(v) for v in state["alpha_raw"]]
         raw_beta = state["beta_raw"]
         if not all(isinstance(row, list) for row in raw_beta):
             raise TypeError("beta_raw rows must be lists")
         beta_raw = [[float(v) for v in row] for row in raw_beta]
-        active_dim = int(state.get("active_dim") or (len(beta_raw[0]) if beta_raw else 0))
+        beta_cols = len(beta_raw[0])
+        active_dim = int(state.get("active_dim") or beta_cols)
     except (TypeError, ValueError):
         return {
             "status": "error",
@@ -617,11 +582,10 @@ def predict_residual_1x2(
         }
 
     is_canonical = state.get("coordinate_frame") == COORDINATE_FRAME_CANONICAL
-    beta_cols = len(beta_raw[0]) if beta_raw and isinstance(beta_raw[0], list) else 0
     expected_cols = (active_dim + 1) if (is_canonical and beta_cols == active_dim + 1) else active_dim
 
     if (
-        active_dim not in (8, 10)
+        active_dim not in (8, 10, 14)
         or any(len(row) != expected_cols for row in beta_raw)
         or any(not math.isfinite(v) for v in alpha_raw)
         or any(not math.isfinite(v) for row in beta_raw for v in row)
@@ -635,6 +599,15 @@ def predict_residual_1x2(
         }
 
     x_vec = vectorize_market_features(market_features, active_dim=active_dim, probs=norm_p)
+    if active_dim == 14:
+        means = state.get("scaler_mean")
+        if (not is_canonical or expected_cols != 14 or state.get("version") != 3
+                or state.get("feature_names") != list(FEATURE_NAMES_14)
+                or not isinstance(means, list) or len(means) != 14
+                or any(not isinstance(v, (float, int)) or not math.isfinite(v) for v in means)):
+            return {"status": "error", "error": {"error_code": "INVALID_RESIDUAL_STATE",
+                    "message": "Missing or incompatible training-fold imputer."}}
+        x_vec = [mu if value is None else value for value, mu in zip(x_vec, means)]
     if is_canonical:
         prior_vec, fav_is_home = _to_canonical_probs(norm_p)
         if expected_cols == active_dim + 1:
@@ -643,39 +616,37 @@ def predict_residual_1x2(
         prior_vec = norm_p
         fav_is_home = True
 
-    logits: List[float] = []
-    for k in range(3):
-        dot = sum(beta_raw[k][j] * x_vec[j] for j in range(expected_cols))
-        val = math.log(prior_vec[k] + PRIOR_EPS) + alpha_raw[k] + dot
-        if not math.isfinite(val):
-            return {
-                "status": "error",
-                "error": {
-                    "error_code": "INVALID_RESIDUAL_STATE",
-                    "message": "Non-finite logit encountered during residual inference.",
-                },
-            }
-        logits.append(val)
+    shifts = [alpha_raw[k] + sum(beta_raw[k][j] * x_vec[j] for j in range(expected_cols))
+              for k in range(3)]
+    if not all(math.isfinite(value) for value in shifts):
+        return {
+            "status": "error",
+            "error": {
+                "error_code": "INVALID_RESIDUAL_STATE",
+                "message": "Non-finite logit encountered during residual inference.",
+            },
+        }
+    if shifts[0] == shifts[1] == shifts[2]:
+        res_probs = norm_p
+    else:
+        logits = [math.log(p) + shift for p, shift in zip(prior_vec, shifts)]
+        max_l = max(logits)
+        exps = [math.exp(value - max_l) for value in logits]
+        tot = sum(exps)
+        res_probs = _from_canonical_probs([e / tot for e in exps], fav_is_home)
 
-    max_l = max(logits)
-    exps = [math.exp(l - max_l) for l in logits]
-    tot = sum(exps) or 1.0
-    res_raw_probs = [e / tot for e in exps]
-    res_probs = _from_canonical_probs(res_raw_probs, fav_is_home) if is_canonical else res_raw_probs
-
-    max_rp = max(res_probs)
-    top_candidates = [k for k in range(3) if max_rp - res_probs[k] <= 1e-9]
-    res_top1_idx = max(top_candidates, key=lambda k: (norm_p[k], -k))
+    # max retains the first exact tie in H/D/A order, after canonical inversion.
+    res_top1_idx = max(range(3), key=res_probs.__getitem__)
     res_top1_cls = CLASSES[res_top1_idx]
     reversal = bool(res_top1_cls != raw_top1_cls)
 
     return {
         "status": "ok",
-        "residual_probs": [round(p, 6) for p in res_probs],
+        "residual_probs": res_probs,
         "residual_top1_class": res_top1_cls,
         "residual_vs_raw_reversal": reversal,
-        "residual_feedback_eligible": bool(state.get("residual_feedback_eligible", False)),
-        "residual_health_state": str(state.get("health_state", "COLD_START")),
+        "residual_feedback_eligible": False,
+        "residual_health_state": "UNVERIFIED",
         "active_dim": active_dim,
         "selected_lambda": state.get("selected_lambda"),
         "n_train": int(state.get("n_train", 0)),

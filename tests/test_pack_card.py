@@ -34,6 +34,27 @@ _SETTLE_SPEC.loader.exec_module(_SETTLE)
 _SUPODDS_MCP_DIR = _REPO_ROOT / "MCP" / "supodds-mcp"
 if _SUPODDS_MCP_DIR.is_dir() and str(_SUPODDS_MCP_DIR) not in sys.path:
     sys.path.insert(0, str(_SUPODDS_MCP_DIR))
+if str(_SUPODDS_MCP_DIR / "tests") not in sys.path:
+    sys.path.insert(0, str(_SUPODDS_MCP_DIR / "tests"))
+
+from arbiter_samples import request
+from engines import arbiter
+
+
+def _arbiter_arguments(payload: dict, order: str = "DAH") -> dict:
+    meta = payload["meta"]
+    probs = payload["decision"]["probabilities"]
+    args = request(meta["matchId"], meta["odds_cutoff"], meta["kickoffTime"], meta["db_sha256"],
+                   [probs[k] for k in ("home", "draw", "away")], order)
+    args["market_features"] = payload["market_vector"]["tri_market_features"].copy()
+    return args
+
+
+def _attach_arbiter(payload: dict, order: str = "DAH") -> None:
+    result = arbiter.decide(_arbiter_arguments(payload, order), {},
+                            {"weights": {}, "reason": "NO_PUBLICATION"}, purpose="production")
+    assert result["status"] == "verified", result
+    payload["decision"].update(primary_arbiter=result, arbiter_call_id="call_1")
 
 
 @functools.lru_cache(maxsize=1)
@@ -44,7 +65,7 @@ def _load_v10_block_ids() -> tuple[str, ...]:
 
 
 def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15") -> dict:
-    return {
+    payload = {
         "meta": {
             "sales_date": sales_date,
             "code": "周日006",
@@ -59,7 +80,7 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
             "evo_task_id": "task_pack_test_001",
             "ontology_version": "ontology_v10",
             "db_path": f"data/{sales_date}/{match_id}.db",
-            "db_sha256": "ABCD1234EF567890",
+            "db_sha256": "a" * 64,
             "odds_cutoff": "2026-11-15T21:21:00+08:00",
             "odds_companies_time": "prematch; 欧指21/21; 亚盘7/7; 大小球7/7",
             "injury_source": "q1(22人首发+0伤停)",
@@ -85,6 +106,7 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
                 "draw_odds_top5": 3.14,
                 "ah_line_latest": -0.25,
                 "ah_line_open": -0.25,
+                "n_ah_books": 7,
                 "ah_fav_low_water_count": 0,
                 "ah_fair_water_gap": -0.052,
                 "delta_p_fav_full": -0.012,
@@ -164,7 +186,7 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
         "decision": {
             "context": {"injury_verification": "22人正式首发齐备，伤停0行", "motivation": "欧国联小组赛已定价"},
             "three_dimensions": {"winner": "首选平 / 次选负", "margin": "拉脱维亚 +0.25（竞彩+1让胜）", "total_goals": "首选小2.25; 次选小2.0"},
-            "probabilities": {"home": 0.300255, "draw": 0.306280, "away": 0.393465, "source": "平博177最新 OO-EPC去水"},
+            "probabilities": {"home": 0.300255, "draw": 0.306280, "away": 0.393465, "source": "pinnacle_177"},
             "conformal": {
                 "status": "ok",
                 "alpha_t": 0.20,
@@ -208,6 +230,8 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
         ],
         "premortem": {"failed_because": "这场比赛最后输了，是因为拉脱维亚1:0偷袭逸出平/负双选，或亚美尼亚0:1险胜击穿首选平。"},
     }
+    _attach_arbiter(payload)
+    return payload
 
 
 class TestPackCardDeterministicContract(unittest.TestCase):
@@ -254,7 +278,10 @@ class TestPackCardDeterministicContract(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             rcpt = json.loads(proc.stdout.strip())
             self.assertEqual(rcpt["status"], "ok")
-            self.assertLessEqual(rcpt["card_bytes"], 18432)
+            self.assertEqual(bool(rcpt["advisory_warnings"]), rcpt["card_bytes"] > 18432)
+            col3 = rcpt["eight_col_base"]["col3_1x2"]
+            with (day / "meta.md").open("a", encoding="utf-8") as ledger:
+                ledger.write(f"\n## 推荐\n| 周日006 | 拉脱维亚 vs 亚美尼亚 | {col3} | 让球 | 进球 | 去水 | 解读 | 未开盘 |\n")
             self.assertLessEqual(len(proc.stdout.strip().encode("utf-8")), 3072)
             fa_bytes = len(json.dumps(rcpt["final_answer"], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
             self.assertLessEqual(fa_bytes, 2048)
@@ -372,7 +399,10 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         p7["meta"]["analysis_phase"] = "live"
         p7["meta"]["odds_cutoff"] = "2026-11-15T22:30:00+08:00"
         p7["meta"]["known_answer_replay"] = True
+        self.assertIsNone(_PACK.pack_payload(p7, _REPO_ROOT)[0])
+        del p7["decision"]["primary_arbiter"], p7["decision"]["arbiter_call_id"]
         rcpt7, yaml7, _, errs7 = _PACK.pack_payload(p7, _REPO_ROOT)
+        self.assertNotIn("arbiter_pointer", rcpt7)
         self.assertEqual(errs7, [])
         self.assertIsNotNone(yaml7)
         doc7 = yaml.safe_load(yaml7 or "")
@@ -528,6 +558,7 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         p_cts["picks"]["1x2_secondary"] = "平"
         p_cts["picks"]["ah"] = "亚美尼亚 -0.25"
         p_cts["decision"]["conformal"]["venn_abers_overlap"] = False
+        _attach_arbiter(p_cts, "ADH")
         rcpt_cts, _, _, errs_cts = _PACK.pack_payload(p_cts, _REPO_ROOT)
         self.assertEqual(errs_cts, [])
         self.assertIsNotNone(rcpt_cts)
@@ -858,6 +889,7 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         p_ok["picks"]["1x2_primary"] = "胜"
         p_ok["picks"]["1x2_secondary"] = "平"
         p_ok["picks"]["ah"] = "[-2] 让负"
+        _attach_arbiter(p_ok, "HDA")
         receipt, yaml_text, _, errs = _PACK.pack_payload(p_ok, repo_root=_REPO_ROOT)
         self.assertEqual(errs, [], f"Expected clean pass for [-2] 让负 + 胜/平, got: {errs}")
         self.assertIsNotNone(receipt)
@@ -925,6 +957,7 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         p_imp["picks"]["1x2_secondary"] = "平"
         p_imp["picks"]["ah"] = "[-2] 让胜"
         p_imp["picks"]["total_goals"] = "1球 / 2球"
+        _attach_arbiter(p_imp, "HDA")
         _, _, _, errs_imp = _PACK.pack_payload(p_imp, repo_root=_REPO_ROOT)
         self.assertIn("TOTAL_GOALS_AH_IMPOSSIBLE", {e["code"] for e in errs_imp})
 
@@ -990,6 +1023,7 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_ok_25["wiki_scan"]["conflict_reason"] = "触发 draw-compression-lock 通道 0 满锁平共振"
         p_ok_25["market_vector"]["tri_market_features"]["ou_line"] = 2.5
         p_ok_25["market_vector"]["tri_market_features"]["ou_under_water"] = 0.83
+        _attach_arbiter(p_ok_25)
         rcpt_25, _, _, errs_25 = _PACK.pack_payload(p_ok_25, repo_root=_REPO_ROOT)
         self.assertEqual(errs_25, [])
         self.assertIsNotNone(rcpt_25)
@@ -1000,6 +1034,7 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_ch1b["market_vector"]["tri_market_features"]["ou_line"] = 2.5
         p_ch1b["market_vector"]["tri_market_features"]["ou_under_water"] = 0.95
         p_ch1b["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
+        _attach_arbiter(p_ch1b)
         rcpt_1b, _, _, errs_1b = _PACK.pack_payload(p_ch1b, repo_root=_REPO_ROOT)
         self.assertEqual(errs_1b, [])
         self.assertIsNotNone(rcpt_1b)
@@ -1020,18 +1055,20 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_ch2["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
         p_ch2["market_vector"]["tri_market_features"]["ah_fair_water_gap"] = 0.08
         p_ch2["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
+        _attach_arbiter(p_ch2)
         rcpt_2, _, _, errs_2 = _PACK.pack_payload(p_ch2, repo_root=_REPO_ROOT)
         self.assertEqual(errs_2, [])
         self.assertIsNotNone(rcpt_2)
 
-    def test_precondition_favorite_dropped_blocks_without_unbind_proof_passes_abandonment_and_dual_gate(self) -> None:
+    def test_favorite_drop_needs_verified_authority_not_feedback_flags(self) -> None:
         def _make_003_payload() -> dict:
             p = _make_valid_payload()
             # 40.2% away favorite excluded from 1x2_primary="胜" / 1x2_secondary="平"
-            p["decision"]["probabilities"] = {"home": 0.300, "draw": 0.298, "away": 0.402, "source": "平博177最新 OO-EPC去水"}
+            p["decision"]["probabilities"] = {"home": 0.300, "draw": 0.298, "away": 0.402, "source": "pinnacle_177"}
             p["picks"]["1x2_primary"] = "胜"
             p["picks"]["1x2_secondary"] = "平"
             p["picks"]["ah"] = "拉脱维亚 +0.25"
+            del p["decision"]["primary_arbiter"]
             return p
 
         # AE7b-1: Missing tri_market_features -> blocked
@@ -1049,23 +1086,23 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         _, _, _, errs_np = _PACK.pack_payload(p_no_proof, repo_root=_REPO_ROOT)
         self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_np})
 
-        # AE7b-3: Physical abandonment present, but primary_feedback_applied missing -> blocked
+        # AE7b-3: Unverified physical claim, without a production receipt -> blocked
         p_no_pfa = _make_003_payload()
         p_no_pfa["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
         p_no_pfa["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
         _, _, _, errs_no_pfa = _PACK.pack_payload(p_no_pfa, repo_root=_REPO_ROOT)
         self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_no_pfa})
 
-        # AE7b-4: Valid physical abandonment unbind + reversed_to_residual -> passes
+        # AE7b-4: Verified physical abandonment passes without a feedback label
         p_phys_ok = _make_003_payload()
         p_phys_ok["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 0
         p_phys_ok["market_vector"]["tri_market_features"]["delta_p_fav_full"] = -0.025
-        p_phys_ok["wiki_scan"]["primary_feedback_applied"] = "reversed_to_residual"
+        _attach_arbiter(p_phys_ok, "HDA")
         rcpt_phys, _, _, errs_phys = _PACK.pack_payload(p_phys_ok, repo_root=_REPO_ROOT)
         self.assertEqual(errs_phys, [])
         self.assertIsNotNone(rcpt_phys)
 
-        # AE7b-5: Valid dual math-gate resonance + reversed_to_va_bayesian -> passes
+        # AE7b-5: Two booleans and a feedback label cannot grant quantitative authority
         p_dual_ok = _make_003_payload()
         p_dual_ok["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 2
         p_dual_ok["market_vector"]["tri_market_features"]["delta_p_fav_full"] = 0.01
@@ -1074,8 +1111,8 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_dual_ok["decision"]["conformal"]["residual_feedback_eligible"] = True
         p_dual_ok["wiki_scan"]["primary_feedback_applied"] = "reversed_to_va_bayesian"
         rcpt_dual, _, _, errs_dual = _PACK.pack_payload(p_dual_ok, repo_root=_REPO_ROOT)
-        self.assertEqual(errs_dual, [])
-        self.assertIsNotNone(rcpt_dual)
+        self.assertIsNone(rcpt_dual)
+        self.assertIn("FAVORITE_DROPPED_WITHOUT_UNBIND_PROOF", {e["code"] for e in errs_dual})
 
     def test_precondition_drift_alert_override_forbidden(self) -> None:
         # AE7c-1: DRIFT_ALERT playbook holding role='primary' (full path or slug) -> blocked
