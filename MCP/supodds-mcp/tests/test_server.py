@@ -21,6 +21,11 @@ _SPEC.loader.exec_module(_MOD)
 
 
 class TestOoEpcFloorOdds(unittest.TestCase):
+    def test_explicit_snapshot_never_falls_back_to_unscoped_batch(self):
+        items = [{"cid": 177, "open": [2., 3., 4.], "latest": [2., 3., 4.]}]
+        self.assertEqual(_MOD.devig_oo_epc_batch(items), _MOD.OoEpcCalculator.solve_batch(items))
+        self.assertEqual(_MOD.devig_oo_epc_batch(items, snapshot={})["status"], "error")
+
     def test_rejects_odds_below_one(self) -> None:
         res = _MOD.devig_oo_epc(0.99, 10.0, 20.0)
         self.assertEqual(res["status"], "error")
@@ -262,6 +267,9 @@ class TestConformalEngine(unittest.TestCase):
                     model = engine.predict_1x2(p, cutoff, ledger_path=ledger, market_features={},
                                                residual_state_path=str(state))["residual_model"]
                     self.assertEqual(model["status"], "causal_cutoff_fallback")
+                    self.assertEqual(model["residual_health_state"], (
+                        "MISSING_RESULT_CLOCK" if result_at is None else
+                        "CLOCK_MISMATCH" if "06:59" in result_at else "CAUSAL_CUTOFF_EXCEEDED"))
                     self.assertFalse(model["residual_feedback_eligible"])
                     self.assertEqual(model["residual_probs"], p)
 
@@ -1382,6 +1390,19 @@ class TestProbsDictCompatibility(unittest.TestCase):
 
 
 class TestSyncDayLedgers(unittest.TestCase):
+    def test_explicit_clock_preview_never_runs_day_writer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory).resolve()
+            self._build_fixture_repo(root)
+            def tree():
+                return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+            before = tree()
+            for mode in ("preview", "unknown"):
+                reply = _MOD.sync_day_ledgers("2026-11-26", str(root), as_of="2026-12-12T12:00:00Z",
+                                              repair={"mode": mode})
+                self.assertEqual(tree(), before)
+                self.assertEqual(reply["status"], "ok" if mode == "preview" else "error", reply)
+
     @staticmethod
     def _build_fixture_repo(root: pathlib.Path) -> None:
         day = root / "data" / "2026-11-26"

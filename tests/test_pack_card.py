@@ -47,6 +47,9 @@ def _arbiter_arguments(payload: dict, order: str = "DAH") -> dict:
     args = request(meta["matchId"], meta["odds_cutoff"], meta["kickoffTime"], meta["db_sha256"],
                    [probs[k] for k in ("home", "draw", "away")], order)
     args["market_features"] = payload["market_vector"]["tri_market_features"].copy()
+    triggers = {f["id"]: f["trigger"] for f in payload["falsifiers"]}
+    args["evidence"]["invalidate_if"] = triggers["F1"]
+    args["evidence"]["cases"][order[1]]["swap_if"] = triggers["F2"]
     return args
 
 
@@ -281,7 +284,8 @@ class TestPackCardDeterministicContract(unittest.TestCase):
             self.assertEqual(bool(rcpt["advisory_warnings"]), rcpt["card_bytes"] > 18432)
             col3 = rcpt["eight_col_base"]["col3_1x2"]
             with (day / "meta.md").open("a", encoding="utf-8") as ledger:
-                ledger.write(f"\n## 推荐\n| 周日006 | 拉脱维亚 vs 亚美尼亚 | {col3} | 让球 | 进球 | 去水 | 解读 | 未开盘 |\n")
+                ledger.write(f"\n## 推荐\n<!-- published_at=2026-11-15T21:30:00+08:00 -->\n"
+                             f"| 周日006 | 拉脱维亚 vs 亚美尼亚 | {col3} | 让球 | 进球 | 去水 | 解读 | 未开盘 |\n")
             self.assertLessEqual(len(proc.stdout.strip().encode("utf-8")), 3072)
             fa_bytes = len(json.dumps(rcpt["final_answer"], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
             self.assertLessEqual(fa_bytes, 2048)
@@ -548,7 +552,12 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         skill_text = skill_path.read_text(encoding="utf-8")
         self.assertLessEqual(len(skill_text.splitlines()), 120)
         self.assertGreaterEqual(skill_text.count("contextual_ts"), 2)
-        self.assertEqual(skill_text.count("被动抬高w_fair"), 2)
+        # W7 owns this countercheck. The scheduler points to it without restating thresholds.
+        rules = (skill_path.parent / "references" / "03-裁决与交接.md").read_text(encoding="utf-8")
+        self.assertIn("同步走弱被动抬高 `w_fair`", rules)
+        self.assertIn("references/03-裁决与交接.md#321-赛前首选裁决与交接", skill_text)
+        self.assertIn("why_over", rules)
+        self.assertIn("swap_if", rules)
         self.assertIsNone(re.search(r"\b\d{7}\b", skill_text))
 
         # U4 happy path: contextual_ts + venn_abers_overlap=False + away upset primary with consistent AH
@@ -727,6 +736,159 @@ def _build_synthetic_seven_table_db() -> sqlite3.Connection:
     return conn
 
 
+def _evo_market_snapshot(conn, cutoff="2026-11-15T21:21:00+08:00"):
+    blocks = _extract_sql_blocks((_REPO_ROOT / "skills/deep-analysis/references/01-看数与物理基准.md").read_text(encoding="utf-8"))
+    snapshot = {"kickoff_at": "2026-11-15T22:00:00+08:00", "evidence_cutoff_at": cutoff}
+    for i in range(1, 7):
+        cur = conn.execute(blocks[i].replace("{evidence_cutoff_at}", cutoff))
+        snapshot[f"q{i+1}"] = [dict(zip([c[0] for c in cur.description], row)) for row in cur.fetchall()]
+    return snapshot
+
+
+def _snapshot_items(snapshot):
+    from engines.feature_extractor import CORE_EURO_8_CIDS
+    return [{"cid": r["机构编号"], "latest": [r[k] for k in ("最新主胜", "最新平局", "最新客胜")]}
+            for r in snapshot["q2"] if r["机构编号"] in CORE_EURO_8_CIDS
+            and all(r[k] is not None and r[k] >= 1 for k in ("最新主胜", "最新平局", "最新客胜"))]
+
+
+def _compact_market_snapshot(snapshot):
+    from engines.feature_extractor import CORE_EURO_8_CIDS, SPORTTERY_CID
+    result = {k: snapshot[k] for k in ('kickoff_at', 'evidence_cutoff_at')}
+    result['q2'] = [[r['机构编号'], json.loads(r['特征关键帧']) if isinstance(r['特征关键帧'], str) else r['特征关键帧']]
+                    for r in snapshot['q2'] if r['机构编号'] in (*CORE_EURO_8_CIDS, SPORTTERY_CID)]
+    for key, left, right in (('q5', '主水', '客水'), ('q6', '大球', '小球')):
+        result[key] = [[r[k] for k in ('机构编号', '变盘时间', '原记录序号', left, '盘口', right)]
+                       for r in snapshot[key] if r['计算帧']]
+    return result
+
+
+def test_snapshot_batch_matches_offline_raw_vector(tmp_path):
+    import hashlib
+    from statistics import median
+    from time import perf_counter
+    from engines.feature_extractor import devig_market_batch, extract_features_from_db, vectorize_market_features
+    from engines.devig import OoEpcCalculator
+
+    cutoff = "2026-11-15T21:21:00+08:00"
+    with _build_synthetic_seven_table_db() as conn:
+        snapshot = _evo_market_snapshot(conn, cutoff)
+        db = tmp_path / "fixture.db"
+        conn.commit()
+        with sqlite3.connect(db) as target:
+            conn.backup(target)
+    items = _snapshot_items(snapshot)
+    legacy = OoEpcCalculator.solve_batch(items)
+    assert devig_market_batch(items) == legacy
+    compact = _compact_market_snapshot(snapshot)
+    online = devig_market_batch(items, compact)
+    assert online == devig_market_batch(items, snapshot)
+    offline = extract_features_from_db(db, cutoff)
+    for key in ("market_probs", "market_source"):
+        assert online[key] == offline[key], key
+    assert vectorize_market_features(online['market_features'], 14, online['market_probs']) == offline['vector_14']
+    assert vectorize_market_features(online['market_features'], 10, online['market_probs']) == offline['vector_10']
+    assert online["market_features"] == offline["raw_tri_market_features"]
+    assert online["market_probs"] == next(r for r in legacy["results"] if r["cid"] == 177)["latest"]["unrounded_probs"]
+    raw = online["market_features"]
+    assert raw["n_euro_paired_3h"] == 4  # BF's first liquid quote has no eligible 3h anchor.
+    assert raw["draw_odds_top5"] == 3.14  # Only the specified group: 3.10, 3.14, 3.25.
+    assert raw["ou_line"] == 2.25
+    assert abs(raw["ou_water_cooling"] - .225) < 1e-12
+    assert raw["ah_line_latest"] == .25  # Titan away-giving sign is inverted once.
+    assert raw["ah_unchanged"] is False
+    assert all(online[key] == legacy[key] for key in legacy)
+    payload = _make_valid_payload(match_id='9990001')
+    payload['meta']['db_sha256'] = hashlib.sha256(db.read_bytes()).hexdigest()
+    payload['market_vector']['tri_market_features'] = raw
+    payload['decision']['probabilities'] = dict(zip(('home', 'draw', 'away'), online['market_probs']), source='pinnacle_177')
+    payload['picks'].update({'1x2_primary': '负', '1x2_secondary': '平'})
+    _attach_arbiter(payload, 'ADH')
+    receipt, card_yaml, _, errors = _PACK.pack_payload(payload, _REPO_ROOT)
+    assert errors == []
+    card = yaml.safe_load(card_yaml)
+    saved = card['announce']['memory_summary']
+    assert saved['market_vector']['tri_market_features'] == raw
+    assert [saved['decision']['probabilities'][k] for k in ('home', 'draw', 'away')] == online['market_probs']
+    from engines.qualification import source_error
+    assert source_error({'match_id': '9990001', 'sales_date': '2026-11-15',
+                         'inputs': saved['decision']['primary_arbiter']['inputs']}, db, offline) is None
+    # Record the payload/CPU tradeoff without imposing a machine-dependent latency gate.
+    full = {k: v for k, v in snapshot.items() if k != 'q7'}
+    timings = []
+    for observed in (None, full, compact):
+        samples = []
+        for _ in range(20):
+            start = perf_counter()
+            devig_market_batch(items, observed)
+            samples.append((perf_counter() - start) * 1000)
+        timings.append(round(median(samples), 3))
+    sizes = [len(json.dumps(value, ensure_ascii=False).encode('utf-8'))
+             for value in ({'items': items}, {'items': items, 'snapshot': full}, {'items': items, 'snapshot': compact})]
+    response_bytes = len(json.dumps(online, ensure_ascii=False).encode('utf-8'))
+    print(f'U1 synthetic batch bytes legacy/full/compact={sizes}; median_ms={timings}; response_bytes={response_bytes}; queries=7;batch_calls=1')
+
+
+def test_snapshot_physical_chronology_missing_and_round_trip(tmp_path):
+    from engines.feature_extractor import devig_market_batch, extract_features_from_db, vectorize_market_features
+
+    with _build_synthetic_seven_table_db() as conn:
+        # Same instant, later original row: latest incomplete must not revive an old quote.
+        conn.execute("INSERT INTO 欧指变盘 VALUES (80,'澳彩','1x2d.js','2026-11-15T13:10:00Z',0,3.1,2.35)")
+        conn.execute("INSERT INTO 亚盘变盘 VALUES (47,'平博','即','2026-11-15T13:20:00Z',0,'-0/0.5',1.1)")
+        conn.execute("INSERT INTO 大小球变盘 VALUES (3,'皇冠','即','2026-11-15T13:15:00Z',0,'2/2.5',.8)")
+        # Prematch-looking live rows, cutoff+1s and the kickoff instant are excluded.
+        conn.execute("INSERT INTO 亚盘变盘 VALUES (3,'皇冠','滚','2026-11-15 20:00',.1,'4',2)")
+        conn.execute("INSERT INTO 大小球变盘 VALUES (47,'平博','滚','2026-11-15 20:00',.1,'6',2)")
+        conn.execute("INSERT INTO 欧指变盘 VALUES (177,'平博','1x2d.js','2026-11-15T13:21:01Z',1.1,8,10)")
+        conn.execute("INSERT INTO 欧指变盘 VALUES (177,'平博','1x2d.js','2026-11-15T14:00:00Z',1.1,8,10)")
+        # A rise and return is not a continuously unchanged line.
+        conn.execute("INSERT INTO 亚盘变盘 VALUES (8,'Bet365','即','2026-11-15 19:00',.9,'0.5',.98)")
+        snapshot = _evo_market_snapshot(conn)
+        compact = _compact_market_snapshot(snapshot)
+        online = devig_market_batch(_snapshot_items(snapshot), compact)
+        assert online == devig_market_batch(_snapshot_items(snapshot), snapshot)
+        conn.commit()
+        db = tmp_path / 'chronology.db'
+        with sqlite3.connect(db) as target:
+            conn.backup(target)
+    offline = extract_features_from_db(db, snapshot['evidence_cutoff_at'])
+    assert online['market_features'] == offline['raw_tri_market_features']
+    assert vectorize_market_features(online['market_features'], 14, online['market_probs']) == offline['vector_14']
+    assert online['market_features']['n_euro_core'] == 4
+    assert online['market_features']['n_ah_books'] == 5
+    assert online['market_features']['n_ou_books'] == 1
+    assert online['market_features']['ah_unchanged'] is False
+    q7_80 = [r for r in snapshot['q7'] if r['机构编号'] == 80]
+    assert q7_80[-1]['主胜赔率'] == 0  # Equal UTC/local instants use rowid.
+
+
+def test_snapshot_local_and_offset_cutoffs_have_identical_quotes():
+    with _build_synthetic_seven_table_db() as conn:
+        local = _evo_market_snapshot(conn, '2026-11-15 21:21:00')
+        offset = _evo_market_snapshot(conn, '2026-11-15T21:21:00+08:00')
+    assert {k: v for k, v in local.items() if k.startswith('q')} == {
+        k: v for k, v in offset.items() if k.startswith('q')}
+
+
+def test_sql_and_offline_exclude_live_state_aliases(tmp_path):
+    from engines.feature_extractor import extract_features_from_db
+    with _build_synthetic_seven_table_db() as conn:
+        before = _evo_market_snapshot(conn)
+        for state in ('滚', '滚球', '走地', 'LIVE', 'in_play', 'in-play', 'in play', 'rolling'):
+            for table in ('亚盘变盘', '大小球变盘'):
+                conn.execute(f"INSERT INTO {table} VALUES (47,'平博',?,'2026-11-15 21:20:10',.01,'9',2)", (state,))
+        after = _evo_market_snapshot(conn)
+        conn.commit()
+        db = tmp_path / 'live.db'
+        with sqlite3.connect(db) as target:
+            conn.backup(target)
+    assert after == before
+    offline = extract_features_from_db(db, before['evidence_cutoff_at'])
+    assert offline['raw_tri_market_features']['ah_line_latest'] == .25
+    assert offline['raw_tri_market_features']['ou_line'] == 2.25
+
+
 class TestSqlTemplatesEquivalence(unittest.TestCase):
     EXPECTED_COLS = [
         ["比赛ID", "数据类型", "联赛", "主队", "客队", "开球时间", "竞彩编号", "销售日", "队伍", "身份", "号码", "姓名", "位置", "伤停原因", "伤停状态分组"],
@@ -764,7 +926,11 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     cur = conn.execute(q)
                     cols = [d[0] for d in cur.description]
                     rows = cur.fetchall()
-                    self.assertEqual(cols, self.EXPECTED_COLS[idx], f"Q{idx + 1} ({phase}) column drift")
+                    additions = {1: ["特征关键帧"],
+                                 2: ["同盘高水主水", "同盘高水客水", "谷点主水", "谷点客水", "前盘口主水", "前盘口客水"],
+                                 3: ["同盘高水小球", "谷点小球", "前盘口小球"]}
+                    expected = (["原记录序号"] if idx in (4, 5) else []) + self.EXPECTED_COLS[idx] + additions.get(idx, []) + (["计算帧"] if idx in (4, 5) else [])
+                    self.assertEqual(cols, expected, f"Q{idx + 1} ({phase}) column drift")
                     cur_results.append((cols, rows))
 
                 if phase == "prematch":
@@ -786,6 +952,9 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     self.assertEqual(len(q3_by_cid), 7)
                     self.assertEqual(q3_by_cid[47]["最新距开球h"], 0.7)
                     self.assertEqual(q3_by_cid[47]["delta_w_late"], 0.19)
+                    self.assertEqual((q3_by_cid[47]["同盘高水主水"], q3_by_cid[47]["同盘高水客水"]), (.75, 1.11))
+                    self.assertEqual((q3_by_cid[47]["谷点主水"], q3_by_cid[47]["谷点客水"]), (.98, .91))
+                    self.assertEqual((q3_by_cid[3]["前盘口主水"], q3_by_cid[3]["前盘口客水"]), (.90, .96))
                     self.assertEqual(q3_by_cid[47]["rebound_status"], "same_line_trough_found")
                     self.assertEqual(q3_by_cid[3]["rebound_status"], "cross_line_no_prior_trough")
                     self.assertEqual(q3_by_cid[48]["当前阶段变盘次数"], 0)
@@ -794,6 +963,8 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                     self.assertEqual(len(q4_by_cid), 7)
                     self.assertEqual(q4_by_cid[47]["最新距开球h"], 0.7)
                     self.assertEqual(q4_by_cid[47]["delta_over_late"], 0.03)
+                    self.assertEqual(q4_by_cid[47]["谷点小球"], .88)
+                    self.assertEqual(q4_by_cid[47]["前盘口小球"], 1.10)
                     # Q7 M4 compaction active for CID 177 (>34 moves reduced to keyframes!)
                     q7_177 = [r for r in cur_results[6][1] if r[0] == 177]
                     self.assertGreater(len(q7_177), 5)
@@ -801,7 +972,7 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
                 else:
                     # Keep the last pre-kickoff quote and exclude in-play records in all markets.
                     self.assertEqual(next(r for r in cur_results[1][1] if r[1] == 177)[7:10], (3.25, 3.12, 2.45))
-                    for idx, col in ((2, 19), (3, 17), (4, 2), (5, 2), (6, 3)):
+                    for idx, col in ((2, 19), (3, 17), (4, 3), (5, 3), (6, 3)):
                         times = [r[col] for r in cur_results[idx][1] if r[col]]
                         self.assertTrue(times, f"Q{idx + 1} dropped all pre-kickoff rows")
                         self.assertLess(max(times), "2026-11-15 22:00")
@@ -809,22 +980,24 @@ class TestSqlTemplatesEquivalence(unittest.TestCase):
 
                 if len(old_blocks) == 7:
                     for idx, old_sql in enumerate(old_blocks):
+                        if idx not in (0, 1, 6):
+                            continue  # Q2-Q6 now carry the new snapshot contract.
                         # The reference path for both delivery times is the pre-match filter.
                         oq = old_sql.replace("{evidence_cutoff_at}", cutoff).replace("{analysis_phase}", "prematch")
                         ocur = conn.execute(oq)
                         ocols = [d[0] for d in ocur.description]
                         orows = ocur.fetchall()
                         ccols, crows = cur_results[idx]
+                        if idx == 1:
+                            keep = [i for i, name in enumerate(ocols) if name not in
+                                    ('非体彩近3h主胜方向', '非体彩近3h客胜方向')]
+                            crows = [tuple(r[ccols.index(ocols[i])] for i in keep) for r in crows]
+                            orows = [tuple(r[i] for i in keep) for r in orows]
+                            ccols = ocols = [ocols[i] for i in keep]
                         if idx == 0 and "伤停状态分组" in ccols and "伤停状态分组" not in ocols:
                             drop_i = ccols.index("伤停状态分组")
                             ccols = [c for i, c in enumerate(ccols) if i != drop_i]
                             crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
-                        if idx == 1:
-                            for new_col in ("有效初盘t_liq", "非体彩近3h主胜方向", "非体彩近3h客胜方向"):
-                                if new_col in ccols and new_col not in ocols:
-                                    drop_i = ccols.index(new_col)
-                                    ccols = [c for i, c in enumerate(ccols) if i != drop_i]
-                                    crows = [tuple(v for i, v in enumerate(r) if i != drop_i) for r in crows]
                         self.assertEqual(ccols, ocols, f"Q{idx + 1} ({phase}) cols != HEAD")
                         self.assertEqual(crows, orows, f"Q{idx + 1} ({phase}) rows != HEAD")
 

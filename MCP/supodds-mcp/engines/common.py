@@ -168,19 +168,49 @@ def instant(value: Any) -> Optional[datetime]:
     return _timestamp_from_match(match) if match and match.group(2) else None
 
 
-def first_result_times(*ledgers) -> Dict[str, str]:
-    """Reuse the earliest recorded observation, never a time inferred from kickoff."""
+def first_result_rows(*ledgers, identity=None) -> Dict[str, dict]:
+    """Keep the earliest instant and its evidence together when reusing a frozen result."""
     first = {}
     for rows in ledgers:
         for row in rows:
             if not isinstance(row, dict) or _is_truthy_flag(row.get('known_answer_replay')):
                 continue
+            if identity is not None and (
+                    not clean_str(row.get('result_source'))
+                    or row.get('match_id') != identity.get('match_id')
+                    or row.get('sales_date') != identity.get('sales_date')
+                    or row.get('outcome') != identity.get('outcome')
+                    or row.get('strategy_version') != identity.get('strategy_version')
+                    or instant(row.get('kickoff_at')) != instant(identity.get('kickoff_at'))
+                    or instant(row.get('evidence_cutoff_at',row.get('cutoff_time'))) != instant(identity.get('cutoff_time'))
+                    or ('evidence_cutoff_at' in row and 'cutoff_time' in row
+                        and instant(row['evidence_cutoff_at']) != instant(row['cutoff_time']))
+                    or any(row.get(k) and row[k] != identity.get(k) for k in ('input_sha256','result_sha256'))):
+                continue
             mid = clean_str(row.get('match_id'))
             kickoff = instant(row.get('kickoff_at'))
             seen = instant(row.get('result_available_at'))
             if mid and kickoff and seen and kickoff <= seen and (mid not in first or seen < first[mid][0]):
-                first[mid] = seen, row['result_available_at']
-    return {mid: stamp for mid, (_, stamp) in first.items()}
+                first[mid] = seen, row
+    return {mid: row for mid, (_, row) in first.items()}
+
+
+def first_result_observations(rows, *, identity) -> Dict[str, dict]:
+    return {mid: dict(result_available_at=row['result_available_at'], result_source=row['result_source'])
+            for mid, row in first_result_rows(rows, identity=identity).items()}
+
+
+def first_result_times(*ledgers, identity=None) -> Dict[str, str]:
+    """Legacy clocks also enforce the write floor on records predating result provenance."""
+    return {mid: row['result_available_at'] for mid, row in first_result_rows(*ledgers, identity=identity).items()}
+
+
+def apply_result_floor(row, result, prior):
+    """An older ledger may constrain the clock without proving the source for this identity."""
+    if prior and result and result < instant(prior['result_available_at']):
+        row['result_available_at'] = prior['result_available_at']
+        row.pop('result_source', None)
+        row.update(first_result_observations([prior], identity=row).get(row['match_id'], {}))
 
 
 def history_visible(row: Dict[str, Any], cutoff_dt: datetime) -> bool:
@@ -330,9 +360,15 @@ def atomic_write_ledger(path: pathlib.Path, rows: List[Dict[str, Any]], prefix: 
 def deliveries(text):
     """Read actual third-column picks and the inline pointer in that same eight-column row."""
     found, seen, active = {}, set(), False
+    published_at = None
     for line in text.splitlines():
         if line.startswith('## '):
             active = line.startswith('## 推荐')
+            published_at = None
+        if active and line.startswith('<!-- published_at='):
+            stamp = re.fullmatch(r'<!-- published_at=(\S+(?:Z|[+-]\d\d:\d\d)) -->', line.strip())
+            published_at = stamp[1] if stamp and instant(stamp[1]) else None
+            continue
         if not active or not line.startswith('|'):
             continue
         cells = line.strip().strip('|').split('|')
@@ -347,6 +383,8 @@ def deliveries(text):
             found.pop(mid, None)
         else:
             found[mid] = dict(primary=first, secondary=second, call_id=call, result_sha256=sha)
+            if published_at:
+                found[mid]['published_at'] = published_at
         seen.add(mid)
     return found
 
@@ -364,9 +402,9 @@ def settlement_context(doc, mid, sales_date, published):
     return ms
 
 
-def finished_scores(day_dir):
+def _finished_evidence(day_dir):
     """Read explicit full-time evidence only. Kickoff, half-time and tip columns never supply labels."""
-    scores, published = {}, {}
+    scores, published, sources = {}, {}, {}
     for name in ('meta.md', 'journal.md'):
         path = day_dir / name
         if not path.is_file():
@@ -383,6 +421,12 @@ def finished_scores(day_dir):
                 key, value = mid[1], tuple(map(int, score.groups()))
                 if scores.setdefault(key, value) != value:
                     raise ValueError(f'Conflicting final scores for {key}')
+                sources.setdefault(key,f'data/{day_dir.name}/{name}#{key}')
+    return scores, published, sources
+
+
+def finished_scores(day_dir):
+    scores, published, _ = _finished_evidence(day_dir)
     return scores, published
 
 
@@ -410,7 +454,7 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
         if not cards_dir.is_dir():
             continue
         sales_date = day_dir.name
-        scores_map, published = finished_scores(day_dir)
+        scores_map, published, result_sources = _finished_evidence(day_dir)
 
         for card_path in sorted(cards_dir.glob("*.yaml")):
             mid = card_path.stem
@@ -424,6 +468,7 @@ def iter_settled_prematch_cards(repo_root: str, sales_date: Optional[str] = None
             if not isinstance(ann.get('memory_summary'), dict):
                 continue
             ms = settlement_context(doc, mid, sales_date, published)
+            ms['_result_source'] = result_sources[mid]
             ident = ms.get("identity") or {}
             dref = ms.get("data_ref") or {}
             dec = ms.get("decision") or {}

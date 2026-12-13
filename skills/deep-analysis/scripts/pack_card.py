@@ -510,6 +510,18 @@ def _authority_errors(decision, picks, market_vector, ah_tier, match_id, db_sha,
     return []
 
 
+def _check_triggers(receipt, falsifiers):
+    """Both materialized triggers must still match the pre-arbitration ranking."""
+    e = receipt["inputs"]["evidence"]
+    second = e["cases"][e["order"][1]]
+    for name, expected in (("F1", e["invalidate_if"]), ("F2", second["swap_if"])):
+        matches = [_clean_str(f.get("trigger")) for f in falsifiers
+                   if isinstance(f, dict) and _clean_str(f.get("id")).upper() == name]
+        if matches != [expected.strip()]:
+            return ["ARBITER_TRIGGER_MISMATCH_" + name]
+    return []
+
+
 def _arbiter_pointer(decision):
     result = decision["primary_arbiter"]
     return {"call_id": decision["arbiter_call_id"], "input_sha256": result["input_sha256"],
@@ -557,7 +569,21 @@ def enforce_playbook_preconditions(
     refs_ch0_phrase = bool(re.search(r"通道\s*0|满锁平共振|channel\s*0", combined_text, flags=re.IGNORECASE))
     refs_dcl = has_dcl_hit or ("draw-compression-lock" in combined_text.lower())
 
-    if picks_1x2_primary == "平" and raw_argmax_cn and raw_argmax_cn != "平" and (refs_dcl or refs_ch0_phrase):
+    arbiter_draw_verified = (
+        verified_arbiter is not None
+        and verified_arbiter.get("recommended_primary") == "D"
+        and bool(
+            set(verified_arbiter.get("flip_reason_codes") or [])
+            & {"DRAW_PROTECTION_RESONANCE", "PHYSICAL_ABANDONMENT", "CALIBRATED_DRAW_CONSENSUS", "SHARP_AH_REVERSAL_FLIP"}
+        )
+    )
+    if (
+        picks_1x2_primary == "平"
+        and raw_argmax_cn
+        and raw_argmax_cn != "平"
+        and (refs_dcl or refs_ch0_phrase)
+        and not arbiter_draw_verified
+    ):
         explicit_ch0 = bool(re.search(r"通道\s*0|channel\s*0", combined_text, flags=re.IGNORECASE))
         cites_ch1b = bool(re.search(r"通道\s*1B|channel\s*1B", combined_text, flags=re.IGNORECASE))
         cites_ch2 = bool(re.search(r"通道\s*2|channel\s*2", combined_text, flags=re.IGNORECASE))
@@ -845,6 +871,11 @@ def pack_payload(
         _err("meta.odds_cutoff", "INVALID_CUTOFF", f"odds_cutoff must be ISO-8601 with explicit timezone, got {odds_cutoff!r}.", "Use e.g. '2026-11-15T21:21:00+08:00'.")
     elif ko_dt is not None and phase == "prematch" and oc_dt >= ko_dt:
         _err("meta.odds_cutoff", "NON_PREMATCH_CUTOFF", f"Prematch odds_cutoff ({odds_cutoff}) must be strictly before kickoffTime ({ko_str}).", "Use M1 prematch evidence_cutoff_at or set analysis_phase='live'.")
+    if phase == "prematch" and ko_dt and oc_dt:
+        analyzed = _parse_ts(at_str)
+        if not analyzed or not oc_dt <= analyzed < ko_dt:
+            _err("meta.analysisTime", "INVALID_PREMATCH_COMPLETION", "Analysis outside the prematch evidence window.",
+                 "Use the actual analysis time. Keep post-kickoff delivery separate.")
 
     if output_override is not None:
         if output_override.stem.isdigit() and match_id and output_override.stem != match_id:
@@ -1375,6 +1406,9 @@ def pack_payload(
         for req_f in ("F1", "F2"):
             if req_f not in f_ids:
                 _err("falsifiers", "MISSING_FALSIFIER_ID", f"Missing quantitative falsifier {req_f} with non-empty trigger.", f"Add falsifier {req_f} with quantitative trigger condition.")
+        if verified_arbiter:
+            for error in _check_triggers(verified_arbiter, f_list):
+                _err("falsifiers", error, "Frozen trigger mismatch.", "Use the two original evidence triggers.")
     if not _clean_str(premortem.get("failed_because")):
         _err("premortem.failed_because", "MISSING_PREMORTEM", "Missing premortem.failed_because.", "Write past-tense premortem failure narrative.")
     if not col6_decode or "\n" in col6_decode or "`" in col6_decode:
@@ -1686,6 +1720,11 @@ def verify_handoff(doc: dict, record: dict) -> dict:
                                    ref["db_sha256"], ref["odds_cutoff"], ident["kickoffTime"], ref["devig"])
         if errors:
             return {**rejected, "errors": errors}
+        received = _parse_ts(record.get("received_at"), require_tz=True)
+        if not (_parse_ts(ref["odds_cutoff"], require_tz=True) <= _parse_ts(ident["analysisTime"])
+                <= received < _parse_ts(ident["kickoffTime"])):
+            return rejected
+        errors.extend(_check_triggers(result, ms["falsifiers"]))
         scan = ms["wiki_scan"]
         enforce_playbook_preconditions(
             decision["primary"], decision["secondary"], _normalize_probs(decision["probabilities"], prematch=True),

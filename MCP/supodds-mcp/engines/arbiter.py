@@ -15,7 +15,9 @@ from .conformal import ConformalEngine
 from .context import _classify_ah_line
 from .residual_model import predict_residual_1x2
 
-STRATEGY = 'primary-1x2-v1'
+LEGACY_STRATEGY = 'primary-1x2-v1'
+LEGACY_STRATEGIES = {'primary-1x2-v1', 'primary-1x2-v2'}
+STRATEGY = 'primary-1x2-v3'
 INPUT_FIELDS = {'matchId','db_sha256','evidence_cutoff_at','kickoff_at','market_probs','market_source',
                 'market_features','ah_tier','evidence','playbooks','risk'}
 LAYERS = ('residual', 'va_mondrian', 'bma_playbooks')
@@ -42,7 +44,12 @@ def _top(p):
     return CLASSES[p.index(max(p))]
 
 
-def _check(x):
+def _observed(evidence, keys, strategy):
+    return {k for k in keys if strategy == LEGACY_STRATEGY
+            or evidence['sources'][k].get('missing', False) is False}
+
+
+def _check(x, strategy=STRATEGY):
     if not isinstance(x, dict) or not _text(x.get('matchId')) or not re.fullmatch('[a-f0-9]{64}', str(x.get('db_sha256'))):
         return 'INVALID_IDENTITY'
     cutoff, kickoff = instant(x.get('evidence_cutoff_at')), instant(x.get('kickoff_at'))
@@ -56,6 +63,10 @@ def _check(x):
     if (not isinstance(f, dict) or not _number(f.get('ah_line_latest'))
             or _classify_ah_line(abs(f['ah_line_latest'])) != x.get('ah_tier')):
         return 'INVALID_AH_TIER'
+    if strategy != LEGACY_STRATEGY:
+        missing = f.get('missing_features', [])
+        if not isinstance(missing, list) or any(not _text(k) or f.get(k) is not None for k in missing):
+            return 'INCONSISTENT_MISSING_FEATURES'
     e = x.get('evidence')
     if not isinstance(e, dict) or not isinstance(x.get('risk'), dict) or not isinstance(x.get('playbooks'), list):
         return 'INCOMPLETE_EVIDENCE'
@@ -71,6 +82,8 @@ def _check(x):
         if (not isinstance(item, dict) or not _text(item.get('ref')) or item['ref'] in refs
                 or not _text(item.get('observation')) or not instant(item.get('at')) or instant(item['at']) > cutoff):
             return 'UNVERIFIED_EVIDENCE_REF'
+        if strategy != LEGACY_STRATEGY and not item['ref'].startswith(x['matchId'] + '/'):
+            return 'FOREIGN_EVIDENCE_REF'
         refs.add(item['ref'])
     for side in order:
         case = cases.get(side)
@@ -79,10 +92,24 @@ def _check(x):
                 or not isinstance(case.get('refs'), list) or not set(case['refs']) <= sources.keys()
                 or not set(case['refs']) & (SOURCES - {'euro'})):
             return 'MISSING_INDEPENDENT_CASE_' + side
+        if strategy != LEGACY_STRATEGY:
+            observed = _observed(e, case['refs'], strategy)
+            if not observed & (SOURCES - {'euro'}):
+                return 'MISSING_INDEPENDENT_CASE_' + side
+            if case['falsified'] and case.get('counter_ref') not in {sources[k]['ref'] for k in observed}:
+                return 'UNVERIFIED_COUNTER_' + side
+    if strategy != LEGACY_STRATEGY:
+        second = cases[order[1]]
+        if (second['falsified'] or second.get('over') != order[2]
+                or not _text(second.get('why_over')) or not _text(second.get('swap_if'))
+                or second['swap_if'].strip() == e['invalidate_if'].strip()):
+            return 'UNRESOLVED_SECONDARY_COMPARISON'
     if cases[order[0]]['falsified']:
         return 'FALSIFIED_INDEPENDENT_PRIMARY'
+    observed_refs = {sources[k]['ref'] for k in _observed(e, sources, strategy)}
     for item in x['playbooks']:
         if (not isinstance(item, dict) or item.get('evidence_ref') not in refs
+                or (item.get('applicable') is True and item['evidence_ref'] not in observed_refs)
                 or not _text(item.get('version')) or not _text(item.get('entity_id'))
                 or not instant(item.get('as_of')) or instant(item['as_of']) > cutoff
                 or not _text(item.get('not_check'))):
@@ -90,23 +117,195 @@ def _check(x):
     return None
 
 
-def _physical_flip(x, side, candidates):
+def _draw_protection_resonance(x, strategy):
+    f, e = x['market_features'], x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    draw_refs = _observed(e, e['cases']['D']['refs'], strategy)
+    if not ({'ah', 'euro', 'ou'} <= observed_all and {'ah', 'ou'} <= draw_refs):
+        return False
+    draw_odds = f.get('draw_odds_top5')
+    dp_draw_full, dp_draw_3h = f.get('delta_p_draw_full'), f.get('delta_p_draw_3h')
+    draw_rising = ((_number(dp_draw_full) and dp_draw_full >= .01)
+                   or (_number(dp_draw_3h) and dp_draw_3h >= .005))
+    if (_number(draw_odds) and draw_odds >= 3.45
+            and not (_number(dp_draw_full) and dp_draw_full > 0)
+            and not (_number(dp_draw_3h) and dp_draw_3h > 0)):
+        return False
+    ah_line, low_cnt = f.get('ah_line_latest'), f.get('ah_fav_low_water_count')
+    ah_open = f.get('ah_line_open')
+    fav_full = f.get('delta_p_fav_full')
+    ou_line, ou_under, ou_cool = f.get('ou_line'), f.get('ou_under_water'), f.get('ou_water_cooling')
+    deep_downgrade_trap = (
+        _number(ah_open) and abs(ah_open) >= 1.0
+        and _number(ah_line) and abs(ah_line) < abs(ah_open)
+        and _number(fav_full) and fav_full <= -.04
+        and _number(f.get('lead_lag_gap')) and f['lead_lag_gap'] < 0
+        and _number(dp_draw_full) and dp_draw_full >= .01
+        and _number(ou_cool) and ou_cool >= .15
+        and _number(ou_under) and ou_under <= .85
+    )
+    if _number(ah_line) and abs(ah_line) >= .75 and type(low_cnt) is int and low_cnt >= 2 and not deep_downgrade_trap:
+        return False
+    gap = f.get('ah_fair_water_gap')
+    easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav', 'delta_p_fav_full', 'delta_p_fav_3h'))
+    no_defence = type(low_cnt) is int and low_cnt == 0 and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0
+    ah_shift = f.get('ah_line_shift')
+    dead_shallow = (_number(ah_line) and abs(ah_line) <= .25
+                    and (f.get('ah_unchanged') is True or (_number(ah_shift) and ah_shift <= 0)))
+    if not (no_defence or easing or (_number(gap) and gap > 0) or dead_shallow):
+        return False
+    draw_compressed = (_number(draw_odds) and draw_odds <= 3.30) or draw_rising
+    if not draw_compressed:
+        return False
+    if (_number(ou_line) and ou_line >= 3.0
+            and not ((_number(ou_under) and ou_under <= .88) or (_number(ou_cool) and ou_cool > 0))):
+        return False
+    low_ou = ((_number(ou_line) and ou_line <= 2.25)
+              or (_number(ou_line) and abs(ou_line - 2.5) <= 1e-9 and _number(ou_under) and ou_under <= .88)
+              or (_number(ou_cool) and ou_cool > 0))
+    scissors = _number(f.get('sporttery_scissors_gap')) and f['sporttery_scissors_gap'] > 0
+    return sum(bool(v) for v in (draw_compressed, low_ou, dead_shallow, scissors)) >= 2
+
+
+def _calibrated_draw_consensus(x, candidates, strategy):
+    f, e = x['market_features'], x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    draw_refs = _observed(e, e['cases']['D']['refs'], strategy)
+    if not ({'ah', 'euro', 'ou'} <= observed_all and bool(draw_refs & {'ah', 'ou'})):
+        return False
+    ah_line = f.get('ah_line_latest')
+    ah_shift = f.get('ah_line_shift')
+    dead_shallow = (_number(ah_line) and abs(ah_line) <= .25
+                    and (f.get('ah_unchanged') is True or (_number(ah_shift) and ah_shift <= 0)))
+    if not dead_shallow:
+        return False
+    draw_odds = f.get('draw_odds_top5')
+    dp_draw_full, dp_draw_3h = f.get('delta_p_draw_full'), f.get('delta_p_draw_3h')
+    draw_up = ((_number(dp_draw_full) and dp_draw_full > 0)
+               or (_number(dp_draw_3h) and dp_draw_3h > 0))
+    # Guard 1: Draw odds vacuum (>= 3.45 with no draw prob rise)
+    if _number(draw_odds) and draw_odds >= 3.45 and not draw_up:
+        return False
+    # Guard 2: Open high-scoring match (ou_line >= 3.0 without under cooling/protection)
+    ou_line, ou_under, ou_cool = f.get('ou_line'), f.get('ou_under_water'), f.get('ou_water_cooling')
+    if (_number(ou_line) and ou_line >= 3.0
+            and not ((_number(ou_under) and ou_under <= .88) or (_number(ou_cool) and ou_cool > 0))):
+        return False
+    # Guard 3: Strong shallow favorite protection with zero draw compression/rise
+    low_cnt, gap = f.get('ah_fav_low_water_count'), f.get('ah_fair_water_gap')
+    fav_full, fav_3h = f.get('delta_p_fav_full'), f.get('delta_p_fav_3h')
+    if (type(low_cnt) is int and low_cnt >= 5 and _number(gap) and gap < 0
+            and _number(fav_full) and fav_full > 0 and _number(fav_3h) and fav_3h > 0
+            and not (_number(draw_odds) and draw_odds <= 3.30) and not draw_up):
+        return False
+    snap = candidates.get('calibrated_draw')
+    return isinstance(snap, dict) and snap.get('consensus_ok') is True
+
+
+def _calibrated_draw_snapshot(x, state_path):
+    """Build deterministic causal VA + Mondrian + Bayesian consensus snapshot from local ledgers."""
+    data_dir = state_path.parent
+    conf_path = data_dir / 'conformal_calibration.jsonl'
+    bma_path = data_dir / 'bayesian_tracker.jsonl'
+    if not conf_path.is_file() or not bma_path.is_file():
+        return {'available': False, 'consensus_ok': False, 'reason': 'MISSING_LEDGER'}
+    cutoff = x['evidence_cutoff_at']
+    conf = ConformalEngine.predict_1x2(x['market_probs'], cutoff_time=cutoff, ledger_path=str(conf_path))
+    n_cal = int(conf.get('n_cal') or 0)
+    mondrian_alert = bool((conf.get('mondrian') or {}).get('draw_under_coverage_alert'))
+    va = conf.get('venn_abers') or {}
+    va_ok = (conf.get('status') == 'ok' and n_cal >= 50 and va.get('status') == 'ok'
+             and va.get('va_top1_class') == 'D' and bool(va.get('va_top1_vs_raw_top1_reversal')))
+    market_top = _top(x['market_probs'])
+    books = [b for b in (x.get('playbooks') or []) if isinstance(b, dict)
+             and clean_str(b.get('entity_id')).startswith('playbooks/')]
+    cids = list(dict.fromkeys(clean_str(b['entity_id']) for b in books))
+    bucket = next((clean_str(b.get('context_bucket')) for b in books if clean_str(b.get('context_bucket'))), None)
+    bma_ok, causal_rows, primary_seat, fav_healthy = False, 0, None, 0
+    if cids and bucket:
+        sel = BayesianTrackerEngine.select_playbooks(
+            candidate_ids=cids, context_bucket=bucket, cutoff_time=cutoff,
+            ledger_path=str(bma_path), mode='advisory_lookup', market_probs=x['market_probs'])
+        causal_rows = int(sel.get('causal_rows') or 0)
+        primary_seat = sel.get('primary_seat')
+        fb = sel.get('primary_feedback') or {}
+        draw_healthy = False
+        for b in books:
+            eid = clean_str(b['entity_id'])
+            info = fb.get(eid) or {}
+            post = info.get('single_1x2_posterior') or {}
+            healthy = post.get('advisory_status') == 'HEALTHY' and bool(info.get('beats_market_favorite'))
+            if b.get('direction') == 'D' and b.get('falsified') is False and healthy and eid == primary_seat:
+                draw_healthy = True
+            if b.get('direction') == market_top and b.get('falsified') is False and healthy:
+                fav_healthy += 1
+        bma_ok = (sel.get('status') == 'ok' and sel.get('cold_bucket') is False
+                  and causal_rows > 0 and draw_healthy and fav_healthy == 0)
+    consensus_ok = bool(va_ok and mondrian_alert and bma_ok)
+    return {'available': True, 'n_cal': n_cal, 'mondrian_draw_alert': mondrian_alert,
+            'va_top1_class': va.get('va_top1_class'), 'va_probs': va.get('va_calibrated_probs'),
+            'causal_rows': causal_rows, 'primary_seat': primary_seat, 'fav_healthy_count': fav_healthy,
+            'consensus_ok': consensus_ok}
+
+
+def _sharp_ah_reversal_flip(x, side, strategy):
+    """Allow LLM non-favorite flip when quarter-ball AH refuses upgrade & sharp books invert water."""
+    if side == _top(x['market_probs']):
+        return False
+    f, e = x['market_features'], x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    side_refs = _observed(e, e['cases'][side]['refs'], strategy)
+    if not ({'ah', 'euro', 'ou'} <= observed_all and bool(side_refs & {'ah', 'ou'})):
+        return False
+    ah_line, ah_shift = f.get('ah_line_latest'), f.get('ah_line_shift')
+    if not (_number(ah_line) and abs(abs(ah_line) - .25) <= 1e-9
+            and (_number(ah_shift) and ah_shift <= 0 or f.get('ah_unchanged') is True)):
+        return False
+    low_cnt, n_ah = f.get('ah_fav_low_water_count'), f.get('n_ah_books')
+    if not (type(low_cnt) is int and low_cnt <= 2 and _number(n_ah) and n_ah >= 5):
+        return False
+    fav_full = f.get('delta_p_fav_full')
+    if not (_number(fav_full) and fav_full >= .02):
+        return False
+    scissors = _number(f.get('sporttery_scissors_gap')) and f['sporttery_scissors_gap'] > 0
+    ou_cool = (_number(f.get('ou_water_cooling')) and f['ou_water_cooling'] >= .10
+               and _number(f.get('ou_under_water')) and f['ou_under_water'] <= .85)
+    if not (scissors or ou_cool):
+        return False
+    has_poh = any(
+        isinstance(b, dict)
+        and 'price-over-handicap' in clean_str(b.get('entity_id'))
+        and b.get('applicable') is True and b.get('falsified') is False
+        for b in (x.get('playbooks') or [])
+    )
+    return has_poh or (side == 'D' and scissors and ou_cool)
+
+
+def _physical_flip(x, side, candidates, strategy):
     f, e = x['market_features'], x['evidence']
     refs = e.get('abandonment_refs') or []
     gap = f.get('ah_fair_water_gap')
     easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav','delta_p_fav_full','delta_p_fav_3h'))
     no_defence = (type(f.get('ah_fav_low_water_count')) is int and f['ah_fav_low_water_count'] == 0
                   and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0)
-    if (isinstance(refs, list) and {'ah','euro'} <= set(refs) and set(refs) <= e['sources'].keys()
+    if (isinstance(refs, list) and set(refs) <= e['sources'].keys()
+            and {'ah','euro'} <= _observed(e, refs, strategy)
             and ((no_defence and (easing or (_number(gap) and gap > 0))) or (_number(gap) and gap >= .06))):
         return 'PHYSICAL_ABANDONMENT'
+    if strategy == STRATEGY and side == 'D' and _draw_protection_resonance(x, strategy):
+        return 'DRAW_PROTECTION_RESONANCE'
+    if strategy == STRATEGY and side == 'D' and _calibrated_draw_consensus(x, candidates, strategy):
+        return 'CALIBRATED_DRAW_CONSENSUS'
+    if strategy == STRATEGY and _sharp_ah_reversal_flip(x, side, strategy):
+        return 'SHARP_AH_REVERSAL_FLIP'
     healthy = {(d['entity_id'], d['direction'], d['evidence_ref'])
                for d in candidates.get('bma_playbooks', {}).get('diagnostics', [])
                if d.get('reason') == 'HEALTHY' and d.get('weight', 0) > 0 and d.get('log_odds_delta', 0) > 0}
     return next((b['entity_id'] for b in x['playbooks'] if b.get('direction') == side
                  and (b['entity_id'], side, b['evidence_ref']) in healthy
                  and b.get('applicable') is True and b.get('falsified') is False
-                 and b['evidence_ref'] in {e['sources'][k]['ref'] for k in e['cases'][side]['refs']}), None)
+                 and b['evidence_ref'] in {e['sources'][k]['ref'] for k in
+                                           _observed(e, e['cases'][side]['refs'], strategy)}), None)
 
 
 def _center(shift, cap):
@@ -126,7 +325,7 @@ def _apply(prior, shift):
     return [v / sum(values) for v in values]
 
 
-def _choose(x, probs, active, policy, candidates):
+def _choose(x, probs, active, policy, candidates, strategy):
     e, tier = x['evidence'], x['ah_tier']
     cases, order = e['cases'], e['order']
     market, candidate = _top(x['market_probs']), _top(probs)
@@ -140,18 +339,19 @@ def _choose(x, probs, active, policy, candidates):
             margin = policy.get('margins', {}).get(tier)
             if not _number(margin) or margin < 0 or max(probs) - sorted(probs)[1] < margin:
                 blocked.append('TIER_MARGIN')
-            if tier != 'even_shallow' and len(set(cases[candidate]['refs']) & (SOURCES - {'euro'})) < 2:
+            supports = _observed(e, cases[candidate]['refs'], strategy) & (SOURCES - {'euro'})
+            if tier != 'even_shallow' and len(supports) < 2:
                 blocked.append('SECOND_SUPPORT_REQUIRED')
         if not blocked:
             return candidate, 'arbiter_fused', ['VALIDATED_INCREMENT'], blocked
     primary = order[0]
-    code = 'INDEPENDENT_SUPPORT' if primary == market else _physical_flip(x, primary, candidates)
+    code = 'INDEPENDENT_SUPPORT' if primary == market else _physical_flip(x, primary, candidates, strategy)
     if not code:
         return None, None, [], blocked + ['MISSING_PHYSICAL_FLIP_PROOF']
     return primary, 'physical_evidence', [code], blocked
 
 
-def _combine(x, candidates, policy, omit=None):
+def _combine(x, candidates, policy, strategy, omit=None):
     p = x['market_probs']
     weights, cap = policy.get('weights', {}), policy.get('shift_cap', 0.)
     layers = {}
@@ -171,7 +371,7 @@ def _combine(x, candidates, policy, omit=None):
                             reason=item.get('reason'), source=item.get('source'), applied_shift=applied)
     delta = _center(total, cap) if any(total) else ZERO.copy()
     probs = _apply(p, delta)
-    return layers, probs, _choose(x, probs, any(delta), policy, candidates)
+    return layers, probs, _choose(x, probs, any(delta), policy, candidates, strategy)
 
 
 def _empty(reason):
@@ -181,13 +381,17 @@ def _empty(reason):
 
 def decide(inputs, candidates, policy, *, purpose):
     """Internal evaluation entry point. The public tool never accepts a policy or a score."""
+    return _decide(inputs, candidates, policy, purpose, STRATEGY)
+
+
+def _decide(inputs, candidates, policy, purpose, strategy):
     try:
-        error = _check(inputs)
+        error = _check(inputs, strategy)
         if error:
             return _empty(error)
         x = deepcopy(inputs)
         input_hash = digest(x)
-        layers, fused, (primary, source, reasons, blocks) = _combine(x, candidates, policy)
+        layers, fused, (primary, source, reasons, blocks) = _combine(x, candidates, policy, strategy)
         market = _top(x['market_probs'])
         evidence, risk = x['evidence'], x['risk']
         secondary = next((s for s in evidence['order'] if s != primary and not evidence['cases'][s]['falsified']), None)
@@ -196,7 +400,7 @@ def decide(inputs, candidates, policy, *, purpose):
         if not primary or not secondary:
             primary = secondary = source = None
         for name, layer in layers.items():
-            without = _combine(x, candidates, policy, name)[2][0] if layer['contributed'] else primary
+            without = _combine(x, candidates, policy, strategy, name)[2][0] if layer['contributed'] else primary
             layer.update(without_primary=without, changed_primary=bool(primary and without and primary != without),
                          blocked=bool(blocks and layer['contributed']))
         flip = primary != market if primary else None
@@ -207,7 +411,7 @@ def decide(inputs, candidates, policy, *, purpose):
                     and all(risk.get(k) is False for k in ('lineup_capped','cross_market_capped','conflict','exploration')))
         receipt = {k: x[k] for k in ('matchId','db_sha256','evidence_cutoff_at','market_source','market_probs')}
         receipt.update(status='verified' if primary else 'unverified', phase='prematch', purpose=purpose,
-                       strategy_version=STRATEGY, train_until=policy.get('train_until'),
+                       strategy_version=strategy, train_until=policy.get('train_until'),
                        qualification_version=policy.get('qualification_version'), inputs=x, input_sha256=input_hash,
                        market_top1=market, market_tie=x['market_probs'].count(max(x['market_probs'])) > 1,
                        fused_probs=fused, candidate_top1=_top(fused), candidate_tie=fused.count(max(fused)) > 1,
@@ -270,17 +474,26 @@ def arbitrate_primary_1x2(**inputs):
             policy = dict(weights={}, reason='INVALID_OR_STALE_PUBLICATION')
     else:
         policy = dict(weights={}, reason='NO_PUBLICATION')
+    if (not policy.get('weights') and inputs['evidence']['order'][0] == 'D'
+            and _top(inputs['market_probs']) != 'D'):
+        candidates = {**candidates, 'calibrated_draw': _calibrated_draw_snapshot(inputs, state_path)}
     return decide(inputs, candidates, policy, purpose='production')
 
 
 def verify_receipt(receipt, **expected):
     """Verify a stored result without loading a newer model. The host separately matches the actual call."""
+    return _verify_receipt(receipt, expected, historical=False)
+
+
+def _verify_receipt(receipt, expected, *, historical):
     if not isinstance(receipt, dict):
         return ['MISSING_ARBITER_RECEIPT']
     try:
         r, x = receipt, receipt['inputs']
+        version = r['strategy_version']
         if (r['status'] != 'verified' or r['purpose'] != 'production' or r['phase'] != 'prematch'
-                or r['strategy_version'] != STRATEGY or _check(x)):
+                or (version != STRATEGY and not (historical and version in LEGACY_STRATEGIES))
+                or _check(x, version)):
             return ['INVALID_ARBITER_SCOPE']
         if (digest(x) != r['input_sha256'] or digest({k:v for k,v in r.items() if k != 'result_sha256'}) != r['result_sha256']):
             return ['ARBITER_DIGEST_MISMATCH']
@@ -303,13 +516,13 @@ def verify_receipt(receipt, **expected):
                     or not any(r['layers'][k]['authorized'] and r['layers'][k]['contributed'] for k in LAYERS)):
                 return ['INVALID_QUANTITATIVE_AUTHORITY']
         elif (r['primary_source'] != 'physical_evidence' or primary != x['evidence']['order'][0]
-              or (r['flipped_from_market'] and not _physical_flip(x, primary, r['candidates']))):
+              or (r['flipped_from_market'] and not _physical_flip(x, primary, r['candidates'], version))):
             return ['INVALID_PHYSICAL_AUTHORITY']
         if r['policy'].get('weights'):
             from .qualification import valid_grant
-            if not valid_grant(r['policy'], x['evidence_cutoff_at']):
+            if not valid_grant(r['policy'], x['evidence_cutoff_at'], strategy_version=version):
                 return ['INVALID_QUANTITATIVE_AUTHORITY']
-        if r != decide(x, r['candidates'], r['policy'], purpose='production'):
+        if r != _decide(x, r['candidates'], r['policy'], 'production', version):
             return ['ARBITER_RESULT_MISMATCH']
     except (KeyError, IndexError, TypeError, ValueError, OverflowError, AttributeError):
         return ['MALFORMED_ARBITER_RECEIPT']
@@ -337,8 +550,9 @@ def settlement_decision(mid, ms, ca_picks):
     r = dec['primary_arbiter']
     if (str(ident.get('matchId')) != str(mid) or first != picked or second != next_pick or not first or not second
             or (ref.get('research') or {}).get('analysis_phase') != 'prematch'
-            or verify_receipt(r, matchId=str(mid), db_sha256=ref.get('db_sha256'),
-                              evidence_cutoff_at=ref.get('odds_cutoff'), kickoff_at=ident.get('kickoffTime'))):
+            or _verify_receipt(r, dict(matchId=str(mid), db_sha256=ref.get('db_sha256'),
+                                      evidence_cutoff_at=ref.get('odds_cutoff'), kickoff_at=ident.get('kickoffTime')),
+                               historical=True)):
         return missing
     delivery = ms.get('primary_delivery') or {}
     if (not isinstance(delivery, dict) or not _text(dec.get('arbiter_call_id'))
@@ -346,4 +560,8 @@ def settlement_decision(mid, ms, ca_picks):
             or first != r['recommended_primary'] or second != r['recommended_secondary']
             or _side(delivery.get('primary')) != first or _side(delivery.get('secondary')) != second):
         return missing
+    if r['strategy_version'] != LEGACY_STRATEGY:
+        issued = instant(delivery.get('published_at'))
+        if not issued or not instant(ref['odds_cutoff']) <= issued < instant(ident['kickoffTime']):
+            return missing
     return dict(status='verified', primary=first, secondary=second, receipt=r)

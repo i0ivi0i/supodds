@@ -43,6 +43,9 @@ def card_sample(card, result_time):
     row = dict(match_id=mid, sales_date=day, kickoff_at=ko.isoformat(), cutoff_time=cutoff.isoformat(),
                result_available_at=result_time, outcome=outcome, probs=r.get('market_probs', market),
                settlement_status=fact['status'], actual_1x2_primary=fact['primary'])
+    if ms.get('_result_source'):
+        row['result_source'] = ms['_result_source']
+        row['source_card'] = f'data/{day}/cards/{mid}.yaml'
     if r:
         for key in ('strategy_version', 'input_sha256', 'inputs', 'result_sha256', 'fused_probs',
                     'primary_source', 'high_conviction_eligible', 'layers', 'blocked_reasons'):
@@ -63,6 +66,11 @@ def source_error(row, path, feature):
         return 'MISSING_PINNACLE'
     if feature['market_probs'] != x['market_probs']:
         return 'PRIOR_MISMATCH'
+    # Audit the frozen observations too. Counts and missingness can change a
+    # three-way comparison even when the numerical model vector is identical.
+    if (row.get('strategy_version') != a.LEGACY_STRATEGY
+            and x['market_features'] != feature.get('raw_tri_market_features')):
+        return 'FEATURE_MISMATCH'
     expected = vectorize_market_features(x['market_features'], 14, x['market_probs'])
     if any(u != v and (None in (u, v) or abs(u-v) >= 1e-9) for u,v in zip(expected,feature['vector_14'])):
         return 'FEATURE_MISMATCH'
@@ -201,16 +209,33 @@ def summarize(pairs):
         corp=pred if n else None, market_corp=market if n else None, by_day=blocks, paired_rate_ci95=ci)
 
 
-def register(development, *, as_of, detectable_gain):
-    """Predeclare future whole-day windows using development sales-day variation, 95% CI and 80% power."""
-    rows, _ = _prepare(development)
-    cutoff = instant(as_of)
+def _development(rows, cutoff):
     rows = [r for r in rows if history_visible(r, cutoff) and r.get('actual_1x2_primary') in CLASSES]
     daily = defaultdict(list)
     for r in rows:
         top = a._top(r['inputs']['market_probs'])
         daily[r['sales_date']].append(int(r['actual_1x2_primary']==r['outcome']) - int(top==r['outcome']))
-    if len(daily) < 2 or not 0 < detectable_gain < 1:
+    return rows, daily
+
+
+def _registration_status(rows, cutoff, schedule):
+    if schedule and cutoff and cutoff < _at_day(schedule['expires']):
+        return dict(status='FROZEN', reason='WINDOW_ALREADY_REGISTERED', expires=schedule['expires'])
+    _, daily = _development(rows, cutoff)
+    if len(daily) < 2:
+        reason = 'INSUFFICIENT_DEVELOPMENT'
+    elif not stdev(mean(v) for v in daily.values()):
+        reason = 'NO_DEVELOPMENT_VARIATION'
+    else:
+        reason = 'DETECTABLE_GAIN_REQUIRED'
+    return dict(status='EXPIRED' if schedule else 'UNREGISTERED', reason=reason, development_days=len(daily))
+
+
+def register(development, *, as_of, detectable_gain):
+    """Predeclare future whole-day windows using development sales-day variation, 95% CI and 80% power."""
+    cutoff = instant(as_of)
+    rows, daily = _development(_prepare(development)[0], cutoff)
+    if len(daily) < 2 or not a._number(detectable_gain) or not 0 < detectable_gain < 1:
         return None
     sd = stdev(mean(v) for v in daily.values())
     if not sd:
@@ -237,12 +262,12 @@ def register(development, *, as_of, detectable_gain):
     return schedule
 
 
-def _registered(schedule):
+def _registered(schedule, *, strategy_version=None):
     try:
         s = schedule
         days = [date.fromisoformat(s[k]) for k in ('start','singles_end','combo_end','expires')]
         return (s['schedule_sha256'] == a.digest(_unsigned(s, 'schedule_sha256'))
-                and s['strategy_version'] == a.STRATEGY and s['update'] == 'expanding_embargo_3h'
+                and s['strategy_version'] == (strategy_version or a.STRATEGY) and s['update'] == 'expanding_embargo_3h'
                 and instant(s['frozen_at']).astimezone(BJ_TZ).date() < days[0]
                 and all(l < r for l,r in zip(days, days[1:])) and type(s['needed']) is int and s['needed'] > 0
                 and 0 < s['detectable_gain'] < 1 and s['development_sd'] > 0 and len(s['development_sha256']) == 64
@@ -387,7 +412,8 @@ def evaluate(rows, *, n_wf, schedule=None, min_train=MIN_TRAIN, as_of=None):
     return dict(n_wf=n_wf, tracks=tracks, folds=folds, gate=gate, qualification=grades, enabled=list(enabled),
         schedule=config, coverage=dict(verified=len(data),rejected=gaps,common=len(set.intersection(*sets)),
             candidates={k:dict(activity[k],unavailable=dict(unavailable[k])) for k in activity},
-            missing_registration=not registered, cold_start=sum(f['n_test'] for f in folds if f['fit_status']=='cold_start')),
+            registration=_registration_status(data, now, config), missing_registration=not registered,
+            cold_start=sum(f['n_test'] for f in folds if f['fit_status']=='cold_start')),
         calibration=calibration, history=history)
 
 
@@ -413,13 +439,13 @@ def _grant(report, upper, stamp, generation):
     return policy
 
 
-def valid_grant(policy, cutoff):
+def valid_grant(policy, cutoff, *, strategy_version=None):
     try:
         p, now = policy, instant(cutoff)
         names = set(p['weights'])
         s, issued = p['schedule'], instant(p['issued_at'])
-        if (not names or not names <= set(a.LAYERS) or p['strategy_version'] != a.STRATEGY
-                or not _registered(s) or not issued or not now or not instant(p['train_until'])
+        if (not names or not names <= set(a.LAYERS) or p['strategy_version'] != (strategy_version or a.STRATEGY)
+                or not _registered(s, strategy_version=strategy_version) or not issued or not now or not instant(p['train_until'])
                 or not (_at_day(s['combo_end' if len(names)>1 else 'singles_end']) <= issued <= now < _at_day(s['expires']))
                 or instant(p['train_until']) > issued-HISTORY_EMBARGO or len(p['generation']) != 64
                 or p['qualification_version'] != a.digest(_unsigned(p,'qualification_version'))
@@ -439,10 +465,10 @@ def valid_grant(policy, cutoff):
         return False
 
 
-def current_snapshot(state, cutoff):
+def _snapshot(state, cutoff, strategy):
     try:
         pub = state['publication']
-        if (state['version'] != 3 or pub['strategy_version'] != a.STRATEGY
+        if (state['version'] != 3 or pub['strategy_version'] != strategy
                 or state['state_sha256'] != a.digest(_unsigned(state,'state_sha256'))
                 or not instant(pub['as_of']) <= instant(cutoff)
                 or (pub['train_until'] and instant(pub['train_until']) > instant(pub['as_of'])-HISTORY_EMBARGO)):
@@ -450,6 +476,10 @@ def current_snapshot(state, cutoff):
         return pub
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
         return None
+
+
+def current_snapshot(state, cutoff):
+    return _snapshot(state, cutoff, a.STRATEGY)
 
 
 def validated_policy(state, cutoff):
@@ -485,7 +515,8 @@ def _publish(state, records, state_path, features):
             raise
 
 
-def refresh_state(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=None, return_report=False):
+def _publication_candidate(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=None, exclusions=None):
+    """Build and verify the next pair entirely in memory, including its original generation."""
     state_path, feature_path = Path(state_path), Path(feature_path)
     now = instant(as_of)
     if not now or state_path.resolve() == feature_path.resolve():
@@ -495,14 +526,20 @@ def refresh_state(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=
         raise ValueError('Unreadable publication')
     old = old or {}
     prior = current_snapshot(old,as_of)
+    migrating = False
+    if old.get('publication') and not prior:
+        legacy = getattr(a, 'LEGACY_STRATEGY', 'primary-1x2-v1')
+        if legacy != a.STRATEGY:
+            prior = _snapshot(old,as_of,legacy)
+            migrating = bool(prior)
     if old.get('publication') and not prior:
         raise ValueError('Invalid or later publication')
     if prior:
         persisted, error = load_ledger(feature_path)
-        if (error or not feature_path.is_file() or a.digest([persisted, prior['train_until'], prior['schedule'], a.STRATEGY])
+        if (error or not feature_path.is_file() or a.digest([persisted, prior['train_until'], prior['schedule'], prior['strategy_version']])
                 != prior['generation']):
             raise ValueError('Feature generation does not match published state')
-    previous = (prior or {}).get('schedule')
+    previous = None if migrating else (prior or {}).get('schedule')
     if previous and (schedule is None or now < _at_day(previous['expires'])):
         if schedule and schedule != previous:
             raise ValueError('Frozen evaluation window cannot be changed')
@@ -511,24 +548,29 @@ def refresh_state(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=
         if (not _registered(schedule) or instant(schedule['frozen_at']) != now
                 or schedule != register(rows, as_of=as_of, detectable_gain=schedule['detectable_gain'])):
             raise ValueError('Registration must be computed now from observed development batches')
-    data, _ = _prepare(rows)
+    # Repair exclusions apply to fitting, evaluation and derived fields only.
+    # Preserve rejected records unchanged in the feature ledger.
+    review = [dict(r, source_error=exclusions[i]) if i in exclusions else r
+              for i, r in enumerate(rows)] if exclusions else rows
+    data, _ = _prepare(review)
     train = [r for r in data if history_visible(r,now)]
-    report = evaluate(rows,n_wf=len(data) if n_wf is None else n_wf,schedule=schedule,as_of=as_of)
+    report = evaluate(review,n_wf=len(data) if n_wf is None else n_wf,schedule=schedule,as_of=as_of)
     upper = max((instant(r['result_available_at']) for r in train),default=None)
     upper = upper.isoformat() if upper else None
     model = _fit(train,MIN_TRAIN)
     times = {r['match_id']:r for r in report['calibration'] if r['score_source']=='residual'}
     records = []
-    for r in sorted(rows,key=lambda r:(r.get('sales_date',''),str(r.get('match_id','')))):
-        if _reason(r):
+    for r, checked in zip(rows, review):
+        if _reason(checked):
             records.append(r)
             continue
         x = r['inputs']
         records.append(dict(r,vector_14=vectorize_market_features(x['market_features'],14,x['market_probs']),
                             oos_residual=times.get(r['match_id'])))
+    records.sort(key=lambda r:(r.get('sales_date',''),str(r.get('match_id',''))))
     generation = a.digest([records,upper,report['schedule'],a.STRATEGY])
     if prior and prior['generation']==generation and prior['as_of']==as_of and prior['n_wf']==report['n_wf']:
-        return report if return_report else old
+        return old, records, report, False
     policy = _grant(report,upper,as_of,generation)
     pub = {k:report[k] for k in ('gate','qualification','coverage','schedule','n_wf','calibration','history','tracks')}
     pub.update(strategy_version=a.STRATEGY,generation=generation,train_until=upper,as_of=as_of,policy=policy)
@@ -540,5 +582,12 @@ def refresh_state(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=
     state['state_sha256'] = a.digest(state)
     if report['gate']==ACTIVE and not validated_policy(state,as_of):
         raise ValueError('Inconsistent qualification')
-    _publish(state,records,state_path,feature_path)
+    return state, records, report, True
+
+
+def refresh_state(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=None, return_report=False, exclusions=None):
+    state, records, report, changed = _publication_candidate(
+        rows,state_path,feature_path,as_of=as_of,schedule=schedule,n_wf=n_wf,exclusions=exclusions)
+    if changed:
+        _publish(state,records,Path(state_path),Path(feature_path))
     return report if return_report else state

@@ -15,10 +15,12 @@ from .common import (
     BJ_TZ,
     _is_strict_finite_number,
     _is_truthy_flag,
+    apply_result_floor,
     atomic_write_ledger as _atomic_write_ledger,
     beta_ppf,
     clamp_prob,
     clean_str,
+    first_result_rows,
     first_result_times,
     history_visible,
     instant,
@@ -177,7 +179,18 @@ class BayesianTrackerEngine:
 
     @classmethod
     def _filter_causal_rows(cls, rows: List[Dict[str, Any]], cutoff_dt: datetime) -> List[Dict[str, Any]]:
-        return [row for row in rows if isinstance(row, dict) and history_visible(row, cutoff_dt)]
+        return [row for row in rows if isinstance(row, dict) and history_visible(row, cutoff_dt)
+                and cls._history_exclusion(row) is None]
+
+    @staticmethod
+    def _history_exclusion(row: dict) -> Optional[str]:
+        if row.get('applicable', True) is not True:
+            return 'INAPPLICABLE'
+        if row.get('falsified', False) is not False:
+            return 'FALSIFIED'
+        if row.get('settlement_status', 'verified') != 'verified':
+            return 'UNVERIFIED'
+        return None
 
     @classmethod
     def _validate_optional_context_bucket(
@@ -394,8 +407,6 @@ class BayesianTrackerEngine:
                 key = (clean_str(row.get("match_id")), eid)
                 if (not eid or not eid.startswith("playbooks/") or row.get("entity_type", "playbook") != "playbook"
                         or not version or (eid, version) not in versions or row.get("strategy_version") != strategy_version
-                        or row.get("applicable", True) is not True or row.get("falsified", False) is not False
-                        or row.get("settlement_status", "verified") != "verified"
                         or direction not in cls._SINGLE_1X2_DIRS or not key[0] or key in seen
                         or type(row.get("hit")) is not int or row["hit"] not in (0, 1)
                         or cls.clamp_baseline(row.get("p_baseline"))[1]):
@@ -552,7 +563,7 @@ class BayesianTrackerEngine:
             (clean_str(r.get("match_id")), cls.normalize_entity_id(r.get("entity_id")) or clean_str(r.get("entity_id"))): r
             for r in existing
         }
-        first_seen = first_result_times(existing)
+        first_seen = first_result_rows(existing)
         accepted: List[Dict[str, Any]] = []
         skipped: List[Dict[str, str]] = []
         for idx, rec in enumerate(records):
@@ -598,8 +609,6 @@ class BayesianTrackerEngine:
             if rec.get("result_available_at") is not None and (not result or result < ko_dt):
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": "INVALID_RESULT_AVAILABLE_AT"})
                 continue
-            if result and mid in first_seen and result < instant(first_seen[mid]):
-                result = instant(first_seen[mid])
             if expected_type in ("engine", "portfolio"):
                 error = cls._engine_error(rec) if expected_type == "engine" else cls._portfolio_error(norm_eid, rec)
                 if error:
@@ -656,23 +665,26 @@ class BayesianTrackerEngine:
                 observation_role=obs_role,
             )
             row_obj["result_available_at"] = result.astimezone(BJ_TZ).isoformat() if result else None
-            metadata = ("strategy_version", "playbook_version", "evidence_ref", "applicable", "falsified",
+            metadata = ("strategy_version", "input_sha256", "result_sha256", "playbook_version",
+                        "evidence_ref", "applicable", "falsified",
                         "settlement_status", "market_top1", "primary_source", "flipped_from_market",
-                        "high_conviction_eligible", "market_probs", "fused_probs", "recommended_primary")
+                        "high_conviction_eligible", "market_probs", "fused_probs", "recommended_primary", "result_source", "outcome")
             if expected_type == "engine":
                 metadata += cls.ENGINE_FLAGS + ("candidate_top1", "without_primary")
             row_obj.update({k: rec[k] for k in metadata if k in rec})
+            apply_result_floor(row_obj, result, first_seen.get(mid))
             prior = observations.get((mid, norm_eid))
             if prior is not None:
                 reason = "DUPLICATE_OBSERVATION"
-                # A retry can observe the same outcome later. All other frozen fields must agree.
+                # Earlier ledgers did not store receipt digests. Never rewrite them on retry.
                 if expected_type == "engine" and any(prior.get(k) != row_obj.get(k)
-                        for k in prior.keys() | row_obj.keys() if k != "result_available_at"):
+                        for k in prior.keys() | row_obj.keys() if k != "result_available_at"
+                        and not (k in ("input_sha256", "result_sha256") and k not in prior)):
                     reason = "ENGINE_OBSERVATION_CONFLICT"
                 skipped.append({"match_id": mid, "entity_id": norm_eid, "reason": reason})
                 continue
             if result:
-                first_seen.setdefault(mid, row_obj["result_available_at"])
+                first_seen.setdefault(mid, row_obj)
             observations[mid, norm_eid] = row_obj
             accepted.append(row_obj)
 
@@ -1320,8 +1332,12 @@ class BayesianTrackerEngine:
                     ah_tier_and_refund=enrich_ah_regime(clean_str(regime.get("ah_tier_and_refund")),
                                                         clean_str(td.get("margin"))),
                     context_bucket=ws.get("context_bucket"), settlement_status=fact["status"])
+        base.update(outcome=outcome)
+        if ms.get('_result_source'):
+            base['result_source'] = ms['_result_source']
         if receipt:
-            base.update({k: receipt.get(k) for k in ("strategy_version", "market_probs", "market_top1", "fused_probs",
+            base.update({k: receipt.get(k) for k in ("strategy_version", "input_sha256", "result_sha256",
+                                                    "market_probs", "market_top1", "fused_probs",
                                                     "flipped_from_market", "primary_source", "high_conviction_eligible")})
             base["recommended_primary"] = fact["primary"]
             norm_p, error = normalize_probs(receipt.get("market_probs"))

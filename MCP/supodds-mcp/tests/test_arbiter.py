@@ -8,6 +8,34 @@ from arbiter_samples import request
 from engines import arbiter as a
 
 
+@pytest.mark.parametrize('invalid', ['no_comparison', 'wrong_pair', 'missing_trigger', 'bare_veto',
+                                     'wrong_case', 'foreign_ref', 'unranked_veto'])
+def test_boundary_needs_a_real_comparison_and_local_counterproof(invalid):
+    x = request()
+    e = x['evidence']
+    d, away = e['cases']['D'], e['cases']['A']
+    if invalid == 'no_comparison': d.pop('over', None)
+    if invalid == 'wrong_pair': d['over'] = 'H'
+    if invalid == 'missing_trigger': d['swap_if'] = ' '
+    if invalid == 'bare_veto': away['falsified'] = True
+    if invalid == 'wrong_case': away.update(falsified=True, counter_ref=e['sources']['fitness']['ref'])
+    if invalid == 'foreign_ref': e['sources']['ah']['ref'] = '9999999/ah/7'
+    if invalid == 'unranked_veto': d.update(falsified=True, counter_ref=e['sources']['ou']['ref'])
+    assert a.decide(x, {}, {}, purpose='production')['status'] == 'unverified'
+
+
+@pytest.mark.parametrize('order', ['HDA','HAD','DHA','DAH','AHD','ADH'])
+def test_each_side_can_compete_at_the_boundary(order):
+    x = request(order=order)
+    e = x['evidence']
+    last = e['cases'][order[2]]
+    last.update(falsified=True, counter_ref=e['sources'][last['refs'][0]]['ref'])
+    r = a.decide(x, {}, {}, purpose='production')
+    assert (r['recommended_primary'], r['recommended_secondary']) == tuple(order[:2])
+    assert not a.verify_receipt(r)
+    assert r['strategy_version'] == a.STRATEGY
+
+
 def test_same_prior_is_not_a_recommendation():
     h = a.arbitrate_primary_1x2(**request())
     d = a.arbitrate_primary_1x2(**request(order='DHA'))
@@ -104,6 +132,45 @@ def test_missing_candidate_has_no_authority():
     assert not r['layers']['residual']['authorized']
 
 
+def test_missing_observation_cannot_be_used_as_zero_or_as_counterproof():
+    x = request(order='DHA')
+    x['market_features']['missing_features'] = ['ah_fav_low_water_count']
+    assert a.decide(x, {}, {}, purpose='production')['status'] == 'unverified'
+    x = request()
+    e = x['evidence']
+    e['sources']['ah']['missing'] = True
+    e['cases']['A'].update(refs=['fitness', 'ah'], falsified=True, counter_ref=e['sources']['ah']['ref'])
+    result = a.decide(x, {}, {}, purpose='production')
+    assert result['blocked_reasons'] == ['UNVERIFIED_COUNTER_A']
+
+
+def test_missing_sources_cannot_authorize_physical_or_quantitative_flips():
+    x = request(order='DHA')
+    x['evidence']['sources']['euro']['missing'] = True
+    assert a.decide(x, {}, {}, purpose='production')['status'] == 'unverified'
+    x = request()
+    x['ah_tier'] = 'deep'
+    x['market_features']['ah_line_latest'] = 1.5
+    x['evidence']['sources']['ou']['missing'] = True
+    policy = dict(weights={'residual': 1.}, shift_cap=.6, margins={'deep': .01})
+    candidate = dict(residual={'available': True, 'shift': [-.1, .1, 0.]})
+    result = a.decide(x, candidate, policy, purpose='shadow')
+    assert result['recommended_primary'] == 'H'
+    assert 'SECOND_SUPPORT_REQUIRED' in result['blocked_reasons']
+
+
+def test_missing_source_can_be_declared_but_not_activate_a_playbook():
+    x = request()
+    source = x['evidence']['sources']['ou']
+    source['missing'] = True
+    x['playbooks'] = [dict(entity_id='playbooks/alpha.md', version='v1', direction='D',
+        applicable=False, falsified=False, evidence_ref=source['ref'], not_check='缺测',
+        as_of=x['evidence_cutoff_at'], context_bucket='top5:even_shallow')]
+    assert a.decide(x, {}, {}, purpose='shadow')['status'] == 'verified'
+    x['playbooks'][0]['applicable'] = True
+    assert a.decide(x, {}, {}, purpose='shadow')['status'] == 'unverified'
+
+
 def test_delivery_bound_to_actual_recommendation():
     from engines.common import deliveries
     text = '## 推荐\n| 周一001 12:00 | 主 vs 客 | **胜** / 平 <!-- primary:1234567 call_1 ' + 'a'*64 + ' --> | x | x | x | x | x |\n'
@@ -112,3 +179,190 @@ def test_delivery_bound_to_actual_recommendation():
     assert not deliveries(text.replace('## 推荐','## 赛后复盘'))
     assert not deliveries(text+text)
     assert not deliveries(text.replace('**胜** / 平','平 / 平'))
+
+
+def test_draw_protection_resonance_allows_dead_shallow_and_high_water_draw_flips():
+    # Case 1: Dead-shallow level line with 7/7 fav low water refusing to upgrade + draw compression + low O/U
+    x = request(probs=[.325, .305, .370], order='DAH')
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=7,
+                                n_ah_books=7, draw_odds_top5=3.10, ou_line=2.5, ou_under_water=0.83)
+    r = a.arbitrate_primary_1x2(**x)
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'A')
+    assert r['primary_source'] == 'physical_evidence'
+    assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+    assert not a.verify_receipt(r, **x)
+
+    # Case 2: High-water refusal + draw compression (no abandonment_refs required when resonance holds)
+    x2 = request(probs=[.43, .29, .28], order='DHA')
+    x2['evidence']['abandonment_refs'] = []
+    x2['market_features'].update(ah_line_latest=-0.25, ah_unchanged=True, ah_fav_low_water_count=0,
+                                 n_ah_books=7, delta_p_fav_full=-0.108, delta_p_draw_full=0.025,
+                                 draw_odds_top5=3.15, ou_line=2.5, ou_under_water=0.92)
+    r2 = a.arbitrate_primary_1x2(**x2)
+    assert r2['status'] == 'verified'
+    assert r2['recommended_primary'] == 'D'
+    assert r2['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+
+
+def test_draw_protection_blocks_vacuum_and_mid_deep_defoaming():
+    # Negative 1: Draw odds vacuum (>= 3.45, no draw prob rise) -> must reject
+    vac = request(probs=[.37, .27, .36], order='DHA')
+    vac['evidence']['abandonment_refs'] = []
+    vac['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=6,
+                                  n_ah_books=7, draw_odds_top5=3.49, delta_p_draw_full=0.0,
+                                  delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.84)
+    assert a.arbitrate_primary_1x2(**vac)['status'] == 'unverified'
+
+    # Negative 2: Mid/deep line holding with multi-book favorite low water (defoaming != abandonment) -> must reject
+    def_x = request(probs=[.54, .24, .22], order='DHA')
+    def_x['ah_tier'] = 'mid'
+    def_x['evidence']['abandonment_refs'] = []
+    def_x['market_features'].update(ah_line_latest=-0.75, ah_line_shift=-0.25, ah_unchanged=False,
+                                    ah_fav_low_water_count=5, n_ah_books=7, delta_p_fav_full=-0.086,
+                                    draw_odds_top5=3.20, delta_p_draw_full=0.02, ou_line=2.5, ou_under_water=0.84)
+    assert a.arbitrate_primary_1x2(**def_x)['status'] == 'unverified'
+
+
+def test_legacy_v2_receipt_remains_historically_verifiable():
+    x = request(order='DHA')
+    v2 = a._decide(x, {}, {}, 'production', 'primary-1x2-v2')
+    assert v2['status'] == 'verified' and v2['strategy_version'] == 'primary-1x2-v2'
+    assert a._verify_receipt(v2, {}, historical=True) == []
+    assert a.verify_receipt(v2) == ['INVALID_ARBITER_SCOPE']
+
+
+def test_calibrated_draw_consensus_grants_primary_on_shallow_and_blocks_mid_deep():
+    # Positive: shallow dead line + VA/Mondrian/Bayesian consensus -> CALIBRATED_DRAW_CONSENSUS verified
+    x = request(probs=[.368, .282, .350], order='DHA')
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=6,
+                                n_ah_books=7, draw_odds_top5=3.44, ou_line=2.5, ou_under_water=0.98)
+    cands = {'calibrated_draw': {'available': True, 'n_cal': 123, 'mondrian_draw_alert': True,
+                                 'va_top1_class': 'D', 'causal_rows': 309,
+                                 'primary_seat': 'playbooks/draw-compression-lock.md',
+                                 'fav_healthy_count': 0, 'consensus_ok': True}}
+    r = a.decide(x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'H')
+    assert r['flip_reason_codes'] == ['CALIBRATED_DRAW_CONSENSUS']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: consensus_ok=False -> blocked
+    bad_c = {'calibrated_draw': {**cands['calibrated_draw'], 'consensus_ok': False}}
+    assert a.decide(x, bad_c, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: mid/deep line (-0.75) must NOT trigger CALIBRATED_DRAW_CONSENSUS
+    mid_x = request(probs=[.54, .24, .22], order='DHA')
+    mid_x['ah_tier'] = 'mid'
+    mid_x['evidence']['abandonment_refs'] = []
+    mid_x['market_features'].update(ah_line_latest=-0.75, ah_unchanged=True, ah_fav_low_water_count=5,
+                                    n_ah_books=7, draw_odds_top5=3.44, ou_line=2.5, ou_under_water=0.98)
+    assert a.decide(mid_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: Guard 1 - draw odds vacuum (>=3.45, no draw prob rise) -> blocked
+    vac_x = request(probs=[.368, .282, .350], order='DHA')
+    vac_x['evidence']['abandonment_refs'] = []
+    vac_x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=3,
+                                    n_ah_books=7, draw_odds_top5=3.60, delta_p_draw_full=0.0,
+                                    delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.92)
+    assert a.decide(vac_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 4: Guard 2 - open high-scoring match (ou_line>=3.0, non-under) -> blocked
+    ou_x = request(probs=[.368, .282, .350], order='DHA')
+    ou_x['evidence']['abandonment_refs'] = []
+    ou_x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=3,
+                                   n_ah_books=7, draw_odds_top5=3.40, delta_p_draw_3h=0.005,
+                                   ou_line=3.0, ou_under_water=0.96, ou_water_cooling=-0.10)
+    assert a.decide(ou_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 5: Guard 3 - strong shallow favorite protection with zero draw compression/rise -> blocked
+    fav_x = request(probs=[.42, .28, .30], order='DHA')
+    fav_x['evidence']['abandonment_refs'] = []
+    fav_x['market_features'].update(ah_line_latest=-0.25, ah_unchanged=True, ah_fav_low_water_count=6,
+                                    ah_fair_water_gap=-0.05, delta_p_fav_full=0.02, delta_p_fav_3h=0.015,
+                                    n_ah_books=7, draw_odds_top5=3.40, delta_p_draw_full=-0.005,
+                                    delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.92)
+    assert a.decide(fav_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_sharp_ah_reversal_flip_allows_quarter_ball_inversion_and_blocks_normal_favorites():
+    # Positive: quarter-ball holding + <=2/7 fav low water + euro surge + scissors/under cooling + POH
+    x = request(probs=[.32, .24, .44], order='DHA')
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(ah_line_latest=0.25, ah_line_shift=0.0, ah_unchanged=False,
+                                ah_fav_low_water_count=2, n_ah_books=7, ah_fair_water_gap=-0.068,
+                                delta_p_fav_full=0.029, sporttery_scissors_gap=0.054,
+                                draw_odds_top5=4.02, ou_line=3.75, ou_under_water=0.84, ou_water_cooling=0.145)
+    x['playbooks'] = [dict(entity_id='playbooks/price-over-handicap.md', version='v1', direction='D',
+                           applicable=True, falsified=False, evidence_ref=x['evidence']['sources']['ah']['ref'],
+                           not_check='平博皇冠平半倒挂给受让低水', as_of=x['evidence_cutoff_at'],
+                           context_bucket='top5:even_shallow')]
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'H')
+    assert r['flip_reason_codes'] == ['SHARP_AH_REVERSAL_FLIP']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: favorite holds >= 3/7 low water -> must block
+    x_low3 = request(probs=[.32, .24, .44], order='DHA')
+    x_low3['evidence']['abandonment_refs'] = []
+    x_low3['market_features'].update(x['market_features'], ah_fav_low_water_count=3)
+    x_low3['playbooks'] = x['playbooks']
+    assert a.decide(x_low3, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: upgraded to -0.5 -> must block
+    x_half = request(probs=[.32, .24, .44], order='DHA')
+    x_half['evidence']['abandonment_refs'] = []
+    x_half['market_features'].update(x['market_features'], ah_line_latest=0.5, ah_line_shift=0.25)
+    x_half['playbooks'] = x['playbooks']
+    assert a.decide(x_half, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: dropped to level 0.0 -> not quarter-ball lock, SHARP_AH_REVERSAL_FLIP does not fire
+    x_lvl = request(probs=[.32, .24, .44], order='DHA')
+    x_lvl['evidence']['abandonment_refs'] = []
+    x_lvl['market_features'].update(x['market_features'], ah_line_latest=0.0, ah_line_shift=-0.25)
+    x_lvl['playbooks'] = x['playbooks']
+    assert a.decide(x_lvl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_deep_downgrade_low_water_bait_exempts_draw_protection_and_guards_normal_debubbling():
+    # Positive: -1.0 -> -0.75 downgrade with 7/7 low water + sharp-led fav crash + draw rise (>=+1pp) + O/U cooling
+    x = request(probs=[.5915, .2146, .1939], order='DHA')
+    x['ah_tier'] = 'mid'
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(
+        ah_line_open=-1.0, ah_line_latest=-0.75, ah_line_shift=-0.25, ah_unchanged=False,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.038,
+        delta_p_fav_full=-0.0402, lead_lag_gap=-0.0295, delta_p_draw_full=0.0166, delta_p_draw_3h=0.006,
+        draw_odds_top5=4.23, ou_line=3.25, ou_under_water=0.83, ou_water_cooling=0.20,
+        sporttery_scissors_gap=0.0136,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'H')
+    assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: mild -1.0 -> -0.75 de-bubbling (no draw surge / no O/U cooling) -> blocked
+    x_mild = request(probs=[.5915, .2146, .1939], order='DHA')
+    x_mild['ah_tier'] = 'mid'
+    x_mild['evidence']['abandonment_refs'] = []
+    x_mild['market_features'].update(x['market_features'], delta_p_fav_full=-0.02, delta_p_draw_full=0.008,
+                                     ou_water_cooling=0.04, ou_under_water=0.92)
+    assert a.decide(x_mild, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: steady -0.75 -> -0.75 (not downgraded from >= 1.0) -> blocked
+    x_steady = request(probs=[.5915, .2146, .1939], order='DHA')
+    x_steady['ah_tier'] = 'mid'
+    x_steady['evidence']['abandonment_refs'] = []
+    x_steady['market_features'].update(x['market_features'], ah_line_open=-0.75, ah_line_shift=0.0)
+    assert a.decide(x_steady, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: sharp books NOT leading the drop (lead_lag_gap >= 0) -> blocked
+    x_retail = request(probs=[.5915, .2146, .1939], order='DHA')
+    x_retail['ah_tier'] = 'mid'
+    x_retail['evidence']['abandonment_refs'] = []
+    x_retail['market_features'].update(x['market_features'], lead_lag_gap=0.005)
+    assert a.decide(x_retail, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'

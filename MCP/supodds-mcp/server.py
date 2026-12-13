@@ -57,7 +57,9 @@ def arbitrate_primary_1x2(
     """Verify frozen prematch three-way evidence and issue a production-only decision receipt.
 
     Supply the unrounded Pinnacle OO-EPC H/D/A prior, timestamped sources, independently
-    ordered cases, playbook counterchecks and risk flags. Model grants are loaded internally.
+    ordered cases, playbook counterchecks and risk flags. Each source ref starts with matchId/.
+    In evidence.cases[order[1]] include over=order[2], why_over and swap_if. A falsified case
+    must cite an observed counter_ref from its refs. Model grants are loaded internally.
     """
     return _arbitrate(matchId=matchId, db_sha256=db_sha256, evidence_cutoff_at=evidence_cutoff_at,
                       kickoff_at=kickoff_at, market_probs=market_probs, market_source=market_source,
@@ -82,13 +84,20 @@ def devig_oo_epc(home_odds: float, draw_odds: float, away_odds: float) -> dict:
 
 
 @mcp.tool()
-def devig_oo_epc_batch(items: List[Dict[str, Any]]) -> dict:
+def devig_oo_epc_batch(items: List[Dict[str, Any]], snapshot: Optional[Dict[str, Any]] = None) -> dict:
     """Batch OO-EPC devigging across bookmakers with opening/latest shifts and Pinnacle anchor gap.
 
     Args:
         items: List of dicts with cid, optional name, open ([h,d,a]), and latest ([h,d,a]).
+        snapshot: Same-match kickoff_at, evidence_cutoff_at, q2 arrays [cid, [[time,rowid,H,D,A],...]],
+            q5 and q6 computation frames [cid,time,rowid,left,line,right] in source convention.
+            Omit for a plain batch without market features.
     """
-    return OoEpcCalculator.solve_batch(items)
+    from engines.feature_extractor import devig_market_batch
+    try:
+        return devig_market_batch(items, snapshot)
+    except (ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:
+        return dict(status="error", error=dict(error_code="INVALID_MARKET_SNAPSHOT", message=str(exc)))
 
 
 @mcp.tool()
@@ -337,6 +346,7 @@ def sync_day_ledgers(
     repo_root: str,
     as_of: Optional[str] = None,
     entity_metadata: Optional[Dict[str, Dict[str, Any]]] = None,
+    repair: Optional[Dict[str, Any]] = None,
 ) -> dict:
     """Flat 1-call day sync: idempotently record settled prematch cards into Conformal + Bayesian ledgers and return compact health report.
 
@@ -345,12 +355,16 @@ def sync_day_ledgers(
         repo_root: Absolute path to project repository root containing data/ and skills/.
         as_of: Optional ISO-8601 UTC timestamp for evaluating H1-Hn stale_after deadlines (defaults to current UTC time).
         entity_metadata: Optional override map {entity_id: {entity_type, stale_after}} (auto-loaded from wiki/index.md when omitted).
+        repair: Explicit historical reconciliation across existing ledgers. Pass mode=preview
+            with as_of for a read-only diff. Apply requires a separately approved preview digest.
+            Omit repair for ordinary daily settlement.
     """
     return _sync_day_ledgers_engine(
         sales_date=sales_date,
         repo_root=repo_root,
         as_of=as_of,
         entity_metadata=entity_metadata,
+        repair=repair,
     )
 
 

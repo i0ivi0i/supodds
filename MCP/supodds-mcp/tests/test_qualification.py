@@ -113,6 +113,21 @@ def test_freeze_uses_only_known_results_and_cannot_be_rewritten(tmp_path):
         q.refresh_state(rows,tmp_path/'new.json',tmp_path/'new.jsonl',as_of='2027-02-04T12:00:00+08:00',schedule=s)
 
 
+def test_registration_advice_is_read_only_and_separate_from_authority(tmp_path):
+    rows = samples(8)
+    at = '2027-02-03T01:00:00+08:00'
+    def check(rows, schedule=None, stamp=at):
+        return q.evaluate(rows, n_wf=len(rows), schedule=schedule, as_of=stamp)['coverage']['registration']
+    assert check([])['reason'] == 'INSUFFICIENT_DEVELOPMENT'
+    assert check(rows)['reason'] == 'NO_DEVELOPMENT_VARIATION'
+    rows[5]['actual_1x2_primary'] = 'D'
+    assert check(rows)['reason'] == 'DETECTABLE_GAIN_REQUIRED'
+    s = q.register(rows, as_of=at, detectable_gain=.7)
+    assert check(rows, s)['status'] == 'FROZEN'
+    assert check(rows, s, s['expires']+'T00:00:00+08:00')['status'] == 'EXPIRED'
+    assert not list(tmp_path.iterdir())
+
+
 def test_valid_14d_oos_training_is_not_an_authorization(tmp_path):
     rows = samples(88)
     state, ledger = tmp_path/'state.json', tmp_path/'features.jsonl'
@@ -152,6 +167,22 @@ def test_atomic_commit_failure_and_mixed_generation(tmp_path, monkeypatch):
         q.refresh_state(samples(8),state,ledger,as_of=now)
     ledger.write_bytes(previous[1])
     assert q.refresh_state(samples(8),state,ledger,as_of=now)['n_train'] == 8
+
+
+def test_new_strategy_migrates_integrity_without_authority(tmp_path, monkeypatch):
+    monkeypatch.setattr(a,'STRATEGY',getattr(a,'LEGACY_STRATEGY','primary-1x2-v1'))
+    state, ledger = tmp_path/'state.json', tmp_path/'features.jsonl'
+    now = '2027-02-05T12:00:00+08:00'
+    rows = samples(8)
+    schedule = q.register(rows,as_of=now,detectable_gain=.7)
+    old = q.refresh_state(rows,state,ledger,as_of=now,schedule=schedule)
+    monkeypatch.setattr(a,'STRATEGY','primary-1x2-v2')
+    assert not q.current_snapshot(old,now) and not q.validated_policy(old,now)
+    new = q.refresh_state(rows,state,ledger,as_of=now)
+    assert new['publication']['strategy_version'] == a.STRATEGY
+    assert new['publication']['schedule'] is None
+    assert not new['publication']['policy'].get('weights')
+    assert new['n_train'] == 0
 
 
 def test_unavailable_results_are_reported_and_do_not_count_as_past_coverage():

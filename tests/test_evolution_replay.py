@@ -240,6 +240,90 @@ def test_causal_123_replay_brier_logloss_and_no_leak(calibration_ledger) -> None
     assert gated_log_loss <= raw_oo_epc_log_loss + 1e-12
 
 
+def test_replay_clocks_need_the_actual_frozen_identity():
+    from engines import walkforward as wf
+    row = samples(1)[0]
+    older = dict(row, result_available_at='2027-02-01T17:00+08:00')
+    assert wf._result_clock(row, [older]) is None
+    observation = dict(result_available_at='2027-02-01T10:00Z', result_source='journal.md#1000000')
+    later = dict(row, result_available_at='2027-02-01T19:00+08:00', result_source='meta.md#1000000')
+    wrong = [dict(older, result_source='other', **{key: value}) for key, value in (
+        ('sales_date', '2027-01-01'), ('strategy_version','wrong'), ('input_sha256','wrong'),
+        ('outcome','A'), ('cutoff_time',row['kickoff_at']), ('known_answer_replay',True))]
+    assert wf._result_clock(row, wrong) is None
+    assert wf._result_clock(row, [*wrong, later, older, dict(row, **observation)]) == observation
+
+
+def test_whole_match_holdout_denies_mixed_states_and_late_results():
+    from engines import walkforward as wf
+    rows = samples(12)
+    a, b = rows[-2:]
+    receipts = [{k:r[k] for k in ('match_id','cutoff_time','kickoff_at')} |
+                dict(db_sha256=r['inputs']['db_sha256'], fetched_at=r['cutoff_time']) for r in (a,b)]
+    rows.append(dict(a, strategy_version='another-version', result_available_at=rows[0]['result_available_at']))
+    rows[0]['result_available_at'] = a['cutoff_time']
+    groups = wf.holdout_groups(rows, receipts)
+    assert len(groups) == 1
+    cutoff, mids, history = groups[0]
+    assert set(mids) == {a['match_id'], b['match_id']}
+    assert len(history) == 7 and all(r['match_id'] not in mids for r in history)
+    # Later cutoffs can use intervening history, but never the first held-out fixture.
+    later = dict(receipts[1], cutoff_time='2027-02-04T12:00+08:00', kickoff_at='2027-02-04T16:00+08:00')
+    early, late = wf.holdout_groups(rows, [receipts[0], later])
+    assert early[2] == history
+    assert {r['match_id'] for r in late[2]} == {r['match_id'] for r in rows} - set(mids)
+    a['outcome'] = 'A'
+    rows[-1]['outcome'] = 'H'
+    assert groups == wf.holdout_groups(rows[::-1], receipts[::-1])
+    for key in ('fetched_at','db_sha256'):
+        with pytest.raises(ValueError):
+            wf.holdout_groups(rows, [dict(receipts[0], **{key:None}), receipts[1]])
+    with pytest.raises(ValueError):
+        wf.holdout_groups([*rows, {'publication':{'history':[a]}}], receipts)
+    with pytest.raises(ValueError):
+        wf.holdout_groups([dict(rows[1], inputs=a['inputs'])], receipts)
+
+
+def test_paired_grading_keeps_the_denominator_and_rejects_partial_or_leaked_batches():
+    from engines import walkforward as wf
+    mids = ['1234567', '1234568']
+    snapshots = [dict(match_id=mid, db_sha256=digit*64, fetched_at='2026-12-01T11:00+08:00',
+                      cutoff_time='2026-12-01T12:00+08:00', kickoff_at='2026-12-01T15:00+08:00')
+                 for mid, digit in zip(mids, 'ab')]
+    old = [dict(match_id=s['match_id'], db_sha256=s['db_sha256'], cutoff_time=s['cutoff_time'],
+                order='HAD', reason='三盘解释', market_probs=p, fused_probs=[.48,.32,.2])
+           for s,p in zip(snapshots, ([.45,.35,.2], [.4,.35,.25]))]
+    new = [dict(row, order='DHA', cutoff_time='2026-12-01T04:00Z', fused_probs=[.35,.45,.2]) for row in old]
+    new[0]['market_probs'] = {'H':45.00000001,'D':35,'A':20}
+    answers = dict(zip(mids, 'DA'))
+
+    def rejected(left, right):
+        result = wf.score_holdout(snapshots, left, right, answers)
+        assert result['n'] == 2 and result['status']=='unverified' and 'metrics' not in result
+
+    for subset in (new[:1], new+new, [dict(new[0], contaminated=True), new[1]]):
+        rejected(old, subset)
+    for key, wrong in (('db_sha256', 'b'*64), ('cutoff_time', '2026-12-01T04:01Z')):
+        bad_old = [dict(old[0], **{key:wrong}), old[1]]
+        bad_new = [dict(new[0], **{key:wrong}), new[1]]
+        rejected(bad_old, new)
+        rejected(old, bad_new)
+        rejected(bad_old, bad_new)
+    for key in ('db_sha256','cutoff_time','market_probs'):
+        rejected(old, [{k:v for k,v in new[0].items() if k != key}, new[1]])
+    rejected(old, [dict(new[0], market_probs=new[1]['market_probs']), new[1]])
+    assert wf.score_holdout(snapshots, old, new, {})['status'] == 'unverified'
+    assert wf.score_holdout(snapshots, old, new, answers, contamination=['memory'])['status'] == 'unverified'
+    result = wf.score_holdout(snapshots, old, new[::-1], answers)
+    assert result['status'] == 'scored' and result['n'] == 2
+    assert result['paired'] == 2 and result['corrected'] == 1 and result['regressed'] == 0
+    assert result['draw_added'] == 2 and result['correct_pick_displaced'] == 1
+    assert result['metrics']['new']['primary_hits'] == 1
+    assert result['metrics']['new']['double_hits'] == result['metrics']['old']['double_hits'] == 1
+    assert result['metrics']['old']['market_probs']['brier'] != result['metrics']['old']['fused_probs']['brier']
+    assert result['metrics']['new']['fused_probs'] != result['metrics']['old']['fused_probs']
+
+
 def test_causal_123_backfill_and_okf_gates() -> None:
     """Verify read-only OKF status-summary, strict validate, and H2 leak audit on live repo after U6 backfill."""
     # 1. --status-summary (read-only)

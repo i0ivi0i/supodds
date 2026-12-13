@@ -1,12 +1,128 @@
 """Chronology and provenance of the 14-dimensional snapshot, using synthetic quotes only."""
 from contextlib import closing
 import sqlite3
+from copy import deepcopy
 
 import pytest
 
 from test_residual_and_diagnostics import _build_synthetic_match_db
 from engines.feature_extractor import extract_features_from_db, vectorize_market_features
 from engines.devig import OoEpcCalculator
+
+
+def _snapshot():
+    return {'kickoff_at': '2026-12-08T20:00:00+08:00',
+            'evidence_cutoff_at': '2026-12-08T19:00:00+08:00',
+            'q2': [{'机构编号': 177, '特征关键帧': [
+                ['2026-12-07 10:00', 1, 2.1, 3.3, 3.6],
+                ['2026-12-08 19:00', 2, 1.96, 3.2, 4.1]]}],
+            'q3': [], 'q4': [], 'q5': [], 'q6': []}
+
+
+@pytest.mark.parametrize('change', [
+    {'kickoff_at': ''}, {'evidence_cutoff_at': 'bad'}, {'kickoff_at': None},
+    {'q2': [{'机构编号': 999, '特征关键帧': []}]},
+    {'q5': [{'机构编号': 177}]}, {'q6': [{'机构编号': 2}]}, {'q2': [177]},
+])
+def test_explicit_snapshot_rejects_missing_clock_or_wrong_pool(change):
+    from engines.feature_extractor import devig_market_batch
+    with pytest.raises(ValueError):
+        devig_market_batch([{'cid': 177, 'latest': [1.96, 3.2, 4.1]}], dict(_snapshot(), **change))
+
+
+@pytest.mark.parametrize('items', [
+    [{'cid': 177, 'latest': [2, 3.2, 4.1]}],
+    [{'cid': 177, 'open': [2, 3.3, 3.6], 'latest': [1.96, 3.2, 4.1]}],
+    [{'cid': 2, 'latest': [1.96, 3.2, 4.1]}],
+])
+def test_explicit_snapshot_rejects_mismatched_batch(items):
+    from engines.feature_extractor import devig_market_batch
+    with pytest.raises(ValueError):
+        devig_market_batch(items, _snapshot())
+
+
+@pytest.mark.parametrize('stream', ['q2', 'q5', 'q6'])
+def test_explicit_snapshot_rejects_quote_without_a_real_clock(stream):
+    from engines.feature_extractor import devig_market_batch
+    snapshot = _snapshot()
+    if stream == 'q2':
+        snapshot[stream][0]['特征关键帧'][0][0] = 'not a time'
+    else:
+        left, right = ('主水', '客水') if stream == 'q5' else ('大球', '小球')
+        snapshot[stream] = [{'机构编号': 47, '原记录序号': 1, '变盘时间': None,
+                             left: .9, '盘口': '.25' if stream == 'q5' else '2.5', right: 1}]
+    with pytest.raises(ValueError, match='clock'):
+        devig_market_batch([{'cid': 177, 'latest': [1.96, 3.2, 4.1]}], snapshot)
+
+
+def test_minimal_array_snapshot_and_lean_result_match_full_object():
+    from engines.feature_extractor import devig_market_batch
+    full = _snapshot()
+    minimal = {k: full[k] for k in ('kickoff_at', 'evidence_cutoff_at')}
+    minimal.update(q2=[[177, full['q2'][0]['特征关键帧']]], q5=[], q6=[])
+    items = [{'cid': 177, 'latest': [1.96, 3.2, 4.1]}]
+    compact = devig_market_batch(items, minimal)
+    original = devig_market_batch(items, full)
+    assert compact == original
+    assert set(compact) == set(OoEpcCalculator.solve_batch(items)) | {
+        'market_probs', 'market_source', 'market_features'}
+
+
+@pytest.mark.parametrize('field,value', [
+    ('状态', '滚'), ('状态', '滚球'), ('status', 'live'), ('state', 'in_play'), ('is_live', True),
+])
+@pytest.mark.parametrize('stream', ['q2', 'q5', 'q6', 'items'])
+def test_external_quote_payload_rejects_live_state_aliases(stream, field, value):
+    from engines.feature_extractor import devig_market_batch
+    snapshot = _snapshot()
+    items = [{'cid': 177, 'latest': [1.96, 3.2, 4.1]}]
+    if stream == 'items':
+        items[0][field] = value
+    elif stream != 'q2':
+        left, right = ('主水', '客水') if stream == 'q5' else ('大球', '小球')
+        snapshot[stream] = [{'机构编号': 47, '原记录序号': 1, '变盘时间': '2026-12-08 18:00',
+                             left: .9, '盘口': '.25' if stream == 'q5' else '2.5', right: 1}]
+    if stream != 'items':
+        snapshot[stream][0][field] = value
+    with pytest.raises(ValueError, match='live'):
+        devig_market_batch(items, snapshot)
+
+
+def test_snapshot_named_statistics_and_per_book_recent_anchors():
+    from engines.feature_extractor import devig_market_batch
+    snapshot = _snapshot()
+    snapshot['q2'] = [
+        {'机构编号': 177, '特征关键帧': [
+            ['2026-12-07 10:00', 1, 4, 4, 2], ['2026-12-08 16:00', 2, 4, 4, 2],
+            ['2026-12-08 19:00', 3, 2, 4, 4]]},
+        {'机构编号': 545, '特征关键帧': [
+            ['2026-12-07 10:00', 4, 2, 4, 4], ['2026-12-08 15:00', 5, 4, 2, 4],
+            ['2026-12-08 18:00', 6, 4, 4, 2]]}]
+    items = [{'cid': 177, 'latest': [2, 4, 4]}, {'cid': 545, 'latest': [4, 4, 2]}]
+    out = devig_market_batch(items, snapshot)
+    raw = out['market_features']
+    assert out['market_probs'] == [.5, .25, .25]
+    assert raw['euro_dispersion_pp'] == 12.5  # Population SD of 50% and 25%, not their range.
+    assert raw['lead_lag_gap'] == .5
+    assert raw['delta_p_fav_full'] == 0
+    assert raw['delta_p_home_3h'] == .125
+    assert raw['delta_p_draw_3h'] == -.125
+    assert raw['delta_p_away_3h'] == 0
+    assert raw['n_euro_paired_3h'] == raw['n_euro_paired_full'] == 2
+    assert raw['draw_odds_top5'] is raw['draw_odds_top5_mean'] is None
+    assert raw['n_draw_top5'] == 1
+    assert 'draw_odds_top5' in raw['missing_features']
+    vector = vectorize_market_features(raw, 14, out['market_probs'])
+    assert vector[0] == 0  # Observed zero remains distinguishable from missing.
+    assert vector[8] is None
+
+    missing = deepcopy(snapshot)
+    missing['q2'][0]['特征关键帧'] = [['2026-12-08 19:00', 3, 2, 4, 4]]
+    missing['q2'][1]['特征关键帧'] = [['2026-12-08 18:00', 6, 4, 4, 2]]
+    out_missing = devig_market_batch(items, missing)
+    assert vectorize_market_features(out_missing['market_features'], 14, out_missing['market_probs'])[:3] == [None, None, None]
+    assert out_missing['market_features']['delta_p_fav_full'] is None
+    assert out_missing['market_features']['n_euro_paired_3h'] == 0
 
 
 def test_as_of_snapshot_and_sporttery_isolation(tmp_path):
@@ -54,6 +170,11 @@ def test_exact_devig_to_receipt_and_source_audit(tmp_path, monkeypatch):
     row = dict(match_id=x['matchId'], sales_date=feature['sales_date'], inputs=receipt['inputs'])
     assert not qualification.source_error(row,db,feature)
     assert qualification.source_error(row,db,dict(feature,market_probs=latest['prob_1x2'])) == 'PRIOR_MISMATCH'
+    # The display-only comparison is decision evidence even though it is outside the vector.
+    for key, value in (('n_draw_top5', 99), ('missing_features', ['absent'])):
+        changed = deepcopy(row)
+        changed['inputs']['market_features'][key] = value
+        assert qualification.source_error(changed, db, feature) == 'FEATURE_MISMATCH'
 
 
 def test_missing_is_not_a_zero_or_a_synthetic_quote(tmp_path):

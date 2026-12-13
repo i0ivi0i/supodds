@@ -10,6 +10,9 @@ def request(mid='1234567', cutoff='2026-12-14T12:00:00+08:00', kickoff='2026-12-
                  ('主方体能占优', '让盘缺少低水防守', ['fitness']),
                  ('低总进球压缩分差', '客队轮换影响后防', ['ou', 'ah']),
                  ('主方让步不足', '客方恢复时间偏短', ['ah'])])}
+    cases[order[1]].update(over=order[2], why_over=(
+        f"{cases[order[1]]['support']}，强于{cases[order[2]]['support']}"),
+        swap_if='让步退档且两端防守反转')
     return dict(matchId=mid, db_sha256=sha, evidence_cutoff_at=cutoff, kickoff_at=kickoff,
                 market_probs=probs or [.4, .36, .24], market_source='pinnacle_177',
                 market_features={'ah_line_latest': 0., 'n_ah_books': 7, 'ah_fav_low_water_count': 0,

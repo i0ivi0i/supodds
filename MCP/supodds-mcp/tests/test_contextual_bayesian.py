@@ -19,6 +19,54 @@ _SPEC.loader.exec_module(_MOD)
 
 
 class TestContextualBayesianExploration(unittest.TestCase):
+    def test_history_diagnostics_separates_clocks_sources_versions_and_entities(self):
+        from arbiter_samples import samples
+        from engines import sync
+        cutoff = '2027-02-01T23:00+08:00'
+        base = dict(match_id='1',sales_date='2027-02-01',cutoff_time='2027-02-01T12:00+08:00',
+                    kickoff_at='2027-02-01T16:00+08:00',result_available_at='2027-02-01T18:00+08:00',
+                    probs=[.5,.3,.2],outcome='H',score_source='market',strategy_version='v2',
+                    oos=True,eligible=False,train_until=None)
+        conformal = [base,dict(base),dict(base,match_id='2',result_available_at=None),
+            dict(base,match_id='3',result_available_at='2027-02-02T00:00+08:00'),
+            dict(base,match_id='4',result_available_at='2027-02-01T21:00+08:00'),
+            dict(base,match_id='5',oos=False),dict(base,match_id='6',strategy_version='v1'),
+            dict(base,match_id='7',score_source='residual',train_until='2027-02-01T08:00+08:00')]
+        bayes = dict(base,entity_id='playbooks/alpha.md',entity_type='playbook',direction='主胜',
+                     hit=1,p_baseline=.5,applicable=True,falsified=False,settlement_status='verified')
+        residual = samples(1)
+        report = sync.history_diagnostics(conformal,
+            [bayes,dict(bayes,match_id='2',applicable=False),dict(bayes,match_id='3',result_available_at=None)],
+            residual,cutoff)
+        cf = report['conformal']
+        self.assertEqual((cf['raw_rows'],cf['unique_matches'],cf['causal_rows'],cf['usable_rows']),(8,7,5,3))
+        self.assertEqual(cf['excluded'],dict(MISSING_RESULT_CLOCK=1,RESULT_NOT_YET_AVAILABLE=1,
+                                           RESULT_EMBARGO=1,INVALID_OOS_SCORE=1,DUPLICATE_KEY=1))
+        self.assertEqual([(s['score_source'],s['strategy_version'],s['usable_rows']) for s in cf['streams']],
+                         [('market','v1',1),('market','v2',1),('residual','v2',1)])
+        b = report['bayesian']
+        self.assertEqual(b['usable_rows'],1)
+        self.assertEqual(b['excluded'],dict(INAPPLICABLE=1,MISSING_RESULT_CLOCK=1))
+        self.assertEqual(b['entities'],{'playbooks/alpha.md':1})
+        self.assertEqual(report['residual']['usable_rows'],1)
+        self.assertNotIn('authorized',cf)  # Historical samples are not a policy grant.
+
+    def test_inapplicable_and_falsified_history_do_not_enter_contextual_sampling(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td)/'history.jsonl'
+            rows = self._make_ctx_obs('playbooks/alpha.md',[1,1,0],context_bucket='top5:mid')
+            rows[1]['applicable'] = False
+            rows[2]['falsified'] = True
+            _MOD.bayesian_record_outcomes(rows,ledger_path=str(path))
+            kwargs = dict(candidate_ids=['playbooks/alpha.md','playbooks/beta.md','playbooks/gamma.md'],
+                context_bucket='top5:mid',cutoff_time='2026-12-01T12:00+08:00',ledger_path=str(path),
+                mode='contextual_ts',confidence='LOW',high_conviction_eligible=False,seed_key='synthetic')
+            first = _MOD.bayesian_select_playbooks(**kwargs)
+            self.assertEqual(first['causal_rows'],1)
+            alpha = next(c for c in first['candidates'] if c['entity_id']=='playbooks/alpha.md')
+            self.assertEqual((alpha['n_global'],alpha['n_context']),(1,1))
+            self.assertEqual(first,_MOD.bayesian_select_playbooks(**kwargs))
+
     @staticmethod
     def _make_ctx_obs(
         entity_id: str,
@@ -180,7 +228,8 @@ class TestContextualBayesianExploration(unittest.TestCase):
         identity = dict(matchId=x["matchId"], kickoffTime=ko.isoformat())
         ms = dict(decision=decision, identity=identity,
                   data_ref=dict(db_sha256=x["db_sha256"], odds_cutoff=cutoff.isoformat(), research={"analysis_phase": "prematch"}),
-                  primary_delivery=dict(call_id="sample", result_sha256=receipt["result_sha256"], primary="胜", secondary="平"))
+                  primary_delivery=dict(call_id="sample", result_sha256=receipt["result_sha256"], primary="胜",
+                                        secondary="平", published_at=cutoff.isoformat()))
         picks = {"total_goals": "1球 / 2球", "1x2_primary": "胜", "1x2_secondary": "平"}
         card = (x["matchId"], "2026-11-15", ko, cutoff, identity, decision, ms, [0.5, 0.3, 0.2], "H", picks, (1, 0))
         with tempfile.TemporaryDirectory() as td, patch("engines.bayesian.iter_settled_prematch_cards", return_value=[card]):

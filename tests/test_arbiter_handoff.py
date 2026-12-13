@@ -274,7 +274,8 @@ def _mcp_call(args, root):
             assert not reply['result'].get('isError'), reply
             result = json.loads(reply['result']['content'][0]['text'])
             assert result['status'] == 'verified' and result['policy']['reason'] == 'NO_PUBLICATION'
-            return dict(call_id=reply['id'], tool=tool, arguments=args, result=result)
+            return dict(call_id=reply['id'], tool=tool, arguments=args, result=result,
+                        received_at='2026-11-15T13:25:00Z')
         finally:
             proc.terminate()
 
@@ -315,7 +316,7 @@ def test_host_validation_rejects_tampering_after_pack_and_legacy_card_stays_read
     payload = _make_valid_payload()
     _, original = _pack(payload)
     record = dict(tool='arbitrate_primary_1x2', call_id='call_1', arguments=_arbiter_arguments(payload),
-                  result=payload['decision']['primary_arbiter'])
+                  result=payload['decision']['primary_arbiter'], received_at='2026-11-15T13:25:00Z')
     assert _PACK.verify_handoff(original, record)['status'] == 'verified'
     for field, replacement in [
         ('worker_receipt.evo_task_id', 'other'), ('worker_receipt.db_sha256', 'b' * 64),
@@ -342,6 +343,44 @@ def test_host_validation_rejects_tampering_after_pack_and_legacy_card_stays_read
     assert legacy == before
 
 
+def test_clock_and_boundary_are_checked_again_at_handoff():
+    payload = _make_valid_payload()
+    _, doc = _pack(payload)
+    record = dict(tool='arbitrate_primary_1x2', call_id='call_1', arguments=_arbiter_arguments(payload),
+                  result=payload['decision']['primary_arbiter'], received_at='2026-11-15T13:25:00Z')
+    assert _PACK.verify_handoff(doc, record)['status'] == 'verified'
+    for clock in ('', '2026-11-15T13:20:59Z', '2026-11-15T14:00:00Z', '2026-11-15T14:01:00Z'):
+        assert _PACK.verify_handoff(doc, dict(record, received_at=clock))['status'] == 'unverified'
+    doc['announce']['memory_summary']['falsifiers'][1]['trigger'] = '换成别场的触发条件'
+    assert _PACK.verify_handoff(doc, record)['status'] == 'unverified'
+    for item in payload['falsifiers']:
+        item['trigger'] = '同一个理由'
+    assert _PACK.pack_payload(payload, _REPO_ROOT)[-1]
+    late = _make_valid_payload()
+    late['meta']['analysisTime'] = late['meta']['kickoffTime']
+    assert _PACK.pack_payload(late, _REPO_ROOT)[-1]
+
+
+def test_original_v1_delivery_only_verifies_for_historical_settlement():
+    payload = _make_valid_payload()
+    _, doc = _pack(payload)
+    x = _arbiter_arguments(payload)
+    for k in ('over','why_over','swap_if'):
+        del x['evidence']['cases']['A'][k]
+    receipt = arbiter._decide(x, {}, {}, 'production', arbiter.LEGACY_STRATEGY)
+    # Recorded with b8f11d6's v1 decide on this synthetic payload.
+    assert receipt['result_sha256'] == 'cea37cc68b483b598caafea017ac7d3ac612321f7b9b4e750b9137c393b9312d'
+    assert receipt['status'] == 'verified' and arbiter.verify_receipt(receipt)
+    ms = doc['announce']['memory_summary']
+    ms['decision']['primary_arbiter'] = receipt
+    ms['primary_delivery'] = dict(primary='平', secondary='负', call_id='call_1',
+                                  result_sha256=receipt['result_sha256'])
+    picks = doc['announce']['comprehensive_assessment']['picks']
+    assert arbiter.settlement_decision(x['matchId'], ms, picks)['status'] == 'verified'
+    ms['primary_delivery']['secondary'] = '胜'
+    assert arbiter.settlement_decision(x['matchId'], ms, picks)['status'] == 'unverified'
+
+
 def test_actual_delivery_must_match_each_sealed_pointer():
     docs, rows = {}, []
     for mid in ('1234567', '1234568'):
@@ -354,14 +393,72 @@ def test_actual_delivery_must_match_each_sealed_pointer():
         docs[mid] = doc
         rows.append(f"| 时 | 队 | {receipt['eight_col_base']['col3_1x2']} | 让 | 球 | 概率 | 假设 | 链接 |")
 
-    def verified_batch(lines):
-        published = common.deliveries('## 推荐\n' + '\n'.join(lines))
+    def verified_batch(lines, issued='2026-11-15T13:56:00Z'):
+        published = common.deliveries(f'## 推荐\n<!-- published_at={issued} -->\n' + '\n'.join(lines))
         return all(arbiter.settlement_decision(mid, common.settlement_context(doc, mid, '2026-12-15', published),
                                               doc['announce']['comprehensive_assessment']['picks'])['status'] == 'verified'
                    for mid, doc in docs.items())
 
     assert verified_batch(rows)
+    for late in ('', '2026-11-15T13:20:00Z', '2026-11-15T14:00:00Z', '2026-11-15T14:00:03Z'):
+        assert not verified_batch(rows, late)
     assert not verified_batch(rows[:1])
     assert not verified_batch(rows + rows[:1])
     assert not verified_batch([rows[0].replace('**平** / 负', '**负** / 平'), rows[1]])
     assert not verified_batch([rows[0].replace('call_1234567', 'call_1234568'), rows[1]])
+
+
+def test_v3_draw_protection_resonance_passes_pack_and_handoff():
+    payload = _make_valid_payload()
+    payload['market_vector']['tri_market_features'].update(
+        ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=7, n_ah_books=7,
+        draw_odds_top5=3.10, ou_line=2.5, ou_under_water=0.87,
+    )
+    x = _arbiter_arguments(payload)
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(payload['market_vector']['tri_market_features'])
+    res = arbiter.arbitrate_primary_1x2(**x)
+    assert res['status'] == 'verified'
+    assert res['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+    payload['decision']['primary_arbiter'] = res
+    payload['picks']['1x2_primary'] = '平'
+    payload['picks']['1x2_secondary'] = '负'
+    payload['wiki_hits'] = [{
+        'role': 'primary', 'page': 'playbooks/draw-compression-lock.md', 'status': 'stable',
+        'trust_tier': 'human-reviewed', 'direction': '平', 'not_check': '平赔压缩3.10非真空',
+        'trigger': '平手7/7客低水拒升+平赔压缩+小球0.87', 'effect': '首选落平',
+    }]
+    _, doc = _pack(payload)
+    record = dict(tool='arbitrate_primary_1x2', call_id=payload['decision']['arbiter_call_id'],
+                  arguments=x, result=res, received_at='2026-11-15T13:25:00Z')
+    assert _PACK.verify_handoff(doc, record)['status'] == 'verified'
+
+
+def test_v3_calibrated_draw_consensus_passes_pack_and_handoff():
+    payload = _make_valid_payload()
+    payload['market_vector']['tri_market_features'].update(
+        ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=6, n_ah_books=7,
+        draw_odds_top5=3.44, delta_p_draw_3h=0.004, ou_line=2.5, ou_under_water=0.98,
+    )
+    x = _arbiter_arguments(payload)
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(payload['market_vector']['tri_market_features'])
+    cands = {'calibrated_draw': {'available': True, 'n_cal': 123, 'mondrian_draw_alert': True,
+                                 'va_top1_class': 'D', 'causal_rows': 309,
+                                 'primary_seat': 'playbooks/draw-compression-lock.md',
+                                 'fav_healthy_count': 0, 'consensus_ok': True}}
+    res = arbiter.decide(x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert res['status'] == 'verified'
+    assert res['flip_reason_codes'] == ['CALIBRATED_DRAW_CONSENSUS']
+    payload['decision']['primary_arbiter'] = res
+    payload['picks']['1x2_primary'] = '平'
+    payload['picks']['1x2_secondary'] = '负'
+    payload['wiki_hits'] = [{
+        'role': 'primary', 'page': 'playbooks/draw-compression-lock.md', 'status': 'stable',
+        'trust_tier': 'unverified', 'direction': '平', 'not_check': '三引擎联席共识豁免not#5',
+        'trigger': '浅盘未升档+VA平局反超+贝叶斯唯一HEALTHY主树', 'effect': '首选落平',
+    }]
+    _, doc = _pack(payload)
+    record = dict(tool='arbitrate_primary_1x2', call_id=payload['decision']['arbiter_call_id'],
+                  arguments=x, result=res, received_at='2026-11-15T13:25:00Z')
+    assert _PACK.verify_handoff(doc, record)['status'] == 'verified'

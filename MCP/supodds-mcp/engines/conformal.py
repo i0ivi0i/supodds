@@ -17,8 +17,10 @@ from .common import (
     CLASSES,
     _is_strict_finite_number,
     _is_truthy_flag,
+    apply_result_floor,
     atomic_write_ledger as _atomic_write_ledger,
     clean_str,
+    first_result_rows,
     first_result_times,
     history_visible,
     instant,
@@ -446,7 +448,10 @@ class ConformalEngine:
                     "residual_top1_class": cls.CLASSES[raw_top1_idx],
                     "residual_vs_raw_reversal": False,
                     "residual_feedback_eligible": False,
-                    "residual_health_state": "CAUSAL_CUTOFF_EXCEEDED",
+                    "residual_health_state": (
+                        "MISSING_KICKOFF_CLOCK" if not state_ko_dt else
+                        "MISSING_RESULT_CLOCK" if not state_result_dt else
+                        "CLOCK_MISMATCH" if state_result_dt < state_ko_dt else "CAUSAL_CUTOFF_EXCEEDED"),
                     "active_dim": 0,
                     "selected_lambda": None,
                     "n_train": int(state.get("n_train", 0)),
@@ -817,7 +822,7 @@ class ConformalEngine:
             return {"status": "error", "error": read_err}
 
         existing_ids = {cls._record_key(r) for r in existing}
-        first_seen = first_result_times(existing)
+        first_seen = first_result_rows(existing)
         skipped: List[Dict[str, str]] = []
         valid_candidates: List[Dict[str, Any]] = []
 
@@ -870,8 +875,6 @@ class ConformalEngine:
                 if not result_dt or result_dt < ko_dt:
                     skipped.append({"match_id": mid, "reason": "INVALID_RESULT_AVAILABLE_AT"})
                     continue
-                if mid in first_seen and result_dt < instant(first_seen[mid]):
-                    result_at = first_seen[mid]
             versioned = any(k in rec for k in ("strategy_version", "train_until", "oos", "eligible"))
             if (rec.get("score_source", "market") not in ("market", "residual")
                     or ((record_key[1] == "residual" or versioned) and not cls._valid_score(rec))):
@@ -890,9 +893,11 @@ class ConformalEngine:
             }
             for field in ("score_source", "strategy_version", "train_until", "oos", "eligible", "evidence_cutoff_at",
                           "settlement_status", "actual_1x2_primary", "context_bucket", "high_conviction", "primary_source",
-                          "fused_probs", "va_calibrated_probs", "residual_probs", "input_sha256", "result_sha256"):
+                          "fused_probs", "va_calibrated_probs", "residual_probs", "input_sha256", "result_sha256", "result_source"):
                 if field in rec:
                     row_obj[field] = rec[field]
+            if result_at is not None:
+                apply_result_floor(row_obj, result_dt, first_seen.get(mid))
             if isinstance(rec.get("prediction_set"), list):
                 row_obj["frozen_prediction_set"] = [str(x).upper() for x in rec["prediction_set"] if str(x).upper() in cls.CLASSES]
             if _is_strict_finite_number(rec.get("alpha_t")):

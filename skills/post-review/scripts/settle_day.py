@@ -921,7 +921,10 @@ def _readback(data, sd, expected, matches):
                   mismatched_ids=sorted(mismatches))
     if errors:
         result["errors"] = errors
-    return result, sync.engine_activity(br)["counts"], alerts
+    cutoff = max((parse_timestamp(r.get('cutoff_time')) for r in expected.values()
+                  if parse_timestamp(r.get('cutoff_time'))),default=None)
+    result['history'] = sync.history_diagnostics(*ledgers,cutoff.isoformat() if cutoff else None)
+    return result, sync.engine_activity([r for r in br if r['match_id'] not in mismatches])["counts"], alerts
 
 
 def _primary_accounting(data, sd, meta, expected, matches, gaps, missing):
@@ -941,7 +944,7 @@ def _primary_accounting(data, sd, meta, expected, matches, gaps, missing):
         core=dict(n=len(core), hits=sum(m["1x2"]["primary_hit"] for m in core)),
         flips={k: scored[k] for k in ("flip_wins", "flip_losses_to_market", "flip_both_wrong", "flip_net_gain")},
         losses={k: scored[k] for k in ("fused_brier", "fused_logloss", "delta_brier", "delta_logloss")},
-        engines=engines, alerts=alerts, readback=readback,
+        engines=engines, alerts=alerts, readback=readback,history=readback.pop('history'),
     )
 
 
@@ -1135,6 +1138,9 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                         market_top1=market_top, high_conviction=receipt.get("high_conviction_eligible") is True,
                         blocked_reasons=receipt.get("blocked_reasons", []),
                         flip_delta=int(pri_hit) - int(market_top == outcome) if market_top and market_top != primary else None)
+        decision['layers'] = {name:{k:layer.get(k) for k in (*sync.Bayesian.ENGINE_FLAGS,'without_primary')}
+                              for name,layer in receipt.get('layers',{}).items()
+                              if name in arbiter.LAYERS and layer.get('available') is True}
         dual_hit = pri_hit or sec_hit
         verdict_1x2 = "✅ 首选中" if pri_hit else (f"❌ 首选未中（次选{sec_cn}覆✅）" if sec_hit else "❌ 未中（双选未覆）")
 
@@ -1369,6 +1375,14 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         return bundle
 
     # Compact <8 KB view for LLM decision brief (zero truncation).
+    layer_states = []
+    def compact_decision(decision):
+        layers = {}
+        for name,state in decision['layers'].items():
+            if state not in layer_states:
+                layer_states.append(state)
+            layers[name] = layer_states.index(state)
+        return dict(decision,layers=layers)
     compact_matches = [
         {
             "c": m["code"], "id": m["match_id"], "m": f"{m['home']} {m['full_time']} {m['away']}",
@@ -1379,10 +1393,15 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
             "e": [round(x, 2) for x in m["residual_e"]] if m["residual_e"] else None,
             "b": round(m["brier"], 3) if m["brier"] is not None else None,
             "miss": m["miss_type"],
-            **({"decision": m["decision"]} if m["decision"]["status"] == "verified" else {}),
+            **({"decision": compact_decision(m["decision"])} if m["decision"]["status"] == "verified" else {}),
         }
         for m in bundle["matches"]
     ]
+    accounting = dict(bundle['primary_accounting'],layer_states=layer_states)
+    history = accounting['history']
+    bayesian = dict(history['bayesian'])
+    bayesian['entity_count'] = len(bayesian.pop('entities'))
+    accounting['history'] = dict(history,bayesian=bayesian)
     return {
         "status": "ok",
         "phase": "settle",
@@ -1391,7 +1410,7 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "score_provenance_gate": bundle["score_provenance_gate"],
         "daily_summary": bundle["daily_summary"],
         "same_day_ab": bundle["same_day_ab"],
-        "primary_accounting": bundle["primary_accounting"],
+        "primary_accounting": accounting,
         "unverified_matches": [{"id": u["match_id"], "code": u["code"], "reason": u["reason"], "tag": u["tag"],
                                 "m": f"{u['home']} {u['full_time']} {u['away']}"} for u in bundle["unverified_matches"]],
         "deep_review_cards": bundle["deep_review_cards"],
@@ -1513,9 +1532,22 @@ def _accounting_lines(accounting):
         yield "待核对场次 " + "、".join(rb["mismatched_ids"])
     if rb.get("errors"):
         yield "读取失败 " + "、".join(f"{k} {v}" for k, v in rb["errors"].items())
+    history = accounting['history']
+    yield f"历史截点 `{history['cutoff_time'] or '缺失'}`；有效历史不授予仲裁权限，实际贡献见引擎表。"
+    yield "| 历史流 | 原始行 | 时点可见 | 有效行 | 排除原因 |"
+    yield "| --- | ---: | ---: | ---: | --- |"
+    for name,title in (('conformal','共形'),('bayesian','贝叶斯战法'),('residual','残差')):
+        h = history[name]
+        reasons = '、'.join(f'{k}:{v}' for k,v in sorted(h['excluded'].items())) or '—'
+        yield f"| {title} | {h['raw_rows']} | {h['causal_rows']} | {h['usable_rows']} | {reasons} |"
+    streams = history['conformal']['streams']
+    if streams:
+        yield "共形来源/版本有效数 " + "、".join(f"{s['score_source']}@{s['strategy_version'] or 'legacy'}:{s['usable_rows']}" for s in streams)
+    if history['bayesian']['entities']:
+        yield "贝叶斯实体有效数 " + "、".join(f'{eid}:{n}' for eid,n in history['bayesian']['entities'].items())
     if accounting["engines"]:
         yield ""
-        yield "| 引擎 | 可用 | 获准 | 贡献 | 改选 | 被拦 |"
+        yield "| 引擎 | 可用 | 获准 | 贡献 | 移除改选 | 被拦 |"
         yield "| --- | ---: | ---: | ---: | ---: | ---: |"
         for eid, counts in accounting["engines"].items():
             yield f"| {eid} | " + " | ".join(str(counts[k]) for k in sync.Bayesian.ENGINE_FLAGS) + " |"

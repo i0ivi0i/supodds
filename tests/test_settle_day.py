@@ -1385,12 +1385,12 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         self.request = request
         self.arbiter, self.common, self.q, self.sync = arbiter, common, qualification, sync
 
-    def _day(self, cases, sd=None, policy=None):
+    def _day(self, cases, sd=None, policy=None, candidates_by_id=None):
         sd = sd or self.sd
         cards = self.root / "data" / sd / "cards"
         cards.mkdir(parents=True)
         schedule = ["<!-- SCRAPER:SCHEDULE:START -->"]
-        deliveries = ["<!-- SCRAPER:SCHEDULE:END -->", "## 推荐",
+        deliveries = ["<!-- SCRAPER:SCHEDULE:END -->", "## 推荐", f"<!-- published_at={sd}T13:00:00+08:00 -->",
                       "| 场次/时间 | 对阵双方 | 胜负平 | 让球 | 总进球数 | 概率 | 破译 | Polymarket |"]
         for i, (mid, order, score, kind) in enumerate(cases, 1):
             code = f"周四{i:03}"
@@ -1402,6 +1402,7 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
             if kind == "risk":
                 x["risk"]["lineup_capped"] = True
             candidate = {"residual": {"available": True, "shift": [-.06, .06, 0.], "probs": [.37, .39, .24]}}
+            candidate = (candidates_by_id or {}).get(mid,candidate)
             receipt = self.arbiter.decide(x, candidate, policy or {}, purpose="production")
             self.assertEqual(self.arbiter.verify_receipt(receipt), [])
             pri, sec = [self.arbiter.CN[receipt[f"recommended_{k}"]] for k in ("primary", "secondary")]
@@ -1435,8 +1436,8 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
             (cards / f"{mid}.yaml").write_text(_MOD.yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
         (cards.parent / "meta.md").write_text("\n".join(schedule + deliveries), encoding="utf-8")
 
-    def _sync(self, sd=None):
-        result = self.sync.sync_day_ledgers(sd or self.sd, str(self.root))
+    def _sync(self, sd=None, as_of=None):
+        result = self.sync.sync_day_ledgers(sd or self.sd, str(self.root),as_of=as_of)
         self.assertEqual(result.get("status"), "ok", result)
         return result
 
@@ -1444,7 +1445,7 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         self._day([("4100011", "DHA", "1:1", "ok"), ("4100012", "DHA", "2:0", "ok"),
                    ("4100013", "ADH", "0:0", "ok"), ("4100014", "HDA", "1:0", "ok"),
                    ("4100015", "HDA", "0:1", "risk")])
-        daily = self._sync()
+        daily = self._sync(as_of=f'{self.sd}T12:00+08:00')
         report = _MOD.run_day(self.root, self.sd, "settle")
         accounting = report["primary_accounting"]
         self.assertEqual(report["same_day_ab"], dict(n=5, disc=3, raw_hits=2, act_hits=2))
@@ -1459,6 +1460,19 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         self.assertEqual([m["primary"] for m in rows], list("DDAHH"))
         self.assertEqual([m["flip_delta"] for m in rows], [1, -1, 0, None, None])
         self.assertEqual(accounting["engines"]["engine:residual"]["authorized"], 0)
+        layer = accounting['layer_states'][report['matches'][0]['decision']['layers']['residual']]
+        self.assertEqual([layer[k] for k in ('available','authorized','contributed','changed_primary','blocked')],
+                         [True,False,False,False,False])
+        self.assertEqual(layer['without_primary'],'D')
+        self.assertEqual(accounting['history']['conformal']['usable_rows'],0)
+        self.assertEqual(accounting['history']['conformal'],daily['history']['conformal'])
+        self.assertEqual(accounting['history']['residual'],daily['history']['residual'])
+        self.assertEqual(accounting['history']['bayesian']['entity_count'],len(daily['history']['bayesian']['entities']))
+        self.assertTrue({'status','reason'} <= daily['registration'].keys())
+        self.assertLess(len(json.dumps(report,ensure_ascii=False,separators=(',',':')).encode('utf-8')),8000)
+        rendered = '\n'.join(_MOD._accounting_lines(_MOD._compute_day_bundle(self.root,self.sd,False)['primary_accounting']))
+        self.assertIn('历史截点',rendered)
+        self.assertIn('RESULT_NOT_YET_AVAILABLE',rendered)
         self.assertEqual(accounting["readback"]["status"], "matched")
         self.assertEqual(accounting["readback"]["engine_rows"], 20)
         self.assertEqual(accounting["alerts"], [])
@@ -1468,7 +1482,7 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
             self.assertEqual(m["decision"]["primary"], written[m["id"]]["actual_1x2_primary"])
             self.assertEqual(m["decision"]["result_available_at"], written[m["id"]]["result_available_at"])
 
-    def test_blocked_candidate_is_scored_only_as_a_frozen_probability(self):
+    def _residual_policy(self):
         # A synthetic registered window authorizes the residual layer, but its
         # tiny post-fusion draw lead is below the development-period margin.
         history = []
@@ -1486,6 +1500,10 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
                        oos_primary_hit_rate=.75, market_fav_hit_rate=.5)
         fixture = dict(enabled=["residual"], schedule=schedule, n_wf=self.q.MIN_COVERAGE, tracks={"residual": metrics})
         policy = self.q._grant(fixture, "2026-12-09 18:00", "2026-12-10 00:00", self.arbiter.digest(fixture))
+        return policy
+
+    def test_blocked_candidate_is_scored_only_as_a_frozen_probability(self):
+        policy = self._residual_policy()
         self._day([("4100051", "HDA", "1:1", "ok")], policy=policy)
         daily = self._sync()["primary_ab_eval"]
         report = _MOD.run_day(self.root, self.sd, "settle")
@@ -1499,6 +1517,9 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         self.assertLess(accounting["losses"]["delta_brier"], 0)
         layer = accounting["engines"]["engine:residual"]
         self.assertEqual([layer[k] for k in ("authorized", "contributed", "changed_primary", "blocked")], [1, 1, 0, 1])
+        detail = accounting['layer_states'][decision['layers']['residual']]
+        self.assertEqual(detail['without_primary'],'H')
+        self.assertEqual(detail['blocked'],True)
         self.assertEqual(accounting["engines"]["engine:va_mondrian"]["authorized"], 0)
         self.assertEqual(accounting["readback"]["status"], "matched")
         path = self.root / "data/conformal_calibration.jsonl"
@@ -1508,6 +1529,46 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         broken = _MOD.run_day(self.root, self.sd, "settle")["primary_accounting"]["readback"]
         self.assertEqual(broken["status"], "mismatch")
         self.assertEqual(broken["mismatched_ids"], ["4100051"])
+
+    def test_authorized_zero_probability_only_and_ablation_change_are_distinct(self):
+        mids = ['4100061','4100062','4100063','4100064']
+        candidates = {mid:{'residual':dict(available=True,shift=shift,probs=probs)}
+            for mid,shift,probs in zip(mids,[[0.,0.,0.],[.02,-.01,-.01],[-.4,.8,-.4]],
+                                      [[.4,.36,.24],[.405,.356,.239],[.25,.55,.20]])}
+        candidates[mids[-1]] = {}
+        self._day([(mid,'HDA','1:1','ok') for mid in mids],policy=self._residual_policy(),candidates_by_id=candidates)
+        self._sync()
+        report = _MOD.run_day(self.root,self.sd,'settle')
+        decisions = [m['decision'] for m in report['matches']]
+        self.assertEqual([d['primary'] for d in decisions],['H','H','D','H'])
+        for dec,contributed,changed in zip(decisions,[False,True,True],[False,False,True]):
+            layer = report['primary_accounting']['layer_states'][dec['layers']['residual']]
+            self.assertTrue(layer['available'] and layer['authorized'])
+            self.assertEqual((layer['contributed'],layer['changed_primary'],layer['blocked']),
+                             (contributed,changed,False))
+            self.assertEqual(layer['without_primary'],'H')
+        self.assertEqual(decisions[-1]['layers'],{})
+
+    def test_compact_report_keeps_complete_history_counts_under_budget(self):
+        self._day([(str(4100080+i),'HDA','1:1','ok') for i in range(5)])
+        self._sync()
+        records = [dict(match_id=str(5000000+i),sales_date='2026-12-01',
+            cutoff_time='2026-12-01T12:00+08:00',kickoff_at='2026-12-01T20:00+08:00',
+            result_available_at='2026-12-01T22:00+08:00',entity_id=f'playbooks/synthetic-history-{i}.md',
+            p_baseline=.5,hit=1,direction='主胜',strategy_version=self.arbiter.STRATEGY,
+            playbook_version='v1',applicable=True,falsified=False,settlement_status='verified') for i in range(20)]
+        self.assertEqual(self.sync.Bayesian.record_outcomes(records,ledger_path=str(self.root/'data/bayesian_tracker.jsonl'))['added_count'],20)
+        report = _MOD.run_day(self.root,self.sd,'settle')
+        history = report['primary_accounting']['history']['bayesian']
+        self.assertEqual(history['entity_count'],20)
+        self.assertEqual(history['usable_rows'],20)
+        full = _MOD._compute_day_bundle(self.root,self.sd,False)['primary_accounting']
+        self.assertEqual(len(full['history']['bayesian']['entities']),20)
+        self.assertEqual(sum(full['history']['bayesian']['entities'].values()),20)
+        rendered = '\n'.join(_MOD._accounting_lines(full))
+        self.assertIn('playbooks/synthetic-history-0.md:1',rendered)
+        self.assertIn('playbooks/synthetic-history-19.md:1',rendered)
+        self.assertLess(len(json.dumps(report,ensure_ascii=False,separators=(',',':')).encode('utf-8')),8000)
 
     def test_conflicting_scores_are_rejected_before_accounting_but_hidden_in_audit(self):
         self._day([("4100052", "HDA", "1:0", "ok")])
@@ -1581,10 +1642,36 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
             if row["sales_date"] == other and row["entity_id"] == "portfolio:1x2_primary":
                 row["direction"] = "客胜"
         self.common.atomic_write_ledger(path, [r for r in rows if r["entity_id"] != "engine:residual"])
-        broken = _MOD.run_day(self.root, other, "settle")["primary_accounting"]["readback"]
+        accounting = _MOD.run_day(self.root, other, "settle")["primary_accounting"]
+        broken = accounting['readback']
         self.assertEqual(broken["status"], "mismatch")
         self.assertIn("4100042", broken["mismatched_ids"])
         self.assertEqual(broken["engine_rows"], 3)
+        self.assertEqual(accounting['engines'],{})
+
+    def test_daily_sync_does_not_propagate_a_clock_without_result_source(self):
+        self._day([('4100071','HDA','1:0','ok')])
+        self._sync()
+        stamp = '2026-12-10T22:00+08:00'
+        data = self.root/'data'
+        for name in ('conformal_calibration','bayesian_tracker'):
+            path = data/f'{name}.jsonl'
+            rows = self.common.load_ledger(path)[0]
+            for row in rows:
+                row.pop('result_source',None)
+                row['result_available_at'] = stamp
+            self.common.atomic_write_ledger(path,rows)
+        feature = data/'residual_features.jsonl'
+        rows = self.common.load_ledger(feature)[0]
+        for row in rows:
+            row.pop('result_source',None)
+            row['result_available_at'] = stamp
+        state = data/'residual_model_state.json'
+        self.q.refresh_state(rows,state,feature,as_of=self.q.load_residual_state(state)['publication']['as_of'])
+        self._sync()
+        observed = self.common.load_ledger(feature)[0][0]
+        self.assertGreater(self.common.instant(observed['result_available_at']),self.common.instant(stamp))
+        self.assertEqual(observed['result_source'],'data/2026-12-10/meta.md#4100071')
 
 
 if __name__ == "__main__":
