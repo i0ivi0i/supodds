@@ -1772,8 +1772,14 @@ def _fallback_mobile_score(
     )
     if err or status != 200 or not text:
         return None
-    score_m = re.search(r"(\d+)\s*[-:]\s*(\d+)", text)
-    done = any(k in text for k in ("完场", "完", "已完场", "FT"))
+    plain = re.sub(r"<[^>]+>", " ", text)
+    # Strip ISO/CN dates (YYYY-MM-DD / YYYY-M-D) and clock times (HH:MM) before matching football scores
+    cleaned = re.sub(r"\b(?:19|20)\d{2}\s*[-/]\s*\d{1,2}(?:\s*[-/]\s*\d{1,2})?\b", " ", plain)
+    cleaned = re.sub(r"\b\d{1,2}:\d{2}(?::\d{2})?\b", " ", cleaned)
+    score_m = re.search(r"(?<!\d)(\d{1,2})\s*[-:]\s*(\d{1,2})(?!\d)", cleaned)
+    if score_m and (int(score_m.group(1)) > 19 or int(score_m.group(2)) > 19):
+        score_m = None
+    done = any(k in plain for k in ("完场", "已完场", "FT"))
     return {
         "matchId": str(match_id),
         "status": "completed" if (done and score_m) else "not_started",
