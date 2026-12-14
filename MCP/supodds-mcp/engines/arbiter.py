@@ -266,20 +266,66 @@ def _sharp_ah_reversal_flip(x, side, strategy):
     if not (type(low_cnt) is int and low_cnt <= 2 and _number(n_ah) and n_ah >= 5):
         return False
     fav_full = f.get('delta_p_fav_full')
-    if not (_number(fav_full) and fav_full >= .02):
+    if not _number(fav_full):
         return False
-    scissors = _number(f.get('sporttery_scissors_gap')) and f['sporttery_scissors_gap'] > 0
+    scissors_val = f.get('sporttery_scissors_gap')
+    scissors = _number(scissors_val) and scissors_val > 0
     ou_cool = (_number(f.get('ou_water_cooling')) and f['ou_water_cooling'] >= .10
                and _number(f.get('ou_under_water')) and f['ou_under_water'] <= .85)
-    if not (scissors or ou_cool):
-        return False
     has_poh = any(
         isinstance(b, dict)
         and 'price-over-handicap' in clean_str(b.get('entity_id'))
         and b.get('applicable') is True and b.get('falsified') is False
         for b in (x.get('playbooks') or [])
     )
-    return has_poh or (side == 'D' and scissors and ou_cool)
+    if fav_full >= .02:
+        if not (scissors or ou_cool):
+            return False
+        return has_poh or (side == 'D' and scissors and ou_cool)
+    if fav_full <= -.02:
+        return bool(low_cnt == 0 and _number(scissors_val) and scissors_val >= .03 and has_poh)
+    return False
+
+
+def _calibrated_underdog_snapshot(x, side, state_path):
+    """Build deterministic causal VA reversal snapshot for non-favorite underdog win (H/A)."""
+    conf_path = state_path.parent / 'conformal_calibration.jsonl'
+    if not conf_path.is_file():
+        return {'available': False, 'va_ok': False, 'reason': 'MISSING_LEDGER'}
+    conf = ConformalEngine.predict_1x2(
+        x['market_probs'], cutoff_time=x['evidence_cutoff_at'], ledger_path=str(conf_path))
+    n_cal = int(conf.get('n_cal') or 0)
+    va = conf.get('venn_abers') or {}
+    va_ok = (conf.get('status') == 'ok' and n_cal >= 50 and va.get('status') == 'ok'
+             and va.get('va_top1_class') == side and bool(va.get('va_top1_vs_raw_top1_reversal')))
+    return {'available': True, 'n_cal': n_cal, 'side': side, 'va_top1_class': va.get('va_top1_class'),
+            'va_probs': va.get('va_calibrated_probs'), 'va_ok': va_ok}
+
+
+def _calibrated_underdog_reversal(x, side, candidates, strategy):
+    """Allow shallow two-way (high-draw + open-OU) underdog win flip on Euro convergence + VA reversal."""
+    if side not in ('H', 'A') or side == _top(x['market_probs']):
+        return False
+    f, e = x['market_features'], x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    side_refs = _observed(e, e['cases'][side]['refs'], strategy)
+    if not ({'ah', 'euro', 'ou'} <= observed_all and bool(side_refs & {'ah', 'ou'})):
+        return False
+    ah_line, ah_shift = f.get('ah_line_latest'), f.get('ah_line_shift')
+    if not (_number(ah_line) and abs(ah_line) <= .25
+            and (f.get('ah_unchanged') is True or (_number(ah_shift) and ah_shift <= 0))):
+        return False
+    draw_odds, ou_line = f.get('draw_odds_top5'), f.get('ou_line')
+    if not (_number(draw_odds) and draw_odds >= 3.60 and _number(ou_line) and ou_line >= 3.0):
+        return False
+    fav_full = f.get('delta_p_fav_full')
+    dog_full = f.get('delta_p_home_full') if side == 'H' else f.get('delta_p_away_full')
+    scissors = f.get('sporttery_scissors_gap')
+    if not (_number(fav_full) and fav_full <= -.02 and _number(dog_full) and dog_full >= .015
+            and _number(scissors) and scissors >= .02):
+        return False
+    snap = candidates.get('calibrated_underdog')
+    return isinstance(snap, dict) and snap.get('side') == side and snap.get('va_ok') is True
 
 
 def _physical_flip(x, side, candidates, strategy):
@@ -299,6 +345,8 @@ def _physical_flip(x, side, candidates, strategy):
         return 'CALIBRATED_DRAW_CONSENSUS'
     if strategy == STRATEGY and _sharp_ah_reversal_flip(x, side, strategy):
         return 'SHARP_AH_REVERSAL_FLIP'
+    if strategy == STRATEGY and _calibrated_underdog_reversal(x, side, candidates, strategy):
+        return 'CALIBRATED_UNDERDOG_REVERSAL'
     healthy = {(d['entity_id'], d['direction'], d['evidence_ref'])
                for d in candidates.get('bma_playbooks', {}).get('diagnostics', [])
                if d.get('reason') == 'HEALTHY' and d.get('weight', 0) > 0 and d.get('log_odds_delta', 0) > 0}
@@ -475,9 +523,12 @@ def arbitrate_primary_1x2(**inputs):
             policy = dict(weights={}, reason='INVALID_OR_STALE_PUBLICATION')
     else:
         policy = dict(weights={}, reason='NO_PUBLICATION')
-    if (not policy.get('weights') and inputs['evidence']['order'][0] == 'D'
-            and _top(inputs['market_probs']) != 'D'):
-        candidates = {**candidates, 'calibrated_draw': _calibrated_draw_snapshot(inputs, state_path)}
+    if not policy.get('weights'):
+        top_order, top_market = inputs['evidence']['order'][0], _top(inputs['market_probs'])
+        if top_order == 'D' and top_market != 'D':
+            candidates = {**candidates, 'calibrated_draw': _calibrated_draw_snapshot(inputs, state_path)}
+        elif top_order in ('H', 'A') and top_order != top_market:
+            candidates = {**candidates, 'calibrated_underdog': _calibrated_underdog_snapshot(inputs, top_order, state_path)}
     return decide(inputs, candidates, policy, purpose='production')
 
 

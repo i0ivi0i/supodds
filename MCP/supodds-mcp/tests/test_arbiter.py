@@ -391,3 +391,93 @@ def test_extreme_low_ou_quarter_ball_draw_resonance_passes():
     assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'A')
     assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
     assert a.verify_receipt(r, **x) == []
+
+
+def test_calibrated_underdog_reversal_allows_two_way_va_flip_and_blocks_guards():
+    # Positive (018 Palace vs Man Utd isomorphic): shallow 0.25 + draw>=3.60 + ou>=3.0 + Euro convergence + scissors + VA H
+    x = request(probs=[.2953, .2515, .4532], order='HAD')
+    x['evidence']['abandonment_refs'] = []
+    x['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
+    x['market_features'].update(
+        ah_line_open=0.25, ah_line_latest=0.25, ah_line_shift=0.0, ah_unchanged=False,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.059,
+        delta_p_fav_full=-0.0267, delta_p_home_full=0.0218, delta_p_away_full=-0.0267,
+        draw_odds_top5=3.75, ou_line=3.25, sporttery_scissors_gap=0.0352,
+    )
+    cands = {'calibrated_underdog': {'available': True, 'n_cal': 123, 'side': 'H', 'va_top1_class': 'H', 'va_ok': True}}
+    r = a.decide(x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('H', 'A')
+    assert r['flip_reason_codes'] == ['CALIBRATED_UNDERDOG_REVERSAL']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: low O/U (<3.0) or compressed draw (<3.60) -> blocked
+    x_low = request(probs=[.2953, .2515, .4532], order='HAD')
+    x_low['evidence']['abandonment_refs'] = []
+    x_low['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
+    x_low['market_features'].update(x['market_features'], ou_line=2.5, draw_odds_top5=3.30)
+    assert a.decide(x_low, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: favorite not weakening (delta_p_fav_full > -0.02) -> blocked
+    x_fav = request(probs=[.2953, .2515, .4532], order='HAD')
+    x_fav['evidence']['abandonment_refs'] = []
+    x_fav['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
+    x_fav['market_features'].update(x['market_features'], delta_p_fav_full=0.01, delta_p_home_full=-0.01)
+    assert a.decide(x_fav, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: no Sporttery scissors trap (<0.02) -> blocked
+    x_sc = request(probs=[.2953, .2515, .4532], order='HAD')
+    x_sc['evidence']['abandonment_refs'] = []
+    x_sc['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
+    x_sc['market_features'].update(x['market_features'], sporttery_scissors_gap=0.005)
+    assert a.decide(x_sc, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_sharp_ah_reversal_flip_symmetric_zero_low_water_abandonment_and_guards():
+    # Positive (12-09 005 LASK 2:2 Fenerbahce isomorphic): 0.25 cap + 0/7 low water + fav drop -3.3pp + scissors +7.54pp + 3.25 OU + POH
+    x = request(probs=[.326, .249, .425], order='DAH')
+    poh = [dict(entity_id='playbooks/price-over-handicap.md', version='v1', direction='D',
+                applicable=True, falsified=False, evidence_ref=x['evidence']['sources']['ah']['ref'],
+                not_check='0/7热门满水拒护+欧指全周期跌-3.3pp+体彩剪刀差+7.54pp',
+                as_of=x['evidence_cutoff_at'], context_bucket='top5:even_shallow')]
+    x['evidence']['abandonment_refs'] = []
+    x['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x['playbooks'] = poh
+    x['market_features'].update(
+        ah_line_open=0.25, ah_line_latest=0.25, ah_line_shift=0.0, ah_unchanged=False,
+        ah_fav_low_water_count=0, n_ah_books=7, ah_fair_water_gap=-0.0696,
+        delta_p_fav_full=-0.0330, draw_odds_top5=3.88, ou_line=3.25, sporttery_scissors_gap=0.0754,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'A')
+    assert r['flip_reason_codes'] == ['SHARP_AH_REVERSAL_FLIP']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: any low-water AH book (low_cnt=1) -> blocked
+    x_low = request(probs=[.326, .249, .425], order='DAH')
+    x_low['evidence']['abandonment_refs'] = []
+    x_low['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_low['playbooks'] = poh
+    x_low['market_features'].update(x['market_features'], ah_fav_low_water_count=1)
+    assert a.decide(x_low, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: weak Sporttery scissors (<0.03) -> blocked
+    x_sc = request(probs=[.326, .249, .425], order='DAH')
+    x_sc['evidence']['abandonment_refs'] = []
+    x_sc['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_sc['playbooks'] = poh
+    x_sc['market_features'].update(x['market_features'], sporttery_scissors_gap=0.01)
+    assert a.decide(x_sc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: 008 Arsenal isomorphic (deep -0.75 + 7/7 low water) -> blocked
+    x_008 = request(probs=[.58, .24, .18], order='DHA')
+    x_008['evidence']['abandonment_refs'] = []
+    x_008['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_008['playbooks'] = poh
+    x_008['market_features'].update(
+        ah_line_open=-1.0, ah_line_latest=-0.75, ah_line_shift=-0.25, ah_unchanged=False,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.0965,
+        delta_p_fav_full=-0.0408, draw_odds_top5=3.80, ou_line=2.75, sporttery_scissors_gap=0.0901,
+    )
+    assert a.decide(x_008, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
