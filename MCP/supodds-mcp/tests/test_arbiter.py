@@ -481,3 +481,43 @@ def test_sharp_ah_reversal_flip_symmetric_zero_low_water_abandonment_and_guards(
         delta_p_fav_full=-0.0408, draw_odds_top5=3.80, ou_line=2.75, sporttery_scissors_gap=0.0901,
     )
     assert a.decide(x_008, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_draw_protection_resonance_level_under_crush_and_guards():
+    # Positive (12-09 002 Betis 0:0 Como isomorphic): 0.0 level + balanced <42% + OU over-full/under<=0.85 cooling>=0.12 + scissors<=-0.02
+    x = request(probs=[.355, .255, .390], order='DAH')
+    x['evidence']['abandonment_refs'] = []
+    x['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x['market_features'].update(
+        ah_line_open=0.0, ah_line_latest=0.0, ah_line_shift=0.0, ah_unchanged=True,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.05,
+        draw_odds_top5=3.82, delta_p_draw_full=-0.004, delta_p_draw_3h=-0.002,
+        ou_line=3.25, ou_under_water=0.83, ou_water_cooling=0.16,
+        sporttery_scissors_gap=-0.032, lead_lag_gap=-0.01,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'A')
+    assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: non-level line (-0.25) without draw compression -> blocked
+    x_nl = request(probs=[.355, .255, .390], order='DAH')
+    x_nl['evidence']['abandonment_refs'] = []
+    x_nl['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_nl['market_features'].update(x['market_features'], ah_line_latest=-0.25)
+    assert a.decide(x_nl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: no substantial under cooling (ou_water_cooling=0.02, ou_under=0.92) -> blocked
+    x_oc = request(probs=[.355, .255, .390], order='DAH')
+    x_oc['evidence']['abandonment_refs'] = []
+    x_oc['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_oc['market_features'].update(x['market_features'], ou_water_cooling=0.02, ou_under_water=0.92)
+    assert a.decide(x_oc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: dominant favorite >= 42% -> blocked
+    x_dom = request(probs=[.31, .24, .45], order='DAH')
+    x_dom['evidence']['abandonment_refs'] = []
+    x_dom['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
+    x_dom['market_features'].update(x['market_features'])
+    assert a.decide(x_dom, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'

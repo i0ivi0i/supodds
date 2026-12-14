@@ -47,12 +47,12 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 
 ## 三、盘赔微元特征快速路由
 
-* [路由 1：热门欧赔下调而亚盘未跟进](playbooks/price-over-handicap.md) - 核对[同场欧亚折算](features/asian-handicap-euro-mapping.md)、主副盘和临盘修复。
+* [路由 1：热门欧赔下调而亚盘未跟进，或 0.25 浅盘死卡拒升+全网 0/5+ 热门零低水满水拒护+欧指热跌(<=-2pp)+体彩顺热剪刀差(>=+3pp，不限大小球线)](playbooks/price-over-handicap.md) - 核对[同场欧亚折算](features/asian-handicap-euro-mapping.md)、主副盘和临盘修复。
 * [路由 2：中盘退档、临盘回踩或频繁摇水/极端高水](playbooks/head-fake.md) - 用[报价时序](features/odds-timeseries-dynamics.md)核对回吐、多家同步及末段反抽；相邻档位反复摇水或出现 >1.25 极端贴水见[剧烈摇水洗盘](playbooks/late-whipsaw-wash.md)。
-* [路由 3：均势退守/停在平半(含VA重叠锁平通道0)或平手、或半球临界(<=50.5%/反抽水<50%且热门低水<=1/7)配小球锁死或去热自洽压平](playbooks/draw-compression-lock.md) - 核对[让球结算](features/handicap-tier-taxonomy.md)、大小球和三端去水概率。累计概率校准见 [CORP](evaluation/corp-calibration-decomposition.md)。
-* [路由 4：热门深让高水或退盘，平博反抽且大小球走高](playbooks/false-favorite-trap.md) - 核对[条件性赔付敞口](features/bookmaker-io-and-biases.md)及[让球与大小球背离](playbooks/ou-handicap-divergence.md)。
+* [路由 3：均势退守/停在平半(含VA重叠锁平通道0)或平手(含平手0.0均势<42%配大球满水压小降温ou_water_cooling>=0.12&ou_under<=0.85与体彩压平/领先池背离)、或极致小球主动退盘(ou_line<=2.0&ou_line_shift<0配平赔<=3.15+VA翻平，含0.0升-0.25)、或半球临界(<=50.5%/反抽水<50%且热门低水<=1/7)配小球锁死或去热自洽压平](playbooks/draw-compression-lock.md) - 核对[让球结算](features/handicap-tier-taxonomy.md)、大小球和三端去水概率。累计概率校准见 [CORP](evaluation/corp-calibration-decomposition.md)。
+* [路由 4：热门深让高水或退盘，平博反抽且大小球走高，或深盘退档挂表观低水配尖锐领跌(lead_lag_gap<=-2pp)+平涨+大小球满水压小(ou_water_cooling>=0.15)四重撤防](playbooks/false-favorite-trap.md) - 核对[条件性赔付敞口](features/bookmaker-io-and-biases.md)及[让球与大小球背离](playbooks/ou-handicap-divergence.md)。
 * [路由 5：深让与偏低大小球预期并存](playbooks/ou-handicap-divergence.md) - 按[总进球、净胜球与比分相容性](features/goal-processes-skellam.md)核查一球小胜、平局与大胜各端。
-* [路由 6：跳深盘挂高水、高平赔抬升或热门拥挤真空](playbooks/deep-water-resistance.md) - 用大小球和受让方防守检验冷平解释；低赔热门拥挤配高赔筹码真空见[高赔真空冷门](playbooks/reverse-inducement.md)，按[赔付敞口](features/bookmaker-io-and-biases.md)核实调水 θ 与注码假设。
+* [路由 6：跳深盘挂高水、高平赔抬升或热门拥挤真空，或浅盘(|h|<=0.25未升)走两头对称反杀(高平赔>=3.60+开放大球>=3.0+欧指热跌受涨+体彩顺热剪刀差+VA反转受让方第一)](playbooks/deep-water-resistance.md) - 用大小球和受让方防守检验冷平解释；低赔热门拥挤配高赔筹码真空与浅盘走两头对称反杀见[高赔真空冷门](playbooks/reverse-inducement.md)，按[赔付敞口](features/bookmaker-io-and-biases.md)核实调水 θ 与注码假设。
 * [路由 7：体彩普通胜平负未开售或零售去水概率分歧](playbooks/crushing-vig-suppression.md) - 核对[外围欧亚折算与时序](playbooks/multi-book-consensus-collapse.md)及[跨机构共识](features/consensus-and-mispricing-arbitrage.md)。
 * [路由 8：公开伤停后亚盘反升或守深盘低水](playbooks/tiered-defense-mismatch.md) - 核对[消息时点、首发与替补](features/lineup-bayesian-dynamics.md)及多家主盘变化。
 * [路由 9：商业降赔、标杆平稳而亚盘末段升水](features/de-vigging-oo-epc.md) - 用本地跨机构算子对照去水方向与亚盘时序。复核方法见[评估与原典证据](evaluation/index.md)。

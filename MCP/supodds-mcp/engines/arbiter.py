@@ -127,15 +127,24 @@ def _draw_protection_resonance(x, strategy):
     dp_draw_full, dp_draw_3h = f.get('delta_p_draw_full'), f.get('delta_p_draw_3h')
     draw_rising = ((_number(dp_draw_full) and dp_draw_full >= .01)
                    or (_number(dp_draw_3h) and dp_draw_3h >= .005))
+    ah_line, low_cnt = f.get('ah_line_latest'), f.get('ah_fav_low_water_count')
+    ah_open, ah_shift = f.get('ah_line_open'), f.get('ah_line_shift')
+    fav_full = f.get('delta_p_fav_full')
+    gap = f.get('ah_fair_water_gap')
+    ou_line, ou_under, ou_cool = f.get('ou_line'), f.get('ou_under_water'), f.get('ou_water_cooling')
+    if (_number(ah_line) and abs(ah_line) <= 1e-9
+            and (f.get('ah_unchanged') is True or (_number(ah_shift) and ah_shift <= 0))
+            and _number(ou_cool) and ou_cool >= .12
+            and _number(ou_under) and ou_under <= .85
+            and max(x['market_probs']) < .42
+            and (draw_rising
+                 or (_number(f.get('sporttery_scissors_gap')) and f['sporttery_scissors_gap'] <= -.02)
+                 or (_number(f.get('lead_lag_gap')) and f['lead_lag_gap'] < 0))):
+        return True
     if (_number(draw_odds) and draw_odds >= 3.45
             and not (_number(dp_draw_full) and dp_draw_full > 0)
             and not (_number(dp_draw_3h) and dp_draw_3h > 0)):
         return False
-    ah_line, low_cnt = f.get('ah_line_latest'), f.get('ah_fav_low_water_count')
-    ah_open = f.get('ah_line_open')
-    fav_full = f.get('delta_p_fav_full')
-    gap = f.get('ah_fair_water_gap')
-    ou_line, ou_under, ou_cool = f.get('ou_line'), f.get('ou_under_water'), f.get('ou_water_cooling')
     deep_downgrade_trap = (
         _number(ah_open) and abs(ah_open) >= 1.0
         and _number(ah_line) and abs(ah_line) < abs(ah_open)
@@ -150,7 +159,6 @@ def _draw_protection_resonance(x, strategy):
         return False
     easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav', 'delta_p_fav_full', 'delta_p_fav_3h'))
     no_defence = type(low_cnt) is int and low_cnt == 0 and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0
-    ah_shift = f.get('ah_line_shift')
     dead_shallow = (_number(ah_line) and abs(ah_line) <= .25
                     and (f.get('ah_unchanged') is True or (_number(ah_shift) and ah_shift <= 0)))
     if not (no_defence or easing or (_number(gap) and gap > 0) or dead_shallow):
