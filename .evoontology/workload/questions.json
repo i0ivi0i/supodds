@@ -361,38 +361,6 @@
       "purpose": "construction"
     },
     {
-      "id": "prematch_20261213_3003989",
-      "question": "2026-12-13 周日008 英超 阿森纳 vs 伯恩茅斯 (matchId=3003989) 赛前深度推演",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003989.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T11:53:31.363387+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "prematch_20261213_3003998",
-      "question": "2026-12-13 周日009 英超 桑德兰 vs 诺丁汉森林 (matchId=3003998) 赛前深度推演",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003998.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T11:54:00.179616+00:00",
-      "purpose": "construction"
-    },
-    {
       "id": "prematch_20261213_3018902",
       "question": "2026-12-13 周日011 德甲 美因茨 vs 弗赖堡 (matchId=3018902) 赛前深度推演",
       "origin": "user",
@@ -455,7 +423,71 @@
       "topics": [],
       "recorded_at": "2026-12-13T12:02:46.655944+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261213_3003998",
+      "question": "2026-12-13 周日009 英超 桑德兰 vs 诺丁汉森林 (matchId=3003998) 赛前深度推演",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003998.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T11:54:00.179616+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "retest_20261214_3003998",
+      "question": "2026-12-13 周日009 英超 桑德兰 vs 诺丁汉森林 (matchId=3003998) 双向校准零作弊盲测",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003998.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T02:41:26.090509+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261213_3003989",
+      "question": "2026-12-13 周日008 英超 阿森纳 vs 伯恩茅斯 (matchId=3003989) 赛前深度推演",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003989.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T11:53:31.363387+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "retest_20261214_3003989",
+      "question": "2026-12-13 周日008 英超 阿森纳 vs 伯恩茅斯 (matchId=3003989) 双向校准零作弊盲测",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003989.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T02:41:52.890818+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-13T12:02:46.655972+00:00"
+  "updated_at": "2026-12-14T02:41:52.890852+00:00"
 }

@@ -134,19 +134,20 @@ def _draw_protection_resonance(x, strategy):
     ah_line, low_cnt = f.get('ah_line_latest'), f.get('ah_fav_low_water_count')
     ah_open = f.get('ah_line_open')
     fav_full = f.get('delta_p_fav_full')
+    gap = f.get('ah_fair_water_gap')
     ou_line, ou_under, ou_cool = f.get('ou_line'), f.get('ou_under_water'), f.get('ou_water_cooling')
     deep_downgrade_trap = (
         _number(ah_open) and abs(ah_open) >= 1.0
         and _number(ah_line) and abs(ah_line) < abs(ah_open)
         and _number(fav_full) and fav_full <= -.04
-        and _number(f.get('lead_lag_gap')) and f['lead_lag_gap'] < 0
+        and _number(f.get('lead_lag_gap')) and f['lead_lag_gap'] <= -.02
+        and (not _number(gap) or gap > -.06)
         and _number(dp_draw_full) and dp_draw_full >= .01
         and _number(ou_cool) and ou_cool >= .15
         and _number(ou_under) and ou_under <= .85
     )
     if _number(ah_line) and abs(ah_line) >= .75 and type(low_cnt) is int and low_cnt >= 2 and not deep_downgrade_trap:
         return False
-    gap = f.get('ah_fair_water_gap')
     easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav', 'delta_p_fav_full', 'delta_p_fav_3h'))
     no_defence = type(low_cnt) is int and low_cnt == 0 and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0
     ah_shift = f.get('ah_line_shift')

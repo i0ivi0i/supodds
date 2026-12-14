@@ -360,9 +360,34 @@ def test_deep_downgrade_low_water_bait_exempts_draw_protection_and_guards_normal
     x_steady['market_features'].update(x['market_features'], ah_line_open=-0.75, ah_line_shift=0.0)
     assert a.decide(x_steady, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
 
-    # Negative 3: sharp books NOT leading the drop (lead_lag_gap >= 0) -> blocked
+    # Negative 3: sharp books NOT leading the drop (lead_lag_gap > -0.02) -> blocked (008 Arsenal guard)
     x_retail = request(probs=[.5915, .2146, .1939], order='DHA')
     x_retail['ah_tier'] = 'mid'
     x_retail['evidence']['abandonment_refs'] = []
-    x_retail['market_features'].update(x['market_features'], lead_lag_gap=0.005)
+    x_retail['market_features'].update(x['market_features'], lead_lag_gap=-0.0113)
     assert a.decide(x_retail, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 4: ultra-tight water protection after downgrade (ah_fair_water_gap <= -0.06) -> blocked (008 Arsenal guard)
+    x_tight = request(probs=[.5866, .2310, .1824], order='DHA')
+    x_tight['ah_tier'] = 'mid'
+    x_tight['evidence']['abandonment_refs'] = []
+    x_tight['market_features'].update(x['market_features'], ah_fair_water_gap=-0.0965)
+    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_extreme_low_ou_quarter_ball_draw_resonance_passes():
+    # Positive (009 Sunderland isomorphic): 0.0 -> +0.25 with ou_line=2.0, draw_odds=3.10, late fav easing
+    x = request(probs=[.2395, .3113, .4492], order='DAH')
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(
+        ah_line_open=0.0, ah_line_latest=0.25, ah_line_shift=0.25, ah_unchanged=False,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.0695,
+        delta_p_fav_full=0.0687, delta_p_fav_3h=-0.00034, delta_p_draw_full=0.0184, delta_p_draw_3h=0.0032,
+        draw_odds_top5=3.10, ou_line=2.0, ou_line_open=2.25, ou_line_shift=-0.25,
+        ou_under_water=0.99, ou_water_cooling=-0.105, sporttery_scissors_gap=0.0363,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('D', 'A')
+    assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
+    assert a.verify_receipt(r, **x) == []
