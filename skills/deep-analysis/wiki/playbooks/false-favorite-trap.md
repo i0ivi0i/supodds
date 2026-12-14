@@ -53,11 +53,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 18
-  last_modified: '2026-12-09T12:24:00Z'
+  usage_count: 20
+  last_modified: '2026-12-13T11:53:00Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-09T12:24:00Z'
+  to: '2026-12-13T11:53:00Z'
 not:
 - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
   why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。

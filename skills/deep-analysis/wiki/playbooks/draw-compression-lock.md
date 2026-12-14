@@ -46,11 +46,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 6
-  last_modified: '2026-12-07T12:54:00Z'
+  usage_count: 8
+  last_modified: '2026-12-13T11:53:00Z'
 usage_window:
   from: '2026-11-27T14:12:01Z'
-  to: '2026-12-07T12:54:00Z'
+  to: '2026-12-13T11:53:00Z'
 not:
 - term: 【本地策略】让球方 OO-EPC 去水胜率稳居全场第一（>=40.5%）、亚盘稳守或由平手升入 -0.25 且实盘贴水符合本文落槌段的动态公允值（|w_actual - w_fair(-0.25)| <= 0.05），受让方未获 >=0.25 断崖暴砸（但若触发下方「双向护平共振解绑」或「三引擎联席共识解绑」则豁免本条禁平封锁）
   why: 【假设数值算例】让球胜、平、受让胜取 41.5%、28.0%、30.5%，则平半公允贴水为 (0.305 + 0.5 × 0.28) / 0.415 ≈ 1.072。常规下实盘贴水贴近公允值不能单判弃守；但当饵侧成立（热门高水拒护/崩退，或浅盘死卡 0.0/-0.25 不升盘）且护平侧共振（平赔多家压低 <=3.30 或平局去水实质上升 + 小球护持或体彩剪刀差），或浅盘未升档满足三引擎联席共识（`CALIBRATED_DRAW_CONSENSUS`：n_cal>=50、VA 平局严格反超第一、Mondrian 预警、cold_bucket==false 且本卡为唯一 HEALTHY 且 beats_market_favorite==true 主树、热门无健康正向战法，且通过平赔真空/开放大球/浅盘强护热门三道挡板）时，严禁再以静态公允水锁死窄优热门首选。

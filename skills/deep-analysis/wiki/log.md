@@ -1,5 +1,10 @@
 # OKF Log
 
+## 2026-12-14
+
+- **OKF 生命周期同步（`sync-day 2026-12-13`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`2` 张：`playbooks/crushing-vig-suppression.md`、`playbooks/multi-book-consensus-collapse.md`）；仅刷计量不洗白信任（`2` 张：`playbooks/draw-compression-lock.md`(post_edit_adopted=2<3)、`playbooks/false-favorite-trap.md`(post_edit_adopted=2<3)）；0 观测或无关战法原样保留（`7` 张）；严禁自动写 `human:`。
+- **OKF 生命周期同步（`sync-day 2026-12-13`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`0` 张：无）；仅刷计量不洗白信任（`0` 张：无）；0 观测或无关战法原样保留（`11` 张）；严禁自动写 `human:`。
+
 ## 2026-12-10
 
 - **OKF 提案审批收口（`drafts/proposal-draw-compression-lock-channel-2-dead-line-zero-fav-low-water-brave-draw-primary.md` -> `/playbooks/draw-compression-lock.md`）**：盲测与全仓 Walk-Forward 零回归回执通过（冻结样本 3 场，`delta_brier=0.0000`，`delta_log_loss=0.0000`）；目标卡更新 `generated.at=2026-12-10T03:50:07Z`（人工签署 `human:i0ivi0i` 升格 `human-reviewed`），原提案卡标 `deprecated`，需执行 Graphify 增量同步。
