@@ -501,7 +501,7 @@ def _decide(inputs, candidates, policy, purpose, strategy):
                          blocked=bool(blocks and layer['contributed']))
         flip = primary != market if primary else None
         alt_flip = []
-        if primary and not flip:
+        if strategy != LEGACY_STRATEGY and primary and not flip:
             for alt_side in evidence['order']:
                 if alt_side != primary and not evidence['cases'][alt_side]['falsified']:
                     alt_code = _physical_flip(x, alt_side, candidates, strategy)
@@ -520,8 +520,10 @@ def _decide(inputs, candidates, policy, purpose, strategy):
                        fused_probs=fused, candidate_top1=_top(fused), candidate_tie=fused.count(max(fused)) > 1,
                        recommended_primary=primary, recommended_secondary=secondary, primary_source=source,
                        flipped_from_market=flip, confidence=confidence, high_conviction_eligible=core,
-                       flip_reason_codes=reasons, alt_flip_qualified=alt_flip, blocked_reasons=blocks,
+                       flip_reason_codes=reasons, blocked_reasons=blocks,
                        layers=layers, candidates=candidates, policy=policy)
+        if strategy != LEGACY_STRATEGY:
+            receipt['alt_flip_qualified'] = alt_flip
         receipt['result_sha256'] = digest(receipt)
         return receipt
     except (TypeError, ValueError, KeyError, OverflowError, AttributeError):
