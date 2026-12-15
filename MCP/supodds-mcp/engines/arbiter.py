@@ -500,6 +500,13 @@ def _decide(inputs, candidates, policy, purpose, strategy):
             layer.update(without_primary=without, changed_primary=bool(primary and without and primary != without),
                          blocked=bool(blocks and layer['contributed']))
         flip = primary != market if primary else None
+        alt_flip = []
+        if primary and not flip:
+            for alt_side in evidence['order']:
+                if alt_side != primary and not evidence['cases'][alt_side]['falsified']:
+                    alt_code = _physical_flip(x, alt_side, candidates, strategy)
+                    if alt_code:
+                        alt_flip.append(dict(side=alt_side, reason=alt_code))
         layers['arbiter_flips'] = dict(available=bool(primary), authorized=bool(primary), contributed=bool(flip),
             changed_primary=bool(flip), candidate_top1=primary, without_primary=market, blocked=bool(blocks))
         confidence = risk.get('confidence') or 'UNKNOWN'
@@ -513,8 +520,8 @@ def _decide(inputs, candidates, policy, purpose, strategy):
                        fused_probs=fused, candidate_top1=_top(fused), candidate_tie=fused.count(max(fused)) > 1,
                        recommended_primary=primary, recommended_secondary=secondary, primary_source=source,
                        flipped_from_market=flip, confidence=confidence, high_conviction_eligible=core,
-                       flip_reason_codes=reasons, blocked_reasons=blocks, layers=layers,
-                       candidates=candidates, policy=policy)
+                       flip_reason_codes=reasons, alt_flip_qualified=alt_flip, blocked_reasons=blocks,
+                       layers=layers, candidates=candidates, policy=policy)
         receipt['result_sha256'] = digest(receipt)
         return receipt
     except (TypeError, ValueError, KeyError, OverflowError, AttributeError):

@@ -564,3 +564,25 @@ def test_sequential_downgrade_erosion_flip():
     x_draw['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
     x_draw['market_features'].update(x['market_features'], delta_p_home_3h=0.005, delta_p_draw_3h=0.009)
     assert a.decide(x_draw, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_alt_flip_qualified_advisory_cue_without_forcing_override():
+    # When agent submits market favorite first (A) even though D meets DRAW_PROTECTION_RESONANCE,
+    # arbiter keeps A (no hardcode override) but surfaces read-only alt_flip_qualified diagnostic cue.
+    x = request(probs=[.2442, .2637, .4921], order='ADH')
+    x['evidence']['abandonment_refs'] = []
+    x['evidence']['cases']['D']['refs'] = ['euro', 'ah', 'ou']
+    x['market_features'].update(
+        n_ah_books=7, ah_fav_low_water_count=0,
+        ah_line_open=0.75, ah_line_latest=0.5, ah_line_shift=-0.25, ah_unchanged=False,
+        delta_p_fav_full=-0.0464, draw_odds_top5=3.5,
+        delta_p_draw_full=0.0136, delta_p_draw_3h=0.0040,
+        sporttery_scissors_gap=0.0922,
+        ou_line=2.5, ou_under_water=1.03, ou_water_cooling=-0.19,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert r['recommended_primary'] == 'A'
+    assert r['flip_reason_codes'] == ['INDEPENDENT_SUPPORT']
+    assert r['alt_flip_qualified'] == [{'side': 'D', 'reason': 'DRAW_PROTECTION_RESONANCE'}]
+    assert a.verify_receipt(r, **x) == []

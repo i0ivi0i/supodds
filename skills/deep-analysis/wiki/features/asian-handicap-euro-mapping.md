@@ -267,7 +267,7 @@ R_{YA}^t &= R_{YA}^{t-1} + e_A \lambda k, &\qquad R_{YH}^t &= R_{YH}^{t-1} + \ga
 > `0.0` 平手盘（全退本，平局走水）：$$w_{\mathrm{fair}}(0.0,\text{主})=\pi_A/\pi_H,\qquad w_{\mathrm{fair}}(0.0,\text{客})=\pi_H/\pi_A$$（己方概率在分母，对手概率在分子）。
 > `-0.25` 平半盘（半退本）：$$w_{\mathrm{fair}}(-0.25,\text{让})=(\pi_{\text{受让}}+0.5\pi_D)/\pi_{\text{让}}$$
 > `-0.5` 半球盘（无退本）：$$w_{\mathrm{fair}}(-0.5,\text{让})=(\pi_D+\pi_{\text{受让}})/\pi_{\text{让}}$$
-> **防倒算检查：** 分母始终为所评估一方的 1X2 去水胜率；对比同场实盘净贴水时，$w_{\text{actual}} < w_{\text{fair}}$ 表示亚盘贴水比 1X2 去水更紧（护该侧；唯当平博全周期走弱叠加主流满水构成同步走弱被动抬高 $w_{\text{fair}}$ 时禁判紧水护该侧，归 [price-over-handicap](../playbooks/price-over-handicap.md)），$w_{\text{actual}} > w_{\text{fair}}$ 表示亚盘给水更松（不可将分母倒算并反解为看衰）。
+> **防倒算检查：** 分母始终为所评估一方的 1X2 去水胜率；对比同场实盘净贴水时，$w_{\text{actual}} < w_{\text{fair}}$ 表示亚盘贴水比 1X2 去水更紧（护该侧；唯当实盘已站上 $w_{\text{actual}} \ge 1.00$ 超满水且全网热门低水 `0` 家［`ah_fav_low_water_count == 0`］叠加全周期欧指走弱构成同步走弱被动抬高 $w_{\text{fair}}$ 时，严禁因 `ah_fair_water_gap < 0` 误判为紧水护该侧，归 [price-over-handicap](../playbooks/price-over-handicap.md)），$w_{\text{actual}} > w_{\text{fair}}$ 表示亚盘给水更松（不可将分母倒算并反解为看衰）。
 > **【假设数值算例】** 主胜 40.0%–42.5%、平局 25.0%–29.0% 时，按各端点组合计算，平半公允贴水约 1.01–1.19，平半含本赔率约 2.01–2.19。主胜的 1X2 公允赔率约 2.35–2.50。
 > **【本地策略】** 下表是粗档参考，赔率列按左侧胜率倒数换算。深让需结合净胜球分布。
 
