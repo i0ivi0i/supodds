@@ -919,7 +919,23 @@
       "topics": [],
       "recorded_at": "2026-12-15T04:09:26.574999+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "blind_20261215_3041378",
+      "question": "盲测推演澳超 阿德莱德联 vs 布里斯班狮吼 (matchId=3041378) 截至开球前 (2026-12-15 16:29) 的欧指、亚盘、大小球、时序变盘与正式首发伤停，给出胜平负/让球/总进球数推演。",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_blind_20261215_001/3041378.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-15T13:35:56.878994+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-15T04:09:26.575050+00:00"
+  "updated_at": "2026-12-15T13:35:56.879305+00:00"
 }
