@@ -887,7 +887,39 @@
       "topics": [],
       "recorded_at": "2026-12-15T03:12:46.173589+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "audit_002_kickoff_2993899",
+      "question": "核查 2993899 (尤文图斯 vs 蒙扎) 在 2026-12-14 22:34 至 2026-12-15 03:45 开球前的欧指、亚盘、大小球临盘变盘轨迹与正式首发。",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_002_kickoff/2993899_kickoff.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-15T04:06:05.213072+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "blind_002_kickoff_2993899",
+      "question": "临盘盲测推演意甲 尤文图斯 vs 蒙扎 (matchId=2993899) 截至 2026-12-15 03:44 的欧指、亚盘、大小球、时序变盘与正式首发伤停，给出胜平负/让球/总进球数推演。",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_002_kickoff/2993899_kickoff.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-15T04:09:26.574999+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-15T03:12:46.173659+00:00"
+  "updated_at": "2026-12-15T04:09:26.575050+00:00"
 }
