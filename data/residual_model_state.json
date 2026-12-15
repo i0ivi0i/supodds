@@ -1,13 +1,15 @@
 {
   "version": 3,
   "fit_status": "cold_start",
-  "n_train": 0,
+  "n_train": 1,
   "active_dim": 0,
   "diagnostics": {
     "reasons": [
       "INSUFFICIENT_TRAIN_SAMPLES"
     ]
   },
+  "max_kickoff_at": "2026-12-13T14:30:00+00:00",
+  "max_result_available_at": "2026-12-14T02:20:07+00:00",
   "publication": {
     "gate": "INSUFFICIENT_EVIDENCE",
     "qualification": {
@@ -20,8 +22,8 @@
     "coverage": {
       "verified": 1,
       "rejected": {
-        "UNVERIFIED": 250,
-        "PRIOR_MISMATCH": 5
+        "UNVERIFIED": 251,
+        "PRIOR_MISMATCH": 8
       },
       "common": 0,
       "candidates": {
@@ -59,13 +61,13 @@
       "registration": {
         "status": "UNREGISTERED",
         "reason": "INSUFFICIENT_DEVELOPMENT",
-        "development_days": 0
+        "development_days": 1
       },
       "missing_registration": true,
       "cold_start": 1
     },
     "schedule": null,
-    "n_wf": 256,
+    "n_wf": 260,
     "calibration": [
       {
         "match_id": "3018902",
@@ -530,12 +532,12 @@
       }
     },
     "strategy_version": "primary-1x2-v3",
-    "generation": "cb9f72e0a4239cd348e4444a9537b5b5cfd42dbbd09a32fa769a59f265325400",
-    "train_until": null,
-    "as_of": "2026-12-14T10:20:07+08:00",
+    "generation": "fdccbac9c02a4c9fbcee62644dd31328ed9a5a1b1a566f0fb6b06e3d0cdd07a5",
+    "train_until": "2026-12-14T02:20:07+00:00",
+    "as_of": "2026-12-15T10:29:04+08:00",
     "policy": {}
   },
   "health_state": "INSUFFICIENT_EVIDENCE",
   "residual_feedback_eligible": false,
-  "state_sha256": "2aa2183f8a948c224fd6ee925b72752941c3ca1c3fe97342012c5c5094223175"
+  "state_sha256": "c589e4bc70e53648496dfb8dc2f72ff0ded2559889bdc4f21540b39e3b25bdc0"
 }

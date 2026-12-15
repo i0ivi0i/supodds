@@ -521,3 +521,46 @@ def test_draw_protection_resonance_level_under_crush_and_guards():
     x_dom['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_dom['market_features'].update(x['market_features'])
     assert a.decide(x_dom, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+
+def test_sequential_downgrade_erosion_flip():
+    # Positive: AH downgraded to half-ball (0.75 -> 0.5) without tight water defence (gap=-0.025 > -0.05),
+    # full & late-3h Euro keep eroding favorite, sharp leads drop, OU downgrades & cools,
+    # and home underdog absorbs strongest late-3h steam -> authorizes H primary / D secondary.
+    x = request(probs=[.204, .267, .529], order='HDA')
+    x['evidence']['abandonment_refs'] = []
+    x['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x['market_features'].update(
+        ah_line_open=0.75, ah_line_latest=0.5, ah_line_shift=-0.25, ah_unchanged=False,
+        ah_fair_water_gap=-0.025, ah_fav_low_water_count=6, n_ah_books=7,
+        delta_p_fav_full=-0.061, delta_p_fav_3h=-0.014, lead_lag_gap=-0.012,
+        delta_p_home_full=0.029, delta_p_home_3h=0.0086,
+        delta_p_draw_full=0.032, delta_p_draw_3h=0.0058,
+        ou_line_open=2.75, ou_line=2.5, ou_line_shift=-0.25, ou_water_cooling=0.07,
+    )
+    r = a.decide(x, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('H', 'D')
+    assert r['flip_reason_codes'] == ['SEQUENTIAL_DOWNGRADE_EROSION_FLIP']
+    assert a.verify_receipt(r, **x) == []
+
+    # Negative 1: super-tight water defence (gap=-0.063 <= -0.05) -> blocked (no overfit on de-bubbling)
+    x_tight = request(probs=[.204, .267, .529], order='HDA')
+    x_tight['evidence']['abandonment_refs'] = []
+    x_tight['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x_tight['market_features'].update(x['market_features'], ah_fair_water_gap=-0.063)
+    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 2: late-3h Euro stabilized (delta_p_fav_3h=-0.002 > -0.01) -> blocked
+    x_stab = request(probs=[.204, .267, .529], order='HDA')
+    x_stab['evidence']['abandonment_refs'] = []
+    x_stab['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x_stab['market_features'].update(x['market_features'], delta_p_fav_3h=-0.002)
+    assert a.decide(x_stab, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+
+    # Negative 3: late-3h draw steam beats underdog steam -> H blocked, D allowed
+    x_draw = request(probs=[.204, .267, .529], order='HDA')
+    x_draw['evidence']['abandonment_refs'] = []
+    x_draw['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x_draw['market_features'].update(x['market_features'], delta_p_home_3h=0.005, delta_p_draw_3h=0.009)
+    assert a.decide(x_draw, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'

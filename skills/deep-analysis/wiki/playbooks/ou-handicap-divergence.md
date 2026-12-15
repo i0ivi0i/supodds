@@ -10,7 +10,7 @@ tags:
 - skellam-parity
 - bivariate-poisson
 status: stable
-stale_after: '2026-12-29T04:36:31Z'
+stale_after: '2027-01-05T02:29:31Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-06T02:45:00Z'
@@ -24,6 +24,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-08T04:36:31Z'
   method: 样本外采纳台账历史回填核对（改写后采纳样本 3 场，累计采纳 6 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-15T02:29:31Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 4 场，累计采纳 7 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: feng_2017_goals
   resource: https://arxiv.org/abs/1604.03614v5
@@ -40,11 +43,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 6
-  last_modified: '2026-12-07T12:54:00Z'
+  usage_count: 7
+  last_modified: '2026-12-14T14:34:00Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-07T12:54:00Z'
+  to: '2026-12-14T14:34:00Z'
 not:
 - term: 【本地策略】临盘平博与主流主盘大小球同步升档至 2.75/3.0 且大球贴水 <=0.88，仍套用本卡的进球空间压缩解释
   why: 同步升档和大球低水是进球空间上调的反证线索，但不构成单一盘口一票否决。3.0 与 2.75 的结算边界不同：总进球恰为 3 时，3.0 走水；2.75 由 2.5 与 3.0 两注各半组成，大球赢半、小球输半。水位不会改变结算规则。高大球赔率可能反映该报价含水隐含的大球概率较低或高价阻大，不能代替三端核对。

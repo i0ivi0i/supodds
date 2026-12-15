@@ -336,6 +336,43 @@ def _calibrated_underdog_reversal(x, side, candidates, strategy):
     return isinstance(snap, dict) and snap.get('side') == side and snap.get('va_ok') is True
 
 
+def _sequential_downgrade_erosion_flip(x, side, strategy):
+    """Allow non-favorite flip when AH downgrades to shallow/half-ball without tight water defence
+    while full-cycle & late-3h Euro, sharp lead-lag, and OU downgrade all erode the favorite
+    (Lu & Lyu 2020 §4.3 sequential dark-horse erosion + multi-market confirmation)."""
+    if side == _top(x['market_probs']):
+        return False
+    f, e = x['market_features'], x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    side_refs = _observed(e, e['cases'][side]['refs'], strategy)
+    if not ({'ah', 'euro', 'ou'} <= observed_all and bool(side_refs & {'ah', 'ou'})):
+        return False
+    ah_line, ah_shift = f.get('ah_line_latest'), f.get('ah_line_shift')
+    gap = f.get('ah_fair_water_gap')
+    if not (_number(ah_line) and abs(ah_line) <= .5
+            and _number(ah_shift) and ah_shift <= -.25
+            and (not _number(gap) or gap > -.05)):
+        return False
+    fav_full, fav_3h = f.get('delta_p_fav_full'), f.get('delta_p_fav_3h')
+    lead_lag = f.get('lead_lag_gap')
+    if not (_number(fav_full) and fav_full <= -.04
+            and _number(fav_3h) and fav_3h <= -.01
+            and _number(lead_lag) and lead_lag <= -.01):
+        return False
+    ou_shift, ou_cool = f.get('ou_line_shift'), f.get('ou_water_cooling')
+    if not (_number(ou_shift) and ou_shift < 0 and _number(ou_cool) and ou_cool > 0):
+        return False
+    if side == 'D':
+        dp_full, dp_3h = f.get('delta_p_draw_full'), f.get('delta_p_draw_3h')
+        return bool(_number(dp_full) and dp_full >= .02 and _number(dp_3h) and dp_3h >= .005)
+    dp_full = f.get('delta_p_home_full') if side == 'H' else f.get('delta_p_away_full')
+    dp_3h = f.get('delta_p_home_3h') if side == 'H' else f.get('delta_p_away_3h')
+    draw_3h = f.get('delta_p_draw_3h')
+    return bool(_number(dp_full) and dp_full >= .02
+                and _number(dp_3h) and dp_3h >= .005
+                and (not _number(draw_3h) or dp_3h >= draw_3h))
+
+
 def _physical_flip(x, side, candidates, strategy):
     f, e = x['market_features'], x['evidence']
     refs = e.get('abandonment_refs') or []
@@ -355,6 +392,8 @@ def _physical_flip(x, side, candidates, strategy):
         return 'SHARP_AH_REVERSAL_FLIP'
     if strategy == STRATEGY and _calibrated_underdog_reversal(x, side, candidates, strategy):
         return 'CALIBRATED_UNDERDOG_REVERSAL'
+    if strategy == STRATEGY and _sequential_downgrade_erosion_flip(x, side, strategy):
+        return 'SEQUENTIAL_DOWNGRADE_EROSION_FLIP'
     healthy = {(d['entity_id'], d['direction'], d['evidence_ref'])
                for d in candidates.get('bma_playbooks', {}).get('diagnostics', [])
                if d.get('reason') == 'HEALTHY' and d.get('weight', 0) > 0 and d.get('log_odds_delta', 0) > 0}

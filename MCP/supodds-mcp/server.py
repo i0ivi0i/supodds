@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import pathlib
@@ -47,6 +48,25 @@ mcp = FastMCP(
     version="1.6.0",
 )
 
+_ENGINE_MTIMES: Dict[str, int] = {}
+
+
+def _load_fresh(module_name: str, attr: str) -> Any:
+    """Reload an engine submodule on disk mtime change so edits take effect without MCP restart."""
+    mod = sys.modules.get(module_name)
+    if mod is None:
+        mod = importlib.import_module(module_name)
+    file_path = getattr(mod, "__file__", None)
+    if file_path and os.path.isfile(file_path):
+        mtime_ns = os.stat(file_path).st_mtime_ns
+        prev = _ENGINE_MTIMES.get(module_name)
+        if prev is None:
+            _ENGINE_MTIMES[module_name] = mtime_ns
+        elif mtime_ns != prev:
+            mod = importlib.reload(mod)
+            _ENGINE_MTIMES[module_name] = mtime_ns
+    return getattr(mod, attr)
+
 
 @mcp.tool()
 def arbitrate_primary_1x2(
@@ -61,10 +81,11 @@ def arbitrate_primary_1x2(
     In evidence.cases[order[1]] include over=order[2], why_over and swap_if. A falsified case
     must cite an observed counter_ref from its refs. Model grants are loaded internally.
     """
-    return _arbitrate(matchId=matchId, db_sha256=db_sha256, evidence_cutoff_at=evidence_cutoff_at,
-                      kickoff_at=kickoff_at, market_probs=market_probs, market_source=market_source,
-                      market_features=market_features, ah_tier=ah_tier, evidence=evidence,
-                      playbooks=playbooks, risk=risk)
+    fn = _load_fresh("engines.arbiter", "arbitrate_primary_1x2")
+    return fn(matchId=matchId, db_sha256=db_sha256, evidence_cutoff_at=evidence_cutoff_at,
+              kickoff_at=kickoff_at, market_probs=market_probs, market_source=market_source,
+              market_features=market_features, ah_tier=ah_tier, evidence=evidence,
+              playbooks=playbooks, risk=risk)
 
 
 @mcp.tool()
@@ -93,7 +114,7 @@ def devig_oo_epc_batch(items: List[Dict[str, Any]], snapshot: Optional[Dict[str,
             q5 and q6 computation frames [cid,time,rowid,left,line,right] in source convention.
             Omit for a plain batch without market features.
     """
-    from engines.feature_extractor import devig_market_batch
+    devig_market_batch = _load_fresh("engines.feature_extractor", "devig_market_batch")
     try:
         return devig_market_batch(items, snapshot)
     except (ValueError, KeyError, TypeError, IndexError, OverflowError) as exc:

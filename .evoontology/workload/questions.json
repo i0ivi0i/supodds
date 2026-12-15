@@ -807,7 +807,87 @@
       "topics": [],
       "recorded_at": "2026-12-14T11:53:40.093781+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "prod_20261214_2993899",
+      "question": "2026-12-14 实盘赛前推演 周一002 意甲 尤文图斯 vs 蒙扎 (2993899)，输出胜平负首选/次选、让球与总进球数决策",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/2993899.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T14:34:21.963354+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prod_20261214_3013796",
+      "question": "分析 2026-12-14 周一005 西甲 西班牙人 vs 塞尔塔 (matchId=3013796) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3013796.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T14:52:06.834578+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prod_20261214_3023549",
+      "question": "分析 2026-12-14 周一006 葡超 本菲卡 vs 布拉加 (matchId=3023549) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3023549.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T15:01:08.706975+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prod_20261214_3003994",
+      "question": "分析 2026-12-14 周一004 英超 赫尔城 vs 托特纳姆热刺 (matchId=3003994) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3003994.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T14:43:43.765440+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "blind_20261215_3003994",
+      "question": "盲测推演英超 赫尔城 vs 托特纳姆热刺 (matchId=3003994) 的赛前盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3003994.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-15T03:12:46.173589+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-14T11:53:40.093854+00:00"
+  "updated_at": "2026-12-15T03:12:46.173659+00:00"
 }

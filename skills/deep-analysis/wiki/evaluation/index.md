@@ -30,3 +30,4 @@
 * [Hewamalage (2023) & Wilkens (2026) 评估陷阱与德甲滚动验证实证表全集（Evidence Sub-Concept）](hewamalage-2023-wilkens-2026-tables.md) - Hewamalage 等的时序预测评估示例与误差指标清单，以及 Wilkens 的德甲 xG 概率模型、滚动校准和样本外回测。
 * [Kaplun & Butusov (2025) 与 Zou 等 (2020) 多市场联合去水与滚球动态强度实证表全集（Evidence Sub-Concept）](kaplun-2025-zou-2020-tables.md) - Karimov 等（2025）359,035 场多市场联合去水（Tables 1–2、Figures 1–5）与 Zou 等（2020）8 季英超及 950 场 SBOBet 滚球模型（Tables 1–2、Figures 1–6）。
 * [Dmochowski (2026)、Clegg 等 (2026)、Liang (2026)、Grady 等 (2026) 与 Ren & Susnjak (2022) 实证表全集（Evidence Sub-Concept）](dmochowski-clegg-liang-grady-ren-tables.md) - 汇总三通道毛利恒等式与辛普森悖论、1X2+O/U 联合初始化与校准-ROI 背离、可审计 LLM 负结论、KellyBench 长周期失败谱系及跨机构凯利指数分层实证边界。
+* [Lu & Lyu (2020) 时序交易黑马检测与 Stömmer (2023) 市场低效多源融合实证表（Evidence Sub-Concept）](lu-2020-stommer-2023-tables.md) - 汇总 4,669 场时序盘口黑马识别（Odds 加权目标、临盘持续侵蚀 vs 热门稳定指纹）及多源共识胜率提升与单源/叙事过度自信警示。
