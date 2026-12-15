@@ -1,14 +1,14 @@
 {
   "version": 3,
   "fit_status": "cold_start",
-  "n_train": 1,
+  "n_train": 5,
   "active_dim": 0,
   "diagnostics": {
     "reasons": [
       "INSUFFICIENT_TRAIN_SAMPLES"
     ]
   },
-  "max_kickoff_at": "2026-12-13T14:30:00+00:00",
+  "max_kickoff_at": "2026-12-13T19:00:00+00:00",
   "max_result_available_at": "2026-12-14T02:20:07+00:00",
   "publication": {
     "gate": "INSUFFICIENT_EVIDENCE",
@@ -20,10 +20,9 @@
       "unified": "INSUFFICIENT_EVIDENCE"
     },
     "coverage": {
-      "verified": 1,
+      "verified": 9,
       "rejected": {
-        "UNVERIFIED": 251,
-        "PRIOR_MISMATCH": 8
+        "UNVERIFIED": 251
       },
       "common": 0,
       "candidates": {
@@ -34,7 +33,7 @@
           "changed_primary": 0,
           "blocked": 0,
           "unavailable": {
-            "cold_start": 1
+            "cold_start": 9
           }
         },
         "va_mondrian": {
@@ -44,7 +43,8 @@
           "changed_primary": 0,
           "blocked": 0,
           "unavailable": {
-            "NO_MATCHING_OOS_HISTORY": 1
+            "NO_MATCHING_OOS_HISTORY": 5,
+            "INSUFFICIENT_INNER_HISTORY": 4
           }
         },
         "bma_playbooks": {
@@ -54,7 +54,7 @@
           "changed_primary": 0,
           "blocked": 0,
           "unavailable": {
-            "NO_ELIGIBLE_SHIFT": 1
+            "NO_ELIGIBLE_SHIFT": 9
           }
         }
       },
@@ -64,11 +64,87 @@
         "development_days": 1
       },
       "missing_registration": true,
-      "cold_start": 1
+      "cold_start": 9
     },
     "schedule": null,
     "n_wf": 260,
     "calibration": [
+      {
+        "match_id": "3003991",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T16:30:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "A",
+        "input_sha256": "301719063f78e51a5d48d0bea85ba2421114f5dcb8e3141e6d73667c0582cd5c",
+        "score_source": "market",
+        "probs": [
+          0.231694752360532,
+          0.257555852350978,
+          0.510749395288491
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3003992",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T19:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "78789ebac11e926cc95042eaac66d6f269798d73b0a87af0c4dddc50aea087c8",
+        "score_source": "market",
+        "probs": [
+          0.295295164060701,
+          0.25149386510775,
+          0.45321097083155
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3003998",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T14:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "fa9af5f2edbc9381d8a32f3259e00ce61b31f0752acfa66b887fdff5fd15c592",
+        "score_source": "market",
+        "probs": [
+          0.239483295574247,
+          0.311254092084064,
+          0.449262612341689
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3018898",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T16:30:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "4c3a776c288071441eb612e79b04272ccf18059919a255be45e7176f4fab10d5",
+        "score_source": "market",
+        "probs": [
+          0.28381804193267,
+          0.218306980121964,
+          0.497874977945366
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
       {
         "match_id": "3018902",
         "sales_date": "2026-12-13",
@@ -87,9 +163,187 @@
         "oos": true,
         "train_until": null,
         "eligible": false
+      },
+      {
+        "match_id": "2993899",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T19:45:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "A",
+        "input_sha256": "ae45306828723cb3c0a6f2d94a472e159e23979d60a9a70cf4daedfd081e55e6",
+        "score_source": "market",
+        "probs": [
+          0.7017422421266,
+          0.190045021999134,
+          0.108212735874265
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3003994",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:00:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "bb29e7c979cf06872e9ba898ce6093589b47bdf1152fe1be79d60dc85205a381",
+        "score_source": "market",
+        "probs": [
+          0.203880585345011,
+          0.267060309934787,
+          0.529059104720202
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3013796",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:00:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "18d1d699b00fa9db15d277f8a1dbe20db8e5b41867ce87e32cdbe980c061b92c",
+        "score_source": "market",
+        "probs": [
+          0.358378935411229,
+          0.30722433685331,
+          0.334396727735461
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3023549",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:15:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "e8277148a47c07ffae053a53e0e3eb5eac56b0937d2ff718a02a4b931a331da0",
+        "score_source": "market",
+        "probs": [
+          0.710997629317305,
+          0.170479391149277,
+          0.118522979533419
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
       }
     ],
     "history": [
+      {
+        "match_id": "3003991",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T16:30:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "A",
+        "input_sha256": "301719063f78e51a5d48d0bea85ba2421114f5dcb8e3141e6d73667c0582cd5c",
+        "entity_id": "playbooks/crushing-vig-suppression.md",
+        "playbook_version": "stable",
+        "direction": "A",
+        "evidence_ref": "3003991/euro/q2_q7_21books",
+        "context_bucket": "top5:even_shallow",
+        "hit": 1,
+        "p_baseline": 0.510749395288491
+      },
+      {
+        "match_id": "3003992",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T19:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "78789ebac11e926cc95042eaac66d6f269798d73b0a87af0c4dddc50aea087c8",
+        "entity_id": "playbooks/crushing-vig-suppression.md",
+        "playbook_version": "2026-11-22T09:24:30Z",
+        "direction": "A",
+        "evidence_ref": "3003992/euro/q2_q7_21cid",
+        "context_bucket": "top5:even_shallow",
+        "hit": 0,
+        "p_baseline": 0.45321097083155
+      },
+      {
+        "match_id": "3003992",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T19:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "78789ebac11e926cc95042eaac66d6f269798d73b0a87af0c4dddc50aea087c8",
+        "entity_id": "playbooks/multi-book-consensus-collapse.md",
+        "playbook_version": "2026-12-07T10:35:00Z",
+        "direction": "A",
+        "evidence_ref": "3003992/ah/q3_q5_7cid",
+        "context_bucket": "top5:even_shallow",
+        "hit": 0,
+        "p_baseline": 0.45321097083155
+      },
+      {
+        "match_id": "3003998",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T14:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "fa9af5f2edbc9381d8a32f3259e00ce61b31f0752acfa66b887fdff5fd15c592",
+        "entity_id": "playbooks/crushing-vig-suppression.md",
+        "playbook_version": "2026-11-22T09:24:30Z",
+        "direction": "A",
+        "evidence_ref": "3003998/euro/q2_q7_21books",
+        "context_bucket": "top5:even_shallow",
+        "hit": 0,
+        "p_baseline": 0.449262612341689
+      },
+      {
+        "match_id": "3003998",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T14:00:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "fa9af5f2edbc9381d8a32f3259e00ce61b31f0752acfa66b887fdff5fd15c592",
+        "entity_id": "playbooks/draw-compression-lock.md",
+        "playbook_version": "2026-12-13T05:05:00Z",
+        "direction": "D",
+        "evidence_ref": "3003998/ou/q4_q6_all7",
+        "context_bucket": "top5:even_shallow",
+        "hit": 1,
+        "p_baseline": 0.311254092084064
+      },
+      {
+        "match_id": "3018898",
+        "sales_date": "2026-12-13",
+        "cutoff_time": "2026-12-13T11:53:00+00:00",
+        "kickoff_at": "2026-12-13T16:30:00+00:00",
+        "result_available_at": "2026-12-14T10:20:07+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "4c3a776c288071441eb612e79b04272ccf18059919a255be45e7176f4fab10d5",
+        "entity_id": "playbooks/false-favorite-trap.md",
+        "playbook_version": "2026-12-13T09:53:00Z",
+        "direction": "H",
+        "evidence_ref": "3018898/ah/q3_q5_3018898_r2",
+        "context_bucket": "top5:even_shallow",
+        "hit": 1,
+        "p_baseline": 0.28381804193267
+      },
       {
         "match_id": "3018902",
         "sales_date": "2026-12-13",
@@ -123,20 +377,71 @@
         "context_bucket": "top5:even_shallow",
         "hit": 0,
         "p_baseline": 0.2848270696836456
+      },
+      {
+        "match_id": "3003994",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:00:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "H",
+        "input_sha256": "bb29e7c979cf06872e9ba898ce6093589b47bdf1152fe1be79d60dc85205a381",
+        "entity_id": "playbooks/ou-handicap-divergence.md",
+        "playbook_version": "2026-12-06T02:45:00Z",
+        "direction": "D",
+        "evidence_ref": "3003994/ou/q4_q6_2222",
+        "context_bucket": "top5:even_shallow",
+        "hit": 0,
+        "p_baseline": 0.267060309934787
+      },
+      {
+        "match_id": "3013796",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:00:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "18d1d699b00fa9db15d277f8a1dbe20db8e5b41867ce87e32cdbe980c061b92c",
+        "entity_id": "playbooks/draw-compression-lock.md",
+        "playbook_version": "2026-12-14T12:44:00Z",
+        "direction": "D",
+        "evidence_ref": "3013796/euro/q2_q7",
+        "context_bucket": "top5:even_shallow",
+        "hit": 1,
+        "p_baseline": 0.30722433685331
+      },
+      {
+        "match_id": "3013796",
+        "sales_date": "2026-12-14",
+        "cutoff_time": "2026-12-14T14:34:00+00:00",
+        "kickoff_at": "2026-12-14T20:00:00+00:00",
+        "result_available_at": "2026-12-15T10:29:04+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "18d1d699b00fa9db15d277f8a1dbe20db8e5b41867ce87e32cdbe980c061b92c",
+        "entity_id": "playbooks/multi-book-consensus-collapse.md",
+        "playbook_version": "2026-12-07T10:35:00Z",
+        "direction": "H",
+        "evidence_ref": "3013796/ah/q3_q5",
+        "context_bucket": "top5:even_shallow",
+        "hit": 0,
+        "p_baseline": 0.358378935411229
       }
     ],
     "tracks": {
       "market": {
-        "n_evaluable": 1,
-        "paired": 1,
+        "n_evaluable": 9,
+        "paired": 9,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
         "changes": 0,
-        "hits": 0,
-        "market_hits": 0,
-        "oos_primary_hit_rate": 0,
-        "market_fav_hit_rate": 0,
+        "hits": 2,
+        "market_hits": 2,
+        "oos_primary_hit_rate": 0.2222222222222222,
+        "market_fav_hit_rate": 0.2222222222222222,
         "flips": 0,
         "flip_wins": 0,
         "flip_losses_to_market": 0,
@@ -146,240 +451,261 @@
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "market_corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "by_day": {
           "2026-12-13": {
-            "n": 1,
+            "n": 5,
+            "net": 0
+          },
+          "2026-12-14": {
+            "n": 4,
             "net": 0
           }
         },
-        "paired_rate_ci95": null
+        "paired_rate_ci95": [
+          0.0,
+          0.0
+        ]
       },
       "physical": {
-        "n_evaluable": 1,
-        "paired": 1,
+        "n_evaluable": 9,
+        "paired": 9,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
-        "changes": 1,
-        "hits": 0,
-        "market_hits": 0,
-        "oos_primary_hit_rate": 0,
-        "market_fav_hit_rate": 0,
-        "flips": 1,
-        "flip_wins": 0,
+        "changes": 3,
+        "hits": 4,
+        "market_hits": 2,
+        "oos_primary_hit_rate": 0.4444444444444444,
+        "market_fav_hit_rate": 0.2222222222222222,
+        "flips": 3,
+        "flip_wins": 2,
         "flip_losses_to_market": 0,
-        "flip_net_gain": 0,
+        "flip_net_gain": 2,
         "flip_both_wrong": 1,
-        "ablation_gain": 0,
+        "ablation_gain": 2,
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "market_corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "by_day": {
           "2026-12-13": {
-            "n": 1,
-            "net": 0
+            "n": 5,
+            "net": 1
+          },
+          "2026-12-14": {
+            "n": 4,
+            "net": 1
           }
         },
-        "paired_rate_ci95": null
+        "paired_rate_ci95": [
+          0.17382804976444308,
+          0.2706163946800013
+        ]
       },
       "actual": {
-        "n_evaluable": 1,
-        "paired": 1,
+        "n_evaluable": 9,
+        "paired": 9,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
-        "changes": 1,
-        "hits": 0,
-        "market_hits": 0,
-        "oos_primary_hit_rate": 0,
-        "market_fav_hit_rate": 0,
-        "flips": 1,
-        "flip_wins": 0,
+        "changes": 3,
+        "hits": 4,
+        "market_hits": 2,
+        "oos_primary_hit_rate": 0.4444444444444444,
+        "market_fav_hit_rate": 0.2222222222222222,
+        "flips": 3,
+        "flip_wins": 2,
         "flip_losses_to_market": 0,
-        "flip_net_gain": 0,
+        "flip_net_gain": 2,
         "flip_both_wrong": 1,
-        "ablation_gain": 0,
+        "ablation_gain": 2,
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "market_corp": {
-          "n": 1,
-          "brier": 0.6766297915174736,
-          "mcb": 0.6766297915174736,
-          "dsc": 0.0,
-          "unc": 0.0,
-          "log_loss": 1.1061439669523259,
+          "n": 9,
+          "brier": 0.7221098324362576,
+          "mcb": 0.3004167107431359,
+          "dsc": 0.2202821869488536,
+          "unc": 0.6419753086419753,
+          "log_loss": 1.195500885392631,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.14771779346176958,
-              "mcb": 0.14771779346176958,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2896093479813159,
+              "mcb": 0.08220194057390848,
+              "dsc": 0.039506172839506165,
+              "unc": 0.24691358024691357
             },
             "D": {
-              "brier": 0.0811264596245723,
-              "mcb": 0.0811264596245723,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.14990879621296052,
+              "mcb": 0.14990879621296052,
+              "dsc": 0.1728395061728395,
+              "unc": 0.1728395061728395
             },
             "A": {
-              "brier": 0.4477855384311317,
-              "mcb": 0.4477855384311317,
-              "dsc": 0.0,
-              "unc": 0.0
+              "brier": 0.2825916882419812,
+              "mcb": 0.06830597395626692,
+              "dsc": 0.007936507936507936,
+              "unc": 0.22222222222222224
             }
           }
         },
         "by_day": {
           "2026-12-13": {
-            "n": 1,
-            "net": 0
+            "n": 5,
+            "net": 1
+          },
+          "2026-12-14": {
+            "n": 4,
+            "net": 1
           }
         },
-        "paired_rate_ci95": null
+        "paired_rate_ci95": [
+          0.17382804976444308,
+          0.2706163946800013
+        ]
       },
       "core": {
         "n_evaluable": 0,
@@ -532,12 +858,12 @@
       }
     },
     "strategy_version": "primary-1x2-v3",
-    "generation": "fdccbac9c02a4c9fbcee62644dd31328ed9a5a1b1a566f0fb6b06e3d0cdd07a5",
+    "generation": "96814124d171d2a26f0737c1c42841eef0983de0d00a7abe5121c8807720702c",
     "train_until": "2026-12-14T02:20:07+00:00",
-    "as_of": "2026-12-15T10:29:04+08:00",
+    "as_of": "2026-12-15T11:51:42+08:00",
     "policy": {}
   },
   "health_state": "INSUFFICIENT_EVIDENCE",
   "residual_feedback_eligible": false,
-  "state_sha256": "c589e4bc70e53648496dfb8dc2f72ff0ded2559889bdc4f21540b39e3b25bdc0"
+  "state_sha256": "c51decc4396dd92aea95aebd79f052d901efc080337256307d7a080b7baf1462"
 }

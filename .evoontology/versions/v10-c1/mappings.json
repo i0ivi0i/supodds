@@ -1,0 +1,112 @@
+[
+  {
+    "aggregation_semantics": "Query #1 (1 row)",
+    "column": "比赛ID..伤停原因 (14 cols)",
+    "database_source": "sqlite",
+    "grain": "match",
+    "id": "map_match",
+    "semantic_filter": "数据类型='比赛信息'",
+    "table": "球队基本情况",
+    "term_id": "term_match",
+    "validation": "14 cols"
+  },
+  {
+    "aggregation_semantics": "Query #1",
+    "column": "队伍, 身份, 号码, 姓名, 位置",
+    "database_source": "sqlite",
+    "grain": "match/player",
+    "id": "map_lineup",
+    "semantic_filter": "数据类型='阵容'",
+    "table": "球队基本情况",
+    "term_id": "term_lineup",
+    "validation": "lineup rows"
+  },
+  {
+    "aggregation_semantics": "Query #1",
+    "column": "队伍, 号码, 姓名, 位置, 伤停原因",
+    "database_source": "sqlite",
+    "grain": "match/player",
+    "id": "map_injury",
+    "semantic_filter": "数据类型='伤停'",
+    "table": "球队基本情况",
+    "term_id": "term_injury",
+    "validation": "injury rows"
+  },
+  {
+    "aggregation_semantics": "Join by 机构 name",
+    "column": "机构编号, 机构",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker",
+    "id": "map_bookmaker",
+    "semantic_filter": "Euro 21 CIDs; AH/OU 7 CIDs (1,3,8,12,42,47,48); devig 8 CIDs (177,2,545,281,80,432,115,82)",
+    "table": "欧指",
+    "term_id": "term_bookmaker",
+    "validation": "21 & 7 CIDs"
+  },
+  {
+    "aggregation_semantics": "Query #2 (<=21 rows + window agg: 非体彩主低客高, 主胜/客胜升降方向计数)",
+    "column": "初盘/最新 主胜,平局,客胜,返还率(%)",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker",
+    "id": "map_euro_odds",
+    "semantic_filter": "Joined with 欧指变盘(1x2d.js) in Query #2; excludes 1129 from agg counts",
+    "table": "欧指",
+    "term_id": "term_euro_odds",
+    "validation": "<=21 rows"
+  },
+  {
+    "aggregation_semantics": "Query #2 (<=21 rows) + Query #7 (core 5/8-CID five-window sequence with conditional cutoff-3h standing quote)",
+    "column": "变盘时间, 主胜赔率, 平局赔率, 客胜赔率, 来源端点",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_euro_movement",
+    "semantic_filter": "来源端点='1x2d.js' AND 变盘时间<=MIN(开球时间,evidence_cutoff_at) ORDER BY 变盘时间 ASC",
+    "table": "欧指变盘",
+    "term_id": "term_odds_movement",
+    "validation": "<=100 rows (truncated=false)"
+  },
+  {
+    "aggregation_semantics": "Query #3 (7 rows, 谷点距最新h, delta_w_late)",
+    "column": "初盘/最新 主水,盘口,客水",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker/line",
+    "id": "map_asian_handicap",
+    "semantic_filter": "7-CID spine (1,3,8,12,42,47,48) + 24h same-line trough (<=1.0d to latest) + 主水<客水计数",
+    "table": "亚盘",
+    "term_id": "term_asian_handicap",
+    "validation": "7 rows"
+  },
+  {
+    "aggregation_semantics": "Query #5 6-anchor keyframes (rn_asc=1 OR rn_desc<=2 OR trans/extrema)",
+    "column": "状态, 变盘时间, 主水, 盘口, 客水",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_ah_movement",
+    "semantic_filter": "状态!='滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND 变盘时间<=MIN(开球时间,evidence_cutoff_at)",
+    "table": "亚盘变盘",
+    "term_id": "term_odds_movement",
+    "validation": "<=45 rows"
+  },
+  {
+    "aggregation_semantics": "Query #4 (7 rows, ou_water_cooling=latest_over-latest_under, 谷点距最新h, delta_over_late)",
+    "column": "初盘/最新 大球,盘口,小球",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker/line",
+    "id": "map_over_under",
+    "semantic_filter": "7-CID spine (1,3,8,12,42,47,48) + cross-section spread (latest_over-latest_under) + 24h same-line trough (<=1.0d to latest)",
+    "table": "大小球",
+    "term_id": "term_over_under",
+    "validation": "7 rows"
+  },
+  {
+    "aggregation_semantics": "Query #6 6-anchor keyframes (rn_asc=1 OR rn_desc<=2 OR trans/extrema)",
+    "column": "状态, 变盘时间, 大球, 盘口, 小球",
+    "database_source": "sqlite",
+    "grain": "match/bookmaker/timestamp",
+    "id": "map_ou_movement",
+    "semantic_filter": "状态!='滚' AND 机构编号 IN (1,3,8,12,42,47,48) AND 变盘时间<=MIN(开球时间,evidence_cutoff_at)",
+    "table": "大小球变盘",
+    "term_id": "term_odds_movement",
+    "validation": "<=45 rows"
+  }
+]

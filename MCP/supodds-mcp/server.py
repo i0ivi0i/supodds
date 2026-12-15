@@ -380,7 +380,9 @@ def sync_day_ledgers(
             with as_of for a read-only diff. Apply requires a separately approved preview digest.
             Omit repair for ordinary daily settlement.
     """
-    return _sync_day_ledgers_engine(
+    _load_fresh("engines.qualification", "source_error")
+    fn = _load_fresh("engines.sync", "sync_day_ledgers")
+    return fn(
         sales_date=sales_date,
         repo_root=repo_root,
         as_of=as_of,
@@ -398,8 +400,14 @@ def _cli_main() -> int:
     parser.add_argument("--output", default="data/conformal_calibration.jsonl")
     parser.add_argument("--verify-ledger", default=None)
     parser.add_argument("--verify-bayesian-ledger", default=None)
+    parser.add_argument("--sync-day", default=None)
     parser.add_argument("--min-rows", type=int, default=50)
     args, _ = parser.parse_known_args()
+
+    if args.sync_day:
+        out = _sync_day_ledgers_engine(sales_date=args.sync_day, repo_root=os.path.abspath(args.repo_root))
+        print(json.dumps({"status": out.get("status"), "sales_date": args.sync_day, "settled_card_count": out.get("settled_card_count")}, ensure_ascii=False))
+        return 0 if out.get("status") == "ok" else 1
 
     if args.infer_tri_goals:
         if hasattr(sys.stdin, "reconfigure"):

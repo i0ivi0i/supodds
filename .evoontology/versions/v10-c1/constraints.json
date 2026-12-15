@@ -1,0 +1,347 @@
+[
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Order movement by 变盘时间 ASC (min=open, max<=MIN(kickoff, evidence_cutoff_at)=latest); never use row order or post-cutoff ticks.",
+    "evidence": [
+      "ev_v0_movement_bounds",
+      "ev_v11_cutoff_upper_bound"
+    ],
+    "id": "constraint_timestamp_order",
+    "scope": "Movement tables",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "constraint_timestamp_order",
+      "evidence_cutoff_at"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Read only the 7 final SQLite tables (0 views); no staging/JSON/MD.",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "constraint_seven_tables_only",
+    "scope": "Match DB",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "constraint_seven_tables_only"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "Never fabricate missing odds, lines, timestamps, or teams.",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "constraint_no_fabrication",
+    "scope": "All 7 tables",
+    "severity": "block",
+    "target": "term_match",
+    "trigger_keywords": [
+      "constraint_no_fabrication"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "球队基本情况 has 14 cols and 数据类型 IN ('比赛信息','阵容','伤停').",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "constraint_team_info_shape",
+    "scope": "球队基本情况",
+    "severity": "block",
+    "target": "term_lineup",
+    "trigger_keywords": [
+      "constraint_team_info_shape"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "enum_semantics",
+    "description": "欧指 uses 21 CIDs: 80,545,281,90,177,432,115,82,81,104,255,110,2,474,649,800,482,386,826,16,1129.",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "constraint_euro_cids",
+    "scope": "欧指",
+    "severity": "block",
+    "target": "term_bookmaker",
+    "trigger_keywords": [
+      "constraint_euro_cids"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Query movement tables for trajectories and left-join from 7-CID spine (1,3,8,12,42,47,48).",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "constraint_static_vs_movement_scope",
+    "scope": "All odds tables",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "constraint_static_vs_movement_scope"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Query both 数据类型='阵容' and 数据类型='伤停' in 球队基本情况.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "constraint_team_info_completeness",
+    "scope": "球队基本情况",
+    "severity": "block",
+    "target": "term_lineup",
+    "trigger_keywords": [
+      "constraint_team_info_completeness"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Use 亚盘变盘/大小球变盘 (状态!='滚') for main-line trajectory; static tables contain auxiliary lines.",
+    "evidence": [
+      "ev_v1_same_line_rebound_isolation"
+    ],
+    "id": "constraint_ah_ou_mainline_disambiguation",
+    "scope": "AH/OU tables",
+    "severity": "block",
+    "target": "term_asian_handicap",
+    "trigger_keywords": [
+      "constraint_ah_ou_mainline_disambiguation"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Euro 21 CIDs (177,545,80,281,432,474,1129) != Asian 7 CIDs (1,3,8,12,42,47,48).",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "constraint_cross_market_cid_mapping",
+    "scope": "CIDs",
+    "severity": "block",
+    "target": "term_bookmaker",
+    "trigger_keywords": [
+      "constraint_cross_market_cid_mapping"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "No destructive LIMIT; filter 欧指变盘 by 来源端点='1x2d.js'; split AH/OU by CIDs only if truncated=true.",
+    "evidence": [
+      "ev_v0_movement_bounds"
+    ],
+    "id": "constraint_movement_no_limit_and_source_dedup",
+    "scope": "Movement tables",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "constraint_movement_no_limit_and_source_dedup"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Report open, extrema/inflection, and close with hours-to-kickoff; no T-6h filter lock; anchor cutoff-3h standing quote conditionally without NULLing late-opening CIDs.",
+    "evidence": [
+      "ev_v2_time_window_split",
+      "ev_v11_query7_standing_quote"
+    ],
+    "id": "constraint_movement_time_window_split",
+    "scope": "Movement tables",
+    "severity": "block",
+    "target": "term_time_window_dynamics",
+    "trigger_keywords": [
+      "constraint_movement_time_window_split",
+      "cutoff-3h"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Compare 21 Euro books (non-1129 h<a & move-direction counts vs 177), pass 8 core non-Sporttery CIDs to devig_oo_epc_batch.",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp",
+      "ev_v10_euro_direction_agg"
+    ],
+    "id": "constraint_commercial_vs_sharp_anchor",
+    "scope": "1129 vs 177",
+    "severity": "block",
+    "target": "term_commercial_divergence",
+    "trigger_keywords": [
+      "constraint_commercial_vs_sharp_anchor"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "Cite exact float water values from the DB.",
+    "evidence": [
+      "ev_v1_same_line_rebound_isolation"
+    ],
+    "id": "constraint_handicap_water_grounding",
+    "scope": "AH/OU tables",
+    "severity": "block",
+    "target": "term_asian_handicap",
+    "trigger_keywords": [
+      "constraint_handicap_water_grounding"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "data_quality",
+    "description": "Run Query #1..#7 covering all 7 tables (including core 5/8-CID 欧指变盘 five-window sequence) with truncated=false.",
+    "evidence": [
+      "ev_v0_movement_bounds",
+      "ev_v11_query7_standing_quote"
+    ],
+    "id": "con_seven_tables_zero_limit",
+    "scope": "All 7 tables",
+    "severity": "block",
+    "target": "term_odds_movement",
+    "trigger_keywords": [
+      "con_seven_tables_zero_limit",
+      "Query #7"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Compare Sporttery (1129, ~88%) side-by-side with Pinnacle (177/47, ~97.5%).",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "con_sporttery_pinnacle_crosscheck",
+    "scope": "1129 vs 177/47",
+    "severity": "block",
+    "target": "term_commercial_divergence",
+    "trigger_keywords": [
+      "con_sporttery_pinnacle_crosscheck"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Extract full 7-CID AH trajectory from T0 open through line changes to pre-kickoff close.",
+    "evidence": [
+      "ev_v2_time_window_split"
+    ],
+    "id": "con_ah_open_to_close_full_chain",
+    "scope": "亚盘 & 亚盘变盘",
+    "severity": "block",
+    "target": "term_time_window_dynamics",
+    "trigger_keywords": [
+      "con_ah_open_to_close_full_chain"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Cross-check 1X2, Asian Handicap, and Over/Under together.",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "con_three_market_mandatory_join",
+    "scope": "欧指, 亚盘, 大小球",
+    "severity": "block",
+    "target": "term_over_under",
+    "trigger_keywords": [
+      "con_three_market_mandatory_join"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Align injury rows with AH/1X2 line and water trajectories (Anti-Injury-Bait).",
+    "evidence": [
+      "ev_v1_injury_vs_line"
+    ],
+    "id": "constraint_anti_injury_falsification",
+    "scope": "球队基本情况 vs movement",
+    "severity": "block",
+    "target": "term_injury",
+    "trigger_keywords": [
+      "constraint_anti_injury_falsification"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "unit",
+    "description": "Use devig_oo_epc_batch on 8 core CIDs (177,2,545,281,80,432,115,82) before comparing implied probabilities.",
+    "evidence": [
+      "ev_v1_devig_margin_gap"
+    ],
+    "id": "constraint_odds_devig_before_compare",
+    "scope": "欧指 de-vigging",
+    "severity": "block",
+    "target": "term_euro_odds",
+    "trigger_keywords": [
+      "constraint_odds_devig_before_compare"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "scope",
+    "description": "Normalize water by '-' prefix; restrict rebound troughs to same line within <=24h of latest_time and report 谷点距最新h.",
+    "evidence": [
+      "ev_v2_time_window_split",
+      "ev_v10_trough_24h_bound"
+    ],
+    "id": "constraint_handicap_movement_direction",
+    "scope": "亚盘变盘 & 大小球变盘",
+    "severity": "block",
+    "target": "term_time_window_dynamics",
+    "trigger_keywords": [
+      "constraint_handicap_movement_direction"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "unit",
+    "description": "Fair net water puts own-side prob in denominator (0.0 push: P_opp/P_own); w_actual < w_fair indicates tighter pricing on own side.",
+    "evidence": [
+      "ev_v10_ah_fair_water_orientation"
+    ],
+    "id": "constraint_ah_fair_water_orientation",
+    "scope": "欧亚折算",
+    "severity": "block",
+    "target": "term_euro_ah_conversion",
+    "trigger_keywords": [
+      "fair_water",
+      "0.0",
+      "平手盘",
+      "ah_euro_gap",
+      "欧亚折算"
+    ]
+  },
+  {
+    "confidence": "high",
+    "constraint_type": "unit",
+    "description": "Distinguish same-timestamp cross-section ou_water_cooling = latest_over - latest_under from same-line time-series delta_over_late = latest_over - trough_over_24h; never substitute one for the other.",
+    "evidence": [
+      "ev_v11_ou_cooling_disambiguation"
+    ],
+    "id": "constraint_ou_water_cooling_disambiguation",
+    "scope": "大小球 & 大小球变盘",
+    "severity": "block",
+    "target": "term_over_under",
+    "trigger_keywords": [
+      "ou_water_cooling",
+      "delta_over_late",
+      "截面水差",
+      "大小球"
+    ]
+  }
+]

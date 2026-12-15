@@ -53,6 +53,19 @@ def card_sample(card, result_time):
     return row
 
 
+def _close_equal(u, v, tol=1e-12):
+    """Exact structural equality with float tolerance (1e-12) for 15-digit YAML/JSON serialization."""
+    if type(u) is bool or type(v) is bool:
+        return type(u) is type(v) and u == v
+    if isinstance(u, (int, float)) and isinstance(v, (int, float)):
+        return math.isfinite(u) and math.isfinite(v) and math.isclose(u, v, rel_tol=tol, abs_tol=tol)
+    if isinstance(u, list) and isinstance(v, list):
+        return len(u) == len(v) and all(_close_equal(x, y, tol) for x, y in zip(u, v))
+    if isinstance(u, dict) and isinstance(v, dict):
+        return u.keys() == v.keys() and all(_close_equal(u[k], v[k], tol) for k in u)
+    return u == v
+
+
 def source_error(row, path, feature):
     """Check the frozen input against the same database at its own evidence cutoff."""
     x = row['inputs']
@@ -64,12 +77,12 @@ def source_error(row, path, feature):
         return 'DB_IDENTITY_MISMATCH'
     if feature['market_source'] != a.MARKET:
         return 'MISSING_PINNACLE'
-    if feature['market_probs'] != x['market_probs']:
+    if not _close_equal(feature['market_probs'], x['market_probs']):
         return 'PRIOR_MISMATCH'
     # Audit the frozen observations too. Counts and missingness can change a
     # three-way comparison even when the numerical model vector is identical.
     if (row.get('strategy_version') != a.LEGACY_STRATEGY
-            and x['market_features'] != feature.get('raw_tri_market_features')):
+            and not _close_equal(x['market_features'], feature.get('raw_tri_market_features'))):
         return 'FEATURE_MISMATCH'
     expected = vectorize_market_features(x['market_features'], 14, x['market_probs'])
     if any(u != v and (None in (u, v) or abs(u-v) >= 1e-9) for u,v in zip(expected,feature['vector_14'])):

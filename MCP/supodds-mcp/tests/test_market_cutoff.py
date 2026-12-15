@@ -169,6 +169,9 @@ def test_exact_devig_to_receipt_and_source_audit(tmp_path, monkeypatch):
     assert arbiter.verify_receipt(receipt) == []
     row = dict(match_id=x['matchId'], sales_date=feature['sales_date'], inputs=receipt['inputs'])
     assert not qualification.source_error(row,db,feature)
+    # 15-digit YAML float serialization noise (~1e-15) must NOT trigger PRIOR_MISMATCH
+    yaml_15 = [float(f'{v:.15g}') for v in exact]
+    assert not qualification.source_error(row, db, dict(feature, market_probs=yaml_15))
     assert qualification.source_error(row,db,dict(feature,market_probs=latest['prob_1x2'])) == 'PRIOR_MISMATCH'
     # The display-only comparison is decision evidence even though it is outside the vector.
     for key, value in (('n_draw_top5', 99), ('missing_features', ['absent'])):
