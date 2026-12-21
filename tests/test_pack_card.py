@@ -1408,6 +1408,52 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
             "INVALID_PRIMARY_FEEDBACK_APPLIED",
         } <= codes_g7_bad, codes_g7_bad)
 
+    def test_primary_vs_ah_mutex_emits_explicit_flag_and_advisory_warning(self) -> None:
+        # 1. Exact 003-style conflict: 1x2_primary="胜" is mutually exclusive with [-1] 让负 (only 平/负),
+        #    even though 1x2_secondary="平" prevents hard CONSTANTINOU_DUAL_MARKET_SPLIT.
+        p_split = _make_valid_payload()
+        p_split["picks"]["1x2_primary"] = "胜"
+        p_split["picks"]["1x2_secondary"] = "平"
+        p_split["picks"]["ah"] = "[-1] 让负"
+        p_split["picks"]["total_goals"] = "2球 / 3球"
+        p_split["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+        _attach_arbiter(p_split, order="HDA")
+        rcpt_split, yaml_split, _, errs_split = _PACK.pack_payload(p_split, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_split, [])
+        self.assertIsNotNone(rcpt_split)
+        assert rcpt_split is not None
+        self.assertIs(rcpt_split["primary_vs_ah_aligned"], False)
+        self.assertTrue(any("PRIMARY_VS_AH_MUTEX" in w for w in rcpt_split["advisory_warnings"]), rcpt_split["advisory_warnings"])
+        doc_split = yaml.safe_load(yaml_split or "")
+        self.assertIs(doc_split["announce"]["comprehensive_assessment"]["primary_vs_ah_aligned"], False)
+
+        # 2. Aligned control: 1x2_primary="平" + [-1] 让负 -> aligned=True, no PRIMARY_VS_AH_MUTEX warning
+        p_ok = _make_valid_payload()
+        p_ok["picks"]["1x2_primary"] = "平"
+        p_ok["picks"]["1x2_secondary"] = "负"
+        p_ok["picks"]["ah"] = "[-1] 让负"
+        _attach_arbiter(p_ok, order="DAH")
+        rcpt_ok, yaml_ok, _, errs_ok = _PACK.pack_payload(p_ok, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ok, [])
+        self.assertIsNotNone(rcpt_ok)
+        assert rcpt_ok is not None
+        self.assertIs(rcpt_ok["primary_vs_ah_aligned"], True)
+        self.assertFalse(any("PRIMARY_VS_AH_MUTEX" in w for w in rcpt_ok["advisory_warnings"]), rcpt_ok["advisory_warnings"])
+        doc_ok = yaml.safe_load(yaml_ok or "")
+        self.assertIs(doc_ok["announce"]["comprehensive_assessment"]["primary_vs_ah_aligned"], True)
+
+        # 3. Any-overlap AH (req_1x2 is None, e.g. [-2] 让负) stays aligned=True
+        p_any = _make_valid_payload()
+        p_any["picks"]["1x2_primary"] = "胜"
+        p_any["picks"]["1x2_secondary"] = "平"
+        p_any["picks"]["ah"] = "[-2] 让负"
+        _attach_arbiter(p_any, order="HDA")
+        rcpt_any, _, _, errs_any = _PACK.pack_payload(p_any, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_any, [])
+        self.assertIsNotNone(rcpt_any)
+        assert rcpt_any is not None
+        self.assertIs(rcpt_any["primary_vs_ah_aligned"], True)
+
 
 if __name__ == "__main__":
     unittest.main()

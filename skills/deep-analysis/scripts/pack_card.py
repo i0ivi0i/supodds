@@ -947,12 +947,21 @@ def pack_payload(
     norm_p = _normalize_probs(dec.get("probabilities"), prematch=phase == "prematch")
     if norm_p is None:
         _err("decision.probabilities", "INVALID_PROBABILITIES", "decision.probabilities must contain positive home/draw/away summing to ~1.0.", "Supply normalized OO-EPC probabilities from devig_oo_epc_batch.")
+    primary_vs_ah_aligned = True
+    primary_vs_ah_warning: Optional[str] = None
     if ah_pick:
         ah_ok, req_1x2 = _parse_ah_for_consistency(ah_pick, home, away)
         if not ah_ok:
             _err("picks.ah", "UNPARSEABLE_AH_PICK", f"picks.ah is not machine-parseable by settle_ah: {ah_pick!r}.", "Use '<team|主|客> ±X.XX' (e.g. '主队 +0.25', '客队 -0.5') or Sporttery '[±N]让胜/让平/让负'.")
-        elif p1 in VALID_1X2 and p2 in VALID_1X2 and req_1x2 is not None and not (req_1x2 & {p1, p2}):
-            _err("picks.ah", "CONSTANTINOU_DUAL_MARKET_SPLIT", f"Zero-overlap dual-market conflict: AH ({ah_pick}) requires one of {sorted(req_1x2)}, but 1X2 ({p1}/{p2}) excludes all of them.", "Align 1X2 primary/secondary to cover the backed AH outcome, or revise picks.ah.")
+        elif p1 in VALID_1X2 and p2 in VALID_1X2 and req_1x2 is not None:
+            if not (req_1x2 & {p1, p2}):
+                _err("picks.ah", "CONSTANTINOU_DUAL_MARKET_SPLIT", f"Zero-overlap dual-market conflict: AH ({ah_pick}) requires one of {sorted(req_1x2)}, but 1X2 ({p1}/{p2}) excludes all of them.", "Align 1X2 primary/secondary to cover the backed AH outcome, or revise picks.ah.")
+            elif p1 not in req_1x2:
+                primary_vs_ah_aligned = False
+                primary_vs_ah_warning = (
+                    f"PRIMARY_VS_AH_MUTEX: picks.1x2_primary ({p1!r}) is mutually exclusive with picks.ah "
+                    f"({ah_pick!r}, requires {sorted(req_1x2)}); explicitly reconcile marginal-vs-handicap split in key_decision."
+                )
         if sp_goal_line:
             m_sp_gl = _SPORTTERY_AH_RE.search(ah_pick)
             if not m_sp_gl:
@@ -1511,6 +1520,7 @@ def pack_payload(
                 "conformal_set_size": ca_conf_size,
                 "venn_abers_overlap": ca_va_overlap,
                 **({"va_top1_reversal": va_rev_clean} if va_rev_clean is not None else {}),
+                "primary_vs_ah_aligned": primary_vs_ah_aligned,
                 "risks": syn_bullets["risks"],
             },
             "memory_summary": {
@@ -1640,6 +1650,8 @@ def pack_payload(
     yaml_text = _render_canonical_yaml(card_doc)
     card_bytes = len(yaml_text.encode("utf-8"))
     advisory_warnings: List[str] = []
+    if primary_vs_ah_warning:
+        advisory_warnings.append(primary_vs_ah_warning)
     if card_bytes > CARD_ADVISORY_MAX_BYTES:
         sec_sizes = sorted(
             (
@@ -1668,6 +1680,7 @@ def pack_payload(
         **({"arbiter_pointer": _arbiter_pointer(dec)} if verified_arbiter else {}),
         "card_path": str(target_path),
         "card_bytes": card_bytes,
+        "primary_vs_ah_aligned": primary_vs_ah_aligned,
         "advisory_warnings": advisory_warnings,
         "worker_receipt": {"state": "ready_to_seal", "matchId": match_id, "evo_task_id": evo_task_id, "ontology_version": onto_ver},
         "final_answer": final_answer,

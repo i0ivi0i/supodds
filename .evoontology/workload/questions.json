@@ -145,62 +145,6 @@
       "purpose": "construction"
     },
     {
-      "id": "q_647716d4830999f8",
-      "question": "读取比赛 3018894 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-13T05:49:22.951872+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "retest_v4_3003997",
-      "question": "2026-12-12 周六015 曼彻斯特城 vs 切尔西 (matchId=3003997) 赛前盲测复测（去泡沫护栏防误杀验真）",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T09:18:10.649507+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "retest_v4_3018894",
-      "question": "2026-12-12 周六016 门兴格拉德巴赫 vs 法兰克福 (matchId=3018894) 赛前盲测复测（弃热分叉树验真）",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T09:18:10.649461+00:00",
-      "purpose": "construction"
-    },
-    {
       "id": "prematch_20261213_3003991",
       "question": "2026-12-13 周日015 英超 考文垂 vs 阿斯顿维拉 (matchId=3003991) 赛前深度推演",
       "origin": "user",
@@ -294,54 +238,6 @@
       ],
       "topics": [],
       "recorded_at": "2026-12-14T02:41:52.890818+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "prematch_20261213_3003992",
-      "question": "2026-12-13 周日018 英超 水晶宫 vs 曼彻斯特联 (matchId=3003992) 赛前深度推演",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T12:02:46.655944+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "inspect_3003992_ah_20261214",
-      "question": "核查 2026-12-13 周日018 水晶宫 vs 曼彻斯特联 (3003992) 全机构亚盘初终盘、水位与完整变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-14T03:14:39.935548+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "blind_retest_3003992_20261214",
-      "question": "赛前全量推演 2026-12-13 周日018 水晶宫 vs 曼彻斯特联 (3003992)，输出胜平负首选/次选、让球与总进球数决策",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-14T03:22:03.884731+00:00",
       "purpose": "construction"
     },
     {
@@ -841,22 +737,6 @@
       "purpose": "construction"
     },
     {
-      "id": "prod_20261214_3023549",
-      "question": "分析 2026-12-14 周一006 葡超 本菲卡 vs 布拉加 (matchId=3023549) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3023549.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-14T15:01:08.706975+00:00",
-      "purpose": "construction"
-    },
-    {
       "id": "prod_20261214_3003994",
       "question": "分析 2026-12-14 周一004 英超 赫尔城 vs 托特纳姆热刺 (matchId=3003994) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
       "origin": "user",
@@ -935,7 +815,207 @@
       "topics": [],
       "recorded_at": "2026-12-15T13:35:56.878994+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "blind_20261220_2993907",
+      "question": "盲测推演意甲 亚特兰大 vs 那不勒斯 (matchId=2993907) 截至开球前 (2026-12-21 03:44) 的欧指、亚盘、大小球、时序变盘与正式首发伤停，给出胜平负/让球/总进球数推演。",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_blind_20261220_015/2993907.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-21T03:26:49.841794+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_647716d4830999f8",
+      "question": "读取比赛 3018894 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-13T05:49:22.951872+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "retest_v4_3003997",
+      "question": "2026-12-12 周六015 曼彻斯特城 vs 切尔西 (matchId=3003997) 赛前盲测复测（去泡沫护栏防误杀验真）",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T09:18:10.649507+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "retest_v4_3018894",
+      "question": "2026-12-12 周六016 门兴格拉德巴赫 vs 法兰克福 (matchId=3018894) 赛前盲测复测（弃热分叉树验真）",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T09:18:10.649461+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "reg_20261221_3018894",
+      "question": "回归盲测德甲 门兴格拉德巴赫 vs 法兰克福 (matchId=3018894) 截至 2026-12-13 01:29 的赛前盘口、欧指、亚盘、大小球、时序变盘与首发伤停，给出胜平负/让球/总进球数推演。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-21T04:07:35.253396+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261213_3003992",
+      "question": "2026-12-13 周日018 英超 水晶宫 vs 曼彻斯特联 (matchId=3003992) 赛前深度推演",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T12:02:46.655944+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "inspect_3003992_ah_20261214",
+      "question": "核查 2026-12-13 周日018 水晶宫 vs 曼彻斯特联 (3003992) 全机构亚盘初终盘、水位与完整变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T03:14:39.935548+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "blind_retest_3003992_20261214",
+      "question": "赛前全量推演 2026-12-13 周日018 水晶宫 vs 曼彻斯特联 (3003992)，输出胜平负首选/次选、让球与总进球数决策",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T03:22:03.884731+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "reg_20261221_3003992",
+      "question": "对英超场次 水晶宫 vs 曼彻斯特联 (matchId=3003992) 在证据截止时间 2026-12-13 19:53 之前执行严格赛前态三盘联动（欧指、亚盘、大小球、变盘时序、伤停/负荷）语义查验与胜平负首选推演。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3003992.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-21T04:14:21.355289+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prod_20261214_3023549",
+      "question": "分析 2026-12-14 周一006 葡超 本菲卡 vs 布拉加 (matchId=3023549) 的盘口、欧指、亚盘、大小球、时序变盘与基本面伤停，给出胜平负/让球/总进球数推演与契约卡。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3023549.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T15:01:08.706975+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "reg_20261221_3023549",
+      "question": "对葡超场次 本菲卡 vs 布拉加 (matchId=3023549) 在证据截止时间 2026-12-14 22:34 之前执行严格赛前态三盘联动（欧指、亚盘、大小球、变盘时序、伤停/负荷）语义查验与胜平负首选推演。",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-14/3023549.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-21T04:19:31.517036+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "blind_20261220_003",
+      "question": "对意甲场次 佛罗伦萨 vs 博洛尼亚 (matchId=2993908) 在证据截止时间 2026-12-20 19:29 之前执行严格赛前态三盘联动（欧指、亚盘、大小球、变盘时序、伤停/负荷）语义查验与胜平负首选推演。",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_blind_20261220_003/2993908.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-21T04:27:09.698404+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-15T13:35:56.879305+00:00"
+  "updated_at": "2026-12-21T04:27:09.698454+00:00"
 }
