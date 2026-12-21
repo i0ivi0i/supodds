@@ -1087,7 +1087,103 @@
       ],
       "recorded_at": "2026-12-21T08:42:16.979168+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_6797c8f5f7aa48d9",
+      "question": "读取比赛 3023563 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-21/3023563.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T13:14:56.672262+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_11533780650391da",
+      "question": "读取比赛 3004003 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-21/3004003.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T13:20:03.872609+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_94a2d10a2f05f00b",
+      "question": "读取比赛 3013803 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-21/3013803.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T13:25:45.077656+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_da1e766902f00356",
+      "question": "读取比赛 3023561 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-21/3023561.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T13:31:09.552856+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-21T08:42:16.979216+00:00"
+  "updated_at": "2026-12-21T13:31:09.552888+00:00"
 }

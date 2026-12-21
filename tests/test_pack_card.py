@@ -805,6 +805,10 @@ def test_snapshot_batch_matches_offline_raw_vector(tmp_path):
     payload['market_vector']['tri_market_features'] = raw
     payload['decision']['probabilities'] = dict(zip(('home', 'draw', 'away'), online['market_probs']), source='pinnacle_177')
     payload['picks'].update({'1x2_primary': '负', '1x2_secondary': '平'})
+    payload['mechanism']['contract_card']['key_decision'] = (
+        "虽有平(D/DRAW_PROTECTION_RESONANCE)候选，但末段欧指与亚盘反证不足以推翻客胜锚，"
+        "平局压缩未获 sharp 确认，故维持首选负、次选防平。"
+    )
     _attach_arbiter(payload, 'ADH')
     receipt, card_yaml, _, errors = _PACK.pack_payload(payload, _REPO_ROOT)
     assert errors == []
