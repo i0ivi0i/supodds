@@ -90,6 +90,7 @@ _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _MOJIBAKE_Q_RE = re.compile(r"\?{2,}|\ufffd")
 _PLACEHOLDER_RE = re.compile(r"^\s*(?:\.\.\.|…+|TBD|TODO|占位)\s*$", flags=re.IGNORECASE)
 _SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
+_SPORTTERY_GOAL_LINE_EMPTY_STATES = frozenset({"[未开盘]", "[待同步]"})
 _VALID_GOAL_LINE_RE = re.compile(r"^[+-][1-9]\d*$")
 _GOAL_BUCKET_TOKEN_RE = re.compile(r"(7\+|7\s*球\s*\+|[0-6])(?:\s*球)?")
 
@@ -522,6 +523,83 @@ def _check_triggers(receipt, falsifiers):
     return []
 
 
+_ALT_SIDE_LABELS: Dict[str, str] = {"H": "胜", "D": "平", "A": "负"}
+_ALT_SIDE_CN_TOKENS: Dict[str, Tuple[str, ...]] = {
+    "H": ("主胜", "胜"),
+    "D": ("平局", "平"),
+    "A": ("客胜", "负"),
+}
+_COUNTERPROOF_MARKERS: Tuple[str, ...] = (
+    "反证", "否决", "排除", "拒绝", "不成立", "未触发", "不足", "压制", "不及",
+    "虽", "尽管", "但", "然而", "不支持", "未满足", "未弃守", "未破", "仍劣", "偏弱",
+)
+_COUNTERPROOF_MIN_CHARS = 18
+
+
+def _normalize_alt_flip_qualified(verified_arbiter: Optional[Dict[str, Any]]) -> List[Dict[str, str]]:
+    """Extract compact [{side, reason}] from a verified arbiter receipt (legacy v1 without key -> [])."""
+    if not isinstance(verified_arbiter, dict):
+        return []
+    raw = verified_arbiter.get("alt_flip_qualified")
+    if not isinstance(raw, list):
+        return []
+    out: List[Dict[str, str]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        side = _clean_str(item.get("side")).upper()
+        if side in VALID_CLASS_CODES:
+            out.append({"side": side, "reason": _clean_str(item.get("reason"))})
+    return out
+
+
+def _mentions_alt_candidate(text: str, side: str, reason: str) -> bool:
+    if any(tok in text for tok in _ALT_SIDE_CN_TOKENS.get(side, ())):
+        return True
+    if re.search(rf"(?<![A-Za-z]){re.escape(side)}(?![A-Za-z])", text):
+        return True
+    if reason:
+        stem = pathlib.PurePosixPath(reason).stem.strip()
+        if len(stem) >= 3 and stem.lower() in text.lower():
+            return True
+    return False
+
+
+def _check_alt_flip_counterproof(
+    verified_arbiter: Optional[Dict[str, Any]],
+    contract_card: Dict[str, Any],
+    add_err: Any,
+) -> None:
+    """Gate 6b Check 5: block silent retreat to market_top1 when alt_flip_qualified is non-empty."""
+    if not isinstance(verified_arbiter, dict):
+        return
+    if verified_arbiter.get("recommended_primary") != verified_arbiter.get("market_top1"):
+        return
+    alt_list = _normalize_alt_flip_qualified(verified_arbiter)
+    if not alt_list:
+        return
+    key_decision = _clean_str(contract_card.get("key_decision"))
+    compact_len = len(re.sub(r"\s+", "", key_decision))
+    has_marker = any(marker in key_decision for marker in _COUNTERPROOF_MARKERS)
+    has_substance = compact_len >= _COUNTERPROOF_MIN_CHARS and has_marker
+
+    missing_labels: List[str] = []
+    for item in alt_list:
+        side, reason = item["side"], item["reason"]
+        if (not has_substance) or (not _mentions_alt_candidate(key_decision, side, reason)):
+            label = f"{_ALT_SIDE_LABELS[side]}({side}" + (f"/{reason}" if reason else "") + ")"
+            missing_labels.append(label)
+
+    if missing_labels:
+        missing_str = "、".join(missing_labels)
+        add_err(
+            "mechanism.contract_card.key_decision",
+            "MISSING_ALT_FLIP_COUNTERPROOF",
+            f"Silent retreat to market_top1 ({verified_arbiter.get('market_top1')}) without explicit counterproof for alt_flip_qualified: {missing_str}.",
+            f"Either re-rank order[0] via equal-footing comparison or explicitly refute {missing_str} in mechanism.contract_card.key_decision (naming each candidate with substantive counterproof).",
+        )
+
+
 def _arbiter_pointer(decision):
     result = decision["primary_arbiter"]
     return {"call_id": decision["arbiter_call_id"], "input_sha256": result["input_sha256"],
@@ -681,6 +759,9 @@ def enforce_playbook_preconditions(
                 f"DRIFT_ALERT playbook(s) cannot serve as role='primary' or win conflict_winner: {', '.join(dict.fromkeys(offending))}.",
                 "Demote DRIFT_ALERT playbooks out of role='primary' and conflict_winner in favor of a non-drift HEALTHY playbook.",
             )
+
+    # Check 5: explicit counterproof gate when keeping market_top1 despite non-empty alt_flip_qualified
+    _check_alt_flip_counterproof(verified_arbiter, contract_card, add_err)
 
 
 def _yaml_scalar(val: Any) -> str:
@@ -916,7 +997,7 @@ def pack_payload(
     if p1 in VALID_1X2 and p2 in VALID_1X2 and p1 == p2:
         _err("picks.1x2_secondary", "DUPLICATE_PRIMARY_SECONDARY", f"1x2_primary and 1x2_secondary are both {p1!r}.", "Choose two distinct outcomes for primary and secondary.")
     if not ah_pick:
-        _err("picks.ah", "MISSING_REQUIRED", "Missing machine-parseable picks.ah.", "Provide concise AH pick such as '主队 +0.25' or '[+1]让胜'.")
+        _err("picks.ah", "MISSING_REQUIRED", "Missing machine-parseable picks.ah.", "Provide Sporttery '[±N] 让胜|让平|让负' (or '<team|主|客> ±X.XX' only when meta.sporttery_goal_line is explicitly '[未开盘]' or '[待同步]').")
     if not ou_pick:
         _err("picks.ou", "MISSING_REQUIRED", "Missing machine-parseable picks.ou.", "Provide concise OU pick such as '首选小2.25; 次选小2.0'.")
     tg_pick = ""
@@ -952,7 +1033,7 @@ def pack_payload(
     if ah_pick:
         ah_ok, req_1x2 = _parse_ah_for_consistency(ah_pick, home, away)
         if not ah_ok:
-            _err("picks.ah", "UNPARSEABLE_AH_PICK", f"picks.ah is not machine-parseable by settle_ah: {ah_pick!r}.", "Use '<team|主|客> ±X.XX' (e.g. '主队 +0.25', '客队 -0.5') or Sporttery '[±N]让胜/让平/让负'.")
+            _err("picks.ah", "UNPARSEABLE_AH_PICK", f"picks.ah is not machine-parseable by settle_ah: {ah_pick!r}.", "Use Sporttery '[±N] 让胜|让平|让负' (preferred), or '<team|主|客> ±X.XX' only when meta.sporttery_goal_line is explicitly '[未开盘]' or '[待同步]'.")
         elif p1 in VALID_1X2 and p2 in VALID_1X2 and req_1x2 is not None:
             if not (req_1x2 & {p1, p2}):
                 _err("picks.ah", "CONSTANTINOU_DUAL_MARKET_SPLIT", f"Zero-overlap dual-market conflict: AH ({ah_pick}) requires one of {sorted(req_1x2)}, but 1X2 ({p1}/{p2}) excludes all of them.", "Align 1X2 primary/secondary to cover the backed AH outcome, or revise picks.ah.")
@@ -981,6 +1062,13 @@ def pack_payload(
                         f"picks.ah integer handicap ({pick_gl:+d}) does not match official meta.sporttery_goal_line ({sp_goal_line}).",
                         f"Rewrite picks.ah using the official goalLine [{sp_goal_line}] 让胜/让平/让负.",
                     )
+        elif raw_sp_gl not in _SPORTTERY_GOAL_LINE_EMPTY_STATES and not _SPORTTERY_AH_RE.search(ah_pick):
+            _err(
+                "picks.ah",
+                "SPORTTERY_AH_FORMAT_REQUIRED",
+                f"meta.sporttery_goal_line is missing/invalid ({raw_sp_gl!r}), so outer-market AH {ah_pick!r} cannot be accepted silently; domestic table requires '[±N] 让胜|让平|让负'.",
+                "Supply official meta.sporttery_goal_line (±N from meta.md col 10) and write picks.ah as '[±N] 让胜|让平|让负'; only when officially unopened pass explicit '[未开盘]' or '[待同步]'.",
+            )
         if tg_bounds is not None:
             tg_ah_err = _check_sporttery_total_goals_ah_support(ah_pick, tg_bounds[0], tg_bounds[1])
             if tg_ah_err:
@@ -1382,6 +1470,8 @@ def pack_payload(
         add_err=_err,
     )
 
+    alt_flip_qualified = _normalize_alt_flip_qualified(verified_arbiter)
+
     # Gate 7b: Optional decision.tri_goals (from infer_total_goals_tri_market)
     tri_in = dec.get("tri_goals")
     tri_out: Optional[Dict[str, Any]] = None
@@ -1521,6 +1611,7 @@ def pack_payload(
                 "venn_abers_overlap": ca_va_overlap,
                 **({"va_top1_reversal": va_rev_clean} if va_rev_clean is not None else {}),
                 "primary_vs_ah_aligned": primary_vs_ah_aligned,
+                "alt_flip_qualified": alt_flip_qualified,
                 "risks": syn_bullets["risks"],
             },
             "memory_summary": {
@@ -1681,6 +1772,7 @@ def pack_payload(
         "card_path": str(target_path),
         "card_bytes": card_bytes,
         "primary_vs_ah_aligned": primary_vs_ah_aligned,
+        "alt_flip_qualified": alt_flip_qualified,
         "advisory_warnings": advisory_warnings,
         "worker_receipt": {"state": "ready_to_seal", "matchId": match_id, "evo_task_id": evo_task_id, "ontology_version": onto_ver},
         "final_answer": final_answer,

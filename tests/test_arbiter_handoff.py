@@ -163,6 +163,8 @@ def test_unrounded_prior_and_two_picks_survive_pack(order, probs, market):
     payload['picks'].update({'1x2_primary': primary, '1x2_secondary': secondary})
     if order[0] == 'A':
         payload['picks']['ah'] = '亚美尼亚 -0.25'
+    if order[0] == market:
+        payload['market_vector']['tri_market_features'].update(ah_fav_low_water_count=3, ou_line=2.5, ou_under_water=0.90)
     payload['decision']['probabilities'].update(zip(('home', 'draw', 'away'), probs))
     _attach_arbiter(payload, order)
     pointer, doc = _pack(payload)

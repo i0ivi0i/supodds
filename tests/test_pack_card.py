@@ -80,6 +80,7 @@ def _make_valid_payload(match_id: str = "2981563", sales_date: str = "2026-11-15
             "analysisTime": "2026-11-15 21:21",
             "analysis_phase": "prematch",
             "known_answer_replay": False,
+            "sporttery_goal_line": "[未开盘]",
             "evo_task_id": "task_pack_test_001",
             "ontology_version": "ontology_v10",
             "db_path": f"data/{sales_date}/{match_id}.db",
@@ -566,6 +567,7 @@ class TestPackCardDeterministicContract(unittest.TestCase):
         p_cts["picks"]["1x2_primary"] = "负"
         p_cts["picks"]["1x2_secondary"] = "平"
         p_cts["picks"]["ah"] = "亚美尼亚 -0.25"
+        p_cts["market_vector"]["tri_market_features"].update(ah_fav_low_water_count=3, ou_line=2.5, ou_under_water=0.90)
         p_cts["decision"]["conformal"]["venn_abers_overlap"] = False
         _attach_arbiter(p_cts, "ADH")
         rcpt_cts, _, _, errs_cts = _PACK.pack_payload(p_cts, _REPO_ROOT)
@@ -1093,14 +1095,28 @@ class TestSportteryGoalLineContractAndOverlapFix(unittest.TestCase):
         _, _, _, errs_ah = _PACK.pack_payload(p_ah, repo_root=_REPO_ROOT)
         self.assertIn("SPORTTERY_AH_FORMAT_REQUIRED", {e["code"] for e in errs_ah})
 
-        # 4. Legal empty state [未开盘] allows outer AH fallback cleanly
-        p_fb = _make_valid_payload()
-        p_fb["meta"]["sporttery_goal_line"] = "[未开盘]"
-        p_fb["picks"]["1x2_primary"] = "平"
-        p_fb["picks"]["1x2_secondary"] = "负"
-        p_fb["picks"]["ah"] = "拉脱维亚 +0.25"
-        _, _, _, errs_fb = _PACK.pack_payload(p_fb, repo_root=_REPO_ROOT)
-        self.assertEqual(errs_fb, [], f"Expected AH fallback allowed on [未开盘], got: {errs_fb}")
+        # 4. Legal empty state [未开盘] / [待同步] allows outer AH fallback cleanly
+        for empty_state in ("[未开盘]", "[待同步]"):
+            p_fb = _make_valid_payload()
+            p_fb["meta"]["sporttery_goal_line"] = empty_state
+            p_fb["picks"]["1x2_primary"] = "平"
+            p_fb["picks"]["1x2_secondary"] = "负"
+            p_fb["picks"]["ah"] = "拉脱维亚 +0.25"
+            _, _, _, errs_fb = _PACK.pack_payload(p_fb, repo_root=_REPO_ROOT)
+            self.assertEqual(errs_fb, [], f"Expected AH fallback allowed on {empty_state}, got: {errs_fb}")
+
+        # 5. Omitted or blank meta.sporttery_goal_line must NOT silently accept outer AH ('客 +0.5')
+        for missing_val in (None, ""):
+            p_miss_gl = _make_valid_payload()
+            if missing_val is None:
+                p_miss_gl["meta"].pop("sporttery_goal_line", None)
+            else:
+                p_miss_gl["meta"]["sporttery_goal_line"] = missing_val
+            p_miss_gl["picks"]["1x2_primary"] = "胜"
+            p_miss_gl["picks"]["1x2_secondary"] = "负"
+            p_miss_gl["picks"]["ah"] = "客 +0.5"
+            _, _, _, errs_miss_gl = _PACK.pack_payload(p_miss_gl, repo_root=_REPO_ROOT)
+            self.assertIn("SPORTTERY_AH_FORMAT_REQUIRED", {e["code"] for e in errs_miss_gl})
 
     def test_pack_payload_validates_sporttery_total_goals(self) -> None:
         # 1. Valid adjacent formats normalize cleanly (including 6球 / 7+球)
@@ -1417,6 +1433,7 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_split["picks"]["ah"] = "[-1] 让负"
         p_split["picks"]["total_goals"] = "2球 / 3球"
         p_split["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+        p_split["market_vector"]["tri_market_features"].update(ah_fav_low_water_count=3, ou_line=2.5, ou_under_water=0.90)
         _attach_arbiter(p_split, order="HDA")
         rcpt_split, yaml_split, _, errs_split = _PACK.pack_payload(p_split, repo_root=_REPO_ROOT)
         self.assertEqual(errs_split, [])
@@ -1447,12 +1464,162 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         p_any["picks"]["1x2_primary"] = "胜"
         p_any["picks"]["1x2_secondary"] = "平"
         p_any["picks"]["ah"] = "[-2] 让负"
+        p_any["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+        p_any["market_vector"]["tri_market_features"].update(ah_fav_low_water_count=3, ou_line=2.5, ou_under_water=0.90)
         _attach_arbiter(p_any, order="HDA")
         rcpt_any, _, _, errs_any = _PACK.pack_payload(p_any, repo_root=_REPO_ROOT)
         self.assertEqual(errs_any, [])
         self.assertIsNotNone(rcpt_any)
         assert rcpt_any is not None
         self.assertIs(rcpt_any["primary_vs_ah_aligned"], True)
+
+    def test_alt_flip_explicit_counterproof_gate_and_visibility(self) -> None:
+        def _build_d_qualified_payload(order: str = "HDA", key_decision: str = "") -> dict:
+            p = _make_valid_payload()
+            p["picks"]["1x2_primary"] = arbiter.CN[order[0]]
+            p["picks"]["1x2_secondary"] = arbiter.CN[order[1]]
+            p["picks"]["ah"] = "[-1] 让负"
+            p["picks"]["total_goals"] = "2球 / 3球"
+            p["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+            p["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 3
+            p["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+            p["market_vector"]["tri_market_features"]["ou_under_water"] = 0.90
+            p["wiki_scan"]["conflict_reason"] = "reverse-inducement 提示平局风险"
+            p["wiki_hits"] = [{
+                **p["wiki_hits"][0],
+                "page": "playbooks/reverse-inducement.md",
+                "trigger": "欧亚背离诱导",
+                "effect": "提示平局候选",
+            }, p["wiki_hits"][1]]
+            p["mechanism"]["contract_card"]["key_decision"] = key_decision
+            args = _arbiter_arguments(p, order=order)
+            args["evidence"]["abandonment_refs"] = []
+            args["playbooks"] = [{
+                "entity_id": "playbooks/reverse-inducement.md",
+                "version": "1",
+                "as_of": p["meta"]["odds_cutoff"],
+                "evidence_ref": args["evidence"]["sources"]["ah"]["ref"],
+                "not_check": "ok",
+                "direction": "D",
+                "applicable": True,
+                "falsified": False,
+                "context_bucket": "national_team:even_shallow",
+            }]
+            candidates = {
+                "bma_playbooks": {
+                    "available": False,
+                    "reason": "NO_PUBLICATION",
+                    "diagnostics": [{
+                        "entity_id": "playbooks/reverse-inducement.md",
+                        "direction": "D",
+                        "evidence_ref": args["evidence"]["sources"]["ah"]["ref"],
+                        "reason": "HEALTHY",
+                        "weight": 0.5,
+                        "log_odds_delta": 0.59,
+                    }],
+                },
+            }
+            res = arbiter.decide(args, candidates, {"weights": {}, "reason": "NO_PUBLICATION"}, purpose="production")
+            assert res["status"] == "verified", res
+            p["decision"].update(primary_arbiter=res, arbiter_call_id="call_alt_1")
+            return p, args, res
+
+        # AE1: Silent retreat to market_top1 while alt_flip_qualified=[D] -> hard block
+        p_ae1, _, res_ae1 = _build_d_qualified_payload("HDA", "20家欧指降主升客，故沿用主胜排序。")
+        self.assertEqual(res_ae1["alt_flip_qualified"], [{"side": "D", "reason": "playbooks/reverse-inducement.md"}])
+        rcpt_ae1, _, _, errs_ae1 = _PACK.pack_payload(p_ae1, repo_root=_REPO_ROOT)
+        self.assertIsNone(rcpt_ae1)
+        self.assertIn("MISSING_ALT_FLIP_COUNTERPROOF", {e["code"] for e in errs_ae1})
+
+        # Edge: bare mention without substantive counterproof still blocked
+        p_short, _, _ = _build_d_qualified_payload("HDA", "选胜不选平。")
+        rcpt_short, _, _, errs_short = _PACK.pack_payload(p_short, repo_root=_REPO_ROOT)
+        self.assertIsNone(rcpt_short)
+        self.assertIn("MISSING_ALT_FLIP_COUNTERPROOF", {e["code"] for e in errs_short})
+
+        # AE2: Explicit counterproof mentioning D/平 -> allowed, visible at top of card & outer receipt, handoff stays 4 keys
+        kd_ae2 = "虽有平局候选（reverse-inducement）提示压平，但受让端与末段欧指反证不支持改选，故仍保留主胜。"
+        p_ae2, args_ae2, res_ae2 = _build_d_qualified_payload("HDA", kd_ae2)
+        rcpt_ae2, yaml_ae2, _, errs_ae2 = _PACK.pack_payload(p_ae2, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ae2, [])
+        self.assertIsNotNone(rcpt_ae2)
+        assert rcpt_ae2 is not None
+        expected_alt = [{"side": "D", "reason": "playbooks/reverse-inducement.md"}]
+        self.assertEqual(rcpt_ae2["alt_flip_qualified"], expected_alt)
+        doc_ae2 = yaml.safe_load(yaml_ae2 or "")
+        self.assertEqual(doc_ae2["announce"]["comprehensive_assessment"]["alt_flip_qualified"], expected_alt)
+        self.assertEqual(
+            set(_PACK.worker_handoff(rcpt_ae2).keys()),
+            {"worker_receipt", "final_answer", "meta_index_row", "eight_col_base"},
+        )
+
+        # verify_handoff enforces the exact same MISSING_ALT_FLIP_COUNTERPROOF check!
+        doc_tampered = yaml.safe_load(yaml_ae2 or "")
+        doc_tampered["announce"]["memory_summary"]["mechanism"]["contract_card"]["key_decision"] = "沿用主胜排序。"
+        vh = _PACK.verify_handoff(doc_tampered, {
+            "tool": "arbitrate_primary_1x2",
+            "call_id": "call_alt_1",
+            "arguments": args_ae2,
+            "result": res_ae2,
+            "received_at": "2026-11-15T21:25:00+08:00",
+        })
+        self.assertEqual(vh["status"], "unverified")
+        self.assertIn("MISSING_ALT_FLIP_COUNTERPROOF", vh.get("errors", []))
+
+        # AE3: Flipping order[0] to qualified non-favorite D passes cleanly even with brief key_decision
+        p_ae3, _, res_ae3 = _build_d_qualified_payload("DAH", "经平权对质改选平。")
+        self.assertTrue(res_ae3["flipped_from_market"])
+        rcpt_ae3, _, _, errs_ae3 = _PACK.pack_payload(p_ae3, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ae3, [])
+        self.assertIsNotNone(rcpt_ae3)
+
+        # AE4: Empty alt_flip_qualified (and legacy v1 lacking key) passes cleanly with alt_flip_qualified=[]
+        p_ae4 = _make_valid_payload()
+        p_ae4["picks"]["1x2_primary"] = "胜"
+        p_ae4["picks"]["1x2_secondary"] = "平"
+        p_ae4["picks"]["ah"] = "[-1] 让负"
+        p_ae4["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+        p_ae4["market_vector"]["tri_market_features"]["ah_fav_low_water_count"] = 3
+        p_ae4["market_vector"]["tri_market_features"]["ou_line"] = 2.5
+        p_ae4["market_vector"]["tri_market_features"]["ou_under_water"] = 0.90
+        args_ae4 = _arbiter_arguments(p_ae4, order="HDA")
+        args_ae4["evidence"]["abandonment_refs"] = []
+        res_ae4 = arbiter.decide(args_ae4, {}, {"weights": {}, "reason": "NO_PUBLICATION"}, purpose="production")
+        self.assertEqual(res_ae4["alt_flip_qualified"], [])
+        p_ae4["decision"].update(primary_arbiter=res_ae4, arbiter_call_id="call_ae4")
+        rcpt_ae4, _, _, errs_ae4 = _PACK.pack_payload(p_ae4, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ae4, [])
+        assert rcpt_ae4 is not None
+        self.assertEqual(rcpt_ae4["alt_flip_qualified"], [])
+
+        # Edge: 2 candidates (D and A via real PHYSICAL_ABANDONMENT) -> only refuting D still blocks and names A/负
+        p_two = _make_valid_payload()
+        p_two["picks"]["1x2_primary"] = "胜"
+        p_two["picks"]["1x2_secondary"] = "平"
+        p_two["picks"]["ah"] = "[-1] 让负"
+        p_two["decision"]["probabilities"] = {"home": 0.4712, "draw": 0.2856, "away": 0.2432, "source": "pinnacle_177"}
+        p_two["mechanism"]["contract_card"]["key_decision"] = "虽有平局候选，但欧指压平不足且反证不支持改选平，故维持主胜。"
+        _attach_arbiter(p_two, order="HDA")
+        self.assertEqual(len(p_two["decision"]["primary_arbiter"]["alt_flip_qualified"]), 2)
+        rcpt_two, _, _, errs_two = _PACK.pack_payload(p_two, repo_root=_REPO_ROOT)
+        self.assertIsNone(rcpt_two)
+        m_errs = [e for e in errs_two if e["code"] == "MISSING_ALT_FLIP_COUNTERPROOF"]
+        self.assertEqual(len(m_errs), 1)
+        self.assertIn("负", m_errs[0]["fix_hint"])
+
+        # Byte-budget check when both candidates are explicitly refuted + PRIMARY_VS_AH_MUTEX fires
+        p_two["mechanism"]["contract_card"]["key_decision"] = "虽有平局与客胜（A/负）候选信号，但受让与末段欧指反证均不支持改选，故仍保留主胜。"
+        rcpt_two_ok, _, _, errs_two_ok = _PACK.pack_payload(p_two, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_two_ok, [])
+        assert rcpt_two_ok is not None
+        self.assertLessEqual(
+            len(json.dumps(rcpt_two_ok, ensure_ascii=False, separators=(",", ":")).encode("utf-8")),
+            _PACK.RECEIPT_MAX_BYTES,
+        )
+        self.assertLessEqual(
+            len(json.dumps(rcpt_two_ok["final_answer"], ensure_ascii=False, separators=(",", ":")).encode("utf-8")),
+            _PACK.FINAL_ANSWER_MAX_BYTES,
+        )
 
 
 if __name__ == "__main__":

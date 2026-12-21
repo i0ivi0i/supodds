@@ -121,30 +121,6 @@
       "purpose": "construction"
     },
     {
-      "id": "q_f2774ce59fb5276e",
-      "question": "读取比赛 3003996 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3003996.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-13T05:48:29.461135+00:00",
-      "purpose": "construction"
-    },
-    {
       "id": "prematch_20261213_3003991",
       "question": "2026-12-13 周日015 英超 考文垂 vs 阿斯顿维拉 (matchId=3003991) 赛前深度推演",
       "origin": "user",
@@ -158,22 +134,6 @@
       ],
       "topics": [],
       "recorded_at": "2026-12-13T12:01:11.234908+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "prematch_20261213_3018898",
-      "question": "2026-12-13 周日016 德甲 霍芬海姆 vs 拜仁慕尼黑 (matchId=3018898) 赛前深度推演",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T12:02:12.597787+00:00",
       "purpose": "construction"
     },
     {
@@ -318,22 +278,6 @@
       ],
       "topics": [],
       "recorded_at": "2026-12-14T04:50:44.358936+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "final_blind_3073198_v2",
-      "question": "赛前全量推演 2026-12-09 周三005 LASK林茨 vs 费内巴切 (3073198)，输出胜平负首选/次选、让球与总进球数决策",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-09/3073198.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-14T07:28:41.952788+00:00",
       "purpose": "construction"
     },
     {
@@ -1015,7 +959,135 @@
       "topics": [],
       "recorded_at": "2026-12-21T04:27:09.698404+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_f2774ce59fb5276e",
+      "question": "读取比赛 3003996 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3003996.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-13T05:48:29.461135+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_e6b1b73f9abd904a",
+      "question": "读取比赛 3003996 七表开球前且不晚于信息截止 2026-12-12T22:59:00+08:00 的非滚球变盘时序（防退化盲测）",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3003996.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T07:53:44.446604+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261213_3018898",
+      "question": "2026-12-13 周日016 德甲 霍芬海姆 vs 拜仁慕尼黑 (matchId=3018898) 赛前深度推演",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T12:02:12.597787+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_9e2830bf465cd2d6",
+      "question": "读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T07:58:39.215493+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "final_blind_3073198_v2",
+      "question": "赛前全量推演 2026-12-09 周三005 LASK林茨 vs 费内巴切 (3073198)，输出胜平负首选/次选、让球与总进球数决策",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-09/3073198.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T07:28:41.952788+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_16e06c44525d12b7",
+      "question": "读取比赛 3073198 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-09/3073198.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T08:42:16.979168+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-21T04:27:09.698454+00:00"
+  "updated_at": "2026-12-21T08:42:16.979216+00:00"
 }
