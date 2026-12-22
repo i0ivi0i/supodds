@@ -81,9 +81,19 @@ def source_error(row, path, feature):
         return 'PRIOR_MISMATCH'
     # Audit the frozen observations too. Counts and missingness can change a
     # three-way comparison even when the numerical model vector is identical.
-    if (row.get('strategy_version') != a.LEGACY_STRATEGY
-            and not _close_equal(x['market_features'], feature.get('raw_tri_market_features'))):
-        return 'FEATURE_MISMATCH'
+    # Tolerate purely additive optional AH retreat fields absent from already-frozen v3 receipts.
+    if row.get('strategy_version') != a.LEGACY_STRATEGY:
+        frozen_mf = x['market_features']
+        fresh_mf = feature.get('raw_tri_market_features')
+        optional_additive = (
+            'ah_retreated_books_count',
+            'ah_full_water_books_count',
+            'ah_same_line_low_water_count',
+        )
+        if isinstance(frozen_mf, dict) and isinstance(fresh_mf, dict):
+            fresh_mf = {k: v for k, v in fresh_mf.items() if k in frozen_mf or k not in optional_additive}
+        if not _close_equal(frozen_mf, fresh_mf):
+            return 'FEATURE_MISMATCH'
     expected = vectorize_market_features(x['market_features'], 14, x['market_probs'])
     if any(u != v and (None in (u, v) or abs(u-v) >= 1e-9) for u,v in zip(expected,feature['vector_14'])):
         return 'FEATURE_MISMATCH'

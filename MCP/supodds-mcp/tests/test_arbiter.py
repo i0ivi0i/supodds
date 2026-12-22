@@ -586,3 +586,79 @@ def test_alt_flip_qualified_advisory_cue_without_forcing_override():
     assert r['flip_reason_codes'] == ['INDEPENDENT_SUPPORT']
     assert r['alt_flip_qualified'] == [{'side': 'D', 'reason': 'DRAW_PROTECTION_RESONANCE'}]
     assert a.verify_receipt(r, **x) == []
+
+
+def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
+    # AE1: 3004003 shape (old=3 low-water books on retreated/shallow lines, ret=2, full=4, same=0, easing=-0.025)
+    # Unlock PHYSICAL_ABANDONMENT for BOTH A and D orders; surface alt_flip_qualified when keeping H.
+    base_mf = dict(
+        n_ah_books=7, ah_fav_low_water_count=3,
+        ah_retreated_books_count=2, ah_full_water_books_count=4, ah_same_line_low_water_count=0,
+        ah_line_open=-0.5, ah_line_latest=-0.5, ah_line_shift=0.0, ah_fair_water_gap=0.01,
+        delta_p_fav_full=-0.025, delta_p_fav_3h=-0.01,
+    )
+    tier = a._classify_ah_line(abs(base_mf['ah_line_latest']))
+    for order in ('ADH', 'DAH'):
+        x = request(probs=[.47, .26, .27], order=order)
+        x['ah_tier'] = tier
+        x['market_features'].update(base_mf)
+        r = a.arbitrate_primary_1x2(**x)
+        assert r['status'] == 'verified'
+        assert r['recommended_primary'] == order[0]
+        assert r['flip_reason_codes'] == ['PHYSICAL_ABANDONMENT']
+        assert a.verify_receipt(r, **x) == []
+
+    # Keeping market_top1 H surfaces both D and A as alt_flip_qualified without overriding order[0].
+    x_h = request(probs=[.47, .26, .27], order='HDA')
+    x_h['ah_tier'] = tier
+    x_h['market_features'].update(base_mf)
+    r_h = a.arbitrate_primary_1x2(**x_h)
+    assert r_h['status'] == 'verified'
+    assert r_h['recommended_primary'] == 'H'
+    assert r_h['alt_flip_qualified'] == [
+        {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
+        {'side': 'A', 'reason': 'PHYSICAL_ABANDONMENT'},
+    ]
+    assert a.verify_receipt(r_h, **x_h) == []
+
+    # AE1b: full>=4 with same>0 also unlocks when ret>=2 and easing<0.
+    x_full = request(probs=[.47, .26, .27], order='ADH')
+    x_full['ah_tier'] = tier
+    x_full['market_features'].update(base_mf, ah_same_line_low_water_count=1, ah_full_water_books_count=4)
+    r_full = a.arbitrate_primary_1x2(**x_full)
+    assert r_full['status'] == 'verified'
+    assert r_full['flip_reason_codes'] == ['PHYSICAL_ABANDONMENT']
+
+    # AE2: RET=0 shallow-opening/upgrade control (ret=0, same=0, old=1) must NOT unlock retreat clause.
+    x_ret0 = request(probs=[.47, .26, .27], order='ADH')
+    x_ret0['ah_tier'] = tier
+    x_ret0['market_features'].update(base_mf, ah_fav_low_water_count=1, ah_retreated_books_count=0,
+                                     ah_full_water_books_count=2, ah_same_line_low_water_count=0)
+    assert a.arbitrate_primary_1x2(**x_ret0)['status'] == 'unverified'
+
+    # AE3: Single-book noise control (ret=1, full=4, same=0) must NOT unlock retreat clause.
+    x_ret1 = request(probs=[.47, .26, .27], order='ADH')
+    x_ret1['ah_tier'] = tier
+    x_ret1['market_features'].update(base_mf, ah_retreated_books_count=1)
+    assert a.arbitrate_primary_1x2(**x_ret1)['status'] == 'unverified'
+
+    # AE5: None / missing retreat fields evaluate False (no crash, no fake trigger).
+    x_none = request(probs=[.47, .26, .27], order='ADH')
+    x_none['ah_tier'] = tier
+    x_none['market_features'].update(base_mf, ah_retreated_books_count=None,
+                                     ah_full_water_books_count=None, ah_same_line_low_water_count=None)
+    assert a.arbitrate_primary_1x2(**x_none)['status'] == 'unverified'
+
+    # AE4: Legacy receipt lacking the 3 new fields stays 100% compatible under verify_receipt.
+    x_leg = request(probs=[.47, .26, .27], order='HDA')
+    x_leg['ah_tier'] = tier
+    r_leg = a.arbitrate_primary_1x2(**x_leg)
+    assert all(k not in r_leg['inputs']['market_features']
+               for k in ('ah_retreated_books_count', 'ah_full_water_books_count', 'ah_same_line_low_water_count'))
+    assert a.verify_receipt(r_leg, **x_leg) == []
+
+    # Without Euro easing, retreat alone must NOT trigger PHYSICAL_ABANDONMENT.
+    x_no_ease = request(probs=[.47, .26, .27], order='ADH')
+    x_no_ease['ah_tier'] = tier
+    x_no_ease['market_features'].update(base_mf, paired_delta_p_fav=0.01, delta_p_fav_full=0.01, delta_p_fav_3h=0.0)
+    assert a.arbitrate_primary_1x2(**x_no_ease)['status'] == 'unverified'

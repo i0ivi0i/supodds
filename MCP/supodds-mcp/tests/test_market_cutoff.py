@@ -243,3 +243,110 @@ def test_subsecond_cutoff_and_bad_timezone(tmp_path):
     assert extract_features_from_db(db, cutoff) == before
     with pytest.raises(ValueError, match='cutoff_time'):
         extract_features_from_db(db, '2026-12-08T10:00:00+99:99')
+
+
+def test_ah_retreat_fields_isomorphism_and_v3_source_audit_compat(tmp_path, monkeypatch):
+    import hashlib
+    from engines import arbiter, qualification
+    from engines.feature_extractor import devig_market_batch
+    from arbiter_samples import request
+
+    # Build a synthetic 7-book AH match matching 3004003 shape:
+    # 4 books hold -0.5 at full water (>=1.00, 0 low water on -0.5),
+    # 2 books retreat -0.5 -> -0.25 at low water (0.78, 0.80),
+    # 1 book stays at -0.25 at low water (0.72).
+    # In Titan DB convention, positive '0.5' means home giving 0.5 (-0.5 in ah_home).
+    db = tmp_path / 'retreat_fixture.db'
+    _build_synthetic_match_db(db)
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute('DELETE FROM 亚盘变盘')
+        rows = [
+            # 4 books holding -0.5 at full water (home water >= 1.00, away water < 1.00)
+            (1,  '2026-12-07 10:00', 0.90, '0.5', 0.95),
+            (1,  '2026-12-08 18:00', 1.04, '0.5', 0.82),
+            (3,  '2026-12-07 10:00', 0.92, '0.5', 0.93),
+            (3,  '2026-12-08 18:00', 1.06, '0.5', 0.80),
+            (8,  '2026-12-07 10:00', 0.91, '0.5', 0.94),
+            (8,  '2026-12-08 18:00', 1.09, '0.5', 0.78),
+            (12, '2026-12-07 10:00', 0.90, '0.5', 0.95),
+            (12, '2026-12-08 18:00', 1.00, '0.5', 0.86),
+            # 2 books retreating -0.5 -> -0.25 at low water
+            (42, '2026-12-07 10:00', 0.92, '0.5', 0.93),
+            (42, '2026-12-08 18:00', 0.78, '0.25', 1.08),
+            (47, '2026-12-07 10:00', 0.91, '0.5', 0.94),
+            (47, '2026-12-08 18:00', 0.80, '0.25', 1.06),
+            # 1 book staying at -0.25 at low water
+            (48, '2026-12-07 10:00', 0.75, '0.25', 1.10),
+            (48, '2026-12-08 18:00', 0.72, '0.25', 1.14),
+        ]
+        for idx, (cid, ts, hw, ln, aw) in enumerate(rows, 1):
+            conn.execute(
+                "INSERT INTO 亚盘变盘 (比赛ID,机构编号,机构,状态,变盘时间,主水,盘口,客水) VALUES (?,?,?,?,?,?,?,?)",
+                ('9990001', cid, f'B{cid}', '即' if idx % 2 == 0 else '早', ts, hw, ln, aw),
+            )
+    cutoff = '2026-12-08T11:00:00Z'
+    offline = extract_features_from_db(db, cutoff)
+    raw = offline['raw_tri_market_features']
+    # Legacy count unchanged (all 3 shallow/retreated low-water books counted)
+    assert raw['ah_fav_low_water_count'] == 3
+    # New physical counts
+    assert raw['ah_retreated_books_count'] == 2
+    assert raw['ah_full_water_books_count'] == 4
+    assert raw['ah_same_line_low_water_count'] == 0
+
+    # AE6: online devig_market_batch matches offline extract_features_from_db on all keys.
+    with closing(sqlite3.connect(db)) as conn:
+        q2_raw = conn.execute(
+            "SELECT 机构编号, 变盘时间, rowid, 主胜赔率, 平局赔率, 客胜赔率 FROM 欧指变盘 ORDER BY 机构编号, 变盘时间, rowid"
+        ).fetchall()
+        q5_raw = conn.execute(
+            "SELECT 机构编号, 变盘时间, rowid, 主水, 盘口, 客水 FROM 亚盘变盘 ORDER BY 机构编号, 变盘时间, rowid"
+        ).fetchall()
+        q6_raw = conn.execute(
+            "SELECT 机构编号, 变盘时间, rowid, 大球, 盘口, 小球 FROM 大小球变盘 ORDER BY 机构编号, 变盘时间, rowid"
+        ).fetchall()
+    from engines.feature_extractor import CORE_EURO_8_CIDS
+    by_cid = {}
+    for cid, ts, rid, h, d, aw in q2_raw:
+        by_cid.setdefault(cid, []).append([ts, rid, h, d, aw])
+    items = [{'cid': cid, 'open': frames[0][2:], 'latest': frames[-1][2:]}
+             for cid, frames in by_cid.items() if cid in CORE_EURO_8_CIDS]
+    snapshot = {
+        'kickoff_at': offline['kickoff_at'],
+        'evidence_cutoff_at': cutoff,
+        'q2': [[cid, frames] for cid, frames in by_cid.items()],
+        'q5': [list(r) for r in q5_raw],
+        'q6': [list(r) for r in q6_raw],
+    }
+    online = devig_market_batch(items, snapshot)
+    assert online['market_features'] == raw
+
+    # AE4: qualification.source_error tolerates the 3 additive keys when absent from frozen v3 receipt,
+    # while still rejecting modified shared keys or unknown extra keys.
+    monkeypatch.setenv('SPORTS_MATH_RESIDUAL_STATE', str(tmp_path / 'absent.json'))
+    legacy_mf = {k: v for k, v in raw.items()
+                 if k not in ('ah_retreated_books_count', 'ah_full_water_books_count', 'ah_same_line_low_water_count')}
+    x = request(offline['match_id'], cutoff, offline['kickoff_at'],
+                hashlib.sha256(db.read_bytes()).hexdigest(), offline['market_probs'])
+    x.update(market_features=legacy_mf, ah_tier=arbiter._classify_ah_line(abs(legacy_mf['ah_line_latest'])))
+    receipt = arbiter.arbitrate_primary_1x2(**x)
+    row = dict(match_id=x['matchId'], sales_date=offline['sales_date'],
+               strategy_version='primary-1x2-v3', inputs=receipt['inputs'])
+    assert qualification.source_error(row, db, offline) is None
+    bad_shared = deepcopy(row)
+    bad_shared['inputs']['market_features']['n_ah_books'] = 99
+    assert qualification.source_error(bad_shared, db, offline) == 'FEATURE_MISMATCH'
+    bad_extra = deepcopy(row)
+    bad_extra['inputs']['market_features']['unknown_extra_key'] = 1
+    assert qualification.source_error(bad_extra, db, offline) == 'FEATURE_MISMATCH'
+    bad_new_val = deepcopy(row)
+    bad_new_val['inputs']['market_features']['ah_retreated_books_count'] = 99
+    assert qualification.source_error(bad_new_val, db, offline) == 'FEATURE_MISMATCH'
+
+    # AE5: empty AH series emits None (never 0) for all 3 new fields.
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute('DELETE FROM 亚盘变盘')
+    no_ah = extract_features_from_db(db, cutoff)['raw_tri_market_features']
+    assert no_ah['ah_retreated_books_count'] is None
+    assert no_ah['ah_full_water_books_count'] is None
+    assert no_ah['ah_same_line_low_water_count'] is None

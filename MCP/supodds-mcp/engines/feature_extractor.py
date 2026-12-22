@@ -600,6 +600,7 @@ def _aggregate_markets(euro_series, ah_series, ou_series):
     ah_latest_lines: List[float] = []
     ah_book_shifts: List[float] = []
     ah_fav_waters: List[Tuple[float, float]] = []  # (ah_home, w_fav)
+    ah_book_states: List[Tuple[float, float, float, float]] = []  # (open_ln, lat_ln, w_fav, w_opp)
     ah_fav_low_water_count = 0
 
     for cid in AH_OU_7_CIDS:
@@ -615,6 +616,7 @@ def _aggregate_markets(euro_series, ah_series, ou_series):
         w_fav = lat_hw if fav_idx == 0 else lat_aw
         w_opp = lat_aw if fav_idx == 0 else lat_hw
         ah_fav_waters.append((lat_ln, w_fav))
+        ah_book_states.append((open_ln, lat_ln, w_fav, w_opp))
         if w_fav < w_opp - 1e-9:
             ah_fav_low_water_count += 1
 
@@ -625,6 +627,25 @@ def _aggregate_markets(euro_series, ah_series, ou_series):
     ah_line_shift = _median_or_none(ah_book_shifts)
     if ah_line_shift is None:
         ah_line_shift = 0.0
+
+    # Observational multi-book retreat / full-water / main-line low-water counts (causal, non-forcing).
+    ah_retreated_books_count: Optional[int] = None
+    ah_full_water_books_count: Optional[int] = None
+    ah_same_line_low_water_count: Optional[int] = None
+    if ah_line_latest is not None and ah_book_states:
+        med_depth = fav_sign * ah_line_latest
+        ah_retreated_books_count = sum(
+            1 for open_ln, lat_ln, _, _ in ah_book_states
+            if fav_sign * lat_ln < fav_sign * open_ln - 1e-6
+        )
+        ah_full_water_books_count = sum(
+            1 for _, _, w_fav, _ in ah_book_states
+            if w_fav >= 1.00 - 1e-9
+        )
+        ah_same_line_low_water_count = sum(
+            1 for _, lat_ln, w_fav, w_opp in ah_book_states
+            if fav_sign * lat_ln >= med_depth - 1e-6 and w_fav < w_opp - 1e-9
+        )
 
     # Select favorite water on books matching the median latest line (fallback to all AH books)
     ah_fav_water_latest: Optional[float] = None
@@ -718,6 +739,9 @@ def _aggregate_markets(euro_series, ah_series, ou_series):
         "ah_fair_water": ah_fair_water,
         "ah_fav_low_water_count": ah_fav_low_water_count if ah_latest_lines else None,
         "ah_fav_low_water_ratio": ah_fav_low_water_count / len(ah_latest_lines) if ah_latest_lines else None,
+        "ah_retreated_books_count": ah_retreated_books_count,
+        "ah_full_water_books_count": ah_full_water_books_count,
+        "ah_same_line_low_water_count": ah_same_line_low_water_count,
         "ah_fair_water_gap": ah_fair_water_gap,
         "delta_p_fav_full": delta_p_fav_full,
         "delta_p_fav_3h": delta_p_fav_3h,

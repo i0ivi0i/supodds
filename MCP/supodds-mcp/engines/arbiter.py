@@ -380,9 +380,19 @@ def _physical_flip(x, side, candidates, strategy):
     easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav','delta_p_fav_full','delta_p_fav_3h'))
     no_defence = (type(f.get('ah_fav_low_water_count')) is int and f['ah_fav_low_water_count'] == 0
                   and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0)
+    ret_cnt = f.get('ah_retreated_books_count')
+    full_cnt = f.get('ah_full_water_books_count')
+    same_cnt = f.get('ah_same_line_low_water_count')
+    retreat_abandonment = (
+        type(ret_cnt) is int and ret_cnt >= 2
+        and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0
+        and ((type(same_cnt) is int and same_cnt == 0) or (type(full_cnt) is int and full_cnt >= 4))
+    )
     if (isinstance(refs, list) and set(refs) <= e['sources'].keys()
             and {'ah','euro'} <= _observed(e, refs, strategy)
-            and ((no_defence and (easing or (_number(gap) and gap > 0))) or (_number(gap) and gap >= .06))):
+            and ((no_defence and (easing or (_number(gap) and gap > 0)))
+                 or (retreat_abandonment and easing)
+                 or (_number(gap) and gap >= .06))):
         return 'PHYSICAL_ABANDONMENT'
     if strategy == STRATEGY and side == 'D' and _draw_protection_resonance(x, strategy):
         return 'DRAW_PROTECTION_RESONANCE'

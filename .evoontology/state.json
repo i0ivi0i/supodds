@@ -1,7 +1,7 @@
 {
   "checkpoint_trajectory": "task_8e05996c27c34cdb9cc1613a84ac35b9",
   "checkpoint_time": "2026-12-15T03:59:21.697618+00:00",
-  "evolution_due": false,
+  "evolution_due": true,
   "thresholds": {
     "min_new_trajectories": 30,
     "min_days": 7
