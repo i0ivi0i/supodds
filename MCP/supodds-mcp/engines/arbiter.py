@@ -394,6 +394,8 @@ def _physical_flip(x, side, candidates, strategy, *, use_all_observed_refs=False
              or (type(full_cnt) is int and full_cnt >= 4)
              or downgrade_collapse)
     )
+    if strategy == STRATEGY and _sequential_downgrade_erosion_flip(x, side, strategy):
+        return 'SEQUENTIAL_DOWNGRADE_EROSION_FLIP'
     if (isinstance(refs, list) and set(refs) <= e['sources'].keys()
             and {'ah','euro'} <= _observed(e, refs, strategy)
             and ((no_defence and (easing or (_number(gap) and gap > 0)))
@@ -408,8 +410,6 @@ def _physical_flip(x, side, candidates, strategy, *, use_all_observed_refs=False
         return 'SHARP_AH_REVERSAL_FLIP'
     if strategy == STRATEGY and _calibrated_underdog_reversal(x, side, candidates, strategy):
         return 'CALIBRATED_UNDERDOG_REVERSAL'
-    if strategy == STRATEGY and _sequential_downgrade_erosion_flip(x, side, strategy):
-        return 'SEQUENTIAL_DOWNGRADE_EROSION_FLIP'
     healthy = {(d['entity_id'], d['direction'], d['evidence_ref'])
                for d in candidates.get('bma_playbooks', {}).get('diagnostics', [])
                if d.get('reason') == 'HEALTHY' and d.get('weight', 0) > 0 and d.get('log_odds_delta', 0) > 0}

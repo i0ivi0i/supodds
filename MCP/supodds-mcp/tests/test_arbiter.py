@@ -711,3 +711,42 @@ def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
     x_dg_mild['ah_tier'] = tier
     x_dg_mild['market_features'].update(x_dg['market_features'], delta_p_fav_full=-0.03, paired_delta_p_fav=-0.03)
     assert a.arbitrate_primary_1x2(**x_dg_mild)['status'] == 'unverified'
+
+
+def test_sequential_downgrade_erosion_precedes_generic_physical_abandonment():
+    # 3003994 shape: BOTH downgrade_collapse (ret=6, shift=-0.25, dp=-0.0615) AND
+    # SEQUENTIAL_DOWNGRADE_EROSION_FLIP qualify -> sharper side-specific code MUST win over PHYSICAL_ABANDONMENT.
+    x = request(probs=[.204, .267, .529], order='HDA')
+    x['ah_tier'] = a._classify_ah_line(0.5)
+    x['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x['market_features'].update(
+        n_ah_books=7, ah_fav_low_water_count=6, ah_retreated_books_count=6,
+        ah_full_water_books_count=1, ah_same_line_low_water_count=6,
+        ah_line_open=0.75, ah_line_latest=0.5, ah_line_shift=-0.25, ah_unchanged=False,
+        ah_fair_water_gap=-0.0251,
+        delta_p_fav_full=-0.0615, delta_p_fav_3h=-0.0144, paired_delta_p_fav=-0.0615,
+        lead_lag_gap=-0.0124,
+        delta_p_home_full=0.0290, delta_p_home_3h=0.0086,
+        delta_p_draw_full=0.0324, delta_p_draw_3h=0.0058,
+        ou_line_open=2.75, ou_line=2.5, ou_line_shift=-0.25, ou_water_cooling=0.07,
+    )
+    r = a.arbitrate_primary_1x2(**x)
+    assert r['status'] == 'verified'
+    assert (r['recommended_primary'], r['recommended_secondary']) == ('H', 'D')
+    assert r['flip_reason_codes'] == ['SEQUENTIAL_DOWNGRADE_EROSION_FLIP']
+    assert a.verify_receipt(r, **x) == []
+
+    # When favorite stays primary (ADH), alt_flip_qualified keeps sharper side-specific label for H
+    # and falls back to PHYSICAL_ABANDONMENT if D fails sequential erosion (e.g. dp_draw_3h < 0.005).
+    x_alt = request(probs=[.204, .267, .529], order='AHD')
+    x_alt['ah_tier'] = a._classify_ah_line(0.5)
+    x_alt['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
+    x_alt['market_features'].update(x['market_features'], delta_p_draw_3h=0.003)
+    r_alt = a.arbitrate_primary_1x2(**x_alt)
+    assert r_alt['status'] == 'verified'
+    assert r_alt['recommended_primary'] == 'A'
+    assert r_alt['alt_flip_qualified'] == [
+        {'side': 'H', 'reason': 'SEQUENTIAL_DOWNGRADE_EROSION_FLIP'},
+        {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
+    ]
+    assert a.verify_receipt(r_alt, **x_alt) == []
