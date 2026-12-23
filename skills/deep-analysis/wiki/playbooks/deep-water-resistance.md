@@ -8,7 +8,7 @@ tags:
 - zero-zero-sweep
 - full-water-bait
 status: stable
-stale_after: '2026-12-15T00:00:00Z'
+stale_after: '2027-01-13T02:35:21Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-06T02:45:00Z'
@@ -16,6 +16,9 @@ verified:
 - by: process:okf-v0.2-refactor-audit
   at: '2026-11-15T17:54:50.284Z'
   method: 迁移内容保真、YAML与互链核验；非预测盲测或人工审核
+- by: process:post-review-okf-audit
+  at: '2026-12-23T02:35:21Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 3 场，累计采纳 9 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: winkelmann_2026_anomaly
   resource: https://arxiv.org/abs/2605.30209v2
@@ -35,11 +38,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 7
-  last_modified: '2026-12-07T12:54:00Z'
+  usage_count: 9
+  last_modified: '2026-12-22T13:14:00Z'
 usage_window:
   from: '2026-11-26T12:39:22Z'
-  to: '2026-12-07T12:54:00Z'
+  to: '2026-12-22T13:14:00Z'
 not:
 - term: 【本地策略】强队升盘后临盘平博与皇冠将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
   why: 【本地策略】做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。

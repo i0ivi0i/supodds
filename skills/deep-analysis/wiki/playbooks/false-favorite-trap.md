@@ -8,7 +8,7 @@ tags:
 - over-goals-shootout
 - late-rebound
 status: stable
-stale_after: '2026-12-31T02:43:28Z'
+stale_after: '2027-01-13T02:35:21Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-14T02:35:00Z'
@@ -31,6 +31,9 @@ verified:
 - by: human:i0ivi0i
   at: '2026-12-10T02:43:28Z'
   method: 人工审批并签署盲测与全仓Walk-Forward零回归回执（冻结样本 5 场，delta_brier=0.000000，delta_log_loss=0.000000，human-reviewed）
+- by: process:post-review-okf-audit
+  at: '2026-12-23T02:35:21Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 3 场，累计采纳 23 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: levitt_2004_bookmaker
   resource: https://www.nber.org/papers/w9422
@@ -52,18 +55,18 @@ sources:
   title: 'Dmochowski (2026) — The profit-bias identity in sports betting: bookmaker profit as the public''s prediction error (arXiv:2609.06739v1, pp. 1–23, Eq. 10 & S5)'
 - id: lu_2020_dark_horse
   resource: https://arxiv.org/abs/2008.00682v2
-  title: 'Lu & Lyu (2020) — Discovering indicators of dark horse of soccer games by deep learning from sequential trading data (arXiv:2008.00682v2, pp. 1–20, §4.3 & Eq. 6)'
+  title: Lu & Lyu (2020) — Discovering indicators of dark horse of soccer games by deep learning from sequential trading data (arXiv:2008.00682v2, pp. 1–20, §4.3 & Eq. 6)
 - id: stommer_2023_inefficiencies
   resource: https://arxiv.org/abs/2303.16648
   title: 'Stömmer (2023) — Beating the average: how to generate profit by exploiting the inefficiencies of soccer betting (arXiv:2303.16648, pp. 12–13, 20–21, Table 3)'
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 20
-  last_modified: '2026-12-13T11:53:00Z'
+  usage_count: 23
+  last_modified: '2026-12-22T13:15:00Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-13T11:53:00Z'
+  to: '2026-12-22T13:15:00Z'
 not:
 - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
   why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
@@ -154,7 +157,7 @@ $$\text{State}(t_{\text{latest}}) = \begin{cases} \text{De-bubbling（挤出名�
   - **临盘/全共识解绑前提**：满足非体彩欧指全周期升热家数 $\ge 60\%$ 且 $\Delta p_{\text{Pin}} < 0$ 时：① 若深盘（$|h|\ge 1.0$）盘不动但核心（平博/易胜博/皇冠/Bet365 任一）破 `>=1.05` 超满水且主流亚盘（`>=5/7`）站上 `>=1.00` 满水、同盘热门低水 `0` 家（退档计走弱）伴大小球退盘或平赔下压，不因非 `>=3.25` 超大球被 `not:#2` 否决，直接解除 $\arg\max P$ 锁死并按 90 分钟 1X2 真实赛果准度独立最优放行冷平或受让端居 `1x2_primary` 首选（热门退次选对冲，不受 `-1.25` 赢 1 球输半反向压制）；② **中浅盘全共识解绑（单调性一致条款、解绑落差保护与双选留平铁律）**：若终盘为中浅盘（$|h|\le 0.5$，无深盘赢 1 球缓冲）且热门去水 $\le 50.5\%$、非体彩欧指全周期升热 $\ge 60\%$、平博与有效必发双走弱（$\Delta p_{\text{Pin}}<0$ 且 $\Delta p_{\text{BF}}<0$）、主流亚盘 `>=5/7` 挂满水（`>=1.00`）、同盘热门低水 `<=1/7` 且后台 `picks.ah` 已站受让端（`+0.5/+0.25`，受让不败去水 `>50%`），则解除 $\arg\max P$ 锁死，但须严格执行两道三端自洽护栏：**（a）解绑落差保护（仅限单步微退，不覆盖下文 ③ 深度崩盘与通道 2 死盘卡平）**：当全周期仅退档 `< 0.5` 档（如 `-0.75 → -0.5`）或临盘已止跌回稳，且热门去水仍显著高于受让胜（差距 $\ge 12\text{pp}$）且平局去水 $\ge 20\%$ 时，优先在后台让球盘兑现受让不败，前台 1X2 不机械将首选直接翻给次低概率受让胜（若触 [draw-compression-lock §三 #4](draw-compression-lock.md) 通道 2 死盘满水卡平共振，则豁免本条 `12pp` 封锁直接扶正【平】为 `1x2_primary`、原热门退次选对冲）；**（b）受让双选留平铁律**：凡前台决定解绑站受让端，或遇 `venn_abers_overlap == true` 且全网多数亚盘受让低水时，1X2 双选**必须优先保留平局对冲**（如受让胜 + 平，或主胜 + 平），严禁仅凭开放大球盘机械切出胜/负双选而舍弃平局导致受让端赢盘但胜平负双黑（**早中盘局部回吐免误杀细则**：`Revert < 30%` 仅作为已入临盘 `<=3h` 且回吐伴随亚盘杀水回压 `<=0.94` 时的真实回稳反证；距开球 `>3h` 或回吐后亚盘仍 `>=5/7` 满水 `>=1.00`、热门低水 `<=1/7` 且平博/必发全周期仍净走弱 `<= -2.0pp`［或叠加体彩顺热剪刀差 `>=+3.5pp` + 高平真空 `>=3.90`］时，不得以局部技术反弹阻断解绑；三端对质中凡 `mondrian_draw_alert == true` 且高平真空 `>=3.90` 且 Venn-Abers 平局区间支配受让胜，勇敢扶正 **【平】** 为 `1x2_primary`，信心封顶「中」禁入稳健 2 串 1）；③ **深盘连退或极限超满水弃守双覆对质（优先级高于护栏 a）**：当同时满足「全周期跨盘连退 $\ge 0.5$ 档（如 `-1.0 → -0.5`），**或**单步退档至中浅盘（$|h|\le 0.5$）后全网继续跌穿极限超满水（核心尖锐/主流任一 $\ge 1.05$ 且 $\ge 5/7$ 站 $\ge 1.00$、`delta_w_late >= +0.10` 零回吐，且至少 1 家亚洲/主流标杆已率先连退 $\ge 0.5$ 档）」+ 非体彩欧指 $\ge 80\%$ 全周期升热 + 同盘热门低水 `0` 家 + 满足「大小球同步退盘/大球升水走冷」与「平博全周期跌幅 $\le -8.0\text{pp}$ 且临盘仍未回稳（`delta_w_late >= +0.04` 或 `delta_p_fav_3h < 0`）」（纯跨盘连退 $\ge 0.5$ 档满足后者任一即放行；单步极限超满水须二者同齐）时，直接豁免护栏（a）的 `12pp` 落差限制，前台 `1x2` 三端对质开放「受让胜 + 平」双覆候选（按受让胜 vs 平局去水与盘赔强弱排定首/次选），不因 $\pi_{\text{fav}}$ 仍居第一强锁已崩盘的热门必占一席（未同时满足上述铁锁的单步微退仍受护栏 a 严格保护）。
   - **④ 中浅盘临盘全网同步反转解绑（Late Multi-Book Steam Reversal，破除单家平博一言堂）**：即使全周期因早盘冲高呈现 $\Delta p_{\text{Pin}} > 0$ 且单家平博欧亚静态残差仍为 $w_{\text{actual}}\le w_{\text{fair}}$，只要终盘为中浅盘（$|h|\le 0.5$，受让不败合集去水 $>50\%$，无深盘赢 1 球缓冲）且**同时满足四项跨流派硬共振**：① `Query #2` `非体彩近3h` 窗口中，活跃非体彩欧指 $\ge 60\%$ 同步压低受让胜（或平）且抬升热门；② 亚盘全网 $\ge 5/7$ 站上 $\ge 1.00$ 满水 + 同盘受让低水 $\ge 5/7$ + 临盘回弹 `delta_w_late >= +0.05`，且后台 `picks.ah` 已站受让端（`+0.5/+0.25`）；③ `Query #7` 与 `devig_oo_epc_batch` `multi_book_consensus` 共同确认尖锐/交易所（`177`/`2`）与亚洲/商业核心（`80`/`545`/`281`）在近 3h 窗口同向回吐热门（非单家离群噪点）；④ 完成受让胜 vs 平局三端对质（开放大球配全网降受让胜不降平 $\to$ 扶正受让胜；小球配压平 $\to$ 扶正平）——即**解除单家平博 $\arg\max P$ 首选锁死**，允许将受让端最强项扶正为 `1x2_primary`、原热门退居 `1x2_secondary` 对冲，且强制信心封顶「中」、禁入稳健/次稳对冲 2 串 1（仅受让/冷平高赔侧可入博高赔混投）；未同时满足上述四项硬共振时严禁越界盲反。
   - **⑤ 中浅盘退档时序黑马侵蚀解绑（Sequential Downgrade Erosion，Lu & Lyu 2020 §4.3）**：当亚盘由更深盘退档至中浅盘（`ah_line_shift <= -0.25`、`|h_latest| <= 0.5`）后虽在新档挂表观低水，但未达超紧杀水护盘（`ah_fair_water_gap > -0.05`），且**同时满足四项跨市场持续侵蚀铁证**：① 欧指全周期深跌（`delta_p_fav_full <= -0.04`）且**近 3h 仍未止跌续跌（`delta_p_fav_3h <= -0.01`）**；② 尖锐/交易所领先池跌幅深于滞后商业池（`lead_lag_gap <= -0.01`）；③ 大小球同步退盘且截面大高小低（`ou_line_shift < 0` 且 `ou_water_cooling > 0`）；④ 目标反热门端在全周期（`>= +2.0pp`）与近 3h（`>= +0.5pp`）双窗持续吸筹——此时不受新档低水与 `not:#3` 误杀，经 `SEQUENTIAL_DOWNGRADE_EROSION_FLIP` 解除热门首选锁死：若近 3h 资金增幅向受让独赢倾斜（`delta_p_dog_3h >= delta_p_draw_3h`）则扶正**受让黑马胜居首、平局次选**（双选留平），否则首选平局、次选受让胜。[^lu_2020_dark_horse][^stommer_2023_inefficiencies]
-  - **⑥ 多机构真退盘弃守识别（区分 `ret >= 2` 真退盘与 `ret == 0` 浅开升盘噪声）**：亚盘低水计数不得混淆“从自身开盘真退盘后的新档低水”与“主盘位低水护盘”——264 场实证（以 `2026-11-18` 前后时序切分）表明：`ret == 0` 且同盘低水 `0` 家的浅开/升盘场（`n=18`）热门胜率达 `66.7%`（较欧指期望 `+7.7pp`），单家退盘（`ret == 1, n=34`）热门胜率 `58.8%`（`+8.6pp`），均严禁视作弃守；唯**多机构真退盘 `ah_retreated_books_count >= 2`** 且伴随 **`ah_same_line_low_water_count == 0`（`n=20`，热门胜率 `30.0%`，期望差 `-20.3pp`，前后两半 `-21.2pp / -20.1pp` 均稳定）或 `ah_full_water_books_count >= 4`（`n=14`，热门胜率 `21.4%`，期望差 `-26.9pp`）** 并叠加欧指热门走弱时，经 `PHYSICAL_ABANDONMENT` 解锁平局与受让胜的等权三端竞争（**严禁代码硬逼胜/平/负**：非胜赛果在平局 `35.7%` 与受让胜 `42.9%` 间近似对分，须由大模型结合共形预测、贝叶斯更新、汤普森采样、OKF Wiki 与 XGBoost/MLP 残差信号弹性落槌）。
+  - **⑥ 多机构真退盘弃守识别（区分 `ret >= 2` 真退盘与 `ret == 0` 浅开升盘噪声）**：亚盘低水计数不得混淆“从自身开盘真退盘后的新档低水”与“主盘位低水护盘”——267 场实证（精确解析 `0.5/1` 四分盘，以 `2026-11-18` 前后时序切分）表明：`ret == 0` 浅开/升盘场（`n=157`）热门胜率 `59.9%`（`+3.7pp`），单家退盘（`ret == 1, n=35`）热门胜率 `60.0%`（`+9.3pp`），均严禁视作弃守；唯**多机构真退盘 `ah_retreated_books_count >= 2`** 且满足以下任一稳定信号并叠加欧指热门走弱时，经 `PHYSICAL_ABANDONMENT` 解锁平局与受让胜的等权三端竞争：① **`ah_same_line_low_water_count == 0`**（`n=22`，热门胜率 `27.3%`，期望差 `-22.3pp`，前后两半 `-21.2pp / -22.6pp` 均稳定；其中 `ret >= 3` 子集 `n=16` 热门仅 `25.0%` / 弱队爆冷 `50.0%`）；② **`ah_full_water_books_count >= 4`**（`n=14`，热门胜率 `21.4%`，期望差 `-26.9pp`）；③ **中位线实质退档叠加欧指重挫（`ah_line_shift <= -0.25` 且 `delta_p_fav_full <= -0.05`）**（`n=23`，热门胜率仅 `34.8%` vs 期望 `53.3%` 即 `-18.5pp`，**弱队爆冷 `39.1%` 反超热门**，前后两半 `-7.6pp(12) / -30.5pp(11)` 均负——退到浅档后的表观低水不得当作护盘遮羞布）。**严禁代码硬逼胜/平/负**：须由大模型结合共形预测、贝叶斯更新、汤普森采样、OKF Wiki 与 XGBoost/MLP 残差信号弹性落槌；而 `ret >= 2 & same_line_low == 1` 无中位退档重挫（`n=5`）热门胜率 `80.0%`，严禁硬编码放宽或剔除单一慢庄（早盘 `>3h` 异动只标临盘 `<=2h` 复核）。
 
 ---
 

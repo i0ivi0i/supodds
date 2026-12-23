@@ -584,7 +584,10 @@ def test_alt_flip_qualified_advisory_cue_without_forcing_override():
     assert r['status'] == 'verified'
     assert r['recommended_primary'] == 'A'
     assert r['flip_reason_codes'] == ['INDEPENDENT_SUPPORT']
-    assert r['alt_flip_qualified'] == [{'side': 'D', 'reason': 'DRAW_PROTECTION_RESONANCE'}]
+    assert r['alt_flip_qualified'] == [
+        {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
+        {'side': 'H', 'reason': 'PHYSICAL_ABANDONMENT'},
+    ]
     assert a.verify_receipt(r, **x) == []
 
 
@@ -662,3 +665,49 @@ def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
     x_no_ease['ah_tier'] = tier
     x_no_ease['market_features'].update(base_mf, paired_delta_p_fav=0.01, delta_p_fav_full=0.01, delta_p_fav_3h=0.0)
     assert a.arbitrate_primary_1x2(**x_no_ease)['status'] == 'unverified'
+
+    # Omitting abandonment_refs must NOT silence read-only alt_flip_qualified when ah+euro are observed.
+    x_omit = request(probs=[.47, .26, .27], order='HDA')
+    x_omit['ah_tier'] = tier
+    x_omit['evidence']['abandonment_refs'] = []
+    x_omit['market_features'].update(base_mf)
+    r_omit = a.arbitrate_primary_1x2(**x_omit)
+    assert r_omit['status'] == 'verified'
+    assert r_omit['recommended_primary'] == 'H'
+    assert r_omit['alt_flip_qualified'] == [
+        {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
+        {'side': 'A', 'reason': 'PHYSICAL_ABANDONMENT'},
+    ]
+    assert a.verify_receipt(r_omit, **x_omit) == []
+
+    # Median-line downgrade + severe Euro drop (ret>=2, ah_line_shift<=-0.25, delta_p_fav_full<=-0.05)
+    # unlocks equal-footing PHYSICAL_ABANDONMENT for both A and D even when new shallow line shows low water (3099692 close shape).
+    x_dg = request(probs=[.5286, .2348, .2366], order='ADH')
+    x_dg['ah_tier'] = tier
+    x_dg['market_features'].update(
+        n_ah_books=7, ah_fav_low_water_count=4, ah_retreated_books_count=4,
+        ah_full_water_books_count=2, ah_same_line_low_water_count=4,
+        ah_line_open=-0.75, ah_line_latest=-0.5, ah_line_shift=-0.25, ah_fair_water_gap=-0.0518,
+        delta_p_fav_full=-0.0615, delta_p_fav_3h=0.0022, paired_delta_p_fav=-0.0615,
+    )
+    r_dg = a.arbitrate_primary_1x2(**x_dg)
+    assert r_dg['status'] == 'verified'
+    assert r_dg['recommended_primary'] == 'A'
+    assert r_dg['flip_reason_codes'] == ['PHYSICAL_ABANDONMENT']
+    assert a.verify_receipt(r_dg, **x_dg) == []
+
+    # Keeping H surfaces both D and A in alt_flip_qualified (forcing explicit counterproof).
+    x_dg_h = request(probs=[.5286, .2348, .2366], order='HDA')
+    x_dg_h['ah_tier'] = tier
+    x_dg_h['market_features'].update(x_dg['market_features'])
+    r_dg_h = a.arbitrate_primary_1x2(**x_dg_h)
+    assert r_dg_h['alt_flip_qualified'] == [
+        {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
+        {'side': 'A', 'reason': 'PHYSICAL_ABANDONMENT'},
+    ]
+
+    # Mild Euro drop (-0.03 > -0.05) with new-line low water (same=4, full=2) must NOT trigger downgrade_collapse.
+    x_dg_mild = request(probs=[.5286, .2348, .2366], order='ADH')
+    x_dg_mild['ah_tier'] = tier
+    x_dg_mild['market_features'].update(x_dg['market_features'], delta_p_fav_full=-0.03, paired_delta_p_fav=-0.03)
+    assert a.arbitrate_primary_1x2(**x_dg_mild)['status'] == 'unverified'

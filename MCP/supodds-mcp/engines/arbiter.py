@@ -373,9 +373,9 @@ def _sequential_downgrade_erosion_flip(x, side, strategy):
                 and (not _number(draw_3h) or dp_3h >= draw_3h))
 
 
-def _physical_flip(x, side, candidates, strategy):
+def _physical_flip(x, side, candidates, strategy, *, use_all_observed_refs=False):
     f, e = x['market_features'], x['evidence']
-    refs = e.get('abandonment_refs') or []
+    refs = list(e['sources'].keys()) if use_all_observed_refs else (e.get('abandonment_refs') or [])
     gap = f.get('ah_fair_water_gap')
     easing = any(_number(f.get(k)) and f[k] < 0 for k in ('paired_delta_p_fav','delta_p_fav_full','delta_p_fav_3h'))
     no_defence = (type(f.get('ah_fav_low_water_count')) is int and f['ah_fav_low_water_count'] == 0
@@ -383,10 +383,16 @@ def _physical_flip(x, side, candidates, strategy):
     ret_cnt = f.get('ah_retreated_books_count')
     full_cnt = f.get('ah_full_water_books_count')
     same_cnt = f.get('ah_same_line_low_water_count')
+    downgrade_collapse = (
+        _number(f.get('ah_line_shift')) and f['ah_line_shift'] <= -.25 + 1e-9
+        and _number(f.get('delta_p_fav_full')) and f['delta_p_fav_full'] <= -.05 + 1e-9
+    )
     retreat_abandonment = (
         type(ret_cnt) is int and ret_cnt >= 2
         and _number(f.get('n_ah_books')) and f['n_ah_books'] > 0
-        and ((type(same_cnt) is int and same_cnt == 0) or (type(full_cnt) is int and full_cnt >= 4))
+        and ((type(same_cnt) is int and same_cnt == 0)
+             or (type(full_cnt) is int and full_cnt >= 4)
+             or downgrade_collapse)
     )
     if (isinstance(refs, list) and set(refs) <= e['sources'].keys()
             and {'ah','euro'} <= _observed(e, refs, strategy)
@@ -514,7 +520,7 @@ def _decide(inputs, candidates, policy, purpose, strategy):
         if strategy != LEGACY_STRATEGY and primary and not flip:
             for alt_side in evidence['order']:
                 if alt_side != primary and not evidence['cases'][alt_side]['falsified']:
-                    alt_code = _physical_flip(x, alt_side, candidates, strategy)
+                    alt_code = _physical_flip(x, alt_side, candidates, strategy, use_all_observed_refs=True)
                     if alt_code:
                         alt_flip.append(dict(side=alt_side, reason=alt_code))
         layers['arbiter_flips'] = dict(available=bool(primary), authorized=bool(primary), contributed=bool(flip),

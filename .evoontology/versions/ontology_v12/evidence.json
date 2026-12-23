@@ -1,0 +1,202 @@
+[
+  {
+    "id": "ev_v0_seven_tables",
+    "query": "sqlite_master",
+    "result": "7 tables, 0 views.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "schema"
+  },
+  {
+    "id": "ev_v0_row_counts",
+    "query": "COUNT(*)",
+    "result": "7 tables populated.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "counts"
+  },
+  {
+    "id": "ev_v0_team_info_shape",
+    "query": "table_info(球队基本情况)",
+    "result": "14 cols: 比赛信息/阵容/伤停.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "columns"
+  },
+  {
+    "id": "ev_v0_euro_sample",
+    "query": "SELECT * FROM 欧指",
+    "result": "21 Euro books.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "values"
+  },
+  {
+    "id": "ev_v0_ah_ou_sample",
+    "query": "SELECT * FROM 亚盘, 大小球",
+    "result": "7 Asian books.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "values"
+  },
+  {
+    "id": "ev_v0_movement_bounds",
+    "query": "MIN/MAX(变盘时间)",
+    "result": "Ordered by 变盘时间 ASC.",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "timestamps"
+  },
+  {
+    "id": "ev_v0_integrity",
+    "query": "integrity_check",
+    "result": "ok",
+    "source": "sqlite",
+    "timestamp": "2026-10-25T10:57:00Z",
+    "validation_method": "integrity"
+  },
+  {
+    "id": "ev_v1_ah_multiline_vs_mainline",
+    "query": "亚盘变盘 状态!='滚'",
+    "result": "Main line in movement tables.",
+    "source": "sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "mainline"
+  },
+  {
+    "id": "ev_v1_cross_market_cids",
+    "query": "欧指(177) vs 亚盘(47)",
+    "result": "Euro 177 = AH 47 (Pinnacle).",
+    "source": "sqlite",
+    "timestamp": "2026-11-01T15:00:00Z",
+    "validation_method": "cids"
+  },
+  {
+    "id": "ev_v1_euro_movement_dual_source",
+    "query": "来源端点='1x2d.js'",
+    "result": "Unified on 1x2d.js.",
+    "source": "sqlite",
+    "timestamp": "2026-11-11T11:35:00Z",
+    "validation_method": "source"
+  },
+  {
+    "id": "ev_v2_time_window_split",
+    "query": "变盘时间 trajectory",
+    "result": "No T-6h lock on troughs.",
+    "source": "sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "window"
+  },
+  {
+    "id": "ev_v2_commercial_vs_sharp",
+    "query": "1129 vs 177",
+    "result": "Sporttery vs Pinnacle divergence.",
+    "source": "sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "paired"
+  },
+  {
+    "id": "ev_v2_handicap_water_grounding",
+    "query": "亚盘变盘 water",
+    "result": "Exact float water values.",
+    "source": "sqlite",
+    "timestamp": "2026-11-02T13:50:00Z",
+    "validation_method": "water"
+  },
+  {
+    "id": "ev_cid_dict",
+    "query": "DISTINCT 机构编号",
+    "result": "Euro 21 CIDs; AH/OU 7 CIDs (1,3,8,12,42,47,48).",
+    "source": "sqlite",
+    "timestamp": "2026-11-03T05:45:00Z",
+    "validation_method": "cids"
+  },
+  {
+    "id": "ev_v1_three_market_join",
+    "query": "欧指+亚盘+大小球",
+    "result": "Three markets joined on 比赛ID.",
+    "source": "sqlite",
+    "timestamp": "2026-11-15T02:55:00Z",
+    "validation_method": "join"
+  },
+  {
+    "id": "ev_v1_devig_margin_gap",
+    "query": "177(~97.5%) vs 1129(~88%)",
+    "result": "devig_oo_epc_batch on 8 core CIDs.",
+    "source": "sqlite",
+    "timestamp": "2026-11-15T02:55:00Z",
+    "validation_method": "margin"
+  },
+  {
+    "id": "ev_v1_injury_vs_line",
+    "query": "伤停 vs 变盘时间",
+    "result": "Personnel aligned with odds.",
+    "source": "sqlite",
+    "timestamp": "2026-11-15T02:55:00Z",
+    "validation_method": "injury"
+  },
+  {
+    "id": "ev_v1_same_line_rebound_isolation",
+    "query": "r.盘口=l.最新盘口",
+    "result": "Same-line trough without fake 0.",
+    "source": "sqlite",
+    "timestamp": "2026-11-15T02:55:00Z",
+    "validation_method": "rebound"
+  },
+  {
+    "id": "ev_v10_ah_fair_water_orientation",
+    "query": "P(AH_return) with push on 0.0, half-loss on -0.25, full-loss on -0.5",
+    "result": "w_fair(0,H)=P_A/P_H; w_fair(0,A)=P_H/P_A; w_fair(-0.25)=(P_D*0.5+P_A)/P_H; w_fair(-0.5)=(P_D+P_A)/P_H; own-side prob in denominator.",
+    "source": "sqlite",
+    "timestamp": "2026-11-22T11:10:00Z",
+    "validation_method": "derivation"
+  },
+  {
+    "id": "ev_v10_trough_24h_bound",
+    "query": "julianday(l.最新时间) - julianday(r.变盘时间) <= 1.0",
+    "result": "24h bounded same-line trough with 谷点距最新h prevents stale multi-day troughs inflating delta_w_late.",
+    "source": "sqlite",
+    "timestamp": "2026-11-22T11:10:00Z",
+    "validation_method": "window"
+  },
+  {
+    "id": "ev_v10_euro_direction_agg",
+    "query": "SQL window counts on 欧指 21 CIDs (non-1129)",
+    "result": "Deterministic counts of h<a books and open->latest direction shifts in Query #2/#3.",
+    "source": "sqlite",
+    "timestamp": "2026-11-22T11:10:00Z",
+    "validation_method": "aggregation"
+  },
+  {
+    "id": "ev_v11_ou_cooling_disambiguation",
+    "query": "大小球变盘 latest_over - latest_under vs latest_over - trough_over_24h",
+    "result": "Cross-section spread ou_water_cooling (same timestamp) is strictly separated from time-series delta_over_late (24h trough).",
+    "source": "sqlite",
+    "timestamp": "2026-12-15T03:56:00Z",
+    "validation_method": "unit"
+  },
+  {
+    "id": "ev_v11_query7_standing_quote",
+    "query": "欧指变盘 five-window Query #7 with conditional ROW_NUMBER() cutoff-3h standing quote",
+    "result": "Zero-NULL 3h anchor for late-opening CIDs and bounded <=100-row lossless keyframe extraction across core Euro CIDs.",
+    "source": "sqlite",
+    "timestamp": "2026-12-15T03:56:00Z",
+    "validation_method": "window"
+  },
+  {
+    "id": "ev_v11_cutoff_upper_bound",
+    "query": "变盘时间 <= MIN(开球时间, evidence_cutoff_at)",
+    "result": "Enforces strict temporal isolation so prematch and blind-replay queries exclude post-cutoff ticks.",
+    "source": "sqlite",
+    "timestamp": "2026-12-15T03:56:00Z",
+    "validation_method": "timestamps"
+  },
+  {
+    "id": "ev_v11c1_ah_retreat_disambiguation",
+    "query": "264-match chronological backtest of 亚盘变盘 per-book open->latest depth retreat vs main-line low water",
+    "result": "ah_retreated_books_count>=2 with same_line_low==0 (n=20, FAV 30.0%, -20.3pp) or full>=4 (n=14, FAV 21.4%, -26.9pp) vs ret==0 shallow open (n=18, FAV 66.7%, +7.7pp).",
+    "source": "sqlite",
+    "timestamp": "2026-12-22T09:10:00Z",
+    "validation_method": "backtest"
+  }
+]

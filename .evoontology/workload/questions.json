@@ -1263,7 +1263,111 @@
       "topics": [],
       "recorded_at": "2026-12-22T09:39:33.478523+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_d58f3ee11b82794a",
+      "question": "读取比赛 3023559 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-22/3023559.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-22T13:17:19.844756+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_24ae6d4559c20212",
+      "question": "读取比赛 3023565 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-22/3023565.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-22T13:28:03.092839+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_ade06c9b479e6d98",
+      "question": "读取比赛 3099692 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-22/3099692.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-22T13:22:53.937051+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_close_3099692_blind",
+      "question": "基于临盘快照盲测推演比赛 3099692（2026-12-22 销售日，截止 2026-12-23T03:59:59+08:00）的胜平负、让球与总进球数",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_closing_3099692/3099692_close.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-23T05:15:16.173534+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_3099692_close_v2",
+      "question": "3099692 临盘盲测推演 (closing cutoff 2026-12-23T03:59:59+08:00)",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_closing_3099692/3099692_close.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "blind_test_3099692_close_v2",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-23T05:23:16.796626+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-22T09:39:33.478552+00:00"
+  "updated_at": "2026-12-23T05:23:16.796668+00:00"
 }

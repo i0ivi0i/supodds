@@ -1,0 +1,318 @@
+[
+  {
+    "aliases": [
+      "比赛",
+      "球队基本情况",
+      "比赛信息"
+    ],
+    "definition": "Fixture by 比赛ID.",
+    "evidence": [
+      "ev_v0_seven_tables"
+    ],
+    "id": "term_match",
+    "name": "Match",
+    "scope": "球队基本情况",
+    "type": "entity"
+  },
+  {
+    "aliases": [
+      "阵容",
+      "首发",
+      "替补"
+    ],
+    "definition": "Starters and substitutes.",
+    "evidence": [
+      "ev_v0_team_info_shape"
+    ],
+    "id": "term_lineup",
+    "name": "Lineup",
+    "scope": "数据类型='阵容'",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "机构",
+      "做市商",
+      "平博",
+      "皇冠",
+      "澳彩"
+    ],
+    "definition": "Bookmaker across 欧指(21 CIDs) and 亚盘/大小球(7 CIDs).",
+    "evidence": [
+      "ev_cid_dict"
+    ],
+    "id": "term_bookmaker",
+    "name": "Bookmaker",
+    "scope": "欧指, 亚盘, 大小球",
+    "type": "entity"
+  },
+  {
+    "aliases": [
+      "1X2",
+      "胜平负",
+      "欧指"
+    ],
+    "definition": "1X2 odds across 21 CIDs.",
+    "evidence": [
+      "ev_v1_devig_margin_gap"
+    ],
+    "id": "term_euro_odds",
+    "name": "1X2 Odds",
+    "scope": "欧指",
+    "type": "metric"
+  },
+  {
+    "aliases": [
+      "AH",
+      "让球",
+      "亚盘",
+      "亚盘变盘"
+    ],
+    "definition": "AH line and water on 7 CIDs (1,3,8,12,42,47,48); distinguishes ah_retreated_books_count (depth retreated from own open), ah_full_water_books_count (w_fav >= 1.00), and ah_same_line_low_water_count (low water on >= median latest depth) from legacy ah_fav_low_water_count.",
+    "evidence": [
+      "ev_v1_same_line_rebound_isolation",
+      "ev_v11c1_ah_retreat_disambiguation"
+    ],
+    "id": "term_asian_handicap",
+    "name": "Asian Handicap",
+    "scope": "亚盘, 亚盘变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "OU",
+      "大小球",
+      "大小球变盘"
+    ],
+    "definition": "OU line and water on 7 CIDs (1,3,8,12,42,47,48); distinguishes cross-section ou_water_cooling (latest_over-latest_under) from time-series delta_over_late.",
+    "evidence": [
+      "ev_v1_three_market_join",
+      "ev_v11_ou_cooling_disambiguation"
+    ],
+    "id": "term_over_under",
+    "name": "Over/Under",
+    "scope": "大小球, 大小球变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "变盘",
+      "变盘时间",
+      "赔率时序",
+      "欧指变盘"
+    ],
+    "definition": "Timestamped odds/line/water sequence ordered by 变盘时间 ASC, upper-bounded by MIN(开球时间, evidence_cutoff_at).",
+    "evidence": [
+      "ev_v0_movement_bounds",
+      "ev_v11_cutoff_upper_bound"
+    ],
+    "id": "term_odds_movement",
+    "name": "Odds Movement",
+    "scope": "欧指变盘, 亚盘变盘, 大小球变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "伤停",
+      "伤病",
+      "停赛"
+    ],
+    "definition": "Injury records cross-checked against market line movement.",
+    "evidence": [
+      "ev_v1_injury_vs_line"
+    ],
+    "id": "term_injury",
+    "name": "Injury",
+    "scope": "数据类型='伤停'",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "时序窗口动能",
+      "早盘与临盘",
+      "临盘变盘"
+    ],
+    "definition": "Pre-match trajectory recording 24h same-line trough, 谷点距最新h, conditional cutoff-3h standing quote, and direction counts without T-6h lock.",
+    "evidence": [
+      "ev_v2_time_window_split",
+      "ev_v10_trough_24h_bound",
+      "ev_v11_query7_standing_quote"
+    ],
+    "id": "term_time_window_dynamics",
+    "name": "Time Window Dynamics",
+    "scope": "欧指变盘, 亚盘变盘, 大小球变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "商业庄背离",
+      "体彩诱多",
+      "体彩与平博背离"
+    ],
+    "definition": "Divergence between retail books (1129) and sharp benchmark (177/47).",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "term_commercial_divergence",
+    "name": "Commercial Divergence",
+    "scope": "1129 vs 177",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "OO-EPC去水点概率",
+      "欧指去水基准"
+    ],
+    "definition": "OO-EPC de-vigged probabilities on 8 core CIDs.",
+    "evidence": [
+      "ev_v1_devig_margin_gap"
+    ],
+    "id": "term_oo_epc",
+    "name": "OO_EPC_Baseline",
+    "scope": "8 core CIDs OO-EPC",
+    "type": "metric"
+  },
+  {
+    "aliases": [
+      "平博尖锐基准锚",
+      "平博177与47机位"
+    ],
+    "definition": "Pinnacle (Euro 177, AH/OU 47) sharp benchmark.",
+    "evidence": [
+      "ev_v1_cross_market_cids"
+    ],
+    "id": "term_pinnacle_anchor",
+    "name": "Pinnacle_Sharp_Anchor",
+    "scope": "177 & 47",
+    "type": "entity"
+  },
+  {
+    "aliases": [
+      "体彩平博剪刀差",
+      "竞彩1129与平博177对质"
+    ],
+    "definition": "De-vigged probability divergence between 1129 and 177.",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "term_sporttery_divergence",
+    "name": "Sporttery_Pinnacle_Scissors",
+    "scope": "1129 vs 177",
+    "type": "metric"
+  },
+  {
+    "aliases": [
+      "特许机构赔付变动感知机位",
+      "零售机构水位流向传感器"
+    ],
+    "definition": "Retail/licensed books (1129, 432/48) vs Pinnacle(177/47).",
+    "evidence": [
+      "ev_v2_commercial_vs_sharp"
+    ],
+    "id": "term_sentinel_defense",
+    "name": "Licensed_Operator_Tension_Sensor",
+    "scope": "1129, 432/48 vs 177/47",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "亚盘初终盘升降轨迹",
+      "亚盘初盘至临盘轨迹"
+    ],
+    "definition": "7-CID AH trajectory from T0 open to T_latest close.",
+    "evidence": [
+      "ev_v2_handicap_water_grounding"
+    ],
+    "id": "term_ah_skeleton_shift",
+    "name": "AH_Opening_To_Live_Trajectory",
+    "scope": "亚盘 & 亚盘变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "欧亚精确转换对标机位",
+      "欧亚深浅校准镜"
+    ],
+    "definition": "Fair net water mirror: own-side prob in denominator (0.0: P_opp/P_own; -0.25: (0.5*P_D+P_opp)/P_own; -0.5: (P_D+P_opp)/P_own); actual < fair means tighter AH.",
+    "evidence": [
+      "ev_v1_three_market_join",
+      "ev_v10_ah_fair_water_orientation"
+    ],
+    "id": "term_euro_ah_conversion",
+    "name": "Euro_AH_Conversion_Mirror",
+    "scope": "欧指 vs 亚盘",
+    "type": "metric"
+  },
+  {
+    "aliases": [
+      "大小球与亚盘三盘共振机位",
+      "三盘交叉验真机位"
+    ],
+    "definition": "7-CID Over/Under and Asian Handicap movement cross-check.",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "term_ou_ah_resonance",
+    "name": "OU_AH_Three_Market_CrossCheck",
+    "scope": "大小球, 亚盘, 欧指",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "平局生存空间感知机位",
+      "平局张力物理传感器"
+    ],
+    "definition": "Draw probability sensor combining 1X2 draw, AH line, and OU line.",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "term_draw_space_sensor",
+    "name": "Draw_Space_Tension_Sensor",
+    "scope": "欧指, 亚盘, 大小球",
+    "type": "metric"
+  },
+  {
+    "aliases": [
+      "亚盘四时点折返序列",
+      "升盘高水折返退盘"
+    ],
+    "definition": "Same-line rebound delta_w_late = latest_w - trough_w_24h within <=24h of latest_time (with 谷点距最新h).",
+    "evidence": [
+      "ev_v1_same_line_rebound_isolation",
+      "ev_v10_trough_24h_bound"
+    ],
+    "id": "term_headfake_surge",
+    "name": "Pulse_Surge_Revert",
+    "scope": "亚盘变盘 & 大小球变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "欧亚背离感知机位",
+      "欧指降水亚盘拒升或退盘"
+    ],
+    "definition": "Divergence between commercial 1X2 drops and sharp AH resistance.",
+    "evidence": [
+      "ev_v1_three_market_join"
+    ],
+    "id": "term_euro_asia_div",
+    "name": "Euro_Asia_Divergence",
+    "scope": "欧指变盘 vs 亚盘变盘",
+    "type": "concept"
+  },
+  {
+    "aliases": [
+      "大小球卡口感知机位",
+      "深盘让球大小球反向制约"
+    ],
+    "definition": "OU line/water cap constraining AH goal-margin expectation; pairs cross-section ou_water_cooling with time-series delta_over_late.",
+    "evidence": [
+      "ev_v1_three_market_join",
+      "ev_v11_ou_cooling_disambiguation"
+    ],
+    "id": "term_ou_cap_squeeze",
+    "name": "OU_Cap_Squeeze",
+    "scope": "大小球变盘 vs 亚盘变盘",
+    "type": "concept"
+  }
+]

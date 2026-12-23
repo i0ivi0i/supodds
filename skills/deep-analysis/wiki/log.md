@@ -1,5 +1,9 @@
 # OKF Log
 
+## 2026-12-23
+
+- **OKF 生命周期同步（`sync-day 2026-12-22`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`2` 张：`playbooks/deep-water-resistance.md`、`playbooks/false-favorite-trap.md`）；仅刷计量不洗白信任（`0` 张：无）；0 观测或无关战法原样保留（`9` 张）；严禁自动写 `human:`。
+
 ## 2026-12-22
 
 - **OKF 生命周期同步（`sync-day 2026-12-21`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`0` 张：无）；仅刷计量不洗白信任（`0` 张：无）；0 观测或无关战法原样保留（`11` 张）；严禁自动写 `human:`。
