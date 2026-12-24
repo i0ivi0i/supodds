@@ -21,6 +21,7 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 * [多庄家群体智慧共识、离群错价套利与机器学习赔率锚定边界](features/consensus-and-mispricing-arbitrage.md)
 * [非齐次动态进球过程、波胆隐含波动率与层次贝叶斯 Skellam 净胜球耦合](features/goal-processes-skellam.md)
 * [贝叶斯时间加权动态模型、连续尖峰厚板收缩与首发确认窗口定价](features/lineup-bayesian-dynamics.md)
+* [弃热后条件二元分叉（平局 vs 受让独赢微观结构与因果先验偏移）](features/nonfav-draw-vs-underdog-fork.md)
 
 ## 二、因果战法层
 

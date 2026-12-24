@@ -157,7 +157,7 @@ def conformal_predict_1x2(
         market_features: Optional tri-market physical features dict for zero-extra-roundtrip cross-market residual inference.
         residual_state_path: Optional absolute path to data/residual_model_state.json (defaults to sibling of ledger_path).
     """
-    return ConformalEngine.predict_1x2(
+    return _load_fresh("engines.conformal", "ConformalEngine").predict_1x2(
         probs=probs,
         cutoff_time=cutoff_time,
         cutoff_sales_date=cutoff_sales_date,

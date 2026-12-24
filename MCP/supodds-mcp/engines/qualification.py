@@ -16,7 +16,7 @@ from . import arbiter as a
 from .common import BJ_TZ, CLASSES, HISTORY_EMBARGO, atomic_write_ledger, history_visible, instant, load_ledger
 from .diagnostics import compute_corp_mcb_dsc
 from .feature_extractor import vectorize_market_features
-from .residual_model import fit_residual_model, load_residual_state, save_residual_state
+from .residual_model import fit_nonfav_fork_model, fit_residual_model, load_residual_state, save_residual_state
 
 MIN_TRAIN = 80
 MIN_COVERAGE = 240
@@ -538,6 +538,11 @@ def _publish(state, records, state_path, features):
             raise
 
 
+def evaluate_nonfav_fork(rows, *, as_of=None):
+    """Fit & causally evaluate the 3-parameter conditional DRAW vs DOG fork on real-clocked non-favorite outcomes."""
+    return fit_nonfav_fork_model(rows, as_of=as_of)
+
+
 def _publication_candidate(rows, state_path, feature_path, *, as_of, schedule=None, n_wf=None, exclusions=None):
     """Build and verify the next pair entirely in memory, including its original generation."""
     state_path, feature_path = Path(state_path), Path(feature_path)
@@ -600,8 +605,10 @@ def _publication_candidate(rows, state_path, feature_path, *, as_of, schedule=No
     if upper:
         model.update(max_kickoff_at=max(instant(r['kickoff_at']) for r in train).isoformat(),
                      max_result_available_at=upper)
+    nonfav_fork = evaluate_nonfav_fork(review, as_of=as_of)
     state = dict(model,publication=pub,health_state=report['gate'],
-                 residual_feedback_eligible='residual' in policy.get('weights',{}))
+                 residual_feedback_eligible='residual' in policy.get('weights',{}),
+                 nonfav_fork=nonfav_fork)
     state['state_sha256'] = a.digest(state)
     if report['gate']==ACTIVE and not validated_policy(state,as_of):
         raise ValueError('Inconsistent qualification')

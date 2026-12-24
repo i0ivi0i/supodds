@@ -216,7 +216,9 @@ def run_walkforward_backtest(repo_root, *, _preloaded_discovery=None):
     if path.exists() and (not old or (old.get('publication') and not prior)):
         raise ValueError('Invalid publication or later clock')
     report = q.evaluate(disc['samples'], n_wf=disc['n_extracted'], schedule=(prior or {}).get('schedule'), as_of=stamp)
-    return _report(disc, report)
+    out = _report(disc, report)
+    out['nonfav_fork'] = q.evaluate_nonfav_fork(disc['samples'], as_of=stamp)
+    return out
 
 
 def bootstrap_residual_state(repo_root, *, features_output_path=None, state_output_path=None, detectable_gain=None):

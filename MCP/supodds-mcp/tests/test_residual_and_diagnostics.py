@@ -780,6 +780,108 @@ class TestConformalResidualMcpIntegration(unittest.TestCase):
             self.assertEqual(rm["residual_health_state"], "UNVERIFIED")
             self.assertFalse(rm["residual_feedback_eligible"])
 
+    def test_nonfav_fork_causal_fit_symmetry_embargo_and_conformal_hook(self) -> None:
+        import json
+        import random
+        from engines.residual_model import fit_nonfav_fork_model, predict_nonfav_fork
+
+        rng = random.Random(2026)
+        base = datetime(2026, 9, 1, 18, 0, tzinfo=timezone(timedelta(hours=8)))
+        rows = []
+        for i in range(70):
+            ko = base + timedelta(days=i)
+            cutoff = ko - timedelta(hours=3)
+            res_at = ko + timedelta(hours=2)
+            home_fav = (i % 2 == 0)
+            p_fav = 0.50 + 0.08 * rng.random()
+            p_draw = 0.22 + 0.08 * rng.random()
+            p_dog = 1.0 - p_fav - p_draw
+            mp = [p_fav, p_draw, p_dog] if home_fav else [p_dog, p_draw, p_fav]
+            ah_shift = 0.0 if (i % 3 != 0) else -0.25
+            d_fav = rng.uniform(-0.08, 0.04)
+            d_draw = rng.uniform(-0.02, 0.05)
+            d_dog = -(d_fav + d_draw)
+            ah_flat = 1.0 if abs(ah_shift) < 0.01 else 0.0
+            flow_diff = d_draw - d_dog
+            true_logit = math.log(p_draw / p_dog) + 0.85 * (ah_flat - 0.5) + 12.0 * flow_diff
+            p_d_true = 1.0 / (1.0 + math.exp(-true_logit))
+            is_draw = rng.random() < p_d_true
+            outcome = "D" if is_draw else ("A" if home_fav else "H")
+            v14 = [None] * 14
+            v14[0] = d_fav
+            v14[3] = ah_shift
+            v14[11] = d_draw
+            rows.append({
+                "match_id": str(5100000 + i),
+                "sales_date": ko.strftime("%Y-%m-%d"),
+                "kickoff_at": ko.isoformat(),
+                "cutoff_time": cutoff.isoformat(),
+                "result_available_at": res_at.isoformat(),
+                "market_probs": mp,
+                "outcome": outcome,
+                "vector_14": v14,
+            })
+
+        # 1. Causal fit on genuine signal passes strict OOS Brier + LogLoss gate
+        fork_state = fit_nonfav_fork_model(rows)
+        self.assertEqual(fork_state["status"], "ok")
+        self.assertTrue(fork_state["causal_ok"])
+        self.assertTrue(fork_state["eligible"], fork_state)
+        self.assertLess(fork_state["brier_delta"], 0.0)
+        self.assertLess(fork_state["logloss_delta"], 0.0)
+        self.assertGreaterEqual(fork_state["n_oos"], 25)
+        # Pure JSON roundtrip
+        fork_state = json.loads(json.dumps(fork_state, allow_nan=False))
+
+        # 2. Exact H/A symmetry
+        mf_home = {"ah_line_open": -0.25, "ah_line_latest": -0.25, "delta_p_fav_full": -0.04, "delta_p_draw_full": 0.03}
+        mf_away = {"ah_line_open": 0.25, "ah_line_latest": 0.25, "delta_p_fav_full": -0.04, "delta_p_draw_full": 0.03}
+        future_cutoff = (base + timedelta(days=90)).isoformat()
+        pred_h = predict_nonfav_fork([0.52, 0.24, 0.24], mf_home, fork_state, cutoff_time=future_cutoff)
+        pred_a = predict_nonfav_fork([0.24, 0.24, 0.52], mf_away, fork_state, cutoff_time=future_cutoff)
+        self.assertEqual(pred_h["status"], "ok")
+        self.assertEqual(pred_a["status"], "ok")
+        self.assertAlmostEqual(pred_h["p_draw_given_nonfav"], pred_a["p_draw_given_nonfav"], places=12)
+        self.assertEqual(pred_h["dog_class"], "A")
+        self.assertEqual(pred_a["dog_class"], "H")
+
+        # 3. Strict 3h causal embargo enforcement
+        early_cutoff = (base + timedelta(days=40)).isoformat()
+        pred_embargo = predict_nonfav_fork([0.52, 0.24, 0.24], mf_home, fork_state, cutoff_time=early_cutoff)
+        self.assertEqual(pred_embargo["status"], "causal_cutoff_fallback")
+        self.assertAlmostEqual(pred_embargo["p_draw_given_nonfav"], 0.5, places=6)
+
+        # 4. Negative gate on pure well-calibrated market null (zero feature signal) -> eligible=False
+        null_rng = random.Random(999)
+        noise_rows = []
+        for r in rows:
+            mp = r["market_probs"]
+            p_fav_is_h = mp[0] >= mp[2]
+            p_dog = mp[2] if p_fav_is_h else mp[0]
+            p_d_mkt = mp[1] / (mp[1] + p_dog)
+            out_null = "D" if null_rng.random() < p_d_mkt else ("A" if p_fav_is_h else "H")
+            noise_rows.append(dict(r, outcome=out_null))
+        noise_state = fit_nonfav_fork_model(noise_rows)
+        self.assertFalse(noise_state["eligible"], noise_state)
+
+        # 5. Zero-extra-roundtrip conformal_predict_1x2 hook
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "conformal_calibration.jsonl"
+            state_path = pathlib.Path(td) / "residual_model_state.json"
+            _SERVER.conformal_record_outcomes(self._make_conformal_records(60), ledger_path=str(ledger))
+            save_residual_state({"fit_status": "cold_start", "nonfav_fork": fork_state}, state_path)
+            out = _SERVER.conformal_predict_1x2(
+                [0.52, 0.24, 0.24],
+                cutoff_time=future_cutoff,
+                ledger_path=str(ledger),
+                market_features=mf_home,
+                residual_state_path=str(state_path),
+            )
+            self.assertEqual(out["status"], "ok")
+            self.assertIn("nonfav_fork", out)
+            self.assertEqual(out["nonfav_fork"]["status"], "ok")
+            self.assertTrue(out["nonfav_fork"]["eligible"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib
 import math
 import os
 import pathlib
@@ -10,7 +11,12 @@ from bisect import insort
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
-from .residual_model import load_residual_state, predict_residual_1x2
+from . import residual_model as _residual_mod
+if not hasattr(_residual_mod, "predict_nonfav_fork"):
+    _residual_mod = importlib.reload(_residual_mod)
+load_residual_state = _residual_mod.load_residual_state
+predict_residual_1x2 = _residual_mod.predict_residual_1x2
+predict_nonfav_fork = _residual_mod.predict_nonfav_fork
 
 from .common import (
     BJ_TZ,
@@ -436,6 +442,12 @@ class ConformalEngine:
         else:
             rpath = ledger_path.parent / "residual_model_state.json"
         state = load_residual_state(rpath)
+        result["nonfav_fork"] = predict_nonfav_fork(
+            norm_probs,
+            market_features,
+            state.get("nonfav_fork") if isinstance(state, dict) else None,
+            cutoff_time=cutoff_dt.isoformat() if cutoff_dt else None,
+        )
         if isinstance(state, dict) and ("max_kickoff_at" in state or "max_result_available_at" in state):
             state_ko_dt = instant(state.get("max_kickoff_at"))
             state_result_dt = instant(state.get("max_result_available_at"))

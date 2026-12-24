@@ -10,3 +10,4 @@
 * [多庄家群体智慧共识、离群错价套利与机器学习赔率锚定边界](consensus-and-mispricing-arbitrage.md) - Kaunitz 等以跨机构平均赔率识别离群报价，Mandadapu 比较英超比赛技术统计的三分类效果，平局召回随模型和训练设置变化。
 * [非齐次动态进球过程、波胆隐含波动率与层次贝叶斯 Skellam 净胜球耦合](goal-processes-skellam.md) - Feng 等以波胆赔率拟合剩余时段的 Skellam 净胜球分布，Egidi 等结合历史与赔率进球率，本卡以比分支撑集检查三盘结算。
 * [贝叶斯时间加权动态模型、连续尖峰厚板收缩与首发确认窗口定价](lineup-bayesian-dynamics.md) - Macrì-Demartino 等在德甲、英超和西甲以攻防分期精度控制历史借力，本卡将模型与本地首发、伤停及盘赔时序核对分开。
+* [弃热后条件二元分叉（平局 vs 受让独赢微观结构与因果先验偏移）](nonfav-draw-vs-underdog-fork.md) - 确认弃热门后，基于亚盘跨档动作与欧指概率净流向差及因果 `nonfav_fork` 条件概率区分平局与受让独赢。

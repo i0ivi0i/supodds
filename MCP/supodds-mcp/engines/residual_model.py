@@ -14,7 +14,7 @@ import pathlib
 import tempfile
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
-from .common import CLASSES, normalize_probs
+from .common import CLASSES, HISTORY_EMBARGO, _is_truthy_flag, history_visible, instant, normalize_probs
 from .diagnostics import DEFAULT_DRIFT_ALERT_THRESHOLD, evaluate_ternary_health
 from .feature_extractor import FEATURE_NAMES_14, vectorize_market_features
 
@@ -652,3 +652,395 @@ def predict_residual_1x2(
         "n_train": int(state.get("n_train", 0)),
         "param_drift_l2": state.get("param_drift_l2"),
     }
+
+
+NONFAV_FORK_FEATURES: Tuple[str, ...] = ("ah_flat", "flow_diff")
+NONFAV_FORK_MIN_COVERAGE: int = 50
+NONFAV_FORK_MIN_TRAIN: int = 20
+NONFAV_FORK_MIN_OOS: int = 20
+
+
+def _extract_nonfav_fork_features(
+    probs: Sequence[float],
+    market_features: Optional[Dict[str, Any]] = None,
+    vector_14: Optional[Sequence[Optional[float]]] = None,
+) -> Tuple[Optional[float], Optional[float]]:
+    """Extract H/A-symmetric conditional non-favorite fork covariates: (ah_flat, flow_diff)."""
+    ah_shift: Optional[float] = None
+    d_fav: Optional[float] = None
+    d_draw: Optional[float] = None
+    if isinstance(vector_14, (list, tuple)) and len(vector_14) >= 14:
+        raw_df, raw_ah, raw_dd = vector_14[0], vector_14[3], vector_14[11]
+        if isinstance(raw_ah, (int, float)) and not isinstance(raw_ah, bool) and math.isfinite(float(raw_ah)):
+            ah_shift = float(raw_ah)
+        if isinstance(raw_df, (int, float)) and not isinstance(raw_df, bool) and math.isfinite(float(raw_df)):
+            d_fav = float(raw_df)
+        if isinstance(raw_dd, (int, float)) and not isinstance(raw_dd, bool) and math.isfinite(float(raw_dd)):
+            d_draw = float(raw_dd)
+    elif isinstance(market_features, dict):
+        v14 = vectorize_market_features(market_features, active_dim=14, probs=probs)
+        return _extract_nonfav_fork_features(probs, None, v14)
+    ah_flat = (1.0 if abs(ah_shift) < 0.01 else 0.0) if ah_shift is not None else None
+    # Exact algebraic identity: d_fav + d_draw + d_dog = 0 => d_draw - d_dog = 2*d_draw + d_fav
+    flow_diff = (2.0 * d_draw + d_fav) if (d_fav is not None and d_draw is not None) else None
+    return ah_flat, flow_diff
+
+
+def _fit_binary_offset_logit(prior_logits: Any, X_std: Any, y_bin: Any, lam: float) -> Tuple[float, Any]:
+    """Strictly convex L2 prior-offset binary logistic regression: logit(P(D|~FAV)) = prior + alpha + beta @ z."""
+    n, d = X_std.shape
+
+    def obj_and_grad(theta: Any) -> Tuple[float, Any]:
+        alpha = float(theta[0])
+        beta = theta[1:]
+        z = np.clip(prior_logits + alpha + X_std @ beta, -30.0, 30.0)
+        # Numerically stable binary log-loss: log(1 + exp(z)) - y*z
+        loss = float(np.mean(np.logaddexp(0.0, z) - y_bin * z))
+        reg = 0.5 * (lam / n) * (float(np.dot(beta, beta)) + 0.1 * alpha * alpha)
+        p = 1.0 / (1.0 + np.exp(-z))
+        diff = (p - y_bin) / n
+        g_alpha = float(np.sum(diff)) + (0.1 * lam / n) * alpha
+        g_beta = X_std.T @ diff + (lam / n) * beta
+        return loss + reg, np.concatenate(([g_alpha], g_beta))
+
+    res = scipy_minimize(
+        obj_and_grad,
+        np.zeros(1 + d, dtype=np.float64),
+        method="L-BFGS-B",
+        jac=True,
+        options={"maxiter": 200, "ftol": 1e-12},
+    )
+    theta = res.x if np.all(np.isfinite(res.x)) else np.zeros(1 + d, dtype=np.float64)
+    return float(theta[0]), theta[1:].astype(np.float64)
+
+
+def _standardize_fork_matrix(X_raw: List[List[Optional[float]]], means: Optional[List[float]] = None,
+                             stds: Optional[List[float]] = None) -> Tuple[Any, List[float], List[float]]:
+    d = len(NONFAV_FORK_FEATURES)
+    if means is None:
+        means = []
+        for j in range(d):
+            vals = [row[j] for row in X_raw if row[j] is not None]
+            means.append(sum(vals) / len(vals) if vals else 0.0)
+    filled = np.array([[means[j] if row[j] is None else float(row[j]) for j in range(d)] for row in X_raw], dtype=np.float64)
+    if stds is None:
+        stds = []
+        for j in range(d):
+            sd = float(np.std(filled[:, j]))
+            stds.append(sd if sd > 1e-9 else 1.0)
+    Z = (filled - np.array(means, dtype=np.float64)) / np.array(stds, dtype=np.float64)
+    return Z, means, stds
+
+
+def _select_fork_lambda_causal(train_rows: List[Dict[str, Any]], min_inner: int) -> float:
+    """Nested causal expanding selection of L2 lambda inside train_rows only (zero lookahead)."""
+    # Group train_rows by cutoff_time
+    groups: List[Tuple[Any, List[Dict[str, Any]]]] = []
+    for r in train_rows:
+        dt = r["_cutoff_dt"]
+        if not groups or groups[-1][0] != dt:
+            groups.append((dt, [r]))
+        else:
+            groups[-1][1].append(r)
+
+    inner_folds: List[Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]] = []
+    prefix: List[Dict[str, Any]] = []
+    for cutoff_dt, grp in groups:
+        if len(prefix) >= min_inner:
+            vis = [r for r in prefix if r["_result_dt"] <= cutoff_dt - HISTORY_EMBARGO]
+            if len(vis) >= min_inner:
+                inner_folds.append((vis, grp))
+        prefix.extend(grp)
+    if not inner_folds:
+        return 10.0
+    if len(inner_folds) > 8:
+        stride = max(1, len(inner_folds) // 8)
+        sampled = inner_folds[::stride]
+        if sampled[-1] is not inner_folds[-1]:
+            sampled.append(inner_folds[-1])
+        inner_folds = sampled
+
+    best_lam, best_ll = 10.0, math.inf
+    for lam in LAMBDA_GRID:
+        losses: List[float] = []
+        for vis, grp in inner_folds:
+            Z_tr, mu, sd = _standardize_fork_matrix([r["_x"] for r in vis])
+            pl_tr = np.array([r["_prior_logit"] for r in vis], dtype=np.float64)
+            y_tr = np.array([r["_y_draw"] for r in vis], dtype=np.float64)
+            alpha, beta = _fit_binary_offset_logit(pl_tr, Z_tr, y_tr, lam)
+            Z_te, _, _ = _standardize_fork_matrix([r["_x"] for r in grp], mu, sd)
+            pl_te = np.array([r["_prior_logit"] for r in grp], dtype=np.float64)
+            y_te = np.array([r["_y_draw"] for r in grp], dtype=np.float64)
+            z = np.clip(pl_te + alpha + Z_te @ beta, -30.0, 30.0)
+            losses.extend((np.logaddexp(0.0, z) - y_te * z).tolist())
+        avg_ll = sum(losses) / len(losses)
+        if avg_ll < best_ll - 1e-12:
+            best_ll, best_lam = avg_ll, lam
+    return best_lam
+
+
+def fit_nonfav_fork_model(
+    samples: Sequence[Dict[str, Any]],
+    *,
+    as_of: Optional[str] = None,
+    min_coverage: int = NONFAV_FORK_MIN_COVERAGE,
+    min_train: int = NONFAV_FORK_MIN_TRAIN,
+    min_oos: int = NONFAV_FORK_MIN_OOS,
+) -> Dict[str, Any]:
+    """Strictly causal expanding (+3h embargo) 3-parameter conditional DRAW vs DOG model on real-clocked upsets."""
+    as_of_dt = instant(as_of) if as_of else None
+    rejected: Dict[str, int] = {}
+
+    def _rej(reason: str) -> None:
+        rejected[reason] = rejected.get(reason, 0) + 1
+
+    clean: List[Dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for row in samples:
+        if not isinstance(row, dict) or _is_truthy_flag(row.get("known_answer_replay")) or row.get("source_error"):
+            _rej("INVALID_OR_REPLAY")
+            continue
+        mid = str(row.get("match_id") or "").strip()
+        if not mid or mid in seen_ids:
+            _rej("DUPLICATE_OR_MISSING_ID")
+            continue
+        cutoff_dt = instant(row.get("evidence_cutoff_at", row.get("cutoff_time")))
+        ko_dt = instant(row.get("kickoff_at"))
+        res_dt = instant(row.get("result_available_at"))
+        if not cutoff_dt:
+            _rej("MISSING_CUTOFF_CLOCK")
+            continue
+        if not ko_dt or not res_dt or not (cutoff_dt < ko_dt <= res_dt):
+            _rej("MISSING_OR_INVALID_RESULT_CLOCK")
+            continue
+        if as_of_dt is not None and res_dt > as_of_dt:
+            _rej("RESULT_AFTER_AS_OF")
+            continue
+        outcome = row.get("outcome")
+        if outcome not in CLASSES:
+            _rej("INVALID_OUTCOME")
+            continue
+        norm_p, p_err = normalize_probs(row.get("market_probs"), context="market_probs")
+        if p_err or norm_p is None:
+            _rej("INVALID_MARKET_PROBS")
+            continue
+        fav_is_home = _is_home_favorite(norm_p)
+        fav_cls = "H" if fav_is_home else "A"
+        if outcome == fav_cls:
+            continue  # Strictly conditional on non-favorite outcomes (DRAW vs DOG)
+        can_p, _ = _to_canonical_probs(norm_p)
+        p_draw = max(can_p[1], PRIOR_EPS)
+        p_dog = max(can_p[2], PRIOR_EPS)
+        prior_logit = math.log(p_draw / p_dog)
+        x_pair = _extract_nonfav_fork_features(
+            norm_p,
+            market_features=(row.get("inputs") or {}).get("market_features") if isinstance(row.get("inputs"), dict) else None,
+            vector_14=row.get("vector_14"),
+        )
+        seen_ids.add(mid)
+        clean.append({
+            "match_id": mid,
+            "_cutoff_dt": cutoff_dt,
+            "_ko_dt": ko_dt,
+            "_result_dt": res_dt,
+            "_prior_logit": prior_logit,
+            "_p_draw_cond": p_draw / (p_draw + p_dog),
+            "_y_draw": 1.0 if outcome == "D" else 0.0,
+            "_x": [x_pair[0], x_pair[1]],
+        })
+
+    clean.sort(key=lambda r: (r["_cutoff_dt"], r["match_id"]))
+    n_real = len(clean)
+    base_out: Dict[str, Any] = {
+        "status": "cold_start",
+        "eligible": False,
+        "feature_names": list(NONFAV_FORK_FEATURES),
+        "n_real_nonfav": n_real,
+        "n_oos": 0,
+        "min_coverage": min_coverage,
+        "min_oos": min_oos,
+        "causal_ok": True,
+        "rejected_counts": rejected,
+        "gate_reasons": [],
+    }
+    if not ML_AVAILABLE:
+        base_out["gate_reasons"] = ["ML_UNAVAILABLE"]
+        return base_out
+    if n_real < min_train + 5:
+        base_out["gate_reasons"] = ["INSUFFICIENT_NONFAV_SAMPLES"]
+        return base_out
+
+    # Expanding causal walk-forward (+3h embargo)
+    groups: List[Tuple[Any, List[Dict[str, Any]]]] = []
+    for r in clean:
+        dt = r["_cutoff_dt"]
+        if not groups or groups[-1][0] != dt:
+            groups.append((dt, [r]))
+        else:
+            groups[-1][1].append(r)
+
+    oos_preds: List[Tuple[float, float, float]] = []  # (p_hat, p_mkt, y)
+    causal_ok = True
+    last_lam = 10.0
+    prefix: List[Dict[str, Any]] = []
+    for cutoff_dt, grp in groups:
+        if len(prefix) >= min_train:
+            vis = [r for r in prefix if r["_result_dt"] <= cutoff_dt - HISTORY_EMBARGO]
+            if len(vis) >= min_train:
+                if any(r["_result_dt"] > cutoff_dt - HISTORY_EMBARGO for r in vis):
+                    causal_ok = False
+                lam = _select_fork_lambda_causal(vis, min_inner=max(10, min_train // 2))
+                last_lam = lam
+                Z_tr, mu, sd = _standardize_fork_matrix([r["_x"] for r in vis])
+                pl_tr = np.array([r["_prior_logit"] for r in vis], dtype=np.float64)
+                y_tr = np.array([r["_y_draw"] for r in vis], dtype=np.float64)
+                alpha, beta = _fit_binary_offset_logit(pl_tr, Z_tr, y_tr, lam)
+                Z_te, _, _ = _standardize_fork_matrix([r["_x"] for r in grp], mu, sd)
+                pl_te = np.array([r["_prior_logit"] for r in grp], dtype=np.float64)
+                z_te = np.clip(pl_te + alpha + Z_te @ beta, -30.0, 30.0)
+                p_te = 1.0 / (1.0 + np.exp(-z_te))
+                for p_hat, r in zip(p_te.tolist(), grp):
+                    oos_preds.append((float(p_hat), r["_p_draw_cond"], r["_y_draw"]))
+        prefix.extend(grp)
+
+    n_oos = len(oos_preds)
+    if n_oos == 0:
+        base_out["gate_reasons"] = ["NO_CAUSAL_OOS_FOLDS"]
+        return base_out
+
+    def _bin_metrics(pairs: List[Tuple[float, float]]) -> Tuple[float, float, float]:
+        brier = sum((p - y) ** 2 for p, y in pairs) / len(pairs)
+        ll = sum(-math.log(max(1e-9, min(1.0 - 1e-9, p if y >= 0.5 else 1.0 - p))) for p, y in pairs) / len(pairs)
+        hit = sum(int((p >= 0.5) == (y >= 0.5)) for p, y in pairs) / len(pairs)
+        return brier, ll, hit
+
+    oos_brier, oos_ll, oos_hit = _bin_metrics([(p, y) for p, _, y in oos_preds])
+    mkt_brier, mkt_ll, mkt_hit = _bin_metrics([(pm, y) for _, pm, y in oos_preds])
+    brier_delta = oos_brier - mkt_brier
+    logloss_delta = oos_ll - mkt_ll
+
+    reasons: List[str] = []
+    if not causal_ok:
+        reasons.append("CAUSAL_VIOLATION")
+    if n_real < min_coverage:
+        reasons.append("INSUFFICIENT_COVERAGE")
+    if n_oos < min_oos:
+        reasons.append("INSUFFICIENT_OOS")
+    if brier_delta >= 0.0:
+        reasons.append("BRIER_NOT_IMPROVED")
+    if logloss_delta >= 0.0:
+        reasons.append("LOGLOSS_NOT_IMPROVED")
+    eligible = not reasons
+
+    # Fit final exportable pure-JSON raw model on all clean real-clocked non-favorite rows
+    final_lam = _select_fork_lambda_causal(clean, min_inner=max(10, min_train // 2))
+    Z_all, mu_all, sd_all = _standardize_fork_matrix([r["_x"] for r in clean])
+    pl_all = np.array([r["_prior_logit"] for r in clean], dtype=np.float64)
+    y_all = np.array([r["_y_draw"] for r in clean], dtype=np.float64)
+    alpha_std, beta_std = _fit_binary_offset_logit(pl_all, Z_all, y_all, final_lam)
+    beta_raw = [float(beta_std[j] / sd_all[j]) for j in range(len(NONFAV_FORK_FEATURES))]
+    alpha_raw = float(alpha_std - sum(beta_raw[j] * mu_all[j] for j in range(len(NONFAV_FORK_FEATURES))))
+
+    return {
+        "status": "ok",
+        "eligible": eligible,
+        "feature_names": list(NONFAV_FORK_FEATURES),
+        "n_real_nonfav": n_real,
+        "n_oos": n_oos,
+        "min_coverage": min_coverage,
+        "min_oos": min_oos,
+        "causal_ok": causal_ok,
+        "selected_lambda": float(final_lam),
+        "last_oos_lambda": float(last_lam),
+        "oos_brier": round(oos_brier, 6),
+        "market_cond_brier": round(mkt_brier, 6),
+        "brier_delta": round(brier_delta, 6),
+        "oos_logloss": round(oos_ll, 6),
+        "market_cond_logloss": round(mkt_ll, 6),
+        "logloss_delta": round(logloss_delta, 6),
+        "oos_hit_rate": round(oos_hit, 6),
+        "market_cond_hit_rate": round(mkt_hit, 6),
+        "alpha_raw": round(alpha_raw, 8),
+        "beta_raw": [round(v, 8) for v in beta_raw],
+        "imputer_mean": [round(v, 8) for v in mu_all],
+        "max_kickoff_at": max(r["_ko_dt"] for r in clean).isoformat(),
+        "max_result_available_at": max(r["_result_dt"] for r in clean).isoformat(),
+        "rejected_counts": rejected,
+        "gate_reasons": reasons,
+    }
+
+
+def predict_nonfav_fork(
+    probs: Any,
+    market_features: Optional[Dict[str, Any]],
+    fork_state: Optional[Dict[str, Any]],
+    *,
+    cutoff_time: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Pure-stdlib conditional P(DRAW | ~FAV) vs P(DOG | ~FAV) diagnostic (strict 3h causal embargo)."""
+    norm_p, err = normalize_probs(probs, context="probs")
+    if err is not None or norm_p is None:
+        return {"status": "error", "error": err}
+    can_p, fav_is_home = _to_canonical_probs(norm_p)
+    fav_cls = "H" if fav_is_home else "A"
+    dog_cls = "A" if fav_is_home else "H"
+    p_draw = max(can_p[1], PRIOR_EPS)
+    p_dog = max(can_p[2], PRIOR_EPS)
+    mkt_p_d = p_draw / (p_draw + p_dog)
+    ah_flat_val, flow_diff_val = _extract_nonfav_fork_features(norm_p, market_features)
+
+    def _base(status: str, eligible: bool = False) -> Dict[str, Any]:
+        return {
+            "status": status,
+            "eligible": eligible,
+            "fav_class": fav_cls,
+            "dog_class": dog_cls,
+            "market_p_draw_given_nonfav": round(mkt_p_d, 6),
+            "p_draw_given_nonfav": round(mkt_p_d, 6),
+            "p_dog_given_nonfav": round(1.0 - mkt_p_d, 6),
+            "fork_lean": "D" if mkt_p_d >= 0.5 else dog_cls,
+            "fork_shift_logit": 0.0,
+            "ah_flat": (bool(ah_flat_val >= 0.5) if ah_flat_val is not None else None),
+            "flow_diff": (round(flow_diff_val, 6) if flow_diff_val is not None else None),
+            "n_real_nonfav": int((fork_state or {}).get("n_real_nonfav", 0)),
+            "n_oos": int((fork_state or {}).get("n_oos", 0)),
+            "oos_brier_delta": (fork_state or {}).get("brier_delta"),
+            "oos_logloss_delta": (fork_state or {}).get("logloss_delta"),
+        }
+
+    if not isinstance(fork_state, dict) or fork_state.get("status") != "ok":
+        return _base("cold_start", False)
+    if fork_state.get("eligible") is not True:
+        return _base("ineligible", False)
+
+    if cutoff_time is not None:
+        cutoff_dt = instant(cutoff_time)
+        st_ko = instant(fork_state.get("max_kickoff_at"))
+        st_res = instant(fork_state.get("max_result_available_at"))
+        if not (cutoff_dt and st_ko and st_res and st_ko <= st_res <= cutoff_dt - HISTORY_EMBARGO):
+            return _base("causal_cutoff_fallback", False)
+
+    try:
+        alpha = float(fork_state["alpha_raw"])
+        beta = [float(v) for v in fork_state["beta_raw"]]
+        means = [float(v) for v in fork_state["imputer_mean"]]
+        if len(beta) != len(NONFAV_FORK_FEATURES) or len(means) != len(NONFAV_FORK_FEATURES):
+            raise ValueError("Invalid nonfav_fork parameter length")
+        if not (math.isfinite(alpha) and all(math.isfinite(v) for v in beta + means)):
+            raise ValueError("Non-finite nonfav_fork parameters")
+    except (KeyError, TypeError, ValueError):
+        return _base("invalid_state", False)
+
+    x_in = [means[0] if ah_flat_val is None else ah_flat_val,
+            means[1] if flow_diff_val is None else flow_diff_val]
+    shift = alpha + beta[0] * x_in[0] + beta[1] * x_in[1]
+    logit = max(-30.0, min(30.0, math.log(p_draw / p_dog) + shift))
+    p_d_hat = 1.0 / (1.0 + math.exp(-logit))
+    out = _base("ok", True)
+    out.update({
+        "p_draw_given_nonfav": round(p_d_hat, 6),
+        "p_dog_given_nonfav": round(1.0 - p_d_hat, 6),
+        "fork_lean": "D" if p_d_hat >= 0.5 else dog_cls,
+        "fork_shift_logit": round(shift, 6),
+    })
+    return out
