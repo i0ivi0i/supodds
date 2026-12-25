@@ -652,7 +652,14 @@ def enforce_playbook_preconditions(
         and verified_arbiter.get("recommended_primary") == "D"
         and bool(
             set(verified_arbiter.get("flip_reason_codes") or [])
-            & {"DRAW_PROTECTION_RESONANCE", "PHYSICAL_ABANDONMENT", "CALIBRATED_DRAW_CONSENSUS", "SHARP_AH_REVERSAL_FLIP"}
+            & {
+                "DRAW_PROTECTION_RESONANCE",
+                "PHYSICAL_ABANDONMENT",
+                "CALIBRATED_DRAW_CONSENSUS",
+                "SHARP_AH_REVERSAL_FLIP",
+                "SEQUENTIAL_DOWNGRADE_EROSION_FLIP",
+                "SYMMETRIC_INDEPENDENT_FLIP",
+            }
         )
     )
     if (

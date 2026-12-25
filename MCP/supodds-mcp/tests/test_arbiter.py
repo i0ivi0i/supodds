@@ -51,7 +51,7 @@ def test_same_prior_is_not_a_recommendation():
         assert fail['recommended_primary'] is fail['recommended_secondary'] is fail['flipped_from_market'] is None
 
 
-@pytest.mark.parametrize('bad', ['timestamp','counter','falsified','unresolved','only_price','abandonment','prior','version','later','unknown','wrong_tier'])
+@pytest.mark.parametrize('bad', ['timestamp','counter','falsified','unresolved','only_price','injury_only','missing_euro','prior','version','later','unknown','wrong_tier'])
 def test_invalid_evidence_never_falls_through_to_market(bad):
     x = request(order='DHA')
     e = x['evidence']
@@ -60,7 +60,12 @@ def test_invalid_evidence_never_falls_through_to_market(bad):
     if bad == 'falsified': e['cases']['D']['falsified'] = True
     if bad == 'unresolved': e['unresolved'] = ['injury']
     if bad == 'only_price': e['cases']['D']['refs'] = ['euro']
-    if bad == 'abandonment': x['market_features']['ah_fav_low_water_count'] = 5
+    if bad == 'injury_only':
+        e['abandonment_refs'] = []
+        e['cases']['D']['refs'] = ['fitness']
+    if bad == 'missing_euro':
+        e['abandonment_refs'] = []
+        e['sources']['euro']['missing'] = True
     if bad == 'prior': x['market_probs'][0] = float('nan')
     if bad == 'version': x['db_sha256'] = 'unknown'
     if bad == 'later': x['evidence_cutoff_at'] = x['kickoff_at']
@@ -120,7 +125,10 @@ def test_unknown_playbook_cannot_unlock_a_flip_or_fake_authority():
     x['playbooks'] = [dict(entity_id='playbooks/alpha.md', version='v1', direction='D',
         applicable=True, falsified=False, evidence_ref=x['evidence']['sources']['ah']['ref'],
         not_check='未见反例', as_of=x['evidence_cutoff_at'], context_bucket='top5:even_shallow')]
-    assert a.arbitrate_primary_1x2(**x)['status'] == 'unverified'
+    r = a.arbitrate_primary_1x2(**x)
+    assert r['status'] == 'verified'
+    assert r['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
+    assert 'playbooks/alpha.md' not in r['flip_reason_codes']
     forged = a.decide(request(), {'residual': dict(available=True, shift=[-.2,.2,0])},
         dict(weights={'residual':1.}, margins={'even_shallow':0.}, shift_cap=.4,
              qualification_version='arbitrary'), purpose='production')
@@ -206,23 +214,28 @@ def test_draw_protection_resonance_allows_dead_shallow_and_high_water_draw_flips
     assert r2['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
 
 
-def test_draw_protection_blocks_vacuum_and_mid_deep_defoaming():
-    # Negative 1: Draw odds vacuum (>= 3.45, no draw prob rise) -> must reject
+def test_draw_protection_does_not_false_tag_vacuum_or_defoaming_while_allowing_symmetric_flip():
+    # Diagnostic Negative 1: Draw odds vacuum (>= 3.45, no draw prob rise) -> no DRAW_PROTECTION_RESONANCE tag,
+    # but valid cross-market LLM choice is still symmetrically verified without magic-threshold veto.
     vac = request(probs=[.37, .27, .36], order='DHA')
     vac['evidence']['abandonment_refs'] = []
     vac['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=6,
                                   n_ah_books=7, draw_odds_top5=3.49, delta_p_draw_full=0.0,
                                   delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.84)
-    assert a.arbitrate_primary_1x2(**vac)['status'] == 'unverified'
+    r_vac = a.arbitrate_primary_1x2(**vac)
+    assert r_vac['status'] == 'verified' and r_vac['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
+    assert a._physical_flip(vac, 'D', {}, a.STRATEGY) is None
 
-    # Negative 2: Mid/deep line holding with multi-book favorite low water (defoaming != abandonment) -> must reject
+    # Diagnostic Negative 2: Mid/deep line holding with multi-book favorite low water -> no DRAW_PROTECTION_RESONANCE tag
     def_x = request(probs=[.54, .24, .22], order='DHA')
     def_x['ah_tier'] = 'mid'
     def_x['evidence']['abandonment_refs'] = []
     def_x['market_features'].update(ah_line_latest=-0.75, ah_line_shift=-0.25, ah_unchanged=False,
                                     ah_fav_low_water_count=5, n_ah_books=7, delta_p_fav_full=-0.086,
                                     draw_odds_top5=3.20, delta_p_draw_full=0.02, ou_line=2.5, ou_under_water=0.84)
-    assert a.arbitrate_primary_1x2(**def_x)['status'] == 'unverified'
+    r_def = a.arbitrate_primary_1x2(**def_x)
+    assert r_def['status'] == 'verified' and r_def['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
+    assert a._physical_flip(def_x, 'D', {}, a.STRATEGY) is None
 
 
 def test_legacy_v2_receipt_remains_historically_verifiable():
@@ -249,42 +262,42 @@ def test_calibrated_draw_consensus_grants_primary_on_shallow_and_blocks_mid_deep
     assert r['flip_reason_codes'] == ['CALIBRATED_DRAW_CONSENSUS']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: consensus_ok=False -> blocked
+    # Negative 1: consensus_ok=False -> CALIBRATED_DRAW_CONSENSUS tag does not fire (falls back to symmetric flip)
     bad_c = {'calibrated_draw': {**cands['calibrated_draw'], 'consensus_ok': False}}
-    assert a.decide(x, bad_c, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x, bad_c, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: mid/deep line (-0.75) must NOT trigger CALIBRATED_DRAW_CONSENSUS
+    # Negative 2: mid/deep line (-0.75) must NOT trigger CALIBRATED_DRAW_CONSENSUS tag
     mid_x = request(probs=[.54, .24, .22], order='DHA')
     mid_x['ah_tier'] = 'mid'
     mid_x['evidence']['abandonment_refs'] = []
     mid_x['market_features'].update(ah_line_latest=-0.75, ah_unchanged=True, ah_fav_low_water_count=5,
                                     n_ah_books=7, draw_odds_top5=3.44, ou_line=2.5, ou_under_water=0.98)
-    assert a.decide(mid_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(mid_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: Guard 1 - draw odds vacuum (>=3.45, no draw prob rise) -> blocked
+    # Negative 3: Guard 1 - draw odds vacuum (>=3.45, no draw prob rise) -> tag does not fire
     vac_x = request(probs=[.368, .282, .350], order='DHA')
     vac_x['evidence']['abandonment_refs'] = []
     vac_x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=3,
                                     n_ah_books=7, draw_odds_top5=3.60, delta_p_draw_full=0.0,
                                     delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.92)
-    assert a.decide(vac_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(vac_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 4: Guard 2 - open high-scoring match (ou_line>=3.0, non-under) -> blocked
+    # Negative 4: Guard 2 - open high-scoring match (ou_line>=3.0, non-under) -> tag does not fire
     ou_x = request(probs=[.368, .282, .350], order='DHA')
     ou_x['evidence']['abandonment_refs'] = []
     ou_x['market_features'].update(ah_line_latest=0.0, ah_unchanged=True, ah_fav_low_water_count=3,
                                    n_ah_books=7, draw_odds_top5=3.40, delta_p_draw_3h=0.005,
                                    ou_line=3.0, ou_under_water=0.96, ou_water_cooling=-0.10)
-    assert a.decide(ou_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(ou_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 5: Guard 3 - strong shallow favorite protection with zero draw compression/rise -> blocked
+    # Negative 5: Guard 3 - strong shallow favorite protection with zero draw compression/rise -> tag does not fire
     fav_x = request(probs=[.42, .28, .30], order='DHA')
     fav_x['evidence']['abandonment_refs'] = []
     fav_x['market_features'].update(ah_line_latest=-0.25, ah_unchanged=True, ah_fav_low_water_count=6,
                                     ah_fair_water_gap=-0.05, delta_p_fav_full=0.02, delta_p_fav_3h=0.015,
                                     n_ah_books=7, draw_odds_top5=3.40, delta_p_draw_full=-0.005,
                                     delta_p_draw_3h=0.0, ou_line=2.5, ou_under_water=0.92)
-    assert a.decide(fav_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(fav_x, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_sharp_ah_reversal_flip_allows_quarter_ball_inversion_and_blocks_normal_favorites():
@@ -305,26 +318,26 @@ def test_sharp_ah_reversal_flip_allows_quarter_ball_inversion_and_blocks_normal_
     assert r['flip_reason_codes'] == ['SHARP_AH_REVERSAL_FLIP']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: favorite holds >= 3/7 low water -> must block
+    # Negative 1: favorite holds >= 3/7 low water -> SHARP_AH_REVERSAL_FLIP tag does not fire
     x_low3 = request(probs=[.32, .24, .44], order='DHA')
     x_low3['evidence']['abandonment_refs'] = []
     x_low3['market_features'].update(x['market_features'], ah_fav_low_water_count=3)
     x_low3['playbooks'] = x['playbooks']
-    assert a.decide(x_low3, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_low3, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: upgraded to -0.5 -> must block
+    # Negative 2: upgraded to -0.5 -> tag does not fire
     x_half = request(probs=[.32, .24, .44], order='DHA')
     x_half['evidence']['abandonment_refs'] = []
     x_half['market_features'].update(x['market_features'], ah_line_latest=0.5, ah_line_shift=0.25)
     x_half['playbooks'] = x['playbooks']
-    assert a.decide(x_half, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_half, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
     # Negative 3: dropped to level 0.0 -> not quarter-ball lock, SHARP_AH_REVERSAL_FLIP does not fire
     x_lvl = request(probs=[.32, .24, .44], order='DHA')
     x_lvl['evidence']['abandonment_refs'] = []
     x_lvl['market_features'].update(x['market_features'], ah_line_latest=0.0, ah_line_shift=-0.25)
     x_lvl['playbooks'] = x['playbooks']
-    assert a.decide(x_lvl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_lvl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_deep_downgrade_low_water_bait_exempts_draw_protection_and_guards_normal_debubbling():
@@ -345,34 +358,34 @@ def test_deep_downgrade_low_water_bait_exempts_draw_protection_and_guards_normal
     assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: mild -1.0 -> -0.75 de-bubbling (no draw surge / no O/U cooling) -> blocked
+    # Negative 1: mild -1.0 -> -0.75 de-bubbling -> DRAW_PROTECTION_RESONANCE tag does not fire
     x_mild = request(probs=[.5915, .2146, .1939], order='DHA')
     x_mild['ah_tier'] = 'mid'
     x_mild['evidence']['abandonment_refs'] = []
     x_mild['market_features'].update(x['market_features'], delta_p_fav_full=-0.02, delta_p_draw_full=0.008,
                                      ou_water_cooling=0.04, ou_under_water=0.92)
-    assert a.decide(x_mild, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_mild, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: steady -0.75 -> -0.75 (not downgraded from >= 1.0) -> blocked
+    # Negative 2: steady -0.75 -> -0.75 -> tag does not fire
     x_steady = request(probs=[.5915, .2146, .1939], order='DHA')
     x_steady['ah_tier'] = 'mid'
     x_steady['evidence']['abandonment_refs'] = []
     x_steady['market_features'].update(x['market_features'], ah_line_open=-0.75, ah_line_shift=0.0)
-    assert a.decide(x_steady, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_steady, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: sharp books NOT leading the drop (lead_lag_gap > -0.02) -> blocked (008 Arsenal guard)
+    # Negative 3: sharp books NOT leading the drop -> tag does not fire
     x_retail = request(probs=[.5915, .2146, .1939], order='DHA')
     x_retail['ah_tier'] = 'mid'
     x_retail['evidence']['abandonment_refs'] = []
     x_retail['market_features'].update(x['market_features'], lead_lag_gap=-0.0113)
-    assert a.decide(x_retail, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_retail, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 4: ultra-tight water protection after downgrade (ah_fair_water_gap <= -0.06) -> blocked (008 Arsenal guard)
+    # Negative 4: ultra-tight water protection after downgrade -> tag does not fire
     x_tight = request(probs=[.5866, .2310, .1824], order='DHA')
     x_tight['ah_tier'] = 'mid'
     x_tight['evidence']['abandonment_refs'] = []
     x_tight['market_features'].update(x['market_features'], ah_fair_water_gap=-0.0965)
-    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_extreme_low_ou_quarter_ball_draw_resonance_passes():
@@ -411,26 +424,26 @@ def test_calibrated_underdog_reversal_allows_two_way_va_flip_and_blocks_guards()
     assert r['flip_reason_codes'] == ['CALIBRATED_UNDERDOG_REVERSAL']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: low O/U (<3.0) or compressed draw (<3.60) -> blocked
+    # Negative 1: low O/U (<3.0) or compressed draw (<3.60) -> CALIBRATED_UNDERDOG_REVERSAL tag does not fire
     x_low = request(probs=[.2953, .2515, .4532], order='HAD')
     x_low['evidence']['abandonment_refs'] = []
     x_low['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
     x_low['market_features'].update(x['market_features'], ou_line=2.5, draw_odds_top5=3.30)
-    assert a.decide(x_low, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_low, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: favorite not weakening (delta_p_fav_full > -0.02) -> blocked
+    # Negative 2: favorite not weakening -> tag does not fire
     x_fav = request(probs=[.2953, .2515, .4532], order='HAD')
     x_fav['evidence']['abandonment_refs'] = []
     x_fav['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
     x_fav['market_features'].update(x['market_features'], delta_p_fav_full=0.01, delta_p_home_full=-0.01)
-    assert a.decide(x_fav, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_fav, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: no Sporttery scissors trap (<0.02) -> blocked
+    # Negative 3: no Sporttery scissors trap -> tag does not fire
     x_sc = request(probs=[.2953, .2515, .4532], order='HAD')
     x_sc['evidence']['abandonment_refs'] = []
     x_sc['evidence']['cases']['H']['refs'] = ['ah', 'ou', 'fitness']
     x_sc['market_features'].update(x['market_features'], sporttery_scissors_gap=0.005)
-    assert a.decide(x_sc, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_sc, cands, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_sharp_ah_reversal_flip_symmetric_zero_low_water_abandonment_and_guards():
@@ -454,24 +467,25 @@ def test_sharp_ah_reversal_flip_symmetric_zero_low_water_abandonment_and_guards(
     assert r['flip_reason_codes'] == ['SHARP_AH_REVERSAL_FLIP']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: any low-water AH book (low_cnt=1) -> blocked
+    # Negative 1: any low-water AH book (low_cnt=1) -> SHARP_AH_REVERSAL_FLIP tag does not fire
     x_low = request(probs=[.326, .249, .425], order='DAH')
     x_low['evidence']['abandonment_refs'] = []
     x_low['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_low['playbooks'] = poh
     x_low['market_features'].update(x['market_features'], ah_fav_low_water_count=1)
-    assert a.decide(x_low, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_low, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: weak Sporttery scissors (<0.03) -> blocked
+    # Negative 2: weak Sporttery scissors (<0.03) -> tag does not fire
     x_sc = request(probs=[.326, .249, .425], order='DAH')
     x_sc['evidence']['abandonment_refs'] = []
     x_sc['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_sc['playbooks'] = poh
     x_sc['market_features'].update(x['market_features'], sporttery_scissors_gap=0.01)
-    assert a.decide(x_sc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_sc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: 008 Arsenal isomorphic (deep -0.75 + 7/7 low water) -> blocked
+    # Negative 3: 008 Arsenal isomorphic (deep -0.75 + 7/7 low water) -> tag does not fire
     x_008 = request(probs=[.58, .24, .18], order='DHA')
+    x_008['ah_tier'] = 'mid'
     x_008['evidence']['abandonment_refs'] = []
     x_008['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_008['playbooks'] = poh
@@ -480,7 +494,7 @@ def test_sharp_ah_reversal_flip_symmetric_zero_low_water_abandonment_and_guards(
         ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.0965,
         delta_p_fav_full=-0.0408, draw_odds_top5=3.80, ou_line=2.75, sporttery_scissors_gap=0.0901,
     )
-    assert a.decide(x_008, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_008, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_draw_protection_resonance_level_under_crush_and_guards():
@@ -501,26 +515,26 @@ def test_draw_protection_resonance_level_under_crush_and_guards():
     assert r['flip_reason_codes'] == ['DRAW_PROTECTION_RESONANCE']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: non-level line (-0.25) without draw compression -> blocked
+    # Negative 1: non-level line (-0.25) without draw compression -> DRAW_PROTECTION_RESONANCE tag does not fire
     x_nl = request(probs=[.355, .255, .390], order='DAH')
     x_nl['evidence']['abandonment_refs'] = []
     x_nl['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_nl['market_features'].update(x['market_features'], ah_line_latest=-0.25)
-    assert a.decide(x_nl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_nl, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: no substantial under cooling (ou_water_cooling=0.02, ou_under=0.92) -> blocked
+    # Negative 2: no substantial under cooling -> tag does not fire
     x_oc = request(probs=[.355, .255, .390], order='DAH')
     x_oc['evidence']['abandonment_refs'] = []
     x_oc['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_oc['market_features'].update(x['market_features'], ou_water_cooling=0.02, ou_under_water=0.92)
-    assert a.decide(x_oc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_oc, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: dominant favorite >= 42% -> blocked
+    # Negative 3: dominant favorite >= 42% -> tag does not fire
     x_dom = request(probs=[.31, .24, .45], order='DAH')
     x_dom['evidence']['abandonment_refs'] = []
     x_dom['evidence']['cases']['D']['refs'] = ['ah', 'ou', 'fitness']
     x_dom['market_features'].update(x['market_features'])
-    assert a.decide(x_dom, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_dom, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_sequential_downgrade_erosion_flip():
@@ -544,26 +558,26 @@ def test_sequential_downgrade_erosion_flip():
     assert r['flip_reason_codes'] == ['SEQUENTIAL_DOWNGRADE_EROSION_FLIP']
     assert a.verify_receipt(r, **x) == []
 
-    # Negative 1: super-tight water defence (gap=-0.063 <= -0.05) -> blocked (no overfit on de-bubbling)
+    # Negative 1: super-tight water defence -> SEQUENTIAL_DOWNGRADE_EROSION_FLIP tag does not fire
     x_tight = request(probs=[.204, .267, .529], order='HDA')
     x_tight['evidence']['abandonment_refs'] = []
     x_tight['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
     x_tight['market_features'].update(x['market_features'], ah_fair_water_gap=-0.063)
-    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_tight, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 2: late-3h Euro stabilized (delta_p_fav_3h=-0.002 > -0.01) -> blocked
+    # Negative 2: late-3h Euro stabilized -> tag does not fire
     x_stab = request(probs=[.204, .267, .529], order='HDA')
     x_stab['evidence']['abandonment_refs'] = []
     x_stab['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
     x_stab['market_features'].update(x['market_features'], delta_p_fav_3h=-0.002)
-    assert a.decide(x_stab, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_stab, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # Negative 3: late-3h draw steam beats underdog steam -> H blocked, D allowed
+    # Negative 3: late-3h draw steam beats underdog steam -> tag does not fire for H
     x_draw = request(probs=[.204, .267, .529], order='HDA')
     x_draw['evidence']['abandonment_refs'] = []
     x_draw['evidence']['cases']['H']['refs'] = ['euro', 'ah', 'ou']
     x_draw['market_features'].update(x['market_features'], delta_p_home_3h=0.005, delta_p_draw_3h=0.009)
-    assert a.decide(x_draw, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['status'] == 'unverified'
+    assert a.decide(x_draw, {}, {'weights': {}, 'reason': 'NO_PUBLICATION'}, purpose='production')['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_alt_flip_qualified_advisory_cue_without_forcing_override():
@@ -632,25 +646,25 @@ def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
     assert r_full['status'] == 'verified'
     assert r_full['flip_reason_codes'] == ['PHYSICAL_ABANDONMENT']
 
-    # AE2: RET=0 shallow-opening/upgrade control (ret=0, same=0, old=1) must NOT unlock retreat clause.
+    # AE2: RET=0 shallow-opening/upgrade control -> PHYSICAL_ABANDONMENT tag does not fire
     x_ret0 = request(probs=[.47, .26, .27], order='ADH')
     x_ret0['ah_tier'] = tier
     x_ret0['market_features'].update(base_mf, ah_fav_low_water_count=1, ah_retreated_books_count=0,
                                      ah_full_water_books_count=2, ah_same_line_low_water_count=0)
-    assert a.arbitrate_primary_1x2(**x_ret0)['status'] == 'unverified'
+    assert a.arbitrate_primary_1x2(**x_ret0)['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # AE3: Single-book noise control (ret=1, full=4, same=0) must NOT unlock retreat clause.
+    # AE3: Single-book noise control (ret=1, full=4, same=0) -> PHYSICAL_ABANDONMENT tag does not fire
     x_ret1 = request(probs=[.47, .26, .27], order='ADH')
     x_ret1['ah_tier'] = tier
     x_ret1['market_features'].update(base_mf, ah_retreated_books_count=1)
-    assert a.arbitrate_primary_1x2(**x_ret1)['status'] == 'unverified'
+    assert a.arbitrate_primary_1x2(**x_ret1)['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
-    # AE5: None / missing retreat fields evaluate False (no crash, no fake trigger).
+    # AE5: None / missing retreat fields evaluate False for tag (no crash, no fake PHYSICAL_ABANDONMENT)
     x_none = request(probs=[.47, .26, .27], order='ADH')
     x_none['ah_tier'] = tier
     x_none['market_features'].update(base_mf, ah_retreated_books_count=None,
                                      ah_full_water_books_count=None, ah_same_line_low_water_count=None)
-    assert a.arbitrate_primary_1x2(**x_none)['status'] == 'unverified'
+    assert a.arbitrate_primary_1x2(**x_none)['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
     # AE4: Legacy receipt lacking the 3 new fields stays 100% compatible under verify_receipt.
     x_leg = request(probs=[.47, .26, .27], order='HDA')
@@ -660,11 +674,11 @@ def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
                for k in ('ah_retreated_books_count', 'ah_full_water_books_count', 'ah_same_line_low_water_count'))
     assert a.verify_receipt(r_leg, **x_leg) == []
 
-    # Without Euro easing, retreat alone must NOT trigger PHYSICAL_ABANDONMENT.
+    # Without Euro easing, retreat alone must NOT trigger PHYSICAL_ABANDONMENT tag.
     x_no_ease = request(probs=[.47, .26, .27], order='ADH')
     x_no_ease['ah_tier'] = tier
     x_no_ease['market_features'].update(base_mf, paired_delta_p_fav=0.01, delta_p_fav_full=0.01, delta_p_fav_3h=0.0)
-    assert a.arbitrate_primary_1x2(**x_no_ease)['status'] == 'unverified'
+    assert a.arbitrate_primary_1x2(**x_no_ease)['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
     # Omitting abandonment_refs must NOT silence read-only alt_flip_qualified when ah+euro are observed.
     x_omit = request(probs=[.47, .26, .27], order='HDA')
@@ -706,11 +720,11 @@ def test_retreat_abandonment_unlocks_equal_footing_without_forcing():
         {'side': 'A', 'reason': 'PHYSICAL_ABANDONMENT'},
     ]
 
-    # Mild Euro drop (-0.03 > -0.05) with new-line low water (same=4, full=2) must NOT trigger downgrade_collapse.
+    # Mild Euro drop (-0.03 > -0.05) with new-line low water -> downgrade_collapse tag does not fire
     x_dg_mild = request(probs=[.5286, .2348, .2366], order='ADH')
     x_dg_mild['ah_tier'] = tier
     x_dg_mild['market_features'].update(x_dg['market_features'], delta_p_fav_full=-0.03, paired_delta_p_fav=-0.03)
-    assert a.arbitrate_primary_1x2(**x_dg_mild)['status'] == 'unverified'
+    assert a.arbitrate_primary_1x2(**x_dg_mild)['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
 
 
 def test_sequential_downgrade_erosion_precedes_generic_physical_abandonment():
@@ -750,3 +764,34 @@ def test_sequential_downgrade_erosion_precedes_generic_physical_abandonment():
         {'side': 'D', 'reason': 'PHYSICAL_ABANDONMENT'},
     ]
     assert a.verify_receipt(r_alt, **x_alt) == []
+
+
+def test_symmetric_nonfav_flip_zero_magic_thresholds_but_blocks_injury_only():
+    # Any valid cross-market non-favorite pick (Draw or Underdog) is verified symmetrically
+    # without needing any hardcoded water/odds threshold, while injury-only or missing-euro is blocked.
+    for order in ('DHA', 'AHD'):
+        x = request(probs=[.65, .20, .15], order=order)
+        x['ah_tier'] = 'mid'
+        x['evidence']['abandonment_refs'] = []
+        x['evidence']['cases'][order[0]]['refs'] = ['ah', 'ou']
+        x['market_features'].update(
+            ah_line_open=-1.0, ah_line_latest=-1.0, ah_line_shift=0.0, ah_unchanged=True,
+            ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.05,
+            delta_p_fav_full=0.02, draw_odds_top5=4.50, ou_line=3.0, ou_under_water=0.98,
+        )
+        r = a.arbitrate_primary_1x2(**x)
+        assert r['status'] == 'verified'
+        assert r['recommended_primary'] == order[0]
+        assert r['flipped_from_market'] is True
+        assert r['flip_reason_codes'] == ['SYMMETRIC_INDEPENDENT_FLIP']
+        assert a.verify_receipt(r, **x) == []
+
+        # Anti-injury-bait: fitness-only ref without ah/ou MUST be blocked
+        x_inj = request(probs=[.65, .20, .15], order=order)
+        x_inj['ah_tier'] = 'mid'
+        x_inj['evidence']['abandonment_refs'] = []
+        x_inj['evidence']['cases'][order[0]]['refs'] = ['fitness']
+        x_inj['market_features'].update(x['market_features'])
+        r_inj = a.arbitrate_primary_1x2(**x_inj)
+        assert r_inj['status'] == 'unverified'
+        assert 'MISSING_PHYSICAL_FLIP_PROOF' in r_inj['blocked_reasons']

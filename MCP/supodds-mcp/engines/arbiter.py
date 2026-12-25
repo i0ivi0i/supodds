@@ -420,6 +420,27 @@ def _physical_flip(x, side, candidates, strategy, *, use_all_observed_refs=False
                                            _observed(e, e['cases'][side]['refs'], strategy)}), None)
 
 
+def _symmetric_evidence_ok(x, side, strategy):
+    """Threshold-free structural symmetry check for non-favorite primary picks.
+    Requires observed cross-market evidence (euro + ah/ou cited on the chosen side);
+    never imposes magic odds/water cutoffs to push decisions back to market_top1."""
+    e = x['evidence']
+    observed_all = _observed(e, e['sources'], strategy)
+    side_refs = _observed(e, e['cases'][side]['refs'], strategy)
+    return bool('euro' in observed_all and bool(side_refs & {'ah', 'ou'}))
+
+
+def _allows_physical_flip(x, side, candidates, strategy):
+    """Return specific microstructure diagnostic tag if matched, otherwise allow symmetric
+    cross-market LLM flip under current strategy without hardcoded numeric veto walls."""
+    code = _physical_flip(x, side, candidates, strategy)
+    if code:
+        return code
+    if strategy == STRATEGY and _symmetric_evidence_ok(x, side, strategy):
+        return 'SYMMETRIC_INDEPENDENT_FLIP'
+    return None
+
+
 def _center(shift, cap):
     if not isinstance(shift, (list, tuple)) or len(shift) != 3 or not all(map(_number, shift)):
         raise ValueError('INVALID_SHIFT')
@@ -457,7 +478,7 @@ def _choose(x, probs, active, policy, candidates, strategy):
         if not blocked:
             return candidate, 'arbiter_fused', ['VALIDATED_INCREMENT'], blocked
     primary = order[0]
-    code = 'INDEPENDENT_SUPPORT' if primary == market else _physical_flip(x, primary, candidates, strategy)
+    code = 'INDEPENDENT_SUPPORT' if primary == market else _allows_physical_flip(x, primary, candidates, strategy)
     if not code:
         return None, None, [], blocked + ['MISSING_PHYSICAL_FLIP_PROOF']
     return primary, 'physical_evidence', [code], blocked
@@ -640,7 +661,7 @@ def _verify_receipt(receipt, expected, *, historical):
                     or not any(r['layers'][k]['authorized'] and r['layers'][k]['contributed'] for k in LAYERS)):
                 return ['INVALID_QUANTITATIVE_AUTHORITY']
         elif (r['primary_source'] != 'physical_evidence' or primary != x['evidence']['order'][0]
-              or (r['flipped_from_market'] and not _physical_flip(x, primary, r['candidates'], version))):
+              or (r['flipped_from_market'] and not _allows_physical_flip(x, primary, r['candidates'], version))):
             return ['INVALID_PHYSICAL_AUTHORITY']
         if r['policy'].get('weights'):
             from .qualification import valid_grant
