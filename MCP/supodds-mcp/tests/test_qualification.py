@@ -71,6 +71,7 @@ def test_legacy_hits_do_not_raise_verified_primary_gain():
                fused_probs=[.3,.5,.2], strategy_version=a.STRATEGY)
     report = sync._compute_primary_ab_eval([old,new],[])
     assert report['n_total'] == 2 and report['flip_net_gain'] == 0
+    assert report['nonfav_capture'] == dict(n=1, hits=1, rejected=1, capture_rate=1.0, reject_rate=1.0)
     assert report['by_status']['legacy_unverified']['flip_net_gain'] == 1
     assert report['by_status']['verified']['flip_net_gain'] == -1
     assert report['by_status']['verified']['actual_primary_hit_rate'] == 0

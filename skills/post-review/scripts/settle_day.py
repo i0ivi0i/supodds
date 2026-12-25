@@ -835,6 +835,16 @@ def _paired(matches):
                 act_hits=sum(m["1x2"]["primary_hit"] for m in pairs))
 
 
+def _nonfav_capture(matches):
+    """Threshold-free capture counts on matches where market_top1 failed (outcome != market_top1)."""
+    nonfav = [m for m in matches if m["decision"]["market_top1"] is not None and m["outcome"] != m["decision"]["market_top1"]]
+    return dict(
+        n=len(nonfav),
+        hits=sum(m["1x2"]["primary_hit"] for m in nonfav),
+        rejected=sum(m["decision"]["primary"] != m["decision"]["market_top1"] for m in nonfav),
+    )
+
+
 def _same_probs(left, right):
     a, b = normalize_probs(left), normalize_probs(right)
     return bool(a and b and all(math.isclose(p, q, abs_tol=1e-14, rel_tol=1e-14) for p, q in zip(a, b)))
@@ -942,6 +952,7 @@ def _primary_accounting(data, sd, meta, expected, matches, gaps, missing):
         paired={source: _paired(m for m in matches if m["decision"]["market_source"] == source)
                 for source in (arbiter.MARKET, "non_sporttery_consensus", "unknown")},
         core=dict(n=len(core), hits=sum(m["1x2"]["primary_hit"] for m in core)),
+        nonfav=_nonfav_capture(matches),
         flips={k: scored[k] for k in ("flip_wins", "flip_losses_to_market", "flip_both_wrong", "flip_net_gain")},
         losses={k: scored[k] for k in ("fused_brier", "fused_logloss", "delta_brier", "delta_logloss")},
         engines=engines, alerts=alerts, readback=readback,history=readback.pop('history'),
@@ -1253,11 +1264,13 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 tslot["stake"] += 1
                 tslot["ret"] = round(tslot["ret"] + float(pr["payout_units"]), 2)
 
+    nonfav_day = _nonfav_capture(settled_matches)
     cur_04 = parse_ledger_04(repo_root / "skills" / "post-review" / "references" / "04-累计战绩与复盘总表.md")
     proj_04: Dict[str, Any] = {"already_posted_in_meta": meta["already_posted_in_meta"]}
     if cur_04.get("exists"):
         mk = cur_04["markets"]
         c_1x2 = mk.get("胜平负（1X2）", {"rec": 0.0, "hit": 0.0})
+        c_nf = mk.get("非热门局首选捕获（1X2）", {"rec": 0.0, "hit": 0.0})
         c_ah = mk.get("亚盘让球", {"rec": 0.0, "hit": 0.0})
         c_sp = mk.get("体彩让球", {"rec": 0.0, "hit": 0.0})
         c_sp_goals = mk.get("体彩总进球", {"rec": 0.0, "hit": 0.0})
@@ -1298,6 +1311,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
                 }
         proj_04["before_summary"] = {
             "1x2": {"rec": int(c_1x2["rec"]), "hit": int(c_1x2["hit"]), "rate": _fmt_pct(c_1x2["hit"], c_1x2["rec"])},
+            "nonfav_1x2": {"rec": int(c_nf["rec"]), "hit": int(c_nf["hit"]), "rate": _fmt_pct(c_nf["hit"], c_nf["rec"])},
             "ah": {"rec": int(c_ah["rec"]), "hit": c_ah["hit"], "rate": _fmt_pct(c_ah["hit"], c_ah["rec"])},
             "sporttery_hcap": {"rec": int(c_sp["rec"]), "hit": int(c_sp["hit"]), "rate": _fmt_pct(c_sp["hit"], c_sp["rec"])},
             "sporttery_goals": {"rec": int(c_sp_goals["rec"]), "hit": int(c_sp_goals["hit"]), "rate": _fmt_pct(c_sp_goals["hit"], c_sp_goals["rec"])},
@@ -1306,6 +1320,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         }
         proj_04["delta"] = {
             "1x2": {"rec": eval_cnt, "hit": p_hits},
+            "nonfav_1x2": {"rec": nonfav_day["n"], "hit": nonfav_day["hits"]},
             "ah": {"rec": ah_denom, "hit": ah_credit, "pushes": ah_pushes},
             "sporttery_hcap": {"rec": sp_hcap_denom, "hit": sp_hcap_hits},
             "sporttery_goals": {"rec": sp_goals_denom, "hit": sp_goals_hits},
@@ -1317,6 +1332,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         }
         proj_04["projected_after"] = {
             "1x2": {"rec": int(c_1x2["rec"] + eval_cnt), "hit": int(c_1x2["hit"] + p_hits), "rate": _fmt_pct(c_1x2["hit"] + p_hits, c_1x2["rec"] + eval_cnt)},
+            "nonfav_1x2": {"rec": int(c_nf["rec"] + nonfav_day["n"]), "hit": int(c_nf["hit"] + nonfav_day["hits"]), "rate": _fmt_pct(c_nf["hit"] + nonfav_day["hits"], c_nf["rec"] + nonfav_day["n"])},
             "ah": {"rec": int(c_ah["rec"] + ah_denom), "hit": round(c_ah["hit"] + ah_credit, 1), "rate": _fmt_pct(c_ah["hit"] + ah_credit, c_ah["rec"] + ah_denom)},
             "sporttery_hcap": {"rec": int(c_sp["rec"] + sp_hcap_denom), "hit": int(c_sp["hit"] + sp_hcap_hits), "rate": _fmt_pct(c_sp["hit"] + sp_hcap_hits, c_sp["rec"] + sp_hcap_denom)},
             "sporttery_goals": {"rec": int(c_sp_goals["rec"] + sp_goals_denom), "hit": int(c_sp_goals["hit"] + sp_goals_hits), "rate": _fmt_pct(c_sp_goals["hit"] + sp_goals_hits, c_sp_goals["rec"] + sp_goals_denom)},
@@ -1428,8 +1444,11 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "matches": compact_matches,
         # Only the daily delta belongs in the compact report. The complete before/after
         # projection stays in the bundle used for review and atomic ledger writes.
-        "ledger_04_projection": {k: v for k, v in bundle["ledger_04_projection"].items()
-                                 if k not in ("before_summary", "projected_after")},
+        "ledger_04_projection": {
+            k: ({dk: dv for dk, dv in v.items() if dk != "nonfav_1x2"} if k == "delta" and isinstance(v, dict) else v)
+            for k, v in bundle["ledger_04_projection"].items()
+            if k not in ("before_summary", "projected_after")
+        },
     }
 
 
@@ -1523,6 +1542,8 @@ def _accounting_lines(accounting):
     c, sec, core, flips, rb = (accounting[k] for k in ("coverage", "secondary", "core", "flips", "readback"))
     yield f"首选核实 {c['verified_hits']}/{c['verified']}，覆盖 {c['verified']}/{c['scheduled']}（{_fmt_rate_text(c['verified_rate'])}）。旧卡明确首选 {c['legacy_unverified']}，缺证或冲突 {c['unverified']}，未推演 {c['untraded']}。"
     yield f"次选命中 {sec['hits']}/{sec['n']}，核心首选 {core['hits']}/{core['n']}。改对 {flips['flip_wins']}，改错 {flips['flip_losses_to_market']}，双方均错 {flips['flip_both_wrong']}，净增 {flips['flip_net_gain']:+d}。"
+    nf = accounting["nonfav"]
+    yield f"非热门冷门局（`outcome != market_top1`，无赔率死线）首选捕获 {nf['hits']}/{nf['n']}（{_fmt_rate_text(_fmt_pct(nf['hits'], nf['n']))}），弃热识别 {nf['rejected']}/{nf['n']}（{_fmt_rate_text(_fmt_pct(nf['rejected'], nf['n']))}）。"
     for source, title in ((arbiter.MARKET, "平博"), ("non_sporttery_consensus", "非体彩共识"), ("unknown", "来源未记载")):
         p = accounting["paired"][source]
         if p["n"] or source == arbiter.MARKET:
@@ -1833,6 +1854,9 @@ def _update_ledger_04(path_04: pathlib.Path, bundle: Dict[str, Any], diagnosis: 
             if section == "1.1" and len(cells) >= 5:
                 if cells[0] == "胜平负（1X2）":
                     line = f"| 胜平负（1X2） | {af['1x2']['rec']} | {af['1x2']['hit']} | {_fmt_rate_text(af['1x2']['rate'])} | {cells[4]} |"
+                elif cells[0] == "非热门局首选捕获（1X2）":
+                    nf_af = af.get("nonfav_1x2") or {"rec": 0, "hit": 0, "rate": None}
+                    line = f"| 非热门局首选捕获（1X2） | {nf_af['rec']} | {nf_af['hit']} | {_fmt_rate_text(nf_af['rate'])} | {cells[4]} |"
                 elif cells[0] == "亚盘让球":
                     line = f"| 亚盘让球 | {af['ah']['rec']} | {af['ah']['hit']:g} | {_fmt_rate_text(af['ah']['rate'])} | {cells[4]} |"
                 elif cells[0] == "体彩让球":

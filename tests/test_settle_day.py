@@ -1456,6 +1456,8 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         self.assertEqual(accounting["flips"], {k: daily["primary_ab_eval"][k] for k in (
             "flip_wins", "flip_losses_to_market", "flip_both_wrong", "flip_net_gain")})
         self.assertEqual(accounting["flips"]["flip_both_wrong"], 1)
+        self.assertEqual(accounting["nonfav"], dict(n=3, hits=1, rejected=2))
+        self.assertEqual(daily["primary_ab_eval"]["nonfav_capture"], dict(n=3, hits=1, rejected=2, capture_rate=0.3333, reject_rate=0.6667))
         rows = [m["decision"] for m in report["matches"]]
         self.assertEqual([m["primary"] for m in rows], list("DDAHH"))
         self.assertEqual([m["flip_delta"] for m in rows], [1, -1, 0, None, None])
@@ -1473,6 +1475,7 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         rendered = '\n'.join(_MOD._accounting_lines(_MOD._compute_day_bundle(self.root,self.sd,False)['primary_accounting']))
         self.assertIn('历史截点',rendered)
         self.assertIn('RESULT_NOT_YET_AVAILABLE',rendered)
+        self.assertIn('非热门冷门局（`outcome != market_top1`，无赔率死线）首选捕获 1/3（33.3%），弃热识别 2/3（66.7%）。', rendered)
         self.assertEqual(accounting["readback"]["status"], "matched")
         self.assertEqual(accounting["readback"]["engine_rows"], 20)
         self.assertEqual(accounting["alerts"], [])
@@ -1672,6 +1675,46 @@ class TestDeliveredPrimaryAccounting(unittest.TestCase):
         observed = self.common.load_ledger(feature)[0][0]
         self.assertGreater(self.common.instant(observed['result_available_at']),self.common.instant(stamp))
         self.assertEqual(observed['result_source'],'data/2026-12-10/meta.md#4100071')
+
+
+    def test_update_ledger_04_tracks_threshold_free_nonfav_capture(self):
+        self._day([("4100081", "DHA", "1:1", "ok"), ("4100082", "HDA", "1:0", "ok"), ("4100083", "HDA", "0:1", "ok")])
+        ref_dir = self.root / "skills" / "post-review" / "references"
+        ref_dir.mkdir(parents=True)
+        p04 = ref_dir / "04-累计战绩与复盘总表.md"
+        p04.write_text(
+            "# 04 累计战绩与复盘总表\n\n"
+            "## 1. 累计战绩汇总（截至 2026-12-09 完场结算）\n\n"
+            "- **总推荐**：10 场\n"
+            "- **总命中**：6 场\n"
+            "- **总命中率**：**60.0%**\n\n"
+            "### 1.1 各玩法命中率\n\n"
+            "| 玩法 | 推荐数 | 命中数 | 命中率 | 备注 |\n"
+            "| :--- | ---: | ---: | ---: | :--- |\n"
+            "| 胜平负（1X2） | 10 | 6 | 60.0% | 核心主玩法 |\n"
+            "| 非热门局首选捕获（1X2） | 0 | 0 | — | 2026-12-25 起独立计账 |\n"
+            "| 亚盘让球 | 0 | 0 | — | 含赢半 |\n"
+            "| 体彩让球 | 0 | 0 | — | 独立 |\n"
+            "| 体彩总进球 | 0 | 0 | — | 独立 |\n"
+            "| 大小球 | 0 | 0 | — | 仅发布 |\n\n"
+            "### 1.2 串关统计\n\n"
+            "| 串关类型 | 推荐组合数 | 命中组合数 | 命中率 |\n"
+            "| :--- | ---: | ---: | ---: |\n"
+            "| **总计** | **0** | **0** | **—** |\n\n"
+            "### 1.3 各联赛累计分布\n\n"
+            "| 联赛 | 推荐数 | 命中数 | 命中率 |\n"
+            "| :--- | ---: | ---: | ---: |\n\n"
+            "### 1.4 残差归因汇总\n\n"
+            "| 归因类别 | 定义 | 累计场次 | 治理动作 |\n"
+            "| :--- | :--- | ---: | :--- |\n"
+            "| `Noise`（随机异常） | UNC | 0 | 记卷宗 |\n",
+            encoding="utf-8",
+        )
+        bundle = _MOD._compute_day_bundle(self.root, self.sd, False)
+        self.assertEqual(bundle["ledger_04_projection"]["delta"]["nonfav_1x2"], {"rec": 2, "hit": 1})
+        _MOD._update_ledger_04(p04, bundle, {"missed_primary": {"4100083": {"residual_category": "Noise"}}})
+        updated = p04.read_text(encoding="utf-8")
+        self.assertIn("| 非热门局首选捕获（1X2） | 2 | 1 | 50.0% | 2026-12-25 起独立计账 |", updated)
 
 
 if __name__ == "__main__":

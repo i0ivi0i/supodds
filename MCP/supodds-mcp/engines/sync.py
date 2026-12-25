@@ -71,9 +71,11 @@ def _compute_primary_ab_eval(conformal_rows, bayesian_rows):
         top = a._top(probs)
         if primary != top:
             deltas.append(int(y==primary)-int(y==top))
-        observations.append(dict(row,probs=probs,hit=int(primary==y),raw_hit=int(top==y),settlement_status=status))
+        observations.append(dict(row,probs=probs,primary=primary,market_top1=top,hit=int(primary==y),raw_hit=int(top==y),settlement_status=status))
     n = len(observations)
     core = [r for r in observations if r['settlement_status']=='verified' and r.get('high_conviction') is True]
+    nonfav = [r for r in observations if not r['raw_hit']]
+    nonfav_rejected = [r for r in nonfav if r['primary'] != r['market_top1']]
     def score(key, rows=observations):
         matched = [r for r in rows if r.get(key) is not None and not normalize_probs(r[key])[1]]
         return compute_corp_mcb_dsc([r[key] for r in matched],[r['outcome'] for r in matched]) if matched else {}
@@ -84,6 +86,8 @@ def _compute_primary_ab_eval(conformal_rows, bayesian_rows):
         e_ab_pos=_choe_ramdas_e_ab_pos(deltas),flip_net_gain=sum(deltas),flip_wins=deltas.count(1),
         flip_losses_to_market=deltas.count(-1),flip_both_wrong=deltas.count(0),unverified=rejected['unverified'],
         verified=sum(r['settlement_status']=='verified' for r in observations),
+        nonfav_capture=dict(n=len(nonfav),hits=sum(r['hit'] for r in nonfav),rejected=len(nonfav_rejected),
+            capture_rate=rate(nonfav),reject_rate=round(len(nonfav_rejected)/len(nonfav),4) if nonfav else None),
         high_conviction_track=dict(n_hc=len(core),coverage_ratio=round(len(core)/n,4) if n else None,
             hc_primary_hit_rate=rate(core),hc_brier=score('probs',core).get('brier')))
     # The aggregate is the historical series. Only the verified subset describes delivered decisions.
