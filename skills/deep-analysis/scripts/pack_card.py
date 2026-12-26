@@ -1478,6 +1478,22 @@ def pack_payload(
     )
 
     alt_flip_qualified = _normalize_alt_flip_qualified(verified_arbiter)
+    if verified_arbiter is None and isinstance(dec.get("alt_flip_qualified"), list):
+        alt_flip_qualified = _normalize_alt_flip_qualified({"alt_flip_qualified": dec["alt_flip_qualified"]})
+        if alt_flip_qualified and norm_p is not None and p1 in VALID_1X2:
+            raw_top_idx = norm_p.index(max(norm_p))
+            raw_top_code = ("H", "D", "A")[raw_top_idx]
+            pick_code = {"胜": "H", "平": "D", "负": "A"}.get(p1)
+            if pick_code == raw_top_code:
+                _check_alt_flip_counterproof(
+                    {
+                        "recommended_primary": pick_code,
+                        "market_top1": raw_top_code,
+                        "alt_flip_qualified": alt_flip_qualified,
+                    },
+                    cc,
+                    _err,
+                )
 
     # Gate 7b: Optional decision.tri_goals (from infer_total_goals_tri_market)
     tri_in = dec.get("tri_goals")

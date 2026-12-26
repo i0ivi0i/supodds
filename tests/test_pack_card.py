@@ -1625,6 +1625,35 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
             _PACK.FINAL_ANSWER_MAX_BYTES,
         )
 
+    def test_archive_live_replay_preserves_alt_flip_qualified_and_enforces_counterproof(self) -> None:
+        # Archive/live replay card carrying read-only decision.alt_flip_qualified must NOT be silently wiped to []
+        # and must enforce Check 5 counterproof when staying on market_top1.
+        p = _make_valid_payload()
+        p["meta"]["analysis_phase"] = "live"
+        p["decision"].pop("primary_arbiter", None)
+        p["decision"].pop("arbiter_call_id", None)
+        p["picks"]["1x2_primary"] = "负"
+        p["picks"]["1x2_secondary"] = "平"
+        p["decision"]["probabilities"] = {"home": 0.2039, "draw": 0.2671, "away": 0.5290, "source": "pinnacle_177"}
+        p["decision"]["alt_flip_qualified"] = [
+            {"side": "H", "reason": "SEQUENTIAL_DOWNGRADE_EROSION_FLIP"},
+            {"side": "D", "reason": "SEQUENTIAL_DOWNGRADE_EROSION_FLIP"},
+        ]
+        p["mechanism"]["contract_card"]["key_decision"] = "维持客胜首选，次选防平。"
+        rcpt_bad, _, _, errs_bad = _PACK.pack_payload(p, repo_root=_REPO_ROOT)
+        self.assertIsNone(rcpt_bad)
+        self.assertIn("MISSING_ALT_FLIP_COUNTERPROOF", {e["code"] for e in errs_bad})
+
+        p["mechanism"]["contract_card"]["key_decision"] = (
+            "虽有主胜(H)与平局(D)候选警报，但半球档多机构低水反证不支持改选，故保留客胜首选。"
+        )
+        rcpt_ok, yaml_ok, _, errs_ok = _PACK.pack_payload(p, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_ok, [])
+        assert rcpt_ok is not None
+        self.assertEqual(len(rcpt_ok["alt_flip_qualified"]), 2)
+        doc_ok = _PACK.yaml.safe_load(yaml_ok)
+        self.assertEqual(len(doc_ok["announce"]["comprehensive_assessment"]["alt_flip_qualified"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
