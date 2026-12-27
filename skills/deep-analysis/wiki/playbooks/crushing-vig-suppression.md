@@ -74,6 +74,9 @@ not:
 - term: 【本地策略】在全周期欧指热门净走弱（`C_fav = -1`）且体彩顺热剪刀差显著偏热（`>= +3.5pp`）、又未发生“先退 `0.0` 再回升 `-0.25`”真实恢复结构时，借本卡 `体制 IV` 的 `HEALTHY` 评级去替顺热护盘背书
   why: 【本地策略】本卡 `HEALTHY` 历史超额主要来自体制 I/III 的逼平与逆向剪刀差防冷，而非浅盘护热；若把“早盘退档后外围挂平半低水护热”论点借壳塞进本卡体制 IV，会绕过同桶 [欧亚折合公允均衡](multi-book-consensus-collapse.md) 的真实 `DRIFT_WATCH` 贝叶斯健康度，形成战法借壳洗白。
   instead: 【本地策略】凡“退档止步平半挂低水护热”的竞争解释必须如实归入 [multi-book-consensus-collapse.md](multi-book-consensus-collapse.md) 接受贝叶斯真实健康度检验；本卡在 `C_fav = -1` 且体彩剪刀差 `>= +3.5pp` 时应如实按体制 III（逆向剪刀差顺热诱买）与 [高赔真空冷门](reverse-inducement.md) 并列对质。
+- term: 【本地策略】在中盘（`0.75/1.0`）热门低水 + 开放大球 + 极端高平赔真空（`>= 3.90`）+ 体彩极端顺热剪刀差（`>= +5pp`）且 `Venn-Abers` 大幅砍热抬平叠加 `Mondrian` 平局欠覆盖警报时，借本卡 `体制 II`（本土与外围同向共振真防）替顺热强队洗白
+  why: 【本地策略】该结构本质是“强队低水烟雾弹”诱导零售极端扎堆，其真正对应的中盘护热正路树（[multi-book-consensus-collapse.md](multi-book-consensus-collapse.md) 与 [tiered-defense-mismatch.md](tiered-defense-mismatch.md)）常已处于 `DRIFT_ALERT`；若借本卡体制 II 的 `HEALTHY` 评级冒充强队真防，会掩盖正路双树漂移红灯并压制唯一健康主树 [reverse-inducement.md](reverse-inducement.md)。
+  instead: 【本地策略】中盘强队低水护盘的竞争解释必须如实归回 [multi-book-consensus-collapse.md](multi-book-consensus-collapse.md) 与 [tiered-defense-mismatch.md](tiered-defense-mismatch.md) 接受真实贝叶斯健康度检验，严禁借本卡体制 II 绕过 `DRIFT_ALERT`，并将体彩极端顺热剪刀差作为散户扎堆信号交给 [reverse-inducement.md](reverse-inducement.md) 参与 `order[0]` 平权竞选。
 ---
 
 # 战法 09：体彩单固逼平通杀与本土哨兵共振辨析型
