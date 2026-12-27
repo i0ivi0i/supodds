@@ -88,7 +88,7 @@ RETURN_TO: 执行步骤 8.5
 2. **先复用已签发凭证**：仅在本场有效 `task_id`、`ev_m1_probe` 与契约卡齐全，且阶段、快照、截止、哈希与本体版本均匹配时复用（按 `04-Worker可靠性协议.md` 核对；普通重新分析尽量刷新，不因旧卡已完结而跳过），**禁止调用总表轮询或按场重复建入口**。
 3. **验证激活本体（整批 1 次）**：`validate_semantics(workspace="{CURRENT_WORKSPACE}/.evoontology")` → 确认 `passed: true`、`errors: []` 与 `version`。
 4. **独占绑定与同步 Workload（每场串行）**：
-   - `configure_ontology_project(workspace="{CURRENT_WORKSPACE}/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "{CURRENT_WORKSPACE}/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`；
+   - `configure_ontology_project(workspace="{CURRENT_WORKSPACE}/.evoontology", replace=true, project={"schema_version": 1, "mode": "rolling_trajectory", "data_source": "{CURRENT_WORKSPACE}/data/{销售日}/{matchId}.db", "workload_source": {"type": "project_workload"}, "evaluation": {"type": "llm_judge"}, "boundary": {"strategy": "rolling_trajectory"}})`（Windows 盘符统一大写如 `D:/...`，与 `workload/questions.json` 严格一致，防 `start_ontology_task` 报不同数据源）；
    - `prepare_ontology_workload(workspace="{CURRENT_WORKSPACE}/.evoontology", questions=[{"question": "读取比赛 {matchId} 七表开球前且不晚于信息截止的非滚球变盘时序", "topics": ["比赛信息", "欧指", "亚盘", "大小球", "变盘", "阵容", "伤停"]}], supplied_only=true, include_history=false)`，取得绑定本场 `.db` 哈希的 `questions[0].id`。
 5. **启动 `task_id` 与首条身份暨固定凭证探针（`ev_m1_probe`）**：
    - `start_ontology_task(workspace="{CURRENT_WORKSPACE}/.evoontology", question_id=returned_question_id, batch_id="{销售日}_{matchId}")` 取得 `task_id`；

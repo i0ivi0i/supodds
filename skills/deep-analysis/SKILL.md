@@ -23,7 +23,7 @@ metadata: { "emoji": "📊" }
 
 ## 工位 1：接单四问与时点边界
 
-1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/sporttery_goal_line/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致。
+1. **身份核对**：M1 探针 `比赛ID`/主客队与 `work_order`（含 `matchId/league/kickoffTime/homeTeam/awayTeam/lotteryNumber/sporttery_goal_line/status/db_path/db_sha256/ontology_version/evo_task_id/evidence_cutoff_at/method_notes/prior_contract_card`）逐字一致；`sporttery_goal_line`（`±N` 或显式 `[未开盘]`）为派单必填项，漏传即退回补齐，禁因漏传静默回退外围亚盘。
 2. **七表可见**：`球队基本情况`、`欧指`、`欧指变盘`、`亚盘`、`亚盘变盘`、`大小球`、`大小球变盘` 在绑定 Task 内可读。
 3. **取数与一次绑定核对**：按 [M1工位](../post-review/references/03-巡检与Evo环境.md) 区分新资料重推与历史测试（普通重新分析尽量用新抓资料，不因旧卡已完结而跳过）；Worker 沿用 M1 签发回执在首条查询前执行一次绑定核对，使用本批阶段、快照与截止，不另定截止或自动沿用旧卡。途中开球按原证据完成，标开球后发布，不计赛前成绩。
 
@@ -33,7 +33,7 @@ metadata: { "emoji": "📊" }
 
 ### 2.1 语义接地、内联 MCP 签名与做市商核销（严禁读 `mcp/*/*.json` Schema）
 
-- **9 个 MCP 工具内联精确签名（服务、工具名与业务入参如下；使用宿主原生入口或标准 `tools/call`。`call_mcp_tool` 及下列 `ServerName`/`ToolName`/`Arguments` 外层参数名仅为宿主示例，不是必需接口；宿主服务别名须有目录或调用定义证明同一服务归属。文件读写使用宿主获准的 UTF-8 能力。严禁查看 `mcp/*/*.json`，严禁裸读 `data/conformal_calibration.jsonl` 或 `data/bayesian_tracker.jsonl` 全文）**：
+- **9 个 MCP 工具内联精确签名（服务、工具名与业务入参如下；使用宿主原生入口或标准 `tools/call`。`call_mcp_tool` 及下列 `ServerName`/`ToolName`/`Arguments` 外层参数名仅为宿主示例，不是必需接口；宿主服务别名须有目录或调用定义证明同一服务归属。文件读写使用宿主获准的 UTF-8 能力。严禁查看 `mcp/*/*.json`，严禁裸读 `data/conformal_calibration.jsonl` 或 `data/bayesian_tracker.jsonl` 全文（但通过下方 `supodds-mcp` 工具按 `cutoff_time` 因果截断调用是法定只读算力入口，隔离盲测与正式推演均须照常调用，不属禁读 `data/`）**：
   1. `ServerName="evo-semantic"`, `ToolName="browse_semantics"`, `Arguments={"workspace": "{CURRENT_WORKSPACE}/.evoontology", "query": "比赛 机构 欧指 亚盘 大小球 变盘 伤停 阵容", "version": "{ontology_version}", "limit": 6}`
   2. `ServerName="evo-semantic"`, `ToolName="resolve_ontology_task"`, `Arguments={"workspace": "{CURRENT_WORKSPACE}/.evoontology", "task_id": "{evo_task_id}", "mentions": ["<=5个概念"]}`
   3. `ServerName="evo-semantic"`, `ToolName="execute_ontology_query"`, `Arguments={"workspace": "{CURRENT_WORKSPACE}/.evoontology", "task_id": "{evo_task_id}", "event_id": "q1_{matchId}", "query": "SELECT ..."}`
