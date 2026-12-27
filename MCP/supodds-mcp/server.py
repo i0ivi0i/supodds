@@ -330,8 +330,9 @@ def infer_total_goals_tri_market(
     ou_delta_line: float = 0.0,
     ou_delta_over_late: float = 0.0,
     max_goals: int = 10,
+    primary_1x2: Optional[str] = None,
 ) -> dict:
-    """Jointly invert live 1X2 + Asian Handicap + Over/Under odds into 8-bucket Sporttery total-goal probabilities and AH-conditioned Bayesian posteriors.
+    """Jointly invert live 1X2 + Asian Handicap + Over/Under odds into 8-bucket Sporttery total-goal probabilities and AH/1X2-conditioned Bayesian posteriors.
 
     Args:
         euro_1x2: Pinnacle 1X2 decimal odds [h,d,a] (>1.0) or devigged probabilities summing to ~1.0.
@@ -341,12 +342,13 @@ def infer_total_goals_tri_market(
         ou_line: Over/Under total goals line (e.g. 2.5, 3.5, 4.25).
         ou_over_water: Over side Hong Kong net water (e.g. 0.89).
         ou_under_water: Under side Hong Kong net water (e.g. 0.99).
-        ah_verdict: Optional Sporttery handicap pick (e.g. '[-2] 让负', '[+1] 让负') to compute exact Bayesian conditional P(T=k | ah_verdict).
+        ah_verdict: Optional Sporttery handicap pick (e.g. '[-2] 让负', '[+1] 让负') or outer AH pick (e.g. '主 +0.25', '客 -0.5') to compute exact Bayesian conditional P(T=k | ah_verdict).
         ou_delta_line: Optional full-cycle O/U line shift (latest - open) for diagnostic reporting.
         ou_delta_over_late: Optional late Over water shift (delta_over_late) for diagnostic reporting.
         max_goals: Truncation grid per team (default 10).
+        primary_1x2: Optional 1X2 primary pick ('H'/'D'/'A' or '胜'/'平'/'负') to compute exact Bayesian conditional P(T=k | primary_1x2).
     """
-    return TriMarketGoalEngine.infer(
+    return _load_fresh("engines.tri_goals", "TriMarketGoalEngine").infer(
         euro_1x2=euro_1x2,
         ah_line=ah_line,
         ah_home_water=ah_home_water,
@@ -358,6 +360,7 @@ def infer_total_goals_tri_market(
         ou_delta_line=ou_delta_line,
         ou_delta_over_late=ou_delta_over_late,
         max_goals=max_goals,
+        primary_1x2=primary_1x2,
     )
 
 

@@ -30,6 +30,12 @@ PAIR_LABELS: Tuple[str, ...] = (
     "6球 / 7+球",
 )
 _SPORTTERY_AH_RE = re.compile(r"[\[\(（【]\s*([+-]\s*\d+)\s*[\]\)）】]\s*(让胜|让平|让负)")
+_OUTER_AH_RE = re.compile(r"(主队?|客队?|home|away)\s*([+-]?\s*\d+(?:\.\d+)?)", re.IGNORECASE)
+_PRIMARY_1X2_MAP: Dict[str, str] = {
+    "H": "H", "HOME": "H", "胜": "H", "主胜": "H",
+    "D": "D", "DRAW": "D", "平": "D", "平局": "D",
+    "A": "A", "AWAY": "A", "负": "A", "客胜": "A",
+}
 _GOAL_BUCKET_TOKEN_RE = re.compile(r"(7\+|7\s*球\s*\+|[0-6])(?:\s*球)?")
 
 
@@ -178,18 +184,41 @@ def _buckets_and_pairs(bucket_probs: List[float]) -> Dict[str, Any]:
 
 
 def _evaluate_ah_verdict_mask(ah_verdict: str, i: int, j: int) -> Optional[bool]:
-    """Return True if integer scoreline (i, j) satisfies Sporttery [±N]让胜/让平/让负."""
-    m_sp = _SPORTTERY_AH_RE.search(clean_str(ah_verdict))
-    if not m_sp:
+    """Return True if integer scoreline (i, j) satisfies Sporttery [±N]让胜/让平/让负 or outer AH (e.g. 主 +0.25, 客 -0.5)."""
+    text = clean_str(ah_verdict)
+    m_sp = _SPORTTERY_AH_RE.search(text)
+    if m_sp:
+        hcap = int(m_sp.group(1).replace(" ", ""))
+        sp = m_sp.group(2)
+        adj = (i + hcap) - j
+        if sp == "让胜":
+            return adj > 0
+        if sp == "让平":
+            return adj == 0
+        return adj < 0
+    m_out = _OUTER_AH_RE.search(text)
+    if m_out:
+        side = m_out.group(1).lower()
+        hcap_f = float(m_out.group(2).replace(" ", ""))
+        if side.startswith("主") or side == "home":
+            return ((i - j) + hcap_f) >= 0.0
+        return ((j - i) + hcap_f) >= 0.0
+    return None
+
+
+def _normalize_primary_1x2(raw: Optional[str]) -> Optional[str]:
+    if not raw:
         return None
-    hcap = int(m_sp.group(1).replace(" ", ""))
-    sp = m_sp.group(2)
-    adj = (i + hcap) - j
-    if sp == "让胜":
-        return adj > 0
-    if sp == "让平":
-        return adj == 0
-    return adj < 0
+    key = clean_str(raw).upper()
+    return _PRIMARY_1X2_MAP.get(key) or _PRIMARY_1X2_MAP.get(clean_str(raw))
+
+
+def _evaluate_1x2_mask(code: str, i: int, j: int) -> bool:
+    if code == "H":
+        return i > j
+    if code == "D":
+        return i == j
+    return i < j
 
 
 class TriMarketGoalEngine:
@@ -209,6 +238,7 @@ class TriMarketGoalEngine:
         ou_delta_line: float = 0.0,
         ou_delta_over_late: float = 0.0,
         max_goals: int = 10,
+        primary_1x2: Optional[str] = None,
     ) -> dict:
         """Jointly invert Pinnacle 1X2 + AH + O/U into bivariate scoring rates and conditional 8-bucket goal probabilities."""
         # 1. Resolve 1X2 probabilities (either pre-devigged probs or decimal odds via OO-EPC).
@@ -338,10 +368,10 @@ class TriMarketGoalEngine:
                 uncond_buckets[min(i + j, 7)] += mat[i][j]
         uncond_out = _buckets_and_pairs(uncond_buckets)
 
-        # 4. Exact Bayesian conditional posterior P(T = k | ah_verdict) when Sporttery ah_verdict is supplied.
+        # 4. Exact Bayesian conditional posterior P(T = k | ah_verdict) for Sporttery or outer AH verdict.
         cond_out: Optional[Dict[str, Any]] = None
         ah_verdict_clean = clean_str(ah_verdict)
-        if ah_verdict_clean and _SPORTTERY_AH_RE.search(ah_verdict_clean):
+        if ah_verdict_clean and _evaluate_ah_verdict_mask(ah_verdict_clean, 0, 0) is not None:
             cond_buckets = [0.0] * 8
             ev_prob = 0.0
             for i in range(mg + 1):
@@ -359,16 +389,45 @@ class TriMarketGoalEngine:
                     **c_summary,
                 }
 
+        # 4b. Exact Bayesian conditional posterior P(T = k | primary_1x2) when H/D/A primary is supplied.
+        cond_1x2_out: Optional[Dict[str, Any]] = None
+        p1x2_code = _normalize_primary_1x2(primary_1x2)
+        if p1x2_code is not None:
+            c1_buckets = [0.0] * 8
+            ev1_prob = 0.0
+            for i in range(mg + 1):
+                for j in range(mg + 1):
+                    if _evaluate_1x2_mask(p1x2_code, i, j):
+                        p_ij = mat[i][j]
+                        ev1_prob += p_ij
+                        c1_buckets[min(i + j, 7)] += p_ij
+            if ev1_prob > 1e-9:
+                norm_c1 = [c / ev1_prob for c in c1_buckets]
+                c1_summary = _buckets_and_pairs(norm_c1)
+                cond_1x2_out = {
+                    "primary_1x2": p1x2_code,
+                    "event_prob": round(ev1_prob, 4),
+                    **c1_summary,
+                }
+
         # 5. Summary & cross-market shift guidance (pure diagnostic, zero magic-number overrides).
-        rec_pair = cond_out["top1_pair"] if cond_out is not None else uncond_out["top1_pair"]
+        active_cond = cond_out if cond_out is not None else cond_1x2_out
+        rec_pair = active_cond["top1_pair"] if active_cond is not None else uncond_out["top1_pair"]
         mkt_baseline_for_rec = uncond_out["all_pairs"][rec_pair]
         shifted = bool(cond_out is not None and cond_out["top1_pair"] != uncond_out["top1_pair"])
-        advisory = (
-            f"AH条件后验将最优双档由市场无条件 {uncond_out['top1_pair']}({uncond_out['top1_prob']*100:.1f}%) "
-            f"修正为 {cond_out['top1_pair']}(条件{cond_out['top1_prob']*100:.1f}% / 市场基准{mkt_baseline_for_rec*100:.1f}%)"
-            if shifted and cond_out is not None
-            else f"三盘无条件与AH条件后验一致指向 {rec_pair}(市场基准{mkt_baseline_for_rec*100:.1f}%)"
-        )
+        shifted_1x2 = bool(cond_1x2_out is not None and cond_1x2_out["top1_pair"] != uncond_out["top1_pair"])
+        if shifted and cond_out is not None:
+            advisory = (
+                f"AH条件后验将最优双档由市场无条件 {uncond_out['top1_pair']}({uncond_out['top1_prob']*100:.1f}%) "
+                f"修正为 {cond_out['top1_pair']}(条件{cond_out['top1_prob']*100:.1f}% / 市场基准{mkt_baseline_for_rec*100:.1f}%)"
+            )
+        elif cond_out is None and shifted_1x2 and cond_1x2_out is not None:
+            advisory = (
+                f"1X2({p1x2_code})条件后验将最优双档由市场无条件 {uncond_out['top1_pair']}({uncond_out['top1_prob']*100:.1f}%) "
+                f"修正为 {cond_1x2_out['top1_pair']}(条件{cond_1x2_out['top1_prob']*100:.1f}% / 市场基准{mkt_baseline_for_rec*100:.1f}%)"
+            )
+        else:
+            advisory = f"三盘无条件与条件后验一致指向 {rec_pair}(市场基准{mkt_baseline_for_rec*100:.1f}%)"
 
         return {
             "status": "ok",
@@ -395,10 +454,13 @@ class TriMarketGoalEngine:
             },
             "unconditional": uncond_out,
             "conditional_on_ah": cond_out,
+            "conditional_on_1x2": cond_1x2_out,
             "recommended_summary": {
                 "unconditional_top1": uncond_out["top1_pair"],
-                "conditional_top1": cond_out["top1_pair"] if cond_out is not None else None,
+                "conditional_top1": active_cond["top1_pair"] if active_cond is not None else None,
+                "conditional_on_1x2_top1": cond_1x2_out["top1_pair"] if cond_1x2_out is not None else None,
                 "shifted_by_ah": shifted,
+                "shifted_by_1x2": shifted_1x2,
                 "market_baseline_prob": round(mkt_baseline_for_rec, 4),
                 "advisory": advisory,
             },

@@ -196,5 +196,62 @@ announce:
             self.assertEqual(res2["bayesian"]["added_count"], 0)
 
 
+    def test_outer_ah_and_primary_1x2_bayesian_conditioning(self) -> None:
+        # 1. Outer Asian Handicap (e.g. 主 -0.50) works without Sporttery [±N] line: 0-goal bucket must be strictly 0.0!
+        res_ah = _MOD.infer_total_goals_tri_market(
+            euro_1x2=[2.01, 3.60, 3.55],
+            ah_line=-0.5,
+            ah_home_water=1.02,
+            ah_away_water=0.88,
+            ou_line=2.75,
+            ou_over_water=0.82,
+            ou_under_water=1.08,
+            ah_verdict="主 -0.50",
+        )
+        self.assertEqual(res_ah["status"], "ok")
+        self.assertIsNotNone(res_ah["conditional_on_ah"])
+        self.assertEqual(res_ah["conditional_on_ah"]["buckets"]["0球"], 0.0)
+        self.assertAlmostEqual(sum(res_ah["conditional_on_ah"]["buckets"].values()), 1.0, places=3)
+
+        # 2. Low-total draw conditioning (primary_1x2='平' on O/U 2.25): all odd goal buckets must be strictly 0.0!
+        res_d = _MOD.infer_total_goals_tri_market(
+            euro_1x2=[0.3229, 0.3091, 0.3680],
+            ah_line=0.0,
+            ah_home_water=1.02,
+            ah_away_water=0.88,
+            ou_line=2.25,
+            ou_over_water=1.02,
+            ou_under_water=0.88,
+            ah_verdict="客 +0.00",
+            primary_1x2="平",
+        )
+        self.assertEqual(res_d["status"], "ok")
+        self.assertIsNotNone(res_d["conditional_on_ah"])
+        self.assertIsNotNone(res_d["conditional_on_1x2"])
+        b1x2 = res_d["conditional_on_1x2"]["buckets"]
+        self.assertEqual(b1x2["1球"], 0.0)
+        self.assertEqual(b1x2["3球"], 0.0)
+        self.assertEqual(b1x2["5球"], 0.0)
+        self.assertAlmostEqual(sum(b1x2.values()), 1.0, places=3)
+        self.assertIn(res_d["recommended_summary"]["conditional_on_1x2_top1"], ("0球 / 1球", "1球 / 2球", "2球 / 3球"))
+
+        # 3. primary_1x2 alone (no ah_verdict) populates recommended_summary.conditional_top1
+        res_only_d = _MOD.infer_total_goals_tri_market(
+            euro_1x2=[0.3229, 0.3091, 0.3680],
+            ah_line=0.0,
+            ah_home_water=1.02,
+            ah_away_water=0.88,
+            ou_line=2.25,
+            ou_over_water=1.02,
+            ou_under_water=0.88,
+            primary_1x2="D",
+        )
+        self.assertIsNone(res_only_d["conditional_on_ah"])
+        self.assertEqual(
+            res_only_d["recommended_summary"]["conditional_top1"],
+            res_only_d["conditional_on_1x2"]["top1_pair"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

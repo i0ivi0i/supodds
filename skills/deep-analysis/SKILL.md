@@ -55,7 +55,7 @@ metadata: { "emoji": "📊" }
 
 **时点凭证与一次绑定核对**：固定凭证由 [M1凭证](../post-review/references/03-巡检与Evo环境.md) 在 `ev_m1_probe` 统一验收一次（`snapshot_captured_at` 留存 M1 凭证，不再作为七查询模板参数）。Worker 在执行 Query #1 前按 M1 原回执核对一次所用值、任务与快照身份，仅将 `{evidence_cutoff_at}` 替换为带显式时区的 ISO-8601 时间；未替换 `{...}` 或错值直接在调用前退回，不另增工具调用，不另定截止或补造采集证明。源表无时区的时间按北京时间（+08:00）比较。
 
-快照采集晚于信息截止、采集回执缺失或指纹不符时，不用于历史盲测。新资料按 M1 分流重新签发；已知答案复演须标注。所有接单时间共用一个取价口径：仅用严格早于开球且不晚于信息截止的报价，亚盘、大小球同时排除滚球。
+快照采集晚于信息截止、采集回执缺失或指纹不符时，不宣称严格合规历史盲测；经 M1 历史归档探针放行的归档隔离复测（`snapshot_captured_at: null`）照常完成七表取数与推演并如实标注。通过 `evo-semantic` 对预绑定 `task_id` 执行 `browse_semantics` / `resolve_ontology_task` / `execute_ontology_query` 属官方只读取证，服务端内部事件记录不构成业务文件写入；隔离复测仅禁读 `data/` 赛果文本/旧卡与修改仓库文件，无状态及严格按 `evidence_cutoff_at` 因果截断的只读 MCP 算力（`devig_oo_epc_batch` / `conformal_predict_1x2` / `bayesian_select_playbooks` / `arbitrate_primary_1x2` / `infer_total_goals_tri_market`）与只读图谱（`graphify`）绝不泄漏当场或未来赛果，任何隔离复测与实盘均照常必跑。新资料按 M1 分流重新签发；已知答案复演须标注。所有接单时间共用一个取价口径：仅用严格早于开球且不晚于信息截止的报价，亚盘、大小球同时排除滚球。
 
 比赛状态仅用于调度和发布标注。推演不读取比分、比赛进程、赛果或滚球，不要求此类凭证。开球后采集的阵容、伤停缺赛前时点证明时不作方向依据。
 
