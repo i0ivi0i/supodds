@@ -618,10 +618,19 @@ def arbitrate_primary_1x2(**inputs):
         policy = dict(weights={}, reason='NO_PUBLICATION')
     if not policy.get('weights'):
         top_order, top_market = inputs['evidence']['order'][0], _top(inputs['market_probs'])
+        extra = {}
         if top_order == 'D' and top_market != 'D':
-            candidates = {**candidates, 'calibrated_draw': _calibrated_draw_snapshot(inputs, state_path)}
+            extra['calibrated_draw'] = _calibrated_draw_snapshot(inputs, state_path)
         elif top_order in ('H', 'A') and top_order != top_market:
-            candidates = {**candidates, 'calibrated_underdog': _calibrated_underdog_snapshot(inputs, top_order, state_path)}
+            extra['calibrated_underdog'] = _calibrated_underdog_snapshot(inputs, top_order, state_path)
+        elif top_order == top_market:
+            if top_market != 'D':
+                extra['calibrated_draw'] = _calibrated_draw_snapshot(inputs, state_path)
+            if top_market in ('H', 'A'):
+                dog_side = 'H' if top_market == 'A' else 'A'
+                extra['calibrated_underdog'] = _calibrated_underdog_snapshot(inputs, dog_side, state_path)
+        if extra:
+            candidates = {**candidates, **extra}
     return decide(inputs, candidates, policy, purpose='production')
 
 

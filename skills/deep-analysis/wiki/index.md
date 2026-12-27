@@ -53,10 +53,11 @@ description: 足球庄家做市精算、欧亚大小球跨市场定价、11张�
 * [路由 3：均势退守/停在平半(含VA重叠锁平通道0)或平手(含平手0.0均势<42%配大小球截面压小水差[同刻大水-小水ou_water_cooling>=0.12&ou_under<=0.85]与体彩压平/领先池背离)、或极致小球主动退盘(ou_line<=2.0&ou_line_shift<0配平赔<=3.15+VA翻平，含0.0升-0.25)、或半球临界(<=50.5%/反抽水<50%且热门低水<=1/7)配小球锁死或去热自洽压平](playbooks/draw-compression-lock.md) - 核对[让球结算](features/handicap-tier-taxonomy.md)、大小球和三端去水概率。累计概率校准见 [CORP](evaluation/corp-calibration-decomposition.md)。
 * [路由 4：热门深让高水或退盘，平博反抽且大小球走高，或深盘退档挂表观低水配尖锐领跌(lead_lag_gap<=-2pp)+平涨+大小球满水压小(ou_water_cooling>=0.15)四重撤防，或退档至中浅盘(|h|<=0.5且非超紧杀水gap>-0.05)配全周期欧指深跌(<=-4pp)+近3h续跌(<=-1pp)+尖锐领跌(<=-1pp)+大小球退盘压小时序黑马侵蚀](playbooks/false-favorite-trap.md) - 核对[条件性赔付敞口](features/bookmaker-io-and-biases.md)、[Lu & Lyu (2020) 时序黑马检测](evaluation/lu-2020-stommer-2023-tables.md)及[让球与大小球背离](playbooks/ou-handicap-divergence.md)。
 * [路由 5：深让与偏低大小球预期并存](playbooks/ou-handicap-divergence.md) - 按[总进球、净胜球与比分相容性](features/goal-processes-skellam.md)核查一球小胜、平局与大胜各端。
-* [路由 6：跳深盘挂高水、高平赔抬升或热门拥挤真空，或浅盘(|h|<=0.25未升)走两头对称反杀(高平赔>=3.60+开放大球>=3.0+欧指热跌受涨+体彩顺热剪刀差+VA反转受让方第一)](playbooks/deep-water-resistance.md) - 用大小球和受让方防守检验冷平解释；低赔热门拥挤配高赔筹码真空与浅盘走两头对称反杀见[高赔真空冷门](playbooks/reverse-inducement.md)，按[赔付敞口](features/bookmaker-io-and-biases.md)核实调水 θ 与注码假设。
-* [路由 7：体彩普通胜平负未开售或零售去水概率分歧](playbooks/crushing-vig-suppression.md) - 核对[外围欧亚折算与时序](playbooks/multi-book-consensus-collapse.md)及[跨机构共识](features/consensus-and-mispricing-arbitrage.md)。
-* [路由 8：公开伤停后亚盘反升或守深盘低水](playbooks/tiered-defense-mismatch.md) - 核对[消息时点、首发与替补](features/lineup-bayesian-dynamics.md)及多家主盘变化。
-* [路由 9：商业降赔、标杆平稳而亚盘末段升水](features/de-vigging-oo-epc.md) - 用本地跨机构算子对照去水方向与亚盘时序。复核方法见[评估与原典证据](evaluation/index.md)。
+* [路由 6：跳深盘挂高水、高平赔抬升或热门拥挤阻力](playbooks/deep-water-resistance.md) - 用大小球和受让方防守检验冷平与受让独赢竞争解释。
+* [路由 7：高赔筹码真空、强队低水烟雾弹，或浅盘未升走两头对称反杀（`|h|<=0.25` 退/卡盘 + 高平赔 + 开放大球 + 欧指热跌受涨 + 体彩顺热剪刀差 + VA 反转受让方第一）](playbooks/reverse-inducement.md) - 按[赔付敞口](features/bookmaker-io-and-biases.md)核实调水 θ、零售扎堆与注码假设，避免浅盘/强队表观低水漏传本树。
+* [路由 8：体彩普通胜平负未开售或零售去水概率分歧](playbooks/crushing-vig-suppression.md) - 核对[外围欧亚折算与时序](playbooks/multi-book-consensus-collapse.md)及[跨机构共识](features/consensus-and-mispricing-arbitrage.md)。
+* [路由 9：公开伤停后亚盘反升或守深盘低水](playbooks/tiered-defense-mismatch.md) - 核对[消息时点、首发与替补](features/lineup-bayesian-dynamics.md)及多家主盘变化。
+* [路由 10：商业降赔、标杆平稳而亚盘末段升水](features/de-vigging-oo-epc.md) - 用本地跨机构算子对照去水方向与亚盘时序。复核方法见[评估与原典证据](evaluation/index.md)。
 
 ## 四、待验证池（OKF draft）
 
