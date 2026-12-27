@@ -464,3 +464,38 @@ def test_v3_calibrated_draw_consensus_passes_pack_and_handoff():
     record = dict(tool='arbitrate_primary_1x2', call_id=payload['decision']['arbiter_call_id'],
                   arguments=x, result=res, received_at='2026-11-15T13:25:00Z')
     assert _PACK.verify_handoff(doc, record)['status'] == 'verified'
+
+
+def test_v3_alt_flip_qualified_populates_calibrated_underdog_when_order_keeps_favorite(monkeypatch):
+    payload = _make_valid_payload()
+    payload['market_vector']['tri_market_features'].update(
+        ah_line_latest=0.25, ah_line_shift=0.0, ah_unchanged=False,
+        ah_fav_low_water_count=7, n_ah_books=7, ah_fair_water_gap=-0.059,
+        draw_odds_top5=3.75, ou_line=3.25,
+        delta_p_fav_full=-0.0267, delta_p_home_full=0.0218, delta_p_away_full=-0.0267,
+        sporttery_scissors_gap=0.0352,
+    )
+    x = _arbiter_arguments(payload)
+    x['market_probs'] = [0.2953, 0.2515, 0.4532]
+    x['evidence']['order'] = ['A', 'H', 'D']
+    x['evidence']['cases']['H'].update(
+        falsified=False, refs=['euro', 'ah', 'ou'],
+        over='D', why_over='主胜全周期增幅高于平局', swap_if='平赔跌破3.40',
+    )
+    x['evidence']['cases']['D'].pop('over', None)
+    x['evidence']['cases']['D'].pop('why_over', None)
+    x['evidence']['cases']['D'].pop('swap_if', None)
+    x['evidence']['abandonment_refs'] = []
+    x['market_features'].update(payload['market_vector']['tri_market_features'])
+    monkeypatch.setattr(arbiter, '_calibrated_underdog_snapshot', lambda _x, side, _p: {
+        'available': True, 'n_cal': 123, 'side': side, 'va_top1_class': side,
+        'va_probs': [0.3531, 0.3328, 0.3141], 'va_ok': True,
+    })
+    monkeypatch.setattr(arbiter, '_calibrated_draw_snapshot', lambda _x, _p: {
+        'available': True, 'n_cal': 123, 'consensus_ok': False,
+    })
+    res = arbiter.arbitrate_primary_1x2(**x)
+    assert res['status'] == 'verified'
+    assert res['recommended_primary'] == 'A'
+    assert res['flipped_from_market'] is False
+    assert {'side': 'H', 'reason': 'CALIBRATED_UNDERDOG_REVERSAL'} in res['alt_flip_qualified']
