@@ -58,6 +58,9 @@ not:
 - term: 【论文边界】把已为盘赔消化的公开伤停再作主观重复扣分，或把同一伤停/对位从主客两端各扣一次（Double Counting）
   why: Liang (2026, p. 8) 因果归属账本（Causal-Ownership Ledger）要求同一伤停/战术机制仅归唯一归属方记账一次，避免先按盘赔位移计一次、再按伤停叙事重复扣分将概率推离公允终盘。
   instead: 【本地策略】先核对消息首次可见时点与盘赔位移确认是否已消化，同一伤停机制只计归属方一次，再以三端盘赔对质裁决（参见 [lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)）。
+- term: 【本地策略】本卡处于 `DRIFT_ALERT`（同桶跑输市场基准）时，仍借“低水+大球=伤停已消化”强压 `HEALTHY` 冷门主树（如 [reverse-inducement](reverse-inducement.md)），忽视强队低水烟雾弹风险
+  why: 当庄家借“强队低水 + 大球 + 极端高平赔”制造大众极端扎堆（高体彩剪刀差）时，低水本身正是诱上烟雾弹；样本外贝叶斯漂移与 Venn-Abers 大幅砍热抬平已实证该区间强队被系统性高估。
+  instead: 【本地策略】本卡处于 `DRIFT_ALERT` 且 `Venn-Abers` 显著下修热门概率、抬升平局并触发 `Mondrian` 平局预警时，严禁以“伤停已消化”一票否决 [reverse-inducement](reverse-inducement.md) 的冷平/受让首选资格；须如实评估门将/核心防线减员及临盘抬水异动，与 `HEALTHY` 冷门主树平权对质。
 ---
 
 # 战法 04：低水深盘超额设防型（伤停逆势死卡门槛）
@@ -149,6 +152,7 @@ $$Z_{\text{lineup}} = \frac{\Delta \ell_{\text{actual}}(W_4 \to W_5) - \mathbb{E
 - 【本地策略】**临盘防线反向线索**：若临盘平博与皇冠退盘降档并将贴水推高至 $\ge1.00$，将其作为不利于持续低水设防解释的线索；再核对欧指去水概率、大小球和机构持续性，不据此单独断言资金意图。
 - 【本地策略】**空心造势竞争解释**：严重伤停与逆势升深盘、高水或欧指滞涨分歧并存时，检查是否存在空心造势解释；在胜平负、亚盘结算及大小球证据未支持穿盘前，不把优势方穿盘列为无条件结论。
 - 【本地策略】**大小球退档萎缩证伪**：若亚盘虽维持低水但大小球在临盘跌破 `2.25` 球且大球高水，需防范优势方仅以 `1:0` 经济型小胜收场（此时深盘 `-1.25/-1.5` 无法打穿，应退守独赢或让平，参见 [ou-handicap-divergence](ou-handicap-divergence.md)）。
+- 【本地策略】**强队低水烟雾弹反审（贝叶斯漂移 + VA 砍热抬平共振）**：当本卡处于 `DRIFT_ALERT`、而对立冷门树（如 [reverse-inducement](reverse-inducement.md)）居 `HEALTHY` 正超额主树，且 `Venn-Abers` 显著砍低热门概率并大幅抬升平局（叠加 `Mondrian` 预警与高体彩剪刀差/高平赔真空）时，低水极可能是庄家吸引大众扎堆的“强队烟雾弹”而非真实设防——此时严禁以本卡强压健康冷门树，必须将冷平/受让平权纳入 `order[0]` 裁决。
 - 【本地策略】**平博欧指与亚盘背离线索**：若商业亚盘贴出 `0.82` 低水，但平博去水胜率在临盘 6 小时下跌（$\Delta \pi_{\text{pin}} \le -1.5\%$）且平博亚盘维持 `0.98+` 高水，可把商业庄单边诱上列为竞争解释；仍须对照其他机构、大小球与三项胜平负，不把平博单一指标作为唯一裁决依据。
 - **关联概念与战法**：[de-vigging-oo-epc](../features/de-vigging-oo-epc.md)、[odds-timeseries-dynamics](../features/odds-timeseries-dynamics.md)、[asian-handicap-euro-mapping](../features/asian-handicap-euro-mapping.md)、[handicap-tier-taxonomy](../features/handicap-tier-taxonomy.md)、[bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)、[goal-processes-skellam](../features/goal-processes-skellam.md)、[lineup-bayesian-dynamics](../features/lineup-bayesian-dynamics.md)、[corp-calibration-decomposition](../evaluation/corp-calibration-decomposition.md)、[regime-drift-cpa-eprocess](../evaluation/regime-drift-cpa-eprocess.md)、[head-fake](head-fake.md)、[deep-water-resistance](deep-water-resistance.md)。
 

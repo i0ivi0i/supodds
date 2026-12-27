@@ -1342,6 +1342,17 @@ class TestGate6bPlaybookPreconditionsAndU8Contract(unittest.TestCase):
         doc_ok = yaml.safe_load(yaml_ok or "")
         self.assertEqual(doc_ok["announce"]["memory_summary"]["wiki_scan"]["drift_alert_ids"], ["playbooks/head-fake.md"])
 
+        # AE7c-4: When ZERO healthy playbooks exist, soft-downweighted DRIFT_ALERT primary passes without starvation
+        p_soft = _make_valid_payload()
+        p_soft["wiki_hits"] = [h for h in p_soft["wiki_hits"] if h["role"] == "primary"]
+        p_soft["wiki_scan"]["drift_alert_ids"] = ["playbooks/draw-compression-lock.md"]
+        p_soft["wiki_scan"]["conflict_winner"] = "primary"
+        rcpt_soft, yaml_soft, _, errs_soft = _PACK.pack_payload(p_soft, repo_root=_REPO_ROOT)
+        self.assertEqual(errs_soft, [])
+        self.assertIsNotNone(rcpt_soft)
+        doc_soft = yaml.safe_load(yaml_soft or "")
+        self.assertEqual(doc_soft["announce"]["memory_summary"]["wiki_scan"]["drift_alert_ids"], ["playbooks/draw-compression-lock.md"])
+
     def test_precondition_gate6_advisory_lookup_and_gate7_va_residual_consistency(self) -> None:
         # 1. matched=2 + advisory_lookup + valid context_bucket passes
         p_adv = _make_valid_payload()

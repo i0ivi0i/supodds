@@ -542,13 +542,20 @@ class ConformalEngine:
         if read_err is not None:
             return {"status": "error", "algorithm": "LAC-Mondrian-ACI-VA", "error": read_err}
 
-        # Legacy callers supply the market score. Never pool residuals or combine model versions.
+        # Raw OO-EPC market probabilities are strategy-version invariant; pool causal market rows
+        # across legacy and versioned streams (deduplicated per match_id), never pooling residuals.
         market_rows = [r for r in all_rows if cls._stream(r)[0] == "market"
                        and (not cls._stream(r)[1] or cls._valid_score(r))]
         causal_all = cls._filter_causal(market_rows, cutoff_dt, cutoff_sales_date)
-        if causal_all:
-            stream = cls._stream(causal_all[-1])
-            causal_all = [r for r in causal_all if cls._stream(r) == stream]
+        by_match: Dict[str, Dict[str, Any]] = {}
+        for row in causal_all:
+            mid = clean_str(row.get("match_id"))
+            if not mid:
+                continue
+            prev = by_match.get(mid)
+            if prev is None or (not cls._stream(prev)[1] and cls._stream(row)[1]):
+                by_match[mid] = row
+        causal_all = sorted(by_match.values(), key=cls.sort_key)
         causal_rows = causal_all[-win_cap:]
         n_cal = len(causal_rows)
 

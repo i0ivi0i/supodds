@@ -726,7 +726,8 @@ def enforce_playbook_preconditions(
             "Supply the matching production decision with independent evidence and verified flip justification.",
         )
 
-    # Check 3: DRIFT_ALERT playbooks cannot hold role=='primary' or win conflict_winner over healthy playbooks
+    # Check 3: DRIFT_ALERT Bayesian soft-downweight guard — cannot override HEALTHY playbooks,
+    # but when zero HEALTHY playbooks exist in wiki_hits, allow soft-downweighted primary without starvation.
     drift_norm_set = {_normalize_playbook_id(x) for x in drift_alert_ids if _normalize_playbook_id(x)}
     if drift_norm_set:
         offending: List[str] = []
@@ -735,6 +736,7 @@ def enforce_playbook_preconditions(
                 if _normalize_playbook_id(reason) in drift_norm_set:
                     offending.append(f"primary_arbiter={reason}")
         healthy_pages: List[str] = []
+        drift_primary_pages: List[str] = []
         residual_pages: List[str] = []
         for h in wiki_hits:
             pg = _clean_str(h.get("page"))
@@ -743,28 +745,31 @@ def enforce_playbook_preconditions(
             if pnorm and pnorm not in drift_norm_set:
                 healthy_pages.append(pg)
             if role == "primary" and pnorm in drift_norm_set:
-                offending.append(f"wiki_hits[primary]={pg}")
+                drift_primary_pages.append(pg)
             elif role == "residual" and pnorm:
                 residual_pages.append(pg)
 
-        cw_raw = _clean_str(wiki_scan.get("conflict_winner"))
-        cw_norm = _normalize_playbook_id(cw_raw)
-        if cw_norm in drift_norm_set:
-            offending.append(f"conflict_winner={cw_raw}")
-        elif cw_raw.lower() == "residual" and healthy_pages:
-            res_sel_raw = _clean_str(wiki_scan.get("residual_selected"))
-            res_cands = [*residual_pages, *([res_sel_raw] if res_sel_raw else [])]
-            for rc in res_cands:
-                if _normalize_playbook_id(rc) in drift_norm_set:
-                    offending.append(f"conflict_winner=residual({rc})")
-                    break
+        if healthy_pages:
+            for pg in drift_primary_pages:
+                offending.append(f"wiki_hits[primary]={pg}")
+            cw_raw = _clean_str(wiki_scan.get("conflict_winner"))
+            cw_norm = _normalize_playbook_id(cw_raw)
+            if cw_norm in drift_norm_set:
+                offending.append(f"conflict_winner={cw_raw}")
+            elif cw_raw.lower() == "residual":
+                res_sel_raw = _clean_str(wiki_scan.get("residual_selected"))
+                res_cands = [*residual_pages, *([res_sel_raw] if res_sel_raw else [])]
+                for rc in res_cands:
+                    if _normalize_playbook_id(rc) in drift_norm_set:
+                        offending.append(f"conflict_winner=residual({rc})")
+                        break
 
         if offending:
             add_err(
                 "wiki_scan.drift_alert_ids",
                 "DRIFT_ALERT_OVERRIDE_FORBIDDEN",
-                f"DRIFT_ALERT playbook(s) cannot serve as role='primary' or win conflict_winner: {', '.join(dict.fromkeys(offending))}.",
-                "Demote DRIFT_ALERT playbooks out of role='primary' and conflict_winner in favor of a non-drift HEALTHY playbook.",
+                f"DRIFT_ALERT playbook(s) cannot override HEALTHY playbooks or flip_reason_codes: {', '.join(dict.fromkeys(offending))}.",
+                "Demote DRIFT_ALERT playbooks below non-drift HEALTHY playbooks; soft-downweighted primary is only permitted when no HEALTHY playbook is present.",
             )
 
     # Check 5: explicit counterproof gate when keeping market_top1 despite non-empty alt_flip_qualified

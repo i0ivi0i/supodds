@@ -8,7 +8,7 @@ tags:
 - zero-zero-sweep
 - full-water-bait
 status: stable
-stale_after: '2027-01-13T02:35:21Z'
+stale_after: '2027-01-17T02:14:56Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-06T02:45:00Z'
@@ -19,6 +19,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-23T02:35:21Z'
   method: 样本外采纳台账赛后同步核对（改写后采纳样本 3 场，累计采纳 9 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-27T02:14:56Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 4 场，累计采纳 10 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: winkelmann_2026_anomaly
   resource: https://arxiv.org/abs/2605.30209v2
@@ -38,11 +41,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 9
-  last_modified: '2026-12-22T13:14:00Z'
+  usage_count: 10
+  last_modified: '2026-12-26T12:05:39Z'
 usage_window:
   from: '2026-11-26T12:39:22Z'
-  to: '2026-12-22T13:14:00Z'
+  to: '2026-12-26T12:05:39Z'
 not:
 - term: 【本地策略】强队升盘后临盘平博与皇冠将上盘贴水大幅压至 <=0.85 超低水且大球低水共振
   why: 【本地策略】做市商在升盘后用超低水封死穿盘赔付，属于真实实力升盘防穿而非满水悬空假摔。
@@ -91,10 +94,10 @@ not:
 
 ## 二、盘赔微观指纹
 
-1. 【本地策略】**跳档满水悬空**：
-   - 【本地策略】亚盘中盘跨档强升（$\Delta_{\text{surge}}$ 跳档），但上盘贴水始终悬在 $\ge 1.05$ 满水，临盘拒绝杀水（或临盘闪退回原盘位）。若同期叠加全网大小球反向走冷（退档或大球升水至 $\ge 0.98$），按 [大小球卡口诱空型 §二 #4 / §三](ou-handicap-divergence.md) 执行「禁让胜 + 单场信心封顶中 + 受让下盘防线」硬约束。
-2. 【本地策略】**平赔极端虚顶**：
-   - 【本地策略】平博与主流商业庄平赔同步推高至 `3.80 ~ 4.30+`，但受让方下盘防守数据硬朗、强队阵地战破密防效率低下。
+1. 【本地策略】**跳档满水悬空（含中盘 `-0.5→-0.75` 与深盘 `-0.75→-1.0+`）**：
+   - 【本地策略】亚盘借公开利好/对手伤停题材跨档强升（$\Delta_{\text{surge}}$ 跳档），但升盘后主流亚盘热门端**零低水（`0/7` 低水）、持续悬于 `>=1.02–1.07+` 满水、受让端全网压死 `<=0.85` 极低水**，临盘拒绝杀水（平博甚至继续抬水）或闪退回原盘位。若同期叠加大小球拒不配合（冲高被打回 `<=2.25` 或全网走冷），按 [大小球卡口诱空型 §二 #4 / §三](ou-handicap-divergence.md) 执行反向撕裂约束，**严禁仅因中盘 `-0.75` 未达 `-1.0` 或 `w_actual < w_fair` 幻觉而自我排伪**。
+2. 【本地策略】**平赔虚顶与亚洲哨兵暗护受让（反 `3.80` 死尺子）**：
+   - 【本地策略】平赔处于 `3.45–4.30+` 高悬区即构成筹码驱赶线索（**严禁拿 `平赔 < 3.80` 作死尺子否决本卡**）；当亚洲锐利哨兵（如澳彩欧指受让方独赢显著压低于平博/皇冠同行，同时澳彩亚盘受让端挂 `<=0.80` 极低水）暗护受让方、且欧洲商业零售端单边追捧热门（`lead_lag_gap <= 0`、`sporttery_scissors_gap > 0`）时，说明做市商不仅防范冷平、更直接设防**受让方反击爆冷独赢**。
 
 ---
 
@@ -125,7 +128,7 @@ not:
 
 ## 四、落槌与次选防线
 
-- 【本地策略】**胜平负落槌**：将平赔 $\ge 3.90$ 作为报价线索，结合欧亚时序、大小球与受让方防守完成三端对质。若平局证据相对占优，可将**【平】（高倍冷平）**列为首选或次选，并说明竞争解释（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
+- 【本地策略】**胜平负落槌（冷平 vs 受让独赢对称分叉）**：结合欧亚时序、大小球拒配合及受让端极低水完成三端对称对质——当本卡居贝叶斯 `HEALTHY` 正超额主树且触发跨档零低水满水空壳时，**严禁被负超额残差树以“1:0 经济小胜”直接压回热门**；若受让端获亚洲哨兵显性压低独赢赔率与极低受让水（`<=0.80`）、商业追热而尖锐滞后/抬水，须将**【受让独赢】与【平】平权纳入首选竞选**（参见 [de-vigging-oo-epc](../features/de-vigging-oo-epc.md) 与 [bookmaker-io-and-biases](../features/bookmaker-io-and-biases.md)）；
 - 【本地策略】**让球防线**：比较受让方 `+1` 让胜/让负（下盘全赢）与其他净胜球结算情景，整体证据支持时可列为候选防线；
 - 【本地策略】**比分参考**：重点防范 `0:0`、`1:1` 闷平（结合 [goal-processes-skellam](../features/goal-processes-skellam.md) 核查 Dixon-Coles 低比分增强效应与负二项零进球厚尾）。
 

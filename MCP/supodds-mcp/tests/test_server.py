@@ -212,6 +212,39 @@ class TestConformalEngine(unittest.TestCase):
             self.assertEqual(result["n_cal"], 21)
             self.assertFalse(result["venn_abers"]["va_primary_feedback_eligible"])
 
+    def test_predict_1x2_pools_legacy_and_versioned_market_streams_only(self) -> None:
+        engine = _MOD.ConformalEngine
+        legacy_rows = self._make_records(45)
+        for i, r in enumerate(legacy_rows):
+            r["match_id"] = f"legacy_{i}"
+        v3_market = self._oos_rows(10, "market")
+        for i, r in enumerate(v3_market):
+            dt = datetime(2026, 12, 1 + i, 18, 0, tzinfo=timezone(timedelta(hours=8)))
+            r["match_id"] = f"v3_{i}"
+            r["strategy_version"] = "primary-1x2-v3"
+            r["sales_date"] = dt.strftime("%Y-%m-%d")
+            r["kickoff_at"] = dt.isoformat()
+            r["cutoff_time"] = (dt - timedelta(hours=3)).isoformat()
+            r["result_available_at"] = (dt + timedelta(hours=2)).isoformat()
+        v3_resid = self._oos_rows(10, "residual")
+        for i, r in enumerate(v3_resid):
+            dt = datetime(2026, 12, 1 + i, 18, 0, tzinfo=timezone(timedelta(hours=8)))
+            r["match_id"] = f"res_{i}"
+            r["strategy_version"] = "primary-1x2-v3"
+            r["sales_date"] = dt.strftime("%Y-%m-%d")
+            r["kickoff_at"] = dt.isoformat()
+            r["cutoff_time"] = (dt - timedelta(hours=3)).isoformat()
+            r["result_available_at"] = (dt + timedelta(hours=2)).isoformat()
+        # Duplicate match_id across legacy and v3 must deduplicate to 1 match
+        dup_v3 = dict(v3_market[0], match_id="legacy_0")
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "cal.jsonl"
+            engine.record_outcomes(legacy_rows + v3_market + [dup_v3] + v3_resid, str(ledger))
+            res = engine.predict_1x2([0.45, 0.28, 0.27], "2026-12-20T12:00:00+08:00", ledger_path=str(ledger))
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(res["n_cal"], 55)
+            self.assertEqual(res["venn_abers"]["status"], "ok")
+
     def test_bootstrap_preserves_clocks_and_oos_streams(self) -> None:
         from unittest.mock import patch
 

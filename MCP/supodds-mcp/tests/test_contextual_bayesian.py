@@ -149,6 +149,30 @@ class TestContextualBayesianExploration(unittest.TestCase):
         self.assertFalse(engine.bma_candidate(trees, invalid, cutoff, "s1")["available"])
         self.assertFalse(engine.bma_candidate([dict(trees[0], evidence_ref={})], rows, cutoff, "s1")["available"])
 
+    def test_bma_soft_downweights_drifted_playbook_with_positive_local_edge(self) -> None:
+        from engines import BayesianTrackerEngine as engine
+        cutoff = "2026-12-01T12:00:00+08:00"
+        trees = [
+            dict(entity_id="playbooks/alpha.md", direction="D", applicable=True,
+                 falsified=False, evidence_ref="alpha", version="v1", context_bucket="top5:mid"),
+            dict(entity_id="playbooks/local-star.md", direction="D", applicable=True,
+                 falsified=False, evidence_ref="local", version="v1", context_bucket="top5:mid"),
+        ]
+        # alpha is HEALTHY; local-star drifted globally in other_domestic:deep but has strong positive edge in top5:mid
+        rows = [dict(r, direction="平", strategy_version="s1", playbook_version="v1")
+                for r in self._make_ctx_obs("playbooks/alpha.md", [1] * 8 + [0, 1], p_baseline=0.5, context_bucket="top5:mid")]
+        rows += [dict(r, direction="平", strategy_version="s1", playbook_version="v1")
+                 for r in self._make_ctx_obs("playbooks/local-star.md", [1] * 8, p_baseline=0.45, start_id=3991000, context_bucket="top5:mid")]
+        rows += [dict(r, direction="平", strategy_version="s1", playbook_version="v1")
+                 for r in self._make_ctx_obs("playbooks/local-star.md", [0] * 10, p_baseline=0.70, start_id=3992000, start_dt=datetime(2026, 11, 15, 20, 0, tzinfo=timezone(timedelta(hours=8))), context_bucket="other_domestic:deep")]
+        cand = engine.bma_candidate(trees, rows, cutoff, "s1")
+        self.assertTrue(cand["available"])
+        d_local = cand["diagnostics"][1]
+        self.assertEqual(d_local["reason"], "DRIFT_ALERT_SOFT")
+        self.assertGreater(d_local["weight"], 0.0)
+        self.assertLess(d_local["drift_weight"], 0.25)
+        self.assertLess(d_local["weight"], cand["diagnostics"][0]["weight"])
+
     def test_bma_embargo_requires_result_clock(self) -> None:
         from engines import BayesianTrackerEngine as engine
         cutoff = datetime.fromisoformat("2026-12-01T12:00:00+08:00")
@@ -404,15 +428,19 @@ class TestContextualBayesianExploration(unittest.TestCase):
             by_id = {c["entity_id"]: c for c in sel["candidates"]}
             self.assertEqual(by_id["playbooks/tree-c.md"]["advisory_status_global"], "DRIFT_ALERT")
             self.assertEqual(by_id["playbooks/tree-b.md"]["advisory_status_global"], "HEALTHY")
-            self.assertGreater(by_id["playbooks/tree-c.md"]["ucb_excess"], by_id["playbooks/tree-b.md"]["ucb_excess"])
+            # Continuous e-process reliability r = 2 / (1 + cusum_drift_e) softly attenuates tree-c below healthy tree-b
+            self.assertLess(by_id["playbooks/tree-c.md"]["drift_weight"], 0.25)
+            self.assertLess(by_id["playbooks/tree-c.md"]["ucb_excess"], by_id["playbooks/tree-b.md"]["ucb_excess"])
             self.assertEqual(sel["primary_seat"], "playbooks/tree-a.md")
+            self.assertFalse(sel["primary_soft_downweighted"])
+            self.assertFalse(sel["residual_soft_downweighted"])
             # Draft H1 must NOT hijack residual_seat when healthy non-draft playbooks exist!
             self.assertEqual(sel["residual_seat"], "playbooks/tree-b.md")
             self.assertIn("H1", sel["shadow_candidates"])
             self.assertIn("playbooks/tree-c.md", sel["shadow_candidates"])
             self.assertTrue(sel["exploration_triggered"])
 
-            # Without H1, tree-c STILL beats tree-b on ucb_excess yet tree-b MUST win residual_seat
+            # Without H1, healthy tree-b still wins residual_seat over soft-downweighted tree-c
             sel_no_h1 = _MOD.bayesian_select_playbooks(
                 candidate_ids=["playbooks/tree-c.md", "playbooks/tree-b.md", "playbooks/tree-a.md"],
                 context_bucket="top5:mid",
@@ -423,7 +451,7 @@ class TestContextualBayesianExploration(unittest.TestCase):
             self.assertEqual(sel_no_h1["residual_seat"], "playbooks/tree-b.md")
             self.assertEqual(sel_no_h1["shadow_candidates"], ["playbooks/tree-c.md"])
 
-            # Drifted challengers remain diagnostic-only even without a healthy alternative.
+            # Without a healthy alternative, drifted challenger fills residual_seat with explicit soft-downweight flag (no starvation).
             sel_fallback = _MOD.bayesian_select_playbooks(
                 candidate_ids=["playbooks/tree-a.md", "playbooks/tree-c.md"],
                 context_bucket="top5:mid",
@@ -431,8 +459,10 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 ledger_path=str(ledger),
                 mode="bayes_ucb",
             )
-            self.assertIsNone(sel_fallback["residual_seat"])
-            self.assertEqual(sel_fallback["shadow_candidates"], ["playbooks/tree-c.md"])
+            self.assertEqual(sel_fallback["drift_policy"], "bayesian_soft_downweight")
+            self.assertEqual(sel_fallback["residual_seat"], "playbooks/tree-c.md")
+            self.assertTrue(sel_fallback["residual_soft_downweighted"])
+            self.assertEqual(sel_fallback["shadow_candidates"], [])
             self.assertFalse(sel_fallback["exploration_triggered"])
 
     def test_ae3_seeded_contextual_ts_determinism_and_input_validation(self) -> None:
@@ -1230,8 +1260,12 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 mode="bayes_ucb",
             )
             self.assertEqual(res_all_alert["status"], "ok")
-            self.assertIsNone(res_all_alert["primary_seat"])
-            self.assertIsNone(res_all_alert["residual_seat"])
+            self.assertEqual(res_all_alert["drift_policy"], "bayesian_soft_downweight")
+            self.assertTrue(res_all_alert["primary_soft_downweighted"])
+            self.assertTrue(res_all_alert["residual_soft_downweighted"])
+            self.assertIn(res_all_alert["primary_seat"], ("playbooks/head-fake.md", "playbooks/false-favorite-trap.md"))
+            self.assertIn(res_all_alert["residual_seat"], ("playbooks/head-fake.md", "playbooks/false-favorite-trap.md"))
+            self.assertNotEqual(res_all_alert["primary_seat"], res_all_alert["residual_seat"])
             self.assertCountEqual(res_all_alert["drift_alert_ids"], ["playbooks/head-fake.md", "playbooks/false-favorite-trap.md"])
 
             # 3. Warm bucket takeover once healthy candidate reaches n_context >= 3

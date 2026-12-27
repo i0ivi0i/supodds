@@ -48,9 +48,9 @@ not:
   - term: 将本概念的二元分叉写成固定阈值或硬编码权重
     why: 写死魔数会退化为刻舟求剑；不同联赛阶段与赔率水位下偏移幅度需随真实赛前样本严格因果更新。
     instead: "由 supodds-mcp 在真实赛前时钟与 3 小时隔离窗口内，用嵌套交叉验证 L2 先验偏移逻辑回归动态估计参数并仅在因果 OOS Brier 与 Log-Loss 双优时启用。"
-  - term: 在 nonfav_fork.fork_lean 或 Venn-Abers 已指向平局时，仅凭 ah_flat=false 或轻度负向 flow_diff（如 -1pp 至 -4pp）人工二次手算翻向受让独赢
-    why: 真实冷门样本中平局基率本就偏高（正截距 α>0），ah_flat=false 仅代表“不叠加死卡平局红利”，而轻度负向 flow_diff 在连续模型中仅贡献不到 1pp 的微调；人工将其当作翻盘开关会造成严重的双重计算并误杀平局。
-    instead: "严格尊重 nonfav_fork 输出的连续条件概率与 Venn-Abers 校准支配关系；仅当受让独赢在市场条件基准或 VA 校准本就占优、或临盘近 3h 尖锐资金持续主攻受让独赢且无 VA 平局支配时，才将受让独赢置于平局之前。"
+  - term: 在 nonfav_fork.fork_lean 或 Venn-Abers 已指向平局时，既不加审辨就凭单一 `ah_flat=false` 二次手算乱翻，也反过来把 1 维平博 VA/nonfav_fork 当成一票否决高赔受让独赢的死尺子
+    why: 两端都是误区：① 真实冷门样本中平局基率偏高，单凭 `ah_flat=false` 或轻度负向 `flow_diff` 无跨盘支撑就手算翻盘会造成双重计算误杀平局；② 但 `VA` 与回退态 `nonfav_fork` 本质仅是**平博 1 维原始欧赔先验**，完全看不见亚盘满水空壳、受让极低水保护与澳彩等亚洲锐利哨兵独压受让的跨市场信息——高赔受让方在 1 维平博先验上天然低于平局，若写成“有 VA 平局支配就禁选受让独赢”等于永久封死高赔冷门爆冷。
+    instead: "将 `nonfav_fork` 与 `VA` 视为单源条件参考锚而非一票否决死尺子：缺独立跨盘支撑时不凭单一 `ah_flat=false` 乱翻；但当多机构跨盘实证（如亚盘零热门低水满水空壳 + 全网压死受让极低水 + 亚洲哨兵显著压低受让独赢 + 大小球拒配合）指向庄家严防受让方爆冷时，允许大模型平权比较「受让独赢 vs 平局」，绝不因平博高赔或 1 维 VA 偏平就剥夺受让独赢的首选或次选资格。"
 ---
 
 # 弃热后条件二元分叉（平局 vs 受让独赢微观结构与因果先验偏移）
@@ -72,7 +72,7 @@ $$P(Y) = P(\text{FAV}) + \bigl(1 - P(\text{FAV})\bigr)\cdot\Bigl[P(\text{DRAW}\m
    - **跨档变盘（`ah_flat = false`）**：仅表示**不再享有死卡原档的额外平局红利**（归零红利项，而非施加负向惩罚）；它**绝不等于“该场必出受让独赢”**——当市场条件基准（`fork_lean == "D"`）或 Venn-Abers 校准仍偏向平局且近 3h 受让独赢未获净流入时，严禁凭 `ah_flat = false` 强行把平局改选成受让独赢。
 2. **欧指概率净流向差（`flow_diff` $= \Delta p_{\text{DRAW,full}} - \Delta p_{\text{DOG,full}} = 2\,\Delta p_{\text{DRAW,full}} + \Delta p_{\text{FAV,full}}$）**：
    - 依概率守恒恒等式 $\Delta p_{\text{FAV}} + \Delta p_{\text{DRAW}} + \Delta p_{\text{DOG}} = 0$，无需额外采集字段即可精确计算离开热门的份额（或在欧指推高热门时两端的抗跌强度）究竟净流向平局还是净流向受让独赢。[^goto_2026_oo_epc]
-   - `flow_diff` 仅作为**小权重连续微调项**输入因果模型（轻度负值如 `-1pp ~ -4pp` 仅微调不到 `1pp`，远不足以单独逆转平局先验或 VA 平局支配）；严禁脱离连续公式把“全周期 `flow_diff < 0`”口头放大成压倒平博基准、VA 校准与近 3h 尾段走势的翻盘开关。
+   - `flow_diff` 仅作为**小权重连续微调项**输入因果模型（轻度负值如 `-1pp ~ -4pp` 仅微调不到 `1pp`）；避免脱离跨盘证据把单一全周期 `flow_diff < 0` 机械当作翻盘开关，但也绝不用 1 维平博先验去封杀跨市场多机构共振指向受让独赢的真实信号。
 
 ## 三、因果先验偏移估计与实操用法（`conformal_predict_1x2.nonfav_fork`）
 
@@ -81,9 +81,9 @@ $$P(Y) = P(\text{FAV}) + \bigl(1 - P(\text{FAV})\bigr)\cdot\Bigl[P(\text{DRAW}\m
 $$\operatorname{logit}\hat P(\text{DRAW}\mid\neg\text{FAV}) = \ln\!\left(\frac{p_D}{p_{\text{DOG}}}\right) + \hat\alpha + \hat\beta_1 \cdot \mathbb{I}(|\Delta h_{\text{AH}}| = 0) + \hat\beta_2 \cdot (\Delta p_{\text{DRAW,full}} - \Delta p_{\text{DOG,full}})$$
 
 - **严格因果门禁**：参数 $(\hat\alpha, \hat\beta_1, \hat\beta_2)$ 仅在真实赛前时钟非热门样本上经 expanding + 3 小时隔离窗口与嵌套 L2 选择动态拟合；仅当样本外 `brier_delta < 0` 与 `logloss_delta < 0` 双达标且满足 3 小时因果截止时 `eligible = true`，否则诚实回退至平博条件基准（`fork_shift_logit = 0.0`）。
-- **与大模型博弈协同（严禁双重计算与口头推翻）**：当第 1–8 步物理盘口、战法树与三端对质已确认弃掉 `market_top1` 时，直接以 `nonfav_fork.fork_lean`、`p_draw_given_nonfav` / `p_dog_given_nonfav` 与 `venn_abers` 校准作为条件分叉主锚：
-  - **禁止二次手算覆盖**：无论是 `status == "ok"` 还是 `causal_cutoff_fallback`，`ah_flat` 与 `flow_diff` 均不得被大脑用来反向推翻「`fork_lean == "D"` 且 `venn_abers` 平局占优（或近 3h 受让独赢未走强）」的平局首选；
-  - 仅当存在**独立于 `ah_flat` / 全周期 `flow_diff` 的硬反证**（如 `nonfav_fork.fork_lean` 与 `venn_abers` 同指受让独赢、或临盘近 3h 尖锐资金明确反灌受让独赢且无 VA 平局支配）时，才将受让独赢排在平局之前。
+- **与大模型博弈协同（防双重计算，也防 1 维平博 VA 死尺子封杀高赔爆冷）**：当第 1–8 步物理盘口、战法树与三端对质已确认弃掉 `market_top1` 时，将 `nonfav_fork` 与 `venn_abers` 作为**1 维平博单源条件参考锚**，与跨市场多机构实证联合裁决：
+  - **防无证二次手算**：若仅有 `ah_flat=false` 或轻度 `flow_diff < 0` 而无独立跨盘受让保护支撑，不脱离模型凭口头直觉乱翻；
+  - **防 1 维平博死尺子（高赔受让独赢平权通道）**：`VA` 与回退态 `nonfav_fork` 只看平博单家原始欧赔、对亚盘水位与多机构分歧盲视（高赔受让方在 1 维先验上必然低于平局）。当存在**独立于平博 1 维欧赔的跨市场受让爆冷实证**——例如多机构亚盘热门零低水满水空壳且全网压死受让极低水、叠加非平博锐利哨兵（如澳彩欧指受让独赢显著压低于平博/欧洲同行且亚盘受让极低水）或近 3h 尖锐资金反灌受让——严禁以“平博高赔”或“1 维 VA 平局支配”一票剥夺受让独赢的首选/次选资格，须由大模型在「受让独赢 vs 平局」之间平权对质落槌。
 
 ## 四、关联知识与原典锚点
 

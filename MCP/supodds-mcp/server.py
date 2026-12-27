@@ -48,7 +48,11 @@ mcp = FastMCP(
     version="1.6.0",
 )
 
-_ENGINE_MTIMES: Dict[str, int] = {}
+_ENGINE_MTIMES: Dict[str, int] = {
+    _name: os.stat(_mod.__file__).st_mtime_ns
+    for _name, _mod in list(sys.modules.items())
+    if _name.startswith("engines.") and getattr(_mod, "__file__", None) and os.path.isfile(_mod.__file__)
+}
 
 
 def _load_fresh(module_name: str, attr: str) -> Any:
@@ -209,7 +213,7 @@ def bayesian_record_outcomes(
         prior_strength: Global shrinkage pseudo-count M_0 (default 4.0).
         decay_gamma: Exponential forgetting factor (default 0.95).
     """
-    return BayesianTrackerEngine.record_outcomes(
+    return _load_fresh("engines.bayesian", "BayesianTrackerEngine").record_outcomes(
         records=records,
         ledger_path=ledger_path,
         prior_strength=prior_strength,
@@ -244,7 +248,7 @@ def bayesian_health_report(
         include_contexts: Attach per-entity contexts map (default False for compact output).
         wiki_root: Optional path to skills/deep-analysis/wiki for OKF stale_playbooks & metadata discovery.
     """
-    return BayesianTrackerEngine.health_report(
+    return _load_fresh("engines.bayesian", "BayesianTrackerEngine").health_report(
         ledger_path=ledger_path,
         entity_ids=entity_ids,
         entity_type=entity_type,
@@ -297,7 +301,7 @@ def bayesian_select_playbooks(
         candidate_directions: Optional map {candidate_id: direction} for single-1X2 vs double-chance primary feedback.
         market_probs: Optional 3-element [p_home, p_draw, p_away] or H/D/A dict for market-favorite dominance check.
     """
-    return BayesianTrackerEngine.select_playbooks(
+    return _load_fresh("engines.bayesian", "BayesianTrackerEngine").select_playbooks(
         candidate_ids=candidate_ids,
         context_bucket=context_bucket,
         league=league,

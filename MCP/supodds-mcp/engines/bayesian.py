@@ -1,4 +1,4 @@
-"""Pure-stdlib Market-Anchored Contextual Hierarchical Bayesian & Selection Engine."""
+"""Pure-stdlib Market-Anchored Contextual Hierarchical Bayesian & Soft-Downweight Selection Engine."""
 
 from __future__ import annotations
 
@@ -389,6 +389,14 @@ class BayesianTrackerEngine:
             "cusum_drift_e": round(cusum_drift_e, 4), "advisory_status": status,
         }
 
+    @staticmethod
+    def drift_reliability(cusum_drift_e: Any) -> float:
+        """Continuous Bayesian stationary reliability from Page-CUSUM e-process: 2 / (1 + max(1, E_t)) in (0, 1]."""
+        if not _is_strict_finite_number(cusum_drift_e):
+            return 1.0
+        e_val = max(1.0, float(cusum_drift_e))
+        return round(2.0 / (1.0 + e_val), 6)
+
     @classmethod
     def bma_candidate(cls, playbooks: List[dict], rows: List[dict], cutoff_time: str, strategy_version: str) -> dict:
         """Freeze historical reliability before looking at the active evidence or target outcome."""
@@ -455,22 +463,28 @@ class BayesianTrackerEngine:
                 diag["reason"] = "MISSING_EVIDENCE"
             elif key not in stats:
                 diag["reason"] = "NO_HISTORY"
-            elif stats[key]["advisory_status"] != "HEALTHY":
-                diag["reason"] = stats[key]["advisory_status"]
             elif eid in used_entities or evidence in used_evidence:
                 diag["reason"] = "DUPLICATE_EVIDENCE"
             else:
                 g = stats[key]
+                r_drift = cls.drift_reliability(g["cusum_drift_e"])
                 inside = [r for r in groups[key] if clean_str(r.get("context_bucket")).lower() == bucket]
                 c = _evaluate_context_from_stats(inside, g["n_obs"], g["hits"], g["mean_p_baseline"])
                 n_eff = g["decayed_n_eff"]
-                weight = n_eff / (n_eff + shrink)
                 delta = logit(c["posterior_mean"]) - logit(c["p_0c_anchor"])
-                votes["HDA".index(side)] += weight * delta
-                diag.update(reason="HEALTHY", weight=weight, n_eff=n_eff, log_odds_delta=delta,
-                            n_context=c["n_obs"], posterior_mean=c["posterior_mean"], baseline=c["p_0c_anchor"])
-                used_entities.add(eid)
-                used_evidence.add(evidence)
+                if g["advisory_status"] != "HEALTHY" and delta <= 0.0:
+                    diag.update(reason=g["advisory_status"], n_eff=n_eff, drift_weight=r_drift,
+                                log_odds_delta=delta, n_context=c["n_obs"],
+                                posterior_mean=c["posterior_mean"], baseline=c["p_0c_anchor"])
+                else:
+                    weight = (n_eff / (n_eff + shrink)) * r_drift if (n_eff + shrink) > 0.0 else 0.0
+                    votes["HDA".index(side)] += weight * delta
+                    reason_lbl = "HEALTHY" if g["advisory_status"] == "HEALTHY" else f"{g['advisory_status']}_SOFT"
+                    diag.update(reason=reason_lbl, weight=weight, n_eff=n_eff, drift_weight=r_drift,
+                                log_odds_delta=delta, n_context=c["n_obs"],
+                                posterior_mean=c["posterior_mean"], baseline=c["p_0c_anchor"])
+                    used_entities.add(eid)
+                    used_evidence.add(evidence)
         # Average over independent evidence, including the shrinkage mass assigned to the market.
         shifts = [(v - sum(votes) / 3) / max(1, len(used_entities)) for v in votes]
         peak = max(map(abs, shifts))
@@ -1022,9 +1036,15 @@ class BayesianTrackerEngine:
                 ucb_quantile=ucb_quantile,
             )
             g_status = g_eval["advisory_status"]
-            drift_pen = 0.15 if g_status == "DRIFT_ALERT" else (0.05 if g_status == "DRIFT_WATCH" else 0.0)
-            exploit_score = round((c_eval["posterior_mean"] - c_eval["p_0c_anchor"]) - drift_pen, 6)
-            ucb_excess = round(c_eval["ucb_excess"], 6)
+            drift_weight = cls.drift_reliability(g_eval["cusum_drift_e"])
+            raw_excess = c_eval["posterior_mean"] - c_eval["p_0c_anchor"]
+            dec_excess = (
+                (g_eval["decayed_posterior_mean"] - g_eval["mean_p_baseline"])
+                if g_eval["decayed_posterior_mean"] is not None and g_eval["mean_p_baseline"] is not None
+                else 0.0
+            )
+            exploit_score = round(drift_weight * raw_excess + (1.0 - drift_weight) * min(raw_excess, dec_excess), 6)
+            ucb_excess = round(c_eval["ucb_excess"] * drift_weight if c_eval["ucb_excess"] > 0.0 else c_eval["ucb_excess"], 6)
 
 
             # Separate single-outcome 1X2 posterior vs double-chance observations
@@ -1146,6 +1166,8 @@ class BayesianTrackerEngine:
                 "sampled_excess": ucb_excess,
                 "_beta": (c_eval["a_c"], c_eval["b_c"]),
                 "exploit_score": exploit_score,
+                "cusum_drift_e": g_eval["cusum_drift_e"],
+                "drift_weight": drift_weight,
                 "advisory_status_global": g_status,
                 "_tie_p_beat": float(g_eval["p_beat_market"] or 0.0),
                 "_okf_status": okf_status,
@@ -1162,6 +1184,8 @@ class BayesianTrackerEngine:
         shadow_candidates: List[str] = []
         tie_break_primary = False
         tie_break_residual = False
+        primary_soft_downweighted = False
+        residual_soft_downweighted = False
         cold_bucket = True
         score_key = "sampled_excess" if allow_ts else "ucb_excess"
         eligible = []
@@ -1178,6 +1202,7 @@ class BayesianTrackerEngine:
                 )
 
             eligible = [x for x in ordered_items if x["advisory_status_global"] not in ("DRIFT_WATCH", "DRIFT_ALERT")]
+            drift_pool = [x for x in ordered_items if x["advisory_status_global"] in ("DRIFT_WATCH", "DRIFT_ALERT")]
             primary_pool = _prefer_playable(eligible)
 
             def _cold_tie_key(x: Dict[str, Any]) -> Tuple[int, int, int]:
@@ -1200,11 +1225,11 @@ class BayesianTrackerEngine:
                 chosen = min(tied, key=tie_key_fn)
                 return chosen, len(tied) > 1
 
-            def _p_score(x: Dict[str, Any]) -> Tuple[float, float]:
-                return (-round(x["exploit_score"], 9), -round(x["_tie_p_beat"], 9))
+            def _p_score(x: Dict[str, Any]) -> Tuple[float, float, float]:
+                return (-round(x["exploit_score"], 9), -round(x["drift_weight"], 9), -round(x["_tie_p_beat"], 9))
 
-            def _r_score(x: Dict[str, Any]) -> Tuple[float, float]:
-                return (-round(x[score_key], 9), -round(x["exploit_score"], 9))
+            def _r_score(x: Dict[str, Any]) -> Tuple[float, float, float]:
+                return (-round(x[score_key], 9), -round(x["exploit_score"], 9), -round(x["drift_weight"], 9))
 
             def _warm_p_score(x: Dict[str, Any]) -> Tuple[float, float]:
                 if x["n_context"] >= min_ctx_exploit:
@@ -1219,10 +1244,22 @@ class BayesianTrackerEngine:
                 else:
                     best_primary, tie_break_primary = _select_best_with_tie(primary_pool, _warm_p_score, _warm_tie_key)
                 primary_seat = best_primary["entity_id"]
+            elif drift_pool:
+                soft_primary_pool = _prefer_playable(drift_pool)
+                best_primary, tie_break_primary = _select_best_with_tie(soft_primary_pool, _p_score, _cold_tie_key)
+                primary_seat = best_primary["entity_id"]
+                primary_soft_downweighted = True
 
             res_tie_key = _cold_tie_key if cold_bucket else _warm_tie_key
             rem = [x for x in ordered_items if x["entity_id"] != primary_seat]
-            residual_candidates = _prefer_playable([x for x in eligible if x["entity_id"] != primary_seat])
+            healthy_rem = [x for x in eligible if x["entity_id"] != primary_seat]
+            if healthy_rem:
+                residual_candidates = _prefer_playable(healthy_rem)
+            elif rem:
+                residual_candidates = _prefer_playable(rem)
+                residual_soft_downweighted = True
+            else:
+                residual_candidates = []
             if residual_candidates:
                 if allow_ts:
                     exploration_candidates = sorted(x["entity_id"] for x in residual_candidates)
@@ -1232,7 +1269,8 @@ class BayesianTrackerEngine:
                     for eid in exploration_candidates:
                         rng = random.Random(f"{seed_digest}|{eid}")
                         entry = eval_map[eid]
-                        entry["sampled_excess"] = round(rng.betavariate(*entry["_beta"]) - entry["p_0c_anchor"], 6)
+                        raw_ts = rng.betavariate(*entry["_beta"]) - entry["p_0c_anchor"]
+                        entry["sampled_excess"] = round(raw_ts * entry["drift_weight"] if raw_ts > 0.0 else raw_ts, 6)
                 best_residual, tie_break_residual = _select_best_with_tie(residual_candidates, _r_score, res_tie_key)
                 residual_seat = best_residual["entity_id"]
 
@@ -1243,6 +1281,7 @@ class BayesianTrackerEngine:
         return {
             "status": "ok",
             "algorithm": "HierarchicalContextualBandit",
+            "drift_policy": "bayesian_soft_downweight",
             "mode": sel_mode,
             "context_bucket": norm_bucket,
             "cold_bucket": cold_bucket,
@@ -1252,6 +1291,8 @@ class BayesianTrackerEngine:
             "sampling_version": "ts-v2" if exploration_candidates else None,
             "primary_seat": primary_seat,
             "residual_seat": residual_seat,
+            "primary_soft_downweighted": primary_soft_downweighted,
+            "residual_soft_downweighted": residual_soft_downweighted,
             "shadow_candidates": shadow_candidates,
             "tie_break_policy": "okf_then_caller_order" if okf_map else "caller_order",
             "tie_break_applied": {"primary": tie_break_primary, "residual": tie_break_residual},

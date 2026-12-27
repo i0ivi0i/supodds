@@ -689,278 +689,6 @@
       "purpose": "construction"
     },
     {
-      "id": "q_9ad33be3adf61e0d",
-      "question": "读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-23T13:16:07.914997+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "r8_v4_blind_3003971",
-      "question": "[R8_V4_BLIND] Prematch 1X2 analysis for match 3003971",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-23T17:48:53.894637+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_da1f80ce83edce78",
-      "question": "[R8_V4] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-23T17:50:17.834088+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_ec95a65346fa6081",
-      "question": "[FORK_B_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T02:15:51.164101+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_991197c9c7d53e8d",
-      "question": "[FORK_B_V2_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T02:27:00.144170+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_4a145e18df0566ae",
-      "question": "[RELOAD_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T03:10:10.500754+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_86faf6d5aa63d44b",
-      "question": "[RAND5B_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T05:58:14.036932+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "prematch_20261213_3018898",
-      "question": "2026-12-13 周日016 德甲 霍芬海姆 vs 拜仁慕尼黑 (matchId=3018898) 赛前深度推演",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-13T12:02:12.597787+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_9e2830bf465cd2d6",
-      "question": "读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-21T07:58:39.215493+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_9c0f4a5a5ad45efa",
-      "question": "[R8_V4] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-23T18:04:06.236271+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_2f6a59e9b92b4fb2",
-      "question": "[RELOAD_BLIND] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T03:11:10.623558+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_44107b77df662257",
-      "question": "[RAND5B_BLIND] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-24T06:07:22.615878+00:00",
-      "purpose": "construction"
-    },
-    {
       "id": "q_1cf6485a1feb8d85",
       "question": "读取比赛 2981565 七表本批阶段数据与信息截止内变盘时序（历史归档只读复演）",
       "origin": "user",
@@ -1054,78 +782,6 @@
         "伤停"
       ],
       "recorded_at": "2026-12-26T12:06:44.418149+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_34e2b33b207e1b72",
-      "question": "读取比赛 3004012 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004012.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-26T12:07:24.207372+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_fe32388fb0cd7609",
-      "question": "读取比赛 3004018 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004018.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-26T12:08:16.716546+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "q_0a406e2c93289361",
-      "question": "读取比赛 3004015 七表开球前且不晚于信息截止的非滚球变盘时序",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004015.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [
-        "比赛信息",
-        "欧指",
-        "亚盘",
-        "大小球",
-        "变盘",
-        "阵容",
-        "伤停"
-      ],
-      "recorded_at": "2026-12-26T12:09:36.929179+00:00",
       "purpose": "construction"
     },
     {
@@ -1622,38 +1278,6 @@
         "伤停"
       ],
       "recorded_at": "2026-12-24T04:57:53.971995+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "reg_blind_3018877_20261214",
-      "question": "赛前全量推演 2026-11-28 周六008 科隆 vs 埃尔沃斯贝格 (3018877)，输出胜平负首选/次选、让球与总进球数决策",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-28/3018877.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-14T04:50:44.358936+00:00",
-      "purpose": "construction"
-    },
-    {
-      "id": "codex_exam5_3018877",
-      "question": "分析 2026-11-28 德甲 周六008 科隆 vs 埃尔沃斯贝格 (matchId=3018877) 赛前盘赔与结构",
-      "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-28/3018877.db",
-      "provenance": [
-        {
-          "origin": "user",
-          "source_ref": "current request",
-          "evidence_refs": []
-        }
-      ],
-      "topics": [],
-      "recorded_at": "2026-12-26T14:09:57.693145+00:00",
       "purpose": "construction"
     },
     {
@@ -2351,7 +1975,671 @@
       ],
       "recorded_at": "2026-12-24T05:57:29.697799+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "q_34e2b33b207e1b72",
+      "question": "读取比赛 3004012 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004012.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-26T12:07:24.207372+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_fe32388fb0cd7609",
+      "question": "读取比赛 3004018 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004018.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-26T12:08:16.716546+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_0a406e2c93289361",
+      "question": "读取比赛 3004015 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-26/3004015.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-26T12:09:36.929179+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_7a97d92f1df20cb5",
+      "question": "读取比赛 3004018 T-10min 七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004018.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T03:20:04.259905+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_7cf86f54206f7816",
+      "question": "读取比赛 3004012 T-10min 七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004012.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T03:19:00.564242+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_bfa8375255a94b79",
+      "question": "读取比赛 3004012 T-10min 复测七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004012.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T03:40:47.024776+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_1cbc2e40e5425a32",
+      "question": "读取比赛 3004012 T-10min 拔除VA死尺子复测七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004012.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:01:58.509056+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_1f0e66f3d22f796e",
+      "question": "读取比赛 3004015 T-10min 七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004015.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T03:20:47.160613+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_4c83825e70eb207d",
+      "question": "读取比赛 3004015 T-10min 强队烟雾弹修后复测七表开球前且不晚于22:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004015.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:20:01.966127+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_9ad33be3adf61e0d",
+      "question": "读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-23T13:16:07.914997+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "r8_v4_blind_3003971",
+      "question": "[R8_V4_BLIND] Prematch 1X2 analysis for match 3003971",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-23T17:48:53.894637+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_da1f80ce83edce78",
+      "question": "[R8_V4] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-23T17:50:17.834088+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_ec95a65346fa6081",
+      "question": "[FORK_B_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T02:15:51.164101+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_991197c9c7d53e8d",
+      "question": "[FORK_B_V2_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T02:27:00.144170+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_4a145e18df0566ae",
+      "question": "[RELOAD_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T03:10:10.500754+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_86faf6d5aa63d44b",
+      "question": "[RAND5B_BLIND] 读取比赛 3003971 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T05:58:14.036932+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_79f2141777ba0ac6",
+      "question": "读取比赛 3003971 防退化盲测七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-02/3003971.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:36:05.958166+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261213_3018898",
+      "question": "2026-12-13 周日016 德甲 霍芬海姆 vs 拜仁慕尼黑 (matchId=3018898) 赛前深度推演",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-13T12:02:12.597787+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_9e2830bf465cd2d6",
+      "question": "读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-21T07:58:39.215493+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_9c0f4a5a5ad45efa",
+      "question": "[R8_V4] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-23T18:04:06.236271+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_2f6a59e9b92b4fb2",
+      "question": "[RELOAD_BLIND] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T03:11:10.623558+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_44107b77df662257",
+      "question": "[RAND5B_BLIND] 读取比赛 3018898 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-24T06:07:22.615878+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_514b4ad9afa7ee17",
+      "question": "读取比赛 3018898 防退化盲测七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:36:32.699122+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "reg_blind_3018877_20261214",
+      "question": "赛前全量推演 2026-11-28 周六008 科隆 vs 埃尔沃斯贝格 (3018877)，输出胜平负首选/次选、让球与总进球数决策",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-28/3018877.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-14T04:50:44.358936+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "codex_exam5_3018877",
+      "question": "分析 2026-11-28 德甲 周六008 科隆 vs 埃尔沃斯贝格 (matchId=3018877) 赛前盘赔与结构",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-28/3018877.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-26T14:09:57.693145+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_0ff80dd82545865c",
+      "question": "读取比赛 3018877 防退化盲测七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-11-28/3018877.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:37:03.547839+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_6309b203c164437f",
+      "question": "读取比赛 3004014 T-10min 七表开球前且不晚于01:20的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004014.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:53:04.573123+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_bb17fbb51539a532",
+      "question": "读取比赛 3004017 T-10min 七表开球前且不晚于03:50的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "C:/Users/home/.gemini/antigravity/brain/5e0cd4aa-9019-4c03-b13d-524940c15c37/scratch_t10_20261227/3004017.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T04:53:37.738586+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "q_647716d4830999f8",
+      "question": "读取比赛 3018894 七表开球前且不晚于信息截止的非滚球变盘时序",
+      "origin": "user",
+      "data_source": "d:/100-工作/200-交易/倍率分析推演/data/2026-12-12/3018894.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2026-12-27T05:15:35.803333+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-26T17:20:53.697274+00:00"
+  "updated_at": "2026-12-27T05:15:35.803413+00:00"
 }
