@@ -8,7 +8,7 @@ tags:
 - over-goals-shootout
 - late-rebound
 status: stable
-stale_after: '2027-01-17T02:14:56Z'
+stale_after: '2027-01-19T02:00:45Z'
 generated:
   by: antigravity/ce-work
   at: '2026-12-14T02:35:00Z'
@@ -37,6 +37,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-27T02:14:56Z'
   method: 样本外采纳台账赛后同步核对（改写后采纳样本 5 场，累计采纳 25 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-29T02:00:45Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 6 场，累计采纳 26 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: levitt_2004_bookmaker
   resource: https://www.nber.org/papers/w9422
@@ -65,11 +68,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 25
-  last_modified: '2026-12-26T12:05:39Z'
+  usage_count: 26
+  last_modified: '2026-12-28T17:05:53Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-26T12:05:39Z'
+  to: '2026-12-28T17:05:53Z'
 not:
 - term: 【本地策略】临盘平博热门胜赔继续单边下砸且亚盘贴水从满水回压至 <=0.85 低水
   why: 【本地策略】做市商在临盘最后窗口完成杀水封口（delta_p_pin > 0 且 Δ_revert < 0），属于中盘洗盘后真实防穿。
