@@ -1,15 +1,15 @@
 {
   "version": 3,
   "fit_status": "cold_start",
-  "n_train": 10,
+  "n_train": 13,
   "active_dim": 0,
   "diagnostics": {
     "reasons": [
       "INSUFFICIENT_TRAIN_SAMPLES"
     ]
   },
-  "max_kickoff_at": "2026-12-27T19:00:00+00:00",
-  "max_result_available_at": "2026-12-28T02:09:04+00:00",
+  "max_kickoff_at": "2026-12-28T20:45:00+00:00",
+  "max_result_available_at": "2026-12-29T02:00:05+00:00",
   "publication": {
     "gate": "INSUFFICIENT_EVIDENCE",
     "qualification": {
@@ -20,10 +20,10 @@
       "unified": "INSUFFICIENT_EVIDENCE"
     },
     "coverage": {
-      "verified": 13,
+      "verified": 15,
       "rejected": {
         "UNVERIFIED": 261,
-        "FEATURE_MISMATCH": 3
+        "FEATURE_MISMATCH": 4
       },
       "common": 0,
       "candidates": {
@@ -34,7 +34,7 @@
           "changed_primary": 0,
           "blocked": 0,
           "unavailable": {
-            "cold_start": 13
+            "cold_start": 15
           }
         },
         "va_mondrian": {
@@ -45,7 +45,7 @@
           "blocked": 0,
           "unavailable": {
             "NO_MATCHING_OOS_HISTORY": 3,
-            "INSUFFICIENT_INNER_HISTORY": 10
+            "INSUFFICIENT_INNER_HISTORY": 12
           }
         },
         "bma_playbooks": {
@@ -55,20 +55,20 @@
           "changed_primary": 0,
           "blocked": 0,
           "unavailable": {
-            "NO_ELIGIBLE_SHIFT": 12
+            "NO_ELIGIBLE_SHIFT": 14
           }
         }
       },
       "registration": {
         "status": "UNREGISTERED",
         "reason": "DETECTABLE_GAIN_REQUIRED",
-        "development_days": 4
+        "development_days": 5
       },
       "missing_registration": true,
-      "cold_start": 13
+      "cold_start": 15
     },
     "schedule": null,
-    "n_wf": 277,
+    "n_wf": 280,
     "calibration": [
       {
         "match_id": "3023563",
@@ -316,6 +316,44 @@
         "oos": true,
         "train_until": null,
         "eligible": false
+      },
+      {
+        "match_id": "3008439",
+        "sales_date": "2026-12-29",
+        "cutoff_time": "2026-12-29T17:01:47+00:00",
+        "kickoff_at": "2026-12-29T18:00:00+00:00",
+        "result_available_at": "2026-12-30T09:38:11+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "A",
+        "input_sha256": "067c6cd0c1bd6f34b43530683c975914f504e1e698bf7a6b6044584b883fda43",
+        "score_source": "market",
+        "probs": [
+          0.534517503717085,
+          0.268071062702412,
+          0.197411433580504
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
+      },
+      {
+        "match_id": "3023567",
+        "sales_date": "2026-12-29",
+        "cutoff_time": "2026-12-29T17:01:47+00:00",
+        "kickoff_at": "2026-12-29T18:45:00+00:00",
+        "result_available_at": "2026-12-30T09:38:11+08:00",
+        "strategy_version": "primary-1x2-v3",
+        "outcome": "D",
+        "input_sha256": "728c9e0e2b166a14170e16a20dbd3de532058f0502844f4a42d31720de06d566",
+        "score_source": "market",
+        "probs": [
+          0.316505042498852,
+          0.301118055645857,
+          0.382376901855292
+        ],
+        "oos": true,
+        "train_until": null,
+        "eligible": false
       }
     ],
     "history": [
@@ -441,16 +479,16 @@
     ],
     "tracks": {
       "market": {
-        "n_evaluable": 13,
-        "paired": 13,
+        "n_evaluable": 15,
+        "paired": 15,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
         "changes": 0,
         "hits": 8,
         "market_hits": 8,
-        "oos_primary_hit_rate": 0.6153846153846154,
-        "market_fav_hit_rate": 0.6153846153846154,
+        "oos_primary_hit_rate": 0.5333333333333333,
+        "market_fav_hit_rate": 0.5333333333333333,
         "flips": 0,
         "flip_wins": 0,
         "flip_losses_to_market": 0,
@@ -460,60 +498,60 @@
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
         "market_corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
@@ -536,6 +574,10 @@
           },
           "2026-12-28": {
             "n": 3,
+            "net": 0
+          },
+          "2026-12-29": {
+            "n": 2,
             "net": 0
           }
         },
@@ -545,79 +587,79 @@
         ]
       },
       "physical": {
-        "n_evaluable": 13,
-        "paired": 13,
+        "n_evaluable": 15,
+        "paired": 15,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
-        "changes": 2,
-        "hits": 8,
+        "changes": 3,
+        "hits": 9,
         "market_hits": 8,
-        "oos_primary_hit_rate": 0.6153846153846154,
-        "market_fav_hit_rate": 0.6153846153846154,
-        "flips": 2,
-        "flip_wins": 1,
+        "oos_primary_hit_rate": 0.6,
+        "market_fav_hit_rate": 0.5333333333333333,
+        "flips": 3,
+        "flip_wins": 2,
         "flip_losses_to_market": 1,
-        "flip_net_gain": 0,
+        "flip_net_gain": 1,
         "flip_both_wrong": 0,
-        "ablation_gain": 0,
+        "ablation_gain": 1,
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
         "market_corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
@@ -641,87 +683,91 @@
           "2026-12-28": {
             "n": 3,
             "net": 1
+          },
+          "2026-12-29": {
+            "n": 2,
+            "net": 1
           }
         },
         "paired_rate_ci95": [
-          -0.23838270473252365,
-          0.23838270473252365
+          -0.1836273195832835,
+          0.3169606529166168
         ]
       },
       "actual": {
-        "n_evaluable": 13,
-        "paired": 13,
+        "n_evaluable": 15,
+        "paired": 15,
         "missing_ablation": 0,
         "contributions": 0,
         "blocked": 0,
-        "changes": 2,
-        "hits": 8,
+        "changes": 3,
+        "hits": 9,
         "market_hits": 8,
-        "oos_primary_hit_rate": 0.6153846153846154,
-        "market_fav_hit_rate": 0.6153846153846154,
-        "flips": 2,
-        "flip_wins": 1,
+        "oos_primary_hit_rate": 0.6,
+        "market_fav_hit_rate": 0.5333333333333333,
+        "flips": 3,
+        "flip_wins": 2,
         "flip_losses_to_market": 1,
-        "flip_net_gain": 0,
+        "flip_net_gain": 1,
         "flip_both_wrong": 0,
-        "ablation_gain": 0,
+        "ablation_gain": 1,
         "brier_delta": 0.0,
         "logloss_delta": 0.0,
         "corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
         "market_corp": {
-          "n": 13,
-          "brier": 0.5050996408108807,
-          "mcb": 0.12597876169000155,
-          "dsc": 0.27176669484361793,
-          "unc": 0.650887573964497,
-          "log_loss": 0.8453167343621748,
+          "n": 15,
+          "brier": 0.553522553538065,
+          "mcb": 0.16886646888198031,
+          "dsc": 0.27312169312169315,
+          "unc": 0.6577777777777778,
+          "log_loss": 0.9207890439449689,
           "identity_error": 0.0,
           "per_class": {
             "H": {
-              "brier": 0.13586396512583107,
-              "mcb": 0.02047934974121568,
-              "dsc": 0.121301775147929,
-              "unc": 0.2366863905325444
+              "brier": 0.14347439668952985,
+              "mcb": 0.029188682403815572,
+              "dsc": 0.10793650793650796,
+              "unc": 0.22222222222222224
             },
             "D": {
-              "brier": 0.16875148168604706,
-              "mcb": 0.05336686630143167,
-              "dsc": 0.062130177514792884,
-              "unc": 0.17751479289940827
+              "brier": 0.18360448858141598,
+              "mcb": 0.07990078487771228,
+              "dsc": 0.09185185185185187,
+              "unc": 0.19555555555555557
             },
             "A": {
-              "brier": 0.20048419399900255,
-              "mcb": 0.0521325456473542,
-              "dsc": 0.08833474218089604,
-              "unc": 0.2366863905325444
+              "brier": 0.22644366826711912,
+              "mcb": 0.05977700160045246,
+              "dsc": 0.07333333333333333,
+              "unc": 0.24
             }
           }
         },
@@ -745,11 +791,15 @@
           "2026-12-28": {
             "n": 3,
             "net": 1
+          },
+          "2026-12-29": {
+            "n": 2,
+            "net": 1
           }
         },
         "paired_rate_ci95": [
-          -0.23838270473252365,
-          0.23838270473252365
+          -0.1836273195832835,
+          0.3169606529166168
         ]
       },
       "core": {
@@ -903,9 +953,9 @@
       }
     },
     "strategy_version": "primary-1x2-v3",
-    "generation": "5817e30252509bf6e1bdd2ab11ca135108b916d987787c3a193997495d2977ae",
-    "train_until": "2026-12-28T02:09:04+00:00",
-    "as_of": "2026-12-29T10:00:05+08:00",
+    "generation": "e584b752a79f255e8a8b61ef975ecd2f23d4555065c7b39e0a1ba5f633117ff5",
+    "train_until": "2026-12-29T02:00:05+00:00",
+    "as_of": "2026-12-30T09:38:11+08:00",
     "policy": {}
   },
   "health_state": "INSUFFICIENT_EVIDENCE",
@@ -917,38 +967,38 @@
       "ah_flat",
       "flow_diff"
     ],
-    "n_real_nonfav": 70,
-    "n_oos": 50,
+    "n_real_nonfav": 72,
+    "n_oos": 52,
     "min_coverage": 50,
     "min_oos": 20,
     "causal_ok": true,
     "selected_lambda": 100.0,
     "last_oos_lambda": 100.0,
-    "oos_brier": 0.245881,
-    "market_cond_brier": 0.251206,
-    "brier_delta": -0.005325,
-    "oos_logloss": 0.685783,
-    "market_cond_logloss": 0.695682,
-    "logloss_delta": -0.0099,
-    "oos_hit_rate": 0.66,
-    "market_cond_hit_rate": 0.54,
-    "alpha_raw": 0.16788887,
+    "oos_brier": 0.248021,
+    "market_cond_brier": 0.252972,
+    "brier_delta": -0.004951,
+    "oos_logloss": 0.690131,
+    "market_cond_logloss": 0.699236,
+    "logloss_delta": -0.009106,
+    "oos_hit_rate": 0.653846,
+    "market_cond_hit_rate": 0.519231,
+    "alpha_raw": 0.16366782,
     "beta_raw": [
-      0.11770522,
-      0.22672299
+      0.11972911,
+      -0.0432405
     ],
     "imputer_mean": [
-      0.74285714,
-      0.00642026
+      0.72222222,
+      0.00648563
     ],
-    "max_kickoff_at": "2026-12-28T18:45:00+00:00",
-    "max_result_available_at": "2026-12-29T02:00:05+00:00",
+    "max_kickoff_at": "2026-12-29T18:45:00+00:00",
+    "max_result_available_at": "2026-12-30T01:38:11+00:00",
     "rejected_counts": {
       "MISSING_CUTOFF_CLOCK": 118,
       "MISSING_OR_INVALID_RESULT_CLOCK": 20,
-      "INVALID_OR_REPLAY": 3
+      "INVALID_OR_REPLAY": 4
     },
     "gate_reasons": []
   },
-  "state_sha256": "be46f46edc835b910854b4cafb721d71cfbed470791e4b4622ebb0feb54c496d"
+  "state_sha256": "3e4642d804fa550e62e0e56eb9ce998005d62477807e204d55ba603d2601f5c1"
 }
