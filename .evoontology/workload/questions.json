@@ -3407,7 +3407,71 @@
       ],
       "recorded_at": "2026-12-29T17:03:39.177591+00:00",
       "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261230_3004026",
+      "question": "分析2026-12-30周三002(3004026)曼彻斯特联vs桑德兰赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-30/3004026.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-30T17:04:37.098769+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261230_3004020",
+      "question": "分析2026-12-30周三003(3004020)考文垂vs布伦特福德赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-30/3004020.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-30T17:05:22.322418+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261230_3004021",
+      "question": "分析2026-12-30周三004(3004021)水晶宫vs伯恩茅斯赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-30/3004021.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-30T17:06:02.629004+00:00",
+      "purpose": "construction"
+    },
+    {
+      "id": "prematch_20261230_3004027",
+      "question": "分析2026-12-30周三005(3004027)纽卡斯尔联vs诺丁汉森林赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-30/3004027.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2026-12-30T17:06:42.395530+00:00",
+      "purpose": "construction"
     }
   ],
-  "updated_at": "2026-12-29T17:03:39.177624+00:00"
+  "updated_at": "2026-12-30T17:06:42.395578+00:00"
 }
