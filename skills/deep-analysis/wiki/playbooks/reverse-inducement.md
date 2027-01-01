@@ -10,10 +10,10 @@ tags:
 - behavioral-bias
 - corp-reliability
 status: stable
-stale_after: '2027-01-19T02:00:45Z'
+stale_after: '2027-01-21T03:34:48Z'
 generated:
   by: antigravity/ce-work
-  at: '2026-12-14T03:08:00Z'
+  at: '2026-12-31T03:50:00Z'
 verified:
 - by: process:okf-v0.2-refactor-audit
   at: '2026-11-15T17:54:50.284Z'
@@ -27,6 +27,9 @@ verified:
 - by: process:post-review-okf-audit
   at: '2026-12-29T02:00:45Z'
   method: 样本外采纳台账赛后同步核对（改写后采纳样本 3 场，累计采纳 10 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
+- by: process:post-review-okf-audit
+  at: '2026-12-31T03:34:48Z'
+  method: 样本外采纳台账赛后同步核对（改写后采纳样本 5 场，累计采纳 12 场，贝叶斯状态 HEALTHY，machine-confirmed，非人工审核）
 sources:
 - id: levitt_2004_bookmaker
   resource: https://www.nber.org/papers/w9422
@@ -49,11 +52,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 10
-  last_modified: '2026-12-28T17:05:53Z'
+  usage_count: 12
+  last_modified: '2026-12-30T17:06:10Z'
 usage_window:
   from: '2026-11-28T12:24:24Z'
-  to: '2026-12-28T17:05:53Z'
+  to: '2026-12-30T17:06:10Z'
 not:
 - term: 【本地策略】临盘平赔或冷门端下降约 0.30 或更多，且亚盘同步退档并压低受让水位
   why: 冷门端重新定价，原筹码真空解释需要重审。资金来源须有注码记录才能确认。
@@ -125,7 +128,7 @@ A 为一组假想胜平负分布。B、C 为各自独立的单端反例。赔率
 
 ## 三、落槌与次选防线
 
-**【本地策略】** 条件树支持分支充分时，将平局或受让方独赢纳入胜平负对质，逐项说明另两端为何较弱。**高平赔大球走两头 + VA 反转受让独赢通道（`CALIBRATED_UNDERDOG_REVERSAL`）**：当浅盘（`|h| <= 0.25` 且未向热门升盘）同时满足五重跨盘条件——① 高平赔（`draw_odds_top5 >= 3.60`）与开放大球（`ou_line >= 3.0`）形成表观走两头格局（**反死尺子警示**：若处于 `0.0` 平手盘且亚盘出现脉冲试升即退拒升、临盘大小球冲高回落降温 `delta_over_late > 0` 或交易所/本土哨兵显著压平，严禁把高平+大球机械当作“排除平局”——`0.0` 盘打平全额走水零亚盘赔付，庄家恰可借高平赔驱赶筹码至胜负两头并在 `1:1 / 2:2` 通杀 1X2）、② 全周期欧指热门走弱（`delta_p_fav_full <= -0.02`）且受让方净涨（`delta_p_dog_full >= +0.015`）、③ 体彩顺热剪刀差（`sporttery_scissors_gap >= +0.02`）证实零售追热、④ 因果 Venn-Abers 校准（`n_cal >= 50`）已把该受让方独赢反转排第一——严禁因亚盘在浅盘仍挂热门低水就机械锁死热门首选，允许大模型综合裁决首选受让方独赢、热门退次选。**强队低水烟雾弹与多引擎共振杀热通道**：面对中盘（`0.75/1.0`）热门低水 + 开放大球（`2.75/3.0`）+ 极端高平赔真空（`>=3.90–4.30`）格局，严禁把“强队低水”等同于“真强队必胜”而自动证伪本卡——当①本卡在同桶居贝叶斯 `HEALTHY` 正超额主树、而顺热正路树（[tiered-defense-mismatch](tiered-defense-mismatch.md) 等）处于 `DRIFT_ALERT` 负超额；②因果 `Venn-Abers` 校准大幅下修热门概率并显著抬高平局概率（叠加 `Mondrian` 平局欠覆盖警报）；③体彩顺热剪刀差显著偏热（零售极端扎堆）且存在热门关键防线/门将减员或临盘尾段多机构微幅抬水吐水迹象时，本卡保持 `applicable=true, falsified=false`，将**【平】（高赔真空通杀）**与热门平权纳入 `order[0]` 首选竞选，而非机械降格为次选。**`Draw_Vacuum` 高平筹码真空次选不排斥守卫**：当处于 `0.0` 平手零赔付拒升结构、或全网平博/主流欧指平赔顶高（如 `>= 3.70–4.00`）伴随亚盘热门拒升/临盘升水或退盘时，严禁因平赔高企或开放大球线（如 `>= 3.0`）直接将平局一票踢出 `1x2_secondary`——开放对攻盘口天然兼容 `2:2` 等高比分冷平，必须对照 [price-over-handicap §三](price-over-handicap.md) 完成「平 vs 另一端胜」的真实三盘联动对质。受让 `+1 / +2` 为备选盘口，按实际盘口和结算规则复核。对照 [CORP 校准](../evaluation/corp-calibration-decomposition.md) 检查相同盘面的样本外覆盖率。商业欧指与基准概率差 `3.5` 个百分点、亚盘折合水位差 `0.08` 是原策略的比较标尺，单场越过标尺不能推出历史覆盖率显著较高。
+**【本地策略】** 条件树支持分支充分时，将平局或受让方独赢纳入胜平负对质，逐项说明另两端为何较弱。**高平赔大球走两头 + VA 反转受让独赢通道（`CALIBRATED_UNDERDOG_REVERSAL`）**：当浅盘（`|h| <= 0.25` 且未向热门升盘）同时满足五重跨盘条件——① 高平赔（`draw_odds_top5 >= 3.60`）与开放大球（`ou_line >= 3.0`）形成表观走两头格局（**反死尺子警示**：若处于 `0.0` 平手盘且亚盘出现脉冲试升即退拒升、临盘大小球冲高回落降温 `delta_over_late > 0` 或交易所/本土哨兵显著压平，严禁把高平+大球机械当作“排除平局”——`0.0` 盘打平全额走水零亚盘赔付，庄家恰可借高平赔驱赶筹码至胜负两头并在 `1:1 / 2:2` 通杀 1X2）、② 全周期欧指热门走弱（`delta_p_fav_full <= -0.02`）且受让方净涨（`delta_p_dog_full >= +0.015`）、③ 体彩顺热剪刀差（`sporttery_scissors_gap >= +0.02`）证实零售追热、④ 因果 Venn-Abers 校准（`n_cal >= 50`）已把该受让方独赢反转排第一——严禁因亚盘在浅盘仍挂热门低水就机械锁死热门首选，允许大模型综合裁决首选受让方独赢、热门退次选。**强队低水烟雾弹与多引擎共振杀热通道**：面对中盘（`0.75/1.0`）热门低水 + 开放大球（`2.75/3.0`）+ 极端高平赔真空（`>=3.90–4.30`）格局，严禁把“强队低水”等同于“真强队必胜”而自动证伪本卡——当①本卡在同桶居贝叶斯 `HEALTHY` 正超额主树、而顺热正路树（[tiered-defense-mismatch](tiered-defense-mismatch.md) 等）处于 `DRIFT_ALERT` 负超额；②因果 `Venn-Abers` 校准大幅下修热门概率并显著抬高平局概率（叠加 `Mondrian` 平局欠覆盖警报）；③体彩顺热剪刀差显著偏热（零售极端扎堆）且存在热门关键防线/门将减员或临盘尾段多机构微幅抬水吐水迹象时，本卡保持 `applicable=true, falsified=false`，将**【平】（高赔真空通杀）**与热门平权纳入 `order[0]` 首选竞选，而非机械降格为次选。**Dmochowski (2026) 无调水撤防（$\theta=0$）防误杀红线**：上述烟雾弹通道仅在存在真实做市撤防/滞后（如亚盘未全网升档低水、尖锐滞后 `lead_lag_gap<=0` 或全周期热门走弱）时方可翻掉热门首选；**凡同时满足①全网亚盘实升一档（`ah_line_shift>=+0.25`、`ah_retreated_books_count==0`）且 `>=6/7` 热门低水（`ah_fair_water_gap<0` 真紧水）；②尖锐领先池大幅领涨热门（`lead_lag_gap>0` 且 `delta_p_fav_full>=+0.03`）；③ `arbitrate_primary_1x2` 给出 `alt_flip_qualified==[]`（无物理翻盘资格）——即属 Dmochowski $\theta=0$ 零撤防真护盘正路，严禁借 `SYMMETRIC_INDEPENDENT_FLIP` 翻掉热门首选，本卡仅锁定【平】作次选防线并封顶信心至「中」！****`Draw_Vacuum` 高平筹码真空次选不排斥守卫**：当处于 `0.0` 平手零赔付拒升结构、或全网平博/主流欧指平赔顶高（如 `>= 3.70–4.00`）伴随亚盘热门拒升/临盘升水或退盘时，严禁因平赔高企或开放大球线（如 `>= 3.0`）直接将平局一票踢出 `1x2_secondary`——开放对攻盘口天然兼容 `2:2` 等高比分冷平，必须对照 [price-over-handicap §三](price-over-handicap.md) 完成「平 vs 另一端胜」的真实三盘联动对质。受让 `+1 / +2` 为备选盘口，按实际盘口和结算规则复核。对照 [CORP 校准](../evaluation/corp-calibration-decomposition.md) 检查相同盘面的样本外覆盖率。商业欧指与基准概率差 `3.5` 个百分点、亚盘折合水位差 `0.08` 是原策略的比较标尺，单场越过标尺不能推出历史覆盖率显著较高。
 
 ## 四、反证警戒线 (Falsifiers)
 

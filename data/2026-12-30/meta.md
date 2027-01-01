@@ -49,3 +49,26 @@
 - **次稳对冲 2 串 1**：`0 组`（同上，待 02:30 首发落地后临盘复核）。
 - **博高赔混投 2 串 1（精锐 1 组）**：水晶宫 vs 伯恩茅斯 平（3.60） × 纽卡斯尔联 vs 诺丁汉森林 平（3.68）｜SP 约 13.25｜联合概率 7.06%（两场均具显式反热门满水异动，002/003 外围真护热门已物理剔除）。
 - **paper-application**：`paper-application-v2`（4/4 完成 EvoOntology `ontology_v13` 七表零截断 + `supodds-mcp` OO-EPC 去水/共形/Venn-Abers/贝叶斯/三盘反演/v3 仲裁 + OKF Wiki 三端对质，`Count(进货) ≡ Count(推演) ≡ Count(契约卡) ≡ Count(交付行) ≡ 4`）。
+
+## 赛后复盘
+
+> **复盘时间**：2026-12-31 11:35 (+08:00)｜**比分存证**：`ingest_spider.py --mode scores` + `settle_day.py --phase settle`（`readback: matched`，`16/16` 引擎行，0 失配）｜**未推场次**：周三001/006/007/008/009 属主人未指定推演场次，标 `[赛前未推演/不可评分]`，严禁赛后补造。
+
+### 1. 当日 8 列完场对账表（已推 4 场英超）
+
+| 场次/时间 | 对阵双方（完场/半场） | 胜负平 | 让球 | 总进球数 | 胜/平/负点概率（OO-EPC去水） | 庄家诱盘破译与复盘定性 | Polymarket 真实链接 |
+| :--- | :--- | :--- | :---: | :---: | :--- | :--- | :--- |
+| 周三002 12-31 03:30 🟡未出首发 | [曼彻斯特联 **2:0** (半1:0) 桑德兰](https://polymarket.com/event/epl-mun-sun-2026-12-30) | **胜 ✅（首选中）** / 平 | **[-1] 让胜 ✅** | **2球 / 3球 ✅** | 胜 63.7% / 平 21.3% / 负 15.0% | 7/7实升-1.0低水+2.75大球低水真护主穿盘，大三元全中（Brier 0.199）。 | [曼彻斯特联 vs 桑德兰](https://polymarket.com/event/epl-mun-sun-2026-12-30) |
+| 周三003 12-31 03:30 🟡未出首发 | [考文垂 **1:3** (半1:2) 布伦特福德](https://polymarket.com/event/epl-cov-bre-2026-12-30) | **负 ✅（首选中）** / 平 | **[+1] 让负 ✅** | 2球 / 3球 ❌（4球） | 胜 20.0% / 平 23.0% / 负 57.0% | 领先池领涨+7/7实升客让半一低水真防客穿，胜负平与让球双中（Brier 0.278）。 | [考文垂 vs 布伦特福德](https://polymarket.com/event/epl-cov-bre-2026-12-30) |
+| 周三004 12-31 03:30 🟡未出首发 | [水晶宫 **0:2** (半0:0) 伯恩茅斯](https://polymarket.com/event/epl-cry-bou-2026-12-30) | 平 ❌ / 胜 ❌（负） | [+1] 让胜 ❌ | **2球 / 3球 ✅** | 胜 25.8% / 平 26.9% / 负 47.3% | `[Noise]` 经T-60m/T-30m隔离核验客-0.5全程超满水1.01-1.10且临盘退-0.25，半场0:0兑现预期、下半场客队硬穿属内生随机（Brier 0.416）。 | [水晶宫 vs 伯恩茅斯](https://polymarket.com/event/epl-cry-bou-2026-12-30) |
+| 周三005 12-31 03:30 🟡未出首发 | [纽卡斯尔联 **2:2** (半2:0) 诺丁汉森林](https://polymarket.com/event/epl-new-not-2026-12-30) | 胜 ❌ / **平 ✅（次选中）** | [-1] 让平 ❌ | 2球 / 3球 ❌（4球） | 胜 48.7% / 平 26.3% / 负 25.0% | `[Gap-3]` 0/7低水+6/7满水+体彩+6.62pp且仲裁开放D，被w_actual<w_fair幻觉压住未翻首选（次选平覆✅）；已补齐Constantinou式1b护栏并经7/7盲测过验（Brier 0.844）。 | [纽卡斯尔联 vs 诺丁汉森林](https://polymarket.com/event/epl-new-not-2026-12-30) |
+
+### 2. 当日统计、市场对照与系统治理
+- **命中统计**：1X2 首选 **`2/4 (50.0%)`**（双选覆盖 **`3/4 (75.0%)`**）｜体彩让球 **`2/4 (50.0%)`**｜体彩总进球 **`2/4 (50.0%)`**｜博高赔 2 串 1 **`0/1`**（005 平 3.68 命中，004 客胜未中，净亏 `-1.00u`）。
+- **市场对照（同场配对）**：`pinnacle_177` 市场第一命中 `3/4 (75.0%)` vs 实盘 `2/4 (50.0%)`，`flip_net_gain = -1`（004 翻盘未中）；全库 `verified` v3 轨道累计 `17/32 = 53.1%` vs 市场 `50.0%`（`+3.1pp`，`flip_net_gain = +1`）；全库 171 场 `flip_net_gain = 0`（`49.1% vs 49.1%`）。
+- **概率质量与告警**：当日均值 `Brier = 0.434`、`IGN = 1.117`，Conformal 覆盖 `4/4 (100%)`；`qualification` 全部为 `INSUFFICIENT_EVIDENCE`（`residual` 有效 15 行）；`ENGINE_DORMANT_ALERT`：`engine:bma_playbooks`（`2026-12-28`, `2026-12-30`）；OKF 生命周期同步 `62/62` 全绿；`evolution_status`: `evolution_due: true`（`41/30` 条新轨迹）。
+- **未中首选原典归因**：
+  1. **周三004 水晶宫 0:2 伯恩茅斯（`Noise`）**：依 Aiyer (2023) 结果偏见防火墙（`source_location: "skills/deep-analysis/wiki/evaluation/scoring-and-bias-firewall.md#L69"`），T-60m（`02:30`）与 T-30m（`03:00`）复核证实客 `-0.5` 全程挂 `1.01–1.10` 超满水并于开球前退 `-0.25`，半场 `0:0` 已兑现盘口预期，下半场高水穿盘归入球场内生随机，严禁单场倒改规则。
+  2. **周三005 纽卡斯尔联 2:2 诺丁汉森林（`Gap-3`）**：依 Constantinou (2022) 式 1b 边界（`source_location: "skills/deep-analysis/wiki/playbooks/price-over-handicap.md#L96"`）与 Dmochowski (2026) $\theta=0$ 边界（`source_location: "skills/deep-analysis/wiki/playbooks/reverse-inducement.md#L128"`），已精准破除无退本半球 `p<50%` 满水公允幻觉并同步加固强队防误杀红线，经 7/7 零作弊隔离盲测验证无退化，并收入 `防退化盲测例子.md`。
+
+*署名：足球庄家倍率精算师*

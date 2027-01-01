@@ -1,5 +1,10 @@
 # OKF Log
 
+## 2026-12-31
+
+- **OKF 生命周期同步（`sync-day 2026-12-30`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`5` 张：`playbooks/deep-water-resistance.md`、`playbooks/draw-compression-lock.md`、`playbooks/ou-handicap-divergence.md`、`playbooks/price-over-handicap.md`、`playbooks/reverse-inducement.md`）；仅刷计量不洗白信任（`1` 张：`playbooks/tiered-defense-mismatch.md`(health=DRIFT_ALERT)）；0 观测或无关战法原样保留（`5` 张）；严禁自动写 `human:`。
+- **OKF 双战法精准校准（`playbooks/price-over-handicap.md` + `playbooks/reverse-inducement.md`）**：① 在 `price-over-handicap.md` 补齐 Constantinou 式 1b 边界（无退本半球 `p_fav<50%` 时 `w_fair>1.00` 的代数假紧水幻觉破除，五重共振且仲裁开放 `D` 时扶正冷平）；② 在 `reverse-inducement.md` 补齐 Dmochowski (2026) $\theta=0$ 防误杀红线（全网实升一档 `>=6/7` 低水 + 尖锐领涨 `lead_lag_gap>0` + `alt_flip_qualified=[]` 时严禁借烟雾弹翻掉正路热门，仅留平作次选）。
+
 ## 2026-12-30
 
 - **OKF 生命周期同步（`sync-day 2026-12-29`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`2` 张：`playbooks/draw-compression-lock.md`、`playbooks/ou-handicap-divergence.md`）；仅刷计量不洗白信任（`0` 张：无）；0 观测或无关战法原样保留（`9` 张）；严禁自动写 `human:`。

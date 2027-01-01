@@ -40,11 +40,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 14
-  last_modified: '2026-12-05T11:31:00Z'
+  usage_count: 16
+  last_modified: '2026-12-30T17:05:29Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-05T11:31:00Z'
+  to: '2026-12-30T17:05:29Z'
 not:
 - term: 【本地策略】临盘平博与皇冠退盘降档且贴水升至 >=1.00
   why: 【本地策略】退档与升水是与持续低水设防相反的线索；须先确认机构、时点和主盘口一致，再检查其他赛果解释。
