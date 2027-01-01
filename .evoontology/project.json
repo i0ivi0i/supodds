@@ -2,7 +2,7 @@
   "boundary": {
     "strategy": "rolling_trajectory"
   },
-  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2026-12-13/3018898.db",
+  "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2027-01-01/3008442.db",
   "evaluation": {
     "type": "llm_judge"
   },

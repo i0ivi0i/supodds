@@ -1,0 +1,609 @@
+worker_receipt: { state: "completed", matchId: "3008447", evo_task_id: "task_f0ff00a49be341829a8430cac254b238", ontology_version: "ontology_v13", db_path: "data/2027-01-01/3008447.db", db_sha256: "44bbefe31ddd90d28fea29d192dcfffa977bf83581b3752764d2f83654a2e1f0" }
+announce:
+  comprehensive_assessment:
+    match_header: 周五004 | 3008447 | 沃特福德 vs 女王公园巡游者 | 开球 2027-01-01 23:00 | 分析 2027-01-01 22:18
+    picks:
+      1x2_primary: 负
+      1x2_secondary: 平
+      ah: '[+1] 让平'
+      total_goals: 2球 / 3球
+      ou: 首选小2.75; 次选大2.75
+    poisson_status: 暂停（未算）
+    oo_epc_probabilities: 胜 28.0% / 平 26.5% / 负 45.5%（pinnacle_177）
+    coverage: FULL(21/21)
+    key_points:
+    - 首发窗口欧亚共振回踩客让-0.25低水且体彩未热炒(-2.66pp)，arbiter_v3核验A/D；高熵+VA重叠致信心封顶中，体彩[+1]配让平与2球/3球三盘自洽
+    - q1首发已发->q5c/q6c校正跨年时序->q2/q7近3h16/17降客升主->devig平博45.5%+w_fair 0.905>0.875->conformal高熵+fork倾平->arbiter A/D->tri_goals 2/…
+    doubts:
+    - QPR客场6人实质缺阵且2.75截面大球高水压小(cooling=+0.20)，若客队终结低迷可能滞留1-1冷平，令-0.25上盘输半而庄家在高平赔3.50-3.62获利
+    contradictions:
+    - 欧-亚高度一致(gap=-0.030)；亚-大/欧-大轻度分歧(2.75高水压小)，引Constantinou/Levitt纠偏防2+穿盘过热，取[+1]让平
+    confidence: 中
+    conformal_tier: HIGH_ENTROPY_NO_PARLAY
+    conformal_set_size: 3
+    venn_abers_overlap: true
+    va_top1_reversal: false
+    primary_vs_ah_aligned: true
+    alt_flip_qualified: []
+    risks:
+    - 六问:看6/6低水回踩+16/17降客;怕1-1冷平;主胜最弱(近3h-3.21pp);矛盾在2.75压小;高熵降信心;次选防平对冲>=15%波动
+  memory_summary:
+    card_version: 3
+    identity:
+      matchId: '3008447'
+      league: 英冠
+      homeTeam: 沃特福德
+      awayTeam: 女王公园巡游者
+      kickoffTime: 2027-01-01 23:00
+      analysisTime: 2027-01-01 22:18
+      sporttery_goal_line: '+1'
+    regime:
+      league_tier: 次级联赛
+      ah_tier_and_refund: 客让浅盘(+0.25) ; half_refund
+      ou_tier: 开放大球(>=2.75)
+    wiki_scan:
+      table: index.md#三
+      rows: 9
+      matched: 2
+      conflict_winner: primary
+      conflict_reason: 两树同向客胜但均处DRIFT_ALERT，按贝叶斯软降权由公允均衡(w=0.193)居主、假摔(w=0.003)作次席辅助，主据回归三盘物理实证
+      context_bucket: other_domestic:even_shallow
+      exploration_mode: advisory_lookup
+      residual_selected: playbooks/head-fake.md
+      shadow_candidates: []
+      primary_feedback_applied: none
+      drift_alert_ids:
+      - playbooks/head-fake.md
+      - playbooks/multi-book-consensus-collapse.md
+    wiki_hits:
+    - role: primary
+      page: playbooks/multi-book-consensus-collapse.md
+      status: stable
+      trust_tier: machine-confirmed
+      direction: 客胜
+      not_check: 终盘6/6稳守客让-0.25低水0.875紧于公允0.905，体彩剪刀差-2.66pp未热炒；但DRIFT_ALERT软降权仅参考
+      trigger: 6/6亚盘回踩-0.25低水且平博177客胜45.5%居首，公允gap=-0.030
+      effect: 软降权支持客胜欧亚自洽去泡沫解释，限制单凭体彩低赔反打
+    - role: residual
+      page: playbooks/head-fake.md
+      status: stable
+      trust_tier: unverified
+      direction: 客胜
+      not_check: 中盘退平手0后首发窗口6/6回踩-0.25压入0.84-0.90低水且近3h16/17降客胜；但DRIFT_ALERT软降权仅参考
+      trigger: 平博47客水0.91->0盘0.81->-0.25满水1.11->终盘0.87完成V型回踩
+      effect: 软降权印证中盘平手系震仓洗盘，不覆盖高熵信心封顶
+    market_vector:
+      ah_line_water: t0 -0.25(0.91/0.91) -> t_mid 0.0(1.10/0.81) -> t_latest -0.25(1.04/0.87) (CID=47/3/1主盘，已修正跨年时间戳)
+      euro_1x2: t0 3.10/3.58/2.19 -> t_mid 2.84/3.65/2.48 -> t_latest 3.44/3.62/2.15 (CID=177/545/281)
+      ou_line_water: t0 2.5(0.85/0.95) -> t_ext 2.5(0.83/1.05) -> t_latest 2.75(1.05/0.85) (CID=47/3)
+      tier_divergence: 尖锐177(客45.5%)领涨(+2.33pp)，商业281/115(44.6%-44.8%)近3h同步跟降，必发2停13:46(39.7%)，体彩1129(2.90/3.10/2.12)剪刀差-2.66pp
+      tension_scalars:
+        delta_p_pin: +1.67%(客全周期) / +2.98%(近3h)
+        revert_ratio: '114% | delta_w_late: -0.24 | delta_over_late: +0.04'
+        ah_euro_gap: -2.97%(实水0.875紧于公允0.905)
+      tri_market_features:
+        missing_features: []
+        n_euro_paired_full: 7
+        n_euro_paired_3h: 7
+        n_euro_leading_paired: 1
+        n_euro_lagging_paired: 6
+        n_draw_top5: 5
+        draw_odds_top5_mean: 3.49
+        delta_p_home_full: 0.00105395763088183
+        delta_p_draw_full: 0.0021773230031497
+        delta_p_away_full: -0.0032312806340315
+        delta_p_home_3h: -0.0320846119610625
+        delta_p_draw_3h: 0.0022962099487108
+        delta_p_away_3h: 0.0297884020123517
+        n_ah_paired: 6
+        ah_unchanged: false
+        paired_delta_p_fav: -0.0032312806340315
+        sporttery_scissors_gap: -0.0266021168697907
+        ou_water_cooling: 0.2
+        ou_line: 2.75
+        ou_line_open: 2.5
+        ou_under_water: 0.83
+        ou_line_shift: 0.25
+        draw_odds_top5: 3.5
+        ah_line_latest: 0.25
+        ah_line_open: 0.25
+        ah_line_shift: 0.0
+        ah_fav_water_latest: 0.875
+        ah_fair_water: 0.904736047381262
+        ah_fav_low_water_count: 6
+        ah_fav_low_water_ratio: 1.0
+        ah_retreated_books_count: 1
+        ah_full_water_books_count: 0
+        ah_same_line_low_water_count: 6
+        ah_fair_water_gap: -0.0297360473812621
+        delta_p_fav_full: -0.0032312806340315
+        delta_p_fav_3h: 0.0297884020123517
+        lead_lag_gap: 0.0232925407786542
+        euro_dispersion_pp: 2.05372332043612
+        fav_side: A
+        n_euro_core: 8
+        n_ah_books: 6
+        n_ou_books: 7
+    data_ref:
+      ontology_version: ontology_v13
+      evo_task_id: task_f0ff00a49be341829a8430cac254b238
+      seven_tables_zero_truncation: true
+      constraints_checked:
+      - constraint_seven_tables_only
+      - constraint_no_fabrication
+      - constraint_euro_cids
+      - constraint_cross_market_cid_mapping
+      - constraint_team_info_shape
+      - constraint_team_info_completeness
+      - constraint_anti_injury_falsification
+      - constraint_odds_devig_before_compare
+      - constraint_ah_ou_mainline_disambiguation
+      - constraint_handicap_water_grounding
+      - con_three_market_mandatory_join
+      - constraint_ou_water_cooling_disambiguation
+      - constraint_ah_fair_water_orientation
+      - constraint_timestamp_order
+      - constraint_static_vs_movement_scope
+      - constraint_movement_no_limit_and_source_dedup
+      - con_seven_tables_zero_limit
+      - constraint_movement_time_window_split
+      - con_ah_open_to_close_full_chain
+      - constraint_handicap_movement_direction
+      - constraint_commercial_vs_sharp_anchor
+      - con_sporttery_pinnacle_crosscheck
+      constraints_total: 22
+      constraints_failed: []
+      constraints_source: resolve
+      resolve_truncated: false
+      truncated_events: []
+      events_count: 13
+      semantic_calls_count: 3
+      roster_target: 21 Euro + 7 AH + 7 OU
+      resolved_count: 11/11 mentions (3 batches, skipped=[])
+      euro_coverage: FULL(21/21)
+      db_path: data/2027-01-01/3008447.db
+      db_sha256: 44bbefe31ddd90d28fea29d192dcfffa977bf83581b3752764d2f83654a2e1f0
+      odds_cutoff: '2027-01-01T22:15:29+08:00'
+      devig: OO-EPC
+      coverage: FULL(21/21)
+      coverage_manifest:
+        - { dimension: "球队基本情况(比赛/伤停/阵容)", table: "球队基本情况", expected_rows: 56, observed_rows: 56, state: "present", event_id: "q1_3008447", count_event_id: "q1_3008447", result: "ok; truncated=false" }
+        - { dimension: "欧指静态21家", table: "欧指", expected_rows: 21, observed_rows: 21, state: "present", event_id: "q2_3008447", count_event_id: "q2_3008447", result: "ok; truncated=false" }
+        - { dimension: "欧指变盘核心5家五窗", table: "欧指变盘", expected_rows: 64, observed_rows: 64, state: "present", event_id: "q7_3008447", count_event_id: "q7_3008447", result: "ok; truncated=false" }
+        - { dimension: "亚盘静态7家(马会valid_empty)", table: "亚盘", expected_rows: 7, observed_rows: 6, state: "present", event_id: "q3_3008447", count_event_id: "q3_3008447", result: "ok; truncated=false" }
+        - { dimension: "亚盘变盘关键帧(含跨年时序校正)", table: "亚盘变盘", expected_rows: 45, observed_rows: 45, state: "present", event_id: "q5c_3008447", count_event_id: "q5_3008447", result: "ok; truncated=false" }
+        - { dimension: "大小球静态7家", table: "大小球", expected_rows: 7, observed_rows: 7, state: "present", event_id: "q4_3008447", count_event_id: "q4_3008447", result: "ok; truncated=false" }
+        - { dimension: "大小球变盘关键帧(含跨年时序校正)", table: "大小球变盘", expected_rows: 37, observed_rows: 37, state: "present", event_id: "q6c_3008447", count_event_id: "q6_3008447", result: "ok; truncated=false" }
+      task_completion: { status: "completed", verified_by: "finish_ontology_task" }
+      worker_receipt: ready_to_seal
+      research:
+        paper_application: paper-application-v2
+        analysis_version: 3008447+2027-01-01 22:18
+        analysis_phase: prematch
+        odds_companies_time: 欧指FULL(21/21)，亚盘6/7(马会空槽)，大小球7/7，最新报价2027-01-01 22:05
+        injury_source: 球队基本情况56行：22人首发+18替补已发(post_lineup_window)，主实质缺阵8(2人列替补)+1待定，客实质缺阵6
+    decision:
+      context:
+        injury_verification: 22人首发已发(40行)；主队8实质缺阵(2人列替补)+1待定，客队6实质缺阵；首发后客胜全网压水，属定价已消化
+        motivation: 英冠元旦快车赛程抢分战，客队QPR获临盘资金强力护航
+        not_collected: 按设计不采集
+      primary: 负
+      secondary: 平
+      primary_arbiter:
+        matchId: '3008447'
+        db_sha256: 44bbefe31ddd90d28fea29d192dcfffa977bf83581b3752764d2f83654a2e1f0
+        evidence_cutoff_at: '2027-01-01T22:15:29+08:00'
+        market_source: pinnacle_177
+        market_probs:
+        - 0.279561056461418
+        - 0.264993573980792
+        - 0.455445369557791
+        status: verified
+        phase: prematch
+        purpose: production
+        strategy_version: primary-1x2-v3
+        train_until: '2026-12-30T01:38:11+00:00'
+        qualification_version: null
+        inputs:
+          matchId: '3008447'
+          db_sha256: 44bbefe31ddd90d28fea29d192dcfffa977bf83581b3752764d2f83654a2e1f0
+          evidence_cutoff_at: '2027-01-01T22:15:29+08:00'
+          kickoff_at: '2027-01-01T23:00:00+08:00'
+          market_probs:
+          - 0.279561056461418
+          - 0.264993573980792
+          - 0.455445369557791
+          market_source: pinnacle_177
+          market_features:
+            ah_fair_water: 0.904736047381262
+            ah_fair_water_gap: -0.0297360473812621
+            ah_fav_low_water_count: 6
+            ah_fav_low_water_ratio: 1
+            ah_fav_water_latest: 0.875
+            ah_full_water_books_count: 0
+            ah_line_latest: 0.25
+            ah_line_open: 0.25
+            ah_line_shift: 0
+            ah_retreated_books_count: 1
+            ah_same_line_low_water_count: 6
+            ah_unchanged: false
+            delta_p_away_3h: 0.0297884020123517
+            delta_p_away_full: -0.0032312806340315
+            delta_p_draw_3h: 0.0022962099487108
+            delta_p_draw_full: 0.0021773230031497
+            delta_p_fav_3h: 0.0297884020123517
+            delta_p_fav_full: -0.0032312806340315
+            delta_p_home_3h: -0.0320846119610625
+            delta_p_home_full: 0.00105395763088183
+            draw_odds_top5: 3.5
+            draw_odds_top5_mean: 3.49
+            euro_dispersion_pp: 2.05372332043612
+            fav_side: A
+            lead_lag_gap: 0.0232925407786542
+            missing_features: []
+            n_ah_books: 6
+            n_ah_paired: 6
+            n_draw_top5: 5
+            n_euro_core: 8
+            n_euro_lagging_paired: 6
+            n_euro_leading_paired: 1
+            n_euro_paired_3h: 7
+            n_euro_paired_full: 7
+            n_ou_books: 7
+            ou_line: 2.75
+            ou_line_open: 2.5
+            ou_line_shift: 0.25
+            ou_under_water: 0.83
+            ou_water_cooling: 0.2
+            paired_delta_p_fav: -0.0032312806340315
+            sporttery_scissors_gap: -0.0266021168697907
+          ah_tier: even_shallow
+          evidence:
+            abandonment_refs: []
+            alternative: 若QPR客场6人缺阵致终结效率下降、2.75高水压小兑现低比分，比赛可能滞留1-1平局，令-0.25上盘输半而庄家在平赔3.50-3.62高赔真空实现高留存。
+            cases:
+              A:
+                counter: 全周期商业欧指客胜略高于12-27初盘且conformal为HIGH_ENTROPY(set_size=3)、VA区间重叠。
+                falsified: false
+                refs:
+                - euro
+                - ah
+                - ou
+                - fitness
+                support: 平博177与亚盘6/6在首发窗口同步回踩客让-0.25低水0.875(紧于公允0.905)且近3h16/17欧指降客胜(+2.98pp)、尖锐领涨(+2.33pp)。
+              D:
+                counter: 平赔中位3.50(平博3.62)处于中高位，且客让-0.25全线压低水0.84-0.90不似典型锁平满水盘。
+                falsified: false
+                over: H
+                refs:
+                - euro
+                - ah
+                - ou
+                support: nonfav_fork条件分叉显著倾向平局(56.0% vs 主胜44.0%)，Mondrian平局欠覆盖警报(z=-1.98)，近3h平局去水+0.23pp稳中有升，且2.75高水压小(cooling=+0.20)兼容1-1冷平。
+                swap_if: 临盘主胜去水回升>=+2.5pp且平博47/皇冠3主队+0.25水位压回<=0.88低水
+                why_over: 近3h主胜遭16/17家欧指一致抬赔抛弃(delta_p_home_3h=-3.21pp，平博2.99->3.44)且6/6亚盘主队+0.25高挂0.94-1.04放行，属典型被弃饵侧；同期平局去水+0.23pp正向走强且nonfav_fork给出56.0%条件占优，按弃饵防平原则次选平局优于主胜。
+              H:
+                counter: 首发公布后近3h遭16/17欧指单边拉高(-3.21pp)且6/6亚盘回踩-0.25将主水推至0.94-1.04高水，全网一致撤防。
+                falsified: false
+                refs:
+                - euro
+                - ah
+                - fitness
+                support: 主场作战且平博去水28.0%仍略高于平局26.5%，VA边际区间上界达0.382且中盘曾短暂压至平手盘。
+            invalidate_if: 临盘平博177客胜反弹至>=2.35且平博47/皇冠3亚盘客水升破>=1.00满水或重退平手0.0
+            order:
+            - A
+            - D
+            - H
+            override_condition: 仅当出现跨盘实证弃守（客胜去水跌破40%且亚盘退平手挂满水）时推翻客胜首选。
+            pricing_hypothesis: 【假设】做市商在中盘借平手盘完成客队上盘震仓洗筹后，于首发窗口通过6/6亚盘低水0.84-0.90与16/17欧指降客胜统一护持客胜与平局半输/走水防线，将主胜高挂3.20-3.44作放行饵侧。
+            public_story: 沃特福德主场迎战QPR，中盘一度因客队6人伤停及主场题材退至平手，但首发公布后主队8人伤停及阵容劣势曝光，市场迅速转向客队QPR。
+            sources:
+              ah:
+                at: '2027-01-01T22:05:00+08:00'
+                missing: false
+                observation: 全网6/6实到亚盘(马会空槽)中盘均退平手0洗盘后，首发窗口(22:05)全线回踩客让-0.25且6/6压低水(0.84-0.90，中位0.875<公允0.905，gap=-0.030)，平博47客水1.11->0.87，主队+0.25高挂0.94-1.04。
+                ref: 3008447/ah/q3_q5c
+              euro:
+                at: '2027-01-01T22:05:00+08:00'
+                missing: false
+                observation: 平博177客胜45.54%居首，近3h非体彩16/17家降客胜升主胜(delta_p_away_3h=+2.98pp, delta_p_home_3h=-3.21pp, lead_lag_gap=+2.33pp)，平局近3h+0.23pp且平博全周期+0.63pp，体彩1129剪刀差-2.66pp未见散户过热。
+                ref: 3008447/euro/q2_q7
+              fitness:
+                at: '2027-01-01T22:15:29+08:00'
+                missing: false
+                observation: 22人首发已发(40行post_lineup_window)；主队沃特福德实质缺阵8条(含2人列替补)加1待定，客队QPR实质缺阵6条；首发后市场单边压客升主，属定价已消化。
+                ref: 3008447/fitness/q1
+              ou:
+                at: '2027-01-01T22:05:00+08:00'
+                missing: false
+                observation: 全网7/7大小球由2.5升至2.75，但终盘截面大球高水1.03-1.05、小球低水0.80-0.85(ou_water_cooling=+0.20, ou_under_water=0.83)，高位压小兼容1球小胜与1-1冷平。
+                ref: 3008447/ou/q4_q6c
+            unresolved: []
+          playbooks:
+          - applicable: false
+            as_of: '2027-01-01T22:15:29+08:00'
+            context_bucket: other_domestic:even_shallow
+            direction: 客胜
+            entity_id: playbooks/multi-book-consensus-collapse.md
+            evidence_ref: 3008447/ah/q3_q5c
+            falsified: false
+            not_check: 实盘-0.25低水0.875紧于公允0.905且体彩剪刀差-2.66pp未见热炒；但因全局DRIFT_ALERT软降权不冒充健康单向支持
+            version: '2026-12-07T10:35:00Z'
+          - applicable: false
+            as_of: '2027-01-01T22:15:29+08:00'
+            context_bucket: other_domestic:even_shallow
+            direction: 客胜
+            entity_id: playbooks/head-fake.md
+            evidence_ref: 3008447/ah/q3_q5c
+            falsified: false
+            not_check: 中盘退平手0后临盘6/6回踩-0.25低水0.875且近3h16/17降客胜；但因全局DRIFT_ALERT(e=755.5)软降权不冒充健康单向支持
+            version: '2026-12-14T12:44:00Z'
+          risk:
+            confidence: 中
+            conflict: false
+            cross_market_capped: false
+            exploration: false
+            lineup_capped: false
+        input_sha256: 0a618198e09c1e4e99411b1c33cd175f8ddaaebd6afade30b3382f73a6ce2a41
+        market_top1: A
+        market_tie: false
+        fused_probs:
+        - 0.279561056461418
+        - 0.264993573980792
+        - 0.455445369557791
+        candidate_top1: A
+        candidate_tie: false
+        recommended_primary: A
+        recommended_secondary: D
+        primary_source: physical_evidence
+        flipped_from_market: false
+        confidence: 中
+        high_conviction_eligible: false
+        flip_reason_codes:
+        - INDEPENDENT_SUPPORT
+        blocked_reasons: []
+        layers:
+          residual:
+            available: false
+            authorized: false
+            contributed: false
+            candidate_top1: null
+            reason: cold_start
+            source: null
+            applied_shift:
+            - 0.0
+            - 0.0
+            - 0.0
+            without_primary: A
+            changed_primary: false
+            blocked: false
+          va_mondrian:
+            available: false
+            authorized: false
+            contributed: false
+            candidate_top1: null
+            reason: INSUFFICIENT_INNER_HISTORY
+            source: market
+            applied_shift:
+            - 0.0
+            - 0.0
+            - 0.0
+            without_primary: A
+            changed_primary: false
+            blocked: false
+          bma_playbooks:
+            available: false
+            authorized: false
+            contributed: false
+            candidate_top1: null
+            reason: NO_ELIGIBLE_SHIFT
+            source: null
+            applied_shift:
+            - 0.0
+            - 0.0
+            - 0.0
+            without_primary: A
+            changed_primary: false
+            blocked: false
+          arbiter_flips:
+            available: true
+            authorized: true
+            contributed: false
+            changed_primary: false
+            candidate_top1: A
+            without_primary: A
+            blocked: false
+        candidates:
+          residual:
+            available: false
+            probs: null
+            reason: cold_start
+            shift:
+            - 0.0
+            - 0.0
+            - 0.0
+          va_mondrian:
+            available: false
+            reason: INSUFFICIENT_INNER_HISTORY
+            source: market
+            train_until: '2026-12-31T03:34:10+00:00'
+            n_cal: 17
+            frozen_params: null
+            shift:
+            - 0.0
+            - 0.0
+            - 0.0
+          bma_playbooks:
+            available: false
+            reason: NO_ELIGIBLE_SHIFT
+            frozen_params:
+              strategy_version: primary-1x2-v3
+              cutoff_time: '2027-01-01T22:15:29+08:00'
+              m_shrink: 1.0
+              max_abs_shift: 0.373143761422035
+              n_rows: 1
+              training_upper_bound: '2026-12-29T02:00:05+00:00'
+            diagnostics:
+            - entity_id: playbooks/multi-book-consensus-collapse.md
+              direction: 客胜
+              weight: 0.0
+              n_eff: 0.0
+              evidence_ref: 3008447/ah/q3_q5c
+              reason: NOT_APPLICABLE_OR_UNKNOWN
+            - entity_id: playbooks/head-fake.md
+              direction: 客胜
+              weight: 0.0
+              n_eff: 0.0
+              evidence_ref: 3008447/ah/q3_q5c
+              reason: NOT_APPLICABLE_OR_UNKNOWN
+            reason_counts:
+              NOT_APPLICABLE_OR_UNKNOWN: 2
+            shift:
+            - 0.0
+            - 0.0
+            - 0.0
+          calibrated_draw:
+            available: true
+            n_cal: 150
+            mondrian_draw_alert: true
+            va_top1_class: A
+            va_probs:
+            - 0.343789
+            - 0.310823
+            - 0.345388
+            causal_rows: 372
+            primary_seat: playbooks/multi-book-consensus-collapse.md
+            fav_healthy_count: 0
+            consensus_ok: false
+          calibrated_underdog:
+            available: true
+            n_cal: 150
+            side: H
+            va_top1_class: A
+            va_probs:
+            - 0.343789
+            - 0.310823
+            - 0.345388
+            va_ok: false
+        policy:
+          weights: {}
+          reason: INSUFFICIENT_EVIDENCE
+          train_until: '2026-12-30T01:38:11+00:00'
+        alt_flip_qualified: []
+        result_sha256: cd25095971da67e20596de2a5be2dca00a069b9657aa469201d928bb6571a5ff
+      arbiter_call_id: step_52
+      three_dimensions:
+        winner: 首选客胜(45.5%)，次选平局(26.5%，nonfav_fork 56.0%占优且主胜遭16/17家抛弃)
+        margin: 外围客让-0.25低水0.875护客，体彩[+1]映射让平(客净胜1球)
+        total_goals: 三盘反演无条件与[+1]让平条件一致指向2球 / 3球(基准46.9%，配合2.75压小)
+      probabilities:
+        home: 0.279561056461418
+        draw: 0.264993573980792
+        away: 0.455445369557791
+        source: pinnacle_177
+      confidence: 中
+      conformal:
+        status: ok
+        method: LAC-Mondrian-ACI-VA
+        alpha_target: 0.2
+        alpha_t: 0.19
+        n_cal: 150
+        prediction_set:
+        - H
+        - D
+        - A
+        set_size: 3
+        tier: HIGH_ENTROPY_NO_PARLAY
+        q_hat_lac: 0.7721
+        mondrian_draw_alert: true
+        venn_abers_status: ok
+        venn_abers_p_range: H[0.300,0.382]/D[0.297,0.311]/A[0.324,0.357]
+        venn_abers_overlap: true
+        va_calibrated_probs:
+        - 0.343789
+        - 0.310823
+        - 0.345388
+        va_top1_class: A
+        va_top1_reversal: false
+        va_primary_feedback_eligible: false
+        residual_probs:
+        - 0.279561
+        - 0.264994
+        - 0.455445
+        residual_top1_class: A
+        residual_feedback_eligible: false
+        residual_health_state: COLD_START
+      tri_goals:
+        market_baseline_prob: 0.4694
+        unconditional_top1: 2球 / 3球
+        conditional_top1: 2球 / 3球
+        implied_total: 2.809
+        fit_rmse: 0.00118
+        shifted_by_ah: false
+    ten_steps:
+    - step: 1
+      name: 亚盘
+      answer: '[W1][W2][W7]客让浅盘(+0.25/半退本)；中盘全网退0洗盘后首发窗口6/6回踩-0.25低水0.875，紧于公允0.905(gap=-0.030)，护客明确'
+      evidence: q3/q5c(校正2026-01跨年错标):平博47 0.91->0盘0.81->-0.25@1.11->22:05@0.87，6/6客低水0.84-0.90，马会valid_empty
+    - step: 2
+      name: 欧指
+      answer: '[W2]平博177客胜45.5%领涨(+2.33pp)，近3h非体彩16/17降客胜(+2.98pp)升主胜(-3.21pp)，平局+0.23pp，体彩剪刀差-2.66pp未热炒'
+      evidence: q2/q7:177由3.10/3.58/2.19->中盘2.84/3.65/2.48->22:05 3.44/3.62/2.15；皇冠545 2.77/3.55/2.29->3.10/3.50/2.14
+    - step: 3
+      name: 大小球
+      answer: '[W2]全网7/7由2.5升至2.75，但终盘截面大球高水1.03-1.05、小球低水0.80-0.85(cooling=+0.20)，高位压小兼容1球小胜与1-1'
+      evidence: q4/q6c(校正跨年):平博47 2.5@0.85/0.95->22:01 2.5@0.83/1.05->22:05 2.75@1.05/0.85，7/7齐升2.75压小
+    - step: 4
+      name: 泊松
+      answer: 不做泊松
+      evidence: 用户决策：暂停泊松，容易被庄家反向利用
+    - step: 5
+      name: 基本面
+      answer: 英冠元旦快车赛程，避免Tversky小数定律与热手外推；中盘一度平手、终盘客让平半低水由庄家盘赔主权接管定价
+      evidence: q1:3008447 英冠 沃特福德vs女王公园巡游者 2027-01-01 23:00，非友谊赛
+    - step: 6
+      name: 伤停
+      answer: '[W4]22人首发已发(40行)，主实质缺阵8(含2人列替补)+1待定，客实质缺阵6；首发后客胜单边降赔降水，标【定价已消化】'
+      evidence: q1(post_lineup_window):主14巴哈/16博拉/3库利巴利等8条(26巴赫曼/33泽穆拉入替补)，客0邓恩/6索尔特等6条
+    - step: 7
+      name: 合理性
+      answer: '[W3][W6]欧-亚高度一致(gap=-0.030)；亚-大/欧-大轻度分歧(2.75高水压小)，引Constantinou/Levitt纠偏防2+穿盘过热，取[+1]让平'
+      evidence: 177客45.5%对-0.25@0.875自洽；2.75大球1.05高水压小指向2-3球区，不追客穿2球
+    - step: 8
+      name: 变动
+      answer: 平博177/47与皇冠/澳彩/365在21:40-22:05首发窗口高度共振，欧指16/17降客胜与亚盘6/6压低水同步完成V型收网
+      evidence: q5c/q7:21:31-22:05平博177客2.40->2.15、主2.99->3.44，平博47客水1.11->0.87
+    - step: 9
+      name: 关键点
+      answer: '[W1][W7]浅盘+0.25护客清晰，首选负；主胜近3h遭16/17抛弃属饵侧，nonfav_fork 56%倾平，次选弃饵防平；高熵+VA重叠信心封顶中'
+      evidence: conformal=HIGH_ENTROPY(set=3),VA重叠,nonfav_fork D=56.0%>H=44.0%,arbiter_v3 verified A/D
+    - step: 10
+      name: 风险
+      answer: 六问:看6/6低水回踩+16/17降客;怕1-1冷平;主胜最弱(近3h-3.21pp);矛盾在2.75压小;高熵降信心;次选防平对冲>=15%波动
+      evidence: F1客胜反弹>=2.35且客水>=1.00;F2主胜回升+2.5pp且主水<=0.88;tri_goals=2球/3球(46.9%)
+    mechanism:
+      graph_genes: '[路由2:head-fake, H5:公允恢复, Zero-EV -0.25] | 演绎链：中盘退0震仓->首发窗口6/6回踩-0.25低水0.875(<公允0.905)+16/17欧指降客胜->护客防平弃主'
+      contract_card:
+        selection_and_exclusion: 首选客胜(6/6低水0.875紧于公允+近3h16/17降客+尖锐领涨+2.33pp)；次选平(nonfav_fork 56%占优+Mondrian警报+近3h+0.23pp)；排除主胜因近3h-3.21pp遭全网抛弃
+        key_decision: 首发窗口欧亚共振回踩客让-0.25低水且体彩未热炒(-2.66pp)，arbiter_v3核验A/D；高熵+VA重叠致信心封顶中，体彩[+1]配让平与2球/3球三盘自洽
+        bookmaker_hypothesis: 【假设】做市商中盘借平手0震仓洗出客队筹码，首发后6/6亚盘压低水0.84-0.90配合16/17欧指降客胜统一护客与防平，高挂主胜3.20-3.44放行主胜饵侧
+        competing_explanation: QPR客场6人实质缺阵且2.75截面大球高水压小(cooling=+0.20)，若客队终结低迷可能滞留1-1冷平，令-0.25上盘输半而庄家在高平赔3.50-3.62获利
+        net_payout_logic: 【假设】临盘资金若顺势向客胜集中，庄家通过0.84-0.90低水控赔付；若冷平1-1打出，-0.25吃半水且3.50-3.62高平赔筹码稀薄，主胜高水3.44敞口极低
+        evo_block: 【无违背·全量通过】22项severity=block约束全核销；发现亚盘/大小球变盘2026-01跨年错标并经q5c/q6c校正时序；1129剪刀差-2.66pp未见散户过热
+        derivation_chain: q1首发已发->q5c/q6c校正跨年时序->q2/q7近3h16/17降客升主->devig平博45.5%+w_fair 0.905>0.875->conformal高熵+fork倾平->arbiter A/D->tri_goals 2/3球
+    falsifiers:
+    - id: F1
+      statement: 若临盘客队护盘瓦解且退回高水或平手，客胜首选失效
+      metric: 平博177客胜赔率 & 平博47/皇冠3亚盘客水
+      trigger: 临盘平博177客胜反弹至>=2.35且平博47/皇冠3亚盘客水升破>=1.00满水或重退平手0.0
+      deadline: 2027-01-01 22:55
+      source: 3008447/euro/q2_q7 & 3008447/ah/q3_q5c
+    - id: F2
+      statement: 若主队临盘获实质回流压低受让水位，次选由平局换为主胜
+      metric: 非体彩主胜去水变化 & 平博47/皇冠3主队+0.25水位
+      trigger: 临盘主胜去水回升>=+2.5pp且平博47/皇冠3主队+0.25水位压回<=0.88低水
+      deadline: 2027-01-01 22:55
+      source: 3008447/euro/q2_q7 & 3008447/ah/q3_q5c
+    premortem:
+      failed_because: 这场比赛最后输了，是因为QPR客场6人缺阵致反击终结乏力，且沃特福德主场在2.75高水压小的胶着节奏下守住1-1甚至偷鸡2-1，令客让平半低水回踩沦为首发窗口的短时过热。
