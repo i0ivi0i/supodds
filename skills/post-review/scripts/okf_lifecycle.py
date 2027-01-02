@@ -1159,6 +1159,7 @@ def _run_ledger_sync(
     usage_only_paths: List[str] = []
     untouched_paths: List[str] = []
     ineligible_reasons: Dict[str, str] = {}
+    nonfav_hit_profile: Dict[str, str] = {}
 
     for pb_path in sorted(playbooks_dir.glob("*.md")):
         if pb_path.name == "index.md":
@@ -1193,6 +1194,22 @@ def _run_ledger_sync(
 
         # Always refresh honest OKF §5.1 usage_count & usage_window for playbooks with adopted obs
         _upsert_local_ledger_source(meta, adopted)
+
+        total_hits = sum(1 for r in adopted if r.get("hit") == 1)
+        nf_hits = 0
+        for r in adopted:
+            if r.get("hit") != 1:
+                continue
+            oc = _clean_str(r.get("outcome"))
+            mt1 = _clean_str(r.get("market_top1"))
+            if not mt1 and isinstance(r.get("market_probs"), list) and len(r["market_probs"]) == 3:
+                mp = r["market_probs"]
+                mx = max(mp)
+                if mp.count(mx) == 1:
+                    mt1 = ("H", "D", "A")[mp.index(mx)]
+            if oc in ("H", "D", "A") and mt1 in ("H", "D", "A") and oc != mt1:
+                nf_hits += 1
+        nonfav_hit_profile[rel] = f"{nf_hits}/{total_hits}"
 
         eligible = (
             health_status == "HEALTHY"
@@ -1231,7 +1248,11 @@ def _run_ledger_sync(
     else:
         title_tag = "OKF 历史台账抗洗白诚实回填（`backfill-from-ledger`）"
 
-    ver_desc = "、".join(f"`{p}`" for p in verified_paths) if verified_paths else "无"
+    ver_desc = (
+        "、".join(f"`{p}`(抓冷{nonfav_hit_profile.get(p, '0/0')})" for p in verified_paths)
+        if verified_paths
+        else "无"
+    )
     usage_desc = (
         "、".join(f"`{p}`({ineligible_reasons.get(p, '')})" for p in usage_only_paths)
         if usage_only_paths
@@ -1255,6 +1276,7 @@ def _run_ledger_sync(
         "usage_only_playbooks": usage_only_paths,
         "untouched_playbooks": untouched_paths,
         "ineligible_reasons": ineligible_reasons,
+        "nonfav_hit_profile": nonfav_hit_profile,
         "validation_passed": val["passed"],
         "files_checked": val["files_checked"],
     }

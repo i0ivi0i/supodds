@@ -393,3 +393,103 @@ def test_repair_observe_verified_results_breaks_chicken_egg_without_backdating(h
     # Not visible at as_of (no backdating), visible 3h later for future matches.
     assert len(Conformal._filter_causal(c_rows, common.instant('2027-02-03T12:59:59+08:00'), None)) == 0
     assert len(Conformal._filter_causal(c_rows, common.instant('2027-02-03T13:00:00+08:00'), None)) == 1
+
+
+def test_deliveries_row_level_and_later_section_published_at():
+    sha1, sha2 = 'a' * 64, 'b' * 64
+    text = (
+        '## 推荐\n'
+        '<!-- published_at=2027-01-01T22:41:00+08:00 -->\n'
+        f'| 周五003 | A vs B | **胜** / 平 <!-- primary:3008440 c1 {sha1} --> | -1 | 2球 | p | d | l |\n'
+        f'| 周五008 | C vs D | **平** / 胜 <!-- primary:3008442 c2 {sha2} --> <!-- published_at=2027-01-02T01:27:00+08:00 --> | +1 | 2球 | p | d | l |\n'
+    )
+    got = common.deliveries(text)
+    assert got['3008440']['published_at'] == '2027-01-01T22:41:00+08:00'
+    assert got['3008442']['published_at'] == '2027-01-02T01:27:00+08:00'
+
+    # Later batch section for multiple late matches overwrites earlier section cleanly
+    text_multi = (
+        '## 推荐\n'
+        '<!-- published_at=2027-01-01T22:41:00+08:00 -->\n'
+        f'| 周五008 | C vs D | **平** / 胜 <!-- primary:3008442 c1 {sha1} --> | +1 | 2球 | p | d | l |\n'
+        '## 推荐（凌晨临盘重推）\n'
+        '<!-- published_at=2027-01-02T01:27:00+08:00 -->\n'
+        f'| 周五008 | C vs D | **胜** / 平 <!-- primary:3008442 c2 {sha2} --> | +1 | 2球 | p | d | l |\n'
+    )
+    got_multi = common.deliveries(text_multi)
+    assert got_multi['3008442']['primary'] == '胜'
+    assert got_multi['3008442']['call_id'] == 'c2'
+    assert got_multi['3008442']['published_at'] == '2027-01-02T01:27:00+08:00'
+
+    # Same-section duplicate remains blocked as conflict
+    text_dup = (
+        '## 推荐\n'
+        '<!-- published_at=2027-01-01T22:41:00+08:00 -->\n'
+        f'| 周五008 | C vs D | **平** / 胜 <!-- primary:3008442 c1 {sha1} --> | +1 | 2球 | p | d | l |\n'
+        f'| 周五008 | C vs D | **胜** / 平 <!-- primary:3008442 c2 {sha2} --> | +1 | 2球 | p | d | l |\n'
+    )
+    assert '3008442' not in common.deliveries(text_dup)
+
+
+def test_settle_day_p0_upset_vs_p1_fav_lightweight_gate():
+    import importlib.util
+    sd_path = Path(__file__).resolve().parents[3] / 'skills/post-review/scripts/settle_day.py'
+    spec = importlib.util.spec_from_file_location('settle_day_mod', sd_path)
+    sd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sd)
+
+    bundle = {
+        'matches': [
+            {
+                'match_id': '9000001', 'review_priority': 'P1_FAV_MISS', 'miss_type': '1x2_only',
+                '1x2': {'primary_hit': False},
+            },
+            {
+                'match_id': '9000002', 'review_priority': 'P0A_TRAPPED_BY_FAV', 'miss_type': 'both',
+                '1x2': {'primary_hit': False},
+            },
+            {
+                'match_id': '9000003', 'review_priority': 'P0B_FORK_MISS', 'miss_type': '1x2_only',
+                '1x2': {'primary_hit': False},
+            },
+            {
+                'match_id': '9000004', 'review_priority': 'P0_UPSET_HIT', 'miss_type': None,
+                '1x2': {'primary_hit': True},
+            },
+        ]
+    }
+    base_diag = {
+        'blind_audit_summary': 'Aiyer盲审全量通过，过程零违规，反证均未触发。',
+        'bayesian_summary': '贝叶斯与共形三账同步完成，健康度与冷门追踪正常。',
+        'evo_summary': 'EvoOntology运行正常零报错。',
+        'lesson': '今日无新教训。',
+        'strategy_note': '正路降噪轻复盘，设局冷门P0A/P0B/P0_HIT重点复盘。',
+        'aiyer_verdicts': {'9000001': '【未触发】', '9000002': '【未触发】', '9000003': '【未触发】', '9000004': '【未触发】'},
+        'hits': {'9000004': '精准识破庄家设局平半满水与体彩诱买，首选冷平命中。'},
+        'upset_hit_genes': {'9000004': '平半满水+2.25小球+体彩顺热剪刀差三盘共振抓平。'},
+        'missed_primary': {
+            # P1_FAV_MISS passes cleanly with lightweight residual_category + key_review!
+            '9000001': {
+                'residual_category': 'Noise',
+                'key_review': '低赔正路顺穿打出，诚实入账且不触发削弱抓冷战法提案。',
+            },
+            # P0A_TRAPPED_BY_FAV and P0B_FORK_MISS MUST still fail strictly if missing MZ/5-dim/paper!
+            '9000002': {
+                'residual_category': 'Gap-1',
+                'key_review': '盲跟热门被设局收割，故意缺五维测试门禁阻断。',
+            },
+            '9000003': {
+                'residual_category': 'Noise',
+                'key_review': '弃热成功但平客分叉偏，故意缺五维测试门禁阻断。',
+            },
+        },
+    }
+    violations = sd.validate_diagnosis(bundle, base_diag, {})
+    assert not any(v['match_id'] in ('9000001', '9000004') for v in violations), violations
+    for mid in ('9000002', '9000003'):
+        p0_fields = {v['field'] for v in violations if v['match_id'] == mid}
+        assert f'missed_primary.{mid}.mz_three_questions' in p0_fields
+        assert f'missed_primary.{mid}.bookmaker_five_dims' in p0_fields
+        assert f'missed_primary.{mid}.paper_source_ids' in p0_fields
+
+

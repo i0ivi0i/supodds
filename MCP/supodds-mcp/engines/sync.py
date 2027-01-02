@@ -263,11 +263,12 @@ def _health(root,path,clock,metadata,prior,decay):
     result = {k:h.get(k) for k in ('total_rows','role_counts','context_counts','alerts')}
     result.update(as_of=clock,portfolio=None,playbooks=[],zero_obs_drafts={})
     names = {'portfolio:1x2_primary':'portfolio','portfolio:high_conviction_primary':'high_conviction_portfolio',
+             'portfolio:nonfav_1x2_primary':'nonfav_portfolio',
              'portfolio:sporttery_goals':'sporttery_goals_portfolio'}
     for e in h.get('entities',[]):
         eid = e['entity_id']
         summary = {k:e[k] for k in ('entity_id','n_obs','hits','posterior_mean','p_beat_market','advisory_status',
-                                    'cusum_drift_e','e_pos','e_neg') if k in e}
+                                    'cusum_drift_e','e_pos','e_neg','hit_breakdown','miss_breakdown') if k in e}
         if eid in names:
             result[names[eid]] = {**summary,**{k:e[k] for k in ('mean_p_baseline','decayed_n_eff','decayed_p_below_market')}}
         elif e['entity_type']=='draft' and not e.get('n_obs'):

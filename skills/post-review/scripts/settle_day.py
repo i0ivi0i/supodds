@@ -1213,6 +1213,26 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         elif ah_missed:
             miss_type = "ah_only"
 
+        m_top1 = decision.get("market_top1")
+        pri_side = decision.get("primary") or CN_TO_CLASS.get(pri_cn)
+        is_nonfav_outcome = (m_top1 is not None and outcome != m_top1)
+        review_priority: str
+        if not pri_hit:
+            if m_top1 is None:
+                review_priority = "P0_UPSET_MISS"
+            elif outcome == m_top1:
+                review_priority = "P1_FAV_MISS"
+            elif pri_side == m_top1:
+                review_priority = "P0A_TRAPPED_BY_FAV"
+            else:
+                review_priority = "P0B_FORK_MISS"
+        elif is_nonfav_outcome:
+            review_priority = "P0_UPSET_HIT"
+        elif ah_missed:
+            review_priority = "P2_AH_ONLY"
+        else:
+            review_priority = "P2_FAV_HIT"
+
         m_entry = {
             "line_no": sr.get("line_no"), "code": code, "match_id": mid, "league": league,
             "home": home, "away": away, "kickoff_display": kickoff_disp, "status": m_status,
@@ -1222,16 +1242,26 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "probs_display": rec_row.get("col5_probs") or c["oo_epc_display"],
             "residual_e": residual_e, "brier": brier, "ign": ign, "conformal_covered": conf_cov,
             "confidence": c["confidence"], "polymarket": poly, "pre_decode_col6": rec_row.get("col6_decode", ""),
-            "card_file": c["card_file"], "miss_type": miss_type, "decision": decision,
+            "card_file": c["card_file"], "miss_type": miss_type, "review_priority": review_priority, "decision": decision,
         }
         settled_matches.append(m_entry)
-        if miss_type is not None:
+        if miss_type is not None or review_priority == "P0_UPSET_HIT":
             deep_review_cards.append({
                 "code": code, "match_id": mid, "match": f"{home} {ft} {away}",
-                "miss_type": miss_type, "card_file": c["card_file"],
+                "miss_type": miss_type or "upset_hit", "review_priority": review_priority, "card_file": c["card_file"],
                 "1x2": verdict_1x2, "ah": f"{ah_res['raw']} {ah_res['verdict']}",
                 "e": residual_e, "brier": round(brier, 3) if brier is not None else None,
             })
+
+    _PRIO_ORDER = {
+        "P0A_TRAPPED_BY_FAV": 0,
+        "P0B_FORK_MISS": 1,
+        "P0_UPSET_MISS": 2,
+        "P0_UPSET_HIT": 3,
+        "P1_FAV_MISS": 4,
+        "P2_AH_ONLY": 5,
+    }
+    deep_review_cards.sort(key=lambda x: _PRIO_ORDER.get(x.get("review_priority") or "", 9))
 
     for u in missing_cards:
         if u.get("status") == "completed" and u.get("full_time"):
@@ -1503,13 +1533,17 @@ def validate_diagnosis(
         else:
             item = missed_map.get(mid)
             if not isinstance(item, dict):
-                _add(mid, f"missed_primary.{mid}", "Missing missed-primary deep diagnosis block.", "Provide full MZ/5-dim/paper/counterfactual object.")
+                _add(mid, f"missed_primary.{mid}", "Missing missed-primary diagnosis block.", "Provide missed_primary object (full for P0_UPSET_MISS; lightweight residual_category+key_review allowed for P1_FAV_MISS).")
                 continue
             cat = _clean_str(item.get("residual_category"))
             if cat not in VALID_RESIDUAL_CATEGORIES:
                 _add(mid, f"missed_primary.{mid}.residual_category", f"Invalid category {cat!r}.", "Must be one of Noise, Gap-1, Gap-2, Gap-3.")
             if (err := _check_non_lazy_text(item.get("key_review"), 20)):
                 _add(mid, f"missed_primary.{mid}.key_review", err, "Explain pre-match key judgment vs actual outcome (>=20 chars).")
+            is_fav_light = (m.get("review_priority") == "P1_FAV_MISS")
+            if is_fav_light:
+                # Favorite-straight miss: honest accounting + lightweight noise check (no forced bloat, does not drive upset-playbook weakening).
+                continue
             if (err := _check_non_lazy_text(item.get("mz_three_questions"), 40)):
                 _add(mid, f"missed_primary.{mid}.mz_three_questions", err, "Answer MZ 3 orthogonality questions (sharp shift / revert / AH-Euro gap, >=40 chars).")
             dims = item.get("bookmaker_five_dims")
@@ -1679,13 +1713,17 @@ def _build_post_review_markdown(
     if ds["ah_denom"] > 0 or not hcap_parts:
         hcap_parts.append(f"{ds['ah_credit']:g} / {ds['ah_denom']} 亚盘命中")
     out.append(f"✅ **命中（{ds['1x2_primary_hits']} / {ds['evaluated_count']} 胜平负首选命中；{'；'.join(hcap_parts)}）**：")
+    upset_genes_map = diagnosis.get("upset_hit_genes") if isinstance(diagnosis.get("upset_hit_genes"), dict) else {}
     for m in bundle["matches"]:
         if not m["1x2"]["primary_hit"]:
             continue
         mid = m["match_id"]
-        out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → ✅ 首选中（亚盘 {m['ah']['raw']} {m['ah']['verdict']}；卡内大小球 严{m['ou']['verdict_strict']}/覆{m['ou']['verdict_coverage']}）")
+        hit_badge = "｜🌟P0金色抓冷样板（建议评估收录防退化样本库）" if m.get("review_priority") == "P0_UPSET_HIT" else ""
+        out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}{hit_badge}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → ✅ 首选中（亚盘 {m['ah']['raw']} {m['ah']['verdict']}；卡内大小球 严{m['ou']['verdict_strict']}/覆{m['ou']['verdict_coverage']}）")
         out.append(f"  - 🔗 https://m.titan007.com/analy/Analysis/{mid}.htm")
         out.append(f"  - ⚖️ 反证判定：{aiyer_map[mid]} ｜ 📋 庄家操盘验证：{hits_map[mid]}")
+        if _clean_str(upset_genes_map.get(mid)):
+            out.append(f"  - 🧬 抓冷泛化正向基因：{upset_genes_map[mid]}")
         if m["miss_type"] == "ah_only":
             out.append(f"  - ⚠️ 亚盘失手复核：{ah_only_map[mid]}")
 
@@ -1693,39 +1731,56 @@ def _build_post_review_markdown(
     if ds["evaluated_count"] > 0 and missed_count == 0:
         out.extend(["", "---", "", "✅ **零失手复核**：今日已评估场次胜平负首选全中（0 场首选未中，免深度抓包与反事实对账）。"])
     elif missed_count > 0:
-        out.extend(["", "---", "", f"❌ **未中（{missed_count} 场首选未中深度抓包）**："])
+        out.extend(["", "---", "", f"❌ **未中（{missed_count} 场首选未中分级复盘）**："])
+        _MISS_BADGES = {
+            "P0A_TRAPPED_BY_FAV": "🚨P0A盲跟热门被设局收割（头号深挖·优先进化）",
+            "P0B_FORK_MISS": "🟡P0B弃热成功·平/冷胜分叉偏（专查nonfav_fork）",
+            "P0_UPSET_MISS": "🔥P0设局冷门漏抓",
+            "P1_FAV_MISS": "🫧P1低赔正路轻复盘（诚实入账·不触发改冷提案）",
+        }
         for m in bundle["matches"]:
             if m["1x2"]["primary_hit"]:
                 continue
             mid = m["match_id"]
             it = missed_map[mid]
-            dims = it["bookmaker_five_dims"]
+            prio = m.get("review_priority") or "P0_UPSET_MISS"
+            prio_badge = _MISS_BADGES.get(prio, "🔥P0设局冷门漏抓")
+            dims = it.get("bookmaker_five_dims") if isinstance(it.get("bookmaker_five_dims"), dict) else None
             e = m["residual_e"]
             e_txt = f"(e_主 {e[0]:+.2f}, e_平 {e[1]:+.2f}, e_客 {e[2]:+.2f})" if e else "无概率"
-            out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → {m['1x2']['verdict']}（亚盘 {m['ah']['raw']} {m['ah']['verdict']}）")
+            out.append(f"- **[{m['league']}] {m['home']} {m['full_time']} {m['away']}（{m['code']}，半场 {m['half_time']}｜{prio_badge}）** | 推荐：首选 {m['1x2']['primary']} / 次选 {m['1x2']['secondary']} → {m['1x2']['verdict']}（亚盘 {m['ah']['raw']} {m['ah']['verdict']}）")
             out.append(f"  - 🔗 https://m.titan007.com/analy/Analysis/{mid}.htm")
             out.append(f"  - 关键判断回顾：{it['key_review']}")
             brier_txt = f"{m['brier']:.3f}" if m.get("brier") is not None else "—"
             ign_txt = f"{m['ign']:.3f}" if m.get("ign") is not None else "—"
-            out.append(f"  - 📐 三端有向残差与归因：`e = {e_txt}` | `Brier={brier_txt}, IGN={ign_txt}` | MZ三问：{it['mz_three_questions']} | 归因：**`{it['residual_category']}`**")
+            mz_txt = _clean_str(it.get("mz_three_questions"))
+            if mz_txt:
+                out.append(f"  - 📐 三端有向残差与归因：`e = {e_txt}` | `Brier={brier_txt}, IGN={ign_txt}` | MZ三问：{mz_txt} | 归因：**`{it['residual_category']}`**")
+            else:
+                out.append(f"  - 📐 三端有向残差与归因：`e = {e_txt}` | `Brier={brier_txt}, IGN={ign_txt}` | 归因：**`{it['residual_category']}`**")
             out.append(f"  - ⚖️ 反证触发判定：{aiyer_map[mid]}")
-            out.append(f"  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：{dims['levitt_bias']}")
-            out.append(f"  - ② 时序假摔与震仓 (Winkelmann 2026)：{dims['winkelmann_timing']}")
-            out.append(f"  - ③ 跨市场张力 (Constantinou 2022)：{dims['constantinou_cross_market']}")
-            out.append(f"  - ④ 庄家净赔付最小化落点：{dims['net_payout_vacuum']}")
-            out.append(f"  - ⑤ 微观七表复核 (Macrì 2025)：{dims['macri_seven_tables']}")
-            quotes = []
-            for sid in it["paper_source_ids"]:
-                pm = paper_matrix.get(sid)
-                if pm:
-                    quotes.append(f"`{sid}`（{pm['citation']}；{pm['host_cards']}）— {pm['verbatim_anchor']}")
-            out.append(f"  - 📚 适用论文穿透诊断：{'；'.join(quotes)}。诊断：{it['paper_diagnosis']}")
+            if dims:
+                out.append(f"  - ① 大众偏见与引流 (Levitt 2004 / Dmochowski 2026)：{dims['levitt_bias']}")
+                out.append(f"  - ② 时序假摔与震仓 (Winkelmann 2026)：{dims['winkelmann_timing']}")
+                out.append(f"  - ③ 跨市场张力 (Constantinou 2022)：{dims['constantinou_cross_market']}")
+                out.append(f"  - ④ 庄家净赔付最小化落点：{dims['net_payout_vacuum']}")
+                out.append(f"  - ⑤ 微观七表复核 (Macrì 2025)：{dims['macri_seven_tables']}")
+            sids = it.get("paper_source_ids") if isinstance(it.get("paper_source_ids"), list) else []
+            if sids and _clean_str(it.get("paper_diagnosis")):
+                quotes = []
+                for sid in sids:
+                    pm = paper_matrix.get(sid)
+                    if pm:
+                        quotes.append(f"`{sid}`（{pm['citation']}；{pm['host_cards']}）— {pm['verbatim_anchor']}")
+                out.append(f"  - 📚 适用论文穿透诊断：{'；'.join(quotes)}。诊断：{it['paper_diagnosis']}")
 
-        out.extend(["", "---", "", "🔄 **反事实分析（赛前平博真实对账）**："])
-        for m in bundle["matches"]:
-            if not m["1x2"]["primary_hit"]:
-                mid = m["match_id"]
-                out.append(f"- `{mid}` {m['home']} {m['full_time']} {m['away']}：{missed_map[mid]['counterfactual']}")
+        cf_lines = [
+            f"- `{m['match_id']}` {m['home']} {m['full_time']} {m['away']}：{missed_map[m['match_id']]['counterfactual']}"
+            for m in bundle["matches"]
+            if (not m["1x2"]["primary_hit"]) and _clean_str(missed_map[m["match_id"]].get("counterfactual"))
+        ]
+        if cf_lines:
+            out.extend(["", "---", "", "🔄 **反事实分析（赛前平博真实对账）**：", *cf_lines])
 
     conf_rate_txt = _fmt_rate_text(ds["conformal_raw_rate"], "冷启动未就绪")
     p1_rate_txt = _fmt_rate_text(ds["1x2_primary_rate"])

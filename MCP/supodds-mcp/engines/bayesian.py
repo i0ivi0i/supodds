@@ -66,7 +66,12 @@ class BayesianTrackerEngine:
     DEFAULT_DECAY_GAMMA: float = DEFAULT_DECAY_GAMMA
     DEFAULT_UCB_QUANTILE: float = DEFAULT_UCB_QUANTILE
     ENGINE_IDS = ("engine:residual", "engine:va_mondrian", "engine:bma_playbooks", "engine:arbiter_flips")
-    PORTFOLIO_IDS = ("portfolio:1x2_primary", "portfolio:high_conviction_primary", "portfolio:sporttery_goals")
+    PORTFOLIO_IDS = (
+        "portfolio:1x2_primary",
+        "portfolio:high_conviction_primary",
+        "portfolio:nonfav_1x2_primary",
+        "portfolio:sporttery_goals",
+    )
     ENGINE_FLAGS = ("available", "authorized", "contributed", "changed_primary", "blocked")
     VALID_ENTITY_TYPES = ("draft", "playbook", "feature", "portfolio", "engine")
     VALID_SELECTION_MODES = ("bayes_ucb", "contextual_ts", "advisory_lookup")
@@ -530,6 +535,11 @@ class BayesianTrackerEngine:
                 row.get("settlement_status") != "verified" or row.get("high_conviction_eligible") is not True
                 or row.get("flipped_from_market") is not False or side != row.get("market_top1")):
             return "INELIGIBLE_HIGH_CONVICTION"
+        if eid == "portfolio:nonfav_1x2_primary":
+            outcome = clean_str(row.get("outcome"))
+            m_top1 = clean_str(row.get("market_top1"))
+            if row.get("settlement_status") != "verified" or (outcome and m_top1 and outcome == m_top1):
+                return "INELIGIBLE_NONFAV_OUTCOME"
         return None
 
     @classmethod
@@ -798,6 +808,38 @@ class BayesianTrackerEngine:
                 prior_strength=prior_strength, decay_gamma=decay_gamma,
                 stale_after=m.get("stale_after"), as_of=as_of,
             )
+            if etype in ("playbook", "draft"):
+                fav_m = nonfav_m = unk_m = 0
+                fav_h = nonfav_h = unk_h = 0
+                for r in erows:
+                    h_val = r.get("hit")
+                    if h_val not in (0, 1):
+                        continue
+                    oc = clean_str(r.get("outcome"))
+                    mt1 = clean_str(r.get("market_top1"))
+                    if not mt1 and isinstance(r.get("market_probs"), list) and len(r["market_probs"]) == 3:
+                        mp = r["market_probs"]
+                        mx = max(mp)
+                        if mp.count(mx) == 1:
+                            mt1 = ("H", "D", "A")[mp.index(mx)]
+                    if oc in ("H", "D", "A") and mt1 in ("H", "D", "A"):
+                        if h_val == 1:
+                            if oc != mt1:
+                                nonfav_h += 1
+                            else:
+                                fav_h += 1
+                        else:
+                            if oc == mt1:
+                                fav_m += 1
+                            else:
+                                nonfav_m += 1
+                    else:
+                        if h_val == 1:
+                            unk_h += 1
+                        else:
+                            unk_m += 1
+                summary["hit_breakdown"] = {"nonfav_upset": nonfav_h, "fav_straight": fav_h, "unknown": unk_h}
+                summary["miss_breakdown"] = {"fav_straight": fav_m, "nonfav": nonfav_m, "unknown": unk_m}
             if etype == "playbook":
                 pb_status = clean_str(m.get("status") or "stable").lower()
                 if pb_status != "deprecated":
@@ -1037,14 +1079,17 @@ class BayesianTrackerEngine:
             )
             g_status = g_eval["advisory_status"]
             drift_weight = cls.drift_reliability(g_eval["cusum_drift_e"])
-            raw_excess = c_eval["posterior_mean"] - c_eval["p_0c_anchor"]
+            p0_c = max(cls.P_MIN, float(c_eval["p_0c_anchor"]))
+            # Market-anchored Fair-Odds ROI: (p - p0) / p0 (strictly 0 under market efficiency; rewards upset hits 2.5x-6x over low-odds favorites).
+            raw_excess = (c_eval["posterior_mean"] - p0_c) / p0_c
             dec_excess = (
-                (g_eval["decayed_posterior_mean"] - g_eval["mean_p_baseline"])
+                (g_eval["decayed_posterior_mean"] - g_eval["mean_p_baseline"]) / max(cls.P_MIN, float(g_eval["mean_p_baseline"]))
                 if g_eval["decayed_posterior_mean"] is not None and g_eval["mean_p_baseline"] is not None
                 else 0.0
             )
             exploit_score = round(drift_weight * raw_excess + (1.0 - drift_weight) * min(raw_excess, dec_excess), 6)
-            ucb_excess = round(c_eval["ucb_excess"] * drift_weight if c_eval["ucb_excess"] > 0.0 else c_eval["ucb_excess"], 6)
+            raw_ucb_excess = c_eval["ucb_excess"] / p0_c
+            ucb_excess = round(raw_ucb_excess * drift_weight if raw_ucb_excess > 0.0 else raw_ucb_excess, 6)
 
 
             # Separate single-outcome 1X2 posterior vs double-chance observations
@@ -1269,7 +1314,8 @@ class BayesianTrackerEngine:
                     for eid in exploration_candidates:
                         rng = random.Random(f"{seed_digest}|{eid}")
                         entry = eval_map[eid]
-                        raw_ts = rng.betavariate(*entry["_beta"]) - entry["p_0c_anchor"]
+                        p0_e = max(cls.P_MIN, float(entry["p_0c_anchor"]))
+                        raw_ts = (rng.betavariate(*entry["_beta"]) - p0_e) / p0_e
                         entry["sampled_excess"] = round(raw_ts * entry["drift_weight"] if raw_ts > 0.0 else raw_ts, 6)
                 best_residual, tie_break_residual = _select_best_with_tie(residual_candidates, _r_score, res_tie_key)
                 residual_seat = best_residual["entity_id"]
@@ -1281,6 +1327,7 @@ class BayesianTrackerEngine:
         return {
             "status": "ok",
             "algorithm": "HierarchicalContextualBandit",
+            "reward_metric": "fair_odds_roi",
             "drift_policy": "bayesian_soft_downweight",
             "mode": sel_mode,
             "context_bucket": norm_bucket,
@@ -1384,6 +1431,10 @@ class BayesianTrackerEngine:
             norm_p, error = normalize_probs(receipt.get("market_probs"))
             if error or norm_p is None:
                 raise ValueError(f"Invalid verified market for {mid}")
+        if not base.get("market_top1") and isinstance(norm_p, list) and len(norm_p) == 3:
+            mx = max(norm_p)
+            if norm_p.count(mx) == 1:
+                base["market_top1"] = ("H", "D", "A")[norm_p.index(mx)]
 
         records: Dict[str, dict] = {}
 
@@ -1405,6 +1456,9 @@ class BayesianTrackerEngine:
             add("portfolio:1x2_primary", label)
             if receipt.get("high_conviction_eligible") is True:
                 add("portfolio:high_conviction_primary", label)
+            m_top1 = clean_str(receipt.get("market_top1"))
+            if receipt and m_top1 in ("H", "D", "A") and outcome != m_top1:
+                add("portfolio:nonfav_1x2_primary", label)
 
         for items, shadow in ((ms.get("wiki_hits"), False), (ws.get("shadow_candidates"), True)):
             for item in items or []:

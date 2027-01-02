@@ -1,5 +1,9 @@
 # OKF Log
 
+## 2027-01-02
+
+- **OKF 生命周期同步（`sync-day 2027-01-01`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`3` 张：`playbooks/draw-compression-lock.md`、`playbooks/false-favorite-trap.md`、`playbooks/multi-book-consensus-collapse.md`）；仅刷计量不洗白信任（`4` 张：`playbooks/head-fake.md`(health=DRIFT_ALERT;post_edit_adopted=1<3)、`playbooks/price-over-handicap.md`(post_edit_adopted=2<3)、`playbooks/reverse-inducement.md`(post_edit_adopted=1<3)、`playbooks/tiered-defense-mismatch.md`(health=DRIFT_WATCH)）；0 观测或无关战法原样保留（`4` 张）；严禁自动写 `human:`。
+
 ## 2026-12-31
 
 - **OKF 生命周期同步（`sync-day 2026-12-30`）**：刷新台账使用计量并执行抗洗白门禁——升格/续期 `machine-confirmed`（`5` 张：`playbooks/deep-water-resistance.md`、`playbooks/draw-compression-lock.md`、`playbooks/ou-handicap-divergence.md`、`playbooks/price-over-handicap.md`、`playbooks/reverse-inducement.md`）；仅刷计量不洗白信任（`1` 张：`playbooks/tiered-defense-mismatch.md`(health=DRIFT_ALERT)）；0 观测或无关战法原样保留（`5` 张）；严禁自动写 `human:`。

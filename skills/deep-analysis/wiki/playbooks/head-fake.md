@@ -43,11 +43,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 18
-  last_modified: '2026-12-08T17:50:00Z'
+  usage_count: 19
+  last_modified: '2027-01-01T14:15:29Z'
 usage_window:
   from: '2026-11-24T12:18:16Z'
-  to: '2026-12-08T17:50:00Z'
+  to: '2027-01-01T14:15:29Z'
 not:
 - term: 【本地策略】Revert Ratio < 0.30 且终盘贴水 >= 1.02，或临盘末段反抽并使终盘贴水高于初盘
   why: 【本地策略】低回吐、终盘高水与临盘反抽共同构成不利于“假摔收网”解释的线索；单个条件不决定真假，也不直接推出赛果方向。

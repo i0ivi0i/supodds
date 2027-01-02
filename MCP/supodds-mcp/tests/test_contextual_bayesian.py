@@ -981,9 +981,8 @@ class TestContextualBayesianExploration(unittest.TestCase):
                 mode="bayes_ucb",
             )
             by_in = {c["entity_id"]: c for c in sel_in["candidates"]}
-            # Exact conjugate single-count update without double-counting or 0.02 logit blowup:
-            # (4 * 0.7613) / 5 - 0.7613 = -0.15226 (strictly better than old -0.3315 cliff!)
-            self.assertGreater(by_in["playbooks/false-favorite-trap.md"]["exploit_score"], -0.16)
+            # Exact conjugate single-count update in Fair-Odds ROI space: ((4 * p0) / 5 - p0) / p0 = -0.20 (strictly better than old cliff!)
+            self.assertGreater(by_in["playbooks/false-favorite-trap.md"]["exploit_score"], -0.21)
             # Strictly monotonic: 0/1 must outrank 0/2 at identical baseline difficulty!
             self.assertGreater(
                 by_in["playbooks/false-favorite-trap.md"]["exploit_score"],
@@ -1798,6 +1797,95 @@ class TestContextualBayesianExploration(unittest.TestCase):
             )
             self.assertEqual(rep["alerts"]["drift_alerts"], ["playbooks/drift-stale.md"])
             self.assertEqual(rep["alerts"]["stale_reviews"], ["H1"])
+
+    def test_nonfav_portfolio_and_miss_breakdown_separation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "bayes_nonfav.jsonl"
+            # 1) Playbook observations with mixed fav_straight vs nonfav misses
+            recs = [
+                {
+                    "match_id": "4400001", "sales_date": "2027-01-01",
+                    "kickoff_at": "2027-01-01T23:00:00+08:00", "cutoff_time": "2027-01-01T22:00:00+08:00",
+                    "entity_id": "playbooks/draw-compression-lock.md", "entity_type": "playbook",
+                    "direction": "平", "p_baseline": 0.28, "hit": 0,
+                    "outcome": "H", "market_top1": "H",
+                },
+                {
+                    "match_id": "4400002", "sales_date": "2027-01-01",
+                    "kickoff_at": "2027-01-01T23:00:00+08:00", "cutoff_time": "2027-01-01T22:00:00+08:00",
+                    "entity_id": "playbooks/draw-compression-lock.md", "entity_type": "playbook",
+                    "direction": "平", "p_baseline": 0.28, "hit": 0,
+                    "outcome": "A", "market_top1": "H",
+                },
+                {
+                    "match_id": "4400003", "sales_date": "2027-01-01",
+                    "kickoff_at": "2027-01-01T23:00:00+08:00", "cutoff_time": "2027-01-01T22:00:00+08:00",
+                    "entity_id": "playbooks/draw-compression-lock.md", "entity_type": "playbook",
+                    "direction": "平", "p_baseline": 0.28, "hit": 1,
+                    "outcome": "D", "market_top1": "H",
+                },
+                # 2) Nonfav portfolio valid (outcome != market_top1) vs rejected (outcome == market_top1)
+                {
+                    "match_id": "4400003", "sales_date": "2027-01-01",
+                    "kickoff_at": "2027-01-01T23:00:00+08:00", "cutoff_time": "2027-01-01T22:00:00+08:00",
+                    "entity_id": "portfolio:nonfav_1x2_primary", "entity_type": "portfolio",
+                    "direction": "平", "recommended_primary": "D", "settlement_status": "verified",
+                    "p_baseline": 0.28, "hit": 1, "outcome": "D", "market_top1": "H",
+                },
+                {
+                    "match_id": "4400001", "sales_date": "2027-01-01",
+                    "kickoff_at": "2027-01-01T23:00:00+08:00", "cutoff_time": "2027-01-01T22:00:00+08:00",
+                    "entity_id": "portfolio:nonfav_1x2_primary", "entity_type": "portfolio",
+                    "direction": "平", "recommended_primary": "D", "settlement_status": "verified",
+                    "p_baseline": 0.28, "hit": 0, "outcome": "H", "market_top1": "H",
+                },
+            ]
+            res = _MOD.bayesian_record_outcomes(recs, ledger_path=str(ledger))
+            self.assertEqual(res["status"], "ok")
+            self.assertEqual(res["added_count"], 4)
+            self.assertEqual(len(res["skipped"]), 1)
+            self.assertEqual(res["skipped"][0]["reason"], "INELIGIBLE_NONFAV_OUTCOME")
+
+            rep = _MOD.bayesian_health_report(ledger_path=str(ledger))
+            by_id = {e["entity_id"]: e for e in rep["entities"]}
+            self.assertEqual(
+                by_id["playbooks/draw-compression-lock.md"]["hit_breakdown"],
+                {"nonfav_upset": 1, "fav_straight": 0, "unknown": 0},
+            )
+            self.assertEqual(
+                by_id["playbooks/draw-compression-lock.md"]["miss_breakdown"],
+                {"fav_straight": 1, "nonfav": 1, "unknown": 0},
+            )
+            self.assertEqual(by_id["portfolio:nonfav_1x2_primary"]["n_obs"], 1)
+            self.assertEqual(by_id["portfolio:nonfav_1x2_primary"]["hits"], 1)
+
+    def test_fair_odds_roi_rewards_upset_tree_over_favorite_tree(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = pathlib.Path(td) / "bayes_roi.jsonl"
+            # Favorite-riding tree: 8/10 hits at p0=0.70 (+10pp raw, ~+14.3% fair-odds ROI)
+            fav_obs = self._make_ctx_obs("playbooks/fav-rider.md", [1] * 8 + [0] * 2, p_baseline=0.70, start_id=4500000)
+            # Upset-catching tree: 4/10 hits at p0=0.28 (+12pp raw, ~+42.9% fair-odds ROI; even 3.8/10 beats fav-rider!)
+            upset_obs = self._make_ctx_obs("playbooks/upset-hunter.md", [1] * 4 + [0] * 6, p_baseline=0.28, start_id=4500100)
+            # Market-neutral monkey tree (interleaved 5/10 at p0=0.50 -> ~0.0 exploit_score, unbiased!)
+            neutral_obs = self._make_ctx_obs("playbooks/neutral-monkey.md", [1, 0] * 5, p_baseline=0.50, start_id=4500200)
+            _MOD.bayesian_record_outcomes(fav_obs + upset_obs + neutral_obs, ledger_path=str(ledger))
+
+            sel = _MOD.bayesian_select_playbooks(
+                candidate_ids=["playbooks/fav-rider.md", "playbooks/upset-hunter.md", "playbooks/neutral-monkey.md"],
+                context_bucket="top5:mid",
+                cutoff_time="2026-12-30T12:00:00+08:00",
+                ledger_path=str(ledger),
+                mode="bayes_ucb",
+            )
+            self.assertEqual(sel["status"], "ok")
+            self.assertEqual(sel["reward_metric"], "fair_odds_roi")
+            self.assertEqual(sel["primary_seat"], "playbooks/upset-hunter.md")
+            by_id = {c["entity_id"]: c for c in sel["candidates"]}
+            self.assertGreater(
+                by_id["playbooks/upset-hunter.md"]["exploit_score"],
+                by_id["playbooks/fav-rider.md"]["exploit_score"] * 2.0,
+            )
+            self.assertLess(abs(by_id["playbooks/neutral-monkey.md"]["exploit_score"]), 0.03)
 
 
 if __name__ == "__main__":

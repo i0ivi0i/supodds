@@ -52,11 +52,11 @@ sources:
 - id: local_bayesian_ledger
   resource: settled observations in data/bayesian_tracker.jsonl
   title: 本地赛前契约卡与贝叶斯样本外台账
-  usage_count: 12
-  last_modified: '2026-12-30T17:06:10Z'
+  usage_count: 13
+  last_modified: '2027-01-01T14:14:59Z'
 usage_window:
   from: '2026-11-28T12:24:24Z'
-  to: '2026-12-30T17:06:10Z'
+  to: '2027-01-01T14:14:59Z'
 not:
 - term: 【本地策略】临盘平赔或冷门端下降约 0.30 或更多，且亚盘同步退档并压低受让水位
   why: 冷门端重新定价，原筹码真空解释需要重审。资金来源须有注码记录才能确认。

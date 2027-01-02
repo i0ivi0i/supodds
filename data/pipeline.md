@@ -676,7 +676,17 @@ parsed AS (
     trim(f[4]) AS line_text,
     (trim(f[5]))::DOUBLE AS away,
     trim(f[6]) AS ts_local,
-    '2026-' || trim(f[6]) AS ts_iso
+    CAST(
+      CASE
+        WHEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 6, 2) AS INTEGER) <= 2
+          AND CAST(substr(trim(f[6]), 1, 2) AS INTEGER) >= 11
+          THEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER) - 1
+        WHEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 6, 2) AS INTEGER) >= 11
+          AND CAST(substr(trim(f[6]), 1, 2) AS INTEGER) <= 2
+          THEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER) + 1
+        ELSE CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER)
+      END
+    AS VARCHAR) || '-' || trim(f[6]) AS ts_iso
   FROM fields
 )
 SELECT
@@ -727,7 +737,17 @@ parsed AS (
     trim(f[4]) AS line_text,
     (trim(f[5]))::DOUBLE AS under,
     trim(f[6]) AS ts_local,
-    '2026-' || trim(f[6]) AS ts_iso
+    CAST(
+      CASE
+        WHEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 6, 2) AS INTEGER) <= 2
+          AND CAST(substr(trim(f[6]), 1, 2) AS INTEGER) >= 11
+          THEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER) - 1
+        WHEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 6, 2) AS INTEGER) >= 11
+          AND CAST(substr(trim(f[6]), 1, 2) AS INTEGER) <= 2
+          THEN CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER) + 1
+        ELSE CAST(substr(coalesce((SELECT kickoff_at FROM match_meta LIMIT 1), '{YYYY-MM-DD}'), 1, 4) AS INTEGER)
+      END
+    AS VARCHAR) || '-' || trim(f[6]) AS ts_iso
   FROM fields
 )
 SELECT

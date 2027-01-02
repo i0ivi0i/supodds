@@ -359,14 +359,17 @@ def atomic_write_ledger(path: pathlib.Path, rows: List[Dict[str, Any]], prefix: 
 
 def deliveries(text):
     """Read actual third-column picks and the inline pointer in that same eight-column row."""
-    found, seen, active = {}, set(), False
+    found, seen_pub, seen_sec, active, sec_idx = {}, {}, {}, False, 0
     published_at = None
+    stamp_re = re.compile(r'<!-- published_at=(\S+(?:Z|[+-]\d\d:\d\d)) -->')
     for line in text.splitlines():
         if line.startswith('## '):
             active = line.startswith('## 推荐')
             published_at = None
+            if active:
+                sec_idx += 1
         if active and line.startswith('<!-- published_at='):
-            stamp = re.fullmatch(r'<!-- published_at=(\S+(?:Z|[+-]\d\d:\d\d)) -->', line.strip())
+            stamp = stamp_re.fullmatch(line.strip())
             published_at = stamp[1] if stamp and instant(stamp[1]) else None
             continue
         if not active or not line.startswith('|'):
@@ -374,18 +377,36 @@ def deliveries(text):
         cells = line.strip().strip('|').split('|')
         if len(cells) != 8:
             continue
+        row_stamp = stamp_re.search(line)
+        row_pub = row_stamp[1] if row_stamp and instant(row_stamp[1]) else None
+        eff_pub = row_pub or published_at
+        cell2 = stamp_re.sub('', cells[2]).replace('**', '')
         pointer = re.fullmatch(r'\s*([胜平负])\s*/\s*([胜平负])\s*<!-- primary:(\d{7}) ([^\s|<>]+) ([a-f0-9]{64}) -->\s*',
-                               cells[2].replace('**', ''))
+                               cell2)
         if not pointer:
             continue
         first, second, mid, call, sha = pointer.groups()
-        if mid in seen or first == second:
+        if first == second:
             found.pop(mid, None)
+            seen_sec[mid] = sec_idx
+            seen_pub[mid] = None
+            continue
+        if mid in seen_sec:
+            prev_pub = seen_pub.get(mid)
+            if (seen_sec[mid] != sec_idx and eff_pub and prev_pub
+                    and instant(eff_pub) > instant(prev_pub)):
+                found[mid] = dict(primary=first, secondary=second, call_id=call, result_sha256=sha, published_at=eff_pub)
+                seen_sec[mid] = sec_idx
+                seen_pub[mid] = eff_pub
+            else:
+                found.pop(mid, None)
+                seen_pub[mid] = None
         else:
             found[mid] = dict(primary=first, secondary=second, call_id=call, result_sha256=sha)
-            if published_at:
-                found[mid]['published_at'] = published_at
-        seen.add(mid)
+            if eff_pub:
+                found[mid]['published_at'] = eff_pub
+            seen_sec[mid] = sec_idx
+            seen_pub[mid] = eff_pub
     return found
 
 

@@ -1042,6 +1042,7 @@ def pack_payload(
         _err("decision.probabilities", "INVALID_PROBABILITIES", "decision.probabilities must contain positive home/draw/away summing to ~1.0.", "Supply normalized OO-EPC probabilities from devig_oo_epc_batch.")
     primary_vs_ah_aligned = True
     primary_vs_ah_warning: Optional[str] = None
+    secondary_bait_warning: Optional[str] = None
     if ah_pick:
         ah_ok, req_1x2 = _parse_ah_for_consistency(ah_pick, home, away)
         if not ah_ok:
@@ -1055,6 +1056,15 @@ def pack_payload(
                     f"PRIMARY_VS_AH_MUTEX: picks.1x2_primary ({p1!r}) is mutually exclusive with picks.ah "
                     f"({ah_pick!r}, requires {sorted(req_1x2)}); explicitly reconcile marginal-vs-handicap split in key_decision."
                 )
+            elif norm_p is not None and len(norm_p) == 3:
+                mx_p = max(norm_p)
+                if list(norm_p).count(mx_p) == 1:
+                    mkt_top1_cn = ("胜", "平", "负")[list(norm_p).index(mx_p)]
+                    if p1 != mkt_top1_cn and p2 == mkt_top1_cn and mkt_top1_cn not in req_1x2:
+                        secondary_bait_warning = (
+                            f"SECONDARY_BAIT_REBOUND: 已弃热({mkt_top1_cn})且让球({ah_pick})排除热门，"
+                            f"次选却将大热饵侧({p2})捡回；请核对次选弃饵原则与VA排序是否应守受让独赢。"
+                        )
         if sp_goal_line:
             m_sp_gl = _SPORTTERY_AH_RE.search(ah_pick)
             if not m_sp_gl:
@@ -1771,6 +1781,8 @@ def pack_payload(
     advisory_warnings: List[str] = []
     if primary_vs_ah_warning:
         advisory_warnings.append(primary_vs_ah_warning)
+    if secondary_bait_warning:
+        advisory_warnings.append(secondary_bait_warning)
     if card_bytes > CARD_ADVISORY_MAX_BYTES:
         sec_sizes = sorted(
             (
