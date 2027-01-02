@@ -1,12 +1,12 @@
 ---
 name: post-review
-description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 8 列表格胜负平+让球+总进球三列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 OKF v0.3 战法库自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。凡用户话语带有赛后回溯、对账、揭晓比分/赛果、追问红黑/错因/战绩等意图（不限是否出现「复盘」二字）或定时补漏触发时使用。"
+description: "复盘审计与图谱自愈：独揽赛后真实赛果抓取、标准 8 列表格胜负平+让球+总进球三列真实对账、赛前无卡漏推【🚨 红线报警】、Dimitriadis CORP 概率分解与 OKF v0.3 战法库自愈；并独揽 EvoOntology 环境绑定、赛前建入口、重绑、探针与进化。当前已暂停智能自动复盘：仅在主人明确口头指定「复盘」具体场次（或全量复盘）时触发；日常仅问比分/踢完没/中没中只走 match-scraper 模式三快查，不自动跑九步复盘或入账。"
 metadata: { "emoji": "📋" }
 ---
 
 # 赛后复盘与 Evo 环境总控（post-review）
 
-> **工位定位**：独揽 **M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件负责模式分流、闭环门禁与九步路由；算子与模板按需单次读取 `references/01`、`02`、`03`、`04`。常规复盘自动执行，稳定战法正文修订走步骤 8.5.1 审批。
+> **工位定位**：独揽 **M1 赛前 EvoOntology 环境绑定与只读探针**、**M2 赛后真实赛果对账、CORP 概率分解、庄家操盘复盘与双轮进化**。主文件负责模式分流、闭环门禁与九步路由；算子与模板按需单次读取 `references/01`、`02`、`03`、`04`。**当前已暂停智能自动复盘**：仅在主人明确口头指定“复盘”及具体场次（或全量复盘）时才精准执行，日常查比分/中没中只走 `match-scraper --mode scores` 快查；稳定战法正文修订走步骤 8.5.1 审批。
 
 **术语**：`OO-EPC` = Goto (2026) 欧指等利润去水概率；`CORP` = Dimitriadis 校准/可靠性分解（`Brier = MCB - DSC + UNC`）；`认知契约卡` = 赛前冻结的 `data/{销售日}/cards/{matchId}.yaml`（`<=2026-11-24` 历史旧日只读兼容 `journal.md ## 深度分析`）；`三端` = 胜/平/负；`探针` = EvoOntology 只读身份查询。
 
@@ -48,7 +48,7 @@ metadata: { "emoji": "📋" }
 
 ### 步骤 1.5～4.6：先审过程、取赛果、结算、CORP 与庄家起底（归属 `references/01`）
 
-- 按 [论文与庄家复盘](references/01-论文与庄家复盘.md) 先跑 `settle_day.py --phase audit` 与 `evolution_status`，再取比分、`--phase settle` 核实实际交付。单次 `sync_day_ledgers` 后按 [步骤 5](references/02-报告与记忆.md) 只读回验当日三账，按 [步骤 8.5.1](references/03-巡检与Evo环境.md) 核对资格与风险。精读全部 `deep_review_cards[]` 完整卡与 `nineteen-papers-execution-matrix.md`，完成 MZ 三问、庄家五维及反事实诊断。
+- 按 [论文与庄家复盘](references/01-论文与庄家复盘.md) 先跑 `settle_day.py --phase audit` 与 `evolution_status`，再取比分、`--phase settle` 核实实际交付（主人仅点名复盘部分场次时附加 `--match-ids id1,id2`，脚本自动隔离目标场次并拦截局部 `--apply` 防污整日账本）。单次 `sync_day_ledgers` 后按 [步骤 5](references/02-报告与记忆.md) 只读回验当日三账，按 [步骤 8.5.1](references/03-巡检与Evo环境.md) 核对资格与风险。精读全部 `deep_review_cards[]` 完整卡与 `nineteen-papers-execution-matrix.md`，完成 MZ 三问、庄家五维及反事实诊断。
 
 ### 步骤 5～8：差量统计、8 列表报告与单写者落盘（归属 `references/02` & `04`）
 

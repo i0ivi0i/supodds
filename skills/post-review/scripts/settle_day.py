@@ -959,7 +959,26 @@ def _primary_accounting(data, sd, meta, expected, matches, gaps, missing):
     )
 
 
-def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: bool) -> Dict[str, Any]:
+def _normalize_match_ids(match_ids: Optional[List[str]]) -> Optional[List[str]]:
+    if not match_ids:
+        return None
+    out: List[str] = []
+    seen: set[str] = set()
+    for raw in match_ids:
+        for part in str(raw).split(","):
+            mid = part.strip()
+            if mid and mid not in seen:
+                seen.add(mid)
+                out.append(mid)
+    return out or None
+
+
+def _compute_day_bundle(
+    repo_root: pathlib.Path,
+    sales_date: str,
+    mask_scores: bool,
+    match_ids: Optional[List[str]] = None,
+) -> Dict[str, Any]:
     if not _DATE_RE.match(sales_date):
         return {"status": "error", "error": f"Invalid sales_date={sales_date!r}; expected YYYY-MM-DD."}
     day_dir = repo_root / "data" / sales_date
@@ -989,6 +1008,20 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     ordered_ids = [r["match_id"] for r in meta["schedule"] if r["match_id"] in cards_by_id]
     ordered_ids.extend(mid for mid in cards_by_id if mid not in set(ordered_ids))
 
+    scoped_ids = _normalize_match_ids(match_ids)
+    if scoped_ids is not None:
+        known_ids = set(sched_by_id) | set(cards_by_id)
+        unknown_ids = [mid for mid in scoped_ids if mid not in known_ids]
+        if unknown_ids:
+            return {
+                "status": "error",
+                "error_code": "UNKNOWN_MATCH_IDS",
+                "unknown_match_ids": unknown_ids,
+                "message": f"Match IDs not found in data/{sales_date}: {', '.join(unknown_ids)}",
+            }
+        scope_set = set(scoped_ids)
+        ordered_ids = [mid for mid in ordered_ids if mid in scope_set]
+
     missing_cards = [
         {
             "line_no": r["line_no"], "code": r["code"], "match_id": r["match_id"],
@@ -998,7 +1031,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             **({} if mask_scores else {"status": r["status"], "full_time": r.get("full_time"), "half_time": r.get("half_time", "N/A")}),
         }
         for r in meta["schedule"]
-        if r["match_id"] not in cards_by_id
+        if r["match_id"] not in cards_by_id and (scoped_ids is None or r["match_id"] in scope_set)
     ]
 
     if mask_scores:
@@ -1063,6 +1096,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
             "sales_date": sales_date,
             "source_mode": source_mode,
             "scores_masked": True,
+            **({"scoped_match_ids": scoped_ids} if scoped_ids is not None else {}),
             "scheduled_count": len(meta["schedule"]),
             "card_count": len(compact_cards),
             "conservation_all_ok": len(conservation_issues) == 0,
@@ -1381,6 +1415,7 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
         "status": "ok",
         "sales_date": sales_date,
         "source_mode": source_mode,
+        **({"scoped_match_ids": scoped_ids} if scoped_ids is not None else {}),
         "score_provenance_gate": score_provenance_gate,
         "daily_summary": {
             "evaluated_count": eval_cnt, "1x2_primary_hits": p_hits, "1x2_primary_rate": _fmt_pct(p_hits, eval_cnt),
@@ -1412,11 +1447,16 @@ def _compute_day_bundle(repo_root: pathlib.Path, sales_date: str, mask_scores: b
     }
 
 
-def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, Any]:
+def run_day(
+    repo_root: pathlib.Path,
+    sales_date: str,
+    phase: str,
+    match_ids: Optional[List[str]] = None,
+) -> Dict[str, Any]:
     """Execute read-only 'audit' or compact 'settle' pass (<8 KB each)."""
     if phase == "audit":
-        return _compute_day_bundle(repo_root, sales_date, mask_scores=True)
-    bundle = _compute_day_bundle(repo_root, sales_date, mask_scores=False)
+        return _compute_day_bundle(repo_root, sales_date, mask_scores=True, match_ids=match_ids)
+    bundle = _compute_day_bundle(repo_root, sales_date, mask_scores=False, match_ids=match_ids)
     if bundle.get("status") != "ok":
         return bundle
 
@@ -1453,6 +1493,7 @@ def run_day(repo_root: pathlib.Path, sales_date: str, phase: str) -> Dict[str, A
         "phase": "settle",
         "sales_date": sales_date,
         "source_mode": bundle["source_mode"],
+        **({"scoped_match_ids": bundle["scoped_match_ids"]} if "scoped_match_ids" in bundle else {}),
         "score_provenance_gate": bundle["score_provenance_gate"],
         "daily_summary": bundle["daily_summary"],
         "same_day_ab": bundle["same_day_ab"],
@@ -1967,9 +2008,18 @@ def run_render(
     diagnosis: Any,
     apply_write: bool = False,
     force_replace: bool = False,
+    match_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """Validate LLM diagnosis against anti-slop gate, render full markdown, and optionally apply atomic two-phase writeback."""
-    bundle = _compute_day_bundle(repo_root, sales_date, mask_scores=False)
+    scoped_ids = _normalize_match_ids(match_ids)
+    if apply_write and scoped_ids is not None:
+        return {
+            "status": "error",
+            "error_code": "SCOPED_APPLY_BLOCKED",
+            "scoped_match_ids": scoped_ids,
+            "message": "Partial --match-ids review cannot run with --apply (prevents overwriting full-day meta.md or double-counting 04 ledger). Run without --apply for targeted dry-run output, or omit --match-ids for full-day writeback.",
+        }
+    bundle = _compute_day_bundle(repo_root, sales_date, mask_scores=False, match_ids=scoped_ids)
     if bundle.get("status") != "ok":
         return bundle
 
@@ -2000,6 +2050,7 @@ def run_render(
             "status": "ok",
             "mode": "dry_run",
             "sales_date": sales_date,
+            **({"scoped_match_ids": scoped_ids} if scoped_ids is not None else {}),
             "quality_gate": "PASSED",
             "meta_updated": False,
             "ledger_04_updated": False,
@@ -2041,9 +2092,11 @@ def _main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--diagnosis-stdin", action="store_true", help="Read diagnosis JSON from stdin (required for --phase render)")
     parser.add_argument("--apply", action="store_true", help="With --phase render: execute two-phase atomic writeback to meta.md and 04")
     parser.add_argument("--force-replace", action="store_true", help="Allow rewriting meta.md when already_posted_in_meta=true (still skips 04 double-count)")
+    parser.add_argument("--match-ids", default=None, help="Optional comma-separated match IDs for targeted post-review (e.g. 3008451,3008443)")
     args = parser.parse_args(argv)
 
     root = pathlib.Path(args.repo_root)
+    match_ids = _normalize_match_ids([args.match_ids]) if args.match_ids else None
     if args.phase == "render":
         if not args.diagnosis_stdin:
             print(json.dumps({"status": "error", "error_code": "MISSING_DIAGNOSIS_STDIN", "message": "Pass --diagnosis-stdin and pipe diagnosis JSON on stdin."}, ensure_ascii=False))
@@ -2054,9 +2107,9 @@ def _main(argv: Optional[List[str]] = None) -> int:
         except json.JSONDecodeError as exc:
             print(json.dumps({"status": "error", "error_code": "INVALID_DIAGNOSIS_JSON", "message": str(exc)}, ensure_ascii=False))
             return 1
-        result = run_render(root, args.sales_date, diag, apply_write=args.apply, force_replace=args.force_replace)
+        result = run_render(root, args.sales_date, diag, apply_write=args.apply, force_replace=args.force_replace, match_ids=match_ids)
     else:
-        result = run_day(root, args.sales_date, args.phase)
+        result = run_day(root, args.sales_date, args.phase, match_ids=match_ids)
 
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if result.get("status") == "ok" else 1

@@ -493,3 +493,39 @@ def test_settle_day_p0_upset_vs_p1_fav_lightweight_gate():
         assert f'missed_primary.{mid}.paper_source_ids' in p0_fields
 
 
+def test_settle_day_scoped_match_ids_and_apply_guard():
+    import importlib.util
+    repo_root = Path(__file__).resolve().parents[3]
+    sd_path = repo_root / 'skills/post-review/scripts/settle_day.py'
+    spec = importlib.util.spec_from_file_location('settle_day_scoped', sd_path)
+    sd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sd)
+
+    # 1. Scoped audit returns only the requested match IDs
+    audit = sd.run_day(repo_root, '2027-01-01', 'audit', match_ids=['3008451,3008443'])
+    assert audit['status'] == 'ok'
+    assert audit['scoped_match_ids'] == ['3008451', '3008443']
+    assert [c['id'] for c in audit['cards']] == ['3008451', '3008443']
+    assert audit['missing_cards'] == []
+
+    # 2. Scoped settle filters matches, deep_review_cards, and score_provenance_gate
+    settle = sd.run_day(repo_root, '2027-01-01', 'settle', match_ids=['3008451', '3008443'])
+    assert settle['status'] == 'ok'
+    assert settle['scoped_match_ids'] == ['3008451', '3008443']
+    assert {m['id'] for m in settle['matches']} == {'3008451', '3008443'}
+    assert settle['daily_summary']['evaluated_count'] == 2
+    assert len(settle['score_provenance_gate']) == 2
+    assert settle['untraded_matches'] == []
+
+    # 3. Unknown match ID returns explicit error
+    err = sd.run_day(repo_root, '2027-01-01', 'settle', match_ids=['9999999'])
+    assert err['status'] == 'error'
+    assert err['error_code'] == 'UNKNOWN_MATCH_IDS'
+
+    # 4. Partial --match-ids with --apply is blocked to protect full-day meta.md and 04 ledger
+    blocked = sd.run_render(repo_root, '2027-01-01', {}, apply_write=True, match_ids=['3008451'])
+    assert blocked['status'] == 'error'
+    assert blocked['error_code'] == 'SCOPED_APPLY_BLOCKED'
+
+
+

@@ -3729,6 +3729,22 @@
       "purpose": "construction"
     },
     {
+      "id": "prematch_20270101_3008443",
+      "question": "分析2027-01-01周五007(3008443)德比郡vs布莱克本赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "origin": "user",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2027-01-01/3008443.db",
+      "provenance": [
+        {
+          "origin": "user",
+          "source_ref": "current request",
+          "evidence_refs": []
+        }
+      ],
+      "topics": [],
+      "recorded_at": "2027-01-01T14:25:38.622180+00:00",
+      "purpose": "construction"
+    },
+    {
       "id": "prematch_20270101_3008451",
       "question": "分析2027-01-01周五006(3008451)雷克瑟姆vs博尔顿赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
       "origin": "user",
@@ -3745,10 +3761,10 @@
       "purpose": "construction"
     },
     {
-      "id": "prematch_20270101_3008443",
-      "question": "分析2027-01-01周五007(3008443)德比郡vs布莱克本赛前全量七表数据，给出胜平负/让球/总进球推演与契约卡",
+      "id": "q_ddce2cf609f52c67",
+      "question": "读取比赛 3008451 七表开球前且不晚于信息截止的非滚球变盘时序",
       "origin": "user",
-      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2027-01-01/3008443.db",
+      "data_source": "D:/100-工作/200-交易/倍率分析推演/data/2027-01-01/3008451.db",
       "provenance": [
         {
           "origin": "user",
@@ -3756,8 +3772,16 @@
           "evidence_refs": []
         }
       ],
-      "topics": [],
-      "recorded_at": "2027-01-01T14:25:38.622180+00:00",
+      "topics": [
+        "比赛信息",
+        "欧指",
+        "亚盘",
+        "大小球",
+        "变盘",
+        "阵容",
+        "伤停"
+      ],
+      "recorded_at": "2027-01-02T08:58:20.123286+00:00",
       "purpose": "construction"
     },
     {
@@ -3801,5 +3825,5 @@
       "purpose": "construction"
     }
   ],
-  "updated_at": "2027-01-01T17:25:40.586177+00:00"
+  "updated_at": "2027-01-02T08:58:49.545182+00:00"
 }
